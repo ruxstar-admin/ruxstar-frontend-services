@@ -22,11 +22,13 @@ interface PostCardProps {
   eager?: boolean;
   /** On the post's own page the comment button scrolls instead of linking. */
   onComment?: () => void;
+  /** A community's admins can delete other people's posts there. */
+  canRemove?: boolean;
 }
 
 type MenuView = "main" | "delete" | "report";
 
-function Menu({ post, onEdit, onRemove }: { post: Post; onEdit: () => void; onRemove: (id: string) => void }) {
+function Menu({ post, onEdit, onRemove, canRemove }: { post: Post; onEdit: () => void; onRemove: (id: string) => void; canRemove?: boolean }) {
   const toast = useToast();
   const onSignedOut = useOnSignedOut();
   const [open, setOpen] = useState(false);
@@ -113,19 +115,30 @@ function Menu({ post, onEdit, onRemove }: { post: Post; onEdit: () => void; onRe
                 </button>
               </>
             ) : (
-              <button type="button" role="menuitem" className={styles.menuItem} onClick={() => setView("report")}>
-                <Icon name="flag" size={18} /> Report
-              </button>
+              <>
+                {canRemove && (
+                  <button type="button" role="menuitem" className={styles.menuItem} data-danger onClick={() => setView("delete")}>
+                    <Icon name="trash" size={18} /> Remove
+                  </button>
+                )}
+                <button type="button" role="menuitem" className={styles.menuItem} onClick={() => setView("report")}>
+                  <Icon name="flag" size={18} /> Report
+                </button>
+              </>
             ))}
           {view === "delete" && (
             <div className={styles.confirm}>
-              <p>Delete this post for everyone?</p>
+              <p>{post.mine ? "Delete this post for everyone?" : "Remove this post from the community for everyone?"}</p>
               <div className={styles.confirmActions}>
                 <Button variant="ghost" onClick={() => setView("main")}>
                   Cancel
                 </Button>
-                <Button variant="danger" loading={busy} onClick={() => run(() => deletePost(post.id), () => (onRemove(post.id), toast("Post deleted.", "success")))}>
-                  Delete
+                <Button
+                  variant="danger"
+                  loading={busy}
+                  onClick={() => run(() => deletePost(post.id), () => (onRemove(post.id), toast(post.mine ? "Post deleted." : "Post removed.", "success")))}
+                >
+                  {post.mine ? "Delete" : "Remove"}
                 </Button>
               </div>
             </div>
@@ -197,7 +210,7 @@ function Editor({ post, onDone }: { post: Post; onDone: (post?: Post) => void })
 }
 
 /** One post: author, text, photos, and like, comment, share and save. Likes and saves show at once and undo on failure. */
-export const PostCard = memo(function PostCard({ post, onChange, onRemove, eager, onComment }: PostCardProps) {
+export const PostCard = memo(function PostCard({ post, onChange, onRemove, eager, onComment, canRemove }: PostCardProps) {
   const me = useMe();
   const toast = useToast();
   const signInFirst = useSignInFirst();
@@ -268,7 +281,7 @@ export const PostCard = memo(function PostCard({ post, onChange, onRemove, eager
             </span>
           </span>
         </Link>
-        {me && <Menu post={post} onEdit={() => setEditing(true)} onRemove={onRemove} />}
+        {me && <Menu post={post} onEdit={() => setEditing(true)} onRemove={onRemove} canRemove={canRemove} />}
       </header>
 
       {editing ? (

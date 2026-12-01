@@ -1,0 +1,94 @@
+import { signedIn } from "./account";
+import { API_URL, api, unwrap, withActionKey } from "./client";
+import type { paths } from "./schema";
+import type { Page } from "./social";
+
+type Json<P extends keyof paths, M extends keyof paths[P]> = paths[P][M] extends {
+  responses: { 200: { content: { "application/json": infer B } } };
+}
+  ? B
+  : never;
+
+export type Community = Json<"/v1/social/communities/{id}", "get">["data"];
+export type CommunityRole = NonNullable<Community["myRole"]>;
+export type CommunityMember = Json<"/v1/social/communities/{id}/members", "get">["data"][number];
+
+export const COMMUNITY_NAME_MIN = 3;
+export const COMMUNITY_NAME_MAX = 60;
+export const COMMUNITY_ABOUT_MAX = 500;
+
+export const ROLE_LABEL: Record<CommunityRole, string> = { admin: "Admin", poster: "Can post", member: "Member" };
+
+/** Admins and the members they let post can post; everyone else reads. */
+export const canPost = (role: CommunityRole | null | undefined) => role === "admin" || role === "poster";
+
+/** What an admin can change someone with `role` to, in the order the menu shows them. */
+export const roleChanges = (role: CommunityRole): { role: CommunityRole; title: string }[] =>
+  (
+    [
+      { role: "admin", title: "Make admin" },
+      { role: "poster", title: "Let them post" },
+      { role: "member", title: role === "admin" ? "Remove as admin" : "Stop them posting" },
+    ] as const
+  ).filter((c) => c.role !== role);
+
+const toPage = <T>(envelope: { data: T[]; meta: { nextCursor?: string | null } }): Page<T> => ({
+  items: envelope.data,
+  nextCursor: envelope.meta.nextCursor ?? null,
+});
+
+const id = (value: string) => ({ params: { path: { id: value } } });
+const member = (communityId: string, userId: string) => ({ params: { path: { id: communityId, userId } } });
+const keyed = (key: string) => ({ headers: { "Idempotency-Key": key } });
+
+/** Communities whose name starts with `q`, newest first; all of them without `q`. Signed out works too. */
+export const findCommunities = async (q: string, cursor?: string) =>
+  toPage(await unwrap(api.GET("/v1/social/communities", { params: { query: { ...(q.trim() ? { q: q.trim() } : {}), cursor } } })));
+
+/** The ones you are in, the one you joined last first. */
+export const myCommunities = async (cursor?: string) =>
+  toPage(await signedIn(() => unwrap(api.GET("/v1/social/communities/mine", { params: { query: { cursor } } }))));
+
+export const getCommunity = async (communityId: string) => (await unwrap(api.GET("/v1/social/communities/{id}", id(communityId)))).data;
+
+/** You become its admin. */
+export const createCommunity = (body: { name: string; about?: string }) =>
+  withActionKey("community-create", body, async (key) => (await signedIn(() => unwrap(api.POST("/v1/social/communities", { body, ...keyed(key) })))).data);
+
+/** Admins only. Its address stays as it was made. */
+export const updateCommunity = async (communityId: string, body: { name?: string; about?: string }) =>
+  (await signedIn(() => unwrap(api.PATCH("/v1/social/communities/{id}", { ...id(communityId), body })))).data;
+
+export const joinCommunity = (communityId: string) =>
+  withActionKey("community-join", communityId, async (key) =>
+    (await signedIn(() => unwrap(api.POST("/v1/social/communities/{id}/join", { ...id(communityId), ...keyed(key) })))).data,
+  );
+
+/** When you are its last member and its admin, this closes the community. */
+export const leaveCommunity = (communityId: string) =>
+  withActionKey("community-leave", communityId, async (key) =>
+    (await signedIn(() => unwrap(api.POST("/v1/social/communities/{id}/leave", { ...id(communityId), ...keyed(key) })))).data,
+  );
+
+export const communityPosts = async (communityId: string, cursor?: string) =>
+  toPage(await unwrap(api.GET("/v1/social/communities/{id}/posts", { params: { path: { id: communityId }, query: { cursor } } })));
+
+export const communityMembers = async (communityId: string, cursor?: string) =>
+  toPage(await unwrap(api.GET("/v1/social/communities/{id}/members", { params: { path: { id: communityId }, query: { cursor } } })));
+
+/** Admins only. A community always keeps one admin. */
+export const setMemberRole = (communityId: string, userId: string, role: CommunityRole) =>
+  signedIn(() => unwrap(api.PUT("/v1/social/communities/{id}/members/{userId}/role", { ...member(communityId, userId), body: { role } })));
+
+/** Admins only, for someone else. */
+export const removeMember = (communityId: string, userId: string) =>
+  signedIn(() => unwrap(api.DELETE("/v1/social/communities/{id}/members/{userId}", member(communityId, userId))));
+
+/** For server components: anonymous, cached briefly, and null when the community is gone. */
+export async function fetchPublicCommunity(communityId: string): Promise<Community | null> {
+  if (!/^[a-f0-9]{24}$/.test(communityId)) return null;
+  const res = await fetch(`${API_URL}/v1/social/communities/${communityId}`, { headers: { "X-Client": "web" }, next: { revalidate: 60 } });
+  if (res.status === 404) return null;
+  if (!res.ok) throw new Error(`Community lookup failed with ${res.status}`);
+  return ((await res.json()) as { data: Community }).data;
+}

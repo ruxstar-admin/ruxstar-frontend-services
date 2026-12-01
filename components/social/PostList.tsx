@@ -10,8 +10,8 @@ import styles from "./social.module.css";
 
 type Pages = ReturnType<typeof usePages<Post>>;
 
-/** Posts with endless scroll. Edits and deletes from a card update the list in place. */
-export function PostList({ pages, empty }: { pages: Pages; empty: ReactNode }) {
+/** Posts with endless scroll. Edits and deletes from a card update the list in place. `canRemove`: a community's admins. */
+export function PostList({ pages, empty, canRemove }: { pages: Pages; empty: ReactNode; canRemove?: boolean }) {
   const { items, setItems, loading, loadingMore, hasMore, error, more, reload } = pages;
   const sentinel = useNearEnd(more, hasMore && !error);
 
@@ -43,7 +43,7 @@ export function PostList({ pages, empty }: { pages: Pages; empty: ReactNode }) {
   return (
     <div>
       {items.map((post, i) => (
-        <PostCard key={post.id} post={post} onChange={change} onRemove={remove} eager={i < 2} />
+        <PostCard key={post.id} post={post} onChange={change} onRemove={remove} eager={i < 2} canRemove={canRemove} />
       ))}
       {hasMore && <div ref={sentinel} className={styles.sentinel} aria-hidden />}
       {loadingMore && <PostSkeleton />}

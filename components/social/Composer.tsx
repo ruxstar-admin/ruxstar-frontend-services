@@ -52,11 +52,14 @@ export function Composer({
   me,
   kind = "personal",
   businessId,
+  community,
   onPosted,
 }: {
   me: User;
   kind?: PostKind;
   businessId?: string;
+  /** Posts into this community, the only place it then shows. */
+  community?: { id: string; name: string };
   onPosted: (post: Post) => void;
 }) {
   const toast = useToast();
@@ -199,7 +202,13 @@ export function Composer({
     if (!ready || posting) return;
     setPosting(true);
     try {
-      const post = await createPost({ text: text.trim(), mediaIds: drafts.map((d) => d.id!), kind, ...(kind === "business" && businessId ? { businessId } : {}) });
+      const post = await createPost({
+        text: text.trim(),
+        mediaIds: drafts.map((d) => d.id!),
+        kind,
+        ...(kind === "business" && businessId ? { businessId } : {}),
+        ...(community ? { communityId: community.id } : {}),
+      });
       onPosted(post);
       setText("");
       drafts.forEach((d) => removeDraft(d.key));
@@ -330,7 +339,15 @@ export function Composer({
           className={styles.composerText}
           value={text}
           maxLength={POST_TEXT_MAX}
-          placeholder={drafts.length > 0 ? "Write a caption" : kind === "business" ? "Share an offer, new stock or an update" : `What's happening, ${me.name.split(" ")[0]}?`}
+          placeholder={
+            drafts.length > 0
+              ? "Write a caption"
+              : kind === "business"
+                ? "Share an offer, new stock or an update"
+                : community
+                  ? `Post in ${community.name}`
+                  : `What's happening, ${me.name.split(" ")[0]}?`
+          }
           aria-label={drafts.length > 0 ? "Caption" : "Post text"}
           rows={2}
           onChange={(e) => setText(e.target.value)}

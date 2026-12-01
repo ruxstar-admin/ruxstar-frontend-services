@@ -1,0 +1,105 @@
+.mark {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  font: 700 18px/1 var(--font);
+  color: var(--accent-soft);
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  border-radius: var(--radius-control);
+}
+
+.mark[data-size="large"] {
+  width: 88px;
+  height: 88px;
+  font-size: 36px;
+  border-radius: var(--radius-card);
+}
+
+.head {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  padding: var(--space-4) 0 var(--space-5);
+  text-align: center;
+}
+
+.members {
+  font: 600 14px/20px var(--font);
+  color: var(--accent-soft);
+  text-decoration: none;
+}
+
+.members:hover {
+  text-decoration: underline;
+}
+
+.about {
+  max-width: 520px;
+  font: var(--type-body);
+  color: var(--ink-2);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+  padding-top: var(--space-2);
+}
+
+.note {
+  font: var(--type-small);
+  color: var(--ink-2);
+}
+
+.panel {
+  padding: var(--space-4) var(--space-5);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+}
+
+.form {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.formActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+
+.textBox {
+  display: block;
+  width: 100%;
+  min-height: 120px;
+  padding: var(--space-3) var(--space-4);
+  font: 400 16px/24px var(--font);
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  outline: none;
+  resize: vertical;
+  transition: border-color var(--dur-quick) var(--ease-out);
+}
+
+.textBox:focus {
+  border-color: var(--ink-2);
+}
+
+.textBox::placeholder {
+  color: var(--ink-3);
+}
+
+@media (forced-colors: active) {
+  .textBox:focus {
+    outline: 2px solid CanvasText;
+    outline-offset: 2px;
+  }
+}
