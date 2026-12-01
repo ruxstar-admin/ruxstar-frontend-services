@@ -40,8 +40,8 @@ const WHEN: Record<ReviewModule, string> = {
 
 /** Where the owner (or the team, for print) opens what was reviewed. */
 function reviewedLink(review: ShopReview, team: boolean): { href: string; label: string } | null {
-  const module = moduleOf(review);
-  if (module === "pod") return { href: team ? `/work/order/${review.orderId}` : `/vendor/orders/${review.orderId}`, label: "Open order" };
+  const reviewModule = moduleOf(review);
+  if (reviewModule === "pod") return { href: team ? `/work/order/${review.orderId}` : `/vendor/orders/${review.orderId}`, label: "Open order" };
   if (team || !review.listing) return null;
   const type: ListingType = review.listing.type;
   if (type === "product") return { href: `/store/orders/${review.orderId}`, label: "Open order" };
@@ -128,13 +128,13 @@ export function ReplyReviews({ id, team = false }: { id: string; team?: boolean 
     if (next) setItems((prev) => prev.map((r) => (r.id === next.id ? next : r)));
   };
 
-  const module = items[0] ? moduleOf(items[0]) : null;
+  const reviewModule = items[0] ? moduleOf(items[0]) : null;
 
   return (
     <div className={vendor.page}>
       {team ? <Back href={`/work/${id}`}>Work</Back> : <Back href={`/vendor/businesses/${id}`}>Business</Back>}
       <h1 className={vendor.title}>Reviews</h1>
-      <p className={vendor.muted}>{`${module ? `${WHEN[module]} ` : ""}Only Ruxstar can remove a review.`}</p>
+      <p className={vendor.muted}>{`${reviewModule ? `${WHEN[reviewModule]} ` : ""}Only Ruxstar can remove a review.`}</p>
       {loading ? (
         <div className={styles.list} aria-busy>
           {[0, 1, 2].map((i) => (

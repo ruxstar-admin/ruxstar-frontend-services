@@ -142,7 +142,7 @@ function List({ filter, month, showBusiness, audience }: { filter: VendorInvoice
  */
 export function VendorInvoicesScreen({ freelance = false }: { freelance?: boolean }) {
   const onSignedOut = useOnSignedOut();
-  const months = useMemo(recentMonths, []);
+  const months = useMemo(() => recentMonths(), []);
   const [month, setMonth] = useState("");
   const [kind, setKind] = useState<InvoiceKind | "">("");
   const [business, setBusiness] = useState("");

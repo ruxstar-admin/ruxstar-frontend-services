@@ -19,7 +19,7 @@ interface Props {
 }
 
 /** Number, then the texted code. Hands back a verification token for signup or reset. */
-export function VerifyPhone({ purpose, title, lede, foot, initialPhone = "", onVerified, submitCode: useCode }: Props) {
+export function VerifyPhone({ purpose, title, lede, foot, initialPhone = "", onVerified, submitCode: onSubmitCode }: Props) {
   const [step, setStep] = useState<"phone" | "code">("phone");
   const [phone, setPhone] = useState(initialPhone);
   const [code, setCode] = useState("");
@@ -62,8 +62,8 @@ export function VerifyPhone({ purpose, title, lede, foot, initialPhone = "", onV
     setBusy(true);
     setError(null);
     try {
-      if (useCode) {
-        await useCode(phone, value);
+      if (onSubmitCode) {
+        await onSubmitCode(phone, value);
       } else {
         const { verificationToken } = await verifyCode(phone, purpose, value);
         onVerified?.(verificationToken, phone);
