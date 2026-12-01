@@ -53,7 +53,8 @@ export function CommunityForm({ id }: { id?: string }) {
   const ready = nameShown.trim().length >= COMMUNITY_NAME_MIN && (!id || name !== null || about !== null);
 
   const submit = async () => {
-    if (!me) return signInFirst();
+    if (me === null) return signInFirst();
+    if (!me) return;
     if (!ready || saving) return;
     setSaving(true);
     setNameError(undefined);
@@ -137,7 +138,7 @@ export function CommunityForm({ id }: { id?: string }) {
           <p className={field.hint}>{`${aboutShown.length}/${COMMUNITY_ABOUT_MAX}`}</p>
         </div>
         <div className={styles.formActions}>
-          <Button type="submit" loading={saving} disabled={!ready}>
+          <Button type="submit" loading={saving} disabled={!ready || me === undefined}>
             {id ? "Save" : "Start community"}
           </Button>
         </div>

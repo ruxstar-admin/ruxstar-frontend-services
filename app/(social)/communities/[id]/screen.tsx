@@ -57,7 +57,8 @@ export function CommunityScreen({ initial }: { initial: Community }) {
   };
 
   const join = async () => {
-    if (!me) return signInFirst();
+    if (me === null) return signInFirst();
+    if (!me) return;
     setBusy(true);
     try {
       setCommunity(await joinCommunity(id));
@@ -108,7 +109,7 @@ export function CommunityScreen({ initial }: { initial: Community }) {
         {community.about && <p className={styles.about}>{community.about}</p>}
         <div className={styles.actions}>
           {community.myRole === null ? (
-            <Button onClick={join} loading={busy} icon={<Icon name="plus" size={18} />}>
+            <Button onClick={join} loading={busy} disabled={me === undefined} icon={<Icon name="plus" size={18} />}>
               Join
             </Button>
           ) : (

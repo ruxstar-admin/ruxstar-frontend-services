@@ -221,7 +221,8 @@ export const PostCard = memo(function PostCard({ post, onChange, onRemove, eager
   const { author } = post;
 
   const toggle = async (kind: "like" | "save") => {
-    if (!me) return signInFirst();
+    if (me === null) return signInFirst();
+    if (!me) return;
     const before = post;
     if (kind === "like") {
       const on = !post.likedByMe;

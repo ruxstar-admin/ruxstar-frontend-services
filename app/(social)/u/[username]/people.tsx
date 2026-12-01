@@ -26,7 +26,8 @@ function List({ username, side }: { username: string; side: Side }) {
   const [busy, setBusy] = useState<string | null>(null);
 
   const toggle = async (person: Person) => {
-    if (!me) return signInFirst();
+    if (me === null) return signInFirst();
+    if (!me) return;
     const on = !person.followedByMe;
     const flip = (value: boolean) => pages.setItems((list) => list.map((p) => (p.id === person.id ? { ...p, followedByMe: value } : p)));
     setBusy(person.id);
