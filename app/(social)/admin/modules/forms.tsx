@@ -506,6 +506,104 @@ function TurfRulesForm({ m, rules, onSaved }: { m: ModuleSettings; rules: TurfRu
   );
 }
 
+type ApptRules = NonNullable<ModuleSettings["salonRules"]>;
+type ApptKey = keyof ApptRules;
+
+/** The API's limits for each salon and clinic rule. */
+const APPT_RULES: { key: ApptKey; min: number; max: number; label: string; unit: string; hint: string }[] = [
+  { key: "refundFullHours", min: 0, max: 168, label: "New places: full refund from", unit: "hours", hint: "Hours before the appointment. Owners can change it within the limits below." },
+  { key: "refundHalfHours", min: 0, max: 168, label: "New places: part refund from", unit: "hours", hint: "Until the full-refund hours. The same number means no part refund." },
+  { key: "halfPercent", min: 0, max: 100, label: "Part refund", unit: "%", hint: "The share refunded in the middle tier." },
+  { key: "minFullHours", min: 0, max: 168, label: "Owners’ full-refund hours, at least", unit: "hours", hint: "A place outside new limits is held to them from its next appointment." },
+  { key: "maxFullHours", min: 0, max: 168, label: "Owners’ full-refund hours, at most", unit: "hours", hint: "Appointments already made keep their rule." },
+  { key: "holdMinutes", min: 5, max: 60, label: "Time held for checkout", unit: "minutes", hint: "An unpaid appointment frees its time after this." },
+  { key: "bookAheadDays", min: 1, max: 180, label: "Customers can book ahead", unit: "days", hint: "How far ahead an appointment can be." },
+  { key: "leadMinutes", min: 0, max: 1440, label: "Soonest start", unit: "minutes", hint: "From now. 0 lets someone book a time that starts next." },
+  { key: "maxServicesPerBooking", min: 1, max: 10, label: "Services in one appointment", unit: "", hint: "Done back to back by the same person." },
+  { key: "maxBufferMinutes", min: 0, max: 120, label: "Gap after each appointment, at most", unit: "minutes", hint: "Owners pick theirs in quarter hours up to this." },
+  { key: "maxPlaces", min: 1, max: 100, label: "Places per business", unit: "", hint: "Drafts count too." },
+  { key: "maxServices", min: 1, max: 200, label: "Services per place", unit: "", hint: "Paused services count too." },
+  { key: "maxStaff", min: 1, max: 200, label: "Staff per place", unit: "", hint: "Paused staff count too." },
+];
+
+const apptText = (rules: ApptRules) => Object.fromEntries(APPT_RULES.map((f) => [f.key, String(rules[f.key])])) as Record<ApptKey, string>;
+const apptFact = (f: (typeof APPT_RULES)[number], value: number) => (f.unit === "%" ? `${value}%` : plural(value, f.unit));
+
+/** Salons and clinics, each with their own: refund defaults and limits, the checkout hold, booking window and limits per business. */
+function ApptRulesForm({ m, module, rules, onSaved }: { m: ModuleSettings; module: "salon" | "clinic"; rules: ApptRules; onSaved: (m: ModuleSettings) => void }) {
+  const toast = useToast();
+  const onSignedOut = useOnSignedOut();
+  const canManage = useCan("modules.manage");
+  const [text, setText] = useState(() => apptText(rules));
+  const [busy, setBusy] = useState(false);
+  const name = module === "salon" ? "Salon" : "Clinic";
+
+  const typed = Object.fromEntries(APPT_RULES.map((f) => [f.key, wholeOf(text[f.key])])) as Record<ApptKey, number>;
+  const errors = Object.fromEntries(
+    APPT_RULES.map((f) => [f.key, typed[f.key] >= f.min && typed[f.key] <= f.max ? undefined : `Enter a whole number from ${f.min} to ${f.max.toLocaleString("en-IN")}`]),
+  ) as Record<ApptKey, string | undefined>;
+  if (!errors.maxFullHours && !errors.minFullHours && typed.maxFullHours < typed.minFullHours) errors.maxFullHours = "At least the lowest full-refund hours";
+  if (!errors.refundFullHours && !errors.minFullHours && !errors.maxFullHours && (typed.refundFullHours < typed.minFullHours || typed.refundFullHours > typed.maxFullHours)) {
+    errors.refundFullHours = "Within the owners’ full-refund hours below";
+  }
+  if (!errors.refundHalfHours && !errors.refundFullHours && typed.refundHalfHours > typed.refundFullHours) errors.refundHalfHours = "No more than the full-refund hours";
+  const invalid = APPT_RULES.some((f) => errors[f.key]);
+  const changes = Object.fromEntries(APPT_RULES.filter((f) => typed[f.key] !== rules[f.key]).map((f) => [f.key, typed[f.key]])) as Partial<ApptRules>;
+  const changed = Object.keys(changes).length > 0;
+
+  async function save() {
+    setBusy(true);
+    try {
+      const done = await updateModule(m.module, module === "salon" ? { salonRules: changes } : { clinicRules: changes });
+      onSaved(done);
+      const saved = module === "salon" ? done.salonRules : done.clinicRules;
+      if (saved) setText(apptText(saved));
+      toast(`${name} rules saved.`, "success");
+    } catch (err) {
+      if (!onSignedOut(err)) toast(formError(err).message, "danger");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <>
+      <div className={styles.group}>
+        <h3 className={styles.label}>{module === "salon" ? "Salon and spa rules" : "Hospital and clinic rules"}</h3>
+        <p className={styles.muted}>{`Every ${module} follows these. Appointments already made keep the refund rule they were made with.`}</p>
+      </div>
+      {canManage ? (
+        <div className={styles.group}>
+          {APPT_RULES.map((f) => (
+            <Input
+              key={f.key}
+              label={f.label}
+              inputMode="numeric"
+              value={text[f.key]}
+              onChange={(e) => whole((v) => setText((all) => ({ ...all, [f.key]: v })))(e.target.value)}
+              suffix={f.unit || undefined}
+              hint={errors[f.key] ? undefined : f.hint}
+              error={errors[f.key]}
+              maxLength={4}
+            />
+          ))}
+          <div>
+            <Button variant="secondary" disabled={invalid || !changed} loading={busy} onClick={() => void save()}>
+              {`Save ${module} rules`}
+            </Button>
+          </div>
+        </div>
+      ) : (
+        <dl className={styles.facts}>
+          {APPT_RULES.map((f) => (
+            <Fact key={f.key} label={f.label} value={apptFact(f, rules[f.key])} />
+          ))}
+        </dl>
+      )}
+    </>
+  );
+}
+
 type StaysRules = NonNullable<ModuleSettings["staysRules"]>;
 type StaysKey = keyof StaysRules;
 
@@ -921,9 +1019,9 @@ function GigCategoriesForm({ m, rules, onSaved }: { m: ModuleSettings; rules: Gi
   );
 }
 
-/** Whichever rules this module has: events, coaching, sports and turf, PG and hostels, local shops, or freelancers (with their categories). */
+/** Whichever rules this module has: events, coaching, sports and turf, PG and hostels, local shops, freelancers (with their categories), salons or clinics. */
 export function Rules({ m, onSaved }: { m: ModuleSettings; onSaved: (m: ModuleSettings) => void }) {
-  if (!m.eventRules && !m.coachingRules && !m.turfRules && !m.staysRules && !m.shopRules && !m.gigsRules) return null;
+  if (!m.eventRules && !m.coachingRules && !m.turfRules && !m.staysRules && !m.shopRules && !m.gigsRules && !m.salonRules && !m.clinicRules) return null;
   return (
     <>
       <Card as="section" padding="lg" className={styles.page}>
@@ -933,6 +1031,8 @@ export function Rules({ m, onSaved }: { m: ModuleSettings; onSaved: (m: ModuleSe
         {m.staysRules && <StaysRulesForm m={m} rules={m.staysRules} onSaved={onSaved} />}
         {m.shopRules && <ShopRulesForm m={m} rules={m.shopRules} onSaved={onSaved} />}
         {m.gigsRules && <GigsRulesForm m={m} rules={m.gigsRules} onSaved={onSaved} />}
+        {m.salonRules && <ApptRulesForm m={m} module="salon" rules={m.salonRules} onSaved={onSaved} />}
+        {m.clinicRules && <ApptRulesForm m={m} module="clinic" rules={m.clinicRules} onSaved={onSaved} />}
       </Card>
       {m.gigsRules && (
         <Card as="section" padding="lg" className={styles.page}>

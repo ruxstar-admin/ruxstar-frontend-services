@@ -6,13 +6,17 @@ type Props = { searchParams: Promise<{ category?: string }> };
 
 export const metadata: Metadata = {
   title: "Discover local businesses · Ruxstar",
-  description: "Browse events, courses, sports grounds, PGs and hostels, local shops and freelancers in Hyderabad. No account needed to look.",
+  description:
+    "Browse events, courses, sports grounds, PGs and hostels, local shops, freelancers, salons and clinics in Hyderabad. No account needed to look.",
   alternates: { canonical: "/discover" },
 };
 
-const CATEGORIES: readonly BusinessModule[] = ["pod", "events", "coaching", "turf", "stays", "shop", "gigs"];
+const CATEGORIES: readonly BusinessModule[] = ["pod", "events", "coaching", "turf", "stays", "shop", "gigs", "salon", "clinic"];
 
-/** `?category=pod`, `events`, `coaching`, `turf`, `stays`, `shop` or `gigs` opens straight on that category, for links from tickets, classes, bookings, stays, orders and their pages. */
+/**
+ * `?category=pod`, `events`, `coaching`, `turf`, `stays`, `shop`, `gigs`, `salon` or `clinic` opens straight on that category,
+ * for links from tickets, classes, bookings, stays, orders, appointments and their pages.
+ */
 export default async function DiscoverPage({ searchParams }: Props) {
   const { category } = await searchParams;
   return <DiscoverScreen initialCategory={CATEGORIES.find((c) => c === category) ?? null} />;

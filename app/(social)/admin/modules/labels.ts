@@ -11,6 +11,8 @@ export const MODULE_LABEL: Record<ModuleName, string> = {
   turf: "Sports and turf",
   shop: "Local shops",
   gigs: "Freelancers",
+  salon: "Salons and spas",
+  clinic: "Hospitals and clinics",
   delivery: "Delivery",
   ledger: "Payments and ledger",
 };
@@ -23,6 +25,8 @@ export const MODULE_ICON: Record<ModuleName, IconName> = {
   turf: "ball",
   shop: "bag",
   gigs: "briefcase",
+  salon: "scissors",
+  clinic: "stethoscope",
   delivery: "bicycle",
   ledger: "wallet",
 };
@@ -36,6 +40,8 @@ export const MODULE_LIST: Record<StatsModule, string> = {
   stays: "/admin/properties",
   shop: "/admin/stores",
   gigs: "/admin/freelancers",
+  salon: "/admin/salons",
+  clinic: "/admin/clinics",
   delivery: "/admin/modules/delivery",
 };
 
@@ -48,6 +54,8 @@ export const ORDERS_LABEL: Record<StatsModule, string> = {
   stays: "Reservations",
   shop: "Orders",
   gigs: "Orders",
+  salon: "Appointments",
+  clinic: "Appointments",
   delivery: "Trips",
 };
 
@@ -58,6 +66,7 @@ export const LISTINGS_LABEL: Record<NonNullable<ModuleStats["listings"]>["kind"]
   property: "PGs & hostels",
   product: "Products",
   gig: "Gigs",
+  place: "Places",
 };
 
 export const GST_MODULE_LABEL: Record<GstModule, string> = {
@@ -68,6 +77,8 @@ export const GST_MODULE_LABEL: Record<GstModule, string> = {
   turf: "Turf",
   ecommerce: "E-commerce",
   gigs: "Freelancers",
+  salon: "Salons and spas",
+  clinic: "Hospitals and clinics",
 };
 
 const has = (map: object, key: unknown): boolean => typeof key === "string" && Object.prototype.hasOwnProperty.call(map, key);

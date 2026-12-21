@@ -17,7 +17,7 @@ export type ReviewCase = Data<paths["/v1/ruxstar/reports/reviews"]["get"]["respo
 export type ReviewReportReason = NonNullable<paths["/v1/pod/reviews/{id}/report"]["post"]["requestBody"]>["content"]["application/json"]["reason"];
 /** Print, events, coaching, turf, stays or shop. Print reviews written before the others came have no `module`. */
 export type ReviewModule = NonNullable<Review["module"]>;
-/** Modules whose reviews are of an event, a course, a ground, a property or a product. */
+/** Modules whose reviews are of an event, a course, a ground, a property, a product, a gig or a salon or clinic. */
 export type ListingModule = Exclude<ReviewModule, "pod">;
 /** What a listing review is about. */
 export type ListingType = NonNullable<Review["listing"]>["type"];
@@ -48,7 +48,11 @@ export const myReview = async (orderId: string, module: ReviewModule = "pod", pr
                   ? api.GET("/v1/shop/orders/{id}/products/{productId}/review", productPath(orderId, productId))
                   : module === "gigs"
                     ? api.GET("/v1/gigs/orders/{id}/review", path(orderId))
-                    : api.GET("/v1/pod/orders/{id}/review", path(orderId)),
+                    : module === "salon"
+                      ? api.GET("/v1/salon/orders/{id}/review", path(orderId))
+                      : module === "clinic"
+                        ? api.GET("/v1/clinic/orders/{id}/review", path(orderId))
+                        : api.GET("/v1/pod/orders/{id}/review", path(orderId)),
       ),
     )
   ).data;
@@ -70,7 +74,11 @@ export const writeReview = async (orderId: string, body: { rating: number; text?
                   ? api.PUT("/v1/shop/orders/{id}/products/{productId}/review", { ...productPath(orderId, productId), body })
                   : module === "gigs"
                     ? api.PUT("/v1/gigs/orders/{id}/review", { ...path(orderId), body })
-                    : api.PUT("/v1/pod/orders/{id}/review", { ...path(orderId), body }),
+                    : module === "salon"
+                      ? api.PUT("/v1/salon/orders/{id}/review", { ...path(orderId), body })
+                      : module === "clinic"
+                        ? api.PUT("/v1/clinic/orders/{id}/review", { ...path(orderId), body })
+                        : api.PUT("/v1/pod/orders/{id}/review", { ...path(orderId), body }),
       ),
     )
   ).data!;
@@ -90,7 +98,11 @@ export const deleteReview = async (orderId: string, module: ReviewModule = "pod"
                 ? api.DELETE("/v1/shop/orders/{id}/products/{productId}/review", productPath(orderId, productId))
                 : module === "gigs"
                   ? api.DELETE("/v1/gigs/orders/{id}/review", path(orderId))
-                  : api.DELETE("/v1/pod/orders/{id}/review", path(orderId)),
+                  : module === "salon"
+                    ? api.DELETE("/v1/salon/orders/{id}/review", path(orderId))
+                    : module === "clinic"
+                      ? api.DELETE("/v1/clinic/orders/{id}/review", path(orderId))
+                      : api.DELETE("/v1/pod/orders/{id}/review", path(orderId)),
     ),
   );
 };
@@ -114,7 +126,11 @@ export const listingReviews = async (module: ListingModule, id: string, cursor?:
                 ? api.GET("/v1/shop/products/{id}/reviews", params)
                 : module === "gigs"
                   ? api.GET("/v1/gigs/{id}/reviews", params)
-                  : api.GET("/v1/coaching/{id}/reviews", params),
+                  : module === "salon"
+                    ? api.GET("/v1/salon/{id}/reviews", params)
+                    : module === "clinic"
+                      ? api.GET("/v1/clinic/{id}/reviews", params)
+                      : api.GET("/v1/coaching/{id}/reviews", params),
       ),
     ),
   );
@@ -153,7 +169,11 @@ export const reportReview = async (reviewId: string, reason: ReviewReportReason,
                 ? api.POST("/v1/shop/reviews/{id}/report", { ...path(reviewId), body })
                 : module === "gigs"
                   ? api.POST("/v1/gigs/reviews/{id}/report", { ...path(reviewId), body })
-                  : api.POST("/v1/pod/reviews/{id}/report", { ...path(reviewId), body }),
+                  : module === "salon"
+                    ? api.POST("/v1/salon/reviews/{id}/report", { ...path(reviewId), body })
+                    : module === "clinic"
+                      ? api.POST("/v1/clinic/reviews/{id}/report", { ...path(reviewId), body })
+                      : api.POST("/v1/pod/reviews/{id}/report", { ...path(reviewId), body }),
     ),
   );
 };
@@ -235,10 +255,22 @@ export const REPLY_FROM: Record<ReviewModule, string> = {
   stays: "From the property",
   shop: "From the shop",
   gigs: "From the freelancer",
+  salon: "From the salon",
+  clinic: "From the clinic",
 };
 
 /** What was reviewed, for people who see reviews of every kind: "Event", "Course", or "Order" for print. */
-export const REVIEWED_WORD: Record<ReviewModule, string> = { pod: "Order", events: "Event", coaching: "Course", turf: "Ground", stays: "Property", shop: "Product", gigs: "Gig" };
+export const REVIEWED_WORD: Record<ReviewModule, string> = {
+  pod: "Order",
+  events: "Event",
+  coaching: "Course",
+  turf: "Ground",
+  stays: "Property",
+  shop: "Product",
+  gigs: "Gig",
+  salon: "Salon",
+  clinic: "Clinic",
+};
 
 /** The order a review came from: "Order #1234", "Booking #1234", "Enrolment #1234". */
 export const ORDER_WORD: Record<ReviewModule, string> = {
@@ -249,6 +281,8 @@ export const ORDER_WORD: Record<ReviewModule, string> = {
   stays: "Reservation",
   shop: "Order",
   gigs: "Order",
+  salon: "Appointment",
+  clinic: "Appointment",
 };
 
 /** Where anyone can read the reviews it sits with. */
@@ -265,7 +299,9 @@ export function reviewsHref(review: { module?: ReviewModule; listing?: { type: L
             ? `/products/${id}`
             : type === "gig"
               ? `/gigs/${id}`
-              : `/grounds/${id}`;
+              : type === "place"
+                ? `/${review.module === "clinic" ? "clinics" : "salons"}/${id}`
+                : `/grounds/${id}`;
   }
   // A custom offer's review has no gig; it shows with the freelancer.
   if (review.module === "gigs") return `/gigs/freelancer/${shopId}`;

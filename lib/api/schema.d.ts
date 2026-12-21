@@ -187,8 +187,8 @@ export interface paths {
                             data: {
                                 /** @description MongoDB ObjectId as hex */
                                 id: string;
-                                /** @description pod is print on demand. turf is sports grounds and courts booked by the slot. shop is local shops that deliver in their city. gigs is a freelancer's profile, made with POST /v1/gigs/me rather than here */
-                                module: "pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "gigs";
+                                /** @description pod is print on demand. turf is sports grounds and courts booked by the slot. shop is local shops that deliver in their city. gigs is a freelancer's profile, made with POST /v1/gigs/me rather than here. salon is salons and spas, clinic is clinics and hospitals; both are booked by appointment */
+                                module: "pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "gigs" | "salon" | "clinic";
                                 business: {
                                     /** @description MongoDB ObjectId as hex */
                                     id: string;
@@ -290,8 +290,8 @@ export interface paths {
                             data: {
                                 /** @description MongoDB ObjectId as hex */
                                 id: string;
-                                /** @description pod is print on demand. turf is sports grounds and courts booked by the slot. shop is local shops that deliver in their city. gigs is a freelancer's profile, made with POST /v1/gigs/me rather than here */
-                                module: "pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "gigs";
+                                /** @description pod is print on demand. turf is sports grounds and courts booked by the slot. shop is local shops that deliver in their city. gigs is a freelancer's profile, made with POST /v1/gigs/me rather than here. salon is salons and spas, clinic is clinics and hospitals; both are booked by appointment */
+                                module: "pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "gigs" | "salon" | "clinic";
                                 business: {
                                     /** @description MongoDB ObjectId as hex */
                                     id: string;
@@ -382,7 +382,7 @@ export interface paths {
                     /** @description MongoDB ObjectId as hex */
                     orderId?: string;
                     /** @description ecommerce is local shops; gigs is freelancers */
-                    module?: "pod" | "events" | "coaching" | "stays" | "turf" | "ecommerce" | "gigs";
+                    module?: "pod" | "events" | "coaching" | "stays" | "turf" | "ecommerce" | "gigs" | "salon" | "clinic";
                 };
                 header?: never;
                 path?: never;
@@ -411,9 +411,9 @@ export interface paths {
                                 /** @description supply: what was bought. fee: Ruxstar's platform fee. */
                                 role: "supply" | "fee";
                                 /** @description ecommerce is local shops; gigs is freelancers */
-                                module: "pod" | "events" | "coaching" | "stays" | "turf" | "ecommerce" | "gigs";
+                                module: "pod" | "events" | "coaching" | "stays" | "turf" | "ecommerce" | "gigs" | "salon" | "clinic";
                                 order: {
-                                    type: "pod_order" | "event_order" | "coaching_order" | "turf_booking" | "stay_reservation" | "shop_order" | "gig_order";
+                                    type: "pod_order" | "event_order" | "coaching_order" | "turf_booking" | "stay_reservation" | "shop_order" | "gig_order" | "salon_booking" | "clinic_booking";
                                     /** @description MongoDB ObjectId as hex */
                                     id: string;
                                     orderNo: number;
@@ -596,9 +596,9 @@ export interface paths {
                                 /** @description supply: what was bought. fee: Ruxstar's platform fee. */
                                 role: "supply" | "fee";
                                 /** @description ecommerce is local shops; gigs is freelancers */
-                                module: "pod" | "events" | "coaching" | "stays" | "turf" | "ecommerce" | "gigs";
+                                module: "pod" | "events" | "coaching" | "stays" | "turf" | "ecommerce" | "gigs" | "salon" | "clinic";
                                 order: {
-                                    type: "pod_order" | "event_order" | "coaching_order" | "turf_booking" | "stay_reservation" | "shop_order" | "gig_order";
+                                    type: "pod_order" | "event_order" | "coaching_order" | "turf_booking" | "stay_reservation" | "shop_order" | "gig_order" | "salon_booking" | "clinic_booking";
                                     /** @description MongoDB ObjectId as hex */
                                     id: string;
                                     orderNo: number;
@@ -8380,7 +8380,7 @@ export interface paths {
                                     /** @description MongoDB ObjectId as hex */
                                     id: string;
                                     name: string;
-                                    module: "pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "gigs";
+                                    module: "pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "gigs" | "salon" | "clinic";
                                     /** @description A live print shop: show Order, which opens its order page */
                                     orderable: boolean;
                                 } | null;
@@ -8491,7 +8491,7 @@ export interface paths {
                                     /** @description MongoDB ObjectId as hex */
                                     id: string;
                                     name: string;
-                                    module: "pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "gigs";
+                                    module: "pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "gigs" | "salon" | "clinic";
                                     /** @description A live print shop: show Order, which opens its order page */
                                     orderable: boolean;
                                 } | null;
@@ -8606,7 +8606,7 @@ export interface paths {
                                     /** @description MongoDB ObjectId as hex */
                                     id: string;
                                     name: string;
-                                    module: "pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "gigs";
+                                    module: "pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "gigs" | "salon" | "clinic";
                                     /** @description A live print shop: show Order, which opens its order page */
                                     orderable: boolean;
                                 } | null;
@@ -8714,7 +8714,7 @@ export interface paths {
                                     /** @description MongoDB ObjectId as hex */
                                     id: string;
                                     name: string;
-                                    module: "pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "gigs";
+                                    module: "pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "gigs" | "salon" | "clinic";
                                     /** @description A live print shop: show Order, which opens its order page */
                                     orderable: boolean;
                                 } | null;
@@ -8825,7 +8825,7 @@ export interface paths {
                                     /** @description MongoDB ObjectId as hex */
                                     id: string;
                                     name: string;
-                                    module: "pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "gigs";
+                                    module: "pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "gigs" | "salon" | "clinic";
                                     /** @description A live print shop: show Order, which opens its order page */
                                     orderable: boolean;
                                 } | null;
@@ -8980,7 +8980,7 @@ export interface paths {
                                     /** @description MongoDB ObjectId as hex */
                                     id: string;
                                     name: string;
-                                    module: "pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "gigs";
+                                    module: "pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "gigs" | "salon" | "clinic";
                                     /** @description A live print shop: show Order, which opens its order page */
                                     orderable: boolean;
                                 } | null;
@@ -9169,7 +9169,7 @@ export interface paths {
                                     /** @description MongoDB ObjectId as hex */
                                     id: string;
                                     name: string;
-                                    module: "pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "gigs";
+                                    module: "pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "gigs" | "salon" | "clinic";
                                     /** @description A live print shop: show Order, which opens its order page */
                                     orderable: boolean;
                                 } | null;
@@ -9860,12 +9860,12 @@ export interface paths {
                                 /** @description MongoDB ObjectId as hex */
                                 id: string;
                                 kind: "social" | "account";
-                                type: "post.like" | "post.comment" | "post.removed" | "post.mention" | "report.resolved" | "kyc.approved" | "kyc.rejected" | "business.suspended" | "business.restored" | "order.placed" | "order.updated" | "user.followed" | "payout.updated" | "team.invited" | "team.joined" | "team.ended" | "review.posted" | "review.replied" | "review.removed" | "delivery.offer" | "delivery.updated" | "support.replied" | "support.resolved" | "kyc.reopened" | "event.ticket" | "event.updated" | "coaching.enrolled" | "coaching.updated" | "turf.booked" | "turf.updated" | "stays.reserved" | "stays.updated" | "shop.ordered" | "shop.updated" | "gigs.ordered" | "gigs.updated";
+                                type: "post.like" | "post.comment" | "post.removed" | "post.mention" | "report.resolved" | "kyc.approved" | "kyc.rejected" | "business.suspended" | "business.restored" | "order.placed" | "order.updated" | "user.followed" | "payout.updated" | "team.invited" | "team.joined" | "team.ended" | "review.posted" | "review.replied" | "review.removed" | "delivery.offer" | "delivery.updated" | "support.replied" | "support.resolved" | "kyc.reopened" | "event.ticket" | "event.updated" | "coaching.enrolled" | "coaching.updated" | "turf.booked" | "turf.updated" | "stays.reserved" | "stays.updated" | "shop.ordered" | "shop.updated" | "gigs.ordered" | "gigs.updated" | "appointment.booked" | "appointment.updated";
                                 title: string;
                                 body: string;
                                 link: {
-                                    /** @description `verification` opens the KYC screen (`id` is the track: base or delivery), `business` one of your businesses in the vendor portal, `order` one of your print orders, `shop_order` an order to your shop in the vendor portal, `profile` someone's profile (by user id), `payments` Payments in the vendor portal (`id` is the payout), `work` the Work area (`id` is the place on the team), `team` a business's Team in the vendor portal (`id` is the business), `work_order` an order to a shop you work at, in the Work area, `reviews` a business's reviews in the vendor portal (`id` is the business), `work_reviews` the reviews of a shop you work at (`id` is the place on the team), `delivery_job` a delivery in the Ruxstar Delivery app and `delivery_earnings` Earnings in the Ruxstar Delivery app (`id` is the payout), `support` one of your help tickets, `event` an event's page, `event_order` your tickets for an event (`id` is the ticket order), `vendor_event` one of your events in the vendor portal, `coaching_course` a course's page, `coaching_order` your enrolment or demo class, `vendor_course` one of your courses in the vendor portal, `coaching_batch` a batch's classes for its owner or coaches, `turf_ground` a ground's page, `turf_order` your turf booking, `vendor_ground` a ground's board for its owner or team, `stay_property` a PG or hostel's page, `stay_order` your PG or hostel reservation, `vendor_property` a property's bed board for its owner or team, `store` a local shop's page, `store_product` one of its products, `store_order` your order at a local shop, `vendor_store_order` an order at the desk of a local shop you own or work at, `gig` a freelancer's gig, `gig_order` your freelance order, `vendor_gig_order` an order you are doing as a freelancer, `freelance` your Freelancing home (`id` is your freelancer business), `freelance_payments` Payments in Freelancing, sent instead of `payments` when all your businesses are freelancer ones (`id` is the payout); apps that don't know a screen ignore it; `id` says which */
-                                    screen: "post" | "verification" | "business" | "order" | "shop_order" | "profile" | "payments" | "work" | "team" | "work_order" | "reviews" | "work_reviews" | "delivery_job" | "delivery_earnings" | "support" | "event" | "event_order" | "vendor_event" | "coaching_course" | "coaching_order" | "vendor_course" | "coaching_batch" | "turf_ground" | "turf_order" | "vendor_ground" | "stay_property" | "stay_order" | "vendor_property" | "store" | "store_product" | "store_order" | "vendor_store_order" | "gig" | "gig_order" | "vendor_gig_order" | "freelance" | "freelance_payments";
+                                    /** @description `verification` opens the KYC screen (`id` is the track: base or delivery), `business` one of your businesses in the vendor portal, `order` one of your print orders, `shop_order` an order to your shop in the vendor portal, `profile` someone's profile (by user id), `payments` Payments in the vendor portal (`id` is the payout), `work` the Work area (`id` is the place on the team), `team` a business's Team in the vendor portal (`id` is the business), `work_order` an order to a shop you work at, in the Work area, `reviews` a business's reviews in the vendor portal (`id` is the business), `work_reviews` the reviews of a shop you work at (`id` is the place on the team), `delivery_job` a delivery in the Ruxstar Delivery app and `delivery_earnings` Earnings in the Ruxstar Delivery app (`id` is the payout), `support` one of your help tickets, `event` an event's page, `event_order` your tickets for an event (`id` is the ticket order), `vendor_event` one of your events in the vendor portal, `coaching_course` a course's page, `coaching_order` your enrolment or demo class, `vendor_course` one of your courses in the vendor portal, `coaching_batch` a batch's classes for its owner or coaches, `turf_ground` a ground's page, `turf_order` your turf booking, `vendor_ground` a ground's board for its owner or team, `stay_property` a PG or hostel's page, `stay_order` your PG or hostel reservation, `vendor_property` a property's bed board for its owner or team, `store` a local shop's page, `store_product` one of its products, `store_order` your order at a local shop, `vendor_store_order` an order at the desk of a local shop you own or work at, `gig` a freelancer's gig, `gig_order` your freelance order, `vendor_gig_order` an order you are doing as a freelancer, `freelance` your Freelancing home (`id` is your freelancer business), `freelance_payments` Payments in Freelancing, sent instead of `payments` when all your businesses are freelancer ones (`id` is the payout); apps that don't know a screen ignore it, `salon` and `clinic` a place's page, `salon_order` and `clinic_order` your appointment, `vendor_salon` and `vendor_clinic` a place's board for its owner or team; `id` says which */
+                                    screen: "post" | "verification" | "business" | "order" | "shop_order" | "profile" | "payments" | "work" | "team" | "work_order" | "reviews" | "work_reviews" | "delivery_job" | "delivery_earnings" | "support" | "event" | "event_order" | "vendor_event" | "coaching_course" | "coaching_order" | "vendor_course" | "coaching_batch" | "turf_ground" | "turf_order" | "vendor_ground" | "stay_property" | "stay_order" | "vendor_property" | "store" | "store_product" | "store_order" | "vendor_store_order" | "gig" | "gig_order" | "vendor_gig_order" | "freelance" | "freelance_payments" | "salon" | "salon_order" | "vendor_salon" | "clinic" | "clinic_order" | "vendor_clinic";
                                     id: string;
                                 };
                                 read: boolean;
@@ -10267,7 +10267,7 @@ export interface paths {
                                 amount: number;
                                 /** Format: date-time */
                                 at: string;
-                                module: "pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "gigs" | "delivery" | "ledger";
+                                module: "pod" | "events" | "coaching" | "stays" | "turf" | "salon" | "clinic" | "shop" | "gigs" | "delivery" | "ledger";
                                 /** @description Set on order lines */
                                 order: {
                                     /** @description MongoDB ObjectId as hex */
@@ -10521,7 +10521,7 @@ export interface paths {
                     /** @description MongoDB ObjectId as hex */
                     orderId?: string;
                     /** @description ecommerce is local shops; gigs is freelancers */
-                    module?: "pod" | "events" | "coaching" | "stays" | "turf" | "ecommerce" | "gigs";
+                    module?: "pod" | "events" | "coaching" | "stays" | "turf" | "ecommerce" | "gigs" | "salon" | "clinic";
                 };
                 header?: never;
                 path?: never;
@@ -10550,9 +10550,9 @@ export interface paths {
                                 /** @description supply: what was bought. fee: Ruxstar's platform fee. */
                                 role: "supply" | "fee";
                                 /** @description ecommerce is local shops; gigs is freelancers */
-                                module: "pod" | "events" | "coaching" | "stays" | "turf" | "ecommerce" | "gigs";
+                                module: "pod" | "events" | "coaching" | "stays" | "turf" | "ecommerce" | "gigs" | "salon" | "clinic";
                                 order: {
-                                    type: "pod_order" | "event_order" | "coaching_order" | "turf_booking" | "stay_reservation" | "shop_order" | "gig_order";
+                                    type: "pod_order" | "event_order" | "coaching_order" | "turf_booking" | "stay_reservation" | "shop_order" | "gig_order" | "salon_booking" | "clinic_booking";
                                     /** @description MongoDB ObjectId as hex */
                                     id: string;
                                     orderNo: number;
@@ -10799,9 +10799,9 @@ export interface paths {
                                 /** @description supply: what was bought. fee: Ruxstar's platform fee. */
                                 role: "supply" | "fee";
                                 /** @description ecommerce is local shops; gigs is freelancers */
-                                module: "pod" | "events" | "coaching" | "stays" | "turf" | "ecommerce" | "gigs";
+                                module: "pod" | "events" | "coaching" | "stays" | "turf" | "ecommerce" | "gigs" | "salon" | "clinic";
                                 order: {
-                                    type: "pod_order" | "event_order" | "coaching_order" | "turf_booking" | "stay_reservation" | "shop_order" | "gig_order";
+                                    type: "pod_order" | "event_order" | "coaching_order" | "turf_booking" | "stay_reservation" | "shop_order" | "gig_order" | "salon_booking" | "clinic_booking";
                                     /** @description MongoDB ObjectId as hex */
                                     id: string;
                                     orderNo: number;
@@ -12692,7 +12692,7 @@ export interface paths {
                                     id: string;
                                     name: string;
                                 }[];
-                                modules: ("pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "gigs" | "delivery" | "ledger")[];
+                                modules: ("pod" | "events" | "coaching" | "stays" | "turf" | "salon" | "clinic" | "shop" | "gigs" | "delivery" | "ledger")[];
                                 /** @description `percent` takes `value` percent off the items, up to `cap`; `flat` takes `value` paise off */
                                 kind: "percent" | "flat";
                                 value: number;
@@ -12779,7 +12779,7 @@ export interface paths {
                         firstOrderOnly?: boolean;
                         /** @description Show it in the offers at checkout (the default) */
                         listed?: boolean;
-                        /** @description Your print shops, events, coaching, turf, stays, local shop and freelancer businesses it works at */
+                        /** @description Your print shops, events, coaching, turf, stays, local shop, freelancer, salon and clinic businesses it works at */
                         businessIds: string[];
                     };
                 };
@@ -12809,7 +12809,7 @@ export interface paths {
                                     id: string;
                                     name: string;
                                 }[];
-                                modules: ("pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "gigs" | "delivery" | "ledger")[];
+                                modules: ("pod" | "events" | "coaching" | "stays" | "turf" | "salon" | "clinic" | "shop" | "gigs" | "delivery" | "ledger")[];
                                 /** @description `percent` takes `value` percent off the items, up to `cap`; `flat` takes `value` paise off */
                                 kind: "percent" | "flat";
                                 value: number;
@@ -12910,7 +12910,7 @@ export interface paths {
                         /** @description Show it in the offers at checkout (the default) */
                         listed?: boolean;
                         active?: boolean;
-                        /** @description Your print shops, events, coaching, turf, stays, local shop and freelancer businesses it works at */
+                        /** @description Your print shops, events, coaching, turf, stays, local shop, freelancer, salon and clinic businesses it works at */
                         businessIds?: string[];
                     };
                 };
@@ -12940,7 +12940,7 @@ export interface paths {
                                     id: string;
                                     name: string;
                                 }[];
-                                modules: ("pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "gigs" | "delivery" | "ledger")[];
+                                modules: ("pod" | "events" | "coaching" | "stays" | "turf" | "salon" | "clinic" | "shop" | "gigs" | "delivery" | "ledger")[];
                                 /** @description `percent` takes `value` percent off the items, up to `cap`; `flat` takes `value` paise off */
                                 kind: "percent" | "flat";
                                 value: number;
@@ -13037,7 +13037,7 @@ export interface paths {
                                     };
                                     /** @description `invited` hasn't accepted yet; `waiting` accepted but isn't verified, so only what doesn't need verification (scanning tickets) works yet */
                                     status: "invited" | "waiting" | "active";
-                                    permissions: ("orders.view" | "orders.move" | "orders.reject" | "orders.refund" | "earnings.view" | "shop.open" | "shop.catalog" | "shop.details" | "coupons.manage" | "posts.create" | "reviews.reply" | "orders.deliver" | "tickets.scan" | "tickets.guests" | "classes.view" | "classes.attendance" | "classes.message" | "classes.materials" | "classes.reschedule" | "turf.bookings" | "turf.block" | "turf.cancel" | "turf.prices" | "turf.arrivals" | "stays.reservations" | "stays.movein" | "stays.beds" | "stays.cancel" | "stays.listing" | "store.orders" | "store.move" | "store.cancel" | "store.returns" | "store.products" | "store.stock")[];
+                                    permissions: ("orders.view" | "orders.move" | "orders.reject" | "orders.refund" | "earnings.view" | "shop.open" | "shop.catalog" | "shop.details" | "coupons.manage" | "posts.create" | "reviews.reply" | "orders.deliver" | "tickets.scan" | "tickets.guests" | "classes.view" | "classes.attendance" | "classes.message" | "classes.materials" | "classes.reschedule" | "turf.bookings" | "turf.block" | "turf.cancel" | "turf.prices" | "turf.arrivals" | "stays.reservations" | "stays.movein" | "stays.beds" | "stays.cancel" | "stays.listing" | "store.orders" | "store.move" | "store.cancel" | "store.returns" | "store.products" | "store.stock" | "salon.bookings" | "salon.block" | "salon.cancel" | "salon.arrivals" | "clinic.bookings" | "clinic.block" | "clinic.cancel" | "clinic.arrivals")[];
                                     pay: {
                                         /** @description In paise, at least ₹1 */
                                         amount: number;
@@ -13054,11 +13054,11 @@ export interface paths {
                                 }[];
                                 permissions: {
                                     /** @description What the owner lets this person do at the business. Each kind of business offers its own; GET its team lists them */
-                                    key: "orders.view" | "orders.move" | "orders.reject" | "orders.refund" | "earnings.view" | "shop.open" | "shop.catalog" | "shop.details" | "coupons.manage" | "posts.create" | "reviews.reply" | "orders.deliver" | "tickets.scan" | "tickets.guests" | "classes.view" | "classes.attendance" | "classes.message" | "classes.materials" | "classes.reschedule" | "turf.bookings" | "turf.block" | "turf.cancel" | "turf.prices" | "turf.arrivals" | "stays.reservations" | "stays.movein" | "stays.beds" | "stays.cancel" | "stays.listing" | "store.orders" | "store.move" | "store.cancel" | "store.returns" | "store.products" | "store.stock";
+                                    key: "orders.view" | "orders.move" | "orders.reject" | "orders.refund" | "earnings.view" | "shop.open" | "shop.catalog" | "shop.details" | "coupons.manage" | "posts.create" | "reviews.reply" | "orders.deliver" | "tickets.scan" | "tickets.guests" | "classes.view" | "classes.attendance" | "classes.message" | "classes.materials" | "classes.reschedule" | "turf.bookings" | "turf.block" | "turf.cancel" | "turf.prices" | "turf.arrivals" | "stays.reservations" | "stays.movein" | "stays.beds" | "stays.cancel" | "stays.listing" | "store.orders" | "store.move" | "store.cancel" | "store.returns" | "store.products" | "store.stock" | "salon.bookings" | "salon.block" | "salon.cancel" | "salon.arrivals" | "clinic.bookings" | "clinic.block" | "clinic.cancel" | "clinic.arrivals";
                                     label: string;
                                     hint: string | null;
                                     /** @description Given with this one, since it can't work without it */
-                                    needs: ("orders.view" | "orders.move" | "orders.reject" | "orders.refund" | "earnings.view" | "shop.open" | "shop.catalog" | "shop.details" | "coupons.manage" | "posts.create" | "reviews.reply" | "orders.deliver" | "tickets.scan" | "tickets.guests" | "classes.view" | "classes.attendance" | "classes.message" | "classes.materials" | "classes.reschedule" | "turf.bookings" | "turf.block" | "turf.cancel" | "turf.prices" | "turf.arrivals" | "stays.reservations" | "stays.movein" | "stays.beds" | "stays.cancel" | "stays.listing" | "store.orders" | "store.move" | "store.cancel" | "store.returns" | "store.products" | "store.stock") | null;
+                                    needs: ("orders.view" | "orders.move" | "orders.reject" | "orders.refund" | "earnings.view" | "shop.open" | "shop.catalog" | "shop.details" | "coupons.manage" | "posts.create" | "reviews.reply" | "orders.deliver" | "tickets.scan" | "tickets.guests" | "classes.view" | "classes.attendance" | "classes.message" | "classes.materials" | "classes.reschedule" | "turf.bookings" | "turf.block" | "turf.cancel" | "turf.prices" | "turf.arrivals" | "stays.reservations" | "stays.movein" | "stays.beds" | "stays.cancel" | "stays.listing" | "store.orders" | "store.move" | "store.cancel" | "store.returns" | "store.products" | "store.stock" | "salon.bookings" | "salon.block" | "salon.cancel" | "salon.arrivals" | "clinic.bookings" | "clinic.block" | "clinic.cancel" | "clinic.arrivals") | null;
                                     /** @description Works only once the person's identity is verified. Scanning tickets doesn't need it */
                                     verify: boolean;
                                 }[];
@@ -13111,7 +13111,7 @@ export interface paths {
                     "application/json": {
                         /** @description Their Ruxstar username, without the @ */
                         username: string;
-                        permissions: ("orders.view" | "orders.move" | "orders.reject" | "orders.refund" | "earnings.view" | "shop.open" | "shop.catalog" | "shop.details" | "coupons.manage" | "posts.create" | "reviews.reply" | "orders.deliver" | "tickets.scan" | "tickets.guests" | "classes.view" | "classes.attendance" | "classes.message" | "classes.materials" | "classes.reschedule" | "turf.bookings" | "turf.block" | "turf.cancel" | "turf.prices" | "turf.arrivals" | "stays.reservations" | "stays.movein" | "stays.beds" | "stays.cancel" | "stays.listing" | "store.orders" | "store.move" | "store.cancel" | "store.returns" | "store.products" | "store.stock")[];
+                        permissions: ("orders.view" | "orders.move" | "orders.reject" | "orders.refund" | "earnings.view" | "shop.open" | "shop.catalog" | "shop.details" | "coupons.manage" | "posts.create" | "reviews.reply" | "orders.deliver" | "tickets.scan" | "tickets.guests" | "classes.view" | "classes.attendance" | "classes.message" | "classes.materials" | "classes.reschedule" | "turf.bookings" | "turf.block" | "turf.cancel" | "turf.prices" | "turf.arrivals" | "stays.reservations" | "stays.movein" | "stays.beds" | "stays.cancel" | "stays.listing" | "store.orders" | "store.move" | "store.cancel" | "store.returns" | "store.products" | "store.stock" | "salon.bookings" | "salon.block" | "salon.cancel" | "salon.arrivals" | "clinic.bookings" | "clinic.block" | "clinic.cancel" | "clinic.arrivals")[];
                         pay?: {
                             /** @description In paise, at least ₹1 */
                             amount: number;
@@ -13143,7 +13143,7 @@ export interface paths {
                                 };
                                 /** @description `invited` hasn't accepted yet; `waiting` accepted but isn't verified, so only what doesn't need verification (scanning tickets) works yet */
                                 status: "invited" | "waiting" | "active";
-                                permissions: ("orders.view" | "orders.move" | "orders.reject" | "orders.refund" | "earnings.view" | "shop.open" | "shop.catalog" | "shop.details" | "coupons.manage" | "posts.create" | "reviews.reply" | "orders.deliver" | "tickets.scan" | "tickets.guests" | "classes.view" | "classes.attendance" | "classes.message" | "classes.materials" | "classes.reschedule" | "turf.bookings" | "turf.block" | "turf.cancel" | "turf.prices" | "turf.arrivals" | "stays.reservations" | "stays.movein" | "stays.beds" | "stays.cancel" | "stays.listing" | "store.orders" | "store.move" | "store.cancel" | "store.returns" | "store.products" | "store.stock")[];
+                                permissions: ("orders.view" | "orders.move" | "orders.reject" | "orders.refund" | "earnings.view" | "shop.open" | "shop.catalog" | "shop.details" | "coupons.manage" | "posts.create" | "reviews.reply" | "orders.deliver" | "tickets.scan" | "tickets.guests" | "classes.view" | "classes.attendance" | "classes.message" | "classes.materials" | "classes.reschedule" | "turf.bookings" | "turf.block" | "turf.cancel" | "turf.prices" | "turf.arrivals" | "stays.reservations" | "stays.movein" | "stays.beds" | "stays.cancel" | "stays.listing" | "store.orders" | "store.move" | "store.cancel" | "store.returns" | "store.products" | "store.stock" | "salon.bookings" | "salon.block" | "salon.cancel" | "salon.arrivals" | "clinic.bookings" | "clinic.block" | "clinic.cancel" | "clinic.arrivals")[];
                                 pay: {
                                     /** @description In paise, at least ₹1 */
                                     amount: number;
@@ -13276,7 +13276,7 @@ export interface paths {
             requestBody: {
                 content: {
                     "application/json": {
-                        permissions?: ("orders.view" | "orders.move" | "orders.reject" | "orders.refund" | "earnings.view" | "shop.open" | "shop.catalog" | "shop.details" | "coupons.manage" | "posts.create" | "reviews.reply" | "orders.deliver" | "tickets.scan" | "tickets.guests" | "classes.view" | "classes.attendance" | "classes.message" | "classes.materials" | "classes.reschedule" | "turf.bookings" | "turf.block" | "turf.cancel" | "turf.prices" | "turf.arrivals" | "stays.reservations" | "stays.movein" | "stays.beds" | "stays.cancel" | "stays.listing" | "store.orders" | "store.move" | "store.cancel" | "store.returns" | "store.products" | "store.stock")[];
+                        permissions?: ("orders.view" | "orders.move" | "orders.reject" | "orders.refund" | "earnings.view" | "shop.open" | "shop.catalog" | "shop.details" | "coupons.manage" | "posts.create" | "reviews.reply" | "orders.deliver" | "tickets.scan" | "tickets.guests" | "classes.view" | "classes.attendance" | "classes.message" | "classes.materials" | "classes.reschedule" | "turf.bookings" | "turf.block" | "turf.cancel" | "turf.prices" | "turf.arrivals" | "stays.reservations" | "stays.movein" | "stays.beds" | "stays.cancel" | "stays.listing" | "store.orders" | "store.move" | "store.cancel" | "store.returns" | "store.products" | "store.stock" | "salon.bookings" | "salon.block" | "salon.cancel" | "salon.arrivals" | "clinic.bookings" | "clinic.block" | "clinic.cancel" | "clinic.arrivals")[];
                         /** @description Only while they're invited: the offer can't change once they accept */
                         pay?: {
                             /** @description In paise, at least ₹1 */
@@ -13309,7 +13309,7 @@ export interface paths {
                                 };
                                 /** @description `invited` hasn't accepted yet; `waiting` accepted but isn't verified, so only what doesn't need verification (scanning tickets) works yet */
                                 status: "invited" | "waiting" | "active";
-                                permissions: ("orders.view" | "orders.move" | "orders.reject" | "orders.refund" | "earnings.view" | "shop.open" | "shop.catalog" | "shop.details" | "coupons.manage" | "posts.create" | "reviews.reply" | "orders.deliver" | "tickets.scan" | "tickets.guests" | "classes.view" | "classes.attendance" | "classes.message" | "classes.materials" | "classes.reschedule" | "turf.bookings" | "turf.block" | "turf.cancel" | "turf.prices" | "turf.arrivals" | "stays.reservations" | "stays.movein" | "stays.beds" | "stays.cancel" | "stays.listing" | "store.orders" | "store.move" | "store.cancel" | "store.returns" | "store.products" | "store.stock")[];
+                                permissions: ("orders.view" | "orders.move" | "orders.reject" | "orders.refund" | "earnings.view" | "shop.open" | "shop.catalog" | "shop.details" | "coupons.manage" | "posts.create" | "reviews.reply" | "orders.deliver" | "tickets.scan" | "tickets.guests" | "classes.view" | "classes.attendance" | "classes.message" | "classes.materials" | "classes.reschedule" | "turf.bookings" | "turf.block" | "turf.cancel" | "turf.prices" | "turf.arrivals" | "stays.reservations" | "stays.movein" | "stays.beds" | "stays.cancel" | "stays.listing" | "store.orders" | "store.move" | "store.cancel" | "store.returns" | "store.products" | "store.stock" | "salon.bookings" | "salon.block" | "salon.cancel" | "salon.arrivals" | "clinic.bookings" | "clinic.block" | "clinic.cancel" | "clinic.arrivals")[];
                                 pay: {
                                     /** @description In paise, at least ₹1 */
                                     amount: number;
@@ -22010,6 +22010,5154 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/vendor/salon/businesses/{id}/places": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** A business's salons, oldest first, with their services and stylists */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                module: "salon" | "clinic";
+                                name: string;
+                                business: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                city: string;
+                                address: string;
+                                /** @description The first photo */
+                                photo: {
+                                    id: string;
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                } | null;
+                                /** @description Of its bookable services */
+                                categories: {
+                                    key: string;
+                                    name: string;
+                                }[];
+                                amenities: ("parking" | "wheelchair" | "air_conditioning" | "wifi" | "waiting_area" | "washrooms" | "drinking_water" | "cards_upi" | "pharmacy" | "lab" | "home_visits" | "emergency")[];
+                                audience: ("women" | "men" | "unisex") | null;
+                                /** @description The lowest price of a bookable service */
+                                priceFrom: number | null;
+                                /** @description Bookable services */
+                                services: number;
+                                /** @description Bookable stylists or doctors */
+                                staff: number;
+                                description: string | null;
+                                venue: {
+                                    address: string;
+                                    city: string;
+                                    pincode: string | null;
+                                    point: {
+                                        lat: number;
+                                        lng: number;
+                                    } | null;
+                                };
+                                photos: {
+                                    id: string;
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                }[];
+                                hours: {
+                                    /** @description 0 Sunday, 1 Monday … 6 Saturday */
+                                    day: number;
+                                    /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                    open: string;
+                                    /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                    close: string;
+                                }[];
+                                bufferMinutes: number;
+                                registration: string | null;
+                                /** @description Bookable and paused services, in the place's order */
+                                serviceList: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    description: string | null;
+                                    category: {
+                                        key: string;
+                                        name: string;
+                                    };
+                                    minutes: number;
+                                    /** @description Amount in paise */
+                                    price: number;
+                                    /** @description Who can do it; empty for everyone */
+                                    staffIds: string[];
+                                    /** @description paused: shown but not bookable */
+                                    status: "live" | "paused";
+                                }[];
+                                /** @description Bookable and paused staff, in the place's order */
+                                staffList: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    title: string | null;
+                                    about: string | null;
+                                    /** @description When they work; only the part inside the place's hours can be booked */
+                                    hours: {
+                                        /** @description 0 Sunday, 1 Monday … 6 Saturday */
+                                        day: number;
+                                        /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                        open: string;
+                                        /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                        close: string;
+                                    }[];
+                                    /** @description paused: shown but not bookable */
+                                    status: "live" | "paused";
+                                }[];
+                                refunds: {
+                                    fullHours: number;
+                                    halfHours: number;
+                                    halfPercent: number;
+                                };
+                                /** @description The refund rule in one sentence, for above the Pay button */
+                                refundRule: string;
+                                /** @description Amount in paise */
+                                platformFee: number;
+                                status: "draft" | "live" | "removed";
+                                canBook: boolean;
+                                whyNot: string | null;
+                                /** @description Live reviews */
+                                rating?: {
+                                    /** @description To one decimal; null until there are 3 reviews */
+                                    average: number | null;
+                                    count: number;
+                                };
+                                publishedAt: string | null;
+                                removal: {
+                                    reason: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
+                                /** @description What it needs before it can be published */
+                                missing: string[];
+                                /** @description Paid appointments still to come */
+                                upcoming: number;
+                            }[];
+                            meta: {
+                                requestId: string;
+                                nextCursor: string | null;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        /**
+         * Make a salon as a draft
+         * @description Add photos, stylists and services next, then publish it. Refund hours default to Ruxstar's and must be within GET /v1/salon/rules' limits.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        name: string;
+                        description?: string | null;
+                        venue: {
+                            address: string;
+                            city: string;
+                            pincode?: string | null;
+                            point?: {
+                                lat: number;
+                                lng: number;
+                            } | null;
+                        };
+                        amenities?: ("parking" | "wheelchair" | "air_conditioning" | "wifi" | "waiting_area" | "washrooms" | "drinking_water" | "cards_upi" | "pharmacy" | "lab" | "home_visits" | "emergency")[];
+                        /** @description One entry per open weekday; leave a day out to close it */
+                        hours: {
+                            /** @description 0 Sunday, 1 Monday … 6 Saturday */
+                            day: number;
+                            /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                            open: string;
+                            /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                            close: string;
+                        }[];
+                        /** @description Kept free after each appointment. Up to the rules' `maxBufferMinutes` */
+                        bufferMinutes?: number;
+                        /** @description When customers get money back for cancelling */
+                        refunds?: {
+                            /** @description Full refund this many hours or more before the appointment. Within GET /rules' limits */
+                            fullHours: number;
+                            /** @description The partial refund (the rules' `halfPercent`) from this many hours until `fullHours`. At most `fullHours`; equal means none */
+                            halfHours: number;
+                        };
+                        audience?: ("women" | "men" | "unisex") | null;
+                        registration?: string | null;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                module: "salon" | "clinic";
+                                name: string;
+                                business: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                city: string;
+                                address: string;
+                                /** @description The first photo */
+                                photo: {
+                                    id: string;
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                } | null;
+                                /** @description Of its bookable services */
+                                categories: {
+                                    key: string;
+                                    name: string;
+                                }[];
+                                amenities: ("parking" | "wheelchair" | "air_conditioning" | "wifi" | "waiting_area" | "washrooms" | "drinking_water" | "cards_upi" | "pharmacy" | "lab" | "home_visits" | "emergency")[];
+                                audience: ("women" | "men" | "unisex") | null;
+                                /** @description The lowest price of a bookable service */
+                                priceFrom: number | null;
+                                /** @description Bookable services */
+                                services: number;
+                                /** @description Bookable stylists or doctors */
+                                staff: number;
+                                description: string | null;
+                                venue: {
+                                    address: string;
+                                    city: string;
+                                    pincode: string | null;
+                                    point: {
+                                        lat: number;
+                                        lng: number;
+                                    } | null;
+                                };
+                                photos: {
+                                    id: string;
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                }[];
+                                hours: {
+                                    /** @description 0 Sunday, 1 Monday … 6 Saturday */
+                                    day: number;
+                                    /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                    open: string;
+                                    /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                    close: string;
+                                }[];
+                                bufferMinutes: number;
+                                registration: string | null;
+                                /** @description Bookable and paused services, in the place's order */
+                                serviceList: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    description: string | null;
+                                    category: {
+                                        key: string;
+                                        name: string;
+                                    };
+                                    minutes: number;
+                                    /** @description Amount in paise */
+                                    price: number;
+                                    /** @description Who can do it; empty for everyone */
+                                    staffIds: string[];
+                                    /** @description paused: shown but not bookable */
+                                    status: "live" | "paused";
+                                }[];
+                                /** @description Bookable and paused staff, in the place's order */
+                                staffList: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    title: string | null;
+                                    about: string | null;
+                                    /** @description When they work; only the part inside the place's hours can be booked */
+                                    hours: {
+                                        /** @description 0 Sunday, 1 Monday … 6 Saturday */
+                                        day: number;
+                                        /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                        open: string;
+                                        /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                        close: string;
+                                    }[];
+                                    /** @description paused: shown but not bookable */
+                                    status: "live" | "paused";
+                                }[];
+                                refunds: {
+                                    fullHours: number;
+                                    halfHours: number;
+                                    halfPercent: number;
+                                };
+                                /** @description The refund rule in one sentence, for above the Pay button */
+                                refundRule: string;
+                                /** @description Amount in paise */
+                                platformFee: number;
+                                status: "draft" | "live" | "removed";
+                                canBook: boolean;
+                                whyNot: string | null;
+                                /** @description Live reviews */
+                                rating?: {
+                                    /** @description To one decimal; null until there are 3 reviews */
+                                    average: number | null;
+                                    count: number;
+                                };
+                                publishedAt: string | null;
+                                removal: {
+                                    reason: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
+                                /** @description What it needs before it can be published */
+                                missing: string[];
+                                /** @description Paid appointments still to come */
+                                upcoming: number;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/vendor/salon/places/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** One of your salons, with what it needs to publish */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                module: "salon" | "clinic";
+                                name: string;
+                                business: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                city: string;
+                                address: string;
+                                /** @description The first photo */
+                                photo: {
+                                    id: string;
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                } | null;
+                                /** @description Of its bookable services */
+                                categories: {
+                                    key: string;
+                                    name: string;
+                                }[];
+                                amenities: ("parking" | "wheelchair" | "air_conditioning" | "wifi" | "waiting_area" | "washrooms" | "drinking_water" | "cards_upi" | "pharmacy" | "lab" | "home_visits" | "emergency")[];
+                                audience: ("women" | "men" | "unisex") | null;
+                                /** @description The lowest price of a bookable service */
+                                priceFrom: number | null;
+                                /** @description Bookable services */
+                                services: number;
+                                /** @description Bookable stylists or doctors */
+                                staff: number;
+                                description: string | null;
+                                venue: {
+                                    address: string;
+                                    city: string;
+                                    pincode: string | null;
+                                    point: {
+                                        lat: number;
+                                        lng: number;
+                                    } | null;
+                                };
+                                photos: {
+                                    id: string;
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                }[];
+                                hours: {
+                                    /** @description 0 Sunday, 1 Monday … 6 Saturday */
+                                    day: number;
+                                    /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                    open: string;
+                                    /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                    close: string;
+                                }[];
+                                bufferMinutes: number;
+                                registration: string | null;
+                                /** @description Bookable and paused services, in the place's order */
+                                serviceList: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    description: string | null;
+                                    category: {
+                                        key: string;
+                                        name: string;
+                                    };
+                                    minutes: number;
+                                    /** @description Amount in paise */
+                                    price: number;
+                                    /** @description Who can do it; empty for everyone */
+                                    staffIds: string[];
+                                    /** @description paused: shown but not bookable */
+                                    status: "live" | "paused";
+                                }[];
+                                /** @description Bookable and paused staff, in the place's order */
+                                staffList: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    title: string | null;
+                                    about: string | null;
+                                    /** @description When they work; only the part inside the place's hours can be booked */
+                                    hours: {
+                                        /** @description 0 Sunday, 1 Monday … 6 Saturday */
+                                        day: number;
+                                        /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                        open: string;
+                                        /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                        close: string;
+                                    }[];
+                                    /** @description paused: shown but not bookable */
+                                    status: "live" | "paused";
+                                }[];
+                                refunds: {
+                                    fullHours: number;
+                                    halfHours: number;
+                                    halfPercent: number;
+                                };
+                                /** @description The refund rule in one sentence, for above the Pay button */
+                                refundRule: string;
+                                /** @description Amount in paise */
+                                platformFee: number;
+                                status: "draft" | "live" | "removed";
+                                canBook: boolean;
+                                whyNot: string | null;
+                                /** @description Live reviews */
+                                rating?: {
+                                    /** @description To one decimal; null until there are 3 reviews */
+                                    average: number | null;
+                                    count: number;
+                                };
+                                publishedAt: string | null;
+                                removal: {
+                                    reason: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
+                                /** @description What it needs before it can be published */
+                                missing: string[];
+                                /** @description Paid appointments still to come */
+                                upcoming: number;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        /**
+         * Delete a draft salon, with its services, stylists and photos
+         * @description Published salons stay; pause their services instead.
+         */
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @enum {boolean} */
+                                done: true;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        options?: never;
+        head?: never;
+        /**
+         * Change a salon's details, hours, buffer or refund hours
+         * @description New refund hours apply to appointments booked from now. New hours must keep every appointment still to come.
+         */
+        patch: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        name?: string;
+                        description?: string | null;
+                        venue?: {
+                            address: string;
+                            city: string;
+                            pincode?: string | null;
+                            point?: {
+                                lat: number;
+                                lng: number;
+                            } | null;
+                        };
+                        amenities?: ("parking" | "wheelchair" | "air_conditioning" | "wifi" | "waiting_area" | "washrooms" | "drinking_water" | "cards_upi" | "pharmacy" | "lab" | "home_visits" | "emergency")[];
+                        /** @description One entry per open weekday; leave a day out to close it */
+                        hours?: {
+                            /** @description 0 Sunday, 1 Monday … 6 Saturday */
+                            day: number;
+                            /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                            open: string;
+                            /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                            close: string;
+                        }[];
+                        /** @description Kept free after each appointment. Up to the rules' `maxBufferMinutes` */
+                        bufferMinutes?: number;
+                        /** @description When customers get money back for cancelling */
+                        refunds?: {
+                            /** @description Full refund this many hours or more before the appointment. Within GET /rules' limits */
+                            fullHours: number;
+                            /** @description The partial refund (the rules' `halfPercent`) from this many hours until `fullHours`. At most `fullHours`; equal means none */
+                            halfHours: number;
+                        };
+                        audience?: ("women" | "men" | "unisex") | null;
+                        registration?: string | null;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                module: "salon" | "clinic";
+                                name: string;
+                                business: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                city: string;
+                                address: string;
+                                /** @description The first photo */
+                                photo: {
+                                    id: string;
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                } | null;
+                                /** @description Of its bookable services */
+                                categories: {
+                                    key: string;
+                                    name: string;
+                                }[];
+                                amenities: ("parking" | "wheelchair" | "air_conditioning" | "wifi" | "waiting_area" | "washrooms" | "drinking_water" | "cards_upi" | "pharmacy" | "lab" | "home_visits" | "emergency")[];
+                                audience: ("women" | "men" | "unisex") | null;
+                                /** @description The lowest price of a bookable service */
+                                priceFrom: number | null;
+                                /** @description Bookable services */
+                                services: number;
+                                /** @description Bookable stylists or doctors */
+                                staff: number;
+                                description: string | null;
+                                venue: {
+                                    address: string;
+                                    city: string;
+                                    pincode: string | null;
+                                    point: {
+                                        lat: number;
+                                        lng: number;
+                                    } | null;
+                                };
+                                photos: {
+                                    id: string;
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                }[];
+                                hours: {
+                                    /** @description 0 Sunday, 1 Monday … 6 Saturday */
+                                    day: number;
+                                    /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                    open: string;
+                                    /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                    close: string;
+                                }[];
+                                bufferMinutes: number;
+                                registration: string | null;
+                                /** @description Bookable and paused services, in the place's order */
+                                serviceList: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    description: string | null;
+                                    category: {
+                                        key: string;
+                                        name: string;
+                                    };
+                                    minutes: number;
+                                    /** @description Amount in paise */
+                                    price: number;
+                                    /** @description Who can do it; empty for everyone */
+                                    staffIds: string[];
+                                    /** @description paused: shown but not bookable */
+                                    status: "live" | "paused";
+                                }[];
+                                /** @description Bookable and paused staff, in the place's order */
+                                staffList: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    title: string | null;
+                                    about: string | null;
+                                    /** @description When they work; only the part inside the place's hours can be booked */
+                                    hours: {
+                                        /** @description 0 Sunday, 1 Monday … 6 Saturday */
+                                        day: number;
+                                        /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                        open: string;
+                                        /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                        close: string;
+                                    }[];
+                                    /** @description paused: shown but not bookable */
+                                    status: "live" | "paused";
+                                }[];
+                                refunds: {
+                                    fullHours: number;
+                                    halfHours: number;
+                                    halfPercent: number;
+                                };
+                                /** @description The refund rule in one sentence, for above the Pay button */
+                                refundRule: string;
+                                /** @description Amount in paise */
+                                platformFee: number;
+                                status: "draft" | "live" | "removed";
+                                canBook: boolean;
+                                whyNot: string | null;
+                                /** @description Live reviews */
+                                rating?: {
+                                    /** @description To one decimal; null until there are 3 reviews */
+                                    average: number | null;
+                                    count: number;
+                                };
+                                publishedAt: string | null;
+                                removal: {
+                                    reason: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
+                                /** @description What it needs before it can be published */
+                                missing: string[];
+                                /** @description Paid appointments still to come */
+                                upcoming: number;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        trace?: never;
+    };
+    "/v1/vendor/salon/places/{id}/photos": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Add a photo to the salon
+         * @description Send the image itself with Content-Type image/jpeg, image/png or image/webp, up to 8 MB. Up to 8; the first is the cover.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                module: "salon" | "clinic";
+                                name: string;
+                                business: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                city: string;
+                                address: string;
+                                /** @description The first photo */
+                                photo: {
+                                    id: string;
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                } | null;
+                                /** @description Of its bookable services */
+                                categories: {
+                                    key: string;
+                                    name: string;
+                                }[];
+                                amenities: ("parking" | "wheelchair" | "air_conditioning" | "wifi" | "waiting_area" | "washrooms" | "drinking_water" | "cards_upi" | "pharmacy" | "lab" | "home_visits" | "emergency")[];
+                                audience: ("women" | "men" | "unisex") | null;
+                                /** @description The lowest price of a bookable service */
+                                priceFrom: number | null;
+                                /** @description Bookable services */
+                                services: number;
+                                /** @description Bookable stylists or doctors */
+                                staff: number;
+                                description: string | null;
+                                venue: {
+                                    address: string;
+                                    city: string;
+                                    pincode: string | null;
+                                    point: {
+                                        lat: number;
+                                        lng: number;
+                                    } | null;
+                                };
+                                photos: {
+                                    id: string;
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                }[];
+                                hours: {
+                                    /** @description 0 Sunday, 1 Monday … 6 Saturday */
+                                    day: number;
+                                    /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                    open: string;
+                                    /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                    close: string;
+                                }[];
+                                bufferMinutes: number;
+                                registration: string | null;
+                                /** @description Bookable and paused services, in the place's order */
+                                serviceList: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    description: string | null;
+                                    category: {
+                                        key: string;
+                                        name: string;
+                                    };
+                                    minutes: number;
+                                    /** @description Amount in paise */
+                                    price: number;
+                                    /** @description Who can do it; empty for everyone */
+                                    staffIds: string[];
+                                    /** @description paused: shown but not bookable */
+                                    status: "live" | "paused";
+                                }[];
+                                /** @description Bookable and paused staff, in the place's order */
+                                staffList: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    title: string | null;
+                                    about: string | null;
+                                    /** @description When they work; only the part inside the place's hours can be booked */
+                                    hours: {
+                                        /** @description 0 Sunday, 1 Monday … 6 Saturday */
+                                        day: number;
+                                        /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                        open: string;
+                                        /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                        close: string;
+                                    }[];
+                                    /** @description paused: shown but not bookable */
+                                    status: "live" | "paused";
+                                }[];
+                                refunds: {
+                                    fullHours: number;
+                                    halfHours: number;
+                                    halfPercent: number;
+                                };
+                                /** @description The refund rule in one sentence, for above the Pay button */
+                                refundRule: string;
+                                /** @description Amount in paise */
+                                platformFee: number;
+                                status: "draft" | "live" | "removed";
+                                canBook: boolean;
+                                whyNot: string | null;
+                                /** @description Live reviews */
+                                rating?: {
+                                    /** @description To one decimal; null until there are 3 reviews */
+                                    average: number | null;
+                                    count: number;
+                                };
+                                publishedAt: string | null;
+                                removal: {
+                                    reason: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
+                                /** @description What it needs before it can be published */
+                                missing: string[];
+                                /** @description Paid appointments still to come */
+                                upcoming: number;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/vendor/salon/places/{id}/photos/{photoId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Remove a photo from the salon
+         * @description A published salon keeps at least one.
+         */
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                    photoId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                module: "salon" | "clinic";
+                                name: string;
+                                business: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                city: string;
+                                address: string;
+                                /** @description The first photo */
+                                photo: {
+                                    id: string;
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                } | null;
+                                /** @description Of its bookable services */
+                                categories: {
+                                    key: string;
+                                    name: string;
+                                }[];
+                                amenities: ("parking" | "wheelchair" | "air_conditioning" | "wifi" | "waiting_area" | "washrooms" | "drinking_water" | "cards_upi" | "pharmacy" | "lab" | "home_visits" | "emergency")[];
+                                audience: ("women" | "men" | "unisex") | null;
+                                /** @description The lowest price of a bookable service */
+                                priceFrom: number | null;
+                                /** @description Bookable services */
+                                services: number;
+                                /** @description Bookable stylists or doctors */
+                                staff: number;
+                                description: string | null;
+                                venue: {
+                                    address: string;
+                                    city: string;
+                                    pincode: string | null;
+                                    point: {
+                                        lat: number;
+                                        lng: number;
+                                    } | null;
+                                };
+                                photos: {
+                                    id: string;
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                }[];
+                                hours: {
+                                    /** @description 0 Sunday, 1 Monday … 6 Saturday */
+                                    day: number;
+                                    /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                    open: string;
+                                    /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                    close: string;
+                                }[];
+                                bufferMinutes: number;
+                                registration: string | null;
+                                /** @description Bookable and paused services, in the place's order */
+                                serviceList: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    description: string | null;
+                                    category: {
+                                        key: string;
+                                        name: string;
+                                    };
+                                    minutes: number;
+                                    /** @description Amount in paise */
+                                    price: number;
+                                    /** @description Who can do it; empty for everyone */
+                                    staffIds: string[];
+                                    /** @description paused: shown but not bookable */
+                                    status: "live" | "paused";
+                                }[];
+                                /** @description Bookable and paused staff, in the place's order */
+                                staffList: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    title: string | null;
+                                    about: string | null;
+                                    /** @description When they work; only the part inside the place's hours can be booked */
+                                    hours: {
+                                        /** @description 0 Sunday, 1 Monday … 6 Saturday */
+                                        day: number;
+                                        /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                        open: string;
+                                        /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                        close: string;
+                                    }[];
+                                    /** @description paused: shown but not bookable */
+                                    status: "live" | "paused";
+                                }[];
+                                refunds: {
+                                    fullHours: number;
+                                    halfHours: number;
+                                    halfPercent: number;
+                                };
+                                /** @description The refund rule in one sentence, for above the Pay button */
+                                refundRule: string;
+                                /** @description Amount in paise */
+                                platformFee: number;
+                                status: "draft" | "live" | "removed";
+                                canBook: boolean;
+                                whyNot: string | null;
+                                /** @description Live reviews */
+                                rating?: {
+                                    /** @description To one decimal; null until there are 3 reviews */
+                                    average: number | null;
+                                    count: number;
+                                };
+                                publishedAt: string | null;
+                                removal: {
+                                    reason: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
+                                /** @description What it needs before it can be published */
+                                missing: string[];
+                                /** @description Paid appointments still to come */
+                                upcoming: number;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/vendor/salon/places/{id}/publish": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Put a draft salon up for bookings
+         * @description Needs the business published, a photo, opening hours, a stylist with working hours and a service taking bookings. Everything missing comes back at once.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                module: "salon" | "clinic";
+                                name: string;
+                                business: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                city: string;
+                                address: string;
+                                /** @description The first photo */
+                                photo: {
+                                    id: string;
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                } | null;
+                                /** @description Of its bookable services */
+                                categories: {
+                                    key: string;
+                                    name: string;
+                                }[];
+                                amenities: ("parking" | "wheelchair" | "air_conditioning" | "wifi" | "waiting_area" | "washrooms" | "drinking_water" | "cards_upi" | "pharmacy" | "lab" | "home_visits" | "emergency")[];
+                                audience: ("women" | "men" | "unisex") | null;
+                                /** @description The lowest price of a bookable service */
+                                priceFrom: number | null;
+                                /** @description Bookable services */
+                                services: number;
+                                /** @description Bookable stylists or doctors */
+                                staff: number;
+                                description: string | null;
+                                venue: {
+                                    address: string;
+                                    city: string;
+                                    pincode: string | null;
+                                    point: {
+                                        lat: number;
+                                        lng: number;
+                                    } | null;
+                                };
+                                photos: {
+                                    id: string;
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                }[];
+                                hours: {
+                                    /** @description 0 Sunday, 1 Monday … 6 Saturday */
+                                    day: number;
+                                    /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                    open: string;
+                                    /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                    close: string;
+                                }[];
+                                bufferMinutes: number;
+                                registration: string | null;
+                                /** @description Bookable and paused services, in the place's order */
+                                serviceList: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    description: string | null;
+                                    category: {
+                                        key: string;
+                                        name: string;
+                                    };
+                                    minutes: number;
+                                    /** @description Amount in paise */
+                                    price: number;
+                                    /** @description Who can do it; empty for everyone */
+                                    staffIds: string[];
+                                    /** @description paused: shown but not bookable */
+                                    status: "live" | "paused";
+                                }[];
+                                /** @description Bookable and paused staff, in the place's order */
+                                staffList: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    title: string | null;
+                                    about: string | null;
+                                    /** @description When they work; only the part inside the place's hours can be booked */
+                                    hours: {
+                                        /** @description 0 Sunday, 1 Monday … 6 Saturday */
+                                        day: number;
+                                        /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                        open: string;
+                                        /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                        close: string;
+                                    }[];
+                                    /** @description paused: shown but not bookable */
+                                    status: "live" | "paused";
+                                }[];
+                                refunds: {
+                                    fullHours: number;
+                                    halfHours: number;
+                                    halfPercent: number;
+                                };
+                                /** @description The refund rule in one sentence, for above the Pay button */
+                                refundRule: string;
+                                /** @description Amount in paise */
+                                platformFee: number;
+                                status: "draft" | "live" | "removed";
+                                canBook: boolean;
+                                whyNot: string | null;
+                                /** @description Live reviews */
+                                rating?: {
+                                    /** @description To one decimal; null until there are 3 reviews */
+                                    average: number | null;
+                                    count: number;
+                                };
+                                publishedAt: string | null;
+                                removal: {
+                                    reason: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
+                                /** @description What it needs before it can be published */
+                                missing: string[];
+                                /** @description Paid appointments still to come */
+                                upcoming: number;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/vendor/salon/places/{id}/staff": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Add a stylist to the salon
+         * @description A name and working hours customers book against; not a Ruxstar account. Only the part of their hours inside the salon's can be booked.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        name: string;
+                        title?: string | null;
+                        about?: string | null;
+                        /** @description When they work; leave a day out for a day off */
+                        hours: {
+                            /** @description 0 Sunday, 1 Monday … 6 Saturday */
+                            day: number;
+                            /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                            open: string;
+                            /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                            close: string;
+                        }[];
+                        /** @description paused: shown but not bookable */
+                        status?: "live" | "paused";
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                module: "salon" | "clinic";
+                                name: string;
+                                business: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                city: string;
+                                address: string;
+                                /** @description The first photo */
+                                photo: {
+                                    id: string;
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                } | null;
+                                /** @description Of its bookable services */
+                                categories: {
+                                    key: string;
+                                    name: string;
+                                }[];
+                                amenities: ("parking" | "wheelchair" | "air_conditioning" | "wifi" | "waiting_area" | "washrooms" | "drinking_water" | "cards_upi" | "pharmacy" | "lab" | "home_visits" | "emergency")[];
+                                audience: ("women" | "men" | "unisex") | null;
+                                /** @description The lowest price of a bookable service */
+                                priceFrom: number | null;
+                                /** @description Bookable services */
+                                services: number;
+                                /** @description Bookable stylists or doctors */
+                                staff: number;
+                                description: string | null;
+                                venue: {
+                                    address: string;
+                                    city: string;
+                                    pincode: string | null;
+                                    point: {
+                                        lat: number;
+                                        lng: number;
+                                    } | null;
+                                };
+                                photos: {
+                                    id: string;
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                }[];
+                                hours: {
+                                    /** @description 0 Sunday, 1 Monday … 6 Saturday */
+                                    day: number;
+                                    /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                    open: string;
+                                    /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                    close: string;
+                                }[];
+                                bufferMinutes: number;
+                                registration: string | null;
+                                /** @description Bookable and paused services, in the place's order */
+                                serviceList: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    description: string | null;
+                                    category: {
+                                        key: string;
+                                        name: string;
+                                    };
+                                    minutes: number;
+                                    /** @description Amount in paise */
+                                    price: number;
+                                    /** @description Who can do it; empty for everyone */
+                                    staffIds: string[];
+                                    /** @description paused: shown but not bookable */
+                                    status: "live" | "paused";
+                                }[];
+                                /** @description Bookable and paused staff, in the place's order */
+                                staffList: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    title: string | null;
+                                    about: string | null;
+                                    /** @description When they work; only the part inside the place's hours can be booked */
+                                    hours: {
+                                        /** @description 0 Sunday, 1 Monday … 6 Saturday */
+                                        day: number;
+                                        /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                        open: string;
+                                        /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                        close: string;
+                                    }[];
+                                    /** @description paused: shown but not bookable */
+                                    status: "live" | "paused";
+                                }[];
+                                refunds: {
+                                    fullHours: number;
+                                    halfHours: number;
+                                    halfPercent: number;
+                                };
+                                /** @description The refund rule in one sentence, for above the Pay button */
+                                refundRule: string;
+                                /** @description Amount in paise */
+                                platformFee: number;
+                                status: "draft" | "live" | "removed";
+                                canBook: boolean;
+                                whyNot: string | null;
+                                /** @description Live reviews */
+                                rating?: {
+                                    /** @description To one decimal; null until there are 3 reviews */
+                                    average: number | null;
+                                    count: number;
+                                };
+                                publishedAt: string | null;
+                                removal: {
+                                    reason: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
+                                /** @description What it needs before it can be published */
+                                missing: string[];
+                                /** @description Paid appointments still to come */
+                                upcoming: number;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/vendor/salon/staff/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Remove a stylist
+         * @description Not while they have appointments still to come: cancel them from the desk first. Their future blocked time goes with them, and services stop listing them.
+         */
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                module: "salon" | "clinic";
+                                name: string;
+                                business: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                city: string;
+                                address: string;
+                                /** @description The first photo */
+                                photo: {
+                                    id: string;
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                } | null;
+                                /** @description Of its bookable services */
+                                categories: {
+                                    key: string;
+                                    name: string;
+                                }[];
+                                amenities: ("parking" | "wheelchair" | "air_conditioning" | "wifi" | "waiting_area" | "washrooms" | "drinking_water" | "cards_upi" | "pharmacy" | "lab" | "home_visits" | "emergency")[];
+                                audience: ("women" | "men" | "unisex") | null;
+                                /** @description The lowest price of a bookable service */
+                                priceFrom: number | null;
+                                /** @description Bookable services */
+                                services: number;
+                                /** @description Bookable stylists or doctors */
+                                staff: number;
+                                description: string | null;
+                                venue: {
+                                    address: string;
+                                    city: string;
+                                    pincode: string | null;
+                                    point: {
+                                        lat: number;
+                                        lng: number;
+                                    } | null;
+                                };
+                                photos: {
+                                    id: string;
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                }[];
+                                hours: {
+                                    /** @description 0 Sunday, 1 Monday … 6 Saturday */
+                                    day: number;
+                                    /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                    open: string;
+                                    /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                    close: string;
+                                }[];
+                                bufferMinutes: number;
+                                registration: string | null;
+                                /** @description Bookable and paused services, in the place's order */
+                                serviceList: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    description: string | null;
+                                    category: {
+                                        key: string;
+                                        name: string;
+                                    };
+                                    minutes: number;
+                                    /** @description Amount in paise */
+                                    price: number;
+                                    /** @description Who can do it; empty for everyone */
+                                    staffIds: string[];
+                                    /** @description paused: shown but not bookable */
+                                    status: "live" | "paused";
+                                }[];
+                                /** @description Bookable and paused staff, in the place's order */
+                                staffList: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    title: string | null;
+                                    about: string | null;
+                                    /** @description When they work; only the part inside the place's hours can be booked */
+                                    hours: {
+                                        /** @description 0 Sunday, 1 Monday … 6 Saturday */
+                                        day: number;
+                                        /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                        open: string;
+                                        /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                        close: string;
+                                    }[];
+                                    /** @description paused: shown but not bookable */
+                                    status: "live" | "paused";
+                                }[];
+                                refunds: {
+                                    fullHours: number;
+                                    halfHours: number;
+                                    halfPercent: number;
+                                };
+                                /** @description The refund rule in one sentence, for above the Pay button */
+                                refundRule: string;
+                                /** @description Amount in paise */
+                                platformFee: number;
+                                status: "draft" | "live" | "removed";
+                                canBook: boolean;
+                                whyNot: string | null;
+                                /** @description Live reviews */
+                                rating?: {
+                                    /** @description To one decimal; null until there are 3 reviews */
+                                    average: number | null;
+                                    count: number;
+                                };
+                                publishedAt: string | null;
+                                removal: {
+                                    reason: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
+                                /** @description What it needs before it can be published */
+                                missing: string[];
+                                /** @description Paid appointments still to come */
+                                upcoming: number;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        options?: never;
+        head?: never;
+        /**
+         * Change a stylist: name, title, hours, or pause them
+         * @description New hours must keep every appointment still to come with them. Pausing stops new bookings; existing ones stay.
+         */
+        patch: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        name?: string;
+                        title?: string | null;
+                        about?: string | null;
+                        /** @description When they work; leave a day out for a day off */
+                        hours?: {
+                            /** @description 0 Sunday, 1 Monday … 6 Saturday */
+                            day: number;
+                            /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                            open: string;
+                            /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                            close: string;
+                        }[];
+                        /** @description paused: shown but not bookable */
+                        status?: "live" | "paused";
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                module: "salon" | "clinic";
+                                name: string;
+                                business: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                city: string;
+                                address: string;
+                                /** @description The first photo */
+                                photo: {
+                                    id: string;
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                } | null;
+                                /** @description Of its bookable services */
+                                categories: {
+                                    key: string;
+                                    name: string;
+                                }[];
+                                amenities: ("parking" | "wheelchair" | "air_conditioning" | "wifi" | "waiting_area" | "washrooms" | "drinking_water" | "cards_upi" | "pharmacy" | "lab" | "home_visits" | "emergency")[];
+                                audience: ("women" | "men" | "unisex") | null;
+                                /** @description The lowest price of a bookable service */
+                                priceFrom: number | null;
+                                /** @description Bookable services */
+                                services: number;
+                                /** @description Bookable stylists or doctors */
+                                staff: number;
+                                description: string | null;
+                                venue: {
+                                    address: string;
+                                    city: string;
+                                    pincode: string | null;
+                                    point: {
+                                        lat: number;
+                                        lng: number;
+                                    } | null;
+                                };
+                                photos: {
+                                    id: string;
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                }[];
+                                hours: {
+                                    /** @description 0 Sunday, 1 Monday … 6 Saturday */
+                                    day: number;
+                                    /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                    open: string;
+                                    /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                    close: string;
+                                }[];
+                                bufferMinutes: number;
+                                registration: string | null;
+                                /** @description Bookable and paused services, in the place's order */
+                                serviceList: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    description: string | null;
+                                    category: {
+                                        key: string;
+                                        name: string;
+                                    };
+                                    minutes: number;
+                                    /** @description Amount in paise */
+                                    price: number;
+                                    /** @description Who can do it; empty for everyone */
+                                    staffIds: string[];
+                                    /** @description paused: shown but not bookable */
+                                    status: "live" | "paused";
+                                }[];
+                                /** @description Bookable and paused staff, in the place's order */
+                                staffList: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    title: string | null;
+                                    about: string | null;
+                                    /** @description When they work; only the part inside the place's hours can be booked */
+                                    hours: {
+                                        /** @description 0 Sunday, 1 Monday … 6 Saturday */
+                                        day: number;
+                                        /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                        open: string;
+                                        /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                        close: string;
+                                    }[];
+                                    /** @description paused: shown but not bookable */
+                                    status: "live" | "paused";
+                                }[];
+                                refunds: {
+                                    fullHours: number;
+                                    halfHours: number;
+                                    halfPercent: number;
+                                };
+                                /** @description The refund rule in one sentence, for above the Pay button */
+                                refundRule: string;
+                                /** @description Amount in paise */
+                                platformFee: number;
+                                status: "draft" | "live" | "removed";
+                                canBook: boolean;
+                                whyNot: string | null;
+                                /** @description Live reviews */
+                                rating?: {
+                                    /** @description To one decimal; null until there are 3 reviews */
+                                    average: number | null;
+                                    count: number;
+                                };
+                                publishedAt: string | null;
+                                removal: {
+                                    reason: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
+                                /** @description What it needs before it can be published */
+                                missing: string[];
+                                /** @description Paid appointments still to come */
+                                upcoming: number;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        trace?: never;
+    };
+    "/v1/vendor/salon/places/{id}/services": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Add a service to the salon
+         * @description Categories come from GET /v1/salon/categories. `staffIds` limits who does it; leave it out for every stylist.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        name: string;
+                        description?: string | null;
+                        /** @description A key from GET /categories */
+                        category: string;
+                        /** @description How long it takes: 15 minutes to 8 hours, in quarter hours */
+                        minutes: number;
+                        /** @description Paise, at least ₹1 */
+                        price: number;
+                        /** @description Who can do it; empty or left out for everyone */
+                        staffIds?: string[];
+                        /** @description paused: shown but not bookable */
+                        status?: "live" | "paused";
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                module: "salon" | "clinic";
+                                name: string;
+                                business: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                city: string;
+                                address: string;
+                                /** @description The first photo */
+                                photo: {
+                                    id: string;
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                } | null;
+                                /** @description Of its bookable services */
+                                categories: {
+                                    key: string;
+                                    name: string;
+                                }[];
+                                amenities: ("parking" | "wheelchair" | "air_conditioning" | "wifi" | "waiting_area" | "washrooms" | "drinking_water" | "cards_upi" | "pharmacy" | "lab" | "home_visits" | "emergency")[];
+                                audience: ("women" | "men" | "unisex") | null;
+                                /** @description The lowest price of a bookable service */
+                                priceFrom: number | null;
+                                /** @description Bookable services */
+                                services: number;
+                                /** @description Bookable stylists or doctors */
+                                staff: number;
+                                description: string | null;
+                                venue: {
+                                    address: string;
+                                    city: string;
+                                    pincode: string | null;
+                                    point: {
+                                        lat: number;
+                                        lng: number;
+                                    } | null;
+                                };
+                                photos: {
+                                    id: string;
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                }[];
+                                hours: {
+                                    /** @description 0 Sunday, 1 Monday … 6 Saturday */
+                                    day: number;
+                                    /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                    open: string;
+                                    /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                    close: string;
+                                }[];
+                                bufferMinutes: number;
+                                registration: string | null;
+                                /** @description Bookable and paused services, in the place's order */
+                                serviceList: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    description: string | null;
+                                    category: {
+                                        key: string;
+                                        name: string;
+                                    };
+                                    minutes: number;
+                                    /** @description Amount in paise */
+                                    price: number;
+                                    /** @description Who can do it; empty for everyone */
+                                    staffIds: string[];
+                                    /** @description paused: shown but not bookable */
+                                    status: "live" | "paused";
+                                }[];
+                                /** @description Bookable and paused staff, in the place's order */
+                                staffList: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    title: string | null;
+                                    about: string | null;
+                                    /** @description When they work; only the part inside the place's hours can be booked */
+                                    hours: {
+                                        /** @description 0 Sunday, 1 Monday … 6 Saturday */
+                                        day: number;
+                                        /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                        open: string;
+                                        /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                        close: string;
+                                    }[];
+                                    /** @description paused: shown but not bookable */
+                                    status: "live" | "paused";
+                                }[];
+                                refunds: {
+                                    fullHours: number;
+                                    halfHours: number;
+                                    halfPercent: number;
+                                };
+                                /** @description The refund rule in one sentence, for above the Pay button */
+                                refundRule: string;
+                                /** @description Amount in paise */
+                                platformFee: number;
+                                status: "draft" | "live" | "removed";
+                                canBook: boolean;
+                                whyNot: string | null;
+                                /** @description Live reviews */
+                                rating?: {
+                                    /** @description To one decimal; null until there are 3 reviews */
+                                    average: number | null;
+                                    count: number;
+                                };
+                                publishedAt: string | null;
+                                removal: {
+                                    reason: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
+                                /** @description What it needs before it can be published */
+                                missing: string[];
+                                /** @description Paid appointments still to come */
+                                upcoming: number;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/vendor/salon/services/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Remove a service
+         * @description Appointments already booked for it stay.
+         */
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                module: "salon" | "clinic";
+                                name: string;
+                                business: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                city: string;
+                                address: string;
+                                /** @description The first photo */
+                                photo: {
+                                    id: string;
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                } | null;
+                                /** @description Of its bookable services */
+                                categories: {
+                                    key: string;
+                                    name: string;
+                                }[];
+                                amenities: ("parking" | "wheelchair" | "air_conditioning" | "wifi" | "waiting_area" | "washrooms" | "drinking_water" | "cards_upi" | "pharmacy" | "lab" | "home_visits" | "emergency")[];
+                                audience: ("women" | "men" | "unisex") | null;
+                                /** @description The lowest price of a bookable service */
+                                priceFrom: number | null;
+                                /** @description Bookable services */
+                                services: number;
+                                /** @description Bookable stylists or doctors */
+                                staff: number;
+                                description: string | null;
+                                venue: {
+                                    address: string;
+                                    city: string;
+                                    pincode: string | null;
+                                    point: {
+                                        lat: number;
+                                        lng: number;
+                                    } | null;
+                                };
+                                photos: {
+                                    id: string;
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                }[];
+                                hours: {
+                                    /** @description 0 Sunday, 1 Monday … 6 Saturday */
+                                    day: number;
+                                    /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                    open: string;
+                                    /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                    close: string;
+                                }[];
+                                bufferMinutes: number;
+                                registration: string | null;
+                                /** @description Bookable and paused services, in the place's order */
+                                serviceList: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    description: string | null;
+                                    category: {
+                                        key: string;
+                                        name: string;
+                                    };
+                                    minutes: number;
+                                    /** @description Amount in paise */
+                                    price: number;
+                                    /** @description Who can do it; empty for everyone */
+                                    staffIds: string[];
+                                    /** @description paused: shown but not bookable */
+                                    status: "live" | "paused";
+                                }[];
+                                /** @description Bookable and paused staff, in the place's order */
+                                staffList: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    title: string | null;
+                                    about: string | null;
+                                    /** @description When they work; only the part inside the place's hours can be booked */
+                                    hours: {
+                                        /** @description 0 Sunday, 1 Monday … 6 Saturday */
+                                        day: number;
+                                        /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                        open: string;
+                                        /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                        close: string;
+                                    }[];
+                                    /** @description paused: shown but not bookable */
+                                    status: "live" | "paused";
+                                }[];
+                                refunds: {
+                                    fullHours: number;
+                                    halfHours: number;
+                                    halfPercent: number;
+                                };
+                                /** @description The refund rule in one sentence, for above the Pay button */
+                                refundRule: string;
+                                /** @description Amount in paise */
+                                platformFee: number;
+                                status: "draft" | "live" | "removed";
+                                canBook: boolean;
+                                whyNot: string | null;
+                                /** @description Live reviews */
+                                rating?: {
+                                    /** @description To one decimal; null until there are 3 reviews */
+                                    average: number | null;
+                                    count: number;
+                                };
+                                publishedAt: string | null;
+                                removal: {
+                                    reason: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
+                                /** @description What it needs before it can be published */
+                                missing: string[];
+                                /** @description Paid appointments still to come */
+                                upcoming: number;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        options?: never;
+        head?: never;
+        /**
+         * Change a service: name, category, length, price, who does it, or pause it
+         * @description Appointments already booked keep what they paid and how long they take.
+         */
+        patch: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        name?: string;
+                        description?: string | null;
+                        /** @description A key from GET /categories */
+                        category?: string;
+                        /** @description How long it takes: 15 minutes to 8 hours, in quarter hours */
+                        minutes?: number;
+                        /** @description Paise, at least ₹1 */
+                        price?: number;
+                        /** @description Who can do it; empty or left out for everyone */
+                        staffIds?: string[];
+                        /** @description paused: shown but not bookable */
+                        status?: "live" | "paused";
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                module: "salon" | "clinic";
+                                name: string;
+                                business: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                city: string;
+                                address: string;
+                                /** @description The first photo */
+                                photo: {
+                                    id: string;
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                } | null;
+                                /** @description Of its bookable services */
+                                categories: {
+                                    key: string;
+                                    name: string;
+                                }[];
+                                amenities: ("parking" | "wheelchair" | "air_conditioning" | "wifi" | "waiting_area" | "washrooms" | "drinking_water" | "cards_upi" | "pharmacy" | "lab" | "home_visits" | "emergency")[];
+                                audience: ("women" | "men" | "unisex") | null;
+                                /** @description The lowest price of a bookable service */
+                                priceFrom: number | null;
+                                /** @description Bookable services */
+                                services: number;
+                                /** @description Bookable stylists or doctors */
+                                staff: number;
+                                description: string | null;
+                                venue: {
+                                    address: string;
+                                    city: string;
+                                    pincode: string | null;
+                                    point: {
+                                        lat: number;
+                                        lng: number;
+                                    } | null;
+                                };
+                                photos: {
+                                    id: string;
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                }[];
+                                hours: {
+                                    /** @description 0 Sunday, 1 Monday … 6 Saturday */
+                                    day: number;
+                                    /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                    open: string;
+                                    /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                    close: string;
+                                }[];
+                                bufferMinutes: number;
+                                registration: string | null;
+                                /** @description Bookable and paused services, in the place's order */
+                                serviceList: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    description: string | null;
+                                    category: {
+                                        key: string;
+                                        name: string;
+                                    };
+                                    minutes: number;
+                                    /** @description Amount in paise */
+                                    price: number;
+                                    /** @description Who can do it; empty for everyone */
+                                    staffIds: string[];
+                                    /** @description paused: shown but not bookable */
+                                    status: "live" | "paused";
+                                }[];
+                                /** @description Bookable and paused staff, in the place's order */
+                                staffList: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    title: string | null;
+                                    about: string | null;
+                                    /** @description When they work; only the part inside the place's hours can be booked */
+                                    hours: {
+                                        /** @description 0 Sunday, 1 Monday … 6 Saturday */
+                                        day: number;
+                                        /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                        open: string;
+                                        /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                        close: string;
+                                    }[];
+                                    /** @description paused: shown but not bookable */
+                                    status: "live" | "paused";
+                                }[];
+                                refunds: {
+                                    fullHours: number;
+                                    halfHours: number;
+                                    halfPercent: number;
+                                };
+                                /** @description The refund rule in one sentence, for above the Pay button */
+                                refundRule: string;
+                                /** @description Amount in paise */
+                                platformFee: number;
+                                status: "draft" | "live" | "removed";
+                                canBook: boolean;
+                                whyNot: string | null;
+                                /** @description Live reviews */
+                                rating?: {
+                                    /** @description To one decimal; null until there are 3 reviews */
+                                    average: number | null;
+                                    count: number;
+                                };
+                                publishedAt: string | null;
+                                removal: {
+                                    reason: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
+                                /** @description What it needs before it can be published */
+                                missing: string[];
+                                /** @description Paid appointments still to come */
+                                upcoming: number;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        trace?: never;
+    };
+    "/v1/vendor/clinic/businesses/{id}/places": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** A business's clinics, oldest first, with their consultations and doctors */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                module: "salon" | "clinic";
+                                name: string;
+                                business: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                city: string;
+                                address: string;
+                                /** @description The first photo */
+                                photo: {
+                                    id: string;
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                } | null;
+                                /** @description Of its bookable services */
+                                categories: {
+                                    key: string;
+                                    name: string;
+                                }[];
+                                amenities: ("parking" | "wheelchair" | "air_conditioning" | "wifi" | "waiting_area" | "washrooms" | "drinking_water" | "cards_upi" | "pharmacy" | "lab" | "home_visits" | "emergency")[];
+                                audience: ("women" | "men" | "unisex") | null;
+                                /** @description The lowest price of a bookable service */
+                                priceFrom: number | null;
+                                /** @description Bookable services */
+                                services: number;
+                                /** @description Bookable stylists or doctors */
+                                staff: number;
+                                description: string | null;
+                                venue: {
+                                    address: string;
+                                    city: string;
+                                    pincode: string | null;
+                                    point: {
+                                        lat: number;
+                                        lng: number;
+                                    } | null;
+                                };
+                                photos: {
+                                    id: string;
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                }[];
+                                hours: {
+                                    /** @description 0 Sunday, 1 Monday … 6 Saturday */
+                                    day: number;
+                                    /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                    open: string;
+                                    /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                    close: string;
+                                }[];
+                                bufferMinutes: number;
+                                registration: string | null;
+                                /** @description Bookable and paused services, in the place's order */
+                                serviceList: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    description: string | null;
+                                    category: {
+                                        key: string;
+                                        name: string;
+                                    };
+                                    minutes: number;
+                                    /** @description Amount in paise */
+                                    price: number;
+                                    /** @description Who can do it; empty for everyone */
+                                    staffIds: string[];
+                                    /** @description paused: shown but not bookable */
+                                    status: "live" | "paused";
+                                }[];
+                                /** @description Bookable and paused staff, in the place's order */
+                                staffList: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    title: string | null;
+                                    about: string | null;
+                                    /** @description When they work; only the part inside the place's hours can be booked */
+                                    hours: {
+                                        /** @description 0 Sunday, 1 Monday … 6 Saturday */
+                                        day: number;
+                                        /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                        open: string;
+                                        /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                        close: string;
+                                    }[];
+                                    /** @description paused: shown but not bookable */
+                                    status: "live" | "paused";
+                                }[];
+                                refunds: {
+                                    fullHours: number;
+                                    halfHours: number;
+                                    halfPercent: number;
+                                };
+                                /** @description The refund rule in one sentence, for above the Pay button */
+                                refundRule: string;
+                                /** @description Amount in paise */
+                                platformFee: number;
+                                status: "draft" | "live" | "removed";
+                                canBook: boolean;
+                                whyNot: string | null;
+                                /** @description Live reviews */
+                                rating?: {
+                                    /** @description To one decimal; null until there are 3 reviews */
+                                    average: number | null;
+                                    count: number;
+                                };
+                                publishedAt: string | null;
+                                removal: {
+                                    reason: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
+                                /** @description What it needs before it can be published */
+                                missing: string[];
+                                /** @description Paid appointments still to come */
+                                upcoming: number;
+                            }[];
+                            meta: {
+                                requestId: string;
+                                nextCursor: string | null;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        /**
+         * Make a clinic as a draft
+         * @description Add photos, doctors and consultations next, then publish it. Refund hours default to Ruxstar's and must be within GET /v1/clinic/rules' limits.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        name: string;
+                        description?: string | null;
+                        venue: {
+                            address: string;
+                            city: string;
+                            pincode?: string | null;
+                            point?: {
+                                lat: number;
+                                lng: number;
+                            } | null;
+                        };
+                        amenities?: ("parking" | "wheelchair" | "air_conditioning" | "wifi" | "waiting_area" | "washrooms" | "drinking_water" | "cards_upi" | "pharmacy" | "lab" | "home_visits" | "emergency")[];
+                        /** @description One entry per open weekday; leave a day out to close it */
+                        hours: {
+                            /** @description 0 Sunday, 1 Monday … 6 Saturday */
+                            day: number;
+                            /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                            open: string;
+                            /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                            close: string;
+                        }[];
+                        /** @description Kept free after each appointment. Up to the rules' `maxBufferMinutes` */
+                        bufferMinutes?: number;
+                        /** @description When customers get money back for cancelling */
+                        refunds?: {
+                            /** @description Full refund this many hours or more before the appointment. Within GET /rules' limits */
+                            fullHours: number;
+                            /** @description The partial refund (the rules' `halfPercent`) from this many hours until `fullHours`. At most `fullHours`; equal means none */
+                            halfHours: number;
+                        };
+                        audience?: ("women" | "men" | "unisex") | null;
+                        registration?: string | null;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                module: "salon" | "clinic";
+                                name: string;
+                                business: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                city: string;
+                                address: string;
+                                /** @description The first photo */
+                                photo: {
+                                    id: string;
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                } | null;
+                                /** @description Of its bookable services */
+                                categories: {
+                                    key: string;
+                                    name: string;
+                                }[];
+                                amenities: ("parking" | "wheelchair" | "air_conditioning" | "wifi" | "waiting_area" | "washrooms" | "drinking_water" | "cards_upi" | "pharmacy" | "lab" | "home_visits" | "emergency")[];
+                                audience: ("women" | "men" | "unisex") | null;
+                                /** @description The lowest price of a bookable service */
+                                priceFrom: number | null;
+                                /** @description Bookable services */
+                                services: number;
+                                /** @description Bookable stylists or doctors */
+                                staff: number;
+                                description: string | null;
+                                venue: {
+                                    address: string;
+                                    city: string;
+                                    pincode: string | null;
+                                    point: {
+                                        lat: number;
+                                        lng: number;
+                                    } | null;
+                                };
+                                photos: {
+                                    id: string;
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                }[];
+                                hours: {
+                                    /** @description 0 Sunday, 1 Monday … 6 Saturday */
+                                    day: number;
+                                    /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                    open: string;
+                                    /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                    close: string;
+                                }[];
+                                bufferMinutes: number;
+                                registration: string | null;
+                                /** @description Bookable and paused services, in the place's order */
+                                serviceList: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    description: string | null;
+                                    category: {
+                                        key: string;
+                                        name: string;
+                                    };
+                                    minutes: number;
+                                    /** @description Amount in paise */
+                                    price: number;
+                                    /** @description Who can do it; empty for everyone */
+                                    staffIds: string[];
+                                    /** @description paused: shown but not bookable */
+                                    status: "live" | "paused";
+                                }[];
+                                /** @description Bookable and paused staff, in the place's order */
+                                staffList: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    title: string | null;
+                                    about: string | null;
+                                    /** @description When they work; only the part inside the place's hours can be booked */
+                                    hours: {
+                                        /** @description 0 Sunday, 1 Monday … 6 Saturday */
+                                        day: number;
+                                        /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                        open: string;
+                                        /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                        close: string;
+                                    }[];
+                                    /** @description paused: shown but not bookable */
+                                    status: "live" | "paused";
+                                }[];
+                                refunds: {
+                                    fullHours: number;
+                                    halfHours: number;
+                                    halfPercent: number;
+                                };
+                                /** @description The refund rule in one sentence, for above the Pay button */
+                                refundRule: string;
+                                /** @description Amount in paise */
+                                platformFee: number;
+                                status: "draft" | "live" | "removed";
+                                canBook: boolean;
+                                whyNot: string | null;
+                                /** @description Live reviews */
+                                rating?: {
+                                    /** @description To one decimal; null until there are 3 reviews */
+                                    average: number | null;
+                                    count: number;
+                                };
+                                publishedAt: string | null;
+                                removal: {
+                                    reason: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
+                                /** @description What it needs before it can be published */
+                                missing: string[];
+                                /** @description Paid appointments still to come */
+                                upcoming: number;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/vendor/clinic/places/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** One of your clinics, with what it needs to publish */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                module: "salon" | "clinic";
+                                name: string;
+                                business: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                city: string;
+                                address: string;
+                                /** @description The first photo */
+                                photo: {
+                                    id: string;
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                } | null;
+                                /** @description Of its bookable services */
+                                categories: {
+                                    key: string;
+                                    name: string;
+                                }[];
+                                amenities: ("parking" | "wheelchair" | "air_conditioning" | "wifi" | "waiting_area" | "washrooms" | "drinking_water" | "cards_upi" | "pharmacy" | "lab" | "home_visits" | "emergency")[];
+                                audience: ("women" | "men" | "unisex") | null;
+                                /** @description The lowest price of a bookable service */
+                                priceFrom: number | null;
+                                /** @description Bookable services */
+                                services: number;
+                                /** @description Bookable stylists or doctors */
+                                staff: number;
+                                description: string | null;
+                                venue: {
+                                    address: string;
+                                    city: string;
+                                    pincode: string | null;
+                                    point: {
+                                        lat: number;
+                                        lng: number;
+                                    } | null;
+                                };
+                                photos: {
+                                    id: string;
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                }[];
+                                hours: {
+                                    /** @description 0 Sunday, 1 Monday … 6 Saturday */
+                                    day: number;
+                                    /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                    open: string;
+                                    /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                    close: string;
+                                }[];
+                                bufferMinutes: number;
+                                registration: string | null;
+                                /** @description Bookable and paused services, in the place's order */
+                                serviceList: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    description: string | null;
+                                    category: {
+                                        key: string;
+                                        name: string;
+                                    };
+                                    minutes: number;
+                                    /** @description Amount in paise */
+                                    price: number;
+                                    /** @description Who can do it; empty for everyone */
+                                    staffIds: string[];
+                                    /** @description paused: shown but not bookable */
+                                    status: "live" | "paused";
+                                }[];
+                                /** @description Bookable and paused staff, in the place's order */
+                                staffList: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    title: string | null;
+                                    about: string | null;
+                                    /** @description When they work; only the part inside the place's hours can be booked */
+                                    hours: {
+                                        /** @description 0 Sunday, 1 Monday … 6 Saturday */
+                                        day: number;
+                                        /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                        open: string;
+                                        /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                        close: string;
+                                    }[];
+                                    /** @description paused: shown but not bookable */
+                                    status: "live" | "paused";
+                                }[];
+                                refunds: {
+                                    fullHours: number;
+                                    halfHours: number;
+                                    halfPercent: number;
+                                };
+                                /** @description The refund rule in one sentence, for above the Pay button */
+                                refundRule: string;
+                                /** @description Amount in paise */
+                                platformFee: number;
+                                status: "draft" | "live" | "removed";
+                                canBook: boolean;
+                                whyNot: string | null;
+                                /** @description Live reviews */
+                                rating?: {
+                                    /** @description To one decimal; null until there are 3 reviews */
+                                    average: number | null;
+                                    count: number;
+                                };
+                                publishedAt: string | null;
+                                removal: {
+                                    reason: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
+                                /** @description What it needs before it can be published */
+                                missing: string[];
+                                /** @description Paid appointments still to come */
+                                upcoming: number;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        /**
+         * Delete a draft clinic, with its consultations, doctors and photos
+         * @description Published clinics stay; pause their consultations instead.
+         */
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @enum {boolean} */
+                                done: true;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        options?: never;
+        head?: never;
+        /**
+         * Change a clinic's details, hours, buffer or refund hours
+         * @description New refund hours apply to appointments booked from now. New hours must keep every appointment still to come.
+         */
+        patch: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        name?: string;
+                        description?: string | null;
+                        venue?: {
+                            address: string;
+                            city: string;
+                            pincode?: string | null;
+                            point?: {
+                                lat: number;
+                                lng: number;
+                            } | null;
+                        };
+                        amenities?: ("parking" | "wheelchair" | "air_conditioning" | "wifi" | "waiting_area" | "washrooms" | "drinking_water" | "cards_upi" | "pharmacy" | "lab" | "home_visits" | "emergency")[];
+                        /** @description One entry per open weekday; leave a day out to close it */
+                        hours?: {
+                            /** @description 0 Sunday, 1 Monday … 6 Saturday */
+                            day: number;
+                            /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                            open: string;
+                            /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                            close: string;
+                        }[];
+                        /** @description Kept free after each appointment. Up to the rules' `maxBufferMinutes` */
+                        bufferMinutes?: number;
+                        /** @description When customers get money back for cancelling */
+                        refunds?: {
+                            /** @description Full refund this many hours or more before the appointment. Within GET /rules' limits */
+                            fullHours: number;
+                            /** @description The partial refund (the rules' `halfPercent`) from this many hours until `fullHours`. At most `fullHours`; equal means none */
+                            halfHours: number;
+                        };
+                        audience?: ("women" | "men" | "unisex") | null;
+                        registration?: string | null;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                module: "salon" | "clinic";
+                                name: string;
+                                business: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                city: string;
+                                address: string;
+                                /** @description The first photo */
+                                photo: {
+                                    id: string;
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                } | null;
+                                /** @description Of its bookable services */
+                                categories: {
+                                    key: string;
+                                    name: string;
+                                }[];
+                                amenities: ("parking" | "wheelchair" | "air_conditioning" | "wifi" | "waiting_area" | "washrooms" | "drinking_water" | "cards_upi" | "pharmacy" | "lab" | "home_visits" | "emergency")[];
+                                audience: ("women" | "men" | "unisex") | null;
+                                /** @description The lowest price of a bookable service */
+                                priceFrom: number | null;
+                                /** @description Bookable services */
+                                services: number;
+                                /** @description Bookable stylists or doctors */
+                                staff: number;
+                                description: string | null;
+                                venue: {
+                                    address: string;
+                                    city: string;
+                                    pincode: string | null;
+                                    point: {
+                                        lat: number;
+                                        lng: number;
+                                    } | null;
+                                };
+                                photos: {
+                                    id: string;
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                }[];
+                                hours: {
+                                    /** @description 0 Sunday, 1 Monday … 6 Saturday */
+                                    day: number;
+                                    /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                    open: string;
+                                    /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                    close: string;
+                                }[];
+                                bufferMinutes: number;
+                                registration: string | null;
+                                /** @description Bookable and paused services, in the place's order */
+                                serviceList: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    description: string | null;
+                                    category: {
+                                        key: string;
+                                        name: string;
+                                    };
+                                    minutes: number;
+                                    /** @description Amount in paise */
+                                    price: number;
+                                    /** @description Who can do it; empty for everyone */
+                                    staffIds: string[];
+                                    /** @description paused: shown but not bookable */
+                                    status: "live" | "paused";
+                                }[];
+                                /** @description Bookable and paused staff, in the place's order */
+                                staffList: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    title: string | null;
+                                    about: string | null;
+                                    /** @description When they work; only the part inside the place's hours can be booked */
+                                    hours: {
+                                        /** @description 0 Sunday, 1 Monday … 6 Saturday */
+                                        day: number;
+                                        /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                        open: string;
+                                        /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                        close: string;
+                                    }[];
+                                    /** @description paused: shown but not bookable */
+                                    status: "live" | "paused";
+                                }[];
+                                refunds: {
+                                    fullHours: number;
+                                    halfHours: number;
+                                    halfPercent: number;
+                                };
+                                /** @description The refund rule in one sentence, for above the Pay button */
+                                refundRule: string;
+                                /** @description Amount in paise */
+                                platformFee: number;
+                                status: "draft" | "live" | "removed";
+                                canBook: boolean;
+                                whyNot: string | null;
+                                /** @description Live reviews */
+                                rating?: {
+                                    /** @description To one decimal; null until there are 3 reviews */
+                                    average: number | null;
+                                    count: number;
+                                };
+                                publishedAt: string | null;
+                                removal: {
+                                    reason: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
+                                /** @description What it needs before it can be published */
+                                missing: string[];
+                                /** @description Paid appointments still to come */
+                                upcoming: number;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        trace?: never;
+    };
+    "/v1/vendor/clinic/places/{id}/photos": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Add a photo to the clinic
+         * @description Send the image itself with Content-Type image/jpeg, image/png or image/webp, up to 8 MB. Up to 8; the first is the cover.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                module: "salon" | "clinic";
+                                name: string;
+                                business: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                city: string;
+                                address: string;
+                                /** @description The first photo */
+                                photo: {
+                                    id: string;
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                } | null;
+                                /** @description Of its bookable services */
+                                categories: {
+                                    key: string;
+                                    name: string;
+                                }[];
+                                amenities: ("parking" | "wheelchair" | "air_conditioning" | "wifi" | "waiting_area" | "washrooms" | "drinking_water" | "cards_upi" | "pharmacy" | "lab" | "home_visits" | "emergency")[];
+                                audience: ("women" | "men" | "unisex") | null;
+                                /** @description The lowest price of a bookable service */
+                                priceFrom: number | null;
+                                /** @description Bookable services */
+                                services: number;
+                                /** @description Bookable stylists or doctors */
+                                staff: number;
+                                description: string | null;
+                                venue: {
+                                    address: string;
+                                    city: string;
+                                    pincode: string | null;
+                                    point: {
+                                        lat: number;
+                                        lng: number;
+                                    } | null;
+                                };
+                                photos: {
+                                    id: string;
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                }[];
+                                hours: {
+                                    /** @description 0 Sunday, 1 Monday … 6 Saturday */
+                                    day: number;
+                                    /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                    open: string;
+                                    /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                    close: string;
+                                }[];
+                                bufferMinutes: number;
+                                registration: string | null;
+                                /** @description Bookable and paused services, in the place's order */
+                                serviceList: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    description: string | null;
+                                    category: {
+                                        key: string;
+                                        name: string;
+                                    };
+                                    minutes: number;
+                                    /** @description Amount in paise */
+                                    price: number;
+                                    /** @description Who can do it; empty for everyone */
+                                    staffIds: string[];
+                                    /** @description paused: shown but not bookable */
+                                    status: "live" | "paused";
+                                }[];
+                                /** @description Bookable and paused staff, in the place's order */
+                                staffList: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    title: string | null;
+                                    about: string | null;
+                                    /** @description When they work; only the part inside the place's hours can be booked */
+                                    hours: {
+                                        /** @description 0 Sunday, 1 Monday … 6 Saturday */
+                                        day: number;
+                                        /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                        open: string;
+                                        /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                        close: string;
+                                    }[];
+                                    /** @description paused: shown but not bookable */
+                                    status: "live" | "paused";
+                                }[];
+                                refunds: {
+                                    fullHours: number;
+                                    halfHours: number;
+                                    halfPercent: number;
+                                };
+                                /** @description The refund rule in one sentence, for above the Pay button */
+                                refundRule: string;
+                                /** @description Amount in paise */
+                                platformFee: number;
+                                status: "draft" | "live" | "removed";
+                                canBook: boolean;
+                                whyNot: string | null;
+                                /** @description Live reviews */
+                                rating?: {
+                                    /** @description To one decimal; null until there are 3 reviews */
+                                    average: number | null;
+                                    count: number;
+                                };
+                                publishedAt: string | null;
+                                removal: {
+                                    reason: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
+                                /** @description What it needs before it can be published */
+                                missing: string[];
+                                /** @description Paid appointments still to come */
+                                upcoming: number;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/vendor/clinic/places/{id}/photos/{photoId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Remove a photo from the clinic
+         * @description A published clinic keeps at least one.
+         */
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                    photoId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                module: "salon" | "clinic";
+                                name: string;
+                                business: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                city: string;
+                                address: string;
+                                /** @description The first photo */
+                                photo: {
+                                    id: string;
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                } | null;
+                                /** @description Of its bookable services */
+                                categories: {
+                                    key: string;
+                                    name: string;
+                                }[];
+                                amenities: ("parking" | "wheelchair" | "air_conditioning" | "wifi" | "waiting_area" | "washrooms" | "drinking_water" | "cards_upi" | "pharmacy" | "lab" | "home_visits" | "emergency")[];
+                                audience: ("women" | "men" | "unisex") | null;
+                                /** @description The lowest price of a bookable service */
+                                priceFrom: number | null;
+                                /** @description Bookable services */
+                                services: number;
+                                /** @description Bookable stylists or doctors */
+                                staff: number;
+                                description: string | null;
+                                venue: {
+                                    address: string;
+                                    city: string;
+                                    pincode: string | null;
+                                    point: {
+                                        lat: number;
+                                        lng: number;
+                                    } | null;
+                                };
+                                photos: {
+                                    id: string;
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                }[];
+                                hours: {
+                                    /** @description 0 Sunday, 1 Monday … 6 Saturday */
+                                    day: number;
+                                    /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                    open: string;
+                                    /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                    close: string;
+                                }[];
+                                bufferMinutes: number;
+                                registration: string | null;
+                                /** @description Bookable and paused services, in the place's order */
+                                serviceList: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    description: string | null;
+                                    category: {
+                                        key: string;
+                                        name: string;
+                                    };
+                                    minutes: number;
+                                    /** @description Amount in paise */
+                                    price: number;
+                                    /** @description Who can do it; empty for everyone */
+                                    staffIds: string[];
+                                    /** @description paused: shown but not bookable */
+                                    status: "live" | "paused";
+                                }[];
+                                /** @description Bookable and paused staff, in the place's order */
+                                staffList: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    title: string | null;
+                                    about: string | null;
+                                    /** @description When they work; only the part inside the place's hours can be booked */
+                                    hours: {
+                                        /** @description 0 Sunday, 1 Monday … 6 Saturday */
+                                        day: number;
+                                        /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                        open: string;
+                                        /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                        close: string;
+                                    }[];
+                                    /** @description paused: shown but not bookable */
+                                    status: "live" | "paused";
+                                }[];
+                                refunds: {
+                                    fullHours: number;
+                                    halfHours: number;
+                                    halfPercent: number;
+                                };
+                                /** @description The refund rule in one sentence, for above the Pay button */
+                                refundRule: string;
+                                /** @description Amount in paise */
+                                platformFee: number;
+                                status: "draft" | "live" | "removed";
+                                canBook: boolean;
+                                whyNot: string | null;
+                                /** @description Live reviews */
+                                rating?: {
+                                    /** @description To one decimal; null until there are 3 reviews */
+                                    average: number | null;
+                                    count: number;
+                                };
+                                publishedAt: string | null;
+                                removal: {
+                                    reason: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
+                                /** @description What it needs before it can be published */
+                                missing: string[];
+                                /** @description Paid appointments still to come */
+                                upcoming: number;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/vendor/clinic/places/{id}/publish": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Put a draft clinic up for bookings
+         * @description Needs the business published, a photo, opening hours, a doctor with working hours and a consultation taking bookings, and the registration number. Everything missing comes back at once.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                module: "salon" | "clinic";
+                                name: string;
+                                business: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                city: string;
+                                address: string;
+                                /** @description The first photo */
+                                photo: {
+                                    id: string;
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                } | null;
+                                /** @description Of its bookable services */
+                                categories: {
+                                    key: string;
+                                    name: string;
+                                }[];
+                                amenities: ("parking" | "wheelchair" | "air_conditioning" | "wifi" | "waiting_area" | "washrooms" | "drinking_water" | "cards_upi" | "pharmacy" | "lab" | "home_visits" | "emergency")[];
+                                audience: ("women" | "men" | "unisex") | null;
+                                /** @description The lowest price of a bookable service */
+                                priceFrom: number | null;
+                                /** @description Bookable services */
+                                services: number;
+                                /** @description Bookable stylists or doctors */
+                                staff: number;
+                                description: string | null;
+                                venue: {
+                                    address: string;
+                                    city: string;
+                                    pincode: string | null;
+                                    point: {
+                                        lat: number;
+                                        lng: number;
+                                    } | null;
+                                };
+                                photos: {
+                                    id: string;
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                }[];
+                                hours: {
+                                    /** @description 0 Sunday, 1 Monday … 6 Saturday */
+                                    day: number;
+                                    /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                    open: string;
+                                    /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                    close: string;
+                                }[];
+                                bufferMinutes: number;
+                                registration: string | null;
+                                /** @description Bookable and paused services, in the place's order */
+                                serviceList: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    description: string | null;
+                                    category: {
+                                        key: string;
+                                        name: string;
+                                    };
+                                    minutes: number;
+                                    /** @description Amount in paise */
+                                    price: number;
+                                    /** @description Who can do it; empty for everyone */
+                                    staffIds: string[];
+                                    /** @description paused: shown but not bookable */
+                                    status: "live" | "paused";
+                                }[];
+                                /** @description Bookable and paused staff, in the place's order */
+                                staffList: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    title: string | null;
+                                    about: string | null;
+                                    /** @description When they work; only the part inside the place's hours can be booked */
+                                    hours: {
+                                        /** @description 0 Sunday, 1 Monday … 6 Saturday */
+                                        day: number;
+                                        /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                        open: string;
+                                        /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                        close: string;
+                                    }[];
+                                    /** @description paused: shown but not bookable */
+                                    status: "live" | "paused";
+                                }[];
+                                refunds: {
+                                    fullHours: number;
+                                    halfHours: number;
+                                    halfPercent: number;
+                                };
+                                /** @description The refund rule in one sentence, for above the Pay button */
+                                refundRule: string;
+                                /** @description Amount in paise */
+                                platformFee: number;
+                                status: "draft" | "live" | "removed";
+                                canBook: boolean;
+                                whyNot: string | null;
+                                /** @description Live reviews */
+                                rating?: {
+                                    /** @description To one decimal; null until there are 3 reviews */
+                                    average: number | null;
+                                    count: number;
+                                };
+                                publishedAt: string | null;
+                                removal: {
+                                    reason: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
+                                /** @description What it needs before it can be published */
+                                missing: string[];
+                                /** @description Paid appointments still to come */
+                                upcoming: number;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/vendor/clinic/places/{id}/staff": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Add a doctor to the clinic
+         * @description A name and working hours customers book against; not a Ruxstar account. Only the part of their hours inside the clinic's can be booked.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        name: string;
+                        title?: string | null;
+                        about?: string | null;
+                        /** @description When they work; leave a day out for a day off */
+                        hours: {
+                            /** @description 0 Sunday, 1 Monday … 6 Saturday */
+                            day: number;
+                            /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                            open: string;
+                            /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                            close: string;
+                        }[];
+                        /** @description paused: shown but not bookable */
+                        status?: "live" | "paused";
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                module: "salon" | "clinic";
+                                name: string;
+                                business: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                city: string;
+                                address: string;
+                                /** @description The first photo */
+                                photo: {
+                                    id: string;
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                } | null;
+                                /** @description Of its bookable services */
+                                categories: {
+                                    key: string;
+                                    name: string;
+                                }[];
+                                amenities: ("parking" | "wheelchair" | "air_conditioning" | "wifi" | "waiting_area" | "washrooms" | "drinking_water" | "cards_upi" | "pharmacy" | "lab" | "home_visits" | "emergency")[];
+                                audience: ("women" | "men" | "unisex") | null;
+                                /** @description The lowest price of a bookable service */
+                                priceFrom: number | null;
+                                /** @description Bookable services */
+                                services: number;
+                                /** @description Bookable stylists or doctors */
+                                staff: number;
+                                description: string | null;
+                                venue: {
+                                    address: string;
+                                    city: string;
+                                    pincode: string | null;
+                                    point: {
+                                        lat: number;
+                                        lng: number;
+                                    } | null;
+                                };
+                                photos: {
+                                    id: string;
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                }[];
+                                hours: {
+                                    /** @description 0 Sunday, 1 Monday … 6 Saturday */
+                                    day: number;
+                                    /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                    open: string;
+                                    /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                    close: string;
+                                }[];
+                                bufferMinutes: number;
+                                registration: string | null;
+                                /** @description Bookable and paused services, in the place's order */
+                                serviceList: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    description: string | null;
+                                    category: {
+                                        key: string;
+                                        name: string;
+                                    };
+                                    minutes: number;
+                                    /** @description Amount in paise */
+                                    price: number;
+                                    /** @description Who can do it; empty for everyone */
+                                    staffIds: string[];
+                                    /** @description paused: shown but not bookable */
+                                    status: "live" | "paused";
+                                }[];
+                                /** @description Bookable and paused staff, in the place's order */
+                                staffList: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    title: string | null;
+                                    about: string | null;
+                                    /** @description When they work; only the part inside the place's hours can be booked */
+                                    hours: {
+                                        /** @description 0 Sunday, 1 Monday … 6 Saturday */
+                                        day: number;
+                                        /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                        open: string;
+                                        /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                        close: string;
+                                    }[];
+                                    /** @description paused: shown but not bookable */
+                                    status: "live" | "paused";
+                                }[];
+                                refunds: {
+                                    fullHours: number;
+                                    halfHours: number;
+                                    halfPercent: number;
+                                };
+                                /** @description The refund rule in one sentence, for above the Pay button */
+                                refundRule: string;
+                                /** @description Amount in paise */
+                                platformFee: number;
+                                status: "draft" | "live" | "removed";
+                                canBook: boolean;
+                                whyNot: string | null;
+                                /** @description Live reviews */
+                                rating?: {
+                                    /** @description To one decimal; null until there are 3 reviews */
+                                    average: number | null;
+                                    count: number;
+                                };
+                                publishedAt: string | null;
+                                removal: {
+                                    reason: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
+                                /** @description What it needs before it can be published */
+                                missing: string[];
+                                /** @description Paid appointments still to come */
+                                upcoming: number;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/vendor/clinic/staff/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Remove a doctor
+         * @description Not while they have appointments still to come: cancel them from the desk first. Their future blocked time goes with them, and consultations stop listing them.
+         */
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                module: "salon" | "clinic";
+                                name: string;
+                                business: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                city: string;
+                                address: string;
+                                /** @description The first photo */
+                                photo: {
+                                    id: string;
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                } | null;
+                                /** @description Of its bookable services */
+                                categories: {
+                                    key: string;
+                                    name: string;
+                                }[];
+                                amenities: ("parking" | "wheelchair" | "air_conditioning" | "wifi" | "waiting_area" | "washrooms" | "drinking_water" | "cards_upi" | "pharmacy" | "lab" | "home_visits" | "emergency")[];
+                                audience: ("women" | "men" | "unisex") | null;
+                                /** @description The lowest price of a bookable service */
+                                priceFrom: number | null;
+                                /** @description Bookable services */
+                                services: number;
+                                /** @description Bookable stylists or doctors */
+                                staff: number;
+                                description: string | null;
+                                venue: {
+                                    address: string;
+                                    city: string;
+                                    pincode: string | null;
+                                    point: {
+                                        lat: number;
+                                        lng: number;
+                                    } | null;
+                                };
+                                photos: {
+                                    id: string;
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                }[];
+                                hours: {
+                                    /** @description 0 Sunday, 1 Monday … 6 Saturday */
+                                    day: number;
+                                    /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                    open: string;
+                                    /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                    close: string;
+                                }[];
+                                bufferMinutes: number;
+                                registration: string | null;
+                                /** @description Bookable and paused services, in the place's order */
+                                serviceList: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    description: string | null;
+                                    category: {
+                                        key: string;
+                                        name: string;
+                                    };
+                                    minutes: number;
+                                    /** @description Amount in paise */
+                                    price: number;
+                                    /** @description Who can do it; empty for everyone */
+                                    staffIds: string[];
+                                    /** @description paused: shown but not bookable */
+                                    status: "live" | "paused";
+                                }[];
+                                /** @description Bookable and paused staff, in the place's order */
+                                staffList: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    title: string | null;
+                                    about: string | null;
+                                    /** @description When they work; only the part inside the place's hours can be booked */
+                                    hours: {
+                                        /** @description 0 Sunday, 1 Monday … 6 Saturday */
+                                        day: number;
+                                        /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                        open: string;
+                                        /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                        close: string;
+                                    }[];
+                                    /** @description paused: shown but not bookable */
+                                    status: "live" | "paused";
+                                }[];
+                                refunds: {
+                                    fullHours: number;
+                                    halfHours: number;
+                                    halfPercent: number;
+                                };
+                                /** @description The refund rule in one sentence, for above the Pay button */
+                                refundRule: string;
+                                /** @description Amount in paise */
+                                platformFee: number;
+                                status: "draft" | "live" | "removed";
+                                canBook: boolean;
+                                whyNot: string | null;
+                                /** @description Live reviews */
+                                rating?: {
+                                    /** @description To one decimal; null until there are 3 reviews */
+                                    average: number | null;
+                                    count: number;
+                                };
+                                publishedAt: string | null;
+                                removal: {
+                                    reason: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
+                                /** @description What it needs before it can be published */
+                                missing: string[];
+                                /** @description Paid appointments still to come */
+                                upcoming: number;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        options?: never;
+        head?: never;
+        /**
+         * Change a doctor: name, title, hours, or pause them
+         * @description New hours must keep every appointment still to come with them. Pausing stops new bookings; existing ones stay.
+         */
+        patch: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        name?: string;
+                        title?: string | null;
+                        about?: string | null;
+                        /** @description When they work; leave a day out for a day off */
+                        hours?: {
+                            /** @description 0 Sunday, 1 Monday … 6 Saturday */
+                            day: number;
+                            /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                            open: string;
+                            /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                            close: string;
+                        }[];
+                        /** @description paused: shown but not bookable */
+                        status?: "live" | "paused";
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                module: "salon" | "clinic";
+                                name: string;
+                                business: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                city: string;
+                                address: string;
+                                /** @description The first photo */
+                                photo: {
+                                    id: string;
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                } | null;
+                                /** @description Of its bookable services */
+                                categories: {
+                                    key: string;
+                                    name: string;
+                                }[];
+                                amenities: ("parking" | "wheelchair" | "air_conditioning" | "wifi" | "waiting_area" | "washrooms" | "drinking_water" | "cards_upi" | "pharmacy" | "lab" | "home_visits" | "emergency")[];
+                                audience: ("women" | "men" | "unisex") | null;
+                                /** @description The lowest price of a bookable service */
+                                priceFrom: number | null;
+                                /** @description Bookable services */
+                                services: number;
+                                /** @description Bookable stylists or doctors */
+                                staff: number;
+                                description: string | null;
+                                venue: {
+                                    address: string;
+                                    city: string;
+                                    pincode: string | null;
+                                    point: {
+                                        lat: number;
+                                        lng: number;
+                                    } | null;
+                                };
+                                photos: {
+                                    id: string;
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                }[];
+                                hours: {
+                                    /** @description 0 Sunday, 1 Monday … 6 Saturday */
+                                    day: number;
+                                    /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                    open: string;
+                                    /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                    close: string;
+                                }[];
+                                bufferMinutes: number;
+                                registration: string | null;
+                                /** @description Bookable and paused services, in the place's order */
+                                serviceList: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    description: string | null;
+                                    category: {
+                                        key: string;
+                                        name: string;
+                                    };
+                                    minutes: number;
+                                    /** @description Amount in paise */
+                                    price: number;
+                                    /** @description Who can do it; empty for everyone */
+                                    staffIds: string[];
+                                    /** @description paused: shown but not bookable */
+                                    status: "live" | "paused";
+                                }[];
+                                /** @description Bookable and paused staff, in the place's order */
+                                staffList: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    title: string | null;
+                                    about: string | null;
+                                    /** @description When they work; only the part inside the place's hours can be booked */
+                                    hours: {
+                                        /** @description 0 Sunday, 1 Monday … 6 Saturday */
+                                        day: number;
+                                        /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                        open: string;
+                                        /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                        close: string;
+                                    }[];
+                                    /** @description paused: shown but not bookable */
+                                    status: "live" | "paused";
+                                }[];
+                                refunds: {
+                                    fullHours: number;
+                                    halfHours: number;
+                                    halfPercent: number;
+                                };
+                                /** @description The refund rule in one sentence, for above the Pay button */
+                                refundRule: string;
+                                /** @description Amount in paise */
+                                platformFee: number;
+                                status: "draft" | "live" | "removed";
+                                canBook: boolean;
+                                whyNot: string | null;
+                                /** @description Live reviews */
+                                rating?: {
+                                    /** @description To one decimal; null until there are 3 reviews */
+                                    average: number | null;
+                                    count: number;
+                                };
+                                publishedAt: string | null;
+                                removal: {
+                                    reason: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
+                                /** @description What it needs before it can be published */
+                                missing: string[];
+                                /** @description Paid appointments still to come */
+                                upcoming: number;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        trace?: never;
+    };
+    "/v1/vendor/clinic/places/{id}/services": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Add a consultation to the clinic
+         * @description Categories come from GET /v1/clinic/categories. `staffIds` limits who does it; leave it out for every doctor.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        name: string;
+                        description?: string | null;
+                        /** @description A key from GET /categories */
+                        category: string;
+                        /** @description How long it takes: 15 minutes to 8 hours, in quarter hours */
+                        minutes: number;
+                        /** @description Paise, at least ₹1 */
+                        price: number;
+                        /** @description Who can do it; empty or left out for everyone */
+                        staffIds?: string[];
+                        /** @description paused: shown but not bookable */
+                        status?: "live" | "paused";
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                module: "salon" | "clinic";
+                                name: string;
+                                business: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                city: string;
+                                address: string;
+                                /** @description The first photo */
+                                photo: {
+                                    id: string;
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                } | null;
+                                /** @description Of its bookable services */
+                                categories: {
+                                    key: string;
+                                    name: string;
+                                }[];
+                                amenities: ("parking" | "wheelchair" | "air_conditioning" | "wifi" | "waiting_area" | "washrooms" | "drinking_water" | "cards_upi" | "pharmacy" | "lab" | "home_visits" | "emergency")[];
+                                audience: ("women" | "men" | "unisex") | null;
+                                /** @description The lowest price of a bookable service */
+                                priceFrom: number | null;
+                                /** @description Bookable services */
+                                services: number;
+                                /** @description Bookable stylists or doctors */
+                                staff: number;
+                                description: string | null;
+                                venue: {
+                                    address: string;
+                                    city: string;
+                                    pincode: string | null;
+                                    point: {
+                                        lat: number;
+                                        lng: number;
+                                    } | null;
+                                };
+                                photos: {
+                                    id: string;
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                }[];
+                                hours: {
+                                    /** @description 0 Sunday, 1 Monday … 6 Saturday */
+                                    day: number;
+                                    /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                    open: string;
+                                    /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                    close: string;
+                                }[];
+                                bufferMinutes: number;
+                                registration: string | null;
+                                /** @description Bookable and paused services, in the place's order */
+                                serviceList: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    description: string | null;
+                                    category: {
+                                        key: string;
+                                        name: string;
+                                    };
+                                    minutes: number;
+                                    /** @description Amount in paise */
+                                    price: number;
+                                    /** @description Who can do it; empty for everyone */
+                                    staffIds: string[];
+                                    /** @description paused: shown but not bookable */
+                                    status: "live" | "paused";
+                                }[];
+                                /** @description Bookable and paused staff, in the place's order */
+                                staffList: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    title: string | null;
+                                    about: string | null;
+                                    /** @description When they work; only the part inside the place's hours can be booked */
+                                    hours: {
+                                        /** @description 0 Sunday, 1 Monday … 6 Saturday */
+                                        day: number;
+                                        /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                        open: string;
+                                        /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                        close: string;
+                                    }[];
+                                    /** @description paused: shown but not bookable */
+                                    status: "live" | "paused";
+                                }[];
+                                refunds: {
+                                    fullHours: number;
+                                    halfHours: number;
+                                    halfPercent: number;
+                                };
+                                /** @description The refund rule in one sentence, for above the Pay button */
+                                refundRule: string;
+                                /** @description Amount in paise */
+                                platformFee: number;
+                                status: "draft" | "live" | "removed";
+                                canBook: boolean;
+                                whyNot: string | null;
+                                /** @description Live reviews */
+                                rating?: {
+                                    /** @description To one decimal; null until there are 3 reviews */
+                                    average: number | null;
+                                    count: number;
+                                };
+                                publishedAt: string | null;
+                                removal: {
+                                    reason: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
+                                /** @description What it needs before it can be published */
+                                missing: string[];
+                                /** @description Paid appointments still to come */
+                                upcoming: number;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/vendor/clinic/services/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Remove a consultation
+         * @description Appointments already booked for it stay.
+         */
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                module: "salon" | "clinic";
+                                name: string;
+                                business: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                city: string;
+                                address: string;
+                                /** @description The first photo */
+                                photo: {
+                                    id: string;
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                } | null;
+                                /** @description Of its bookable services */
+                                categories: {
+                                    key: string;
+                                    name: string;
+                                }[];
+                                amenities: ("parking" | "wheelchair" | "air_conditioning" | "wifi" | "waiting_area" | "washrooms" | "drinking_water" | "cards_upi" | "pharmacy" | "lab" | "home_visits" | "emergency")[];
+                                audience: ("women" | "men" | "unisex") | null;
+                                /** @description The lowest price of a bookable service */
+                                priceFrom: number | null;
+                                /** @description Bookable services */
+                                services: number;
+                                /** @description Bookable stylists or doctors */
+                                staff: number;
+                                description: string | null;
+                                venue: {
+                                    address: string;
+                                    city: string;
+                                    pincode: string | null;
+                                    point: {
+                                        lat: number;
+                                        lng: number;
+                                    } | null;
+                                };
+                                photos: {
+                                    id: string;
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                }[];
+                                hours: {
+                                    /** @description 0 Sunday, 1 Monday … 6 Saturday */
+                                    day: number;
+                                    /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                    open: string;
+                                    /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                    close: string;
+                                }[];
+                                bufferMinutes: number;
+                                registration: string | null;
+                                /** @description Bookable and paused services, in the place's order */
+                                serviceList: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    description: string | null;
+                                    category: {
+                                        key: string;
+                                        name: string;
+                                    };
+                                    minutes: number;
+                                    /** @description Amount in paise */
+                                    price: number;
+                                    /** @description Who can do it; empty for everyone */
+                                    staffIds: string[];
+                                    /** @description paused: shown but not bookable */
+                                    status: "live" | "paused";
+                                }[];
+                                /** @description Bookable and paused staff, in the place's order */
+                                staffList: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    title: string | null;
+                                    about: string | null;
+                                    /** @description When they work; only the part inside the place's hours can be booked */
+                                    hours: {
+                                        /** @description 0 Sunday, 1 Monday … 6 Saturday */
+                                        day: number;
+                                        /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                        open: string;
+                                        /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                        close: string;
+                                    }[];
+                                    /** @description paused: shown but not bookable */
+                                    status: "live" | "paused";
+                                }[];
+                                refunds: {
+                                    fullHours: number;
+                                    halfHours: number;
+                                    halfPercent: number;
+                                };
+                                /** @description The refund rule in one sentence, for above the Pay button */
+                                refundRule: string;
+                                /** @description Amount in paise */
+                                platformFee: number;
+                                status: "draft" | "live" | "removed";
+                                canBook: boolean;
+                                whyNot: string | null;
+                                /** @description Live reviews */
+                                rating?: {
+                                    /** @description To one decimal; null until there are 3 reviews */
+                                    average: number | null;
+                                    count: number;
+                                };
+                                publishedAt: string | null;
+                                removal: {
+                                    reason: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
+                                /** @description What it needs before it can be published */
+                                missing: string[];
+                                /** @description Paid appointments still to come */
+                                upcoming: number;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        options?: never;
+        head?: never;
+        /**
+         * Change a consultation: name, category, length, price, who does it, or pause it
+         * @description Appointments already booked keep what they paid and how long they take.
+         */
+        patch: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        name?: string;
+                        description?: string | null;
+                        /** @description A key from GET /categories */
+                        category?: string;
+                        /** @description How long it takes: 15 minutes to 8 hours, in quarter hours */
+                        minutes?: number;
+                        /** @description Paise, at least ₹1 */
+                        price?: number;
+                        /** @description Who can do it; empty or left out for everyone */
+                        staffIds?: string[];
+                        /** @description paused: shown but not bookable */
+                        status?: "live" | "paused";
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                module: "salon" | "clinic";
+                                name: string;
+                                business: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                city: string;
+                                address: string;
+                                /** @description The first photo */
+                                photo: {
+                                    id: string;
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                } | null;
+                                /** @description Of its bookable services */
+                                categories: {
+                                    key: string;
+                                    name: string;
+                                }[];
+                                amenities: ("parking" | "wheelchair" | "air_conditioning" | "wifi" | "waiting_area" | "washrooms" | "drinking_water" | "cards_upi" | "pharmacy" | "lab" | "home_visits" | "emergency")[];
+                                audience: ("women" | "men" | "unisex") | null;
+                                /** @description The lowest price of a bookable service */
+                                priceFrom: number | null;
+                                /** @description Bookable services */
+                                services: number;
+                                /** @description Bookable stylists or doctors */
+                                staff: number;
+                                description: string | null;
+                                venue: {
+                                    address: string;
+                                    city: string;
+                                    pincode: string | null;
+                                    point: {
+                                        lat: number;
+                                        lng: number;
+                                    } | null;
+                                };
+                                photos: {
+                                    id: string;
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                }[];
+                                hours: {
+                                    /** @description 0 Sunday, 1 Monday … 6 Saturday */
+                                    day: number;
+                                    /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                    open: string;
+                                    /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                    close: string;
+                                }[];
+                                bufferMinutes: number;
+                                registration: string | null;
+                                /** @description Bookable and paused services, in the place's order */
+                                serviceList: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    description: string | null;
+                                    category: {
+                                        key: string;
+                                        name: string;
+                                    };
+                                    minutes: number;
+                                    /** @description Amount in paise */
+                                    price: number;
+                                    /** @description Who can do it; empty for everyone */
+                                    staffIds: string[];
+                                    /** @description paused: shown but not bookable */
+                                    status: "live" | "paused";
+                                }[];
+                                /** @description Bookable and paused staff, in the place's order */
+                                staffList: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    title: string | null;
+                                    about: string | null;
+                                    /** @description When they work; only the part inside the place's hours can be booked */
+                                    hours: {
+                                        /** @description 0 Sunday, 1 Monday … 6 Saturday */
+                                        day: number;
+                                        /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                        open: string;
+                                        /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                        close: string;
+                                    }[];
+                                    /** @description paused: shown but not bookable */
+                                    status: "live" | "paused";
+                                }[];
+                                refunds: {
+                                    fullHours: number;
+                                    halfHours: number;
+                                    halfPercent: number;
+                                };
+                                /** @description The refund rule in one sentence, for above the Pay button */
+                                refundRule: string;
+                                /** @description Amount in paise */
+                                platformFee: number;
+                                status: "draft" | "live" | "removed";
+                                canBook: boolean;
+                                whyNot: string | null;
+                                /** @description Live reviews */
+                                rating?: {
+                                    /** @description To one decimal; null until there are 3 reviews */
+                                    average: number | null;
+                                    count: number;
+                                };
+                                publishedAt: string | null;
+                                removal: {
+                                    reason: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
+                                /** @description What it needs before it can be published */
+                                missing: string[];
+                                /** @description Paid appointments still to come */
+                                upcoming: number;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        trace?: never;
+    };
     "/v1/vendor/businesses/{id}/activity": {
         parameters: {
             query?: never;
@@ -22159,11 +27307,11 @@ export interface paths {
                                 /** Format: date-time */
                                 createdAt: string;
                                 editedAt: string | null;
-                                /** @description The kind of business: print, events, coaching, turf, stays (PG and hostels), a local shop or a freelancer */
-                                module?: "pod" | "events" | "coaching" | "turf" | "stays" | "shop" | "gigs";
+                                /** @description The kind of business: print, events, coaching, turf, stays (PG and hostels), a local shop, a freelancer, a salon or a clinic */
+                                module?: "pod" | "events" | "coaching" | "turf" | "stays" | "shop" | "gigs" | "salon" | "clinic";
                                 /** @description The event or course reviewed; null for print */
                                 listing?: {
-                                    type: "event" | "course" | "ground" | "property" | "product" | "gig";
+                                    type: "event" | "course" | "ground" | "property" | "product" | "gig" | "place";
                                     /** @description MongoDB ObjectId as hex */
                                     id: string;
                                 } | null;
@@ -22270,11 +27418,11 @@ export interface paths {
                                 /** Format: date-time */
                                 createdAt: string;
                                 editedAt: string | null;
-                                /** @description The kind of business: print, events, coaching, turf, stays (PG and hostels), a local shop or a freelancer */
-                                module?: "pod" | "events" | "coaching" | "turf" | "stays" | "shop" | "gigs";
+                                /** @description The kind of business: print, events, coaching, turf, stays (PG and hostels), a local shop, a freelancer, a salon or a clinic */
+                                module?: "pod" | "events" | "coaching" | "turf" | "stays" | "shop" | "gigs" | "salon" | "clinic";
                                 /** @description The event or course reviewed; null for print */
                                 listing?: {
-                                    type: "event" | "course" | "ground" | "property" | "product" | "gig";
+                                    type: "event" | "course" | "ground" | "property" | "product" | "gig" | "place";
                                     /** @description MongoDB ObjectId as hex */
                                     id: string;
                                 } | null;
@@ -22355,11 +27503,11 @@ export interface paths {
                                 /** Format: date-time */
                                 createdAt: string;
                                 editedAt: string | null;
-                                /** @description The kind of business: print, events, coaching, turf, stays (PG and hostels), a local shop or a freelancer */
-                                module?: "pod" | "events" | "coaching" | "turf" | "stays" | "shop" | "gigs";
+                                /** @description The kind of business: print, events, coaching, turf, stays (PG and hostels), a local shop, a freelancer, a salon or a clinic */
+                                module?: "pod" | "events" | "coaching" | "turf" | "stays" | "shop" | "gigs" | "salon" | "clinic";
                                 /** @description The event or course reviewed; null for print */
                                 listing?: {
-                                    type: "event" | "course" | "ground" | "property" | "product" | "gig";
+                                    type: "event" | "course" | "ground" | "property" | "product" | "gig" | "place";
                                     /** @description MongoDB ObjectId as hex */
                                     id: string;
                                 } | null;
@@ -22427,8 +27575,8 @@ export interface paths {
                         "application/json": {
                             data: {
                                 categories: {
-                                    /** @description pod is print on demand. turf is sports grounds and courts booked by the slot. shop is local shops that deliver in their city. gigs is a freelancer's profile, made with POST /v1/gigs/me rather than here */
-                                    module: "pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "gigs";
+                                    /** @description pod is print on demand. turf is sports grounds and courts booked by the slot. shop is local shops that deliver in their city. gigs is a freelancer's profile, made with POST /v1/gigs/me rather than here. salon is salons and spas, clinic is clinics and hospitals; both are booked by appointment */
+                                    module: "pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "gigs" | "salon" | "clinic";
                                     label: string;
                                     description: string;
                                     live: boolean;
@@ -22441,7 +27589,7 @@ export interface paths {
                                          * @description Belongs to one module; GET /v1/vendor/catalog lists them
                                          * @enum {unknown}
                                          */
-                                        id: "print_shop" | "concert" | "sports_event" | "meetup" | "coaching" | "pg" | "hostel" | "coliving" | "turf" | "sports_complex" | "court" | "clothing" | "electronics" | "grocery" | "gifts" | "bakery" | "general_store" | "freelancer";
+                                        id: "print_shop" | "concert" | "sports_event" | "meetup" | "coaching" | "pg" | "hostel" | "coliving" | "turf" | "sports_complex" | "court" | "clothing" | "electronics" | "grocery" | "gifts" | "bakery" | "general_store" | "freelancer" | "salon" | "spa" | "barber" | "beauty_parlour" | "clinic" | "dental" | "hospital" | "diagnostic";
                                         label: string;
                                         description: string;
                                         examples: string;
@@ -22542,13 +27690,13 @@ export interface paths {
                             data: {
                                 /** @description MongoDB ObjectId as hex */
                                 id: string;
-                                /** @description pod is print on demand. turf is sports grounds and courts booked by the slot. shop is local shops that deliver in their city. gigs is a freelancer's profile, made with POST /v1/gigs/me rather than here */
-                                module: "pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "gigs";
+                                /** @description pod is print on demand. turf is sports grounds and courts booked by the slot. shop is local shops that deliver in their city. gigs is a freelancer's profile, made with POST /v1/gigs/me rather than here. salon is salons and spas, clinic is clinics and hospitals; both are booked by appointment */
+                                module: "pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "gigs" | "salon" | "clinic";
                                 /**
                                  * @description Belongs to one module; GET /v1/vendor/catalog lists them
                                  * @enum {unknown}
                                  */
-                                type: "print_shop" | "concert" | "sports_event" | "meetup" | "coaching" | "pg" | "hostel" | "coliving" | "turf" | "sports_complex" | "court" | "clothing" | "electronics" | "grocery" | "gifts" | "bakery" | "general_store" | "freelancer";
+                                type: "print_shop" | "concert" | "sports_event" | "meetup" | "coaching" | "pg" | "hostel" | "coliving" | "turf" | "sports_complex" | "court" | "clothing" | "electronics" | "grocery" | "gifts" | "bakery" | "general_store" | "freelancer" | "salon" | "spa" | "barber" | "beauty_parlour" | "clinic" | "dental" | "hospital" | "diagnostic";
                                 name: string;
                                 description: string | null;
                                 phone: string | null;
@@ -22689,13 +27837,13 @@ export interface paths {
             requestBody: {
                 content: {
                     "application/json": {
-                        /** @description pod is print on demand. turf is sports grounds and courts booked by the slot. shop is local shops that deliver in their city. gigs is a freelancer's profile, made with POST /v1/gigs/me rather than here */
-                        module: "pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "gigs";
+                        /** @description pod is print on demand. turf is sports grounds and courts booked by the slot. shop is local shops that deliver in their city. gigs is a freelancer's profile, made with POST /v1/gigs/me rather than here. salon is salons and spas, clinic is clinics and hospitals; both are booked by appointment */
+                        module: "pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "gigs" | "salon" | "clinic";
                         /**
                          * @description Belongs to one module; GET /v1/vendor/catalog lists them
                          * @enum {unknown}
                          */
-                        type: "print_shop" | "concert" | "sports_event" | "meetup" | "coaching" | "pg" | "hostel" | "coliving" | "turf" | "sports_complex" | "court" | "clothing" | "electronics" | "grocery" | "gifts" | "bakery" | "general_store" | "freelancer";
+                        type: "print_shop" | "concert" | "sports_event" | "meetup" | "coaching" | "pg" | "hostel" | "coliving" | "turf" | "sports_complex" | "court" | "clothing" | "electronics" | "grocery" | "gifts" | "bakery" | "general_store" | "freelancer" | "salon" | "spa" | "barber" | "beauty_parlour" | "clinic" | "dental" | "hospital" | "diagnostic";
                         name: string;
                         /** @description 10-digit mobile number */
                         phone: string;
@@ -22729,13 +27877,13 @@ export interface paths {
                             data: {
                                 /** @description MongoDB ObjectId as hex */
                                 id: string;
-                                /** @description pod is print on demand. turf is sports grounds and courts booked by the slot. shop is local shops that deliver in their city. gigs is a freelancer's profile, made with POST /v1/gigs/me rather than here */
-                                module: "pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "gigs";
+                                /** @description pod is print on demand. turf is sports grounds and courts booked by the slot. shop is local shops that deliver in their city. gigs is a freelancer's profile, made with POST /v1/gigs/me rather than here. salon is salons and spas, clinic is clinics and hospitals; both are booked by appointment */
+                                module: "pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "gigs" | "salon" | "clinic";
                                 /**
                                  * @description Belongs to one module; GET /v1/vendor/catalog lists them
                                  * @enum {unknown}
                                  */
-                                type: "print_shop" | "concert" | "sports_event" | "meetup" | "coaching" | "pg" | "hostel" | "coliving" | "turf" | "sports_complex" | "court" | "clothing" | "electronics" | "grocery" | "gifts" | "bakery" | "general_store" | "freelancer";
+                                type: "print_shop" | "concert" | "sports_event" | "meetup" | "coaching" | "pg" | "hostel" | "coliving" | "turf" | "sports_complex" | "court" | "clothing" | "electronics" | "grocery" | "gifts" | "bakery" | "general_store" | "freelancer" | "salon" | "spa" | "barber" | "beauty_parlour" | "clinic" | "dental" | "hospital" | "diagnostic";
                                 name: string;
                                 description: string | null;
                                 phone: string | null;
@@ -22896,13 +28044,13 @@ export interface paths {
                             data: {
                                 /** @description MongoDB ObjectId as hex */
                                 id: string;
-                                /** @description pod is print on demand. turf is sports grounds and courts booked by the slot. shop is local shops that deliver in their city. gigs is a freelancer's profile, made with POST /v1/gigs/me rather than here */
-                                module: "pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "gigs";
+                                /** @description pod is print on demand. turf is sports grounds and courts booked by the slot. shop is local shops that deliver in their city. gigs is a freelancer's profile, made with POST /v1/gigs/me rather than here. salon is salons and spas, clinic is clinics and hospitals; both are booked by appointment */
+                                module: "pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "gigs" | "salon" | "clinic";
                                 /**
                                  * @description Belongs to one module; GET /v1/vendor/catalog lists them
                                  * @enum {unknown}
                                  */
-                                type: "print_shop" | "concert" | "sports_event" | "meetup" | "coaching" | "pg" | "hostel" | "coliving" | "turf" | "sports_complex" | "court" | "clothing" | "electronics" | "grocery" | "gifts" | "bakery" | "general_store" | "freelancer";
+                                type: "print_shop" | "concert" | "sports_event" | "meetup" | "coaching" | "pg" | "hostel" | "coliving" | "turf" | "sports_complex" | "court" | "clothing" | "electronics" | "grocery" | "gifts" | "bakery" | "general_store" | "freelancer" | "salon" | "spa" | "barber" | "beauty_parlour" | "clinic" | "dental" | "hospital" | "diagnostic";
                                 name: string;
                                 description: string | null;
                                 phone: string | null;
@@ -23134,13 +28282,13 @@ export interface paths {
                             data: {
                                 /** @description MongoDB ObjectId as hex */
                                 id: string;
-                                /** @description pod is print on demand. turf is sports grounds and courts booked by the slot. shop is local shops that deliver in their city. gigs is a freelancer's profile, made with POST /v1/gigs/me rather than here */
-                                module: "pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "gigs";
+                                /** @description pod is print on demand. turf is sports grounds and courts booked by the slot. shop is local shops that deliver in their city. gigs is a freelancer's profile, made with POST /v1/gigs/me rather than here. salon is salons and spas, clinic is clinics and hospitals; both are booked by appointment */
+                                module: "pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "gigs" | "salon" | "clinic";
                                 /**
                                  * @description Belongs to one module; GET /v1/vendor/catalog lists them
                                  * @enum {unknown}
                                  */
-                                type: "print_shop" | "concert" | "sports_event" | "meetup" | "coaching" | "pg" | "hostel" | "coliving" | "turf" | "sports_complex" | "court" | "clothing" | "electronics" | "grocery" | "gifts" | "bakery" | "general_store" | "freelancer";
+                                type: "print_shop" | "concert" | "sports_event" | "meetup" | "coaching" | "pg" | "hostel" | "coliving" | "turf" | "sports_complex" | "court" | "clothing" | "electronics" | "grocery" | "gifts" | "bakery" | "general_store" | "freelancer" | "salon" | "spa" | "barber" | "beauty_parlour" | "clinic" | "dental" | "hospital" | "diagnostic";
                                 name: string;
                                 description: string | null;
                                 phone: string | null;
@@ -23350,13 +28498,13 @@ export interface paths {
                             data: {
                                 /** @description MongoDB ObjectId as hex */
                                 id: string;
-                                /** @description pod is print on demand. turf is sports grounds and courts booked by the slot. shop is local shops that deliver in their city. gigs is a freelancer's profile, made with POST /v1/gigs/me rather than here */
-                                module: "pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "gigs";
+                                /** @description pod is print on demand. turf is sports grounds and courts booked by the slot. shop is local shops that deliver in their city. gigs is a freelancer's profile, made with POST /v1/gigs/me rather than here. salon is salons and spas, clinic is clinics and hospitals; both are booked by appointment */
+                                module: "pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "gigs" | "salon" | "clinic";
                                 /**
                                  * @description Belongs to one module; GET /v1/vendor/catalog lists them
                                  * @enum {unknown}
                                  */
-                                type: "print_shop" | "concert" | "sports_event" | "meetup" | "coaching" | "pg" | "hostel" | "coliving" | "turf" | "sports_complex" | "court" | "clothing" | "electronics" | "grocery" | "gifts" | "bakery" | "general_store" | "freelancer";
+                                type: "print_shop" | "concert" | "sports_event" | "meetup" | "coaching" | "pg" | "hostel" | "coliving" | "turf" | "sports_complex" | "court" | "clothing" | "electronics" | "grocery" | "gifts" | "bakery" | "general_store" | "freelancer" | "salon" | "spa" | "barber" | "beauty_parlour" | "clinic" | "dental" | "hospital" | "diagnostic";
                                 name: string;
                                 description: string | null;
                                 phone: string | null;
@@ -23518,13 +28666,13 @@ export interface paths {
                             data: {
                                 /** @description MongoDB ObjectId as hex */
                                 id: string;
-                                /** @description pod is print on demand. turf is sports grounds and courts booked by the slot. shop is local shops that deliver in their city. gigs is a freelancer's profile, made with POST /v1/gigs/me rather than here */
-                                module: "pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "gigs";
+                                /** @description pod is print on demand. turf is sports grounds and courts booked by the slot. shop is local shops that deliver in their city. gigs is a freelancer's profile, made with POST /v1/gigs/me rather than here. salon is salons and spas, clinic is clinics and hospitals; both are booked by appointment */
+                                module: "pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "gigs" | "salon" | "clinic";
                                 /**
                                  * @description Belongs to one module; GET /v1/vendor/catalog lists them
                                  * @enum {unknown}
                                  */
-                                type: "print_shop" | "concert" | "sports_event" | "meetup" | "coaching" | "pg" | "hostel" | "coliving" | "turf" | "sports_complex" | "court" | "clothing" | "electronics" | "grocery" | "gifts" | "bakery" | "general_store" | "freelancer";
+                                type: "print_shop" | "concert" | "sports_event" | "meetup" | "coaching" | "pg" | "hostel" | "coliving" | "turf" | "sports_complex" | "court" | "clothing" | "electronics" | "grocery" | "gifts" | "bakery" | "general_store" | "freelancer" | "salon" | "spa" | "barber" | "beauty_parlour" | "clinic" | "dental" | "hospital" | "diagnostic";
                                 name: string;
                                 description: string | null;
                                 phone: string | null;
@@ -23692,13 +28840,13 @@ export interface paths {
                             data: {
                                 /** @description MongoDB ObjectId as hex */
                                 id: string;
-                                /** @description pod is print on demand. turf is sports grounds and courts booked by the slot. shop is local shops that deliver in their city. gigs is a freelancer's profile, made with POST /v1/gigs/me rather than here */
-                                module: "pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "gigs";
+                                /** @description pod is print on demand. turf is sports grounds and courts booked by the slot. shop is local shops that deliver in their city. gigs is a freelancer's profile, made with POST /v1/gigs/me rather than here. salon is salons and spas, clinic is clinics and hospitals; both are booked by appointment */
+                                module: "pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "gigs" | "salon" | "clinic";
                                 /**
                                  * @description Belongs to one module; GET /v1/vendor/catalog lists them
                                  * @enum {unknown}
                                  */
-                                type: "print_shop" | "concert" | "sports_event" | "meetup" | "coaching" | "pg" | "hostel" | "coliving" | "turf" | "sports_complex" | "court" | "clothing" | "electronics" | "grocery" | "gifts" | "bakery" | "general_store" | "freelancer";
+                                type: "print_shop" | "concert" | "sports_event" | "meetup" | "coaching" | "pg" | "hostel" | "coliving" | "turf" | "sports_complex" | "court" | "clothing" | "electronics" | "grocery" | "gifts" | "bakery" | "general_store" | "freelancer" | "salon" | "spa" | "barber" | "beauty_parlour" | "clinic" | "dental" | "hospital" | "diagnostic";
                                 name: string;
                                 description: string | null;
                                 phone: string | null;
@@ -23863,13 +29011,13 @@ export interface paths {
                             data: {
                                 /** @description MongoDB ObjectId as hex */
                                 id: string;
-                                /** @description pod is print on demand. turf is sports grounds and courts booked by the slot. shop is local shops that deliver in their city. gigs is a freelancer's profile, made with POST /v1/gigs/me rather than here */
-                                module: "pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "gigs";
+                                /** @description pod is print on demand. turf is sports grounds and courts booked by the slot. shop is local shops that deliver in their city. gigs is a freelancer's profile, made with POST /v1/gigs/me rather than here. salon is salons and spas, clinic is clinics and hospitals; both are booked by appointment */
+                                module: "pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "gigs" | "salon" | "clinic";
                                 /**
                                  * @description Belongs to one module; GET /v1/vendor/catalog lists them
                                  * @enum {unknown}
                                  */
-                                type: "print_shop" | "concert" | "sports_event" | "meetup" | "coaching" | "pg" | "hostel" | "coliving" | "turf" | "sports_complex" | "court" | "clothing" | "electronics" | "grocery" | "gifts" | "bakery" | "general_store" | "freelancer";
+                                type: "print_shop" | "concert" | "sports_event" | "meetup" | "coaching" | "pg" | "hostel" | "coliving" | "turf" | "sports_complex" | "court" | "clothing" | "electronics" | "grocery" | "gifts" | "bakery" | "general_store" | "freelancer" | "salon" | "spa" | "barber" | "beauty_parlour" | "clinic" | "dental" | "hospital" | "diagnostic";
                                 name: string;
                                 description: string | null;
                                 phone: string | null;
@@ -24035,13 +29183,13 @@ export interface paths {
                             data: {
                                 /** @description MongoDB ObjectId as hex */
                                 id: string;
-                                /** @description pod is print on demand. turf is sports grounds and courts booked by the slot. shop is local shops that deliver in their city. gigs is a freelancer's profile, made with POST /v1/gigs/me rather than here */
-                                module: "pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "gigs";
+                                /** @description pod is print on demand. turf is sports grounds and courts booked by the slot. shop is local shops that deliver in their city. gigs is a freelancer's profile, made with POST /v1/gigs/me rather than here. salon is salons and spas, clinic is clinics and hospitals; both are booked by appointment */
+                                module: "pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "gigs" | "salon" | "clinic";
                                 /**
                                  * @description Belongs to one module; GET /v1/vendor/catalog lists them
                                  * @enum {unknown}
                                  */
-                                type: "print_shop" | "concert" | "sports_event" | "meetup" | "coaching" | "pg" | "hostel" | "coliving" | "turf" | "sports_complex" | "court" | "clothing" | "electronics" | "grocery" | "gifts" | "bakery" | "general_store" | "freelancer";
+                                type: "print_shop" | "concert" | "sports_event" | "meetup" | "coaching" | "pg" | "hostel" | "coliving" | "turf" | "sports_complex" | "court" | "clothing" | "electronics" | "grocery" | "gifts" | "bakery" | "general_store" | "freelancer" | "salon" | "spa" | "barber" | "beauty_parlour" | "clinic" | "dental" | "hospital" | "diagnostic";
                                 name: string;
                                 description: string | null;
                                 phone: string | null;
@@ -24207,13 +29355,13 @@ export interface paths {
                             data: {
                                 /** @description MongoDB ObjectId as hex */
                                 id: string;
-                                /** @description pod is print on demand. turf is sports grounds and courts booked by the slot. shop is local shops that deliver in their city. gigs is a freelancer's profile, made with POST /v1/gigs/me rather than here */
-                                module: "pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "gigs";
+                                /** @description pod is print on demand. turf is sports grounds and courts booked by the slot. shop is local shops that deliver in their city. gigs is a freelancer's profile, made with POST /v1/gigs/me rather than here. salon is salons and spas, clinic is clinics and hospitals; both are booked by appointment */
+                                module: "pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "gigs" | "salon" | "clinic";
                                 /**
                                  * @description Belongs to one module; GET /v1/vendor/catalog lists them
                                  * @enum {unknown}
                                  */
-                                type: "print_shop" | "concert" | "sports_event" | "meetup" | "coaching" | "pg" | "hostel" | "coliving" | "turf" | "sports_complex" | "court" | "clothing" | "electronics" | "grocery" | "gifts" | "bakery" | "general_store" | "freelancer";
+                                type: "print_shop" | "concert" | "sports_event" | "meetup" | "coaching" | "pg" | "hostel" | "coliving" | "turf" | "sports_complex" | "court" | "clothing" | "electronics" | "grocery" | "gifts" | "bakery" | "general_store" | "freelancer" | "salon" | "spa" | "barber" | "beauty_parlour" | "clinic" | "dental" | "hospital" | "diagnostic";
                                 name: string;
                                 description: string | null;
                                 phone: string | null;
@@ -26170,11 +31318,11 @@ export interface paths {
                                 /** Format: date-time */
                                 createdAt: string;
                                 editedAt: string | null;
-                                /** @description The kind of business: print, events, coaching, turf, stays (PG and hostels), a local shop or a freelancer */
-                                module?: "pod" | "events" | "coaching" | "turf" | "stays" | "shop" | "gigs";
+                                /** @description The kind of business: print, events, coaching, turf, stays (PG and hostels), a local shop, a freelancer, a salon or a clinic */
+                                module?: "pod" | "events" | "coaching" | "turf" | "stays" | "shop" | "gigs" | "salon" | "clinic";
                                 /** @description The event or course reviewed; null for print */
                                 listing?: {
-                                    type: "event" | "course" | "ground" | "property" | "product" | "gig";
+                                    type: "event" | "course" | "ground" | "property" | "product" | "gig" | "place";
                                     /** @description MongoDB ObjectId as hex */
                                     id: string;
                                 } | null;
@@ -26264,11 +31412,11 @@ export interface paths {
                                 /** Format: date-time */
                                 createdAt: string;
                                 editedAt: string | null;
-                                /** @description The kind of business: print, events, coaching, turf, stays (PG and hostels), a local shop or a freelancer */
-                                module?: "pod" | "events" | "coaching" | "turf" | "stays" | "shop" | "gigs";
+                                /** @description The kind of business: print, events, coaching, turf, stays (PG and hostels), a local shop, a freelancer, a salon or a clinic */
+                                module?: "pod" | "events" | "coaching" | "turf" | "stays" | "shop" | "gigs" | "salon" | "clinic";
                                 /** @description The event or course reviewed; null for print */
                                 listing?: {
-                                    type: "event" | "course" | "ground" | "property" | "product" | "gig";
+                                    type: "event" | "course" | "ground" | "property" | "product" | "gig" | "place";
                                     /** @description MongoDB ObjectId as hex */
                                     id: string;
                                 } | null;
@@ -26419,11 +31567,11 @@ export interface paths {
                                 /** Format: date-time */
                                 createdAt: string;
                                 editedAt: string | null;
-                                /** @description The kind of business: print, events, coaching, turf, stays (PG and hostels), a local shop or a freelancer */
-                                module?: "pod" | "events" | "coaching" | "turf" | "stays" | "shop" | "gigs";
+                                /** @description The kind of business: print, events, coaching, turf, stays (PG and hostels), a local shop, a freelancer, a salon or a clinic */
+                                module?: "pod" | "events" | "coaching" | "turf" | "stays" | "shop" | "gigs" | "salon" | "clinic";
                                 /** @description The event or course reviewed; null for print */
                                 listing?: {
-                                    type: "event" | "course" | "ground" | "property" | "product" | "gig";
+                                    type: "event" | "course" | "ground" | "property" | "product" | "gig" | "place";
                                     /** @description MongoDB ObjectId as hex */
                                     id: string;
                                 } | null;
@@ -26581,7 +31729,7 @@ export interface paths {
                                  * @description Belongs to one module; GET /v1/vendor/catalog lists them
                                  * @enum {unknown}
                                  */
-                                type: "print_shop" | "concert" | "sports_event" | "meetup" | "coaching" | "pg" | "hostel" | "coliving" | "turf" | "sports_complex" | "court" | "clothing" | "electronics" | "grocery" | "gifts" | "bakery" | "general_store" | "freelancer";
+                                type: "print_shop" | "concert" | "sports_event" | "meetup" | "coaching" | "pg" | "hostel" | "coliving" | "turf" | "sports_complex" | "court" | "clothing" | "electronics" | "grocery" | "gifts" | "bakery" | "general_store" | "freelancer" | "salon" | "spa" | "barber" | "beauty_parlour" | "clinic" | "dental" | "hospital" | "diagnostic";
                                 typeLabel: string;
                                 cover: {
                                     url: string;
@@ -26685,7 +31833,7 @@ export interface paths {
                                  * @description Belongs to one module; GET /v1/vendor/catalog lists them
                                  * @enum {unknown}
                                  */
-                                type: "print_shop" | "concert" | "sports_event" | "meetup" | "coaching" | "pg" | "hostel" | "coliving" | "turf" | "sports_complex" | "court" | "clothing" | "electronics" | "grocery" | "gifts" | "bakery" | "general_store" | "freelancer";
+                                type: "print_shop" | "concert" | "sports_event" | "meetup" | "coaching" | "pg" | "hostel" | "coliving" | "turf" | "sports_complex" | "court" | "clothing" | "electronics" | "grocery" | "gifts" | "bakery" | "general_store" | "freelancer" | "salon" | "spa" | "barber" | "beauty_parlour" | "clinic" | "dental" | "hospital" | "diagnostic";
                                 typeLabel: string;
                                 cover: {
                                     url: string;
@@ -27644,11 +32792,11 @@ export interface paths {
                                 /** Format: date-time */
                                 createdAt: string;
                                 editedAt: string | null;
-                                /** @description The kind of business: print, events, coaching, turf, stays (PG and hostels), a local shop or a freelancer */
-                                module?: "pod" | "events" | "coaching" | "turf" | "stays" | "shop" | "gigs";
+                                /** @description The kind of business: print, events, coaching, turf, stays (PG and hostels), a local shop, a freelancer, a salon or a clinic */
+                                module?: "pod" | "events" | "coaching" | "turf" | "stays" | "shop" | "gigs" | "salon" | "clinic";
                                 /** @description The event or course reviewed; null for print */
                                 listing?: {
-                                    type: "event" | "course" | "ground" | "property" | "product" | "gig";
+                                    type: "event" | "course" | "ground" | "property" | "product" | "gig" | "place";
                                     /** @description MongoDB ObjectId as hex */
                                     id: string;
                                 } | null;
@@ -27738,11 +32886,11 @@ export interface paths {
                                 /** Format: date-time */
                                 createdAt: string;
                                 editedAt: string | null;
-                                /** @description The kind of business: print, events, coaching, turf, stays (PG and hostels), a local shop or a freelancer */
-                                module?: "pod" | "events" | "coaching" | "turf" | "stays" | "shop" | "gigs";
+                                /** @description The kind of business: print, events, coaching, turf, stays (PG and hostels), a local shop, a freelancer, a salon or a clinic */
+                                module?: "pod" | "events" | "coaching" | "turf" | "stays" | "shop" | "gigs" | "salon" | "clinic";
                                 /** @description The event or course reviewed; null for print */
                                 listing?: {
-                                    type: "event" | "course" | "ground" | "property" | "product" | "gig";
+                                    type: "event" | "course" | "ground" | "property" | "product" | "gig" | "place";
                                     /** @description MongoDB ObjectId as hex */
                                     id: string;
                                 } | null;
@@ -27893,11 +33041,11 @@ export interface paths {
                                 /** Format: date-time */
                                 createdAt: string;
                                 editedAt: string | null;
-                                /** @description The kind of business: print, events, coaching, turf, stays (PG and hostels), a local shop or a freelancer */
-                                module?: "pod" | "events" | "coaching" | "turf" | "stays" | "shop" | "gigs";
+                                /** @description The kind of business: print, events, coaching, turf, stays (PG and hostels), a local shop, a freelancer, a salon or a clinic */
+                                module?: "pod" | "events" | "coaching" | "turf" | "stays" | "shop" | "gigs" | "salon" | "clinic";
                                 /** @description The event or course reviewed; null for print */
                                 listing?: {
-                                    type: "event" | "course" | "ground" | "property" | "product" | "gig";
+                                    type: "event" | "course" | "ground" | "property" | "product" | "gig" | "place";
                                     /** @description MongoDB ObjectId as hex */
                                     id: string;
                                 } | null;
@@ -30913,11 +36061,11 @@ export interface paths {
                                 /** Format: date-time */
                                 createdAt: string;
                                 editedAt: string | null;
-                                /** @description The kind of business: print, events, coaching, turf, stays (PG and hostels), a local shop or a freelancer */
-                                module?: "pod" | "events" | "coaching" | "turf" | "stays" | "shop" | "gigs";
+                                /** @description The kind of business: print, events, coaching, turf, stays (PG and hostels), a local shop, a freelancer, a salon or a clinic */
+                                module?: "pod" | "events" | "coaching" | "turf" | "stays" | "shop" | "gigs" | "salon" | "clinic";
                                 /** @description The event or course reviewed; null for print */
                                 listing?: {
-                                    type: "event" | "course" | "ground" | "property" | "product" | "gig";
+                                    type: "event" | "course" | "ground" | "property" | "product" | "gig" | "place";
                                     /** @description MongoDB ObjectId as hex */
                                     id: string;
                                 } | null;
@@ -31007,11 +36155,11 @@ export interface paths {
                                 /** Format: date-time */
                                 createdAt: string;
                                 editedAt: string | null;
-                                /** @description The kind of business: print, events, coaching, turf, stays (PG and hostels), a local shop or a freelancer */
-                                module?: "pod" | "events" | "coaching" | "turf" | "stays" | "shop" | "gigs";
+                                /** @description The kind of business: print, events, coaching, turf, stays (PG and hostels), a local shop, a freelancer, a salon or a clinic */
+                                module?: "pod" | "events" | "coaching" | "turf" | "stays" | "shop" | "gigs" | "salon" | "clinic";
                                 /** @description The event or course reviewed; null for print */
                                 listing?: {
-                                    type: "event" | "course" | "ground" | "property" | "product" | "gig";
+                                    type: "event" | "course" | "ground" | "property" | "product" | "gig" | "place";
                                     /** @description MongoDB ObjectId as hex */
                                     id: string;
                                 } | null;
@@ -31162,11 +36310,11 @@ export interface paths {
                                 /** Format: date-time */
                                 createdAt: string;
                                 editedAt: string | null;
-                                /** @description The kind of business: print, events, coaching, turf, stays (PG and hostels), a local shop or a freelancer */
-                                module?: "pod" | "events" | "coaching" | "turf" | "stays" | "shop" | "gigs";
+                                /** @description The kind of business: print, events, coaching, turf, stays (PG and hostels), a local shop, a freelancer, a salon or a clinic */
+                                module?: "pod" | "events" | "coaching" | "turf" | "stays" | "shop" | "gigs" | "salon" | "clinic";
                                 /** @description The event or course reviewed; null for print */
                                 listing?: {
-                                    type: "event" | "course" | "ground" | "property" | "product" | "gig";
+                                    type: "event" | "course" | "ground" | "property" | "product" | "gig" | "place";
                                     /** @description MongoDB ObjectId as hex */
                                     id: string;
                                 } | null;
@@ -35803,11 +40951,11 @@ export interface paths {
                                 /** Format: date-time */
                                 createdAt: string;
                                 editedAt: string | null;
-                                /** @description The kind of business: print, events, coaching, turf, stays (PG and hostels), a local shop or a freelancer */
-                                module?: "pod" | "events" | "coaching" | "turf" | "stays" | "shop" | "gigs";
+                                /** @description The kind of business: print, events, coaching, turf, stays (PG and hostels), a local shop, a freelancer, a salon or a clinic */
+                                module?: "pod" | "events" | "coaching" | "turf" | "stays" | "shop" | "gigs" | "salon" | "clinic";
                                 /** @description The event or course reviewed; null for print */
                                 listing?: {
-                                    type: "event" | "course" | "ground" | "property" | "product" | "gig";
+                                    type: "event" | "course" | "ground" | "property" | "product" | "gig" | "place";
                                     /** @description MongoDB ObjectId as hex */
                                     id: string;
                                 } | null;
@@ -35897,11 +41045,11 @@ export interface paths {
                                 /** Format: date-time */
                                 createdAt: string;
                                 editedAt: string | null;
-                                /** @description The kind of business: print, events, coaching, turf, stays (PG and hostels), a local shop or a freelancer */
-                                module?: "pod" | "events" | "coaching" | "turf" | "stays" | "shop" | "gigs";
+                                /** @description The kind of business: print, events, coaching, turf, stays (PG and hostels), a local shop, a freelancer, a salon or a clinic */
+                                module?: "pod" | "events" | "coaching" | "turf" | "stays" | "shop" | "gigs" | "salon" | "clinic";
                                 /** @description The event or course reviewed; null for print */
                                 listing?: {
-                                    type: "event" | "course" | "ground" | "property" | "product" | "gig";
+                                    type: "event" | "course" | "ground" | "property" | "product" | "gig" | "place";
                                     /** @description MongoDB ObjectId as hex */
                                     id: string;
                                 } | null;
@@ -36052,11 +41200,11 @@ export interface paths {
                                 /** Format: date-time */
                                 createdAt: string;
                                 editedAt: string | null;
-                                /** @description The kind of business: print, events, coaching, turf, stays (PG and hostels), a local shop or a freelancer */
-                                module?: "pod" | "events" | "coaching" | "turf" | "stays" | "shop" | "gigs";
+                                /** @description The kind of business: print, events, coaching, turf, stays (PG and hostels), a local shop, a freelancer, a salon or a clinic */
+                                module?: "pod" | "events" | "coaching" | "turf" | "stays" | "shop" | "gigs" | "salon" | "clinic";
                                 /** @description The event or course reviewed; null for print */
                                 listing?: {
-                                    type: "event" | "course" | "ground" | "property" | "product" | "gig";
+                                    type: "event" | "course" | "ground" | "property" | "product" | "gig" | "place";
                                     /** @description MongoDB ObjectId as hex */
                                     id: string;
                                 } | null;
@@ -39999,11 +45147,11 @@ export interface paths {
                                 /** Format: date-time */
                                 createdAt: string;
                                 editedAt: string | null;
-                                /** @description The kind of business: print, events, coaching, turf, stays (PG and hostels), a local shop or a freelancer */
-                                module?: "pod" | "events" | "coaching" | "turf" | "stays" | "shop" | "gigs";
+                                /** @description The kind of business: print, events, coaching, turf, stays (PG and hostels), a local shop, a freelancer, a salon or a clinic */
+                                module?: "pod" | "events" | "coaching" | "turf" | "stays" | "shop" | "gigs" | "salon" | "clinic";
                                 /** @description The event or course reviewed; null for print */
                                 listing?: {
-                                    type: "event" | "course" | "ground" | "property" | "product" | "gig";
+                                    type: "event" | "course" | "ground" | "property" | "product" | "gig" | "place";
                                     /** @description MongoDB ObjectId as hex */
                                     id: string;
                                 } | null;
@@ -40093,11 +45241,11 @@ export interface paths {
                                 /** Format: date-time */
                                 createdAt: string;
                                 editedAt: string | null;
-                                /** @description The kind of business: print, events, coaching, turf, stays (PG and hostels), a local shop or a freelancer */
-                                module?: "pod" | "events" | "coaching" | "turf" | "stays" | "shop" | "gigs";
+                                /** @description The kind of business: print, events, coaching, turf, stays (PG and hostels), a local shop, a freelancer, a salon or a clinic */
+                                module?: "pod" | "events" | "coaching" | "turf" | "stays" | "shop" | "gigs" | "salon" | "clinic";
                                 /** @description The event or course reviewed; null for print */
                                 listing?: {
-                                    type: "event" | "course" | "ground" | "property" | "product" | "gig";
+                                    type: "event" | "course" | "ground" | "property" | "product" | "gig" | "place";
                                     /** @description MongoDB ObjectId as hex */
                                     id: string;
                                 } | null;
@@ -40248,11 +45396,11 @@ export interface paths {
                                 /** Format: date-time */
                                 createdAt: string;
                                 editedAt: string | null;
-                                /** @description The kind of business: print, events, coaching, turf, stays (PG and hostels), a local shop or a freelancer */
-                                module?: "pod" | "events" | "coaching" | "turf" | "stays" | "shop" | "gigs";
+                                /** @description The kind of business: print, events, coaching, turf, stays (PG and hostels), a local shop, a freelancer, a salon or a clinic */
+                                module?: "pod" | "events" | "coaching" | "turf" | "stays" | "shop" | "gigs" | "salon" | "clinic";
                                 /** @description The event or course reviewed; null for print */
                                 listing?: {
-                                    type: "event" | "course" | "ground" | "property" | "product" | "gig";
+                                    type: "event" | "course" | "ground" | "property" | "product" | "gig" | "place";
                                     /** @description MongoDB ObjectId as hex */
                                     id: string;
                                 } | null;
@@ -45115,11 +50263,11 @@ export interface paths {
                                 /** Format: date-time */
                                 createdAt: string;
                                 editedAt: string | null;
-                                /** @description The kind of business: print, events, coaching, turf, stays (PG and hostels), a local shop or a freelancer */
-                                module?: "pod" | "events" | "coaching" | "turf" | "stays" | "shop" | "gigs";
+                                /** @description The kind of business: print, events, coaching, turf, stays (PG and hostels), a local shop, a freelancer, a salon or a clinic */
+                                module?: "pod" | "events" | "coaching" | "turf" | "stays" | "shop" | "gigs" | "salon" | "clinic";
                                 /** @description The event or course reviewed; null for print */
                                 listing?: {
-                                    type: "event" | "course" | "ground" | "property" | "product" | "gig";
+                                    type: "event" | "course" | "ground" | "property" | "product" | "gig" | "place";
                                     /** @description MongoDB ObjectId as hex */
                                     id: string;
                                 } | null;
@@ -46338,11 +51486,11 @@ export interface paths {
                                 /** Format: date-time */
                                 createdAt: string;
                                 editedAt: string | null;
-                                /** @description The kind of business: print, events, coaching, turf, stays (PG and hostels), a local shop or a freelancer */
-                                module?: "pod" | "events" | "coaching" | "turf" | "stays" | "shop" | "gigs";
+                                /** @description The kind of business: print, events, coaching, turf, stays (PG and hostels), a local shop, a freelancer, a salon or a clinic */
+                                module?: "pod" | "events" | "coaching" | "turf" | "stays" | "shop" | "gigs" | "salon" | "clinic";
                                 /** @description The event or course reviewed; null for print */
                                 listing?: {
-                                    type: "event" | "course" | "ground" | "property" | "product" | "gig";
+                                    type: "event" | "course" | "ground" | "property" | "product" | "gig" | "place";
                                     /** @description MongoDB ObjectId as hex */
                                     id: string;
                                 } | null;
@@ -46434,11 +51582,11 @@ export interface paths {
                                 /** Format: date-time */
                                 createdAt: string;
                                 editedAt: string | null;
-                                /** @description The kind of business: print, events, coaching, turf, stays (PG and hostels), a local shop or a freelancer */
-                                module?: "pod" | "events" | "coaching" | "turf" | "stays" | "shop" | "gigs";
+                                /** @description The kind of business: print, events, coaching, turf, stays (PG and hostels), a local shop, a freelancer, a salon or a clinic */
+                                module?: "pod" | "events" | "coaching" | "turf" | "stays" | "shop" | "gigs" | "salon" | "clinic";
                                 /** @description The event or course reviewed; null for print */
                                 listing?: {
-                                    type: "event" | "course" | "ground" | "property" | "product" | "gig";
+                                    type: "event" | "course" | "ground" | "property" | "product" | "gig" | "place";
                                     /** @description MongoDB ObjectId as hex */
                                     id: string;
                                 } | null;
@@ -47102,11 +52250,11 @@ export interface paths {
                                 /** Format: date-time */
                                 createdAt: string;
                                 editedAt: string | null;
-                                /** @description The kind of business: print, events, coaching, turf, stays (PG and hostels), a local shop or a freelancer */
-                                module?: "pod" | "events" | "coaching" | "turf" | "stays" | "shop" | "gigs";
+                                /** @description The kind of business: print, events, coaching, turf, stays (PG and hostels), a local shop, a freelancer, a salon or a clinic */
+                                module?: "pod" | "events" | "coaching" | "turf" | "stays" | "shop" | "gigs" | "salon" | "clinic";
                                 /** @description The event or course reviewed; null for print */
                                 listing?: {
-                                    type: "event" | "course" | "ground" | "property" | "product" | "gig";
+                                    type: "event" | "course" | "ground" | "property" | "product" | "gig" | "place";
                                     /** @description MongoDB ObjectId as hex */
                                     id: string;
                                 } | null;
@@ -51039,11 +56187,11 @@ export interface paths {
                                 /** Format: date-time */
                                 createdAt: string;
                                 editedAt: string | null;
-                                /** @description The kind of business: print, events, coaching, turf, stays (PG and hostels), a local shop or a freelancer */
-                                module?: "pod" | "events" | "coaching" | "turf" | "stays" | "shop" | "gigs";
+                                /** @description The kind of business: print, events, coaching, turf, stays (PG and hostels), a local shop, a freelancer, a salon or a clinic */
+                                module?: "pod" | "events" | "coaching" | "turf" | "stays" | "shop" | "gigs" | "salon" | "clinic";
                                 /** @description The event or course reviewed; null for print */
                                 listing?: {
-                                    type: "event" | "course" | "ground" | "property" | "product" | "gig";
+                                    type: "event" | "course" | "ground" | "property" | "product" | "gig" | "place";
                                     /** @description MongoDB ObjectId as hex */
                                     id: string;
                                 } | null;
@@ -51133,11 +56281,11 @@ export interface paths {
                                 /** Format: date-time */
                                 createdAt: string;
                                 editedAt: string | null;
-                                /** @description The kind of business: print, events, coaching, turf, stays (PG and hostels), a local shop or a freelancer */
-                                module?: "pod" | "events" | "coaching" | "turf" | "stays" | "shop" | "gigs";
+                                /** @description The kind of business: print, events, coaching, turf, stays (PG and hostels), a local shop, a freelancer, a salon or a clinic */
+                                module?: "pod" | "events" | "coaching" | "turf" | "stays" | "shop" | "gigs" | "salon" | "clinic";
                                 /** @description The event or course reviewed; null for print */
                                 listing?: {
-                                    type: "event" | "course" | "ground" | "property" | "product" | "gig";
+                                    type: "event" | "course" | "ground" | "property" | "product" | "gig" | "place";
                                     /** @description MongoDB ObjectId as hex */
                                     id: string;
                                 } | null;
@@ -51288,11 +56436,11 @@ export interface paths {
                                 /** Format: date-time */
                                 createdAt: string;
                                 editedAt: string | null;
-                                /** @description The kind of business: print, events, coaching, turf, stays (PG and hostels), a local shop or a freelancer */
-                                module?: "pod" | "events" | "coaching" | "turf" | "stays" | "shop" | "gigs";
+                                /** @description The kind of business: print, events, coaching, turf, stays (PG and hostels), a local shop, a freelancer, a salon or a clinic */
+                                module?: "pod" | "events" | "coaching" | "turf" | "stays" | "shop" | "gigs" | "salon" | "clinic";
                                 /** @description The event or course reviewed; null for print */
                                 listing?: {
-                                    type: "event" | "course" | "ground" | "property" | "product" | "gig";
+                                    type: "event" | "course" | "ground" | "property" | "product" | "gig" | "place";
                                     /** @description MongoDB ObjectId as hex */
                                     id: string;
                                 } | null;
@@ -54300,6 +59448,6084 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/salon/desk/places": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Salons & spas you run: your own, and those whose team gave you salon permissions
+         * @description Team members need to be verified to see them.
+         */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                module: "salon" | "clinic";
+                                name: string;
+                                business: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                status: "draft" | "live" | "removed";
+                                staff: number;
+                                owner: boolean;
+                                /** @description The owner has every one */
+                                permissions: string[];
+                            }[];
+                            meta: {
+                                requestId: string;
+                                nextCursor: string | null;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/salon/desk/places/{id}/board": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The day's board: each stylist's hours, appointments and blocked time
+         * @description Today in India when `date` is left out. Team members need salon.bookings.
+         */
+        get: {
+            parameters: {
+                query?: {
+                    /** @description YYYY-MM-DD, in India */
+                    date?: string;
+                };
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                place: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                /**
+                                 * Format: date
+                                 * @description YYYY-MM-DD, in India
+                                 */
+                                date: string;
+                                staff: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    title: string | null;
+                                    /** @description paused: shown but not bookable */
+                                    status: "live" | "paused";
+                                    /** @description Null on their day off */
+                                    window: {
+                                        open: string;
+                                        close: string;
+                                        /** Format: date-time */
+                                        startAt: string;
+                                        /** Format: date-time */
+                                        endAt: string;
+                                    } | null;
+                                    /** @description Paid ones, and unpaid ones someone is paying for now */
+                                    bookings: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        orderNo: number;
+                                        customerName: string;
+                                        customerPhone: string | null;
+                                        status: "awaiting_payment" | "confirmed" | "cancelled";
+                                        arrival: ("arrived" | "no_show") | null;
+                                        services: string[];
+                                        /** Format: date-time */
+                                        startAt: string;
+                                        /** Format: date-time */
+                                        endAt: string;
+                                        /** Format: date-time */
+                                        heldUntil: string;
+                                        patient: {
+                                            name: string;
+                                            age: number;
+                                            gender: "female" | "male" | "other";
+                                        } | null;
+                                    }[];
+                                    blocks: {
+                                        /** Format: date-time */
+                                        startAt: string;
+                                        /** Format: date-time */
+                                        endAt: string;
+                                        note: string | null;
+                                        by: string | null;
+                                    }[];
+                                }[];
+                                totals: {
+                                    booked: number;
+                                    arrived: number;
+                                    noShow: number;
+                                    blockedMinutes: number;
+                                };
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/salon/desk/time/block": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Block a stylist's free time, with a note, so nobody can book it
+         * @description Quarter hours, up to a day at a time. All or none: time that's booked, held or blocked already stops the lot with a CONFLICT naming it. Team members need salon.block.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** @description MongoDB ObjectId as hex */
+                        staffId: string;
+                        /** Format: date-time */
+                        startAt: string;
+                        /** Format: date-time */
+                        endAt: string;
+                        /** @description For example "Lunch", "Leave" or "Walk-in" */
+                        note?: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description Quarter hours changed */
+                                done: number;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/salon/desk/time/unblock": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Unblock a stylist's time
+         * @description Time that isn't blocked is left as it is; `done` counts the quarter hours freed. Team members need salon.block.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** @description MongoDB ObjectId as hex */
+                        staffId: string;
+                        /** Format: date-time */
+                        startAt: string;
+                        /** Format: date-time */
+                        endAt: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description Quarter hours changed */
+                                done: number;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/salon/desk/places/{id}/bookings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A salon's appointments: upcoming ones soonest first, or past and all newest first
+         * @description Team members need salon.bookings.
+         */
+        get: {
+            parameters: {
+                query?: {
+                    cursor?: string;
+                    limit?: number;
+                    /** @description upcoming: paid and still to come */
+                    view?: "upcoming" | "past" | "all";
+                };
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                orderNo: number;
+                                module: "salon" | "clinic";
+                                status: "awaiting_payment" | "confirmed" | "cancelled";
+                                place: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    address: string;
+                                    city: string;
+                                    point: {
+                                        lat: number;
+                                        lng: number;
+                                    } | null;
+                                    photo: {
+                                        id: string;
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                    } | null;
+                                    /** @description Taken down by Ruxstar */
+                                    removed: boolean;
+                                };
+                                staff: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    title: string | null;
+                                };
+                                /** @description The customer let the place pick whoever was free */
+                                anyStaff: boolean;
+                                business: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                services: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    category: {
+                                        key: string;
+                                        name: string;
+                                    };
+                                    minutes: number;
+                                    /** @description Amount in paise */
+                                    price: number;
+                                }[];
+                                minutes: number;
+                                /** Format: date-time */
+                                startAt: string;
+                                /** Format: date-time */
+                                endAt: string;
+                                note: string | null;
+                                patient: {
+                                    name: string;
+                                    age: number;
+                                    gender: "female" | "male" | "other";
+                                    forSelf: boolean;
+                                    reason: string | null;
+                                } | null;
+                                price: {
+                                    /** @description Amount in paise */
+                                    items: number;
+                                    /** @description Amount in paise */
+                                    discount: number;
+                                    /** @description Amount in paise */
+                                    platformFee: number;
+                                    /** @description Amount in paise */
+                                    total: number;
+                                };
+                                coupon: {
+                                    code: string;
+                                    /** @description Who pays for the discount: Ruxstar, or the vendor out of their share */
+                                    fundedBy: "ruxstar" | "vendor";
+                                    /** @description "Ruxstar offer" or "Shop offer" */
+                                    label: string;
+                                } | null;
+                                refundRule: string;
+                                /** @description Cancelled: what came back */
+                                refund: {
+                                    percent: number;
+                                    /** @description Amount in paise */
+                                    amount: number;
+                                } | null;
+                                cancelledBy: ("customer" | "place" | "ruxstar") | null;
+                                refunds: {
+                                    /** @description Amount in paise */
+                                    amount: number;
+                                    status: "pending" | "done";
+                                    reason: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                }[];
+                                arrival: ("arrived" | "no_show") | null;
+                                reason: string | null;
+                                /** @description Unpaid, the time goes back after this */
+                                payBy: string | null;
+                                /** Format: date-time */
+                                createdAt: string;
+                                customer: {
+                                    name: string;
+                                    phone: string | null;
+                                };
+                                /** @description Amount in paise */
+                                vendorShare: number;
+                                /** @description Paid, not cancelled, and not over */
+                                canCancel: boolean;
+                            }[];
+                            meta: {
+                                requestId: string;
+                                nextCursor: string | null;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/salon/desk/orders/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * One appointment at your salon, with the customer's phone
+         * @description Team members need salon.bookings.
+         */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                orderNo: number;
+                                module: "salon" | "clinic";
+                                status: "awaiting_payment" | "confirmed" | "cancelled";
+                                place: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    address: string;
+                                    city: string;
+                                    point: {
+                                        lat: number;
+                                        lng: number;
+                                    } | null;
+                                    photo: {
+                                        id: string;
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                    } | null;
+                                    /** @description Taken down by Ruxstar */
+                                    removed: boolean;
+                                };
+                                staff: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    title: string | null;
+                                };
+                                /** @description The customer let the place pick whoever was free */
+                                anyStaff: boolean;
+                                business: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                services: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    category: {
+                                        key: string;
+                                        name: string;
+                                    };
+                                    minutes: number;
+                                    /** @description Amount in paise */
+                                    price: number;
+                                }[];
+                                minutes: number;
+                                /** Format: date-time */
+                                startAt: string;
+                                /** Format: date-time */
+                                endAt: string;
+                                note: string | null;
+                                patient: {
+                                    name: string;
+                                    age: number;
+                                    gender: "female" | "male" | "other";
+                                    forSelf: boolean;
+                                    reason: string | null;
+                                } | null;
+                                price: {
+                                    /** @description Amount in paise */
+                                    items: number;
+                                    /** @description Amount in paise */
+                                    discount: number;
+                                    /** @description Amount in paise */
+                                    platformFee: number;
+                                    /** @description Amount in paise */
+                                    total: number;
+                                };
+                                coupon: {
+                                    code: string;
+                                    /** @description Who pays for the discount: Ruxstar, or the vendor out of their share */
+                                    fundedBy: "ruxstar" | "vendor";
+                                    /** @description "Ruxstar offer" or "Shop offer" */
+                                    label: string;
+                                } | null;
+                                refundRule: string;
+                                /** @description Cancelled: what came back */
+                                refund: {
+                                    percent: number;
+                                    /** @description Amount in paise */
+                                    amount: number;
+                                } | null;
+                                cancelledBy: ("customer" | "place" | "ruxstar") | null;
+                                refunds: {
+                                    /** @description Amount in paise */
+                                    amount: number;
+                                    status: "pending" | "done";
+                                    reason: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                }[];
+                                arrival: ("arrived" | "no_show") | null;
+                                reason: string | null;
+                                /** @description Unpaid, the time goes back after this */
+                                payBy: string | null;
+                                /** Format: date-time */
+                                createdAt: string;
+                                customer: {
+                                    name: string;
+                                    phone: string | null;
+                                };
+                                /** @description Amount in paise */
+                                vendorShare: number;
+                                /** @description Paid, not cancelled, and not over */
+                                canCancel: boolean;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/salon/desk/orders/{id}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Cancel an appointment, refunding the customer in full
+         * @description The platform fee comes back too, and the time is freed. Not once it has ended. Team members need salon.cancel.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** @description The customer is told */
+                        reason: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                orderNo: number;
+                                module: "salon" | "clinic";
+                                status: "awaiting_payment" | "confirmed" | "cancelled";
+                                place: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    address: string;
+                                    city: string;
+                                    point: {
+                                        lat: number;
+                                        lng: number;
+                                    } | null;
+                                    photo: {
+                                        id: string;
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                    } | null;
+                                    /** @description Taken down by Ruxstar */
+                                    removed: boolean;
+                                };
+                                staff: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    title: string | null;
+                                };
+                                /** @description The customer let the place pick whoever was free */
+                                anyStaff: boolean;
+                                business: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                services: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    category: {
+                                        key: string;
+                                        name: string;
+                                    };
+                                    minutes: number;
+                                    /** @description Amount in paise */
+                                    price: number;
+                                }[];
+                                minutes: number;
+                                /** Format: date-time */
+                                startAt: string;
+                                /** Format: date-time */
+                                endAt: string;
+                                note: string | null;
+                                patient: {
+                                    name: string;
+                                    age: number;
+                                    gender: "female" | "male" | "other";
+                                    forSelf: boolean;
+                                    reason: string | null;
+                                } | null;
+                                price: {
+                                    /** @description Amount in paise */
+                                    items: number;
+                                    /** @description Amount in paise */
+                                    discount: number;
+                                    /** @description Amount in paise */
+                                    platformFee: number;
+                                    /** @description Amount in paise */
+                                    total: number;
+                                };
+                                coupon: {
+                                    code: string;
+                                    /** @description Who pays for the discount: Ruxstar, or the vendor out of their share */
+                                    fundedBy: "ruxstar" | "vendor";
+                                    /** @description "Ruxstar offer" or "Shop offer" */
+                                    label: string;
+                                } | null;
+                                refundRule: string;
+                                /** @description Cancelled: what came back */
+                                refund: {
+                                    percent: number;
+                                    /** @description Amount in paise */
+                                    amount: number;
+                                } | null;
+                                cancelledBy: ("customer" | "place" | "ruxstar") | null;
+                                refunds: {
+                                    /** @description Amount in paise */
+                                    amount: number;
+                                    status: "pending" | "done";
+                                    reason: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                }[];
+                                arrival: ("arrived" | "no_show") | null;
+                                reason: string | null;
+                                /** @description Unpaid, the time goes back after this */
+                                payBy: string | null;
+                                /** Format: date-time */
+                                createdAt: string;
+                                customer: {
+                                    name: string;
+                                    phone: string | null;
+                                };
+                                /** @description Amount in paise */
+                                vendorShare: number;
+                                /** @description Paid, not cancelled, and not over */
+                                canCancel: boolean;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/salon/desk/orders/{id}/arrival": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Mark whether the customer came
+         * @description Arrived from 30 minutes before the start; no-show from the start; until a day after it ends. Marking again changes it. Team members need salon.arrivals.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        status: "arrived" | "no_show";
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                orderNo: number;
+                                module: "salon" | "clinic";
+                                status: "awaiting_payment" | "confirmed" | "cancelled";
+                                place: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    address: string;
+                                    city: string;
+                                    point: {
+                                        lat: number;
+                                        lng: number;
+                                    } | null;
+                                    photo: {
+                                        id: string;
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                    } | null;
+                                    /** @description Taken down by Ruxstar */
+                                    removed: boolean;
+                                };
+                                staff: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    title: string | null;
+                                };
+                                /** @description The customer let the place pick whoever was free */
+                                anyStaff: boolean;
+                                business: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                services: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    category: {
+                                        key: string;
+                                        name: string;
+                                    };
+                                    minutes: number;
+                                    /** @description Amount in paise */
+                                    price: number;
+                                }[];
+                                minutes: number;
+                                /** Format: date-time */
+                                startAt: string;
+                                /** Format: date-time */
+                                endAt: string;
+                                note: string | null;
+                                patient: {
+                                    name: string;
+                                    age: number;
+                                    gender: "female" | "male" | "other";
+                                    forSelf: boolean;
+                                    reason: string | null;
+                                } | null;
+                                price: {
+                                    /** @description Amount in paise */
+                                    items: number;
+                                    /** @description Amount in paise */
+                                    discount: number;
+                                    /** @description Amount in paise */
+                                    platformFee: number;
+                                    /** @description Amount in paise */
+                                    total: number;
+                                };
+                                coupon: {
+                                    code: string;
+                                    /** @description Who pays for the discount: Ruxstar, or the vendor out of their share */
+                                    fundedBy: "ruxstar" | "vendor";
+                                    /** @description "Ruxstar offer" or "Shop offer" */
+                                    label: string;
+                                } | null;
+                                refundRule: string;
+                                /** @description Cancelled: what came back */
+                                refund: {
+                                    percent: number;
+                                    /** @description Amount in paise */
+                                    amount: number;
+                                } | null;
+                                cancelledBy: ("customer" | "place" | "ruxstar") | null;
+                                refunds: {
+                                    /** @description Amount in paise */
+                                    amount: number;
+                                    status: "pending" | "done";
+                                    reason: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                }[];
+                                arrival: ("arrived" | "no_show") | null;
+                                reason: string | null;
+                                /** @description Unpaid, the time goes back after this */
+                                payBy: string | null;
+                                /** Format: date-time */
+                                createdAt: string;
+                                customer: {
+                                    name: string;
+                                    phone: string | null;
+                                };
+                                /** @description Amount in paise */
+                                vendorShare: number;
+                                /** @description Paid, not cancelled, and not over */
+                                canCancel: boolean;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/salon/orders/{id}/review": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Your review of one of your appointments
+         * @description Null until you review it. One Ruxstar removed comes back with its reason; it can't be changed or written again.
+         */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @description Null before the customer reviews the order */
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                rating: number;
+                                text: string | null;
+                                /** @description What was bought: a print product such as Business cards, an event's title or a course's */
+                                product: string;
+                                author: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    username: string | null;
+                                    avatarUrl: string | null;
+                                } | null;
+                                /** @description The shop's answer */
+                                reply: {
+                                    text: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                    editedAt: string | null;
+                                } | null;
+                                /** Format: date-time */
+                                createdAt: string;
+                                editedAt: string | null;
+                                /** @description The kind of business: print, events, coaching, turf, stays (PG and hostels), a local shop, a freelancer, a salon or a clinic */
+                                module?: "pod" | "events" | "coaching" | "turf" | "stays" | "shop" | "gigs" | "salon" | "clinic";
+                                /** @description The event or course reviewed; null for print */
+                                listing?: {
+                                    type: "event" | "course" | "ground" | "property" | "product" | "gig" | "place";
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                } | null;
+                                /** @description MongoDB ObjectId as hex */
+                                orderId: string;
+                                status: "live" | "removed";
+                                removedReason: string | null;
+                            } | null;
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        /**
+         * Review a appointment, or change your review
+         * @description Once the appointment is over (it ended, or the place marked you arrived), until 30 days after it; paid appointments not cancelled or marked no-show. 1 to 5 stars and, if you like, a few words; one review per appointment. Leaving out `text` keeps what you wrote; null or blank clears it. The business is told about a new review.
+         */
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        rating: number;
+                        text?: string | null;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @description Null before the customer reviews the order */
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                rating: number;
+                                text: string | null;
+                                /** @description What was bought: a print product such as Business cards, an event's title or a course's */
+                                product: string;
+                                author: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    username: string | null;
+                                    avatarUrl: string | null;
+                                } | null;
+                                /** @description The shop's answer */
+                                reply: {
+                                    text: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                    editedAt: string | null;
+                                } | null;
+                                /** Format: date-time */
+                                createdAt: string;
+                                editedAt: string | null;
+                                /** @description The kind of business: print, events, coaching, turf, stays (PG and hostels), a local shop, a freelancer, a salon or a clinic */
+                                module?: "pod" | "events" | "coaching" | "turf" | "stays" | "shop" | "gigs" | "salon" | "clinic";
+                                /** @description The event or course reviewed; null for print */
+                                listing?: {
+                                    type: "event" | "course" | "ground" | "property" | "product" | "gig" | "place";
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                } | null;
+                                /** @description MongoDB ObjectId as hex */
+                                orderId: string;
+                                status: "live" | "removed";
+                                removedReason: string | null;
+                            } | null;
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        post?: never;
+        /**
+         * Delete your review of a appointment
+         * @description You can review the appointment again while it is still open for reviews.
+         */
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @enum {boolean} */
+                                done: true;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/salon/{id}/reviews": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A salon's reviews, newest first
+         * @description No sign-in needed. The business's rating covers all its reviews and is on the detail.
+         */
+        get: {
+            parameters: {
+                query?: {
+                    cursor?: string;
+                    limit?: number;
+                };
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                rating: number;
+                                text: string | null;
+                                /** @description What was bought: a print product such as Business cards, an event's title or a course's */
+                                product: string;
+                                author: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    username: string | null;
+                                    avatarUrl: string | null;
+                                } | null;
+                                /** @description The shop's answer */
+                                reply: {
+                                    text: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                    editedAt: string | null;
+                                } | null;
+                                /** Format: date-time */
+                                createdAt: string;
+                                editedAt: string | null;
+                                /** @description The kind of business: print, events, coaching, turf, stays (PG and hostels), a local shop, a freelancer, a salon or a clinic */
+                                module?: "pod" | "events" | "coaching" | "turf" | "stays" | "shop" | "gigs" | "salon" | "clinic";
+                                /** @description The event or course reviewed; null for print */
+                                listing?: {
+                                    type: "event" | "course" | "ground" | "property" | "product" | "gig" | "place";
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                } | null;
+                            }[];
+                            meta: {
+                                requestId: string;
+                                nextCursor: string | null;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/salon/reviews/{id}/report": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Report a review to Ruxstar
+         * @description One open report per review you report; reporting it again while it is open changes nothing. The writer isn't told.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        reason: "spam" | "fake" | "abuse" | "other";
+                        note?: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @enum {boolean} */
+                                done: true;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/salon/rules": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Ruxstar's rules for salons: refund limits, hold time, how far ahead, and fees
+         * @description No sign-in needed.
+         */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description New places' default: a full refund when the customer cancels this many hours or more before the appointment */
+                                refundFullHours: number;
+                                /** @description New places' default: `halfPercent` back from this many hours until the full-refund hours. At most `refundFullHours` */
+                                refundHalfHours: number;
+                                /** @description The share refunded in the middle tier */
+                                halfPercent: number;
+                                /** @description Owners pick their full-refund hours between this and `maxFullHours` */
+                                minFullHours: number;
+                                maxFullHours: number;
+                                /** @description An unpaid appointment holds the staff member's time this long for the checkout */
+                                holdMinutes: number;
+                                /** @description How far ahead an appointment can be */
+                                bookAheadDays: number;
+                                /** @description The soonest an appointment can start, in minutes from now */
+                                leadMinutes: number;
+                                /** @description Services in one appointment, done back to back */
+                                maxServicesPerBooking: number;
+                                /** @description The longest gap a place can keep after each appointment */
+                                maxBufferMinutes: number;
+                                /** @description Places per business */
+                                maxPlaces: number;
+                                /** @description Services per place */
+                                maxServices: number;
+                                /** @description Staff per place */
+                                maxStaff: number;
+                                commissionBps: number;
+                                /** @description Amount in paise */
+                                platformFee: number;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/salon/categories": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * What services are filed under, for filters and setup
+         * @description No sign-in needed. The list is fixed.
+         */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                key: string;
+                                name: string;
+                            }[];
+                            meta: {
+                                requestId: string;
+                                nextCursor: string | null;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/salon/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Salons & spas taking bookings, newest first
+         * @description No sign-in needed. Filter by city, category (a key from /categories), who it serves or words in the name. Empty while Ruxstar has the module switched off.
+         */
+        get: {
+            parameters: {
+                query?: {
+                    cursor?: string;
+                    limit?: number;
+                    city?: string;
+                    /** @description A key from GET /categories */
+                    category?: string;
+                    /** @description Salons: who it serves */
+                    audience?: "women" | "men" | "unisex";
+                    /** @description Words in the place's or business's name */
+                    q?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                module: "salon" | "clinic";
+                                name: string;
+                                business: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                city: string;
+                                address: string;
+                                /** @description The first photo */
+                                photo: {
+                                    id: string;
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                } | null;
+                                /** @description Of its bookable services */
+                                categories: {
+                                    key: string;
+                                    name: string;
+                                }[];
+                                amenities: ("parking" | "wheelchair" | "air_conditioning" | "wifi" | "waiting_area" | "washrooms" | "drinking_water" | "cards_upi" | "pharmacy" | "lab" | "home_visits" | "emergency")[];
+                                audience: ("women" | "men" | "unisex") | null;
+                                /** @description The lowest price of a bookable service */
+                                priceFrom: number | null;
+                                /** @description Bookable services */
+                                services: number;
+                                /** @description Bookable stylists or doctors */
+                                staff: number;
+                            }[];
+                            meta: {
+                                requestId: string;
+                                nextCursor: string | null;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/salon/orders": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Your salon appointments: current ones soonest first, or past ones newest first
+         * @description Current: unpaid, or paid and still to come. Past: everything else.
+         */
+        get: {
+            parameters: {
+                query?: {
+                    cursor?: string;
+                    limit?: number;
+                    /** @description current: still to come, or unpaid */
+                    view?: "current" | "past";
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                orderNo: number;
+                                module: "salon" | "clinic";
+                                status: "awaiting_payment" | "confirmed" | "cancelled";
+                                place: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    address: string;
+                                    city: string;
+                                    point: {
+                                        lat: number;
+                                        lng: number;
+                                    } | null;
+                                    photo: {
+                                        id: string;
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                    } | null;
+                                    /** @description Taken down by Ruxstar */
+                                    removed: boolean;
+                                };
+                                staff: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    title: string | null;
+                                };
+                                /** @description The customer let the place pick whoever was free */
+                                anyStaff: boolean;
+                                business: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                services: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    category: {
+                                        key: string;
+                                        name: string;
+                                    };
+                                    minutes: number;
+                                    /** @description Amount in paise */
+                                    price: number;
+                                }[];
+                                minutes: number;
+                                /** Format: date-time */
+                                startAt: string;
+                                /** Format: date-time */
+                                endAt: string;
+                                note: string | null;
+                                patient: {
+                                    name: string;
+                                    age: number;
+                                    gender: "female" | "male" | "other";
+                                    forSelf: boolean;
+                                    reason: string | null;
+                                } | null;
+                                price: {
+                                    /** @description Amount in paise */
+                                    items: number;
+                                    /** @description Amount in paise */
+                                    discount: number;
+                                    /** @description Amount in paise */
+                                    platformFee: number;
+                                    /** @description Amount in paise */
+                                    total: number;
+                                };
+                                coupon: {
+                                    code: string;
+                                    /** @description Who pays for the discount: Ruxstar, or the vendor out of their share */
+                                    fundedBy: "ruxstar" | "vendor";
+                                    /** @description "Ruxstar offer" or "Shop offer" */
+                                    label: string;
+                                } | null;
+                                refundRule: string;
+                                /** @description Cancelled: what came back */
+                                refund: {
+                                    percent: number;
+                                    /** @description Amount in paise */
+                                    amount: number;
+                                } | null;
+                                cancelledBy: ("customer" | "place" | "ruxstar") | null;
+                                refunds: {
+                                    /** @description Amount in paise */
+                                    amount: number;
+                                    status: "pending" | "done";
+                                    reason: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                }[];
+                                arrival: ("arrived" | "no_show") | null;
+                                reason: string | null;
+                                /** @description Unpaid, the time goes back after this */
+                                payBy: string | null;
+                                /** Format: date-time */
+                                createdAt: string;
+                                /** @description It hasn't started, or it is unpaid */
+                                canCancel: boolean;
+                                /** @description What cancelling it now gives back */
+                                refundIfCancelled: {
+                                    percent: number;
+                                    /** @description Amount in paise */
+                                    amount: number;
+                                } | null;
+                                /** @description GST invoices and credit notes for it, oldest first. Open one with its invoice routes. */
+                                invoices?: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    /** @description tax_invoice: a sale with GST. bill_of_supply: a sale without GST, when the seller has no GSTIN. credit_note: money refunded against an invoice. */
+                                    kind: "tax_invoice" | "bill_of_supply" | "credit_note";
+                                    number: string;
+                                    /** @description Whose document it is: the business's, or Ruxstar's */
+                                    issuer: "vendor" | "ruxstar";
+                                    /** @description supply: what was bought. fee: Ruxstar's platform fee. */
+                                    role: "supply" | "fee";
+                                    /** @description Amount in paise */
+                                    total: number;
+                                    /** @description Credit notes: the refund behind it */
+                                    refundId: string | null;
+                                    /** Format: date-time */
+                                    issuedAt: string;
+                                }[];
+                                /** @description The order is open for a review now (write or change it), and Ruxstar hasn't removed one */
+                                canReview?: boolean;
+                                /** @description The last moment to write or change the review; null when it can't be reviewed now */
+                                reviewUntil?: string | null;
+                            }[];
+                            meta: {
+                                requestId: string;
+                                nextCursor: string | null;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/salon/orders/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * One appointment: services, who with, what cancelling gives back, refunds and invoices
+         * @description While it waits for payment, Cashfree is asked whether it was paid.
+         */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                orderNo: number;
+                                module: "salon" | "clinic";
+                                status: "awaiting_payment" | "confirmed" | "cancelled";
+                                place: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    address: string;
+                                    city: string;
+                                    point: {
+                                        lat: number;
+                                        lng: number;
+                                    } | null;
+                                    photo: {
+                                        id: string;
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                    } | null;
+                                    /** @description Taken down by Ruxstar */
+                                    removed: boolean;
+                                };
+                                staff: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    title: string | null;
+                                };
+                                /** @description The customer let the place pick whoever was free */
+                                anyStaff: boolean;
+                                business: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                services: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    category: {
+                                        key: string;
+                                        name: string;
+                                    };
+                                    minutes: number;
+                                    /** @description Amount in paise */
+                                    price: number;
+                                }[];
+                                minutes: number;
+                                /** Format: date-time */
+                                startAt: string;
+                                /** Format: date-time */
+                                endAt: string;
+                                note: string | null;
+                                patient: {
+                                    name: string;
+                                    age: number;
+                                    gender: "female" | "male" | "other";
+                                    forSelf: boolean;
+                                    reason: string | null;
+                                } | null;
+                                price: {
+                                    /** @description Amount in paise */
+                                    items: number;
+                                    /** @description Amount in paise */
+                                    discount: number;
+                                    /** @description Amount in paise */
+                                    platformFee: number;
+                                    /** @description Amount in paise */
+                                    total: number;
+                                };
+                                coupon: {
+                                    code: string;
+                                    /** @description Who pays for the discount: Ruxstar, or the vendor out of their share */
+                                    fundedBy: "ruxstar" | "vendor";
+                                    /** @description "Ruxstar offer" or "Shop offer" */
+                                    label: string;
+                                } | null;
+                                refundRule: string;
+                                /** @description Cancelled: what came back */
+                                refund: {
+                                    percent: number;
+                                    /** @description Amount in paise */
+                                    amount: number;
+                                } | null;
+                                cancelledBy: ("customer" | "place" | "ruxstar") | null;
+                                refunds: {
+                                    /** @description Amount in paise */
+                                    amount: number;
+                                    status: "pending" | "done";
+                                    reason: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                }[];
+                                arrival: ("arrived" | "no_show") | null;
+                                reason: string | null;
+                                /** @description Unpaid, the time goes back after this */
+                                payBy: string | null;
+                                /** Format: date-time */
+                                createdAt: string;
+                                /** @description It hasn't started, or it is unpaid */
+                                canCancel: boolean;
+                                /** @description What cancelling it now gives back */
+                                refundIfCancelled: {
+                                    percent: number;
+                                    /** @description Amount in paise */
+                                    amount: number;
+                                } | null;
+                                /** @description GST invoices and credit notes for it, oldest first. Open one with its invoice routes. */
+                                invoices?: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    /** @description tax_invoice: a sale with GST. bill_of_supply: a sale without GST, when the seller has no GSTIN. credit_note: money refunded against an invoice. */
+                                    kind: "tax_invoice" | "bill_of_supply" | "credit_note";
+                                    number: string;
+                                    /** @description Whose document it is: the business's, or Ruxstar's */
+                                    issuer: "vendor" | "ruxstar";
+                                    /** @description supply: what was bought. fee: Ruxstar's platform fee. */
+                                    role: "supply" | "fee";
+                                    /** @description Amount in paise */
+                                    total: number;
+                                    /** @description Credit notes: the refund behind it */
+                                    refundId: string | null;
+                                    /** Format: date-time */
+                                    issuedAt: string;
+                                }[];
+                                /** @description The order is open for a review now (write or change it), and Ruxstar hasn't removed one */
+                                canReview?: boolean;
+                                /** @description The last moment to write or change the review; null when it can't be reviewed now */
+                                reviewUntil?: string | null;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/salon/orders/{id}/pay": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** A fresh checkout link for an appointment waiting for payment */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** @description Where the checkout page sends the customer afterwards: this site, or the app's own link. `order=<id>` is added. */
+                        returnTo: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                checkoutUrl: string;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/salon/orders/{id}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Cancel an appointment
+         * @description Unpaid: the time goes back. Paid: refunded by the appointment's refund rule, platform fee included (see `refundIfCancelled`). Not once it has started.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        reason?: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                orderNo: number;
+                                module: "salon" | "clinic";
+                                status: "awaiting_payment" | "confirmed" | "cancelled";
+                                place: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    address: string;
+                                    city: string;
+                                    point: {
+                                        lat: number;
+                                        lng: number;
+                                    } | null;
+                                    photo: {
+                                        id: string;
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                    } | null;
+                                    /** @description Taken down by Ruxstar */
+                                    removed: boolean;
+                                };
+                                staff: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    title: string | null;
+                                };
+                                /** @description The customer let the place pick whoever was free */
+                                anyStaff: boolean;
+                                business: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                services: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    category: {
+                                        key: string;
+                                        name: string;
+                                    };
+                                    minutes: number;
+                                    /** @description Amount in paise */
+                                    price: number;
+                                }[];
+                                minutes: number;
+                                /** Format: date-time */
+                                startAt: string;
+                                /** Format: date-time */
+                                endAt: string;
+                                note: string | null;
+                                patient: {
+                                    name: string;
+                                    age: number;
+                                    gender: "female" | "male" | "other";
+                                    forSelf: boolean;
+                                    reason: string | null;
+                                } | null;
+                                price: {
+                                    /** @description Amount in paise */
+                                    items: number;
+                                    /** @description Amount in paise */
+                                    discount: number;
+                                    /** @description Amount in paise */
+                                    platformFee: number;
+                                    /** @description Amount in paise */
+                                    total: number;
+                                };
+                                coupon: {
+                                    code: string;
+                                    /** @description Who pays for the discount: Ruxstar, or the vendor out of their share */
+                                    fundedBy: "ruxstar" | "vendor";
+                                    /** @description "Ruxstar offer" or "Shop offer" */
+                                    label: string;
+                                } | null;
+                                refundRule: string;
+                                /** @description Cancelled: what came back */
+                                refund: {
+                                    percent: number;
+                                    /** @description Amount in paise */
+                                    amount: number;
+                                } | null;
+                                cancelledBy: ("customer" | "place" | "ruxstar") | null;
+                                refunds: {
+                                    /** @description Amount in paise */
+                                    amount: number;
+                                    status: "pending" | "done";
+                                    reason: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                }[];
+                                arrival: ("arrived" | "no_show") | null;
+                                reason: string | null;
+                                /** @description Unpaid, the time goes back after this */
+                                payBy: string | null;
+                                /** Format: date-time */
+                                createdAt: string;
+                                /** @description It hasn't started, or it is unpaid */
+                                canCancel: boolean;
+                                /** @description What cancelling it now gives back */
+                                refundIfCancelled: {
+                                    percent: number;
+                                    /** @description Amount in paise */
+                                    amount: number;
+                                } | null;
+                                /** @description GST invoices and credit notes for it, oldest first. Open one with its invoice routes. */
+                                invoices?: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    /** @description tax_invoice: a sale with GST. bill_of_supply: a sale without GST, when the seller has no GSTIN. credit_note: money refunded against an invoice. */
+                                    kind: "tax_invoice" | "bill_of_supply" | "credit_note";
+                                    number: string;
+                                    /** @description Whose document it is: the business's, or Ruxstar's */
+                                    issuer: "vendor" | "ruxstar";
+                                    /** @description supply: what was bought. fee: Ruxstar's platform fee. */
+                                    role: "supply" | "fee";
+                                    /** @description Amount in paise */
+                                    total: number;
+                                    /** @description Credit notes: the refund behind it */
+                                    refundId: string | null;
+                                    /** Format: date-time */
+                                    issuedAt: string;
+                                }[];
+                                /** @description The order is open for a review now (write or change it), and Ruxstar hasn't removed one */
+                                canReview?: boolean;
+                                /** @description The last moment to write or change the review; null when it can't be reviewed now */
+                                reviewUntil?: string | null;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/salon/{id}/times": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Start times on a day for the services picked, and who is free at each
+         * @description No sign-in needed. Today in India when `date` is left out. Every quarter hour someone able to do all the services works from, until the last start that ends by closing. With `staffId`, just that stylist's times. Times before the rules' lead time aren't listed.
+         */
+        get: {
+            parameters: {
+                query: {
+                    /** @description YYYY-MM-DD, in India */
+                    date?: string;
+                    /** @description Ids of the services, comma-separated, in the order they're done */
+                    services: string;
+                    /** @description MongoDB ObjectId as hex */
+                    staffId?: string;
+                };
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /**
+                                 * Format: date
+                                 * @description YYYY-MM-DD, in India
+                                 */
+                                date: string;
+                                /** @description The services back to back */
+                                minutes: number;
+                                /** @description Amount in paise */
+                                items: number;
+                                /** @description False when nobody who does these services works that day */
+                                open: boolean;
+                                /** @description Within how far ahead appointments go, and the place is taking bookings */
+                                bookable: boolean;
+                                /** @description Who can do every one of the services */
+                                staff: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    title: string | null;
+                                }[];
+                                /** @description Start times from the soonest allowed, in order */
+                                times: {
+                                    /** Format: date-time */
+                                    startAt: string;
+                                    /** Format: date-time */
+                                    endAt: string;
+                                    /** @description HH:MM in India */
+                                    start: string;
+                                    end: string;
+                                    free: boolean;
+                                    /** @description Who is free then; with `staffId`, just them */
+                                    staffIds: string[];
+                                }[];
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/salon/{id}/offers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Coupons that work on these services, best first
+         * @description Send the services you're about to book; with `code`, that code is checked too.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** @description The services, in the order they're done */
+                        serviceIds: string[];
+                        /** @description Check this code too */
+                        code?: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                offers: {
+                                    code: string;
+                                    /** @description Who pays for the discount: Ruxstar, or the vendor out of their share */
+                                    fundedBy: "ruxstar" | "vendor";
+                                    label: string;
+                                    terms: string | null;
+                                    /** @description Paise it takes off this order; 0 when it doesn't apply yet */
+                                    discount: number;
+                                    problem: string | null;
+                                }[];
+                                /** @description With `code` */
+                                checked: {
+                                    code: string;
+                                    /** @description Amount in paise */
+                                    discount: number;
+                                    problem: string | null;
+                                } | null;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/salon/{id}/book": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Book services back to back with one stylist, or whoever is free
+         * @description Paid in full up front. Returns a checkout link; the time is held for the rules' `holdMinutes` while you pay. Someone else holding or booking the time gets a CONFLICT.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** @description The services, in the order they're done */
+                        serviceIds: string[];
+                        /** @description Leave out or null for whoever is free */
+                        staffId?: string | null;
+                        /** Format: date-time */
+                        startAt: string;
+                        note?: string | null;
+                        /** @description Clinics: who the appointment is for. Needed for clinics, not taken by salons */
+                        patient?: {
+                            name: string;
+                            age: number;
+                            gender: "female" | "male" | "other";
+                            /** @description False when booking for someone else, such as a child or parent */
+                            forSelf: boolean;
+                            reason?: string | null;
+                        };
+                        coupon?: string;
+                        /** @description Where the checkout page sends the customer afterwards: this site, or the app's own link. `order=<id>` is added. */
+                        returnTo: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                booking: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    orderNo: number;
+                                    module: "salon" | "clinic";
+                                    status: "awaiting_payment" | "confirmed" | "cancelled";
+                                    place: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        address: string;
+                                        city: string;
+                                        point: {
+                                            lat: number;
+                                            lng: number;
+                                        } | null;
+                                        photo: {
+                                            id: string;
+                                            url: string;
+                                            width: number;
+                                            height: number;
+                                        } | null;
+                                        /** @description Taken down by Ruxstar */
+                                        removed: boolean;
+                                    };
+                                    staff: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        title: string | null;
+                                    };
+                                    /** @description The customer let the place pick whoever was free */
+                                    anyStaff: boolean;
+                                    business: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                    };
+                                    services: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        category: {
+                                            key: string;
+                                            name: string;
+                                        };
+                                        minutes: number;
+                                        /** @description Amount in paise */
+                                        price: number;
+                                    }[];
+                                    minutes: number;
+                                    /** Format: date-time */
+                                    startAt: string;
+                                    /** Format: date-time */
+                                    endAt: string;
+                                    note: string | null;
+                                    patient: {
+                                        name: string;
+                                        age: number;
+                                        gender: "female" | "male" | "other";
+                                        forSelf: boolean;
+                                        reason: string | null;
+                                    } | null;
+                                    price: {
+                                        /** @description Amount in paise */
+                                        items: number;
+                                        /** @description Amount in paise */
+                                        discount: number;
+                                        /** @description Amount in paise */
+                                        platformFee: number;
+                                        /** @description Amount in paise */
+                                        total: number;
+                                    };
+                                    coupon: {
+                                        code: string;
+                                        /** @description Who pays for the discount: Ruxstar, or the vendor out of their share */
+                                        fundedBy: "ruxstar" | "vendor";
+                                        /** @description "Ruxstar offer" or "Shop offer" */
+                                        label: string;
+                                    } | null;
+                                    refundRule: string;
+                                    /** @description Cancelled: what came back */
+                                    refund: {
+                                        percent: number;
+                                        /** @description Amount in paise */
+                                        amount: number;
+                                    } | null;
+                                    cancelledBy: ("customer" | "place" | "ruxstar") | null;
+                                    refunds: {
+                                        /** @description Amount in paise */
+                                        amount: number;
+                                        status: "pending" | "done";
+                                        reason: string;
+                                        /** Format: date-time */
+                                        at: string;
+                                    }[];
+                                    arrival: ("arrived" | "no_show") | null;
+                                    reason: string | null;
+                                    /** @description Unpaid, the time goes back after this */
+                                    payBy: string | null;
+                                    /** Format: date-time */
+                                    createdAt: string;
+                                    /** @description It hasn't started, or it is unpaid */
+                                    canCancel: boolean;
+                                    /** @description What cancelling it now gives back */
+                                    refundIfCancelled: {
+                                        percent: number;
+                                        /** @description Amount in paise */
+                                        amount: number;
+                                    } | null;
+                                    /** @description GST invoices and credit notes for it, oldest first. Open one with its invoice routes. */
+                                    invoices?: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        /** @description tax_invoice: a sale with GST. bill_of_supply: a sale without GST, when the seller has no GSTIN. credit_note: money refunded against an invoice. */
+                                        kind: "tax_invoice" | "bill_of_supply" | "credit_note";
+                                        number: string;
+                                        /** @description Whose document it is: the business's, or Ruxstar's */
+                                        issuer: "vendor" | "ruxstar";
+                                        /** @description supply: what was bought. fee: Ruxstar's platform fee. */
+                                        role: "supply" | "fee";
+                                        /** @description Amount in paise */
+                                        total: number;
+                                        /** @description Credit notes: the refund behind it */
+                                        refundId: string | null;
+                                        /** Format: date-time */
+                                        issuedAt: string;
+                                    }[];
+                                    /** @description The order is open for a review now (write or change it), and Ruxstar hasn't removed one */
+                                    canReview?: boolean;
+                                    /** @description The last moment to write or change the review; null when it can't be reviewed now */
+                                    reviewUntil?: string | null;
+                                };
+                                checkoutUrl: string;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/salon/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * One salon: photos, hours, services with prices, stylists, and the refund rule
+         * @description No sign-in needed; signed out, salons Ruxstar took down aren't found. Times come from /{id}/times.
+         */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                module: "salon" | "clinic";
+                                name: string;
+                                business: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                city: string;
+                                address: string;
+                                /** @description The first photo */
+                                photo: {
+                                    id: string;
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                } | null;
+                                /** @description Of its bookable services */
+                                categories: {
+                                    key: string;
+                                    name: string;
+                                }[];
+                                amenities: ("parking" | "wheelchair" | "air_conditioning" | "wifi" | "waiting_area" | "washrooms" | "drinking_water" | "cards_upi" | "pharmacy" | "lab" | "home_visits" | "emergency")[];
+                                audience: ("women" | "men" | "unisex") | null;
+                                /** @description The lowest price of a bookable service */
+                                priceFrom: number | null;
+                                /** @description Bookable services */
+                                services: number;
+                                /** @description Bookable stylists or doctors */
+                                staff: number;
+                                description: string | null;
+                                venue: {
+                                    address: string;
+                                    city: string;
+                                    pincode: string | null;
+                                    point: {
+                                        lat: number;
+                                        lng: number;
+                                    } | null;
+                                };
+                                photos: {
+                                    id: string;
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                }[];
+                                hours: {
+                                    /** @description 0 Sunday, 1 Monday … 6 Saturday */
+                                    day: number;
+                                    /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                    open: string;
+                                    /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                    close: string;
+                                }[];
+                                bufferMinutes: number;
+                                registration: string | null;
+                                /** @description Bookable and paused services, in the place's order */
+                                serviceList: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    description: string | null;
+                                    category: {
+                                        key: string;
+                                        name: string;
+                                    };
+                                    minutes: number;
+                                    /** @description Amount in paise */
+                                    price: number;
+                                    /** @description Who can do it; empty for everyone */
+                                    staffIds: string[];
+                                    /** @description paused: shown but not bookable */
+                                    status: "live" | "paused";
+                                }[];
+                                /** @description Bookable and paused staff, in the place's order */
+                                staffList: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    title: string | null;
+                                    about: string | null;
+                                    /** @description When they work; only the part inside the place's hours can be booked */
+                                    hours: {
+                                        /** @description 0 Sunday, 1 Monday … 6 Saturday */
+                                        day: number;
+                                        /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                        open: string;
+                                        /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                        close: string;
+                                    }[];
+                                    /** @description paused: shown but not bookable */
+                                    status: "live" | "paused";
+                                }[];
+                                refunds: {
+                                    fullHours: number;
+                                    halfHours: number;
+                                    halfPercent: number;
+                                };
+                                /** @description The refund rule in one sentence, for above the Pay button */
+                                refundRule: string;
+                                /** @description Amount in paise */
+                                platformFee: number;
+                                status: "draft" | "live" | "removed";
+                                canBook: boolean;
+                                whyNot: string | null;
+                                /** @description Live reviews */
+                                rating?: {
+                                    /** @description To one decimal; null until there are 3 reviews */
+                                    average: number | null;
+                                    count: number;
+                                };
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/clinic/desk/places": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Clinics you run: your own, and those whose team gave you clinic permissions
+         * @description Team members need to be verified to see them.
+         */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                module: "salon" | "clinic";
+                                name: string;
+                                business: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                status: "draft" | "live" | "removed";
+                                staff: number;
+                                owner: boolean;
+                                /** @description The owner has every one */
+                                permissions: string[];
+                            }[];
+                            meta: {
+                                requestId: string;
+                                nextCursor: string | null;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/clinic/desk/places/{id}/board": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The day's board: each doctor's hours, appointments and blocked time
+         * @description Today in India when `date` is left out. Team members need clinic.bookings.
+         */
+        get: {
+            parameters: {
+                query?: {
+                    /** @description YYYY-MM-DD, in India */
+                    date?: string;
+                };
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                place: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                /**
+                                 * Format: date
+                                 * @description YYYY-MM-DD, in India
+                                 */
+                                date: string;
+                                staff: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    title: string | null;
+                                    /** @description paused: shown but not bookable */
+                                    status: "live" | "paused";
+                                    /** @description Null on their day off */
+                                    window: {
+                                        open: string;
+                                        close: string;
+                                        /** Format: date-time */
+                                        startAt: string;
+                                        /** Format: date-time */
+                                        endAt: string;
+                                    } | null;
+                                    /** @description Paid ones, and unpaid ones someone is paying for now */
+                                    bookings: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        orderNo: number;
+                                        customerName: string;
+                                        customerPhone: string | null;
+                                        status: "awaiting_payment" | "confirmed" | "cancelled";
+                                        arrival: ("arrived" | "no_show") | null;
+                                        services: string[];
+                                        /** Format: date-time */
+                                        startAt: string;
+                                        /** Format: date-time */
+                                        endAt: string;
+                                        /** Format: date-time */
+                                        heldUntil: string;
+                                        patient: {
+                                            name: string;
+                                            age: number;
+                                            gender: "female" | "male" | "other";
+                                        } | null;
+                                    }[];
+                                    blocks: {
+                                        /** Format: date-time */
+                                        startAt: string;
+                                        /** Format: date-time */
+                                        endAt: string;
+                                        note: string | null;
+                                        by: string | null;
+                                    }[];
+                                }[];
+                                totals: {
+                                    booked: number;
+                                    arrived: number;
+                                    noShow: number;
+                                    blockedMinutes: number;
+                                };
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/clinic/desk/time/block": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Block a doctor's free time, with a note, so nobody can book it
+         * @description Quarter hours, up to a day at a time. All or none: time that's booked, held or blocked already stops the lot with a CONFLICT naming it. Team members need clinic.block.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** @description MongoDB ObjectId as hex */
+                        staffId: string;
+                        /** Format: date-time */
+                        startAt: string;
+                        /** Format: date-time */
+                        endAt: string;
+                        /** @description For example "Lunch", "Leave" or "Walk-in" */
+                        note?: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description Quarter hours changed */
+                                done: number;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/clinic/desk/time/unblock": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Unblock a doctor's time
+         * @description Time that isn't blocked is left as it is; `done` counts the quarter hours freed. Team members need clinic.block.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** @description MongoDB ObjectId as hex */
+                        staffId: string;
+                        /** Format: date-time */
+                        startAt: string;
+                        /** Format: date-time */
+                        endAt: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description Quarter hours changed */
+                                done: number;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/clinic/desk/places/{id}/bookings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A clinic's appointments: upcoming ones soonest first, or past and all newest first
+         * @description Team members need clinic.bookings.
+         */
+        get: {
+            parameters: {
+                query?: {
+                    cursor?: string;
+                    limit?: number;
+                    /** @description upcoming: paid and still to come */
+                    view?: "upcoming" | "past" | "all";
+                };
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                orderNo: number;
+                                module: "salon" | "clinic";
+                                status: "awaiting_payment" | "confirmed" | "cancelled";
+                                place: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    address: string;
+                                    city: string;
+                                    point: {
+                                        lat: number;
+                                        lng: number;
+                                    } | null;
+                                    photo: {
+                                        id: string;
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                    } | null;
+                                    /** @description Taken down by Ruxstar */
+                                    removed: boolean;
+                                };
+                                staff: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    title: string | null;
+                                };
+                                /** @description The customer let the place pick whoever was free */
+                                anyStaff: boolean;
+                                business: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                services: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    category: {
+                                        key: string;
+                                        name: string;
+                                    };
+                                    minutes: number;
+                                    /** @description Amount in paise */
+                                    price: number;
+                                }[];
+                                minutes: number;
+                                /** Format: date-time */
+                                startAt: string;
+                                /** Format: date-time */
+                                endAt: string;
+                                note: string | null;
+                                patient: {
+                                    name: string;
+                                    age: number;
+                                    gender: "female" | "male" | "other";
+                                    forSelf: boolean;
+                                    reason: string | null;
+                                } | null;
+                                price: {
+                                    /** @description Amount in paise */
+                                    items: number;
+                                    /** @description Amount in paise */
+                                    discount: number;
+                                    /** @description Amount in paise */
+                                    platformFee: number;
+                                    /** @description Amount in paise */
+                                    total: number;
+                                };
+                                coupon: {
+                                    code: string;
+                                    /** @description Who pays for the discount: Ruxstar, or the vendor out of their share */
+                                    fundedBy: "ruxstar" | "vendor";
+                                    /** @description "Ruxstar offer" or "Shop offer" */
+                                    label: string;
+                                } | null;
+                                refundRule: string;
+                                /** @description Cancelled: what came back */
+                                refund: {
+                                    percent: number;
+                                    /** @description Amount in paise */
+                                    amount: number;
+                                } | null;
+                                cancelledBy: ("customer" | "place" | "ruxstar") | null;
+                                refunds: {
+                                    /** @description Amount in paise */
+                                    amount: number;
+                                    status: "pending" | "done";
+                                    reason: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                }[];
+                                arrival: ("arrived" | "no_show") | null;
+                                reason: string | null;
+                                /** @description Unpaid, the time goes back after this */
+                                payBy: string | null;
+                                /** Format: date-time */
+                                createdAt: string;
+                                customer: {
+                                    name: string;
+                                    phone: string | null;
+                                };
+                                /** @description Amount in paise */
+                                vendorShare: number;
+                                /** @description Paid, not cancelled, and not over */
+                                canCancel: boolean;
+                            }[];
+                            meta: {
+                                requestId: string;
+                                nextCursor: string | null;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/clinic/desk/orders/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * One appointment at your clinic, with the customer's phone
+         * @description Team members need clinic.bookings.
+         */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                orderNo: number;
+                                module: "salon" | "clinic";
+                                status: "awaiting_payment" | "confirmed" | "cancelled";
+                                place: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    address: string;
+                                    city: string;
+                                    point: {
+                                        lat: number;
+                                        lng: number;
+                                    } | null;
+                                    photo: {
+                                        id: string;
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                    } | null;
+                                    /** @description Taken down by Ruxstar */
+                                    removed: boolean;
+                                };
+                                staff: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    title: string | null;
+                                };
+                                /** @description The customer let the place pick whoever was free */
+                                anyStaff: boolean;
+                                business: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                services: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    category: {
+                                        key: string;
+                                        name: string;
+                                    };
+                                    minutes: number;
+                                    /** @description Amount in paise */
+                                    price: number;
+                                }[];
+                                minutes: number;
+                                /** Format: date-time */
+                                startAt: string;
+                                /** Format: date-time */
+                                endAt: string;
+                                note: string | null;
+                                patient: {
+                                    name: string;
+                                    age: number;
+                                    gender: "female" | "male" | "other";
+                                    forSelf: boolean;
+                                    reason: string | null;
+                                } | null;
+                                price: {
+                                    /** @description Amount in paise */
+                                    items: number;
+                                    /** @description Amount in paise */
+                                    discount: number;
+                                    /** @description Amount in paise */
+                                    platformFee: number;
+                                    /** @description Amount in paise */
+                                    total: number;
+                                };
+                                coupon: {
+                                    code: string;
+                                    /** @description Who pays for the discount: Ruxstar, or the vendor out of their share */
+                                    fundedBy: "ruxstar" | "vendor";
+                                    /** @description "Ruxstar offer" or "Shop offer" */
+                                    label: string;
+                                } | null;
+                                refundRule: string;
+                                /** @description Cancelled: what came back */
+                                refund: {
+                                    percent: number;
+                                    /** @description Amount in paise */
+                                    amount: number;
+                                } | null;
+                                cancelledBy: ("customer" | "place" | "ruxstar") | null;
+                                refunds: {
+                                    /** @description Amount in paise */
+                                    amount: number;
+                                    status: "pending" | "done";
+                                    reason: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                }[];
+                                arrival: ("arrived" | "no_show") | null;
+                                reason: string | null;
+                                /** @description Unpaid, the time goes back after this */
+                                payBy: string | null;
+                                /** Format: date-time */
+                                createdAt: string;
+                                customer: {
+                                    name: string;
+                                    phone: string | null;
+                                };
+                                /** @description Amount in paise */
+                                vendorShare: number;
+                                /** @description Paid, not cancelled, and not over */
+                                canCancel: boolean;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/clinic/desk/orders/{id}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Cancel an appointment, refunding the customer in full
+         * @description The platform fee comes back too, and the time is freed. Not once it has ended. Team members need clinic.cancel.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** @description The customer is told */
+                        reason: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                orderNo: number;
+                                module: "salon" | "clinic";
+                                status: "awaiting_payment" | "confirmed" | "cancelled";
+                                place: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    address: string;
+                                    city: string;
+                                    point: {
+                                        lat: number;
+                                        lng: number;
+                                    } | null;
+                                    photo: {
+                                        id: string;
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                    } | null;
+                                    /** @description Taken down by Ruxstar */
+                                    removed: boolean;
+                                };
+                                staff: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    title: string | null;
+                                };
+                                /** @description The customer let the place pick whoever was free */
+                                anyStaff: boolean;
+                                business: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                services: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    category: {
+                                        key: string;
+                                        name: string;
+                                    };
+                                    minutes: number;
+                                    /** @description Amount in paise */
+                                    price: number;
+                                }[];
+                                minutes: number;
+                                /** Format: date-time */
+                                startAt: string;
+                                /** Format: date-time */
+                                endAt: string;
+                                note: string | null;
+                                patient: {
+                                    name: string;
+                                    age: number;
+                                    gender: "female" | "male" | "other";
+                                    forSelf: boolean;
+                                    reason: string | null;
+                                } | null;
+                                price: {
+                                    /** @description Amount in paise */
+                                    items: number;
+                                    /** @description Amount in paise */
+                                    discount: number;
+                                    /** @description Amount in paise */
+                                    platformFee: number;
+                                    /** @description Amount in paise */
+                                    total: number;
+                                };
+                                coupon: {
+                                    code: string;
+                                    /** @description Who pays for the discount: Ruxstar, or the vendor out of their share */
+                                    fundedBy: "ruxstar" | "vendor";
+                                    /** @description "Ruxstar offer" or "Shop offer" */
+                                    label: string;
+                                } | null;
+                                refundRule: string;
+                                /** @description Cancelled: what came back */
+                                refund: {
+                                    percent: number;
+                                    /** @description Amount in paise */
+                                    amount: number;
+                                } | null;
+                                cancelledBy: ("customer" | "place" | "ruxstar") | null;
+                                refunds: {
+                                    /** @description Amount in paise */
+                                    amount: number;
+                                    status: "pending" | "done";
+                                    reason: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                }[];
+                                arrival: ("arrived" | "no_show") | null;
+                                reason: string | null;
+                                /** @description Unpaid, the time goes back after this */
+                                payBy: string | null;
+                                /** Format: date-time */
+                                createdAt: string;
+                                customer: {
+                                    name: string;
+                                    phone: string | null;
+                                };
+                                /** @description Amount in paise */
+                                vendorShare: number;
+                                /** @description Paid, not cancelled, and not over */
+                                canCancel: boolean;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/clinic/desk/orders/{id}/arrival": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Mark whether the customer came
+         * @description Arrived from 30 minutes before the start; no-show from the start; until a day after it ends. Marking again changes it. Team members need clinic.arrivals.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        status: "arrived" | "no_show";
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                orderNo: number;
+                                module: "salon" | "clinic";
+                                status: "awaiting_payment" | "confirmed" | "cancelled";
+                                place: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    address: string;
+                                    city: string;
+                                    point: {
+                                        lat: number;
+                                        lng: number;
+                                    } | null;
+                                    photo: {
+                                        id: string;
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                    } | null;
+                                    /** @description Taken down by Ruxstar */
+                                    removed: boolean;
+                                };
+                                staff: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    title: string | null;
+                                };
+                                /** @description The customer let the place pick whoever was free */
+                                anyStaff: boolean;
+                                business: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                services: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    category: {
+                                        key: string;
+                                        name: string;
+                                    };
+                                    minutes: number;
+                                    /** @description Amount in paise */
+                                    price: number;
+                                }[];
+                                minutes: number;
+                                /** Format: date-time */
+                                startAt: string;
+                                /** Format: date-time */
+                                endAt: string;
+                                note: string | null;
+                                patient: {
+                                    name: string;
+                                    age: number;
+                                    gender: "female" | "male" | "other";
+                                    forSelf: boolean;
+                                    reason: string | null;
+                                } | null;
+                                price: {
+                                    /** @description Amount in paise */
+                                    items: number;
+                                    /** @description Amount in paise */
+                                    discount: number;
+                                    /** @description Amount in paise */
+                                    platformFee: number;
+                                    /** @description Amount in paise */
+                                    total: number;
+                                };
+                                coupon: {
+                                    code: string;
+                                    /** @description Who pays for the discount: Ruxstar, or the vendor out of their share */
+                                    fundedBy: "ruxstar" | "vendor";
+                                    /** @description "Ruxstar offer" or "Shop offer" */
+                                    label: string;
+                                } | null;
+                                refundRule: string;
+                                /** @description Cancelled: what came back */
+                                refund: {
+                                    percent: number;
+                                    /** @description Amount in paise */
+                                    amount: number;
+                                } | null;
+                                cancelledBy: ("customer" | "place" | "ruxstar") | null;
+                                refunds: {
+                                    /** @description Amount in paise */
+                                    amount: number;
+                                    status: "pending" | "done";
+                                    reason: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                }[];
+                                arrival: ("arrived" | "no_show") | null;
+                                reason: string | null;
+                                /** @description Unpaid, the time goes back after this */
+                                payBy: string | null;
+                                /** Format: date-time */
+                                createdAt: string;
+                                customer: {
+                                    name: string;
+                                    phone: string | null;
+                                };
+                                /** @description Amount in paise */
+                                vendorShare: number;
+                                /** @description Paid, not cancelled, and not over */
+                                canCancel: boolean;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/clinic/orders/{id}/review": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Your review of one of your appointments
+         * @description Null until you review it. One Ruxstar removed comes back with its reason; it can't be changed or written again.
+         */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @description Null before the customer reviews the order */
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                rating: number;
+                                text: string | null;
+                                /** @description What was bought: a print product such as Business cards, an event's title or a course's */
+                                product: string;
+                                author: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    username: string | null;
+                                    avatarUrl: string | null;
+                                } | null;
+                                /** @description The shop's answer */
+                                reply: {
+                                    text: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                    editedAt: string | null;
+                                } | null;
+                                /** Format: date-time */
+                                createdAt: string;
+                                editedAt: string | null;
+                                /** @description The kind of business: print, events, coaching, turf, stays (PG and hostels), a local shop, a freelancer, a salon or a clinic */
+                                module?: "pod" | "events" | "coaching" | "turf" | "stays" | "shop" | "gigs" | "salon" | "clinic";
+                                /** @description The event or course reviewed; null for print */
+                                listing?: {
+                                    type: "event" | "course" | "ground" | "property" | "product" | "gig" | "place";
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                } | null;
+                                /** @description MongoDB ObjectId as hex */
+                                orderId: string;
+                                status: "live" | "removed";
+                                removedReason: string | null;
+                            } | null;
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        /**
+         * Review a appointment, or change your review
+         * @description Once the appointment is over (it ended, or the place marked you arrived), until 30 days after it; paid appointments not cancelled or marked no-show. 1 to 5 stars and, if you like, a few words; one review per appointment. Leaving out `text` keeps what you wrote; null or blank clears it. The business is told about a new review.
+         */
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        rating: number;
+                        text?: string | null;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @description Null before the customer reviews the order */
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                rating: number;
+                                text: string | null;
+                                /** @description What was bought: a print product such as Business cards, an event's title or a course's */
+                                product: string;
+                                author: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    username: string | null;
+                                    avatarUrl: string | null;
+                                } | null;
+                                /** @description The shop's answer */
+                                reply: {
+                                    text: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                    editedAt: string | null;
+                                } | null;
+                                /** Format: date-time */
+                                createdAt: string;
+                                editedAt: string | null;
+                                /** @description The kind of business: print, events, coaching, turf, stays (PG and hostels), a local shop, a freelancer, a salon or a clinic */
+                                module?: "pod" | "events" | "coaching" | "turf" | "stays" | "shop" | "gigs" | "salon" | "clinic";
+                                /** @description The event or course reviewed; null for print */
+                                listing?: {
+                                    type: "event" | "course" | "ground" | "property" | "product" | "gig" | "place";
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                } | null;
+                                /** @description MongoDB ObjectId as hex */
+                                orderId: string;
+                                status: "live" | "removed";
+                                removedReason: string | null;
+                            } | null;
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        post?: never;
+        /**
+         * Delete your review of a appointment
+         * @description You can review the appointment again while it is still open for reviews.
+         */
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @enum {boolean} */
+                                done: true;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/clinic/{id}/reviews": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A clinic's reviews, newest first
+         * @description No sign-in needed. The business's rating covers all its reviews and is on the detail.
+         */
+        get: {
+            parameters: {
+                query?: {
+                    cursor?: string;
+                    limit?: number;
+                };
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                rating: number;
+                                text: string | null;
+                                /** @description What was bought: a print product such as Business cards, an event's title or a course's */
+                                product: string;
+                                author: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    username: string | null;
+                                    avatarUrl: string | null;
+                                } | null;
+                                /** @description The shop's answer */
+                                reply: {
+                                    text: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                    editedAt: string | null;
+                                } | null;
+                                /** Format: date-time */
+                                createdAt: string;
+                                editedAt: string | null;
+                                /** @description The kind of business: print, events, coaching, turf, stays (PG and hostels), a local shop, a freelancer, a salon or a clinic */
+                                module?: "pod" | "events" | "coaching" | "turf" | "stays" | "shop" | "gigs" | "salon" | "clinic";
+                                /** @description The event or course reviewed; null for print */
+                                listing?: {
+                                    type: "event" | "course" | "ground" | "property" | "product" | "gig" | "place";
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                } | null;
+                            }[];
+                            meta: {
+                                requestId: string;
+                                nextCursor: string | null;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/clinic/reviews/{id}/report": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Report a review to Ruxstar
+         * @description One open report per review you report; reporting it again while it is open changes nothing. The writer isn't told.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        reason: "spam" | "fake" | "abuse" | "other";
+                        note?: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @enum {boolean} */
+                                done: true;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/clinic/rules": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Ruxstar's rules for clinics: refund limits, hold time, how far ahead, and fees
+         * @description No sign-in needed.
+         */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description New places' default: a full refund when the customer cancels this many hours or more before the appointment */
+                                refundFullHours: number;
+                                /** @description New places' default: `halfPercent` back from this many hours until the full-refund hours. At most `refundFullHours` */
+                                refundHalfHours: number;
+                                /** @description The share refunded in the middle tier */
+                                halfPercent: number;
+                                /** @description Owners pick their full-refund hours between this and `maxFullHours` */
+                                minFullHours: number;
+                                maxFullHours: number;
+                                /** @description An unpaid appointment holds the staff member's time this long for the checkout */
+                                holdMinutes: number;
+                                /** @description How far ahead an appointment can be */
+                                bookAheadDays: number;
+                                /** @description The soonest an appointment can start, in minutes from now */
+                                leadMinutes: number;
+                                /** @description Services in one appointment, done back to back */
+                                maxServicesPerBooking: number;
+                                /** @description The longest gap a place can keep after each appointment */
+                                maxBufferMinutes: number;
+                                /** @description Places per business */
+                                maxPlaces: number;
+                                /** @description Services per place */
+                                maxServices: number;
+                                /** @description Staff per place */
+                                maxStaff: number;
+                                commissionBps: number;
+                                /** @description Amount in paise */
+                                platformFee: number;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/clinic/categories": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * What consultations are filed under, for filters and setup
+         * @description No sign-in needed. The list is fixed.
+         */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                key: string;
+                                name: string;
+                            }[];
+                            meta: {
+                                requestId: string;
+                                nextCursor: string | null;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/clinic/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Clinics taking bookings, newest first
+         * @description No sign-in needed. Filter by city, category (a key from /categories) or words in the name. Empty while Ruxstar has the module switched off.
+         */
+        get: {
+            parameters: {
+                query?: {
+                    cursor?: string;
+                    limit?: number;
+                    city?: string;
+                    /** @description A key from GET /categories */
+                    category?: string;
+                    /** @description Salons: who it serves */
+                    audience?: "women" | "men" | "unisex";
+                    /** @description Words in the place's or business's name */
+                    q?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                module: "salon" | "clinic";
+                                name: string;
+                                business: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                city: string;
+                                address: string;
+                                /** @description The first photo */
+                                photo: {
+                                    id: string;
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                } | null;
+                                /** @description Of its bookable services */
+                                categories: {
+                                    key: string;
+                                    name: string;
+                                }[];
+                                amenities: ("parking" | "wheelchair" | "air_conditioning" | "wifi" | "waiting_area" | "washrooms" | "drinking_water" | "cards_upi" | "pharmacy" | "lab" | "home_visits" | "emergency")[];
+                                audience: ("women" | "men" | "unisex") | null;
+                                /** @description The lowest price of a bookable service */
+                                priceFrom: number | null;
+                                /** @description Bookable services */
+                                services: number;
+                                /** @description Bookable stylists or doctors */
+                                staff: number;
+                            }[];
+                            meta: {
+                                requestId: string;
+                                nextCursor: string | null;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/clinic/orders": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Your clinic appointments: current ones soonest first, or past ones newest first
+         * @description Current: unpaid, or paid and still to come. Past: everything else.
+         */
+        get: {
+            parameters: {
+                query?: {
+                    cursor?: string;
+                    limit?: number;
+                    /** @description current: still to come, or unpaid */
+                    view?: "current" | "past";
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                orderNo: number;
+                                module: "salon" | "clinic";
+                                status: "awaiting_payment" | "confirmed" | "cancelled";
+                                place: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    address: string;
+                                    city: string;
+                                    point: {
+                                        lat: number;
+                                        lng: number;
+                                    } | null;
+                                    photo: {
+                                        id: string;
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                    } | null;
+                                    /** @description Taken down by Ruxstar */
+                                    removed: boolean;
+                                };
+                                staff: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    title: string | null;
+                                };
+                                /** @description The customer let the place pick whoever was free */
+                                anyStaff: boolean;
+                                business: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                services: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    category: {
+                                        key: string;
+                                        name: string;
+                                    };
+                                    minutes: number;
+                                    /** @description Amount in paise */
+                                    price: number;
+                                }[];
+                                minutes: number;
+                                /** Format: date-time */
+                                startAt: string;
+                                /** Format: date-time */
+                                endAt: string;
+                                note: string | null;
+                                patient: {
+                                    name: string;
+                                    age: number;
+                                    gender: "female" | "male" | "other";
+                                    forSelf: boolean;
+                                    reason: string | null;
+                                } | null;
+                                price: {
+                                    /** @description Amount in paise */
+                                    items: number;
+                                    /** @description Amount in paise */
+                                    discount: number;
+                                    /** @description Amount in paise */
+                                    platformFee: number;
+                                    /** @description Amount in paise */
+                                    total: number;
+                                };
+                                coupon: {
+                                    code: string;
+                                    /** @description Who pays for the discount: Ruxstar, or the vendor out of their share */
+                                    fundedBy: "ruxstar" | "vendor";
+                                    /** @description "Ruxstar offer" or "Shop offer" */
+                                    label: string;
+                                } | null;
+                                refundRule: string;
+                                /** @description Cancelled: what came back */
+                                refund: {
+                                    percent: number;
+                                    /** @description Amount in paise */
+                                    amount: number;
+                                } | null;
+                                cancelledBy: ("customer" | "place" | "ruxstar") | null;
+                                refunds: {
+                                    /** @description Amount in paise */
+                                    amount: number;
+                                    status: "pending" | "done";
+                                    reason: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                }[];
+                                arrival: ("arrived" | "no_show") | null;
+                                reason: string | null;
+                                /** @description Unpaid, the time goes back after this */
+                                payBy: string | null;
+                                /** Format: date-time */
+                                createdAt: string;
+                                /** @description It hasn't started, or it is unpaid */
+                                canCancel: boolean;
+                                /** @description What cancelling it now gives back */
+                                refundIfCancelled: {
+                                    percent: number;
+                                    /** @description Amount in paise */
+                                    amount: number;
+                                } | null;
+                                /** @description GST invoices and credit notes for it, oldest first. Open one with its invoice routes. */
+                                invoices?: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    /** @description tax_invoice: a sale with GST. bill_of_supply: a sale without GST, when the seller has no GSTIN. credit_note: money refunded against an invoice. */
+                                    kind: "tax_invoice" | "bill_of_supply" | "credit_note";
+                                    number: string;
+                                    /** @description Whose document it is: the business's, or Ruxstar's */
+                                    issuer: "vendor" | "ruxstar";
+                                    /** @description supply: what was bought. fee: Ruxstar's platform fee. */
+                                    role: "supply" | "fee";
+                                    /** @description Amount in paise */
+                                    total: number;
+                                    /** @description Credit notes: the refund behind it */
+                                    refundId: string | null;
+                                    /** Format: date-time */
+                                    issuedAt: string;
+                                }[];
+                                /** @description The order is open for a review now (write or change it), and Ruxstar hasn't removed one */
+                                canReview?: boolean;
+                                /** @description The last moment to write or change the review; null when it can't be reviewed now */
+                                reviewUntil?: string | null;
+                            }[];
+                            meta: {
+                                requestId: string;
+                                nextCursor: string | null;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/clinic/orders/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * One appointment: services, who with, what cancelling gives back, refunds and invoices
+         * @description While it waits for payment, Cashfree is asked whether it was paid.
+         */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                orderNo: number;
+                                module: "salon" | "clinic";
+                                status: "awaiting_payment" | "confirmed" | "cancelled";
+                                place: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    address: string;
+                                    city: string;
+                                    point: {
+                                        lat: number;
+                                        lng: number;
+                                    } | null;
+                                    photo: {
+                                        id: string;
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                    } | null;
+                                    /** @description Taken down by Ruxstar */
+                                    removed: boolean;
+                                };
+                                staff: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    title: string | null;
+                                };
+                                /** @description The customer let the place pick whoever was free */
+                                anyStaff: boolean;
+                                business: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                services: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    category: {
+                                        key: string;
+                                        name: string;
+                                    };
+                                    minutes: number;
+                                    /** @description Amount in paise */
+                                    price: number;
+                                }[];
+                                minutes: number;
+                                /** Format: date-time */
+                                startAt: string;
+                                /** Format: date-time */
+                                endAt: string;
+                                note: string | null;
+                                patient: {
+                                    name: string;
+                                    age: number;
+                                    gender: "female" | "male" | "other";
+                                    forSelf: boolean;
+                                    reason: string | null;
+                                } | null;
+                                price: {
+                                    /** @description Amount in paise */
+                                    items: number;
+                                    /** @description Amount in paise */
+                                    discount: number;
+                                    /** @description Amount in paise */
+                                    platformFee: number;
+                                    /** @description Amount in paise */
+                                    total: number;
+                                };
+                                coupon: {
+                                    code: string;
+                                    /** @description Who pays for the discount: Ruxstar, or the vendor out of their share */
+                                    fundedBy: "ruxstar" | "vendor";
+                                    /** @description "Ruxstar offer" or "Shop offer" */
+                                    label: string;
+                                } | null;
+                                refundRule: string;
+                                /** @description Cancelled: what came back */
+                                refund: {
+                                    percent: number;
+                                    /** @description Amount in paise */
+                                    amount: number;
+                                } | null;
+                                cancelledBy: ("customer" | "place" | "ruxstar") | null;
+                                refunds: {
+                                    /** @description Amount in paise */
+                                    amount: number;
+                                    status: "pending" | "done";
+                                    reason: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                }[];
+                                arrival: ("arrived" | "no_show") | null;
+                                reason: string | null;
+                                /** @description Unpaid, the time goes back after this */
+                                payBy: string | null;
+                                /** Format: date-time */
+                                createdAt: string;
+                                /** @description It hasn't started, or it is unpaid */
+                                canCancel: boolean;
+                                /** @description What cancelling it now gives back */
+                                refundIfCancelled: {
+                                    percent: number;
+                                    /** @description Amount in paise */
+                                    amount: number;
+                                } | null;
+                                /** @description GST invoices and credit notes for it, oldest first. Open one with its invoice routes. */
+                                invoices?: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    /** @description tax_invoice: a sale with GST. bill_of_supply: a sale without GST, when the seller has no GSTIN. credit_note: money refunded against an invoice. */
+                                    kind: "tax_invoice" | "bill_of_supply" | "credit_note";
+                                    number: string;
+                                    /** @description Whose document it is: the business's, or Ruxstar's */
+                                    issuer: "vendor" | "ruxstar";
+                                    /** @description supply: what was bought. fee: Ruxstar's platform fee. */
+                                    role: "supply" | "fee";
+                                    /** @description Amount in paise */
+                                    total: number;
+                                    /** @description Credit notes: the refund behind it */
+                                    refundId: string | null;
+                                    /** Format: date-time */
+                                    issuedAt: string;
+                                }[];
+                                /** @description The order is open for a review now (write or change it), and Ruxstar hasn't removed one */
+                                canReview?: boolean;
+                                /** @description The last moment to write or change the review; null when it can't be reviewed now */
+                                reviewUntil?: string | null;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/clinic/orders/{id}/pay": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** A fresh checkout link for an appointment waiting for payment */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** @description Where the checkout page sends the customer afterwards: this site, or the app's own link. `order=<id>` is added. */
+                        returnTo: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                checkoutUrl: string;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/clinic/orders/{id}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Cancel an appointment
+         * @description Unpaid: the time goes back. Paid: refunded by the appointment's refund rule, platform fee included (see `refundIfCancelled`). Not once it has started.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        reason?: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                orderNo: number;
+                                module: "salon" | "clinic";
+                                status: "awaiting_payment" | "confirmed" | "cancelled";
+                                place: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    address: string;
+                                    city: string;
+                                    point: {
+                                        lat: number;
+                                        lng: number;
+                                    } | null;
+                                    photo: {
+                                        id: string;
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                    } | null;
+                                    /** @description Taken down by Ruxstar */
+                                    removed: boolean;
+                                };
+                                staff: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    title: string | null;
+                                };
+                                /** @description The customer let the place pick whoever was free */
+                                anyStaff: boolean;
+                                business: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                services: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    category: {
+                                        key: string;
+                                        name: string;
+                                    };
+                                    minutes: number;
+                                    /** @description Amount in paise */
+                                    price: number;
+                                }[];
+                                minutes: number;
+                                /** Format: date-time */
+                                startAt: string;
+                                /** Format: date-time */
+                                endAt: string;
+                                note: string | null;
+                                patient: {
+                                    name: string;
+                                    age: number;
+                                    gender: "female" | "male" | "other";
+                                    forSelf: boolean;
+                                    reason: string | null;
+                                } | null;
+                                price: {
+                                    /** @description Amount in paise */
+                                    items: number;
+                                    /** @description Amount in paise */
+                                    discount: number;
+                                    /** @description Amount in paise */
+                                    platformFee: number;
+                                    /** @description Amount in paise */
+                                    total: number;
+                                };
+                                coupon: {
+                                    code: string;
+                                    /** @description Who pays for the discount: Ruxstar, or the vendor out of their share */
+                                    fundedBy: "ruxstar" | "vendor";
+                                    /** @description "Ruxstar offer" or "Shop offer" */
+                                    label: string;
+                                } | null;
+                                refundRule: string;
+                                /** @description Cancelled: what came back */
+                                refund: {
+                                    percent: number;
+                                    /** @description Amount in paise */
+                                    amount: number;
+                                } | null;
+                                cancelledBy: ("customer" | "place" | "ruxstar") | null;
+                                refunds: {
+                                    /** @description Amount in paise */
+                                    amount: number;
+                                    status: "pending" | "done";
+                                    reason: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                }[];
+                                arrival: ("arrived" | "no_show") | null;
+                                reason: string | null;
+                                /** @description Unpaid, the time goes back after this */
+                                payBy: string | null;
+                                /** Format: date-time */
+                                createdAt: string;
+                                /** @description It hasn't started, or it is unpaid */
+                                canCancel: boolean;
+                                /** @description What cancelling it now gives back */
+                                refundIfCancelled: {
+                                    percent: number;
+                                    /** @description Amount in paise */
+                                    amount: number;
+                                } | null;
+                                /** @description GST invoices and credit notes for it, oldest first. Open one with its invoice routes. */
+                                invoices?: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    /** @description tax_invoice: a sale with GST. bill_of_supply: a sale without GST, when the seller has no GSTIN. credit_note: money refunded against an invoice. */
+                                    kind: "tax_invoice" | "bill_of_supply" | "credit_note";
+                                    number: string;
+                                    /** @description Whose document it is: the business's, or Ruxstar's */
+                                    issuer: "vendor" | "ruxstar";
+                                    /** @description supply: what was bought. fee: Ruxstar's platform fee. */
+                                    role: "supply" | "fee";
+                                    /** @description Amount in paise */
+                                    total: number;
+                                    /** @description Credit notes: the refund behind it */
+                                    refundId: string | null;
+                                    /** Format: date-time */
+                                    issuedAt: string;
+                                }[];
+                                /** @description The order is open for a review now (write or change it), and Ruxstar hasn't removed one */
+                                canReview?: boolean;
+                                /** @description The last moment to write or change the review; null when it can't be reviewed now */
+                                reviewUntil?: string | null;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/clinic/{id}/times": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Start times on a day for the consultations picked, and who is free at each
+         * @description No sign-in needed. Today in India when `date` is left out. Every quarter hour someone able to do all the consultations works from, until the last start that ends by closing. With `staffId`, just that doctor's times. Times before the rules' lead time aren't listed.
+         */
+        get: {
+            parameters: {
+                query: {
+                    /** @description YYYY-MM-DD, in India */
+                    date?: string;
+                    /** @description Ids of the services, comma-separated, in the order they're done */
+                    services: string;
+                    /** @description MongoDB ObjectId as hex */
+                    staffId?: string;
+                };
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /**
+                                 * Format: date
+                                 * @description YYYY-MM-DD, in India
+                                 */
+                                date: string;
+                                /** @description The services back to back */
+                                minutes: number;
+                                /** @description Amount in paise */
+                                items: number;
+                                /** @description False when nobody who does these services works that day */
+                                open: boolean;
+                                /** @description Within how far ahead appointments go, and the place is taking bookings */
+                                bookable: boolean;
+                                /** @description Who can do every one of the services */
+                                staff: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    title: string | null;
+                                }[];
+                                /** @description Start times from the soonest allowed, in order */
+                                times: {
+                                    /** Format: date-time */
+                                    startAt: string;
+                                    /** Format: date-time */
+                                    endAt: string;
+                                    /** @description HH:MM in India */
+                                    start: string;
+                                    end: string;
+                                    free: boolean;
+                                    /** @description Who is free then; with `staffId`, just them */
+                                    staffIds: string[];
+                                }[];
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/clinic/{id}/offers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Coupons that work on these consultations, best first
+         * @description Send the services you're about to book; with `code`, that code is checked too.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** @description The services, in the order they're done */
+                        serviceIds: string[];
+                        /** @description Check this code too */
+                        code?: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                offers: {
+                                    code: string;
+                                    /** @description Who pays for the discount: Ruxstar, or the vendor out of their share */
+                                    fundedBy: "ruxstar" | "vendor";
+                                    label: string;
+                                    terms: string | null;
+                                    /** @description Paise it takes off this order; 0 when it doesn't apply yet */
+                                    discount: number;
+                                    problem: string | null;
+                                }[];
+                                /** @description With `code` */
+                                checked: {
+                                    code: string;
+                                    /** @description Amount in paise */
+                                    discount: number;
+                                    problem: string | null;
+                                } | null;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/clinic/{id}/book": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Book consultations back to back with one doctor, or whoever is free
+         * @description Paid in full up front. Returns a checkout link; the time is held for the rules' `holdMinutes` while you pay. `patient` is required: who the appointment is for. Someone else holding or booking the time gets a CONFLICT.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** @description The services, in the order they're done */
+                        serviceIds: string[];
+                        /** @description Leave out or null for whoever is free */
+                        staffId?: string | null;
+                        /** Format: date-time */
+                        startAt: string;
+                        note?: string | null;
+                        /** @description Clinics: who the appointment is for. Needed for clinics, not taken by salons */
+                        patient?: {
+                            name: string;
+                            age: number;
+                            gender: "female" | "male" | "other";
+                            /** @description False when booking for someone else, such as a child or parent */
+                            forSelf: boolean;
+                            reason?: string | null;
+                        };
+                        coupon?: string;
+                        /** @description Where the checkout page sends the customer afterwards: this site, or the app's own link. `order=<id>` is added. */
+                        returnTo: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                booking: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    orderNo: number;
+                                    module: "salon" | "clinic";
+                                    status: "awaiting_payment" | "confirmed" | "cancelled";
+                                    place: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        address: string;
+                                        city: string;
+                                        point: {
+                                            lat: number;
+                                            lng: number;
+                                        } | null;
+                                        photo: {
+                                            id: string;
+                                            url: string;
+                                            width: number;
+                                            height: number;
+                                        } | null;
+                                        /** @description Taken down by Ruxstar */
+                                        removed: boolean;
+                                    };
+                                    staff: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        title: string | null;
+                                    };
+                                    /** @description The customer let the place pick whoever was free */
+                                    anyStaff: boolean;
+                                    business: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                    };
+                                    services: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        category: {
+                                            key: string;
+                                            name: string;
+                                        };
+                                        minutes: number;
+                                        /** @description Amount in paise */
+                                        price: number;
+                                    }[];
+                                    minutes: number;
+                                    /** Format: date-time */
+                                    startAt: string;
+                                    /** Format: date-time */
+                                    endAt: string;
+                                    note: string | null;
+                                    patient: {
+                                        name: string;
+                                        age: number;
+                                        gender: "female" | "male" | "other";
+                                        forSelf: boolean;
+                                        reason: string | null;
+                                    } | null;
+                                    price: {
+                                        /** @description Amount in paise */
+                                        items: number;
+                                        /** @description Amount in paise */
+                                        discount: number;
+                                        /** @description Amount in paise */
+                                        platformFee: number;
+                                        /** @description Amount in paise */
+                                        total: number;
+                                    };
+                                    coupon: {
+                                        code: string;
+                                        /** @description Who pays for the discount: Ruxstar, or the vendor out of their share */
+                                        fundedBy: "ruxstar" | "vendor";
+                                        /** @description "Ruxstar offer" or "Shop offer" */
+                                        label: string;
+                                    } | null;
+                                    refundRule: string;
+                                    /** @description Cancelled: what came back */
+                                    refund: {
+                                        percent: number;
+                                        /** @description Amount in paise */
+                                        amount: number;
+                                    } | null;
+                                    cancelledBy: ("customer" | "place" | "ruxstar") | null;
+                                    refunds: {
+                                        /** @description Amount in paise */
+                                        amount: number;
+                                        status: "pending" | "done";
+                                        reason: string;
+                                        /** Format: date-time */
+                                        at: string;
+                                    }[];
+                                    arrival: ("arrived" | "no_show") | null;
+                                    reason: string | null;
+                                    /** @description Unpaid, the time goes back after this */
+                                    payBy: string | null;
+                                    /** Format: date-time */
+                                    createdAt: string;
+                                    /** @description It hasn't started, or it is unpaid */
+                                    canCancel: boolean;
+                                    /** @description What cancelling it now gives back */
+                                    refundIfCancelled: {
+                                        percent: number;
+                                        /** @description Amount in paise */
+                                        amount: number;
+                                    } | null;
+                                    /** @description GST invoices and credit notes for it, oldest first. Open one with its invoice routes. */
+                                    invoices?: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        /** @description tax_invoice: a sale with GST. bill_of_supply: a sale without GST, when the seller has no GSTIN. credit_note: money refunded against an invoice. */
+                                        kind: "tax_invoice" | "bill_of_supply" | "credit_note";
+                                        number: string;
+                                        /** @description Whose document it is: the business's, or Ruxstar's */
+                                        issuer: "vendor" | "ruxstar";
+                                        /** @description supply: what was bought. fee: Ruxstar's platform fee. */
+                                        role: "supply" | "fee";
+                                        /** @description Amount in paise */
+                                        total: number;
+                                        /** @description Credit notes: the refund behind it */
+                                        refundId: string | null;
+                                        /** Format: date-time */
+                                        issuedAt: string;
+                                    }[];
+                                    /** @description The order is open for a review now (write or change it), and Ruxstar hasn't removed one */
+                                    canReview?: boolean;
+                                    /** @description The last moment to write or change the review; null when it can't be reviewed now */
+                                    reviewUntil?: string | null;
+                                };
+                                checkoutUrl: string;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/clinic/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * One clinic: photos, hours, consultations with prices, doctors, and the refund rule
+         * @description No sign-in needed; signed out, clinics Ruxstar took down aren't found. Times come from /{id}/times.
+         */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                module: "salon" | "clinic";
+                                name: string;
+                                business: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                city: string;
+                                address: string;
+                                /** @description The first photo */
+                                photo: {
+                                    id: string;
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                } | null;
+                                /** @description Of its bookable services */
+                                categories: {
+                                    key: string;
+                                    name: string;
+                                }[];
+                                amenities: ("parking" | "wheelchair" | "air_conditioning" | "wifi" | "waiting_area" | "washrooms" | "drinking_water" | "cards_upi" | "pharmacy" | "lab" | "home_visits" | "emergency")[];
+                                audience: ("women" | "men" | "unisex") | null;
+                                /** @description The lowest price of a bookable service */
+                                priceFrom: number | null;
+                                /** @description Bookable services */
+                                services: number;
+                                /** @description Bookable stylists or doctors */
+                                staff: number;
+                                description: string | null;
+                                venue: {
+                                    address: string;
+                                    city: string;
+                                    pincode: string | null;
+                                    point: {
+                                        lat: number;
+                                        lng: number;
+                                    } | null;
+                                };
+                                photos: {
+                                    id: string;
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                }[];
+                                hours: {
+                                    /** @description 0 Sunday, 1 Monday … 6 Saturday */
+                                    day: number;
+                                    /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                    open: string;
+                                    /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                    close: string;
+                                }[];
+                                bufferMinutes: number;
+                                registration: string | null;
+                                /** @description Bookable and paused services, in the place's order */
+                                serviceList: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    description: string | null;
+                                    category: {
+                                        key: string;
+                                        name: string;
+                                    };
+                                    minutes: number;
+                                    /** @description Amount in paise */
+                                    price: number;
+                                    /** @description Who can do it; empty for everyone */
+                                    staffIds: string[];
+                                    /** @description paused: shown but not bookable */
+                                    status: "live" | "paused";
+                                }[];
+                                /** @description Bookable and paused staff, in the place's order */
+                                staffList: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    title: string | null;
+                                    about: string | null;
+                                    /** @description When they work; only the part inside the place's hours can be booked */
+                                    hours: {
+                                        /** @description 0 Sunday, 1 Monday … 6 Saturday */
+                                        day: number;
+                                        /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                        open: string;
+                                        /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                        close: string;
+                                    }[];
+                                    /** @description paused: shown but not bookable */
+                                    status: "live" | "paused";
+                                }[];
+                                refunds: {
+                                    fullHours: number;
+                                    halfHours: number;
+                                    halfPercent: number;
+                                };
+                                /** @description The refund rule in one sentence, for above the Pay button */
+                                refundRule: string;
+                                /** @description Amount in paise */
+                                platformFee: number;
+                                status: "draft" | "live" | "removed";
+                                canBook: boolean;
+                                whyNot: string | null;
+                                /** @description Live reviews */
+                                rating?: {
+                                    /** @description To one decimal; null until there are 3 reviews */
+                                    average: number | null;
+                                    count: number;
+                                };
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/employment/{id}/orders": {
         parameters: {
             query?: never;
@@ -54518,7 +65744,7 @@ export interface paths {
                                 /** @description MongoDB ObjectId as hex */
                                 placeId: string;
                                 /** @description What you may do at this shop */
-                                permissions: ("orders.view" | "orders.move" | "orders.reject" | "orders.refund" | "earnings.view" | "shop.open" | "shop.catalog" | "shop.details" | "coupons.manage" | "posts.create" | "reviews.reply" | "orders.deliver" | "tickets.scan" | "tickets.guests" | "classes.view" | "classes.attendance" | "classes.message" | "classes.materials" | "classes.reschedule" | "turf.bookings" | "turf.block" | "turf.cancel" | "turf.prices" | "turf.arrivals" | "stays.reservations" | "stays.movein" | "stays.beds" | "stays.cancel" | "stays.listing" | "store.orders" | "store.move" | "store.cancel" | "store.returns" | "store.products" | "store.stock")[];
+                                permissions: ("orders.view" | "orders.move" | "orders.reject" | "orders.refund" | "earnings.view" | "shop.open" | "shop.catalog" | "shop.details" | "coupons.manage" | "posts.create" | "reviews.reply" | "orders.deliver" | "tickets.scan" | "tickets.guests" | "classes.view" | "classes.attendance" | "classes.message" | "classes.materials" | "classes.reschedule" | "turf.bookings" | "turf.block" | "turf.cancel" | "turf.prices" | "turf.arrivals" | "stays.reservations" | "stays.movein" | "stays.beds" | "stays.cancel" | "stays.listing" | "store.orders" | "store.move" | "store.cancel" | "store.returns" | "store.products" | "store.stock" | "salon.bookings" | "salon.block" | "salon.cancel" | "salon.arrivals" | "clinic.bookings" | "clinic.block" | "clinic.cancel" | "clinic.arrivals")[];
                             }[];
                             meta: {
                                 requestId: string;
@@ -54765,7 +65991,7 @@ export interface paths {
                                 /** @description MongoDB ObjectId as hex */
                                 placeId: string;
                                 /** @description What you may do at this shop */
-                                permissions: ("orders.view" | "orders.move" | "orders.reject" | "orders.refund" | "earnings.view" | "shop.open" | "shop.catalog" | "shop.details" | "coupons.manage" | "posts.create" | "reviews.reply" | "orders.deliver" | "tickets.scan" | "tickets.guests" | "classes.view" | "classes.attendance" | "classes.message" | "classes.materials" | "classes.reschedule" | "turf.bookings" | "turf.block" | "turf.cancel" | "turf.prices" | "turf.arrivals" | "stays.reservations" | "stays.movein" | "stays.beds" | "stays.cancel" | "stays.listing" | "store.orders" | "store.move" | "store.cancel" | "store.returns" | "store.products" | "store.stock")[];
+                                permissions: ("orders.view" | "orders.move" | "orders.reject" | "orders.refund" | "earnings.view" | "shop.open" | "shop.catalog" | "shop.details" | "coupons.manage" | "posts.create" | "reviews.reply" | "orders.deliver" | "tickets.scan" | "tickets.guests" | "classes.view" | "classes.attendance" | "classes.message" | "classes.materials" | "classes.reschedule" | "turf.bookings" | "turf.block" | "turf.cancel" | "turf.prices" | "turf.arrivals" | "stays.reservations" | "stays.movein" | "stays.beds" | "stays.cancel" | "stays.listing" | "store.orders" | "store.move" | "store.cancel" | "store.returns" | "store.products" | "store.stock" | "salon.bookings" | "salon.block" | "salon.cancel" | "salon.arrivals" | "clinic.bookings" | "clinic.block" | "clinic.cancel" | "clinic.arrivals")[];
                             };
                             meta: {
                                 requestId: string;
@@ -55024,7 +66250,7 @@ export interface paths {
                                 /** @description MongoDB ObjectId as hex */
                                 placeId: string;
                                 /** @description What you may do at this shop */
-                                permissions: ("orders.view" | "orders.move" | "orders.reject" | "orders.refund" | "earnings.view" | "shop.open" | "shop.catalog" | "shop.details" | "coupons.manage" | "posts.create" | "reviews.reply" | "orders.deliver" | "tickets.scan" | "tickets.guests" | "classes.view" | "classes.attendance" | "classes.message" | "classes.materials" | "classes.reschedule" | "turf.bookings" | "turf.block" | "turf.cancel" | "turf.prices" | "turf.arrivals" | "stays.reservations" | "stays.movein" | "stays.beds" | "stays.cancel" | "stays.listing" | "store.orders" | "store.move" | "store.cancel" | "store.returns" | "store.products" | "store.stock")[];
+                                permissions: ("orders.view" | "orders.move" | "orders.reject" | "orders.refund" | "earnings.view" | "shop.open" | "shop.catalog" | "shop.details" | "coupons.manage" | "posts.create" | "reviews.reply" | "orders.deliver" | "tickets.scan" | "tickets.guests" | "classes.view" | "classes.attendance" | "classes.message" | "classes.materials" | "classes.reschedule" | "turf.bookings" | "turf.block" | "turf.cancel" | "turf.prices" | "turf.arrivals" | "stays.reservations" | "stays.movein" | "stays.beds" | "stays.cancel" | "stays.listing" | "store.orders" | "store.move" | "store.cancel" | "store.returns" | "store.products" | "store.stock" | "salon.bookings" | "salon.block" | "salon.cancel" | "salon.arrivals" | "clinic.bookings" | "clinic.block" | "clinic.cancel" | "clinic.arrivals")[];
                             };
                             meta: {
                                 requestId: string;
@@ -55282,7 +66508,7 @@ export interface paths {
                                 /** @description MongoDB ObjectId as hex */
                                 placeId: string;
                                 /** @description What you may do at this shop */
-                                permissions: ("orders.view" | "orders.move" | "orders.reject" | "orders.refund" | "earnings.view" | "shop.open" | "shop.catalog" | "shop.details" | "coupons.manage" | "posts.create" | "reviews.reply" | "orders.deliver" | "tickets.scan" | "tickets.guests" | "classes.view" | "classes.attendance" | "classes.message" | "classes.materials" | "classes.reschedule" | "turf.bookings" | "turf.block" | "turf.cancel" | "turf.prices" | "turf.arrivals" | "stays.reservations" | "stays.movein" | "stays.beds" | "stays.cancel" | "stays.listing" | "store.orders" | "store.move" | "store.cancel" | "store.returns" | "store.products" | "store.stock")[];
+                                permissions: ("orders.view" | "orders.move" | "orders.reject" | "orders.refund" | "earnings.view" | "shop.open" | "shop.catalog" | "shop.details" | "coupons.manage" | "posts.create" | "reviews.reply" | "orders.deliver" | "tickets.scan" | "tickets.guests" | "classes.view" | "classes.attendance" | "classes.message" | "classes.materials" | "classes.reschedule" | "turf.bookings" | "turf.block" | "turf.cancel" | "turf.prices" | "turf.arrivals" | "stays.reservations" | "stays.movein" | "stays.beds" | "stays.cancel" | "stays.listing" | "store.orders" | "store.move" | "store.cancel" | "store.returns" | "store.products" | "store.stock" | "salon.bookings" | "salon.block" | "salon.cancel" | "salon.arrivals" | "clinic.bookings" | "clinic.block" | "clinic.cancel" | "clinic.arrivals")[];
                             };
                             meta: {
                                 requestId: string;
@@ -55620,7 +66846,7 @@ export interface paths {
                                 /** @description MongoDB ObjectId as hex */
                                 placeId: string;
                                 /** @description What you may do at this shop */
-                                permissions: ("orders.view" | "orders.move" | "orders.reject" | "orders.refund" | "earnings.view" | "shop.open" | "shop.catalog" | "shop.details" | "coupons.manage" | "posts.create" | "reviews.reply" | "orders.deliver" | "tickets.scan" | "tickets.guests" | "classes.view" | "classes.attendance" | "classes.message" | "classes.materials" | "classes.reschedule" | "turf.bookings" | "turf.block" | "turf.cancel" | "turf.prices" | "turf.arrivals" | "stays.reservations" | "stays.movein" | "stays.beds" | "stays.cancel" | "stays.listing" | "store.orders" | "store.move" | "store.cancel" | "store.returns" | "store.products" | "store.stock")[];
+                                permissions: ("orders.view" | "orders.move" | "orders.reject" | "orders.refund" | "earnings.view" | "shop.open" | "shop.catalog" | "shop.details" | "coupons.manage" | "posts.create" | "reviews.reply" | "orders.deliver" | "tickets.scan" | "tickets.guests" | "classes.view" | "classes.attendance" | "classes.message" | "classes.materials" | "classes.reschedule" | "turf.bookings" | "turf.block" | "turf.cancel" | "turf.prices" | "turf.arrivals" | "stays.reservations" | "stays.movein" | "stays.beds" | "stays.cancel" | "stays.listing" | "store.orders" | "store.move" | "store.cancel" | "store.returns" | "store.products" | "store.stock" | "salon.bookings" | "salon.block" | "salon.cancel" | "salon.arrivals" | "clinic.bookings" | "clinic.block" | "clinic.cancel" | "clinic.arrivals")[];
                             };
                             meta: {
                                 requestId: string;
@@ -55854,7 +67080,7 @@ export interface paths {
                                 /** @description MongoDB ObjectId as hex */
                                 placeId: string;
                                 /** @description What you may do at this shop */
-                                permissions: ("orders.view" | "orders.move" | "orders.reject" | "orders.refund" | "earnings.view" | "shop.open" | "shop.catalog" | "shop.details" | "coupons.manage" | "posts.create" | "reviews.reply" | "orders.deliver" | "tickets.scan" | "tickets.guests" | "classes.view" | "classes.attendance" | "classes.message" | "classes.materials" | "classes.reschedule" | "turf.bookings" | "turf.block" | "turf.cancel" | "turf.prices" | "turf.arrivals" | "stays.reservations" | "stays.movein" | "stays.beds" | "stays.cancel" | "stays.listing" | "store.orders" | "store.move" | "store.cancel" | "store.returns" | "store.products" | "store.stock")[];
+                                permissions: ("orders.view" | "orders.move" | "orders.reject" | "orders.refund" | "earnings.view" | "shop.open" | "shop.catalog" | "shop.details" | "coupons.manage" | "posts.create" | "reviews.reply" | "orders.deliver" | "tickets.scan" | "tickets.guests" | "classes.view" | "classes.attendance" | "classes.message" | "classes.materials" | "classes.reschedule" | "turf.bookings" | "turf.block" | "turf.cancel" | "turf.prices" | "turf.arrivals" | "stays.reservations" | "stays.movein" | "stays.beds" | "stays.cancel" | "stays.listing" | "store.orders" | "store.move" | "store.cancel" | "store.returns" | "store.products" | "store.stock" | "salon.bookings" | "salon.block" | "salon.cancel" | "salon.arrivals" | "clinic.bookings" | "clinic.block" | "clinic.cancel" | "clinic.arrivals")[];
                             };
                             meta: {
                                 requestId: string;
@@ -55989,13 +67215,13 @@ export interface paths {
                             data: {
                                 /** @description MongoDB ObjectId as hex */
                                 id: string;
-                                /** @description pod is print on demand. turf is sports grounds and courts booked by the slot. shop is local shops that deliver in their city. gigs is a freelancer's profile, made with POST /v1/gigs/me rather than here */
-                                module: "pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "gigs";
+                                /** @description pod is print on demand. turf is sports grounds and courts booked by the slot. shop is local shops that deliver in their city. gigs is a freelancer's profile, made with POST /v1/gigs/me rather than here. salon is salons and spas, clinic is clinics and hospitals; both are booked by appointment */
+                                module: "pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "gigs" | "salon" | "clinic";
                                 /**
                                  * @description Belongs to one module; GET /v1/vendor/catalog lists them
                                  * @enum {unknown}
                                  */
-                                type: "print_shop" | "concert" | "sports_event" | "meetup" | "coaching" | "pg" | "hostel" | "coliving" | "turf" | "sports_complex" | "court" | "clothing" | "electronics" | "grocery" | "gifts" | "bakery" | "general_store" | "freelancer";
+                                type: "print_shop" | "concert" | "sports_event" | "meetup" | "coaching" | "pg" | "hostel" | "coliving" | "turf" | "sports_complex" | "court" | "clothing" | "electronics" | "grocery" | "gifts" | "bakery" | "general_store" | "freelancer" | "salon" | "spa" | "barber" | "beauty_parlour" | "clinic" | "dental" | "hospital" | "diagnostic";
                                 name: string;
                                 description: string | null;
                                 phone: string | null;
@@ -56174,13 +67400,13 @@ export interface paths {
                             data: {
                                 /** @description MongoDB ObjectId as hex */
                                 id: string;
-                                /** @description pod is print on demand. turf is sports grounds and courts booked by the slot. shop is local shops that deliver in their city. gigs is a freelancer's profile, made with POST /v1/gigs/me rather than here */
-                                module: "pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "gigs";
+                                /** @description pod is print on demand. turf is sports grounds and courts booked by the slot. shop is local shops that deliver in their city. gigs is a freelancer's profile, made with POST /v1/gigs/me rather than here. salon is salons and spas, clinic is clinics and hospitals; both are booked by appointment */
+                                module: "pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "gigs" | "salon" | "clinic";
                                 /**
                                  * @description Belongs to one module; GET /v1/vendor/catalog lists them
                                  * @enum {unknown}
                                  */
-                                type: "print_shop" | "concert" | "sports_event" | "meetup" | "coaching" | "pg" | "hostel" | "coliving" | "turf" | "sports_complex" | "court" | "clothing" | "electronics" | "grocery" | "gifts" | "bakery" | "general_store" | "freelancer";
+                                type: "print_shop" | "concert" | "sports_event" | "meetup" | "coaching" | "pg" | "hostel" | "coliving" | "turf" | "sports_complex" | "court" | "clothing" | "electronics" | "grocery" | "gifts" | "bakery" | "general_store" | "freelancer" | "salon" | "spa" | "barber" | "beauty_parlour" | "clinic" | "dental" | "hospital" | "diagnostic";
                                 name: string;
                                 description: string | null;
                                 phone: string | null;
@@ -56390,13 +67616,13 @@ export interface paths {
                             data: {
                                 /** @description MongoDB ObjectId as hex */
                                 id: string;
-                                /** @description pod is print on demand. turf is sports grounds and courts booked by the slot. shop is local shops that deliver in their city. gigs is a freelancer's profile, made with POST /v1/gigs/me rather than here */
-                                module: "pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "gigs";
+                                /** @description pod is print on demand. turf is sports grounds and courts booked by the slot. shop is local shops that deliver in their city. gigs is a freelancer's profile, made with POST /v1/gigs/me rather than here. salon is salons and spas, clinic is clinics and hospitals; both are booked by appointment */
+                                module: "pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "gigs" | "salon" | "clinic";
                                 /**
                                  * @description Belongs to one module; GET /v1/vendor/catalog lists them
                                  * @enum {unknown}
                                  */
-                                type: "print_shop" | "concert" | "sports_event" | "meetup" | "coaching" | "pg" | "hostel" | "coliving" | "turf" | "sports_complex" | "court" | "clothing" | "electronics" | "grocery" | "gifts" | "bakery" | "general_store" | "freelancer";
+                                type: "print_shop" | "concert" | "sports_event" | "meetup" | "coaching" | "pg" | "hostel" | "coliving" | "turf" | "sports_complex" | "court" | "clothing" | "electronics" | "grocery" | "gifts" | "bakery" | "general_store" | "freelancer" | "salon" | "spa" | "barber" | "beauty_parlour" | "clinic" | "dental" | "hospital" | "diagnostic";
                                 name: string;
                                 description: string | null;
                                 phone: string | null;
@@ -56558,13 +67784,13 @@ export interface paths {
                             data: {
                                 /** @description MongoDB ObjectId as hex */
                                 id: string;
-                                /** @description pod is print on demand. turf is sports grounds and courts booked by the slot. shop is local shops that deliver in their city. gigs is a freelancer's profile, made with POST /v1/gigs/me rather than here */
-                                module: "pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "gigs";
+                                /** @description pod is print on demand. turf is sports grounds and courts booked by the slot. shop is local shops that deliver in their city. gigs is a freelancer's profile, made with POST /v1/gigs/me rather than here. salon is salons and spas, clinic is clinics and hospitals; both are booked by appointment */
+                                module: "pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "gigs" | "salon" | "clinic";
                                 /**
                                  * @description Belongs to one module; GET /v1/vendor/catalog lists them
                                  * @enum {unknown}
                                  */
-                                type: "print_shop" | "concert" | "sports_event" | "meetup" | "coaching" | "pg" | "hostel" | "coliving" | "turf" | "sports_complex" | "court" | "clothing" | "electronics" | "grocery" | "gifts" | "bakery" | "general_store" | "freelancer";
+                                type: "print_shop" | "concert" | "sports_event" | "meetup" | "coaching" | "pg" | "hostel" | "coliving" | "turf" | "sports_complex" | "court" | "clothing" | "electronics" | "grocery" | "gifts" | "bakery" | "general_store" | "freelancer" | "salon" | "spa" | "barber" | "beauty_parlour" | "clinic" | "dental" | "hospital" | "diagnostic";
                                 name: string;
                                 description: string | null;
                                 phone: string | null;
@@ -56732,13 +67958,13 @@ export interface paths {
                             data: {
                                 /** @description MongoDB ObjectId as hex */
                                 id: string;
-                                /** @description pod is print on demand. turf is sports grounds and courts booked by the slot. shop is local shops that deliver in their city. gigs is a freelancer's profile, made with POST /v1/gigs/me rather than here */
-                                module: "pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "gigs";
+                                /** @description pod is print on demand. turf is sports grounds and courts booked by the slot. shop is local shops that deliver in their city. gigs is a freelancer's profile, made with POST /v1/gigs/me rather than here. salon is salons and spas, clinic is clinics and hospitals; both are booked by appointment */
+                                module: "pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "gigs" | "salon" | "clinic";
                                 /**
                                  * @description Belongs to one module; GET /v1/vendor/catalog lists them
                                  * @enum {unknown}
                                  */
-                                type: "print_shop" | "concert" | "sports_event" | "meetup" | "coaching" | "pg" | "hostel" | "coliving" | "turf" | "sports_complex" | "court" | "clothing" | "electronics" | "grocery" | "gifts" | "bakery" | "general_store" | "freelancer";
+                                type: "print_shop" | "concert" | "sports_event" | "meetup" | "coaching" | "pg" | "hostel" | "coliving" | "turf" | "sports_complex" | "court" | "clothing" | "electronics" | "grocery" | "gifts" | "bakery" | "general_store" | "freelancer" | "salon" | "spa" | "barber" | "beauty_parlour" | "clinic" | "dental" | "hospital" | "diagnostic";
                                 name: string;
                                 description: string | null;
                                 phone: string | null;
@@ -56903,13 +68129,13 @@ export interface paths {
                             data: {
                                 /** @description MongoDB ObjectId as hex */
                                 id: string;
-                                /** @description pod is print on demand. turf is sports grounds and courts booked by the slot. shop is local shops that deliver in their city. gigs is a freelancer's profile, made with POST /v1/gigs/me rather than here */
-                                module: "pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "gigs";
+                                /** @description pod is print on demand. turf is sports grounds and courts booked by the slot. shop is local shops that deliver in their city. gigs is a freelancer's profile, made with POST /v1/gigs/me rather than here. salon is salons and spas, clinic is clinics and hospitals; both are booked by appointment */
+                                module: "pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "gigs" | "salon" | "clinic";
                                 /**
                                  * @description Belongs to one module; GET /v1/vendor/catalog lists them
                                  * @enum {unknown}
                                  */
-                                type: "print_shop" | "concert" | "sports_event" | "meetup" | "coaching" | "pg" | "hostel" | "coliving" | "turf" | "sports_complex" | "court" | "clothing" | "electronics" | "grocery" | "gifts" | "bakery" | "general_store" | "freelancer";
+                                type: "print_shop" | "concert" | "sports_event" | "meetup" | "coaching" | "pg" | "hostel" | "coliving" | "turf" | "sports_complex" | "court" | "clothing" | "electronics" | "grocery" | "gifts" | "bakery" | "general_store" | "freelancer" | "salon" | "spa" | "barber" | "beauty_parlour" | "clinic" | "dental" | "hospital" | "diagnostic";
                                 name: string;
                                 description: string | null;
                                 phone: string | null;
@@ -57075,13 +68301,13 @@ export interface paths {
                             data: {
                                 /** @description MongoDB ObjectId as hex */
                                 id: string;
-                                /** @description pod is print on demand. turf is sports grounds and courts booked by the slot. shop is local shops that deliver in their city. gigs is a freelancer's profile, made with POST /v1/gigs/me rather than here */
-                                module: "pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "gigs";
+                                /** @description pod is print on demand. turf is sports grounds and courts booked by the slot. shop is local shops that deliver in their city. gigs is a freelancer's profile, made with POST /v1/gigs/me rather than here. salon is salons and spas, clinic is clinics and hospitals; both are booked by appointment */
+                                module: "pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "gigs" | "salon" | "clinic";
                                 /**
                                  * @description Belongs to one module; GET /v1/vendor/catalog lists them
                                  * @enum {unknown}
                                  */
-                                type: "print_shop" | "concert" | "sports_event" | "meetup" | "coaching" | "pg" | "hostel" | "coliving" | "turf" | "sports_complex" | "court" | "clothing" | "electronics" | "grocery" | "gifts" | "bakery" | "general_store" | "freelancer";
+                                type: "print_shop" | "concert" | "sports_event" | "meetup" | "coaching" | "pg" | "hostel" | "coliving" | "turf" | "sports_complex" | "court" | "clothing" | "electronics" | "grocery" | "gifts" | "bakery" | "general_store" | "freelancer" | "salon" | "spa" | "barber" | "beauty_parlour" | "clinic" | "dental" | "hospital" | "diagnostic";
                                 name: string;
                                 description: string | null;
                                 phone: string | null;
@@ -57262,7 +68488,7 @@ export interface paths {
                                     id: string;
                                     name: string;
                                 }[];
-                                modules: ("pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "gigs" | "delivery" | "ledger")[];
+                                modules: ("pod" | "events" | "coaching" | "stays" | "turf" | "salon" | "clinic" | "shop" | "gigs" | "delivery" | "ledger")[];
                                 /** @description `percent` takes `value` percent off the items, up to `cap`; `flat` takes `value` paise off */
                                 kind: "percent" | "flat";
                                 value: number;
@@ -57380,7 +68606,7 @@ export interface paths {
                                     id: string;
                                     name: string;
                                 }[];
-                                modules: ("pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "gigs" | "delivery" | "ledger")[];
+                                modules: ("pod" | "events" | "coaching" | "stays" | "turf" | "salon" | "clinic" | "shop" | "gigs" | "delivery" | "ledger")[];
                                 /** @description `percent` takes `value` percent off the items, up to `cap`; `flat` takes `value` paise off */
                                 kind: "percent" | "flat";
                                 value: number;
@@ -57511,7 +68737,7 @@ export interface paths {
                                     id: string;
                                     name: string;
                                 }[];
-                                modules: ("pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "gigs" | "delivery" | "ledger")[];
+                                modules: ("pod" | "events" | "coaching" | "stays" | "turf" | "salon" | "clinic" | "shop" | "gigs" | "delivery" | "ledger")[];
                                 /** @description `percent` takes `value` percent off the items, up to `cap`; `flat` takes `value` paise off */
                                 kind: "percent" | "flat";
                                 value: number;
@@ -57624,11 +68850,11 @@ export interface paths {
                                 /** Format: date-time */
                                 createdAt: string;
                                 editedAt: string | null;
-                                /** @description The kind of business: print, events, coaching, turf, stays (PG and hostels), a local shop or a freelancer */
-                                module?: "pod" | "events" | "coaching" | "turf" | "stays" | "shop" | "gigs";
+                                /** @description The kind of business: print, events, coaching, turf, stays (PG and hostels), a local shop, a freelancer, a salon or a clinic */
+                                module?: "pod" | "events" | "coaching" | "turf" | "stays" | "shop" | "gigs" | "salon" | "clinic";
                                 /** @description The event or course reviewed; null for print */
                                 listing?: {
-                                    type: "event" | "course" | "ground" | "property" | "product" | "gig";
+                                    type: "event" | "course" | "ground" | "property" | "product" | "gig" | "place";
                                     /** @description MongoDB ObjectId as hex */
                                     id: string;
                                 } | null;
@@ -57735,11 +68961,11 @@ export interface paths {
                                 /** Format: date-time */
                                 createdAt: string;
                                 editedAt: string | null;
-                                /** @description The kind of business: print, events, coaching, turf, stays (PG and hostels), a local shop or a freelancer */
-                                module?: "pod" | "events" | "coaching" | "turf" | "stays" | "shop" | "gigs";
+                                /** @description The kind of business: print, events, coaching, turf, stays (PG and hostels), a local shop, a freelancer, a salon or a clinic */
+                                module?: "pod" | "events" | "coaching" | "turf" | "stays" | "shop" | "gigs" | "salon" | "clinic";
                                 /** @description The event or course reviewed; null for print */
                                 listing?: {
-                                    type: "event" | "course" | "ground" | "property" | "product" | "gig";
+                                    type: "event" | "course" | "ground" | "property" | "product" | "gig" | "place";
                                     /** @description MongoDB ObjectId as hex */
                                     id: string;
                                 } | null;
@@ -57823,11 +69049,11 @@ export interface paths {
                                 /** Format: date-time */
                                 createdAt: string;
                                 editedAt: string | null;
-                                /** @description The kind of business: print, events, coaching, turf, stays (PG and hostels), a local shop or a freelancer */
-                                module?: "pod" | "events" | "coaching" | "turf" | "stays" | "shop" | "gigs";
+                                /** @description The kind of business: print, events, coaching, turf, stays (PG and hostels), a local shop, a freelancer, a salon or a clinic */
+                                module?: "pod" | "events" | "coaching" | "turf" | "stays" | "shop" | "gigs" | "salon" | "clinic";
                                 /** @description The event or course reviewed; null for print */
                                 listing?: {
-                                    type: "event" | "course" | "ground" | "property" | "product" | "gig";
+                                    type: "event" | "course" | "ground" | "property" | "product" | "gig" | "place";
                                     /** @description MongoDB ObjectId as hex */
                                     id: string;
                                 } | null;
@@ -57902,7 +69128,7 @@ export interface paths {
                                         /** @description MongoDB ObjectId as hex */
                                         id: string;
                                         name: string;
-                                        module: "pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "gigs" | "delivery" | "ledger";
+                                        module: "pod" | "events" | "coaching" | "stays" | "turf" | "salon" | "clinic" | "shop" | "gigs" | "delivery" | "ledger";
                                         type: string;
                                         city: string | null;
                                         /** @description The cover photo's URL */
@@ -57913,7 +69139,7 @@ export interface paths {
                                     owner: {
                                         name: string;
                                     };
-                                    permissions: ("orders.view" | "orders.move" | "orders.reject" | "orders.refund" | "earnings.view" | "shop.open" | "shop.catalog" | "shop.details" | "coupons.manage" | "posts.create" | "reviews.reply" | "orders.deliver" | "tickets.scan" | "tickets.guests" | "classes.view" | "classes.attendance" | "classes.message" | "classes.materials" | "classes.reschedule" | "turf.bookings" | "turf.block" | "turf.cancel" | "turf.prices" | "turf.arrivals" | "stays.reservations" | "stays.movein" | "stays.beds" | "stays.cancel" | "stays.listing" | "store.orders" | "store.move" | "store.cancel" | "store.returns" | "store.products" | "store.stock")[];
+                                    permissions: ("orders.view" | "orders.move" | "orders.reject" | "orders.refund" | "earnings.view" | "shop.open" | "shop.catalog" | "shop.details" | "coupons.manage" | "posts.create" | "reviews.reply" | "orders.deliver" | "tickets.scan" | "tickets.guests" | "classes.view" | "classes.attendance" | "classes.message" | "classes.materials" | "classes.reschedule" | "turf.bookings" | "turf.block" | "turf.cancel" | "turf.prices" | "turf.arrivals" | "stays.reservations" | "stays.movein" | "stays.beds" | "stays.cancel" | "stays.listing" | "store.orders" | "store.move" | "store.cancel" | "store.returns" | "store.products" | "store.stock" | "salon.bookings" | "salon.block" | "salon.cancel" | "salon.arrivals" | "clinic.bookings" | "clinic.block" | "clinic.cancel" | "clinic.arrivals")[];
                                     pay: {
                                         /** @description In paise, at least ₹1 */
                                         amount: number;
@@ -57935,7 +69161,7 @@ export interface paths {
                                         /** @description MongoDB ObjectId as hex */
                                         id: string;
                                         name: string;
-                                        module: "pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "gigs" | "delivery" | "ledger";
+                                        module: "pod" | "events" | "coaching" | "stays" | "turf" | "salon" | "clinic" | "shop" | "gigs" | "delivery" | "ledger";
                                         type: string;
                                         city: string | null;
                                         /** @description The cover photo's URL */
@@ -57946,7 +69172,7 @@ export interface paths {
                                     owner: {
                                         name: string;
                                     };
-                                    permissions: ("orders.view" | "orders.move" | "orders.reject" | "orders.refund" | "earnings.view" | "shop.open" | "shop.catalog" | "shop.details" | "coupons.manage" | "posts.create" | "reviews.reply" | "orders.deliver" | "tickets.scan" | "tickets.guests" | "classes.view" | "classes.attendance" | "classes.message" | "classes.materials" | "classes.reschedule" | "turf.bookings" | "turf.block" | "turf.cancel" | "turf.prices" | "turf.arrivals" | "stays.reservations" | "stays.movein" | "stays.beds" | "stays.cancel" | "stays.listing" | "store.orders" | "store.move" | "store.cancel" | "store.returns" | "store.products" | "store.stock")[];
+                                    permissions: ("orders.view" | "orders.move" | "orders.reject" | "orders.refund" | "earnings.view" | "shop.open" | "shop.catalog" | "shop.details" | "coupons.manage" | "posts.create" | "reviews.reply" | "orders.deliver" | "tickets.scan" | "tickets.guests" | "classes.view" | "classes.attendance" | "classes.message" | "classes.materials" | "classes.reschedule" | "turf.bookings" | "turf.block" | "turf.cancel" | "turf.prices" | "turf.arrivals" | "stays.reservations" | "stays.movein" | "stays.beds" | "stays.cancel" | "stays.listing" | "store.orders" | "store.move" | "store.cancel" | "store.returns" | "store.products" | "store.stock" | "salon.bookings" | "salon.block" | "salon.cancel" | "salon.arrivals" | "clinic.bookings" | "clinic.block" | "clinic.cancel" | "clinic.arrivals")[];
                                     /** @description The pay they accepted */
                                     pay: {
                                         /** @description In paise, at least ₹1 */
@@ -57963,11 +69189,11 @@ export interface paths {
                                 }[];
                                 permissions: {
                                     /** @description What the owner lets this person do at the business. Each kind of business offers its own; GET its team lists them */
-                                    key: "orders.view" | "orders.move" | "orders.reject" | "orders.refund" | "earnings.view" | "shop.open" | "shop.catalog" | "shop.details" | "coupons.manage" | "posts.create" | "reviews.reply" | "orders.deliver" | "tickets.scan" | "tickets.guests" | "classes.view" | "classes.attendance" | "classes.message" | "classes.materials" | "classes.reschedule" | "turf.bookings" | "turf.block" | "turf.cancel" | "turf.prices" | "turf.arrivals" | "stays.reservations" | "stays.movein" | "stays.beds" | "stays.cancel" | "stays.listing" | "store.orders" | "store.move" | "store.cancel" | "store.returns" | "store.products" | "store.stock";
+                                    key: "orders.view" | "orders.move" | "orders.reject" | "orders.refund" | "earnings.view" | "shop.open" | "shop.catalog" | "shop.details" | "coupons.manage" | "posts.create" | "reviews.reply" | "orders.deliver" | "tickets.scan" | "tickets.guests" | "classes.view" | "classes.attendance" | "classes.message" | "classes.materials" | "classes.reschedule" | "turf.bookings" | "turf.block" | "turf.cancel" | "turf.prices" | "turf.arrivals" | "stays.reservations" | "stays.movein" | "stays.beds" | "stays.cancel" | "stays.listing" | "store.orders" | "store.move" | "store.cancel" | "store.returns" | "store.products" | "store.stock" | "salon.bookings" | "salon.block" | "salon.cancel" | "salon.arrivals" | "clinic.bookings" | "clinic.block" | "clinic.cancel" | "clinic.arrivals";
                                     label: string;
                                     hint: string | null;
                                     /** @description Given with this one, since it can't work without it */
-                                    needs: ("orders.view" | "orders.move" | "orders.reject" | "orders.refund" | "earnings.view" | "shop.open" | "shop.catalog" | "shop.details" | "coupons.manage" | "posts.create" | "reviews.reply" | "orders.deliver" | "tickets.scan" | "tickets.guests" | "classes.view" | "classes.attendance" | "classes.message" | "classes.materials" | "classes.reschedule" | "turf.bookings" | "turf.block" | "turf.cancel" | "turf.prices" | "turf.arrivals" | "stays.reservations" | "stays.movein" | "stays.beds" | "stays.cancel" | "stays.listing" | "store.orders" | "store.move" | "store.cancel" | "store.returns" | "store.products" | "store.stock") | null;
+                                    needs: ("orders.view" | "orders.move" | "orders.reject" | "orders.refund" | "earnings.view" | "shop.open" | "shop.catalog" | "shop.details" | "coupons.manage" | "posts.create" | "reviews.reply" | "orders.deliver" | "tickets.scan" | "tickets.guests" | "classes.view" | "classes.attendance" | "classes.message" | "classes.materials" | "classes.reschedule" | "turf.bookings" | "turf.block" | "turf.cancel" | "turf.prices" | "turf.arrivals" | "stays.reservations" | "stays.movein" | "stays.beds" | "stays.cancel" | "stays.listing" | "store.orders" | "store.move" | "store.cancel" | "store.returns" | "store.products" | "store.stock" | "salon.bookings" | "salon.block" | "salon.cancel" | "salon.arrivals" | "clinic.bookings" | "clinic.block" | "clinic.cancel" | "clinic.arrivals") | null;
                                     /** @description Works only once the person's identity is verified. Scanning tickets doesn't need it */
                                     verify: boolean;
                                 }[];
@@ -58045,7 +69271,7 @@ export interface paths {
                                     /** @description MongoDB ObjectId as hex */
                                     id: string;
                                     name: string;
-                                    module: "pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "gigs" | "delivery" | "ledger";
+                                    module: "pod" | "events" | "coaching" | "stays" | "turf" | "salon" | "clinic" | "shop" | "gigs" | "delivery" | "ledger";
                                     type: string;
                                     city: string | null;
                                     /** @description The cover photo's URL */
@@ -58056,7 +69282,7 @@ export interface paths {
                                 owner: {
                                     name: string;
                                 };
-                                permissions: ("orders.view" | "orders.move" | "orders.reject" | "orders.refund" | "earnings.view" | "shop.open" | "shop.catalog" | "shop.details" | "coupons.manage" | "posts.create" | "reviews.reply" | "orders.deliver" | "tickets.scan" | "tickets.guests" | "classes.view" | "classes.attendance" | "classes.message" | "classes.materials" | "classes.reschedule" | "turf.bookings" | "turf.block" | "turf.cancel" | "turf.prices" | "turf.arrivals" | "stays.reservations" | "stays.movein" | "stays.beds" | "stays.cancel" | "stays.listing" | "store.orders" | "store.move" | "store.cancel" | "store.returns" | "store.products" | "store.stock")[];
+                                permissions: ("orders.view" | "orders.move" | "orders.reject" | "orders.refund" | "earnings.view" | "shop.open" | "shop.catalog" | "shop.details" | "coupons.manage" | "posts.create" | "reviews.reply" | "orders.deliver" | "tickets.scan" | "tickets.guests" | "classes.view" | "classes.attendance" | "classes.message" | "classes.materials" | "classes.reschedule" | "turf.bookings" | "turf.block" | "turf.cancel" | "turf.prices" | "turf.arrivals" | "stays.reservations" | "stays.movein" | "stays.beds" | "stays.cancel" | "stays.listing" | "store.orders" | "store.move" | "store.cancel" | "store.returns" | "store.products" | "store.stock" | "salon.bookings" | "salon.block" | "salon.cancel" | "salon.arrivals" | "clinic.bookings" | "clinic.block" | "clinic.cancel" | "clinic.arrivals")[];
                                 /** @description The pay they accepted */
                                 pay: {
                                     /** @description In paise, at least ₹1 */
@@ -60945,7 +72171,7 @@ export interface paths {
                                     suspended: number;
                                 } | null;
                                 modules: {
-                                    module: "pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "gigs" | "delivery" | "ledger";
+                                    module: "pod" | "events" | "coaching" | "stays" | "turf" | "salon" | "clinic" | "shop" | "gigs" | "delivery" | "ledger";
                                     live: boolean;
                                 }[] | null;
                                 orders: {
@@ -61012,7 +72238,7 @@ export interface paths {
             parameters: {
                 query?: {
                     /** @description Only this module's block. `people`, `money` and `queues` are then null. */
-                    module?: "pod" | "events" | "coaching" | "turf" | "stays" | "shop" | "gigs" | "delivery";
+                    module?: "pod" | "events" | "coaching" | "turf" | "stays" | "shop" | "gigs" | "salon" | "clinic" | "delivery";
                 };
                 header?: never;
                 path?: never;
@@ -61034,7 +72260,7 @@ export interface paths {
                                  * @description When the oldest number here was counted. Numbers are kept for up to 60 seconds on each server.
                                  */
                                 asOf: string;
-                                module: ("pod" | "events" | "coaching" | "turf" | "stays" | "shop" | "gigs" | "delivery") | null;
+                                module: ("pod" | "events" | "coaching" | "turf" | "stays" | "shop" | "gigs" | "salon" | "clinic" | "delivery") | null;
                                 people: {
                                     /** @description Accounts not deleted */
                                     total: number;
@@ -61050,7 +72276,7 @@ export interface paths {
                                 /** @description Print, events, coaching, turf, stays, shop, freelancers and delivery, in that order; just one with `module` */
                                 modules: {
                                     /** @description A business module, or `delivery` for Ruxstar partners' trips */
-                                    module: "pod" | "events" | "coaching" | "turf" | "stays" | "shop" | "gigs" | "delivery";
+                                    module: "pod" | "events" | "coaching" | "turf" | "stays" | "shop" | "gigs" | "salon" | "clinic" | "delivery";
                                     businesses: {
                                         /** @description Businesses in the module, drafts and taken down included */
                                         total: number;
@@ -61062,8 +72288,8 @@ export interface paths {
                                         takenDown: number;
                                     } | null;
                                     listings: {
-                                        /** @description What the module lists: events, courses, grounds, PG / hostel properties, shop products or freelancers' gigs */
-                                        kind: "event" | "course" | "ground" | "property" | "product" | "gig";
+                                        /** @description What the module lists: events, courses, grounds, PG / hostel properties, shop products, freelancers' gigs, or salons and clinics (place) */
+                                        kind: "event" | "course" | "ground" | "property" | "product" | "gig" | "place";
                                         /** @description Published listings, past events included */
                                         live: number;
                                         /** @description Taken down by the Ruxstar team (events: cancelled by staff) */
@@ -62297,11 +73523,11 @@ export interface paths {
                                     /** Format: date-time */
                                     createdAt: string;
                                     editedAt: string | null;
-                                    /** @description The kind of business: print, events, coaching, turf, stays (PG and hostels), a local shop or a freelancer */
-                                    module?: "pod" | "events" | "coaching" | "turf" | "stays" | "shop" | "gigs";
+                                    /** @description The kind of business: print, events, coaching, turf, stays (PG and hostels), a local shop, a freelancer, a salon or a clinic */
+                                    module?: "pod" | "events" | "coaching" | "turf" | "stays" | "shop" | "gigs" | "salon" | "clinic";
                                     /** @description The event or course reviewed; null for print */
                                     listing?: {
-                                        type: "event" | "course" | "ground" | "property" | "product" | "gig";
+                                        type: "event" | "course" | "ground" | "property" | "product" | "gig" | "place";
                                         /** @description MongoDB ObjectId as hex */
                                         id: string;
                                     } | null;
@@ -62427,11 +73653,11 @@ export interface paths {
                                     /** Format: date-time */
                                     createdAt: string;
                                     editedAt: string | null;
-                                    /** @description The kind of business: print, events, coaching, turf, stays (PG and hostels), a local shop or a freelancer */
-                                    module?: "pod" | "events" | "coaching" | "turf" | "stays" | "shop" | "gigs";
+                                    /** @description The kind of business: print, events, coaching, turf, stays (PG and hostels), a local shop, a freelancer, a salon or a clinic */
+                                    module?: "pod" | "events" | "coaching" | "turf" | "stays" | "shop" | "gigs" | "salon" | "clinic";
                                     /** @description The event or course reviewed; null for print */
                                     listing?: {
-                                        type: "event" | "course" | "ground" | "property" | "product" | "gig";
+                                        type: "event" | "course" | "ground" | "property" | "product" | "gig" | "place";
                                         /** @description MongoDB ObjectId as hex */
                                         id: string;
                                     } | null;
@@ -62564,11 +73790,11 @@ export interface paths {
                                     /** Format: date-time */
                                     createdAt: string;
                                     editedAt: string | null;
-                                    /** @description The kind of business: print, events, coaching, turf, stays (PG and hostels), a local shop or a freelancer */
-                                    module?: "pod" | "events" | "coaching" | "turf" | "stays" | "shop" | "gigs";
+                                    /** @description The kind of business: print, events, coaching, turf, stays (PG and hostels), a local shop, a freelancer, a salon or a clinic */
+                                    module?: "pod" | "events" | "coaching" | "turf" | "stays" | "shop" | "gigs" | "salon" | "clinic";
                                     /** @description The event or course reviewed; null for print */
                                     listing?: {
-                                        type: "event" | "course" | "ground" | "property" | "product" | "gig";
+                                        type: "event" | "course" | "ground" | "property" | "product" | "gig" | "place";
                                         /** @description MongoDB ObjectId as hex */
                                         id: string;
                                     } | null;
@@ -63653,7 +74879,7 @@ export interface paths {
                                 /** @description MongoDB ObjectId as hex */
                                 id: string;
                                 orderNo: number;
-                                module: "pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "gigs" | "delivery" | "ledger";
+                                module: "pod" | "events" | "coaching" | "stays" | "turf" | "salon" | "clinic" | "shop" | "gigs" | "delivery" | "ledger";
                                 business: {
                                     /** @description MongoDB ObjectId as hex */
                                     id: string;
@@ -63847,7 +75073,7 @@ export interface paths {
                                     id: string;
                                     name: string;
                                 }[];
-                                modules: ("pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "gigs" | "delivery" | "ledger")[];
+                                modules: ("pod" | "events" | "coaching" | "stays" | "turf" | "salon" | "clinic" | "shop" | "gigs" | "delivery" | "ledger")[];
                                 /** @description `percent` takes `value` percent off the items, up to `cap`; `flat` takes `value` paise off */
                                 kind: "percent" | "flat";
                                 value: number;
@@ -63934,8 +75160,8 @@ export interface paths {
                         firstOrderOnly?: boolean;
                         /** @description Show it in the offers at checkout (the default) */
                         listed?: boolean;
-                        /** @description Where it works: print orders, event tickets, coaching enrolments, turf bookings, PG and hostel reservations, local shop orders, freelance orders, or any of them. Print only when left out */
-                        modules?: ("pod" | "events" | "coaching" | "turf" | "stays" | "shop" | "gigs")[];
+                        /** @description Where it works: print orders, event tickets, coaching enrolments, turf bookings, PG and hostel reservations, local shop orders, freelance orders, salon and clinic appointments, or any of them. Print only when left out */
+                        modules?: ("pod" | "events" | "coaching" | "turf" | "stays" | "shop" | "gigs" | "salon" | "clinic")[];
                     };
                 };
             };
@@ -63964,7 +75190,7 @@ export interface paths {
                                     id: string;
                                     name: string;
                                 }[];
-                                modules: ("pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "gigs" | "delivery" | "ledger")[];
+                                modules: ("pod" | "events" | "coaching" | "stays" | "turf" | "salon" | "clinic" | "shop" | "gigs" | "delivery" | "ledger")[];
                                 /** @description `percent` takes `value` percent off the items, up to `cap`; `flat` takes `value` paise off */
                                 kind: "percent" | "flat";
                                 value: number;
@@ -64093,7 +75319,7 @@ export interface paths {
                                     id: string;
                                     name: string;
                                 }[];
-                                modules: ("pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "gigs" | "delivery" | "ledger")[];
+                                modules: ("pod" | "events" | "coaching" | "stays" | "turf" | "salon" | "clinic" | "shop" | "gigs" | "delivery" | "ledger")[];
                                 /** @description `percent` takes `value` percent off the items, up to `cap`; `flat` takes `value` paise off */
                                 kind: "percent" | "flat";
                                 value: number;
@@ -64935,8 +76161,8 @@ export interface paths {
                     limit?: number;
                     /** @description The start of a business name word, or an id */
                     q?: string;
-                    /** @description pod is print on demand. turf is sports grounds and courts booked by the slot. shop is local shops that deliver in their city. gigs is a freelancer's profile, made with POST /v1/gigs/me rather than here */
-                    module?: "pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "gigs";
+                    /** @description pod is print on demand. turf is sports grounds and courts booked by the slot. shop is local shops that deliver in their city. gigs is a freelancer's profile, made with POST /v1/gigs/me rather than here. salon is salons and spas, clinic is clinics and hospitals; both are booked by appointment */
+                    module?: "pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "gigs" | "salon" | "clinic";
                     state?: "draft" | "live" | "suspended";
                 };
                 header?: never;
@@ -64956,13 +76182,13 @@ export interface paths {
                                 business: {
                                     /** @description MongoDB ObjectId as hex */
                                     id: string;
-                                    /** @description pod is print on demand. turf is sports grounds and courts booked by the slot. shop is local shops that deliver in their city. gigs is a freelancer's profile, made with POST /v1/gigs/me rather than here */
-                                    module: "pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "gigs";
+                                    /** @description pod is print on demand. turf is sports grounds and courts booked by the slot. shop is local shops that deliver in their city. gigs is a freelancer's profile, made with POST /v1/gigs/me rather than here. salon is salons and spas, clinic is clinics and hospitals; both are booked by appointment */
+                                    module: "pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "gigs" | "salon" | "clinic";
                                     /**
                                      * @description Belongs to one module; GET /v1/vendor/catalog lists them
                                      * @enum {unknown}
                                      */
-                                    type: "print_shop" | "concert" | "sports_event" | "meetup" | "coaching" | "pg" | "hostel" | "coliving" | "turf" | "sports_complex" | "court" | "clothing" | "electronics" | "grocery" | "gifts" | "bakery" | "general_store" | "freelancer";
+                                    type: "print_shop" | "concert" | "sports_event" | "meetup" | "coaching" | "pg" | "hostel" | "coliving" | "turf" | "sports_complex" | "court" | "clothing" | "electronics" | "grocery" | "gifts" | "bakery" | "general_store" | "freelancer" | "salon" | "spa" | "barber" | "beauty_parlour" | "clinic" | "dental" | "hospital" | "diagnostic";
                                     name: string;
                                     description: string | null;
                                     phone: string | null;
@@ -65140,13 +76366,13 @@ export interface paths {
                                 business: {
                                     /** @description MongoDB ObjectId as hex */
                                     id: string;
-                                    /** @description pod is print on demand. turf is sports grounds and courts booked by the slot. shop is local shops that deliver in their city. gigs is a freelancer's profile, made with POST /v1/gigs/me rather than here */
-                                    module: "pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "gigs";
+                                    /** @description pod is print on demand. turf is sports grounds and courts booked by the slot. shop is local shops that deliver in their city. gigs is a freelancer's profile, made with POST /v1/gigs/me rather than here. salon is salons and spas, clinic is clinics and hospitals; both are booked by appointment */
+                                    module: "pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "gigs" | "salon" | "clinic";
                                     /**
                                      * @description Belongs to one module; GET /v1/vendor/catalog lists them
                                      * @enum {unknown}
                                      */
-                                    type: "print_shop" | "concert" | "sports_event" | "meetup" | "coaching" | "pg" | "hostel" | "coliving" | "turf" | "sports_complex" | "court" | "clothing" | "electronics" | "grocery" | "gifts" | "bakery" | "general_store" | "freelancer";
+                                    type: "print_shop" | "concert" | "sports_event" | "meetup" | "coaching" | "pg" | "hostel" | "coliving" | "turf" | "sports_complex" | "court" | "clothing" | "electronics" | "grocery" | "gifts" | "bakery" | "general_store" | "freelancer" | "salon" | "spa" | "barber" | "beauty_parlour" | "clinic" | "dental" | "hospital" | "diagnostic";
                                     name: string;
                                     description: string | null;
                                     phone: string | null;
@@ -65346,13 +76572,13 @@ export interface paths {
                                 business: {
                                     /** @description MongoDB ObjectId as hex */
                                     id: string;
-                                    /** @description pod is print on demand. turf is sports grounds and courts booked by the slot. shop is local shops that deliver in their city. gigs is a freelancer's profile, made with POST /v1/gigs/me rather than here */
-                                    module: "pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "gigs";
+                                    /** @description pod is print on demand. turf is sports grounds and courts booked by the slot. shop is local shops that deliver in their city. gigs is a freelancer's profile, made with POST /v1/gigs/me rather than here. salon is salons and spas, clinic is clinics and hospitals; both are booked by appointment */
+                                    module: "pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "gigs" | "salon" | "clinic";
                                     /**
                                      * @description Belongs to one module; GET /v1/vendor/catalog lists them
                                      * @enum {unknown}
                                      */
-                                    type: "print_shop" | "concert" | "sports_event" | "meetup" | "coaching" | "pg" | "hostel" | "coliving" | "turf" | "sports_complex" | "court" | "clothing" | "electronics" | "grocery" | "gifts" | "bakery" | "general_store" | "freelancer";
+                                    type: "print_shop" | "concert" | "sports_event" | "meetup" | "coaching" | "pg" | "hostel" | "coliving" | "turf" | "sports_complex" | "court" | "clothing" | "electronics" | "grocery" | "gifts" | "bakery" | "general_store" | "freelancer" | "salon" | "spa" | "barber" | "beauty_parlour" | "clinic" | "dental" | "hospital" | "diagnostic";
                                     name: string;
                                     description: string | null;
                                     phone: string | null;
@@ -65543,13 +76769,13 @@ export interface paths {
                                 business: {
                                     /** @description MongoDB ObjectId as hex */
                                     id: string;
-                                    /** @description pod is print on demand. turf is sports grounds and courts booked by the slot. shop is local shops that deliver in their city. gigs is a freelancer's profile, made with POST /v1/gigs/me rather than here */
-                                    module: "pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "gigs";
+                                    /** @description pod is print on demand. turf is sports grounds and courts booked by the slot. shop is local shops that deliver in their city. gigs is a freelancer's profile, made with POST /v1/gigs/me rather than here. salon is salons and spas, clinic is clinics and hospitals; both are booked by appointment */
+                                    module: "pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "gigs" | "salon" | "clinic";
                                     /**
                                      * @description Belongs to one module; GET /v1/vendor/catalog lists them
                                      * @enum {unknown}
                                      */
-                                    type: "print_shop" | "concert" | "sports_event" | "meetup" | "coaching" | "pg" | "hostel" | "coliving" | "turf" | "sports_complex" | "court" | "clothing" | "electronics" | "grocery" | "gifts" | "bakery" | "general_store" | "freelancer";
+                                    type: "print_shop" | "concert" | "sports_event" | "meetup" | "coaching" | "pg" | "hostel" | "coliving" | "turf" | "sports_complex" | "court" | "clothing" | "electronics" | "grocery" | "gifts" | "bakery" | "general_store" | "freelancer" | "salon" | "spa" | "barber" | "beauty_parlour" | "clinic" | "dental" | "hospital" | "diagnostic";
                                     name: string;
                                     description: string | null;
                                     phone: string | null;
@@ -65745,7 +76971,7 @@ export interface paths {
                                     };
                                     /** @description `invited` hasn't accepted yet; `waiting` accepted but isn't verified, so only what doesn't need verification (scanning tickets) works yet */
                                     status: "invited" | "waiting" | "active";
-                                    permissions: ("orders.view" | "orders.move" | "orders.reject" | "orders.refund" | "earnings.view" | "shop.open" | "shop.catalog" | "shop.details" | "coupons.manage" | "posts.create" | "reviews.reply" | "orders.deliver" | "tickets.scan" | "tickets.guests" | "classes.view" | "classes.attendance" | "classes.message" | "classes.materials" | "classes.reschedule" | "turf.bookings" | "turf.block" | "turf.cancel" | "turf.prices" | "turf.arrivals" | "stays.reservations" | "stays.movein" | "stays.beds" | "stays.cancel" | "stays.listing" | "store.orders" | "store.move" | "store.cancel" | "store.returns" | "store.products" | "store.stock")[];
+                                    permissions: ("orders.view" | "orders.move" | "orders.reject" | "orders.refund" | "earnings.view" | "shop.open" | "shop.catalog" | "shop.details" | "coupons.manage" | "posts.create" | "reviews.reply" | "orders.deliver" | "tickets.scan" | "tickets.guests" | "classes.view" | "classes.attendance" | "classes.message" | "classes.materials" | "classes.reschedule" | "turf.bookings" | "turf.block" | "turf.cancel" | "turf.prices" | "turf.arrivals" | "stays.reservations" | "stays.movein" | "stays.beds" | "stays.cancel" | "stays.listing" | "store.orders" | "store.move" | "store.cancel" | "store.returns" | "store.products" | "store.stock" | "salon.bookings" | "salon.block" | "salon.cancel" | "salon.arrivals" | "clinic.bookings" | "clinic.block" | "clinic.cancel" | "clinic.arrivals")[];
                                     pay: {
                                         /** @description In paise, at least ₹1 */
                                         amount: number;
@@ -65762,11 +76988,11 @@ export interface paths {
                                 }[];
                                 permissions: {
                                     /** @description What the owner lets this person do at the business. Each kind of business offers its own; GET its team lists them */
-                                    key: "orders.view" | "orders.move" | "orders.reject" | "orders.refund" | "earnings.view" | "shop.open" | "shop.catalog" | "shop.details" | "coupons.manage" | "posts.create" | "reviews.reply" | "orders.deliver" | "tickets.scan" | "tickets.guests" | "classes.view" | "classes.attendance" | "classes.message" | "classes.materials" | "classes.reschedule" | "turf.bookings" | "turf.block" | "turf.cancel" | "turf.prices" | "turf.arrivals" | "stays.reservations" | "stays.movein" | "stays.beds" | "stays.cancel" | "stays.listing" | "store.orders" | "store.move" | "store.cancel" | "store.returns" | "store.products" | "store.stock";
+                                    key: "orders.view" | "orders.move" | "orders.reject" | "orders.refund" | "earnings.view" | "shop.open" | "shop.catalog" | "shop.details" | "coupons.manage" | "posts.create" | "reviews.reply" | "orders.deliver" | "tickets.scan" | "tickets.guests" | "classes.view" | "classes.attendance" | "classes.message" | "classes.materials" | "classes.reschedule" | "turf.bookings" | "turf.block" | "turf.cancel" | "turf.prices" | "turf.arrivals" | "stays.reservations" | "stays.movein" | "stays.beds" | "stays.cancel" | "stays.listing" | "store.orders" | "store.move" | "store.cancel" | "store.returns" | "store.products" | "store.stock" | "salon.bookings" | "salon.block" | "salon.cancel" | "salon.arrivals" | "clinic.bookings" | "clinic.block" | "clinic.cancel" | "clinic.arrivals";
                                     label: string;
                                     hint: string | null;
                                     /** @description Given with this one, since it can't work without it */
-                                    needs: ("orders.view" | "orders.move" | "orders.reject" | "orders.refund" | "earnings.view" | "shop.open" | "shop.catalog" | "shop.details" | "coupons.manage" | "posts.create" | "reviews.reply" | "orders.deliver" | "tickets.scan" | "tickets.guests" | "classes.view" | "classes.attendance" | "classes.message" | "classes.materials" | "classes.reschedule" | "turf.bookings" | "turf.block" | "turf.cancel" | "turf.prices" | "turf.arrivals" | "stays.reservations" | "stays.movein" | "stays.beds" | "stays.cancel" | "stays.listing" | "store.orders" | "store.move" | "store.cancel" | "store.returns" | "store.products" | "store.stock") | null;
+                                    needs: ("orders.view" | "orders.move" | "orders.reject" | "orders.refund" | "earnings.view" | "shop.open" | "shop.catalog" | "shop.details" | "coupons.manage" | "posts.create" | "reviews.reply" | "orders.deliver" | "tickets.scan" | "tickets.guests" | "classes.view" | "classes.attendance" | "classes.message" | "classes.materials" | "classes.reschedule" | "turf.bookings" | "turf.block" | "turf.cancel" | "turf.prices" | "turf.arrivals" | "stays.reservations" | "stays.movein" | "stays.beds" | "stays.cancel" | "stays.listing" | "store.orders" | "store.move" | "store.cancel" | "store.returns" | "store.products" | "store.stock" | "salon.bookings" | "salon.block" | "salon.cancel" | "salon.arrivals" | "clinic.bookings" | "clinic.block" | "clinic.cancel" | "clinic.arrivals") | null;
                                     /** @description Works only once the person's identity is verified. Scanning tickets doesn't need it */
                                     verify: boolean;
                                 }[];
@@ -73133,6 +84359,1004 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/ruxstar/salon/places": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Every salon, newest first */
+        get: {
+            parameters: {
+                query?: {
+                    cursor?: string;
+                    limit?: number;
+                    status?: "draft" | "live" | "removed";
+                    /** @description Words in the place's or business's name */
+                    q?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                module: "salon" | "clinic";
+                                name: string;
+                                business: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                city: string;
+                                address: string;
+                                /** @description The first photo */
+                                photo: {
+                                    id: string;
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                } | null;
+                                /** @description Of its bookable services */
+                                categories: {
+                                    key: string;
+                                    name: string;
+                                }[];
+                                amenities: ("parking" | "wheelchair" | "air_conditioning" | "wifi" | "waiting_area" | "washrooms" | "drinking_water" | "cards_upi" | "pharmacy" | "lab" | "home_visits" | "emergency")[];
+                                audience: ("women" | "men" | "unisex") | null;
+                                /** @description The lowest price of a bookable service */
+                                priceFrom: number | null;
+                                /** @description Bookable services */
+                                services: number;
+                                /** @description Bookable stylists or doctors */
+                                staff: number;
+                                status: "draft" | "live" | "removed";
+                                /** @description MongoDB ObjectId as hex */
+                                vendorId: string;
+                                removal: {
+                                    reason: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
+                                /** Format: date-time */
+                                createdAt: string;
+                            }[];
+                            meta: {
+                                requestId: string;
+                                nextCursor: string | null;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/ruxstar/salon/places/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** One salon, with its services, stylists and appointment counts */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                place: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    module: "salon" | "clinic";
+                                    name: string;
+                                    business: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                    };
+                                    city: string;
+                                    address: string;
+                                    /** @description The first photo */
+                                    photo: {
+                                        id: string;
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                    } | null;
+                                    /** @description Of its bookable services */
+                                    categories: {
+                                        key: string;
+                                        name: string;
+                                    }[];
+                                    amenities: ("parking" | "wheelchair" | "air_conditioning" | "wifi" | "waiting_area" | "washrooms" | "drinking_water" | "cards_upi" | "pharmacy" | "lab" | "home_visits" | "emergency")[];
+                                    audience: ("women" | "men" | "unisex") | null;
+                                    /** @description The lowest price of a bookable service */
+                                    priceFrom: number | null;
+                                    /** @description Bookable services */
+                                    services: number;
+                                    /** @description Bookable stylists or doctors */
+                                    staff: number;
+                                    description: string | null;
+                                    venue: {
+                                        address: string;
+                                        city: string;
+                                        pincode: string | null;
+                                        point: {
+                                            lat: number;
+                                            lng: number;
+                                        } | null;
+                                    };
+                                    photos: {
+                                        id: string;
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                    }[];
+                                    hours: {
+                                        /** @description 0 Sunday, 1 Monday … 6 Saturday */
+                                        day: number;
+                                        /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                        open: string;
+                                        /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                        close: string;
+                                    }[];
+                                    bufferMinutes: number;
+                                    registration: string | null;
+                                    /** @description Bookable and paused services, in the place's order */
+                                    serviceList: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        description: string | null;
+                                        category: {
+                                            key: string;
+                                            name: string;
+                                        };
+                                        minutes: number;
+                                        /** @description Amount in paise */
+                                        price: number;
+                                        /** @description Who can do it; empty for everyone */
+                                        staffIds: string[];
+                                        /** @description paused: shown but not bookable */
+                                        status: "live" | "paused";
+                                    }[];
+                                    /** @description Bookable and paused staff, in the place's order */
+                                    staffList: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        title: string | null;
+                                        about: string | null;
+                                        /** @description When they work; only the part inside the place's hours can be booked */
+                                        hours: {
+                                            /** @description 0 Sunday, 1 Monday … 6 Saturday */
+                                            day: number;
+                                            /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                            open: string;
+                                            /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                            close: string;
+                                        }[];
+                                        /** @description paused: shown but not bookable */
+                                        status: "live" | "paused";
+                                    }[];
+                                    refunds: {
+                                        fullHours: number;
+                                        halfHours: number;
+                                        halfPercent: number;
+                                    };
+                                    /** @description The refund rule in one sentence, for above the Pay button */
+                                    refundRule: string;
+                                    /** @description Amount in paise */
+                                    platformFee: number;
+                                    status: "draft" | "live" | "removed";
+                                    canBook: boolean;
+                                    whyNot: string | null;
+                                    /** @description Live reviews */
+                                    rating?: {
+                                        /** @description To one decimal; null until there are 3 reviews */
+                                        average: number | null;
+                                        count: number;
+                                    };
+                                    publishedAt: string | null;
+                                    removal: {
+                                        reason: string;
+                                        /** Format: date-time */
+                                        at: string;
+                                    } | null;
+                                    /** @description What it needs before it can be published */
+                                    missing: string[];
+                                    /** @description Paid appointments still to come */
+                                    upcoming: number;
+                                };
+                                bookings: {
+                                    upcoming: number;
+                                    total: number;
+                                    cancelled: number;
+                                };
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/ruxstar/salon/places/{id}/take-down": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Take a salon down
+         * @description It leaves the listings, and every appointment still to come is cancelled and refunded in full, platform fee included; the owner and customers are told why. Appointments already over aren't refunded automatically. It can't be undone.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** @description The owner and every customer refunded are told */
+                        reason: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                place: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    module: "salon" | "clinic";
+                                    name: string;
+                                    business: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                    };
+                                    city: string;
+                                    address: string;
+                                    /** @description The first photo */
+                                    photo: {
+                                        id: string;
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                    } | null;
+                                    /** @description Of its bookable services */
+                                    categories: {
+                                        key: string;
+                                        name: string;
+                                    }[];
+                                    amenities: ("parking" | "wheelchair" | "air_conditioning" | "wifi" | "waiting_area" | "washrooms" | "drinking_water" | "cards_upi" | "pharmacy" | "lab" | "home_visits" | "emergency")[];
+                                    audience: ("women" | "men" | "unisex") | null;
+                                    /** @description The lowest price of a bookable service */
+                                    priceFrom: number | null;
+                                    /** @description Bookable services */
+                                    services: number;
+                                    /** @description Bookable stylists or doctors */
+                                    staff: number;
+                                    description: string | null;
+                                    venue: {
+                                        address: string;
+                                        city: string;
+                                        pincode: string | null;
+                                        point: {
+                                            lat: number;
+                                            lng: number;
+                                        } | null;
+                                    };
+                                    photos: {
+                                        id: string;
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                    }[];
+                                    hours: {
+                                        /** @description 0 Sunday, 1 Monday … 6 Saturday */
+                                        day: number;
+                                        /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                        open: string;
+                                        /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                        close: string;
+                                    }[];
+                                    bufferMinutes: number;
+                                    registration: string | null;
+                                    /** @description Bookable and paused services, in the place's order */
+                                    serviceList: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        description: string | null;
+                                        category: {
+                                            key: string;
+                                            name: string;
+                                        };
+                                        minutes: number;
+                                        /** @description Amount in paise */
+                                        price: number;
+                                        /** @description Who can do it; empty for everyone */
+                                        staffIds: string[];
+                                        /** @description paused: shown but not bookable */
+                                        status: "live" | "paused";
+                                    }[];
+                                    /** @description Bookable and paused staff, in the place's order */
+                                    staffList: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        title: string | null;
+                                        about: string | null;
+                                        /** @description When they work; only the part inside the place's hours can be booked */
+                                        hours: {
+                                            /** @description 0 Sunday, 1 Monday … 6 Saturday */
+                                            day: number;
+                                            /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                            open: string;
+                                            /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                            close: string;
+                                        }[];
+                                        /** @description paused: shown but not bookable */
+                                        status: "live" | "paused";
+                                    }[];
+                                    refunds: {
+                                        fullHours: number;
+                                        halfHours: number;
+                                        halfPercent: number;
+                                    };
+                                    /** @description The refund rule in one sentence, for above the Pay button */
+                                    refundRule: string;
+                                    /** @description Amount in paise */
+                                    platformFee: number;
+                                    status: "draft" | "live" | "removed";
+                                    canBook: boolean;
+                                    whyNot: string | null;
+                                    /** @description Live reviews */
+                                    rating?: {
+                                        /** @description To one decimal; null until there are 3 reviews */
+                                        average: number | null;
+                                        count: number;
+                                    };
+                                    publishedAt: string | null;
+                                    removal: {
+                                        reason: string;
+                                        /** Format: date-time */
+                                        at: string;
+                                    } | null;
+                                    /** @description What it needs before it can be published */
+                                    missing: string[];
+                                    /** @description Paid appointments still to come */
+                                    upcoming: number;
+                                };
+                                /** @description Appointments refunded */
+                                refunded: number;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/ruxstar/clinic/places": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Every clinic, newest first */
+        get: {
+            parameters: {
+                query?: {
+                    cursor?: string;
+                    limit?: number;
+                    status?: "draft" | "live" | "removed";
+                    /** @description Words in the place's or business's name */
+                    q?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                module: "salon" | "clinic";
+                                name: string;
+                                business: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                city: string;
+                                address: string;
+                                /** @description The first photo */
+                                photo: {
+                                    id: string;
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                } | null;
+                                /** @description Of its bookable services */
+                                categories: {
+                                    key: string;
+                                    name: string;
+                                }[];
+                                amenities: ("parking" | "wheelchair" | "air_conditioning" | "wifi" | "waiting_area" | "washrooms" | "drinking_water" | "cards_upi" | "pharmacy" | "lab" | "home_visits" | "emergency")[];
+                                audience: ("women" | "men" | "unisex") | null;
+                                /** @description The lowest price of a bookable service */
+                                priceFrom: number | null;
+                                /** @description Bookable services */
+                                services: number;
+                                /** @description Bookable stylists or doctors */
+                                staff: number;
+                                status: "draft" | "live" | "removed";
+                                /** @description MongoDB ObjectId as hex */
+                                vendorId: string;
+                                removal: {
+                                    reason: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
+                                /** Format: date-time */
+                                createdAt: string;
+                            }[];
+                            meta: {
+                                requestId: string;
+                                nextCursor: string | null;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/ruxstar/clinic/places/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** One clinic, with its consultations, doctors and appointment counts */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                place: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    module: "salon" | "clinic";
+                                    name: string;
+                                    business: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                    };
+                                    city: string;
+                                    address: string;
+                                    /** @description The first photo */
+                                    photo: {
+                                        id: string;
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                    } | null;
+                                    /** @description Of its bookable services */
+                                    categories: {
+                                        key: string;
+                                        name: string;
+                                    }[];
+                                    amenities: ("parking" | "wheelchair" | "air_conditioning" | "wifi" | "waiting_area" | "washrooms" | "drinking_water" | "cards_upi" | "pharmacy" | "lab" | "home_visits" | "emergency")[];
+                                    audience: ("women" | "men" | "unisex") | null;
+                                    /** @description The lowest price of a bookable service */
+                                    priceFrom: number | null;
+                                    /** @description Bookable services */
+                                    services: number;
+                                    /** @description Bookable stylists or doctors */
+                                    staff: number;
+                                    description: string | null;
+                                    venue: {
+                                        address: string;
+                                        city: string;
+                                        pincode: string | null;
+                                        point: {
+                                            lat: number;
+                                            lng: number;
+                                        } | null;
+                                    };
+                                    photos: {
+                                        id: string;
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                    }[];
+                                    hours: {
+                                        /** @description 0 Sunday, 1 Monday … 6 Saturday */
+                                        day: number;
+                                        /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                        open: string;
+                                        /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                        close: string;
+                                    }[];
+                                    bufferMinutes: number;
+                                    registration: string | null;
+                                    /** @description Bookable and paused services, in the place's order */
+                                    serviceList: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        description: string | null;
+                                        category: {
+                                            key: string;
+                                            name: string;
+                                        };
+                                        minutes: number;
+                                        /** @description Amount in paise */
+                                        price: number;
+                                        /** @description Who can do it; empty for everyone */
+                                        staffIds: string[];
+                                        /** @description paused: shown but not bookable */
+                                        status: "live" | "paused";
+                                    }[];
+                                    /** @description Bookable and paused staff, in the place's order */
+                                    staffList: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        title: string | null;
+                                        about: string | null;
+                                        /** @description When they work; only the part inside the place's hours can be booked */
+                                        hours: {
+                                            /** @description 0 Sunday, 1 Monday … 6 Saturday */
+                                            day: number;
+                                            /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                            open: string;
+                                            /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                            close: string;
+                                        }[];
+                                        /** @description paused: shown but not bookable */
+                                        status: "live" | "paused";
+                                    }[];
+                                    refunds: {
+                                        fullHours: number;
+                                        halfHours: number;
+                                        halfPercent: number;
+                                    };
+                                    /** @description The refund rule in one sentence, for above the Pay button */
+                                    refundRule: string;
+                                    /** @description Amount in paise */
+                                    platformFee: number;
+                                    status: "draft" | "live" | "removed";
+                                    canBook: boolean;
+                                    whyNot: string | null;
+                                    /** @description Live reviews */
+                                    rating?: {
+                                        /** @description To one decimal; null until there are 3 reviews */
+                                        average: number | null;
+                                        count: number;
+                                    };
+                                    publishedAt: string | null;
+                                    removal: {
+                                        reason: string;
+                                        /** Format: date-time */
+                                        at: string;
+                                    } | null;
+                                    /** @description What it needs before it can be published */
+                                    missing: string[];
+                                    /** @description Paid appointments still to come */
+                                    upcoming: number;
+                                };
+                                bookings: {
+                                    upcoming: number;
+                                    total: number;
+                                    cancelled: number;
+                                };
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/ruxstar/clinic/places/{id}/take-down": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Take a clinic down
+         * @description It leaves the listings, and every appointment still to come is cancelled and refunded in full, platform fee included; the owner and customers are told why. Appointments already over aren't refunded automatically. It can't be undone.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** @description The owner and every customer refunded are told */
+                        reason: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                place: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    module: "salon" | "clinic";
+                                    name: string;
+                                    business: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                    };
+                                    city: string;
+                                    address: string;
+                                    /** @description The first photo */
+                                    photo: {
+                                        id: string;
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                    } | null;
+                                    /** @description Of its bookable services */
+                                    categories: {
+                                        key: string;
+                                        name: string;
+                                    }[];
+                                    amenities: ("parking" | "wheelchair" | "air_conditioning" | "wifi" | "waiting_area" | "washrooms" | "drinking_water" | "cards_upi" | "pharmacy" | "lab" | "home_visits" | "emergency")[];
+                                    audience: ("women" | "men" | "unisex") | null;
+                                    /** @description The lowest price of a bookable service */
+                                    priceFrom: number | null;
+                                    /** @description Bookable services */
+                                    services: number;
+                                    /** @description Bookable stylists or doctors */
+                                    staff: number;
+                                    description: string | null;
+                                    venue: {
+                                        address: string;
+                                        city: string;
+                                        pincode: string | null;
+                                        point: {
+                                            lat: number;
+                                            lng: number;
+                                        } | null;
+                                    };
+                                    photos: {
+                                        id: string;
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                    }[];
+                                    hours: {
+                                        /** @description 0 Sunday, 1 Monday … 6 Saturday */
+                                        day: number;
+                                        /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                        open: string;
+                                        /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                        close: string;
+                                    }[];
+                                    bufferMinutes: number;
+                                    registration: string | null;
+                                    /** @description Bookable and paused services, in the place's order */
+                                    serviceList: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        description: string | null;
+                                        category: {
+                                            key: string;
+                                            name: string;
+                                        };
+                                        minutes: number;
+                                        /** @description Amount in paise */
+                                        price: number;
+                                        /** @description Who can do it; empty for everyone */
+                                        staffIds: string[];
+                                        /** @description paused: shown but not bookable */
+                                        status: "live" | "paused";
+                                    }[];
+                                    /** @description Bookable and paused staff, in the place's order */
+                                    staffList: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        title: string | null;
+                                        about: string | null;
+                                        /** @description When they work; only the part inside the place's hours can be booked */
+                                        hours: {
+                                            /** @description 0 Sunday, 1 Monday … 6 Saturday */
+                                            day: number;
+                                            /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                            open: string;
+                                            /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
+                                            close: string;
+                                        }[];
+                                        /** @description paused: shown but not bookable */
+                                        status: "live" | "paused";
+                                    }[];
+                                    refunds: {
+                                        fullHours: number;
+                                        halfHours: number;
+                                        halfPercent: number;
+                                    };
+                                    /** @description The refund rule in one sentence, for above the Pay button */
+                                    refundRule: string;
+                                    /** @description Amount in paise */
+                                    platformFee: number;
+                                    status: "draft" | "live" | "removed";
+                                    canBook: boolean;
+                                    whyNot: string | null;
+                                    /** @description Live reviews */
+                                    rating?: {
+                                        /** @description To one decimal; null until there are 3 reviews */
+                                        average: number | null;
+                                        count: number;
+                                    };
+                                    publishedAt: string | null;
+                                    removal: {
+                                        reason: string;
+                                        /** Format: date-time */
+                                        at: string;
+                                    } | null;
+                                    /** @description What it needs before it can be published */
+                                    missing: string[];
+                                    /** @description Paid appointments still to come */
+                                    upcoming: number;
+                                };
+                                /** @description Appointments refunded */
+                                refunded: number;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/ruxstar/invoices": {
         parameters: {
             query?: never;
@@ -73160,7 +85384,7 @@ export interface paths {
                     /** @description MongoDB ObjectId as hex */
                     orderId?: string;
                     /** @description ecommerce is local shops; gigs is freelancers */
-                    module?: "pod" | "events" | "coaching" | "stays" | "turf" | "ecommerce" | "gigs";
+                    module?: "pod" | "events" | "coaching" | "stays" | "turf" | "ecommerce" | "gigs" | "salon" | "clinic";
                 };
                 header?: never;
                 path?: never;
@@ -73189,9 +85413,9 @@ export interface paths {
                                 /** @description supply: what was bought. fee: Ruxstar's platform fee. */
                                 role: "supply" | "fee";
                                 /** @description ecommerce is local shops; gigs is freelancers */
-                                module: "pod" | "events" | "coaching" | "stays" | "turf" | "ecommerce" | "gigs";
+                                module: "pod" | "events" | "coaching" | "stays" | "turf" | "ecommerce" | "gigs" | "salon" | "clinic";
                                 order: {
-                                    type: "pod_order" | "event_order" | "coaching_order" | "turf_booking" | "stay_reservation" | "shop_order" | "gig_order";
+                                    type: "pod_order" | "event_order" | "coaching_order" | "turf_booking" | "stay_reservation" | "shop_order" | "gig_order" | "salon_booking" | "clinic_booking";
                                     /** @description MongoDB ObjectId as hex */
                                     id: string;
                                     orderNo: number;
@@ -73374,9 +85598,9 @@ export interface paths {
                                 /** @description supply: what was bought. fee: Ruxstar's platform fee. */
                                 role: "supply" | "fee";
                                 /** @description ecommerce is local shops; gigs is freelancers */
-                                module: "pod" | "events" | "coaching" | "stays" | "turf" | "ecommerce" | "gigs";
+                                module: "pod" | "events" | "coaching" | "stays" | "turf" | "ecommerce" | "gigs" | "salon" | "clinic";
                                 order: {
-                                    type: "pod_order" | "event_order" | "coaching_order" | "turf_booking" | "stay_reservation" | "shop_order" | "gig_order";
+                                    type: "pod_order" | "event_order" | "coaching_order" | "turf_booking" | "stay_reservation" | "shop_order" | "gig_order" | "salon_booking" | "clinic_booking";
                                     /** @description MongoDB ObjectId as hex */
                                     id: string;
                                     orderNo: number;
@@ -73622,7 +85846,7 @@ export interface paths {
                                 };
                                 modules: {
                                     /** @description ecommerce is local shops; gigs is freelancers */
-                                    module: "pod" | "events" | "coaching" | "stays" | "turf" | "ecommerce" | "gigs";
+                                    module: "pod" | "events" | "coaching" | "stays" | "turf" | "ecommerce" | "gigs" | "salon" | "clinic";
                                     /** @description Issue GST documents for this module's orders */
                                     enabled: boolean;
                                     /** @description vendor: the business sells and Ruxstar is the e-commerce operator. ruxstar: Ruxstar invoices the sale itself. */
@@ -73726,7 +85950,7 @@ export interface paths {
                 header?: never;
                 path: {
                     /** @description ecommerce is local shops; gigs is freelancers */
-                    module: "pod" | "events" | "coaching" | "stays" | "turf" | "ecommerce" | "gigs";
+                    module: "pod" | "events" | "coaching" | "stays" | "turf" | "ecommerce" | "gigs" | "salon" | "clinic";
                 };
                 cookie?: never;
             };
@@ -73788,7 +86012,7 @@ export interface paths {
                         "application/json": {
                             data: {
                                 /** @description ecommerce is local shops; gigs is freelancers */
-                                module: "pod" | "events" | "coaching" | "stays" | "turf" | "ecommerce" | "gigs";
+                                module: "pod" | "events" | "coaching" | "stays" | "turf" | "ecommerce" | "gigs" | "salon" | "clinic";
                                 /** @description Issue GST documents for this module's orders */
                                 enabled: boolean;
                                 /** @description vendor: the business sells and Ruxstar is the e-commerce operator. ruxstar: Ruxstar invoices the sale itself. */
@@ -74084,7 +86308,7 @@ export interface paths {
                     content: {
                         "application/json": {
                             data: {
-                                module: "pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "gigs" | "delivery" | "ledger";
+                                module: "pod" | "events" | "coaching" | "stays" | "turf" | "salon" | "clinic" | "shop" | "gigs" | "delivery" | "ledger";
                                 live: boolean;
                                 signupsOpen: boolean;
                                 /** @description Commission in basis points. 1000 = 10% */
@@ -74261,6 +86485,60 @@ export interface paths {
                                         hidden: boolean;
                                     }[];
                                 } | null;
+                                salonRules: {
+                                    /** @description New places' default: a full refund when the customer cancels this many hours or more before the appointment */
+                                    refundFullHours: number;
+                                    /** @description New places' default: `halfPercent` back from this many hours until the full-refund hours. At most `refundFullHours` */
+                                    refundHalfHours: number;
+                                    /** @description The share refunded in the middle tier */
+                                    halfPercent: number;
+                                    /** @description Owners pick their full-refund hours between this and `maxFullHours` */
+                                    minFullHours: number;
+                                    maxFullHours: number;
+                                    /** @description An unpaid appointment holds the staff member's time this long for the checkout */
+                                    holdMinutes: number;
+                                    /** @description How far ahead an appointment can be */
+                                    bookAheadDays: number;
+                                    /** @description The soonest an appointment can start, in minutes from now */
+                                    leadMinutes: number;
+                                    /** @description Services in one appointment, done back to back */
+                                    maxServicesPerBooking: number;
+                                    /** @description The longest gap a place can keep after each appointment */
+                                    maxBufferMinutes: number;
+                                    /** @description Places per business */
+                                    maxPlaces: number;
+                                    /** @description Services per place */
+                                    maxServices: number;
+                                    /** @description Staff per place */
+                                    maxStaff: number;
+                                } | null;
+                                clinicRules: {
+                                    /** @description New places' default: a full refund when the customer cancels this many hours or more before the appointment */
+                                    refundFullHours: number;
+                                    /** @description New places' default: `halfPercent` back from this many hours until the full-refund hours. At most `refundFullHours` */
+                                    refundHalfHours: number;
+                                    /** @description The share refunded in the middle tier */
+                                    halfPercent: number;
+                                    /** @description Owners pick their full-refund hours between this and `maxFullHours` */
+                                    minFullHours: number;
+                                    maxFullHours: number;
+                                    /** @description An unpaid appointment holds the staff member's time this long for the checkout */
+                                    holdMinutes: number;
+                                    /** @description How far ahead an appointment can be */
+                                    bookAheadDays: number;
+                                    /** @description The soonest an appointment can start, in minutes from now */
+                                    leadMinutes: number;
+                                    /** @description Services in one appointment, done back to back */
+                                    maxServicesPerBooking: number;
+                                    /** @description The longest gap a place can keep after each appointment */
+                                    maxBufferMinutes: number;
+                                    /** @description Places per business */
+                                    maxPlaces: number;
+                                    /** @description Services per place */
+                                    maxServices: number;
+                                    /** @description Staff per place */
+                                    maxStaff: number;
+                                } | null;
                                 permissionCatalog: string[];
                                 /** Format: date-time */
                                 updatedAt: string;
@@ -74319,7 +86597,7 @@ export interface paths {
                 query?: never;
                 header?: never;
                 path: {
-                    module: "pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "gigs" | "delivery" | "ledger";
+                    module: "pod" | "events" | "coaching" | "stays" | "turf" | "salon" | "clinic" | "shop" | "gigs" | "delivery" | "ledger";
                 };
                 cookie?: never;
             };
@@ -74502,6 +86780,62 @@ export interface paths {
                                 hidden: boolean;
                             }[];
                         };
+                        /** @description Salons only. Send only what changes. A salon outside new refund limits is held to them from its next appointment; appointments made keep their rule. */
+                        salonRules?: {
+                            /** @description New places' default: a full refund when the customer cancels this many hours or more before the appointment */
+                            refundFullHours?: number;
+                            /** @description New places' default: `halfPercent` back from this many hours until the full-refund hours. At most `refundFullHours` */
+                            refundHalfHours?: number;
+                            /** @description The share refunded in the middle tier */
+                            halfPercent?: number;
+                            /** @description Owners pick their full-refund hours between this and `maxFullHours` */
+                            minFullHours?: number;
+                            maxFullHours?: number;
+                            /** @description An unpaid appointment holds the staff member's time this long for the checkout */
+                            holdMinutes?: number;
+                            /** @description How far ahead an appointment can be */
+                            bookAheadDays?: number;
+                            /** @description The soonest an appointment can start, in minutes from now */
+                            leadMinutes?: number;
+                            /** @description Services in one appointment, done back to back */
+                            maxServicesPerBooking?: number;
+                            /** @description The longest gap a place can keep after each appointment */
+                            maxBufferMinutes?: number;
+                            /** @description Places per business */
+                            maxPlaces?: number;
+                            /** @description Services per place */
+                            maxServices?: number;
+                            /** @description Staff per place */
+                            maxStaff?: number;
+                        };
+                        /** @description Clinics only. Send only what changes. A clinic outside new refund limits is held to them from its next appointment; appointments made keep their rule. */
+                        clinicRules?: {
+                            /** @description New places' default: a full refund when the customer cancels this many hours or more before the appointment */
+                            refundFullHours?: number;
+                            /** @description New places' default: `halfPercent` back from this many hours until the full-refund hours. At most `refundFullHours` */
+                            refundHalfHours?: number;
+                            /** @description The share refunded in the middle tier */
+                            halfPercent?: number;
+                            /** @description Owners pick their full-refund hours between this and `maxFullHours` */
+                            minFullHours?: number;
+                            maxFullHours?: number;
+                            /** @description An unpaid appointment holds the staff member's time this long for the checkout */
+                            holdMinutes?: number;
+                            /** @description How far ahead an appointment can be */
+                            bookAheadDays?: number;
+                            /** @description The soonest an appointment can start, in minutes from now */
+                            leadMinutes?: number;
+                            /** @description Services in one appointment, done back to back */
+                            maxServicesPerBooking?: number;
+                            /** @description The longest gap a place can keep after each appointment */
+                            maxBufferMinutes?: number;
+                            /** @description Places per business */
+                            maxPlaces?: number;
+                            /** @description Services per place */
+                            maxServices?: number;
+                            /** @description Staff per place */
+                            maxStaff?: number;
+                        };
                     };
                 };
             };
@@ -74514,7 +86848,7 @@ export interface paths {
                     content: {
                         "application/json": {
                             data: {
-                                module: "pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "gigs" | "delivery" | "ledger";
+                                module: "pod" | "events" | "coaching" | "stays" | "turf" | "salon" | "clinic" | "shop" | "gigs" | "delivery" | "ledger";
                                 live: boolean;
                                 signupsOpen: boolean;
                                 /** @description Commission in basis points. 1000 = 10% */
@@ -74690,6 +87024,60 @@ export interface paths {
                                         /** @description Hidden categories can't be picked for new gigs, and aren't offered as a filter. Gigs already in one stay */
                                         hidden: boolean;
                                     }[];
+                                } | null;
+                                salonRules: {
+                                    /** @description New places' default: a full refund when the customer cancels this many hours or more before the appointment */
+                                    refundFullHours: number;
+                                    /** @description New places' default: `halfPercent` back from this many hours until the full-refund hours. At most `refundFullHours` */
+                                    refundHalfHours: number;
+                                    /** @description The share refunded in the middle tier */
+                                    halfPercent: number;
+                                    /** @description Owners pick their full-refund hours between this and `maxFullHours` */
+                                    minFullHours: number;
+                                    maxFullHours: number;
+                                    /** @description An unpaid appointment holds the staff member's time this long for the checkout */
+                                    holdMinutes: number;
+                                    /** @description How far ahead an appointment can be */
+                                    bookAheadDays: number;
+                                    /** @description The soonest an appointment can start, in minutes from now */
+                                    leadMinutes: number;
+                                    /** @description Services in one appointment, done back to back */
+                                    maxServicesPerBooking: number;
+                                    /** @description The longest gap a place can keep after each appointment */
+                                    maxBufferMinutes: number;
+                                    /** @description Places per business */
+                                    maxPlaces: number;
+                                    /** @description Services per place */
+                                    maxServices: number;
+                                    /** @description Staff per place */
+                                    maxStaff: number;
+                                } | null;
+                                clinicRules: {
+                                    /** @description New places' default: a full refund when the customer cancels this many hours or more before the appointment */
+                                    refundFullHours: number;
+                                    /** @description New places' default: `halfPercent` back from this many hours until the full-refund hours. At most `refundFullHours` */
+                                    refundHalfHours: number;
+                                    /** @description The share refunded in the middle tier */
+                                    halfPercent: number;
+                                    /** @description Owners pick their full-refund hours between this and `maxFullHours` */
+                                    minFullHours: number;
+                                    maxFullHours: number;
+                                    /** @description An unpaid appointment holds the staff member's time this long for the checkout */
+                                    holdMinutes: number;
+                                    /** @description How far ahead an appointment can be */
+                                    bookAheadDays: number;
+                                    /** @description The soonest an appointment can start, in minutes from now */
+                                    leadMinutes: number;
+                                    /** @description Services in one appointment, done back to back */
+                                    maxServicesPerBooking: number;
+                                    /** @description The longest gap a place can keep after each appointment */
+                                    maxBufferMinutes: number;
+                                    /** @description Places per business */
+                                    maxPlaces: number;
+                                    /** @description Services per place */
+                                    maxServices: number;
+                                    /** @description Staff per place */
+                                    maxStaff: number;
                                 } | null;
                                 permissionCatalog: string[];
                                 /** Format: date-time */

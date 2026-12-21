@@ -198,7 +198,17 @@ export const updateTeamCoupon = async (placeId: string, couponId: string, body: 
 
 // Words and lines, the same as the app.
 
-export const MODULE_ICON = { pod: "print", events: "ticket", coaching: "book", stays: "home", turf: "ball", shop: "bag", gigs: "briefcase" } as const satisfies Record<BusinessModule, string>;
+export const MODULE_ICON = {
+  pod: "print",
+  events: "ticket",
+  coaching: "book",
+  stays: "home",
+  turf: "ball",
+  shop: "bag",
+  gigs: "briefcase",
+  salon: "scissors",
+  clinic: "stethoscope",
+} as const satisfies Record<BusinessModule, string>;
 export const TYPE_ICON = {
   print_shop: "print",
   concert: "ticket",
@@ -218,6 +228,14 @@ export const TYPE_ICON = {
   bakery: "flame",
   general_store: "store",
   freelancer: "briefcase",
+  salon: "scissors",
+  spa: "star",
+  barber: "scissors",
+  beauty_parlour: "scissors",
+  clinic: "stethoscope",
+  dental: "stethoscope",
+  hospital: "stethoscope",
+  diagnostic: "stethoscope",
 } as const satisfies Record<Business["type"], string>;
 
 export const MISSING_LABEL: Record<BusinessMissing, string> = {

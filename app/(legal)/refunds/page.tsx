@@ -11,7 +11,7 @@ export default function RefundsPage() {
   return (
     <article className={styles.article}>
       <h1 className={styles.title}>Refund &amp; cancellation policy</h1>
-      <p className={styles.updated}>Last updated 15 November 2026</p>
+      <p className={styles.updated}>Last updated 21 December 2026</p>
       <p className={styles.lede}>
         This page explains when you can cancel an order or booking on Ruxstar, how much comes back, and how the money reaches you.
         The exact rule for each order is shown on the booking or checkout page, above the Pay button, before you pay.
@@ -90,6 +90,21 @@ export default function RefundsPage() {
           If the ground cancels, for example for rain or a closure, or Ruxstar does, you get everything back for every date it
           cancels, including the Ruxstar fee.
         </li>
+      </ul>
+
+      <h2>Salon and clinic appointments</h2>
+      <ul>
+        <li>
+          You can cancel an appointment until it starts. How much comes back depends on how early you cancel. At a salon, usually
+          everything from 4 hours before, half from 1 hour before, and nothing after that. At a clinic, usually everything from 2
+          hours before, and half after that until it starts.
+        </li>
+        <li>
+          Each salon and clinic can set its own hours within limits Ruxstar sets. The exact rule is shown before you pay, and the
+          appointment page shows what you would get back if you cancelled now.
+        </li>
+        <li>The Ruxstar fee comes back in the same share as the appointment.</li>
+        <li>If the salon or clinic cancels, or Ruxstar does, you get everything back, including the Ruxstar fee.</li>
       </ul>
 
       <h2>PG and hostel stays</h2>

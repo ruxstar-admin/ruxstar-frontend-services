@@ -11,7 +11,7 @@ const ROADS: Record<Side, { tab: string; icon: IconName; stops: { icon: IconName
     tab: "I’m buying",
     icon: "bag",
     stops: [
-      { icon: "search", title: "Look around", text: "Browse print shops, events, classes, turfs, stays and shops near you. No account needed." },
+      { icon: "search", title: "Look around", text: "Browse print shops, events, classes, turfs, stays, shops, salons and clinics near you. No account needed." },
       { icon: "calendar", title: "Pick what you want", text: "Choose a slot, a seat, a bed or a size. The price and refund rule are shown up front." },
       { icon: "card", title: "Pay in a few taps", text: "Sign in and pay safely. No cash, no calls, no waiting." },
       { icon: "bell", title: "Get it confirmed", text: "Your ticket, booking or order is in the app straight away, with updates until it’s done." },

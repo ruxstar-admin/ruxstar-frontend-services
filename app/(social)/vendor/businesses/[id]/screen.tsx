@@ -10,6 +10,7 @@ import { Back, Failed, Loading } from "@/components/vendor/parts";
 import { useLoad } from "@/components/vendor/use-load";
 import { formError } from "@/lib/api/account";
 import { ApiError } from "@/lib/api/client";
+import { capital, isApptModule, WORDS } from "@/lib/appointments";
 import { shrinkPhoto } from "@/lib/photo";
 import { contactSupport } from "@/lib/support";
 import { ratingLine } from "@/lib/api/reviews";
@@ -125,6 +126,7 @@ function Details({
   const turf = b.module === "turf";
   const stays = b.module === "stays";
   const store = b.module === "shop";
+  const appt = isApptModule(b.module) ? b.module : null;
 
   return (
     <div className={styles.page}>
@@ -289,6 +291,22 @@ function Details({
               <Tile href="/beds" icon="grid" title="Bed map" subtitle="Every bed for the week, reservations and moving in" />
             </>
           )}
+          {!team && appt && (
+            <>
+              <Tile
+                href={`/vendor/businesses/${id}/places`}
+                icon={WORDS[appt].icon}
+                title={appt === "clinic" ? "Clinics & doctors" : "Salons & stylists"}
+                subtitle={
+                  b.status === "live"
+                    ? `${capital(WORDS[appt].staffs)}, ${WORDS[appt].services}, hours, prices and photos`
+                    : `Set up ${WORDS[appt].places} now; publish the business to take appointments`
+                }
+                disabled={!editable}
+              />
+              <Tile href={`/desk/${appt}`} icon="grid" title="Desk" subtitle={`The day’s appointments, blocks and arrivals, ${WORDS[appt].staff} by ${WORDS[appt].staff}`} />
+            </>
+          )}
           {!team && store && (
             <>
               <Tile
@@ -320,7 +338,15 @@ function Details({
           {!team && store && editable && (
             <Tile href={`/vendor/businesses/${id}/team`} icon="users" title="Team & shop staff" subtitle="Invite people to pack orders, deliver, handle returns and stock" />
           )}
-          {!team && (b.pod || events || coaching || turf || stays || store) && b.status === "live" && (
+          {!team && appt && editable && (
+            <Tile
+              href={`/vendor/businesses/${id}/team`}
+              icon="users"
+              title={appt === "clinic" ? "Team & front desk" : "Team & reception"}
+              subtitle="Invite people to run the desk, block time, cancel and mark arrivals"
+            />
+          )}
+          {!team && (b.pod || events || coaching || turf || stays || store || appt) && b.status === "live" && (
             <Tile href={`/vendor/businesses/${id}/reviews`} icon="star" title="Reviews" subtitle={ratingLine(b.rating)} />
           )}
           {!team && b.pod && (

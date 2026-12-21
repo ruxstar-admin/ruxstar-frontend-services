@@ -5,6 +5,7 @@ import { Icon } from "@/components/ui";
 import { Empty } from "@/components/social/PostList";
 import { useOnSignedOut } from "@/components/social/session";
 import { usePages } from "@/components/social/use-pages";
+import { PlaceCard } from "@/components/appointments/PlaceCard";
 import { CourseCard } from "@/components/coaching/CourseCard";
 import { EventCard } from "@/components/events/EventCard";
 import { GigCard } from "@/components/gigs/GigCard";
@@ -12,6 +13,7 @@ import { ShopCard, ShopCardSkeleton } from "@/components/shop/ShopCard";
 import { PropertyCard } from "@/components/stays/PropertyCard";
 import { StoreCard } from "@/components/store/cards";
 import { GroundCard } from "@/components/turf/GroundCard";
+import { listPlaces } from "@/lib/api/appointments";
 import { listCourses } from "@/lib/api/coaching";
 import { listEvents } from "@/lib/api/events";
 import { listGigs } from "@/lib/api/gigs";
@@ -74,6 +76,13 @@ function load(module: BusinessModule, q: string): Promise<Page<ReactNode>> {
       return first(listGigs(short), (g, i) => (
         <li key={g.id}>
           <GigCard gig={g} index={i} />
+        </li>
+      ));
+    case "salon":
+    case "clinic":
+      return first(listPlaces(module, short), (p, i) => (
+        <li key={p.id}>
+          <PlaceCard place={p} index={i} />
         </li>
       ));
     default:

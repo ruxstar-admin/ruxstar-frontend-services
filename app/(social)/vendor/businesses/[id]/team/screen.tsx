@@ -20,6 +20,8 @@ export function TeamScreen({ id }: { id: string }) {
   const groundStaff = data.permissions.some((p) => p.key === "turf.bookings");
   const wardens = data.permissions.some((p) => p.key.startsWith("stays."));
   const shopStaff = data.permissions.some((p) => p.key.startsWith("store."));
+  const salonDesk = data.permissions.some((p) => p.key === "salon.bookings");
+  const clinicDesk = data.permissions.some((p) => p.key === "clinic.bookings");
 
   return (
     <div className={styles.page}>
@@ -65,7 +67,11 @@ export function TeamScreen({ id }: { id: string }) {
                     ? "Invite wardens to mark tenants moved in, mark beds full, and see reservations and tenants."
                     : shopStaff
                       ? "Invite shop staff to accept and pack orders, deliver them, handle returns and keep stock up to date."
-                      : "Invite someone to help with orders, the shop or posts."}
+                      : salonDesk
+                        ? "Invite reception staff to run the day’s board, block time for breaks or walk-ins, and mark who turned up."
+                        : clinicDesk
+                          ? "Invite front desk staff to run the day’s board, see patient details, block time and mark who turned up."
+                          : "Invite someone to help with orders, the shop or posts."}
           </p>
         </Empty>
       )}
