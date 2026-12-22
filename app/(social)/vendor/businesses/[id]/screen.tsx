@@ -12,6 +12,7 @@ import { formError } from "@/lib/api/account";
 import { ApiError } from "@/lib/api/client";
 import { capital, isApptModule, WORDS } from "@/lib/appointments";
 import { shrinkPhoto } from "@/lib/photo";
+import { STORE_KIND } from "@/lib/store";
 import { contactSupport } from "@/lib/support";
 import { ratingLine } from "@/lib/api/reviews";
 import { MODULE_LABEL } from "@/lib/api/shops";
@@ -129,6 +130,7 @@ function Details({
   const appt = isApptModule(b.module) ? b.module : null;
   const halls = b.module === "halls";
   const gym = b.module === "gym";
+  const grocery = b.module === "grocery";
 
   return (
     <div className={styles.page}>
@@ -349,6 +351,25 @@ function Details({
               <Tile href={`/store/${id}`} icon="bag" title="Orders" subtitle="Accept, pack and deliver orders; handle returns" />
             </>
           )}
+          {!team && grocery && (
+            <>
+              <Tile
+                href={STORE_KIND.grocery.deskProducts(id)}
+                icon="tag"
+                title="Products & stock"
+                subtitle={b.status === "live" ? "Products by aisle, packs, prices, MRP, fresh items and stock" : "Add products now; publish the business to sell"}
+                disabled={!editable}
+              />
+              <Tile
+                href={STORE_KIND.grocery.setup(id)}
+                icon="truck"
+                title="Delivery times & returns"
+                subtitle="Delivery windows, as soon as possible, pickup, fees, minimum order and returns"
+                disabled={!editable}
+              />
+              <Tile href={STORE_KIND.grocery.deskStore(id)} icon="bag" title="Orders" subtitle="Accept, pack and deliver orders; mark items you don’t have; returns" />
+            </>
+          )}
           {!team && b.pod && editable && (
             <Tile href={`/vendor/businesses/${id}/team`} icon="users" title="Team" subtitle="Invite people to help with orders, the shop and posts" />
           )}
@@ -381,7 +402,10 @@ function Details({
           {!team && gym && editable && (
             <Tile href={`/vendor/businesses/${id}/team`} icon="users" title="Team & front desk" subtitle="Invite people to check members in, see members and cancel" />
           )}
-          {!team && (b.pod || events || coaching || turf || stays || store || appt || halls || gym) && b.status === "live" && (
+          {!team && grocery && editable && (
+            <Tile href={`/vendor/businesses/${id}/team`} icon="users" title="Team & store staff" subtitle="Invite people to pack orders, deliver, handle returns and stock" />
+          )}
+          {!team && (b.pod || events || coaching || turf || stays || store || appt || halls || gym || grocery) && b.status === "live" && (
             <Tile href={`/vendor/businesses/${id}/reviews`} icon="star" title="Reviews" subtitle={ratingLine(b.rating)} />
           )}
           {!team && b.pod && (

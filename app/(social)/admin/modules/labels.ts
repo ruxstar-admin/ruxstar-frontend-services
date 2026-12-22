@@ -37,7 +37,7 @@ export const MODULE_ICON: Record<ModuleName, IconName> = {
   ledger: "wallet",
 };
 
-/** Where a module's businesses or listings are in the console. Print shops and groceries are in Businesses; delivery has no list, so its module page. */
+/** Where a module's businesses or listings are in the console. Print shops are in Businesses; delivery has no list, so its module page. */
 export const MODULE_LIST: Record<StatsModule, string> = {
   pod: "/admin/businesses",
   events: "/admin/events",
@@ -50,7 +50,7 @@ export const MODULE_LIST: Record<StatsModule, string> = {
   clinic: "/admin/clinics",
   halls: "/admin/halls",
   gym: "/admin/gyms",
-  grocery: "/admin/businesses",
+  grocery: "/admin/grocery-stores",
   delivery: "/admin/modules/delivery",
 };
 

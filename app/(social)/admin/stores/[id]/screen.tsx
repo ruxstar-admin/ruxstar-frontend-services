@@ -7,38 +7,51 @@ import { Avatar } from "@/components/profile/Avatar";
 import { useOnSignedOut } from "@/components/social/session";
 import { ButtonLink, Card, Icon, Skeleton, Tag } from "@/components/ui";
 import { money } from "@/lib/api/shops";
-import { consoleStore, type ConsoleStoreDetail } from "@/lib/api/store";
-import { deliveryAreaLine, feeLine, methodsLine, plural, storeTypeLabel } from "@/lib/store";
+import { getGroceryStore, STORE_API, type ConsoleStoreDetail, type GroceryStoreInfo } from "@/lib/api/store";
+import { clockText, deliveryAreaLine, feeLine, methodsLine, minutesText, plural, STORE_KIND, storeTypeLabel, type StoreModule } from "@/lib/store";
 
-/** One local shop for the Ruxstar team: how it sells, its counts, and where to go next. Suspending it is on its business page. */
-export function StoreCaseScreen({ id }: { id: string }) {
+/**
+ * One local shop or grocery store for the Ruxstar team: how it sells, its counts, and where to go next. Suspending it is
+ * on its business page. A grocery store's delivery times come from its public page, so a draft or suspended one has none.
+ */
+export function StoreCaseScreen({ id, module = "shop" }: { id: string; module?: StoreModule }) {
   const onSignedOut = useOnSignedOut();
   const canAudit = useCan("audit.view");
   const canOrders = useCan("orders.view");
   const [detail, setDetail] = useState<ConsoleStoreDetail | null>(null);
+  const [times, setTimes] = useState<GroceryStoreInfo | null>(null);
   const [error, setError] = useState<unknown>(null);
   const [attempt, setAttempt] = useState(0);
+  const kind = STORE_KIND[module];
+  const grocery = module === "grocery";
 
   useEffect(() => {
     let live = true;
-    consoleStore(id).then(
+    STORE_API[module].consoleStore(id).then(
       (next) => live && setDetail(next),
       (err) => live && !onSignedOut(err) && setError(err),
     );
+    if (module === "grocery") {
+      getGroceryStore(id).then(
+        (s) => live && setTimes(s.grocery),
+        () => undefined,
+      );
+    }
     return () => {
       live = false;
     };
-  }, [id, attempt, onSignedOut]);
+  }, [id, module, attempt, onSignedOut]);
 
   const s = detail?.store;
   const setup = detail?.setup;
+  const word = grocery ? "store" : "shop";
 
   return (
     <Needs need="businesses.view">
       <div className={styles.page}>
         <div>
-          <ButtonLink href="/admin/stores" variant="ghost" icon={<Icon name="arrow-left" size={18} />}>
-            Local shops
+          <ButtonLink href={kind.adminStores} variant="ghost" icon={<Icon name="arrow-left" size={18} />}>
+            {grocery ? "Grocery stores" : "Local shops"}
           </ButtonLink>
         </div>
 
@@ -76,7 +89,7 @@ export function StoreCaseScreen({ id }: { id: string }) {
               <Fact label="Open returns" value={String(detail.openReturns)} warn={detail.openReturns > 0} />
               <Fact label="Returns" value={s.returnRule} />
               <Fact label="Added" value={date(s.createdAt)} />
-              <Fact label="Shop id" value={s.id} />
+              <Fact label={grocery ? "Store id" : "Shop id"} value={s.id} />
             </dl>
 
             <section className={styles.group}>
@@ -86,6 +99,16 @@ export function StoreCaseScreen({ id }: { id: string }) {
                   <Fact label="Ways to get it" value={methodsLine(setup)} warn={!setup.delivery && !setup.pickup} />
                   {setup.delivery && <Fact label="Delivers to" value={deliveryAreaLine(setup, s.city)} />}
                   {setup.delivery && <Fact label="Delivery fee" value={feeLine(setup.deliveryFee)} />}
+                  {setup.delivery && times && (
+                    <Fact label="As soon as possible" value={times.asap ? `${clockText(times.hours.from)} – ${clockText(times.hours.to)}` : "Off"} />
+                  )}
+                  {setup.delivery && times && (
+                    <Fact
+                      label="Delivery windows"
+                      value={times.slots ? `${plural(times.slots, "window")} a week · closes ${minutesText(times.cutoffMinutes)} before` : "None"}
+                      warn={!times.slots && !times.asap}
+                    />
+                  )}
                   <Fact label="Minimum order" value={setup.minOrder ? money(setup.minOrder) : "None"} />
                   {setup.notes && <Fact label="Notes" value={setup.notes} />}
                 </dl>
@@ -98,20 +121,20 @@ export function StoreCaseScreen({ id }: { id: string }) {
               <ButtonLink href={`/admin/businesses/${s.id}`} variant="ghost" icon={<Icon name="store" size={18} />}>
                 Open the business
               </ButtonLink>
-              <ButtonLink href={`/admin/store-products?shop=${s.id}`} variant="ghost" icon={<Icon name="bag" size={18} />}>
+              <ButtonLink href={`${kind.adminProducts}?shop=${s.id}`} variant="ghost" icon={<Icon name="bag" size={18} />}>
                 Its products
               </ButtonLink>
               {canOrders && (
-                <ButtonLink href={`/admin/store-orders?shop=${s.id}`} variant="ghost" icon={<Icon name="receipt" size={18} />}>
+                <ButtonLink href={`${kind.adminOrders}?shop=${s.id}`} variant="ghost" icon={<Icon name="receipt" size={18} />}>
                   Its orders
                 </ButtonLink>
               )}
-              <ButtonLink href={`/shops/${s.id}`} variant="ghost" icon={<Icon name="share" size={18} />}>
+              <ButtonLink href={kind.store(s.id)} variant="ghost" icon={<Icon name="share" size={18} />}>
                 See it as customers do
               </ButtonLink>
               {canAudit && (
                 <ButtonLink href={`/admin/audit?target=${s.id}`} variant="ghost" icon={<Icon name="clock" size={18} />}>
-                  History for this shop
+                  {`History for this ${word}`}
                 </ButtonLink>
               )}
             </div>

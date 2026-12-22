@@ -351,3 +351,14 @@ export const slotText = (slot: DeliverySlot) => (slot.kind === "asap" ? "As soon
 
 /** Sunday first, as the API counts days. */
 export const WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"] as const;
+
+/** "30 minutes", "1 hour", "1 hour 30 minutes", "1 day". */
+export function minutesText(minutes: number): string {
+  if (minutes >= 24 * 60 && minutes % (24 * 60) === 0) return plural(minutes / (24 * 60), "day");
+  const h = Math.floor(minutes / 60);
+  const m = minutes % 60;
+  return [h ? plural(h, "hour") : null, m || !h ? plural(m, "minute") : null].filter(Boolean).join(" ");
+}
+
+/** "1 kg", "Pack of 6": a pack's words when the API sends none. */
+export const packText = (quantity: number, unit: string) => (unit === "pc" ? (quantity === 1 ? "1 piece" : `Pack of ${quantity}`) : `${quantity} ${unit === "l" ? "L" : unit}`);

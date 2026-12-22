@@ -5,7 +5,7 @@ import { Button, Icon } from "@/components/ui";
 import { Fact } from "@/components/stays/pieces";
 import { formError } from "@/lib/api/account";
 import { groceryCategories, grocerySlots, type GroceryCategory, type GroceryStoreInfo, type OpenSlot, type SlotChoice, type SlotsView } from "@/lib/api/store";
-import { clockText, plural, slotDayText, windowText } from "@/lib/store";
+import { clockText, minutesText, plural, slotDayText, windowText } from "@/lib/store";
 import order from "@/components/shop/order.module.css";
 import styles from "./store.module.css";
 
@@ -51,16 +51,16 @@ export function AisleChips({ value, onChange }: { value: string; onChange: (key:
   );
 }
 
-/** Opening hours, as-soon-as-possible and the delivery windows, for the store page. */
+/** When it delivers, for the store page: as soon as possible and its hours, and the delivery windows. */
 export function GroceryFacts({ info, delivery }: { info: GroceryStoreInfo; delivery: boolean }) {
-  const ways = delivery
-    ? [
-        info.asap ? (info.asapNow ? "Delivers as soon as possible right now" : "As soon as possible while open") : null,
-        info.slots > 0 ? `${plural(info.slots, "delivery window")} a week` : null,
-        info.slots > 0 && info.cutoffMinutes > 0 ? `Book a window ${plural(info.cutoffMinutes, "minute")} before it starts` : null,
-      ].filter(Boolean)
-    : [];
-  return <Fact icon="clock" title={`Open ${clockText(info.hours.from)} – ${clockText(info.hours.to)}`} detail={ways.join(" · ") || null} />;
+  if (!delivery) return null;
+  const asap = info.asap ? `As soon as possible, ${clockText(info.hours.from)} – ${clockText(info.hours.to)}${info.asapNow ? " · open now" : ""}` : null;
+  const windows =
+    info.slots > 0
+      ? `${plural(info.slots, "delivery window")} a week${info.cutoffMinutes > 0 ? `, booked ${minutesText(info.cutoffMinutes)} before it starts` : ""}`
+      : null;
+  if (!asap && !windows) return null;
+  return <Fact icon="clock" title={asap ?? windows!} detail={asap ? windows : null} />;
 }
 
 const choiceKey = (c: SlotChoice | null) => (!c ? "" : c.kind === "asap" ? "asap" : `${c.date}|${c.slotId}`);

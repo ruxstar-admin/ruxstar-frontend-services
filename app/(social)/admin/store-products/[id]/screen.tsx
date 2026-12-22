@@ -9,13 +9,14 @@ import { Button, ButtonLink, Card, Icon, Skeleton, Tag, useToast } from "@/compo
 import { formError } from "@/lib/api/account";
 import { keepIdempotencyKey, newIdempotencyKey } from "@/lib/api/client";
 import { money } from "@/lib/api/shops";
-import { consoleProduct, takeDownProduct, type ConsoleProduct } from "@/lib/api/store";
-import { optionsText, plural, PRODUCT_STATUS, variantOptions } from "@/lib/store";
+import { STORE_API, type ConsoleProduct } from "@/lib/api/store";
+import { aisleLabel, useGroceryCategories } from "@/components/store/grocery";
+import { optionsText, PERISHABLE_NOTE, plural, PRODUCT_STATUS, STORE_KIND, variantOptions, type StoreModule } from "@/lib/store";
 import { ago } from "@/lib/time";
 import eventStyles from "@/components/events/events.module.css";
 
 /** Live and hidden products can be taken down; orders already placed go on. */
-function TakeDown({ product, onDone }: { product: ConsoleProduct; onDone: (next: ConsoleProduct) => void }) {
+function TakeDown({ product, module, onDone }: { product: ConsoleProduct; module: StoreModule; onDone: (next: ConsoleProduct) => void }) {
   const toast = useToast();
   const onSignedOut = useOnSignedOut();
   const canManage = useCan("businesses.manage");
@@ -27,11 +28,11 @@ function TakeDown({ product, onDone }: { product: ConsoleProduct; onDone: (next:
   async function takeDown(reason: string) {
     setBusy(true);
     try {
-      const done = await takeDownProduct(product.id, reason, key.current);
+      const done = await STORE_API[module].takeDownProduct(product.id, reason, key.current);
       key.current = newIdempotencyKey();
       setOpen(false);
       onDone(done);
-      toast("Product taken down. The shop has been told why.", "success");
+      toast(`Product taken down. The ${STORE_KIND[module].word} has been told why.`, "success");
     } catch (err) {
       if (!keepIdempotencyKey(err)) key.current = newIdempotencyKey();
       if (!onSignedOut(err)) toast(formError(err).message, "danger");
@@ -43,7 +44,7 @@ function TakeDown({ product, onDone }: { product: ConsoleProduct; onDone: (next:
   if (open) {
     return (
       <ReasonForm
-        prompt={`Take down ${product.title}? It leaves the listings and can’t be changed or sold again. Orders already placed go on. The shop sees your reason. This can’t be undone.`}
+        prompt={`Take down ${product.title}? It leaves the listings and can’t be changed or sold again. Orders already placed go on. The ${STORE_KIND[module].word} sees your reason. This can’t be undone.`}
         placeholder="For example: this item can’t be sold on Ruxstar."
         confirm="Take down"
         busy={busy}
@@ -62,24 +63,26 @@ function TakeDown({ product, onDone }: { product: ConsoleProduct; onDone: (next:
   );
 }
 
-/** One local shop product for the Ruxstar team: its words, every variant with price and stock, and taking it down. */
-export function StoreProductCaseScreen({ id }: { id: string }) {
+/** One local shop or grocery product for the Ruxstar team: its words, every variant or pack with price and stock, and taking it down. */
+export function StoreProductCaseScreen({ id, module = "shop" }: { id: string; module?: StoreModule }) {
   const onSignedOut = useOnSignedOut();
   const canAudit = useCan("audit.view");
   const [product, setProduct] = useState<ConsoleProduct | null>(null);
   const [error, setError] = useState<unknown>(null);
   const [attempt, setAttempt] = useState(0);
+  const aisles = useGroceryCategories(module === "grocery");
+  const kind = STORE_KIND[module];
 
   useEffect(() => {
     let live = true;
-    consoleProduct(id).then(
+    STORE_API[module].consoleProduct(id).then(
       (next) => live && setProduct(next),
       (err) => live && !onSignedOut(err) && setError(err),
     );
     return () => {
       live = false;
     };
-  }, [id, attempt, onSignedOut]);
+  }, [id, module, attempt, onSignedOut]);
 
   const p = product;
   const status = p ? PRODUCT_STATUS[p.status] : null;
@@ -88,8 +91,8 @@ export function StoreProductCaseScreen({ id }: { id: string }) {
     <Needs need="businesses.view">
       <div className={styles.page}>
         <div>
-          <ButtonLink href="/admin/store-products" variant="ghost" icon={<Icon name="arrow-left" size={18} />}>
-            Shop products
+          <ButtonLink href={kind.adminProducts} variant="ghost" icon={<Icon name="arrow-left" size={18} />}>
+            {module === "grocery" ? "Grocery products" : "Shop products"}
           </ButtonLink>
         </div>
 
@@ -120,7 +123,14 @@ export function StoreProductCaseScreen({ id }: { id: string }) {
 
             <dl className={styles.facts}>
               <Fact label="Price" value={`From ${money(p.priceFrom)}${p.mrpFrom ? ` · MRP from ${money(p.mrpFrom)}` : ""}`} />
-              <Fact label="Options" value={p.options.length ? p.options.map((o) => `${o.name}: ${o.values.join(", ")}`).join(" · ") : "None"} />
+              {p.grocery ? (
+                <>
+                  <Fact label="Aisle" value={aisleLabel(aisles, p.grocery.category) ?? p.grocery.category} />
+                  <Fact label="Fresh" value={p.grocery.perishable ? PERISHABLE_NOTE : "No"} />
+                </>
+              ) : (
+                <Fact label="Options" value={p.options.length ? p.options.map((o) => `${o.name}: ${o.values.join(", ")}`).join(" · ") : "None"} />
+              )}
               <Fact label="HSN" value={p.hsn ?? "Not given"} />
               <Fact label="GST" value={p.gstRateBps === null ? "Ruxstar’s rate" : `${p.gstRateBps / 100}%`} />
               <Fact label="Ways to get it" value={[p.delivery && "Delivery", p.pickup && "Pickup"].filter(Boolean).join(" or ") || "None yet"} />
@@ -133,13 +143,13 @@ export function StoreProductCaseScreen({ id }: { id: string }) {
             {p.description && <p className={styles.text}>{p.description}</p>}
 
             <section className={styles.group}>
-              <h2 className={styles.subtitle}>{`Variants · ${p.variants.length}`}</h2>
+              <h2 className={styles.subtitle}>{`${p.grocery ? "Packs" : "Variants"} · ${p.variants.length}`}</h2>
               <ul className={styles.list}>
                 {p.variants.map((v) => (
                   <li key={v.id} className={styles.item}>
                     <div className={styles.row}>
                       <span className={styles.whoRow}>
-                        <span className={styles.name}>{optionsText(variantOptions(p.options, v)) || "One version"}</span>
+                        <span className={styles.name}>{v.pack?.label ?? (optionsText(variantOptions(p.options, v)) || "One version")}</span>
                         <span className={`${styles.muted} ${styles.line}`}>
                           {[money(v.price), v.mrp ? `MRP ${money(v.mrp)}` : null, v.sku ? `SKU ${v.sku}` : null].filter(Boolean).join(" · ")}
                         </span>
@@ -154,14 +164,14 @@ export function StoreProductCaseScreen({ id }: { id: string }) {
               <p className={styles.muted}>{`${plural(p.variants.reduce((s, v) => s + v.stock, 0), "item")} in stock in all.`}</p>
             </section>
 
-            <TakeDown product={p} onDone={setProduct} />
+            <TakeDown product={p} module={module} onDone={setProduct} />
 
             <div className={styles.actions}>
-              <ButtonLink href={`/admin/stores/${p.business.id}`} variant="ghost" icon={<Icon name="store" size={18} />}>
-                Open the shop
+              <ButtonLink href={`${kind.adminStores}/${p.business.id}`} variant="ghost" icon={<Icon name="store" size={18} />}>
+                {`Open the ${kind.word}`}
               </ButtonLink>
               {p.status === "live" && (
-                <ButtonLink href={`/products/${p.id}`} variant="ghost" icon={<Icon name="bag" size={18} />}>
+                <ButtonLink href={kind.product(p.id)} variant="ghost" icon={<Icon name="bag" size={18} />}>
                   See it as customers do
                 </ButtonLink>
               )}

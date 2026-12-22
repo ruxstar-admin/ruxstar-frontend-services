@@ -12,15 +12,18 @@ import order from "@/components/shop/order.module.css";
 import vendor from "@/components/vendor/vendor.module.css";
 import styles from "./store.module.css";
 
-const TITLE_MAX = 120;
-const DESCRIPTION_MAX = 2000;
+export const TITLE_MAX = 120;
+export const DESCRIPTION_MAX = 2000;
 const NAME_MAX = 30;
 const VALUE_MAX = 40;
-const SKU_MAX = 40;
-const MAX_PRICE = 1_00_000_00;
-const MAX_STOCK = 100_000;
+export const SKU_MAX = 40;
+export const MAX_PRICE = 1_00_000_00;
+export const MAX_STOCK = 100_000;
 const PHOTO_SIDE = 1200;
-const GST_RATES = ["Ruxstar’s rate", "0%", "5%", "12%", "18%", "28%"];
+export const GST_RATES = ["Ruxstar’s rate", "0%", "5%", "12%", "18%", "28%"];
+
+export const gstText = (bps: number | null | undefined) => (bps === null || bps === undefined ? GST_RATES[0]! : `${bps / 100}%`);
+export const gstBps = (text: string) => (text === GST_RATES[0] ? null : Math.round(parseFloat(text) * 100));
 
 interface Row {
   on: boolean;
@@ -31,8 +34,106 @@ interface Row {
 }
 const EMPTY_ROW: Row = { on: true, price: "", mrp: "", stock: "", sku: "" };
 
-const digits = (text: string, max = 6) => text.replace(/\D/g, "").slice(0, max);
-const rupees = (text: string) => text.replace(/[^0-9.]/g, "").replace(/(\.\d{0,2}).*$/, "$1").slice(0, 9);
+export const digits = (text: string, max = 6) => text.replace(/\D/g, "").slice(0, max);
+export const rupees = (text: string) => text.replace(/[^0-9.]/g, "").replace(/(\.\d{0,2}).*$/, "$1").slice(0, 9);
+
+export type PendingPhoto = { blob: Blob; url: string };
+
+/**
+ * A product's one photo. Once the product exists `onPhoto` saves it at once; before that it waits in `pending` and is
+ * uploaded after the product is made.
+ */
+export function ProductPhoto({
+  product,
+  canPhoto,
+  pending,
+  onPending,
+  onPhoto,
+  onFailure,
+  where,
+}: {
+  product: VendorProduct | null;
+  canPhoto: boolean;
+  pending: PendingPhoto | null;
+  onPending: (next: PendingPhoto | null) => void;
+  onPhoto?: (file: Blob | null) => Promise<void>;
+  onFailure: (message: string | null) => void;
+  /** "shop", "store": where customers see it. */
+  where: string;
+}) {
+  const [busy, setBusy] = useState(false);
+  const fileInput = useRef<HTMLInputElement>(null);
+
+  const pick = async (file: File | undefined) => {
+    if (!file) return;
+    onFailure(null);
+    try {
+      const blob = await shrinkPhoto(file, PHOTO_SIDE, 1);
+      if (product && onPhoto) {
+        setBusy(true);
+        await onPhoto(blob);
+      } else {
+        if (pending) URL.revokeObjectURL(pending.url);
+        onPending({ blob, url: URL.createObjectURL(blob) });
+      }
+    } catch (err) {
+      onFailure(err instanceof ApiError ? formError(err).message : "That file is not a photo we can read.");
+    } finally {
+      setBusy(false);
+    }
+  };
+  const drop = async () => {
+    if (product && onPhoto) {
+      setBusy(true);
+      try {
+        await onPhoto(null);
+      } catch (err) {
+        onFailure(formError(err).message);
+      } finally {
+        setBusy(false);
+      }
+    } else {
+      if (pending) URL.revokeObjectURL(pending.url);
+      onPending(null);
+    }
+  };
+
+  const shown = pending?.url ?? product?.photo?.url ?? null;
+  return (
+    <>
+      <h2 className={vendor.overline}>Photo</h2>
+      <div className={vendor.inline}>
+        <span className={styles.photoPick}>{shown ? <img src={shown} width={96} height={96} alt="Product photo" /> : <Icon name="image" size={28} />}</span>
+        {canPhoto ? (
+          <span className={order.actions}>
+            <Button variant="secondary" loading={busy} icon={<Icon name="camera" size={16} />} onClick={() => fileInput.current?.click()}>
+              {shown ? "Change photo" : "Add a photo"}
+            </Button>
+            {shown && (
+              <Button variant="ghost" disabled={busy} onClick={() => void drop()}>
+                Remove
+              </Button>
+            )}
+            <input
+              ref={fileInput}
+              type="file"
+              accept="image/*"
+              hidden
+              onChange={(e) => {
+                const file = e.target.files?.[0];
+                e.target.value = "";
+                void pick(file);
+              }}
+            />
+          </span>
+        ) : (
+          <span className={order.faint}>The owner adds the photo.</span>
+        )}
+      </div>
+      <p className={order.faint}>{`One square photo, cropped from the middle. Customers see it on the ${where} and the product page.`}</p>
+    </>
+  );
+}
 
 /** Every combination of the options' values, in order: Size × Colour gives S Red, S Blue, M Red… Without options, one empty row. */
 function combos(options: ProductOption[]): string[][] {
@@ -170,15 +271,13 @@ export function ProductForm({ product, rules, canPhoto, onSave, onPhoto, onDelet
   });
   const [live, setLive] = useState(product ? product.status === "live" : true);
   const [hsn, setHsn] = useState(product?.hsn ?? "");
-  const [gst, setGst] = useState(product?.gstRateBps === null || product?.gstRateBps === undefined ? GST_RATES[0]! : `${product.gstRateBps / 100}%`);
+  const [gst, setGst] = useState(gstText(product?.gstRateBps));
   const [bulk, setBulk] = useState({ price: "", mrp: "", stock: "" });
-  const [photo, setPhoto] = useState<{ blob: Blob; url: string } | null>(null);
+  const [photo, setPhoto] = useState<PendingPhoto | null>(null);
   const [checked, setChecked] = useState(false);
   const [saving, setSaving] = useState(false);
-  const [photoBusy, setPhotoBusy] = useState(false);
   const [deleting, setDeleting] = useState<"ask" | "busy" | null>(null);
   const [failure, setFailure] = useState<string | null>(null);
-  const fileInput = useRef<HTMLInputElement>(null);
   const removed = product?.status === "removed";
 
   const usable = options.filter((o) => o.name.trim() && o.values.length);
@@ -231,7 +330,7 @@ export function ProductForm({ product, rules, canPhoto, onSave, onPhoto, onDelet
       options: usable.map((o) => ({ name: o.name.trim(), values: o.values })),
       variants,
       hsn: hsn || null,
-      gstRateBps: gst === GST_RATES[0] ? null : Math.round(parseFloat(gst) * 100),
+      gstRateBps: gstBps(gst),
       status: live ? "live" : "hidden",
     };
   };
@@ -255,39 +354,6 @@ export function ProductForm({ product, rules, canPhoto, onSave, onPhoto, onDelet
     }
   };
 
-  const pickPhoto = async (file: File | undefined) => {
-    if (!file) return;
-    setFailure(null);
-    try {
-      const blob = await shrinkPhoto(file, PHOTO_SIDE, 1);
-      if (product && onPhoto) {
-        setPhotoBusy(true);
-        await onPhoto(blob);
-      } else {
-        if (photo) URL.revokeObjectURL(photo.url);
-        setPhoto({ blob, url: URL.createObjectURL(blob) });
-      }
-    } catch (err) {
-      setFailure(err instanceof ApiError ? formError(err).message : "That file is not a photo we can read.");
-    } finally {
-      setPhotoBusy(false);
-    }
-  };
-  const dropPhoto = async () => {
-    if (product && onPhoto) {
-      setPhotoBusy(true);
-      try {
-        await onPhoto(null);
-      } catch (err) {
-        setFailure(formError(err).message);
-      } finally {
-        setPhotoBusy(false);
-      }
-    } else {
-      if (photo) URL.revokeObjectURL(photo.url);
-      setPhoto(null);
-    }
-  };
   const remove = async () => {
     if (!onDelete) return;
     setDeleting("busy");
@@ -299,7 +365,6 @@ export function ProductForm({ product, rules, canPhoto, onSave, onPhoto, onDelet
     }
   };
 
-  const shown = photo?.url ?? product?.photo?.url ?? null;
   const show = (message: string | null) => (checked ? (message ?? undefined) : undefined);
 
   return (
@@ -321,36 +386,7 @@ export function ProductForm({ product, rules, canPhoto, onSave, onPhoto, onDelet
         </p>
       )}
 
-      <h2 className={vendor.overline}>Photo</h2>
-      <div className={vendor.inline}>
-        <span className={styles.photoPick}>{shown ? <img src={shown} width={96} height={96} alt="Product photo" /> : <Icon name="image" size={28} />}</span>
-        {canPhoto ? (
-          <span className={order.actions}>
-            <Button variant="secondary" loading={photoBusy} icon={<Icon name="camera" size={16} />} onClick={() => fileInput.current?.click()}>
-              {shown ? "Change photo" : "Add a photo"}
-            </Button>
-            {shown && (
-              <Button variant="ghost" disabled={photoBusy} onClick={() => void dropPhoto()}>
-                Remove
-              </Button>
-            )}
-            <input
-              ref={fileInput}
-              type="file"
-              accept="image/*"
-              hidden
-              onChange={(e) => {
-                const file = e.target.files?.[0];
-                e.target.value = "";
-                void pickPhoto(file);
-              }}
-            />
-          </span>
-        ) : (
-          <span className={order.faint}>The owner adds the photo.</span>
-        )}
-      </div>
-      <p className={order.faint}>One square photo, cropped from the middle. Customers see it on the shop and the product page.</p>
+      <ProductPhoto product={product} canPhoto={canPhoto} pending={photo} onPending={setPhoto} onPhoto={onPhoto} onFailure={setFailure} where="shop" />
 
       <h2 className={vendor.overline}>About it</h2>
       <Input label="Name" value={title} maxLength={TITLE_MAX} onChange={(e) => setTitle(e.target.value)} error={show(titleProblem)} placeholder="Cotton kurta" />
@@ -516,24 +552,29 @@ export function ProductForm({ product, rules, canPhoto, onSave, onPhoto, onDelet
           </Button>
         )}
       </div>
-      {deleting && (
-        <div className={vendor.note} data-tone="danger">
-          <Icon name="trash" size={20} />
-          <div className={vendor.form}>
-            <span>
-              <strong>Delete this product?</strong> It comes off your shop. Orders already placed keep it.
-            </span>
-            <div className={vendor.actions}>
-              <Button variant="danger" loading={deleting === "busy"} onClick={() => void remove()}>
-                Delete
-              </Button>
-              <Button variant="ghost" disabled={deleting === "busy"} onClick={() => setDeleting(null)}>
-                Keep it
-              </Button>
-            </div>
-          </div>
-        </div>
-      )}
+      {deleting && <DeleteProduct busy={deleting === "busy"} where="shop" onDelete={() => void remove()} onKeep={() => setDeleting(null)} />}
     </form>
+  );
+}
+
+export function DeleteProduct({ busy, where, onDelete, onKeep }: { busy: boolean; where: string; onDelete: () => void; onKeep: () => void }) {
+  return (
+    <div className={vendor.note} data-tone="danger">
+      <Icon name="trash" size={20} />
+      <div className={vendor.form}>
+        <span>
+          <strong>Delete this product?</strong>
+          {` It comes off your ${where}. Orders already placed keep it.`}
+        </span>
+        <div className={vendor.actions}>
+          <Button variant="danger" loading={busy} onClick={onDelete}>
+            Delete
+          </Button>
+          <Button variant="ghost" disabled={busy} onClick={onKeep}>
+            Keep it
+          </Button>
+        </div>
+      </div>
+    </div>
   );
 }

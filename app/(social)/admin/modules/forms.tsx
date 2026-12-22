@@ -996,6 +996,93 @@ function ShopRulesForm({ m, rules, onSaved }: { m: ModuleSettings; rules: ShopRu
   );
 }
 
+type GroceryRules = NonNullable<ModuleSettings["groceryRules"]>;
+type GroceryKey = keyof GroceryRules;
+
+/** The API's limits for each grocery rule. */
+const GROCERY_RULES: { key: GroceryKey; min: number; max: number; label: string; unit: string; hint: string }[] = [
+  { key: "returnDays", min: 1, max: 30, label: "Returns can be asked for", unit: "days", hint: "After delivery, at stores that take returns. Fresh food never. Orders made keep their days." },
+  { key: "releaseHours", min: 1, max: 720, label: "Store is paid after", unit: "hours", hint: "After delivery, or when the return window ends if that is later." },
+  { key: "acceptHours", min: 1, max: 72, label: "Store must accept within", unit: "hours", hint: "A paid order not accepted by then is cancelled and refunded in full." },
+  { key: "holdMinutes", min: 5, max: 60, label: "Checkout works for", unit: "minutes", hint: "The delivery window’s place is held this long too." },
+  { key: "slotDays", min: 1, max: 7, label: "Delivery windows can be picked", unit: "days", hint: "Today and the days after, in all." },
+  { key: "maxSlots", min: 1, max: 200, label: "Delivery windows per store", unit: "", hint: "In the store’s week." },
+  { key: "maxPacks", min: 1, max: 20, label: "Packs per product", unit: "", hint: "Sizes like 500 g and 1 kg." },
+  { key: "maxProducts", min: 1, max: 10000, label: "Products per store", unit: "", hint: "Hidden ones count too." },
+  { key: "maxLines", min: 1, max: 50, label: "Lines in one order", unit: "", hint: "Different packs in one cart." },
+  { key: "maxQuantity", min: 1, max: 100, label: "Of one pack in an order", unit: "", hint: "The most a customer can add at once." },
+];
+
+const groceryText = (rules: GroceryRules) => Object.fromEntries(GROCERY_RULES.map((f) => [f.key, String(rules[f.key])])) as Record<GroceryKey, string>;
+
+/** Groceries only: the return window, when stores are paid and must accept, the checkout hold, delivery windows and limits per product and order. */
+function GroceryRulesForm({ m, rules, onSaved }: { m: ModuleSettings; rules: GroceryRules; onSaved: (m: ModuleSettings) => void }) {
+  const toast = useToast();
+  const onSignedOut = useOnSignedOut();
+  const canManage = useCan("modules.manage");
+  const [text, setText] = useState(() => groceryText(rules));
+  const [busy, setBusy] = useState(false);
+
+  const typed = Object.fromEntries(GROCERY_RULES.map((f) => [f.key, wholeOf(text[f.key])])) as Record<GroceryKey, number>;
+  const errors = Object.fromEntries(
+    GROCERY_RULES.map((f) => [f.key, typed[f.key] >= f.min && typed[f.key] <= f.max ? undefined : `Enter a whole number from ${f.min} to ${f.max.toLocaleString("en-IN")}`]),
+  ) as Record<GroceryKey, string | undefined>;
+  const invalid = GROCERY_RULES.some((f) => errors[f.key]);
+  const changes = Object.fromEntries(GROCERY_RULES.filter((f) => typed[f.key] !== rules[f.key]).map((f) => [f.key, typed[f.key]])) as Partial<GroceryRules>;
+  const changed = Object.keys(changes).length > 0;
+
+  async function save() {
+    setBusy(true);
+    try {
+      const done = await updateModule(m.module, { groceryRules: changes });
+      onSaved(done);
+      if (done.groceryRules) setText(groceryText(done.groceryRules));
+      toast("Grocery rules saved.", "success");
+    } catch (err) {
+      if (!onSignedOut(err)) toast(formError(err).message, "danger");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <>
+      <div className={styles.group}>
+        <h3 className={styles.label}>Grocery rules</h3>
+        <p className={styles.muted}>Every grocery store follows these. Orders already made keep their return days and delivery windows.</p>
+      </div>
+      {canManage ? (
+        <div className={styles.group}>
+          {GROCERY_RULES.map((f) => (
+            <Input
+              key={f.key}
+              label={f.label}
+              inputMode="numeric"
+              value={text[f.key]}
+              onChange={(e) => whole((v) => setText((all) => ({ ...all, [f.key]: v })))(e.target.value)}
+              suffix={f.unit || undefined}
+              hint={errors[f.key] ? undefined : f.hint}
+              error={errors[f.key]}
+              maxLength={5}
+            />
+          ))}
+          <div>
+            <Button variant="secondary" disabled={invalid || !changed} loading={busy} onClick={() => void save()}>
+              Save grocery rules
+            </Button>
+          </div>
+        </div>
+      ) : (
+        <dl className={styles.facts}>
+          {GROCERY_RULES.map((f) => (
+            <Fact key={f.key} label={f.label} value={plural(rules[f.key], f.unit)} />
+          ))}
+        </dl>
+      )}
+    </>
+  );
+}
+
 type GigsRules = NonNullable<ModuleSettings["gigsRules"]>;
 type GigsKey = Exclude<keyof GigsRules, "categories" | "fileTypes">;
 type FileType = GigsRules["fileTypes"][number];
@@ -1236,9 +1323,22 @@ function GigCategoriesForm({ m, rules, onSaved }: { m: ModuleSettings; rules: Gi
   );
 }
 
-/** Whichever rules this module has: events, coaching, sports and turf, PG and hostels, local shops, freelancers (with their categories), salons, clinics, function halls or gyms. */
+/** Whichever rules this module has: events, coaching, sports and turf, PG and hostels, local shops, groceries, freelancers (with their categories), salons, clinics, function halls or gyms. */
 export function Rules({ m, onSaved }: { m: ModuleSettings; onSaved: (m: ModuleSettings) => void }) {
-  if (!m.eventRules && !m.coachingRules && !m.turfRules && !m.staysRules && !m.shopRules && !m.gigsRules && !m.salonRules && !m.clinicRules && !m.hallsRules && !m.gymRules) return null;
+  if (
+    !m.eventRules &&
+    !m.coachingRules &&
+    !m.turfRules &&
+    !m.staysRules &&
+    !m.shopRules &&
+    !m.groceryRules &&
+    !m.gigsRules &&
+    !m.salonRules &&
+    !m.clinicRules &&
+    !m.hallsRules &&
+    !m.gymRules
+  )
+    return null;
   return (
     <>
       <Card as="section" padding="lg" className={styles.page}>
@@ -1247,6 +1347,7 @@ export function Rules({ m, onSaved }: { m: ModuleSettings; onSaved: (m: ModuleSe
         {m.turfRules && <TurfRulesForm m={m} rules={m.turfRules} onSaved={onSaved} />}
         {m.staysRules && <StaysRulesForm m={m} rules={m.staysRules} onSaved={onSaved} />}
         {m.shopRules && <ShopRulesForm m={m} rules={m.shopRules} onSaved={onSaved} />}
+        {m.groceryRules && <GroceryRulesForm m={m} rules={m.groceryRules} onSaved={onSaved} />}
         {m.gigsRules && <GigsRulesForm m={m} rules={m.gigsRules} onSaved={onSaved} />}
         {m.salonRules && <ApptRulesForm m={m} module="salon" rules={m.salonRules} onSaved={onSaved} />}
         {m.clinicRules && <ApptRulesForm m={m} module="clinic" rules={m.clinicRules} onSaved={onSaved} />}

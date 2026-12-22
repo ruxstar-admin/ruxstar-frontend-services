@@ -7,14 +7,15 @@ import { useOnSignedOut } from "@/components/social/session";
 import { useNearEnd, usePages } from "@/components/social/use-pages";
 import { StoreOrderRow } from "@/components/store/StoreOrderRow";
 import { ButtonLink, Icon, Segmented, Skeleton } from "@/components/ui";
-import { consoleOrders, type ConsoleOrder, type ConsoleOrderFilters } from "@/lib/api/store";
+import { STORE_API, type ConsoleOrder, type ConsoleOrderFilters } from "@/lib/api/store";
+import { STORE_KIND, type StoreModule } from "@/lib/store";
 import order from "@/components/shop/order.module.css";
 
 type View = "all" | "open" | "returns" | "rejected" | "cancelled";
 
-const VIEWS: { value: View; label: string }[] = [
+const viewsOf = (word: string): { value: View; label: string }[] => [
   { value: "all", label: "All" },
-  { value: "open", label: "Waiting for the shop" },
+  { value: "open", label: `Waiting for the ${word}` },
   { value: "returns", label: "Open returns" },
   { value: "rejected", label: "Returns turned down" },
   { value: "cancelled", label: "Cancelled" },
@@ -26,9 +27,9 @@ const filterOf = (view: View, shop?: string): ConsoleOrderFilters => ({
   ...(view === "returns" ? { returns: "open" } : view === "rejected" ? { returns: "rejected" } : {}),
 });
 
-function Results({ filter }: { filter: ConsoleOrderFilters }) {
+function Results({ filter, module }: { filter: ConsoleOrderFilters; module: StoreModule }) {
   const onSignedOut = useOnSignedOut();
-  const load = useCallback((cursor?: string) => consoleOrders(filter, cursor), [filter]);
+  const load = useCallback((cursor?: string) => STORE_API[module].consoleOrders(filter, cursor), [filter, module]);
   const { items, loading, loadingMore, hasMore, error, moreFailed, more, reload } = usePages<ConsoleOrder>(load);
   const sentinel = useNearEnd(more, hasMore && !error);
 
@@ -44,7 +45,15 @@ function Results({ filter }: { filter: ConsoleOrderFilters }) {
     <>
       <ul className={order.rows}>
         {items.map((o) => (
-          <StoreOrderRow key={o.id} href={`/admin/store-orders/${o.id}`} order={o} subtitle={`${o.business.name} · ${o.customer.name}`} amount={o.price.total} forShop />
+          <StoreOrderRow
+            key={o.id}
+            href={`${STORE_KIND[module].adminOrders}/${o.id}`}
+            order={o}
+            subtitle={`${o.business.name} · ${o.customer.name}`}
+            amount={o.price.total}
+            forShop
+            module={module}
+          />
         ))}
       </ul>
       {hasMore && <div ref={sentinel} aria-hidden />}
@@ -54,29 +63,31 @@ function Results({ filter }: { filter: ConsoleOrderFilters }) {
   );
 }
 
-/** Local shop orders, newest first: new ones waiting for a shop, returns that hold a shop's money, and returns a shop turned down. */
-export function StoreOrdersScreen({ shop, openReturns }: { shop?: string; openReturns?: boolean }) {
+/** Local shop or grocery orders, newest first: new ones waiting for a store, returns that hold a store's money, and returns a store turned down. */
+export function StoreOrdersScreen({ shop, openReturns, module = "shop" }: { shop?: string; openReturns?: boolean; module?: StoreModule }) {
   const [view, setView] = useState<View>(openReturns ? "returns" : "all");
   const filter = filterOf(view, shop);
+  const kind = STORE_KIND[module];
+  const grocery = module === "grocery";
 
   return (
     <Needs need="orders.view">
       <div className={styles.page}>
-        <h1 className={styles.title}>Shop orders</h1>
+        <h1 className={styles.title}>{grocery ? "Grocery orders" : "Shop orders"}</h1>
         {shop && (
           <div className={styles.actions}>
-            <ButtonLink href={`/admin/stores/${shop}`} variant="ghost" icon={<Icon name="arrow-left" size={18} />}>
-              Back to the shop
+            <ButtonLink href={`${kind.adminStores}/${shop}`} variant="ghost" icon={<Icon name="arrow-left" size={18} />}>
+              {`Back to the ${kind.word}`}
             </ButtonLink>
-            <ButtonLink href="/admin/store-orders" variant="ghost">
-              Every shop’s orders
+            <ButtonLink href={kind.adminOrders} variant="ghost">
+              {grocery ? "Every store’s orders" : "Every shop’s orders"}
             </ButtonLink>
           </div>
         )}
         <div className={styles.toolbar}>
-          <Segmented label="Show" options={VIEWS} value={view} onChange={setView} />
+          <Segmented label="Show" options={viewsOf(kind.word)} value={view} onChange={setView} />
         </div>
-        <Results key={`${view}:${shop ?? ""}`} filter={filter} />
+        <Results key={`${view}:${shop ?? ""}`} filter={filter} module={module} />
       </div>
     </Needs>
   );

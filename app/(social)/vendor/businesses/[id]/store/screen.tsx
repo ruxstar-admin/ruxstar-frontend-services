@@ -7,10 +7,28 @@ import { useOnSignedOut } from "@/components/social/session";
 import { Back, Failed, Loading, TextArea } from "@/components/vendor/parts";
 import { useLoad } from "@/components/vendor/use-load";
 import { formError } from "@/lib/api/account";
-import { storeRules, storeSetup, saveStoreSetup, type StoreSetupView } from "@/lib/api/store";
+import {
+  groceryRules,
+  grocerySetup,
+  saveGrocerySetup,
+  storeRules,
+  storeSetup,
+  saveStoreSetup,
+  type GrocerySetupView,
+  type StoreModule,
+  type StoreSetupInput,
+  type StoreSetupView,
+} from "@/lib/api/store";
 import { paiseOf, rupeeInput, rupeesText, vendorCatalog, type BusinessCatalog } from "@/lib/api/vendor";
+import { GroceryTimes, slotsOf, timesDraftOf, timesProblem, type TimesDraft } from "@/components/store/GroceryTimes";
 import { feeLine } from "@/lib/store";
 import styles from "@/components/vendor/vendor.module.css";
+
+type Setup = { module: "shop"; setup: StoreSetupView } | { module: "grocery"; setup: GrocerySetupView };
+interface Rules {
+  releaseHours: number;
+  maxSlots: number | null;
+}
 
 const NOTES_MAX = 1000;
 const MAX_RADIUS_KM = 50;
@@ -35,8 +53,13 @@ function KmStepper({ label, value, min, max, onChange, line }: { label: string; 
   );
 }
 
-function Form({ id, setup, catalog, releaseHours }: { id: string; setup: StoreSetupView; catalog: BusinessCatalog; releaseHours: number | null }) {
+function Form({ id, loaded, catalog, rules }: { id: string; loaded: Setup; catalog: BusinessCatalog; rules: Rules | null }) {
+  const { setup } = loaded;
+  const grocery = loaded.module === "grocery";
+  const word = grocery ? "store" : "shop";
+  const releaseHours = rules?.releaseHours ?? null;
   const router = useRouter();
+  const [times, setTimes] = useState<TimesDraft | null>(() => (loaded.module === "grocery" ? timesDraftOf(loaded.setup) : null));
   const onSignedOut = useOnSignedOut();
   const [delivery, setDelivery] = useState(setup.delivery);
   const [pickup, setPickup] = useState(setup.pickup);
@@ -62,18 +85,25 @@ function Form({ id, setup, catalog, releaseHours }: { id: string; setup: StoreSe
     if (base > feeMax.base || perKm > feeMax.perKm) {
       return setProblem(`Ruxstar allows a delivery charge of up to ₹${rupeesText(feeMax.base)}, plus ₹${rupeesText(feeMax.perKm)} a km.`);
     }
+    const timing = times && timesProblem(times, delivery, rules?.maxSlots ?? null);
+    if (timing) return setProblem(timing);
     setProblem(null);
     setSaving(true);
+    const body: StoreSetupInput = {
+      delivery,
+      pickup,
+      radiusKm: anywhere ? null : radius,
+      deliveryFee: { base, includedKm: perKm ? feeKm : 0, perKm },
+      minOrder: paiseOf(minOrder) ?? 0,
+      returns,
+      notes: notes.trim() || null,
+    };
     try {
-      await saveStoreSetup(id, {
-        delivery,
-        pickup,
-        radiusKm: anywhere ? null : radius,
-        deliveryFee: { base, includedKm: perKm ? feeKm : 0, perKm },
-        minOrder: paiseOf(minOrder) ?? 0,
-        returns,
-        notes: notes.trim() || null,
-      });
+      if (times) {
+        await saveGrocerySetup(id, { ...body, slots: slotsOf(times), cutoffMinutes: times.cutoffMinutes, asap: times.asap, hours: times.hours });
+      } else {
+        await saveStoreSetup(id, body);
+      }
       router.push(`/vendor/businesses/${id}`);
     } catch (err) {
       setSaving(false);
@@ -95,8 +125,8 @@ function Form({ id, setup, catalog, releaseHours }: { id: string; setup: StoreSe
         <Switch checked={delivery} onChange={setDelivery} description="Your team or a Ruxstar delivery partner takes it to them. You choose for each order.">
           Delivery
         </Switch>
-        <Switch checked={pickup} onChange={setPickup} description="Customers collect it from your shop. Free for them.">
-          Pickup from the shop
+        <Switch checked={pickup} onChange={setPickup} description={`Customers collect it from your ${word}. Free for them.`}>
+          {`Pickup from the ${word}`}
         </Switch>
       </div>
 
@@ -134,7 +164,7 @@ function Form({ id, setup, catalog, releaseHours }: { id: string; setup: StoreSe
             onChange={(e) => setFeePerKm(rupeeInput(e.target.value))}
             inputMode="decimal"
             placeholder="0"
-            hint={`Up to ₹${rupeesText(feeMax.perKm)} a km, by road from your shop.`}
+            hint={`Up to ₹${rupeesText(feeMax.perKm)} a km, by road from your ${word}.`}
           />
           {perKm > 0 && (
             <KmStepper
@@ -147,6 +177,8 @@ function Form({ id, setup, catalog, releaseHours }: { id: string; setup: StoreSe
             />
           )}
           <p className={styles.faint}>{`Customers see: ${feeLine({ base, includedKm: perKm ? feeKm : 0, perKm })}`}</p>
+
+          {times && <GroceryTimes draft={times} onChange={setTimes} maxSlots={rules?.maxSlots ?? null} />}
         </>
       )}
 
@@ -168,8 +200,8 @@ function Form({ id, setup, catalog, releaseHours }: { id: string; setup: StoreSe
           onChange={setReturns}
           description={
             returns
-              ? `Customers can ask to return within ${setup.returnDays} day${setup.returnDays === 1 ? "" : "s"} of delivery. You pay the trip back if you sent the wrong item or it was damaged; otherwise the customer does.`
-              : "Your shop shows “No returns”."
+              ? `Customers can ask to return ${grocery ? "anything but fresh food " : ""}within ${setup.returnDays} day${setup.returnDays === 1 ? "" : "s"} of delivery. You pay the trip back if you sent the wrong item or it was damaged; otherwise the customer does.`
+              : `Your ${word} shows “No returns”.${grocery ? " Fresh food is never returnable." : ""}`
           }
         >
           Take returns
@@ -179,7 +211,13 @@ function Form({ id, setup, catalog, releaseHours }: { id: string; setup: StoreSe
         <p className={styles.faint}>{`You’re paid for an order once its return window is over, and at least ${releaseHours} hours after delivery.`}</p>
       )}
 
-      <TextArea label="Notes for customers (optional)" value={notes} onChange={setNotes} placeholder="Shop timings, sizes that run small, how you pack…" max={NOTES_MAX} />
+      <TextArea
+        label="Notes for customers (optional)"
+        value={notes}
+        onChange={setNotes}
+        placeholder={grocery ? "Store timings, brands you stock, how you pack fresh food…" : "Shop timings, sizes that run small, how you pack…"}
+        max={NOTES_MAX}
+      />
 
       {problem && (
         <p className={styles.error} role="alert">
@@ -200,11 +238,23 @@ function Form({ id, setup, catalog, releaseHours }: { id: string; setup: StoreSe
   );
 }
 
-/** A local shop's setup: delivery or pickup, how far and for how much, the smallest order, and whether it takes returns. */
-export function StoreSetupScreen({ id }: { id: string }) {
-  const setup = useLoad(() => storeSetup(id), id);
+const loadSetup = async (module: StoreModule, id: string): Promise<Setup> =>
+  module === "grocery" ? { module, setup: await grocerySetup(id) } : { module, setup: await storeSetup(id) };
+
+const loadRules = async (module: StoreModule): Promise<Rules> => {
+  if (module === "shop") return { releaseHours: (await storeRules()).releaseHours, maxSlots: null };
+  const r = await groceryRules();
+  return { releaseHours: r.releaseHours, maxSlots: r.maxSlots };
+};
+
+/**
+ * A local shop's or grocery store's setup: delivery or pickup, how far and for how much, the smallest order, and whether
+ * it takes returns. A grocery store also sets when it delivers: as soon as possible and its week of delivery windows.
+ */
+export function StoreSetupScreen({ id, module = "shop" }: { id: string; module?: StoreModule }) {
+  const setup = useLoad(() => loadSetup(module, id), `${module}:${id}`);
   const catalog = useLoad(() => vendorCatalog());
-  const rules = useLoad(() => storeRules());
+  const rules = useLoad(() => loadRules(module), module);
   const error = setup.error ?? catalog.error;
   if (error && !(setup.data && catalog.data)) {
     return (
@@ -221,8 +271,8 @@ export function StoreSetupScreen({ id }: { id: string }) {
   return (
     <div className={styles.page}>
       <Back href={`/vendor/businesses/${id}`}>Business</Back>
-      <h1 className={styles.title}>Delivery & returns</h1>
-      <Form id={id} setup={setup.data} catalog={catalog.data} releaseHours={rules.data?.releaseHours ?? null} />
+      <h1 className={styles.title}>{module === "grocery" ? "Delivery times & returns" : "Delivery & returns"}</h1>
+      <Form id={id} loaded={setup.data} catalog={catalog.data} rules={rules.data ?? null} />
     </div>
   );
 }

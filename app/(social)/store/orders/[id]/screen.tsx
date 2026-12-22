@@ -14,27 +14,34 @@ import { StoreDelivery } from "@/components/store/StoreDelivery";
 import { formError } from "@/lib/api/account";
 import { ApiError } from "@/lib/api/client";
 import { money } from "@/lib/api/shops";
-import { cancelDeskOrder, decideDeskReturn, deskOrder, moveDeskOrder, receivedDeskReturn, type DeskOrder, type MoveTo } from "@/lib/api/store";
-import { cancelledLine, DESK_STATUS, isMove, itemsText, momentText, moveAction, orderTimeline, PAYOUT_LABEL } from "@/lib/store";
+import { markUnavailable, STORE_API, type DeskOrder, type MoveTo } from "@/lib/api/store";
+import { cancelledLine, DESK_STATUS, isMove, itemsText, momentText, moveAction, orderTimeline, PAYOUT_LABEL, plural, slotText, STORE_KIND, type StoreModule } from "@/lib/store";
 import order from "@/components/shop/order.module.css";
 
 /** While a rider has it, the trip's status changes without anyone here doing anything. */
 const POLL_MS = 15_000;
 
-type Busy = MoveTo | "cancel" | "approve" | "reject" | "received" | null;
-type Open = "cancel" | "reject" | null;
+type Busy = MoveTo | "cancel" | "approve" | "reject" | "received" | "unavailable" | null;
+type Open = "cancel" | "reject" | "unavailable" | null;
 
-function OrderView({ o, onChanged }: { o: DeskOrder; onChanged: (next: DeskOrder) => void }) {
-  const { store, can } = useStoreDesk(o.business.id);
+function OrderView({ o, module, onChanged }: { o: DeskOrder; module: StoreModule; onChanged: (next: DeskOrder) => void }) {
+  const { store, can } = useStoreDesk(o.business.id, module);
   const [open, setOpen] = useState<Open>(null);
   const [busy, setBusy] = useState<Busy>(null);
   const [failure, setFailure] = useState<string | null>(null);
   const [text, setText] = useState("");
+  const [picked, setPicked] = useState<string[]>([]);
   const key = useActionKey();
+  const api = STORE_API[module];
+  const kind = STORE_KIND[module];
   const status = DESK_STATUS[o.status];
   const cancelled = o.status === "cancelled";
   const moves = o.next.filter(isMove);
   const ret = o.return;
+  const left = o.lines.filter((l) => !l.unavailable);
+  const canMark = !!o.canMarkUnavailable && can("store.move");
+  const marking = open === "unavailable";
+  const everything = marking && picked.length > 0 && picked.length === left.length;
 
   const run = async (what: Exclude<Busy, null>, sig: string, act: (k: string) => Promise<DeskOrder>) => {
     setBusy(what);
@@ -44,6 +51,7 @@ function OrderView({ o, onChanged }: { o: DeskOrder; onChanged: (next: DeskOrder
       key.settle();
       setOpen(null);
       setText("");
+      setPicked([]);
     } catch (err) {
       key.settle(err);
       setFailure(formError(err).message);
@@ -51,20 +59,26 @@ function OrderView({ o, onChanged }: { o: DeskOrder; onChanged: (next: DeskOrder
       setBusy(null);
     }
   };
-  const move = (to: MoveTo) => run(to, `move:${o.id}:${to}`, (k) => moveDeskOrder(o.id, to, k));
-  const cancel = () => run("cancel", `cancel:${o.id}:${text.trim()}`, (k) => cancelDeskOrder(o.id, text.trim(), k));
-  const approve = () => run("approve", `approve:${o.id}`, (k) => decideDeskReturn(o.id, { decision: "approve" }, k));
-  const reject = () => run("reject", `reject:${o.id}:${text.trim()}`, (k) => decideDeskReturn(o.id, { decision: "reject", note: text.trim() }, k));
-  const received = () => run("received", `received:${o.id}`, (k) => receivedDeskReturn(o.id, undefined, k));
+  const move = (to: MoveTo) => run(to, `move:${o.id}:${to}`, (k) => api.moveDeskOrder(o.id, to, k));
+  const cancel = () => run("cancel", `cancel:${o.id}:${text.trim()}`, (k) => api.cancelDeskOrder(o.id, text.trim(), k));
+  const approve = () => run("approve", `approve:${o.id}`, (k) => api.decideDeskReturn(o.id, { decision: "approve" }, k));
+  const reject = () => run("reject", `reject:${o.id}:${text.trim()}`, (k) => api.decideDeskReturn(o.id, { decision: "reject", note: text.trim() }, k));
+  const received = () => run("received", `received:${o.id}`, (k) => api.receivedDeskReturn(o.id, undefined, k));
+  const unavailable = () => {
+    const lineIds = [...picked].sort();
+    const note = text.trim();
+    return run("unavailable", `unavailable:${o.id}:${lineIds.join(",")}:${note}`, (k) => markUnavailable(o.id, { lineIds, ...(note ? { note } : {}) }, k));
+  };
   const toggle = (next: Open) => {
     setOpen((v) => (v === next ? null : next));
     setText("");
+    setPicked([]);
     setFailure(null);
   };
 
   return (
     <div className={order.page}>
-      <Back href={`/store/${o.business.id}`}>Orders</Back>
+      <Back href={kind.deskStore(o.business.id)}>Orders</Back>
       <div className={order.titleRow}>
         <div>
           <h1 className={order.title}>{`#${o.orderNo} · ${o.customer.name}`}</h1>
@@ -88,12 +102,12 @@ function OrderView({ o, onChanged }: { o: DeskOrder; onChanged: (next: DeskOrder
       )}
       {cancelled && (
         <div className={order.news}>
-          <strong>{cancelledLine(o, true)}</strong>
+          <strong>{cancelledLine(o, true, kind.word)}</strong>
           {o.cancellation?.reason && <p className={order.small}>{o.cancellation.reason}</p>}
         </div>
       )}
 
-      {!cancelled && o.status !== "awaiting_payment" && <Timeline steps={orderTimeline(o, true)} />}
+      {!cancelled && o.status !== "awaiting_payment" && <Timeline steps={orderTimeline(o, true, undefined, kind.word)} />}
 
       {failure && (
         <p className={order.error} role="alert">
@@ -112,15 +126,22 @@ function OrderView({ o, onChanged }: { o: DeskOrder; onChanged: (next: DeskOrder
       )}
       {o.status === "paid" && o.acceptBy && <p className={order.small}>{`Accept by ${momentText(o.acceptBy)}, or the customer is refunded.`}</p>}
 
-      <StoreDelivery order={o} canManage={can("store.move")} onChanged={onChanged} />
+      {o.slot && !cancelled && (
+        <div className={order.panel}>
+          <span className={order.overline}>Deliver</span>
+          <p className={order.small}>{slotText(o.slot)}</p>
+        </div>
+      )}
 
-      {ret && <ReturnCard ret={ret} lines={o.lines} forShop />}
+      <StoreDelivery order={o} canManage={can("store.move")} onChanged={onChanged} module={module} />
+
+      {ret && <ReturnCard ret={ret} lines={o.lines} forShop word={kind.word} />}
       {ret?.status === "requested" && can("store.returns") && (
         <div className={order.panel}>
           <strong>Take it back?</strong>
           <p className={order.small}>
             {ret.tripPaidBy === "shop"
-              ? "The customer says it was wrong or damaged, so your shop pays for the trip back."
+              ? `The customer says it was wrong or damaged, so your ${kind.word} pays for the trip back.`
               : "The customer pays for the trip back; it comes off their refund."}
           </p>
           {open === "reject" ? (
@@ -150,7 +171,7 @@ function OrderView({ o, onChanged }: { o: DeskOrder; onChanged: (next: DeskOrder
       {ret?.status === "approved" && !ret.receivedAt && can("store.returns") && (
         <div className={order.panel}>
           <strong>Got it back?</strong>
-          <p className={order.small}>{`Once it’s back at the shop, ${money(ret.amount)} is refunded to the customer.`}</p>
+          <p className={order.small}>{`Once it’s back at the ${kind.word}, ${money(ret.amount)} is refunded to the customer.`}</p>
           <div className={order.actions}>
             <Button loading={busy === "received"} onClick={() => void received()}>
               Mark received and refund
@@ -174,12 +195,49 @@ function OrderView({ o, onChanged }: { o: DeskOrder; onChanged: (next: DeskOrder
       )}
 
       <section className={order.section}>
-        <h2 className={order.overline}>Items</h2>
-        <OrderLines lines={o.lines} showSku />
+        {canMark && !marking ? (
+          <div className={order.titleRow}>
+            <h2 className={order.overline}>Items</h2>
+            <Button variant="ghost" disabled={!!busy} onClick={() => toggle("unavailable")}>
+              Mark items you don’t have
+            </Button>
+          </div>
+        ) : (
+          <h2 className={order.overline}>Items</h2>
+        )}
+        <OrderLines
+          lines={o.lines}
+          showSku
+          pick={
+            marking
+              ? { picked, disabled: busy === "unavailable", onPick: (lineId) => setPicked((now) => (now.includes(lineId) ? now.filter((x) => x !== lineId) : [...now, lineId])) }
+              : undefined
+          }
+        />
+        {marking && (
+          <div className={order.news}>
+            <strong>{picked.length ? `Mark ${plural(picked.length, "item")} unavailable?` : "Tick the items you don’t have"}</strong>
+            <p className={order.small}>
+              {everything
+                ? "That’s everything left, so the order is cancelled and the customer gets all of it back."
+                : "The customer is refunded for them, less any coupon discount on them, and they’re marked sold out. Delivery and fees stay."}
+            </p>
+            <TextArea label="Note for the customer (optional)" value={text} onChange={setText} max={300} placeholder="For example: the mangoes weren’t ripe today" />
+            <div className={order.actions}>
+              <Button variant="danger" loading={busy === "unavailable"} disabled={!picked.length} onClick={() => void unavailable()}>
+                {everything ? "Cancel and refund everything" : "Refund and mark sold out"}
+              </Button>
+              <Button variant="ghost" disabled={busy === "unavailable"} onClick={() => toggle(null)}>
+                Not now
+              </Button>
+            </div>
+          </div>
+        )}
       </section>
 
       <OrderPrice
         o={o}
+        module={module}
         after={
           <>
             <dl className={order.prices}>
@@ -224,9 +282,12 @@ function OrderView({ o, onChanged }: { o: DeskOrder; onChanged: (next: DeskOrder
   );
 }
 
-/** One order at a local shop for its owner and team: accept, pack, send or hand over, returns and cancelling. */
-export function DeskOrderScreen({ id }: { id: string }) {
-  const { data, error, reload, setData } = useLoad(() => deskOrder(id), id);
+/**
+ * One order at a local shop or grocery store for its owner and team: accept, pack, send or hand over, returns and
+ * cancelling. A grocery store can also mark items it doesn't have before packing, which refunds them.
+ */
+export function DeskOrderScreen({ id, module = "shop" }: { id: string; module?: StoreModule }) {
+  const { data, error, reload, setData } = useLoad(() => STORE_API[module].deskOrder(id), `${module}:${id}`);
   const riding = !!data?.delivery && (data.delivery.status === "offered" || data.delivery.status === "accepted" || data.delivery.status === "picked_up");
 
   useEffect(() => {
@@ -235,14 +296,14 @@ export function DeskOrderScreen({ id }: { id: string }) {
     return () => clearInterval(timer);
   }, [riding, reload]);
 
-  if (data) return <OrderView o={data} onChanged={setData} />;
+  if (data) return <OrderView o={data} module={module} onChanged={setData} />;
   if (error) {
     if (error instanceof ApiError && (error.status === 404 || error.status === 403)) {
       return (
         <Empty title="Order not found">
-          <p>{error.status === 403 ? error.message : "It may be at a shop you don’t run."}</p>
-          <ButtonLink href="/store" variant="secondary">
-            Shops
+          <p>{error.status === 403 ? error.message : `It may be at a ${STORE_KIND[module].word} you don’t run.`}</p>
+          <ButtonLink href={STORE_KIND[module].desk} variant="secondary">
+            {module === "grocery" ? "Stores" : "Shops"}
           </ButtonLink>
         </Empty>
       );

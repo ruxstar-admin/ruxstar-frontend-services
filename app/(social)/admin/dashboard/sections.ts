@@ -10,7 +10,7 @@ export type SupportSummary = Awaited<ReturnType<typeof supportSummary>>;
 export type DashboardArea = "waiting" | "help" | "people" | "money" | "businesses";
 
 /** Modules under Businesses, in the order the owner reads them. Delivery has its own tile. */
-export const BUSINESS_MODULES: readonly StatsModule[] = ["events", "pod", "coaching", "turf", "stays", "shop", "salon", "clinic", "halls", "gym"];
+export const BUSINESS_MODULES: readonly StatsModule[] = ["events", "pod", "coaching", "turf", "stays", "shop", "grocery", "salon", "clinic", "halls", "gym"];
 
 export const AREA: Record<DashboardArea, { label: string; icon: IconName; tint: Tint }> = {
   waiting: { label: "Waiting for Ruxstar", icon: "alert", tint: "amber" },

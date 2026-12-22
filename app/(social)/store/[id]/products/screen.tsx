@@ -8,9 +8,10 @@ import { useNearEnd, usePages } from "@/components/social/use-pages";
 import { Back } from "@/components/vendor/parts";
 import { deskBack, useStoreDesk } from "@/components/store/desk";
 import { PriceTag } from "@/components/store/cards";
+import { aisleLabel, useGroceryCategories } from "@/components/store/grocery";
 import { formError } from "@/lib/api/account";
-import { deskProducts, setDeskStock, type VendorProduct, type VendorProductFilters } from "@/lib/api/store";
-import { LOW_STOCK, plural } from "@/lib/store";
+import { STORE_API, type GroceryCategory, type Variant, type VendorProduct, type VendorProductFilters } from "@/lib/api/store";
+import { LOW_STOCK, PERISHABLE_LABEL, plural, STORE_KIND, type StoreModule } from "@/lib/store";
 import social from "@/components/social/social.module.css";
 import order from "@/components/shop/order.module.css";
 import styles from "@/components/store/store.module.css";
@@ -30,9 +31,11 @@ const VIEWS = [
 const STATUS_TAG = { live: null, hidden: { label: "Off sale", tone: "neutral" }, removed: { label: "Taken down", tone: "danger" } } as const;
 
 const totalStock = (p: VendorProduct) => p.variants.reduce((s, v) => s + v.stock, 0);
+/** A grocery pack's size, or a shop variant's options. */
+const variantLabel = (v: Variant) => v.pack?.label ?? (v.values.join(" · ") || "Stock");
 
 /** Each variant's stock as a number box; Save sets them all at once. Prices and options stay as they are. */
-function StockEditor({ product, onSaved, onClose }: { product: VendorProduct; onSaved: (p: VendorProduct) => void; onClose: () => void }) {
+function StockEditor({ product, module, onSaved, onClose }: { product: VendorProduct; module: StoreModule; onSaved: (p: VendorProduct) => void; onClose: () => void }) {
   const [counts, setCounts] = useState(() => new Map(product.variants.map((v) => [v.id, String(v.stock)])));
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -43,7 +46,7 @@ function StockEditor({ product, onSaved, onClose }: { product: VendorProduct; on
     setSaving(true);
     setError(null);
     try {
-      onSaved(await setDeskStock(product.id, changed.map((v) => ({ variantId: v.id, stock: Number(counts.get(v.id)) }))));
+      onSaved(await STORE_API[module].setDeskStock(product.id, changed.map((v) => ({ variantId: v.id, stock: Number(counts.get(v.id)) }))));
       onClose();
     } catch (err) {
       setError(formError(err).message);
@@ -56,7 +59,7 @@ function StockEditor({ product, onSaved, onClose }: { product: VendorProduct; on
     <div className={order.panel}>
       <ul className={styles.stockList}>
         {product.variants.map((v) => {
-          const label = v.values.join(" · ") || "Stock";
+          const label = variantLabel(v);
           return (
             <li key={v.id} className={styles.stockRow}>
               <label htmlFor={`stock-${v.id}`} className={styles.lineText}>
@@ -92,22 +95,48 @@ function StockEditor({ product, onSaved, onClose }: { product: VendorProduct; on
   );
 }
 
-function ProductRow({ shopId, product, canEdit, canStock, onChanged }: { shopId: string; product: VendorProduct; canEdit: boolean; canStock: boolean; onChanged: (p: VendorProduct) => void }) {
+function ProductRow({
+  shopId,
+  product,
+  module,
+  aisles,
+  canEdit,
+  canStock,
+  onChanged,
+}: {
+  shopId: string;
+  product: VendorProduct;
+  module: StoreModule;
+  aisles: GroceryCategory[] | null;
+  canEdit: boolean;
+  canStock: boolean;
+  onChanged: (p: VendorProduct) => void;
+}) {
   const [stocking, setStocking] = useState(false);
   const tag = STATUS_TAG[product.status];
   const stock = totalStock(product);
   const low = product.variants.filter((v) => v.stock <= LOW_STOCK).length;
+  const many = product.variants.length > 1;
+  const aisle = aisleLabel(aisles, product.grocery?.category);
   const inner = (
     <>
       <span className={styles.thumb}>{product.photo ? <img src={product.photo.url} width={56} height={56} alt="" loading="lazy" decoding="async" /> : <Icon name="bag" size={22} />}</span>
       <span className={styles.lineText}>
         <span className={styles.lineTitle}>{product.title}</span>
-        <PriceTag price={product.priceFrom} mrp={product.mrpFrom} from={product.variants.length > 1} />
+        <PriceTag price={product.priceFrom} mrp={product.mrpFrom} from={many} />
         <span className={low ? styles.low : order.faint}>
-          {`${plural(stock, "in stock", "in stock")}${product.variants.length > 1 ? ` · ${plural(product.variants.length, "variant")}` : ""}${low ? ` · ${plural(low, "running low", "running low")}` : ""}`}
+          {[
+            plural(stock, "in stock", "in stock"),
+            many ? plural(product.variants.length, product.grocery ? "pack" : "variant") : (product.variants[0]?.pack?.label ?? null),
+            low ? plural(low, "running low", "running low") : null,
+            aisle,
+          ]
+            .filter(Boolean)
+            .join(" · ")}
         </span>
       </span>
       <span className={styles.lineEnd}>
+        {product.grocery?.perishable && <span className={styles.freshTag}>{PERISHABLE_LABEL}</span>}
         {tag && <Tag tone={tag.tone}>{tag.label}</Tag>}
         {canEdit && <Icon name="chevron-right" size={18} />}
       </span>
@@ -116,15 +145,16 @@ function ProductRow({ shopId, product, canEdit, canStock, onChanged }: { shopId:
   return (
     <li className={styles.picker}>
       {canEdit ? (
-        <Link href={`/store/${shopId}/products/${product.id}`} className={styles.productRow}>
+        <Link href={`${STORE_KIND[module].deskProducts(shopId)}/${product.id}`} className={styles.productRow}>
           {inner}
         </Link>
       ) : (
         <div className={styles.productRow}>{inner}</div>
       )}
-      {canStock && product.status !== "removed" &&
+      {canStock &&
+        product.status !== "removed" &&
         (stocking ? (
-          <StockEditor product={product} onSaved={onChanged} onClose={() => setStocking(false)} />
+          <StockEditor product={product} module={module} onSaved={onChanged} onClose={() => setStocking(false)} />
         ) : (
           <div>
             <Button variant="ghost" icon={<Icon name="edit" size={16} />} onClick={() => setStocking(true)}>
@@ -136,9 +166,10 @@ function ProductRow({ shopId, product, canEdit, canStock, onChanged }: { shopId:
   );
 }
 
-function Products({ shopId, filters, canEdit, canStock }: { shopId: string; filters: VendorProductFilters; canEdit: boolean; canStock: boolean }) {
-  const { items, setItems, loading, loadingMore, hasMore, error, more, reload } = usePages((cursor) => deskProducts(shopId, filters, cursor));
+function Products({ shopId, filters, module, canEdit, canStock }: { shopId: string; filters: VendorProductFilters; module: StoreModule; canEdit: boolean; canStock: boolean }) {
+  const { items, setItems, loading, loadingMore, hasMore, error, more, reload } = usePages((cursor) => STORE_API[module].deskProducts(shopId, filters, cursor));
   const sentinel = useNearEnd(more, hasMore && !error);
+  const aisles = useGroceryCategories(module === "grocery");
   if (loading) {
     return (
       <div className={order.rows} aria-busy>
@@ -160,7 +191,7 @@ function Products({ shopId, filters, canEdit, canStock }: { shopId: string; filt
   if (items.length === 0) {
     return (
       <Empty title={filters.q || filters.status || filters.lowStock !== undefined ? "Nothing matches" : "No products yet"}>
-        <p>{filters.q || filters.status || filters.lowStock !== undefined ? "Try another name or view." : "Products the shop sells show up here."}</p>
+        <p>{filters.q || filters.status || filters.lowStock !== undefined ? "Try another name or view." : `Products the ${STORE_KIND[module].word} sells show up here.`}</p>
       </Empty>
     );
   }
@@ -168,7 +199,16 @@ function Products({ shopId, filters, canEdit, canStock }: { shopId: string; filt
     <>
       <ul className={styles.lines}>
         {items.map((p) => (
-          <ProductRow key={p.id} shopId={shopId} product={p} canEdit={canEdit} canStock={canStock} onChanged={(next) => setItems((now) => now.map((x) => (x.id === next.id ? next : x)))} />
+          <ProductRow
+            key={p.id}
+            shopId={shopId}
+            product={p}
+            module={module}
+            aisles={aisles}
+            canEdit={canEdit}
+            canStock={canStock}
+            onChanged={(next) => setItems((now) => now.map((x) => (x.id === next.id ? next : x)))}
+          />
         ))}
       </ul>
       {hasMore && <div ref={sentinel} className={social.sentinel} aria-hidden />}
@@ -177,13 +217,14 @@ function Products({ shopId, filters, canEdit, canStock }: { shopId: string; filt
   );
 }
 
-/** A local shop's products for the owner and team: search, what's off sale or low, a quick stock edit, and the full form. */
-export function DeskProductsScreen({ id }: { id: string }) {
-  const { stores, store, can } = useStoreDesk(id);
+/** A local shop's or grocery store's products for the owner and team: search, what's off sale or low, a quick stock edit, and the full form. */
+export function DeskProductsScreen({ id, module = "shop" }: { id: string; module?: StoreModule }) {
+  const { stores, store, can } = useStoreDesk(id, module);
   const [view, setView] = useState<View>("all");
   const [text, setText] = useState("");
   const [q, setQ] = useState("");
-  const back = store?.owner ? deskBack(store, id) : { href: `/store/${id}`, label: "Orders" };
+  const kind = STORE_KIND[module];
+  const back = store?.owner ? deskBack(store, id, module) : { href: kind.deskStore(id), label: "Orders" };
 
   useEffect(() => {
     const t = setTimeout(() => setQ(text.trim()), DEBOUNCE_MS);
@@ -193,8 +234,8 @@ export function DeskProductsScreen({ id }: { id: string }) {
   if (stores.data && (!store || !can("store.stock"))) {
     return (
       <Empty title="Not open to you">
-        <p>{store ? "The owner hasn’t let you change stock here." : "This shop isn’t one you own or work at."}</p>
-        <ButtonLink href={store ? `/store/${id}` : "/store"} variant="secondary">
+        <p>{store ? "The owner hasn’t let you change stock here." : `This ${kind.word} isn’t one you own or work at.`}</p>
+        <ButtonLink href={store ? kind.deskStore(id) : kind.desk} variant="secondary">
           Back
         </ButtonLink>
       </Empty>
@@ -212,7 +253,7 @@ export function DeskProductsScreen({ id }: { id: string }) {
       <div className={order.titleRow}>
         <h1 className={order.title}>Products & stock</h1>
         {store?.owner && (
-          <ButtonLink href={`/store/${id}/products/new`} icon={<Icon name="plus" size={16} />}>
+          <ButtonLink href={`${kind.deskProducts(id)}/new`} icon={<Icon name="plus" size={16} />}>
             Add product
           </ButtonLink>
         )}
@@ -222,7 +263,7 @@ export function DeskProductsScreen({ id }: { id: string }) {
         <input className={social.searchInput} type="search" value={text} onChange={(e) => setText(e.target.value)} placeholder="Product name" aria-label="Search products" maxLength={60} />
       </label>
       <Segmented label="Which products" options={VIEWS} value={view} onChange={setView} />
-      {store && <Products key={`${view}|${q}`} shopId={id} filters={filters} canEdit={can("store.products")} canStock={can("store.stock")} />}
+      {store && <Products key={`${view}|${q}`} shopId={id} filters={filters} module={module} canEdit={can("store.products")} canStock={can("store.stock")} />}
     </div>
   );
 }
