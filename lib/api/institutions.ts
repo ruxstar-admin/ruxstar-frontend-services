@@ -5,6 +5,7 @@ import type {
   BankFull,
   BankInput,
   ConsoleInstitution,
+  ConsoleInstitutionFilters,
   ConsoleInstitutionRow,
   ConsoleRep,
   Earnings,
@@ -14,12 +15,13 @@ import type {
   InstitutionInput,
   InstitutionPatch,
   InstitutionPayout,
-  InstitutionStatus,
   JoinInput,
   MarkPaidInput,
   MyInstitutions,
+  MyRep,
   Rep,
   RepInput,
+  RepPayout,
   RepProofInput,
   RepStatus,
   SharePatch,
@@ -122,6 +124,9 @@ export const institutionReps = async (id: string) => (await list<Rep>(`${at(id)}
 /** Ruxstar checks them before they can act. */
 export const addRep = (id: string, body: RepInput, key: string) => one<Rep>("POST", `${at(id)}/representatives`, { body, key });
 
+/** Whatever Ruxstar decided, with why it turned you down or took your access away. NOT_FOUND if you aren't one. */
+export const myRep = (id: string) => one<MyRep>("GET", `${at(id)}/representatives/me`);
+
 /** Your own proof while Ruxstar hasn't verified you; after a rejection it asks Ruxstar again. */
 export const sendMyProof = (id: string, body: RepProofInput, key: string) => one<Rep>("PUT", `${at(id)}/representatives/me`, { body, key });
 
@@ -146,10 +151,13 @@ export const institutionStatements = async (id: string) => (await list<Statement
 
 export const institutionStatement = (id: string, month: string) => one<Statement>("GET", `${at(id)}/statements/${enc(month)}`);
 
+/** What Ruxstar has paid into the institution's bank account, newest first. */
+export const repPayouts = (id: string, cursor?: string) => list<RepPayout>(`${at(id)}/payouts`, { cursor });
+
 // The console.
 
 /** The verification queue when `status` is left out. */
-export const consoleInstitutions = (status: InstitutionStatus, cursor?: string) => list<ConsoleInstitutionRow>("/v1/ruxstar/institutions", { status, cursor });
+export const consoleInstitutions = (filters: ConsoleInstitutionFilters, cursor?: string) => list<ConsoleInstitutionRow>("/v1/ruxstar/institutions", { ...filters, cursor });
 
 export const consoleInstitution = (id: string) => one<ConsoleInstitution>("GET", consoleAt(id));
 

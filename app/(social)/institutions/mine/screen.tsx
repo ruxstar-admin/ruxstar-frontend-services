@@ -11,7 +11,7 @@ import { cardLine, manageHref, REP_LABEL, studentDetails } from "@/lib/instituti
 import { ago } from "@/lib/time";
 import social from "@/components/social/social.module.css";
 
-/** Your institution as a student, the ones you asked to join, and the ones you represent or asked to. */
+/** Your institution as a student, the ones you asked to join or were turned down by, and the ones you represent or asked to. */
 export function MyInstitutionsScreen() {
   const { data, error, reload } = useLoad(myInstitutions);
 
@@ -37,7 +37,7 @@ export function MyInstitutionsScreen() {
           <Skeleton height={68} radius={14} />
           <Skeleton height={68} radius={14} />
         </div>
-      ) : !data.student && !data.requests.length && !data.representing.length ? (
+      ) : !data.student && !data.requests.length && !data.turnedDown.length && !data.representing.length ? (
         <Empty title="No institutions yet">
           <p>Find your college, school or coaching institute and ask to join it. Its representatives approve students.</p>
         </Empty>
@@ -66,6 +66,23 @@ export function MyInstitutionsScreen() {
                   <InstitutionRow key={r.id} institution={r.institution} sub={`${cardLine(r.institution)} · asked ${ago(r.requestedAt)}`} tag={<Tag tone="warning">Asked</Tag>} />
                 ))}
               </ul>
+            </section>
+          )}
+
+          {data.turnedDown.length > 0 && (
+            <section className={social.section}>
+              <h2 className={social.subtitle}>Turned down</h2>
+              <ul className={social.rows}>
+                {data.turnedDown.map((r) => (
+                  <InstitutionRow
+                    key={r.id}
+                    institution={r.institution}
+                    sub={r.reason ? `${ago(r.decidedAt)}: ${r.reason}` : `${cardLine(r.institution)} · ${ago(r.decidedAt)}`}
+                    tag={<Tag tone="danger">Turned down</Tag>}
+                  />
+                ))}
+              </ul>
+              <p className={social.subtitle}>You can ask again from the institution&apos;s page.</p>
             </section>
           )}
 

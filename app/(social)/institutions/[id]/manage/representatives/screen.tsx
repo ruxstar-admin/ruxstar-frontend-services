@@ -21,7 +21,7 @@ const WORDS = {
   find: "Who to add",
   picked: "Adding",
   note: "They get a notification, and Ruxstar checks them before they can manage anything.",
-  taken: "Already added",
+  taken: "Already one",
 };
 
 function AddRep({ institution, reps, onAdded, onCancel }: { institution: Institution; reps: Rep[]; onAdded: (rep: Rep) => void; onCancel: () => void }) {
@@ -34,7 +34,10 @@ function AddRep({ institution, reps, onAdded, onCancel }: { institution: Institu
   const [failure, setFailure] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   const key = useRef(newIdempotencyKey());
-  const taken = useMemo(() => new Set([...reps.map((r) => r.user.id), ...(me ? [me.id] : [])]), [reps, me]);
+  const taken = useMemo(
+    () => new Set([...reps.filter((r) => r.status === "pending" || r.status === "verified").map((r) => r.user.id), ...(me ? [me.id] : [])]),
+    [reps, me],
+  );
 
   const save = async () => {
     const found = checkProof(proof);
@@ -125,7 +128,7 @@ function Reps({ institution }: { institution: Institution }) {
           reps={data}
           onCancel={() => setAdding(false)}
           onAdded={(rep) => {
-            setData((list) => [...(list ?? []), rep]);
+            setData((list) => (list?.some((r) => r.id === rep.id) ? list.map((r) => (r.id === rep.id ? rep : r)) : [...(list ?? []), rep]));
             setAdding(false);
             toast(`${rep.user.name} is added. Ruxstar will check them.`, "success");
           }}

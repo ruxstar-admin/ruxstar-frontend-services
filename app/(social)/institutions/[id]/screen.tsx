@@ -14,6 +14,7 @@ import { getInstitution, institutionClubs, joinInstitution, leaveInstitution, ty
 import { COURSE_MAX, manageHref, plural, REP_LABEL, ROLL_MAX, STATUS_LABEL, TYPE_LABEL } from "@/lib/institutions";
 import menu from "@/components/social/PostCard.module.css";
 import social from "@/components/social/social.module.css";
+import { ago, exact } from "@/lib/time";
 import styles from "@/components/institutions/institutions.module.css";
 
 /** Roll number, course and year: all optional, for its representatives to tell who is asking. */
@@ -148,16 +149,30 @@ function Standing({ institution: i }: { institution: Institution }) {
   if (i.status === "suspended") {
     return <p className={styles.panel}>{`Ruxstar put this institution on hold${i.reason ? `: ${i.reason}` : "."} It takes no students for now.`}</p>;
   }
-  if (rep === "pending" || rep === "rejected") {
+  if (rep === "pending" || rep === "rejected" || rep === "revoked") {
     return (
       <div className={styles.panel}>
-        <p>{rep === "pending" ? "Ruxstar is checking you as its representative." : "Ruxstar didn't verify you as its representative. Send your proof again."}</p>
+        <p>
+          {rep === "pending"
+            ? "Ruxstar is checking you as its representative."
+            : rep === "rejected"
+              ? "Ruxstar didn't verify you as its representative. Send your proof again."
+              : "Ruxstar took away your access as its representative."}
+        </p>
         <div>
           <ButtonLink href={manageHref(i.id, "proof")} variant="secondary">
-            {rep === "pending" ? "Change your proof" : "Send your proof again"}
+            {rep === "pending" ? "Change your proof" : rep === "rejected" ? "See why and send again" : "See why"}
           </ButtonLink>
         </div>
       </div>
+    );
+  }
+  const turnedDown = i.me.studentRejection;
+  if (turnedDown && i.me.student === null) {
+    return (
+      <p className={styles.panel} title={exact(turnedDown.at)}>
+        {`Its representatives turned down your request ${ago(turnedDown.at)}${turnedDown.reason ? `: ${turnedDown.reason}` : "."} You can ask again.`}
+      </p>
     );
   }
   return null;

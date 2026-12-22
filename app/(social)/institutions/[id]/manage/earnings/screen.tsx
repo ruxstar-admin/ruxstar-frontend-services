@@ -1,15 +1,16 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Managed } from "@/components/institutions/manage";
 import { useOnSignedOut } from "@/components/social/session";
+import { usePages } from "@/components/social/use-pages";
 import { Button, Icon, Input, Tag, useToast } from "@/components/ui";
 import { Failed, Loading } from "@/components/vendor/parts";
 import { useLoad } from "@/components/vendor/use-load";
 import { formError } from "@/lib/api/account";
 import { keepIdempotencyKey, newIdempotencyKey } from "@/lib/api/client";
-import { institutionEarnings, institutionStatements, setInstitutionBank, type Earnings, type Institution } from "@/lib/api/institutions";
+import { institutionEarnings, institutionStatements, repPayouts, setInstitutionBank, type Earnings, type Institution, type RepPayout } from "@/lib/api/institutions";
 import { money } from "@/lib/api/shops";
 import { monthText, plural, signedMoney, statementHref, windowText } from "@/lib/institutions";
 import vendor from "@/components/vendor/vendor.module.css";
@@ -182,6 +183,45 @@ function Statements({ institution }: { institution: Institution }) {
   );
 }
 
+const dayText = (iso: string) => new Date(iso).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Kolkata" });
+
+/** Bank transfers Ruxstar made, newest first, with the UTR to find each in the bank statement. */
+function Payouts({ institution }: { institution: Institution }) {
+  const onSignedOut = useOnSignedOut();
+  const load = useCallback((cursor?: string) => repPayouts(institution.id, cursor), [institution.id]);
+  const { items, loading, loadingMore, hasMore, error, more, reload } = usePages<RepPayout>(load);
+
+  useEffect(() => {
+    if (error) onSignedOut(error);
+  }, [error, onSignedOut]);
+
+  if (loading) return <Loading rows={1} />;
+  if (error && items.length === 0) return <Failed error={error} onRetry={reload} />;
+  if (items.length === 0) return <p className={vendor.muted}>Nothing paid yet. Ruxstar pays the balance that is ready into the bank account above.</p>;
+  return (
+    <>
+      <ul className={vendor.rows}>
+        {items.map((p) => (
+          <li key={p.id} className={vendor.row}>
+            <span className={vendor.rowText}>
+              <span className={vendor.rowTitle}>{dayText(p.paidAt)}</span>
+              <span className={vendor.muted}>{`UTR ${p.utr}`}</span>
+            </span>
+            <span className={styles.amount}>{money(p.amount)}</span>
+          </li>
+        ))}
+      </ul>
+      {hasMore && (
+        <div>
+          <Button variant="secondary" loading={loadingMore} onClick={more}>
+            Show more
+          </Button>
+        </div>
+      )}
+    </>
+  );
+}
+
 function EarningsBody({ institution }: { institution: Institution }) {
   const { data, error, reload, setData } = useLoad(() => institutionEarnings(institution.id), institution.id);
   if (error && !data) return <Failed error={error} onRetry={reload} />;
@@ -209,6 +249,8 @@ function EarningsBody({ institution }: { institution: Institution }) {
         </p>
       </section>
       <Bank institution={institution} bank={data.bank} onSaved={setData} />
+      <h2 className={vendor.section}>Paid out</h2>
+      <Payouts institution={institution} />
       <h2 className={vendor.section}>Statements</h2>
       <Statements institution={institution} />
     </>

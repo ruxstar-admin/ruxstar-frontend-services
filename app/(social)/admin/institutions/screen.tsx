@@ -22,7 +22,7 @@ const TABS: { value: InstitutionStatus; label: string }[] = [
 
 function Results({ status }: { status: InstitutionStatus }) {
   const onSignedOut = useOnSignedOut();
-  const load = useCallback((cursor?: string) => consoleInstitutions(status, cursor), [status]);
+  const load = useCallback((cursor?: string) => consoleInstitutions({ status }, cursor), [status]);
   const { items, loading, loadingMore, hasMore, error, moreFailed, more, reload } = usePages<ConsoleInstitutionRow>(load);
   const sentinel = useNearEnd(more, hasMore && !error);
 

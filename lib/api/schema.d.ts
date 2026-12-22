@@ -8521,6 +8521,12 @@ export interface paths {
                                     representative: ("pending" | "verified" | "rejected" | "revoked") | null;
                                     /** @description `active`: you are its linked student */
                                     student: ("requested" | "active") | null;
+                                    /** @description Your latest request to join was turned down, with the representatives' reason. Null once you ask again or were linked since. */
+                                    studentRejection: {
+                                        reason: string | null;
+                                        /** Format: date-time */
+                                        at: string;
+                                    } | null;
                                 };
                                 /** Format: date-time */
                                 createdAt: string;
@@ -8564,7 +8570,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Your institution as a student, your open join requests and the institutions you represent */
+        /** Your institution as a student, your open and turned-down join requests and the institutions you represent */
         get: {
             parameters: {
                 query?: never;
@@ -8661,6 +8667,35 @@ export interface paths {
                                         status: "pending" | "verified" | "rejected" | "suspended";
                                     };
                                     status: "pending" | "verified" | "rejected" | "revoked";
+                                }[];
+                                /** @description Up to 5 institutions whose representatives turned down your latest request to join, most recent first */
+                                turnedDown: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    institution: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        /** @description `coaching` is a coaching institute; `other` any other place of learning */
+                                        type: "school" | "college" | "university" | "coaching" | "other";
+                                        city: string;
+                                        logo: {
+                                            url: string;
+                                            width: number;
+                                            height: number;
+                                            /** @description Narrower copies of the same photo, narrowest first, for grids and small screens. Empty for photos posted before they existed. */
+                                            smaller: {
+                                                url: string;
+                                                width: number;
+                                                height: number;
+                                            }[];
+                                        } | null;
+                                        /** @description `pending` waits for Ruxstar. Only `verified` institutions are public, take students and earn a share. */
+                                        status: "pending" | "verified" | "rejected" | "suspended";
+                                    };
+                                    reason: string | null;
+                                    /** Format: date-time */
+                                    decidedAt: string;
                                 }[];
                             };
                             meta: {
@@ -8771,6 +8806,12 @@ export interface paths {
                                     representative: ("pending" | "verified" | "rejected" | "revoked") | null;
                                     /** @description `active`: you are its linked student */
                                     student: ("requested" | "active") | null;
+                                    /** @description Your latest request to join was turned down, with the representatives' reason. Null once you ask again or were linked since. */
+                                    studentRejection: {
+                                        reason: string | null;
+                                        /** Format: date-time */
+                                        at: string;
+                                    } | null;
                                 };
                                 /** Format: date-time */
                                 createdAt: string;
@@ -8890,6 +8931,12 @@ export interface paths {
                                     representative: ("pending" | "verified" | "rejected" | "revoked") | null;
                                     /** @description `active`: you are its linked student */
                                     student: ("requested" | "active") | null;
+                                    /** @description Your latest request to join was turned down, with the representatives' reason. Null once you ask again or were linked since. */
+                                    studentRejection: {
+                                        reason: string | null;
+                                        /** Format: date-time */
+                                        at: string;
+                                    } | null;
                                 };
                                 /** Format: date-time */
                                 createdAt: string;
@@ -9144,7 +9191,7 @@ export interface paths {
         put?: never;
         /**
          * Add someone as a representative. Verified representatives only; Ruxstar checks them before they can act.
-         * @description Send their designation and proof. They can change their own proof while they wait with PUT .../representatives/me.
+         * @description Send their designation and proof. They can change their own proof while they wait with PUT .../representatives/me. Someone Ruxstar turned down or took access away from can be added again; they wait for Ruxstar once more.
          */
         post: {
             parameters: {
@@ -9239,7 +9286,86 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get?: never;
+        /**
+         * Your own place among the institution's representatives, with the proof you sent
+         * @description Whatever Ruxstar decided: `reason` says why it turned you down or took your access away.
+         */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                user: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    username: string | null;
+                                    avatarUrl: string | null;
+                                };
+                                designation: string;
+                                officialEmail: string | null;
+                                status: "pending" | "verified" | "rejected" | "revoked";
+                                reason: string | null;
+                                /** Format: date-time */
+                                createdAt: string;
+                                /** @description The proof you sent. Only you and the Ruxstar team see it. */
+                                proof: string;
+                                /** @description Its photos. Only you and the Ruxstar team see them. */
+                                proofPhotos: {
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                    /** @description Narrower copies of the same photo, narrowest first, for grids and small screens. Empty for photos posted before they existed. */
+                                    smaller: {
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                    }[];
+                                }[];
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
         /**
          * Send your own proof as a representative, while Ruxstar hasn't verified you
          * @description Sending it again after Ruxstar turned you down asks Ruxstar to check again.
@@ -9915,7 +10041,7 @@ export interface paths {
         };
         /**
          * The institution's share of Ruxstar's commission on its students' purchases. Verified representatives only.
-         * @description Shares are booked daily as pending and become available when their month closes. Ruxstar pays the available balance to the bank account set here.
+         * @description Shares are booked daily as pending and become available when their month closes. Ruxstar pays the available balance to the bank account set here; GET .../payouts lists what it paid.
          */
         get: {
             parameters: {
@@ -10206,7 +10332,7 @@ export interface paths {
                                     id: string;
                                     /** @description `clawback` takes back a share after a refund */
                                     kind: "share" | "clawback";
-                                    /** @description Where the student bought: pod, events, coaching, stays, turf, shop, gigs, salon or clinic */
+                                    /** @description Where the student bought: pod, events, coaching, stays, turf, shop, gigs, salon, clinic, halls, gym or grocery */
                                     module: string;
                                     /** @description Paise, minus for a clawback */
                                     amount: number;
@@ -10227,6 +10353,81 @@ export interface paths {
                             };
                             meta: {
                                 requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/social/institutions/{id}/payouts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** What Ruxstar has paid the institution, newest first. Verified representatives only. */
+        get: {
+            parameters: {
+                query?: {
+                    cursor?: string;
+                    limit?: number;
+                };
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                /** @description Amount in paise */
+                                amount: number;
+                                /** @description The bank transfer's reference, to find it in the institution's statement */
+                                utr: string;
+                                /** Format: date-time */
+                                paidAt: string;
+                            }[];
+                            meta: {
+                                requestId: string;
+                                nextCursor: string | null;
                             };
                         };
                     };
@@ -11789,7 +11990,7 @@ export interface paths {
                                 /** @description MongoDB ObjectId as hex */
                                 id: string;
                                 kind: "social" | "account";
-                                type: "post.like" | "post.comment" | "post.removed" | "post.mention" | "report.resolved" | "kyc.approved" | "kyc.rejected" | "business.suspended" | "business.restored" | "order.placed" | "order.updated" | "user.followed" | "payout.updated" | "team.invited" | "team.joined" | "team.ended" | "review.posted" | "review.replied" | "review.removed" | "delivery.offer" | "delivery.updated" | "support.replied" | "support.resolved" | "kyc.reopened" | "event.ticket" | "event.updated" | "coaching.enrolled" | "coaching.updated" | "turf.booked" | "turf.updated" | "stays.reserved" | "stays.updated" | "shop.ordered" | "shop.updated" | "gigs.ordered" | "gigs.updated" | "appointment.booked" | "appointment.updated" | "hall.booked" | "hall.updated" | "hall.visit" | "institution.verified" | "institution.rejected" | "institution.rep_verified" | "institution.rep_rejected" | "institution.student_request" | "institution.student_approved" | "institution.student_rejected" | "gym.joined" | "gym.reminder" | "gym.updated" | "grocery.ordered" | "grocery.updated";
+                                type: "post.like" | "post.comment" | "post.removed" | "post.mention" | "report.resolved" | "kyc.approved" | "kyc.rejected" | "business.suspended" | "business.restored" | "order.placed" | "order.updated" | "user.followed" | "payout.updated" | "team.invited" | "team.joined" | "team.ended" | "review.posted" | "review.replied" | "review.removed" | "delivery.offer" | "delivery.updated" | "support.replied" | "support.resolved" | "kyc.reopened" | "event.ticket" | "event.updated" | "coaching.enrolled" | "coaching.updated" | "turf.booked" | "turf.updated" | "stays.reserved" | "stays.updated" | "shop.ordered" | "shop.updated" | "gigs.ordered" | "gigs.updated" | "appointment.booked" | "appointment.updated" | "hall.booked" | "hall.updated" | "hall.visit" | "institution.verified" | "institution.rejected" | "institution.rep_verified" | "institution.rep_rejected" | "institution.student_request" | "institution.student_approved" | "institution.student_rejected" | "institution.suspended" | "institution.restored" | "institution.rep_revoked" | "institution.paid_out" | "gym.joined" | "gym.reminder" | "gym.updated" | "grocery.ordered" | "grocery.updated";
                                 title: string;
                                 body: string;
                                 link: {
@@ -94767,6 +94968,8 @@ export interface paths {
                                     staysObjections: number | null;
                                     shopReturns: number | null;
                                     gigDisputes: number | null;
+                                    institutions: number | null;
+                                    institutionReps: number | null;
                                 } | null;
                             };
                             meta: {
@@ -108854,7 +109057,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Institutions by status, newest first: the verification queue by default */
+        /** Institutions by status, newest first: the verification queue by default. Filter by the start of the name or the city. */
         get: {
             parameters: {
                 query?: {
@@ -108862,6 +109065,9 @@ export interface paths {
                     limit?: number;
                     /** @description `pending` waits for Ruxstar. Only `verified` institutions are public, take students and earn a share. */
                     status?: "pending" | "verified" | "rejected" | "suspended";
+                    /** @description Institutions whose name starts with this */
+                    q?: string;
+                    city?: string;
                 };
                 header?: never;
                 path?: never;
@@ -109005,6 +109211,12 @@ export interface paths {
                                     representative: ("pending" | "verified" | "rejected" | "revoked") | null;
                                     /** @description `active`: you are its linked student */
                                     student: ("requested" | "active") | null;
+                                    /** @description Your latest request to join was turned down, with the representatives' reason. Null once you ask again or were linked since. */
+                                    studentRejection: {
+                                        reason: string | null;
+                                        /** Format: date-time */
+                                        at: string;
+                                    } | null;
                                 };
                                 /** Format: date-time */
                                 createdAt: string;
@@ -109181,6 +109393,12 @@ export interface paths {
                                     representative: ("pending" | "verified" | "rejected" | "revoked") | null;
                                     /** @description `active`: you are its linked student */
                                     student: ("requested" | "active") | null;
+                                    /** @description Your latest request to join was turned down, with the representatives' reason. Null once you ask again or were linked since. */
+                                    studentRejection: {
+                                        reason: string | null;
+                                        /** Format: date-time */
+                                        at: string;
+                                    } | null;
                                 };
                                 /** Format: date-time */
                                 createdAt: string;
@@ -109361,6 +109579,12 @@ export interface paths {
                                     representative: ("pending" | "verified" | "rejected" | "revoked") | null;
                                     /** @description `active`: you are its linked student */
                                     student: ("requested" | "active") | null;
+                                    /** @description Your latest request to join was turned down, with the representatives' reason. Null once you ask again or were linked since. */
+                                    studentRejection: {
+                                        reason: string | null;
+                                        /** Format: date-time */
+                                        at: string;
+                                    } | null;
                                 };
                                 /** Format: date-time */
                                 createdAt: string;
@@ -109470,7 +109694,7 @@ export interface paths {
         put?: never;
         /**
          * Put a verified institution on hold
-         * @description It leaves the public list, takes no students, and purchases while it is on hold earn no share. Audited.
+         * @description It leaves the public list, takes no students, and purchases while it is on hold earn no share. Audited; its verified representatives are told the reason.
          */
         post: {
             parameters: {
@@ -109541,6 +109765,12 @@ export interface paths {
                                     representative: ("pending" | "verified" | "rejected" | "revoked") | null;
                                     /** @description `active`: you are its linked student */
                                     student: ("requested" | "active") | null;
+                                    /** @description Your latest request to join was turned down, with the representatives' reason. Null once you ask again or were linked since. */
+                                    studentRejection: {
+                                        reason: string | null;
+                                        /** Format: date-time */
+                                        at: string;
+                                    } | null;
                                 };
                                 /** Format: date-time */
                                 createdAt: string;
@@ -109648,7 +109878,10 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Lift an institution's hold */
+        /**
+         * Lift an institution's hold
+         * @description Audited; its verified representatives are told.
+         */
         post: {
             parameters: {
                 query?: never;
@@ -109712,6 +109945,12 @@ export interface paths {
                                     representative: ("pending" | "verified" | "rejected" | "revoked") | null;
                                     /** @description `active`: you are its linked student */
                                     student: ("requested" | "active") | null;
+                                    /** @description Your latest request to join was turned down, with the representatives' reason. Null once you ask again or were linked since. */
+                                    studentRejection: {
+                                        reason: string | null;
+                                        /** Format: date-time */
+                                        at: string;
+                                    } | null;
                                 };
                                 /** Format: date-time */
                                 createdAt: string;
@@ -109897,6 +110136,12 @@ export interface paths {
                                     representative: ("pending" | "verified" | "rejected" | "revoked") | null;
                                     /** @description `active`: you are its linked student */
                                     student: ("requested" | "active") | null;
+                                    /** @description Your latest request to join was turned down, with the representatives' reason. Null once you ask again or were linked since. */
+                                    studentRejection: {
+                                        reason: string | null;
+                                        /** Format: date-time */
+                                        at: string;
+                                    } | null;
                                 };
                                 /** Format: date-time */
                                 createdAt: string;
@@ -110179,7 +110424,7 @@ export interface paths {
                                     id: string;
                                     /** @description `clawback` takes back a share after a refund */
                                     kind: "share" | "clawback";
-                                    /** @description Where the student bought: pod, events, coaching, stays, turf, shop, gigs, salon or clinic */
+                                    /** @description Where the student bought: pod, events, coaching, stays, turf, shop, gigs, salon, clinic, halls, gym or grocery */
                                     module: string;
                                     /** @description Paise, minus for a clawback */
                                     amount: number;
@@ -110302,7 +110547,7 @@ export interface paths {
         put?: never;
         /**
          * Mark a bank transfer to the institution as paid
-         * @description Ruxstar sends institutions their share by bank transfer itself, then records it here with its UTR. It comes out of the available balance, which must cover it. Audited.
+         * @description Ruxstar sends institutions their share by bank transfer itself, then records it here with its UTR. It comes out of the available balance, which must cover it. Audited; its verified representatives are told.
          */
         post: {
             parameters: {

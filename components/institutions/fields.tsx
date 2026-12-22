@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useRef, useState } from "react";
+import { useId, useRef, useState, type ReactNode } from "react";
 import { Icon, Input } from "@/components/ui";
 import { TextArea } from "@/components/vendor/parts";
 import { formError } from "@/lib/api/account";
@@ -126,8 +126,20 @@ export const proofBody = (p: Proof) => ({
   ...(p.photos.length ? { proofPhotoIds: p.photos.map((x) => x.id) } : {}),
 });
 
-/** Designation, official email, what proves it and photos of it. Only the Ruxstar team sees these. */
-export function ProofFields({ value, onChange, errors, whose = "your" }: { value: Proof; onChange: (next: Proof) => void; errors: ProofErrors; whose?: "your" | "their" }) {
+/** Designation, official email, what proves it and photos of it. Only the Ruxstar team sees these. `photos` replaces the photo picker. */
+export function ProofFields({
+  value,
+  onChange,
+  errors,
+  whose = "your",
+  photos,
+}: {
+  value: Proof;
+  onChange: (next: Proof) => void;
+  errors: ProofErrors;
+  whose?: "your" | "their";
+  photos?: ReactNode;
+}) {
   const set = (patch: Partial<Proof>) => onChange({ ...value, ...patch });
   return (
     <>
@@ -158,13 +170,19 @@ export function ProofFields({ value, onChange, errors, whose = "your" }: { value
         error={errors.proof}
         onChange={(proof) => set({ proof })}
       />
-      <PhotoPicks
-        label={`Photos of the proof (up to ${PROOF_PHOTOS_MAX})`}
-        photos={value.photos}
-        max={PROOF_PHOTOS_MAX}
-        hint="An ID card or a letter. Only the Ruxstar team sees these."
-        onChange={(photos) => set({ photos })}
-      />
+      {photos ?? <ProofPhotoPicks value={value.photos} onChange={(next) => set({ photos: next })} />}
     </>
+  );
+}
+
+export function ProofPhotoPicks({ value, onChange }: { value: Picked[]; onChange: (photos: Picked[]) => void }) {
+  return (
+    <PhotoPicks
+      label={`Photos of the proof (up to ${PROOF_PHOTOS_MAX})`}
+      photos={value}
+      max={PROOF_PHOTOS_MAX}
+      hint="An ID card or a letter. Only the Ruxstar team sees these."
+      onChange={onChange}
+    />
   );
 }

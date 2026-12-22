@@ -52,6 +52,8 @@ export interface Institution extends InstitutionCard {
     representative: RepStatus | null;
     /** `active`: you are its linked student. */
     student: "requested" | "active" | null;
+    /** Your latest request was turned down. Null once you ask again or were linked since. */
+    studentRejection: { reason: string | null; at: string } | null;
   };
   createdAt: string;
 }
@@ -67,6 +69,8 @@ export interface MyInstitutions {
   /** The one institution you are a linked student of. */
   student: { institution: InstitutionCard; since: string; rollNo: string | null; course: string | null; year: number | null } | null;
   requests: { id: string; institution: InstitutionCard; requestedAt: string }[];
+  /** Up to 5 whose representatives turned down your latest request, most recent first. */
+  turnedDown: { id: string; institution: InstitutionCard; reason: string | null; decidedAt: string }[];
   representing: { institution: InstitutionCard; status: RepStatus }[];
 }
 
@@ -123,6 +127,12 @@ export interface Rep {
   createdAt: string;
 }
 
+/** Your own place among the representatives, whatever Ruxstar decided, with the proof only you and Ruxstar see. */
+export interface MyRep extends Rep {
+  proof: string;
+  proofPhotos: InstitutionPhoto[];
+}
+
 export interface JoinInput {
   rollNo?: string;
   course?: string;
@@ -165,6 +175,14 @@ export interface Earnings {
   bank: { holderName: string; last4: string; ifsc: string } | null;
 }
 
+/** A bank transfer Ruxstar made, as its representatives see it. */
+export interface RepPayout {
+  id: string;
+  amount: number;
+  utr: string;
+  paidAt: string;
+}
+
 interface Totals {
   shares: number;
   clawbacks: number;
@@ -200,6 +218,12 @@ export interface Statement extends StatementMonth {
 
 export interface ConsoleInstitutionRow extends InstitutionCard {
   createdAt: string;
+}
+export interface ConsoleInstitutionFilters {
+  status?: InstitutionStatus;
+  /** The start of the name. */
+  q?: string;
+  city?: string;
 }
 export interface ConsoleRep extends Rep {
   institution: { id: string; name: string; status: InstitutionStatus };
@@ -268,6 +292,8 @@ export type ContractChecks = [
   Assert<Same<Rep, Data<P["/v1/social/institutions/{id}/representatives"]["post"]>>>,
   Assert<Same<RepInput, Body<P["/v1/social/institutions/{id}/representatives"]["post"]>>>,
   Assert<Same<Rep, Data<P["/v1/social/institutions/{id}/representatives/me"]["put"]>>>,
+  Assert<Same<MyRep, Data<P["/v1/social/institutions/{id}/representatives/me"]["get"]>>>,
+  Assert<Same<RepPayout, Item<Data<P["/v1/social/institutions/{id}/payouts"]["get"]>>>>,
   Assert<Same<RepProofInput, Body<P["/v1/social/institutions/{id}/representatives/me"]["put"]>>>,
   Assert<Same<StudentLink, Data<P["/v1/social/institutions/{id}/join"]["post"]>>>,
   Assert<Same<JoinInput, Body<P["/v1/social/institutions/{id}/join"]["post"]>>>,
@@ -284,7 +310,7 @@ export type ContractChecks = [
   Assert<Same<StatementMonth, Item<Data<P["/v1/social/institutions/{id}/statements"]["get"]>>>>,
   Assert<Same<Statement, Data<P["/v1/social/institutions/{id}/statements/{month}"]["get"]>>>,
   Assert<Same<ConsoleInstitutionRow, Item<Data<P["/v1/ruxstar/institutions"]["get"]>>>>,
-  Assert<Same<{ status?: InstitutionStatus }, Omit<Query<P["/v1/ruxstar/institutions"]["get"]>, "cursor" | "limit">>>,
+  Assert<Same<ConsoleInstitutionFilters, Omit<Query<P["/v1/ruxstar/institutions"]["get"]>, "cursor" | "limit">>>,
   Assert<Same<ConsoleInstitution, Data<P["/v1/ruxstar/institutions/{id}"]["get"]>>>,
   Assert<Same<ConsoleInstitution, Data<P["/v1/ruxstar/institutions/{id}/verify"]["post"]>>>,
   Assert<Same<ConsoleInstitution, Data<P["/v1/ruxstar/institutions/{id}/reject"]["post"]>>>,
