@@ -7,6 +7,7 @@ const PRIVATE = [
   "/account",
   "/api",
   "/cart",
+  "/grocery/cart",
   "/verify",
   "/kyc",
   "/hold",

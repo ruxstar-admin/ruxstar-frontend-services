@@ -7,15 +7,15 @@ type Props = { searchParams: Promise<{ category?: string }> };
 export const metadata: Metadata = {
   title: "Discover local businesses · Ruxstar",
   description:
-    "Browse events, courses, sports grounds, PGs and hostels, local shops, freelancers, salons, clinics, function halls and gyms in Hyderabad. No account needed to look.",
+    "Browse events, courses, sports grounds, PGs and hostels, local shops, grocery stores, freelancers, salons, clinics, function halls and gyms in Hyderabad. No account needed to look.",
   alternates: { canonical: "/discover" },
 };
 
-const CATEGORIES: readonly BusinessModule[] = ["pod", "events", "coaching", "turf", "stays", "shop", "gigs", "salon", "clinic", "halls", "gym"];
+const CATEGORIES: readonly BusinessModule[] = ["pod", "events", "coaching", "turf", "stays", "shop", "grocery", "gigs", "salon", "clinic", "halls", "gym"];
 
 /**
- * `?category=pod`, `events`, `coaching`, `turf`, `stays`, `shop`, `gigs`, `salon`, `clinic`, `halls` or `gym` opens straight on
- * that category, for links from tickets, classes, bookings, stays, orders, appointments, memberships and their pages.
+ * `?category=pod`, `events`, `coaching`, `turf`, `stays`, `shop`, `grocery`, `gigs`, `salon`, `clinic`, `halls` or `gym` opens
+ * straight on that category, for links from tickets, classes, bookings, stays, orders, appointments, memberships and their pages.
  */
 export default async function DiscoverPage({ searchParams }: Props) {
   const { category } = await searchParams;

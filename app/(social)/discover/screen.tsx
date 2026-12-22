@@ -27,7 +27,7 @@ import styles from "@/components/shop/shop.module.css";
 
 const DEBOUNCE_MS = 300;
 /** Categories the website can show; the rest say "coming soon". */
-const OPEN_ON_WEB: BusinessModule[] = ["pod", "events", "coaching", "turf", "stays", "shop", "gigs", "salon", "clinic", "halls", "gym"];
+const OPEN_ON_WEB: BusinessModule[] = ["pod", "events", "coaching", "turf", "stays", "shop", "grocery", "gigs", "salon", "clinic", "halls", "gym"];
 
 /** Its own chunk: people who never open Events don't download it. */
 const EventResults = dynamic(() => import("@/components/events/EventResults"), {
@@ -194,6 +194,7 @@ const SEARCH_HINT: Partial<Record<BusinessModule, { placeholder: string; label: 
   turf: { placeholder: "Ground or business", label: "Search grounds" },
   stays: { placeholder: "PG, hostel or business", label: "Search PGs and hostels" },
   shop: { placeholder: "Shop name", label: "Search shops" },
+  grocery: { placeholder: "Store or product", label: "Search grocery stores" },
   gigs: { placeholder: "Gig or freelancer", label: "Search freelancers" },
   salon: { placeholder: "Salon, spa or business", label: "Search salons" },
   clinic: { placeholder: "Clinic, hospital or business", label: "Search clinics" },
@@ -277,11 +278,12 @@ export function DiscoverScreen({ initialCategory = null }: { initialCategory?: B
           {isLive("halls") && <Shortcut href="/hall-bookings" icon="hall" label="Halls" spoken="Your hall bookings" />}
           {isLive("gym") && <Shortcut href="/gym-memberships" icon="dumbbell" label="Gym" spoken="Your gym memberships" />}
           {shown === "shop" && <Shortcut href="/cart" icon="bag" label="Cart" spoken="Your cart" />}
+          {shown === "grocery" && <Shortcut href="/grocery/cart" icon="bag" label="Cart" spoken="Your grocery cart" />}
           <Shortcut
-            href={shown === "shop" ? "/orders?tab=shops" : shown === "gigs" ? "/orders?tab=freelance" : "/orders"}
+            href={shown === "shop" ? "/orders?tab=shops" : shown === "grocery" ? "/orders?tab=grocery" : shown === "gigs" ? "/orders?tab=freelance" : "/orders"}
             icon="receipt"
             label="Orders"
-            spoken={shown === "gigs" ? "Your freelance orders" : "Your orders"}
+            spoken={shown === "gigs" ? "Your freelance orders" : shown === "grocery" ? "Your grocery orders" : "Your orders"}
           />
           <Shortcut href="/payments" icon="wallet" label="Payments" spoken="Your payments" />
         </nav>
@@ -339,8 +341,8 @@ export function DiscoverScreen({ initialCategory = null }: { initialCategory?: B
         <GroundResults q={q} />
       ) : shown === "stays" ? (
         <PropertyResults q={q} />
-      ) : shown === "shop" ? (
-        <StoreResults q={q} />
+      ) : shown === "shop" || shown === "grocery" ? (
+        <StoreResults key={shown} q={q} module={shown} />
       ) : shown === "gigs" ? (
         <GigResults q={q} />
       ) : shown === "salon" || shown === "clinic" ? (
@@ -351,7 +353,7 @@ export function DiscoverScreen({ initialCategory = null }: { initialCategory?: B
         <GymResults q={q} />
       ) : shown === "pod" && guest ? (
         <Empty title="Sign in to see print shops">
-          <p>Events, courses, grounds, stays, local shops, freelancers, salons, clinics, function halls and gyms are open to browse without an account.</p>
+          <p>Events, courses, grounds, stays, local shops, grocery stores, freelancers, salons, clinics, function halls and gyms are open to browse without an account.</p>
           <ButtonLink href={`/signin?next=${encodeURIComponent("/discover?category=pod")}`}>Sign in</ButtonLink>
         </Empty>
       ) : shown === "pod" ? (

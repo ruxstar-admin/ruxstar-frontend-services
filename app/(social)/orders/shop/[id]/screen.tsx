@@ -14,7 +14,7 @@ import { OrderLines, OrderPrice, RefundLines, ReturnCard } from "@/components/st
 import { formError } from "@/lib/api/account";
 import { ApiError, keepIdempotencyKey, newIdempotencyKey } from "@/lib/api/client";
 import { money } from "@/lib/api/shops";
-import { cancelStoreOrder, getStoreOrder, payStoreOrder, returnStoreOrder, type ReturnReason, type StoreOrder } from "@/lib/api/store";
+import { STORE_API, type ReturnReason, type StoreOrder } from "@/lib/api/store";
 import {
   cancelledLine,
   directionsUrl,
@@ -26,7 +26,10 @@ import {
   RETURN_REASON,
   RETURN_REASONS,
   shopPaysTrip,
-  STATUS,
+  slotText,
+  statusOf,
+  STORE_KIND,
+  type StoreModule,
 } from "@/lib/store";
 import shop from "@/components/shop/shop.module.css";
 import order from "@/components/shop/order.module.css";
@@ -50,10 +53,26 @@ function refundPreview(o: StoreOrder, picked: Map<string, number>, reason: Retur
   return { value, trip, amount: value - discount - trip };
 }
 
-function ReturnForm({ o, busy, onSend, onClose }: { o: StoreOrder; busy: boolean; onSend: (reason: ReturnReason, note: string, picked: Map<string, number>) => void; onClose: () => void }) {
+/** Fresh groceries, and lines the store didn't have and refunded, can't go back. */
+const returnable = (o: StoreOrder) => o.lines.filter((l) => !l.perishable && !l.unavailable);
+
+function ReturnForm({
+  o,
+  busy,
+  onSend,
+  onClose,
+  word,
+}: {
+  o: StoreOrder;
+  busy: boolean;
+  onSend: (reason: ReturnReason, note: string, picked: Map<string, number>) => void;
+  onClose: () => void;
+  word: string;
+}) {
+  const lines = returnable(o);
   const [reason, setReason] = useState<ReturnReason | null>(null);
   const [note, setNote] = useState("");
-  const [picked, setPicked] = useState(() => new Map(o.lines.map((l) => [l.id, l.quantity])));
+  const [picked, setPicked] = useState(() => new Map(lines.map((l) => [l.id, l.quantity])));
   const count = [...picked.values()].reduce((s, n) => s + n, 0);
   const preview = reason ? refundPreview(o, picked, reason) : null;
 
@@ -75,16 +94,17 @@ function ReturnForm({ o, busy, onSend, onClose }: { o: StoreOrder; busy: boolean
       {reason && (
         <p className={order.small}>
           {shopPaysTrip(reason)
-            ? "The shop got it wrong, so the shop pays for the trip back."
+            ? `The ${word} got it wrong, so the ${word} pays for the trip back.`
             : o.method === "delivery"
               ? `You pay for the trip back: ${money(o.price.delivery)} comes off the refund.`
-              : "Bring it back to the shop; nothing comes off the refund."}
+              : `Bring it back to the ${word}; nothing comes off the refund.`}
         </p>
       )}
+      {lines.length < o.lines.length && <p className={order.faint}>Fresh items, and items the store didn’t have, can’t be returned.</p>}
 
-      {o.lines.length > 1 || o.lines[0]!.quantity > 1 ? (
+      {lines.length > 1 || (lines[0]?.quantity ?? 0) > 1 ? (
         <ul className={styles.stockList}>
-          {o.lines.map((l) => (
+          {lines.map((l) => (
             <li key={l.id} className={styles.stockRow}>
               <span className={styles.lineText}>
                 <strong>{l.title}</strong>
@@ -103,7 +123,7 @@ function ReturnForm({ o, busy, onSend, onClose }: { o: StoreOrder; busy: boolean
       ) : null}
 
       <TextArea label="Anything to add? (optional)" value={note} onChange={setNote} max={500} placeholder="What’s wrong with it, or when to collect" />
-      {preview && count > 0 && <p className={order.small}>{`You’d get back ${money(preview.amount)} once the shop has it.`}</p>}
+      {preview && count > 0 && <p className={order.small}>{`You’d get back ${money(preview.amount)} once the ${word} has it.`}</p>}
       <div className={order.actions}>
         <Button loading={busy} disabled={!reason || count === 0} onClick={() => reason && onSend(reason, note.trim(), picked)}>
           {count > 0 ? `Return ${itemsText([{ quantity: count }])}` : "Pick what to return"}
@@ -116,14 +136,17 @@ function ReturnForm({ o, busy, onSend, onClose }: { o: StoreOrder; busy: boolean
   );
 }
 
-function OrderView({ o, fresh, onChanged }: { o: StoreOrder; fresh: boolean; onChanged: (next: StoreOrder) => void }) {
+function OrderView({ o, fresh, onChanged, module }: { o: StoreOrder; fresh: boolean; onChanged: (next: StoreOrder) => void; module: StoreModule }) {
+  const kind = STORE_KIND[module];
+  const api = STORE_API[module];
+  const word = kind.word;
   const [busy, setBusy] = useState<Busy>(null);
   const [open, setOpen] = useState<Open>(null);
   const [reason, setReason] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [now, setNow] = useState(Date.now);
   const keys = useRef<{ sig: string; key: string } | null>(null);
-  const status = STATUS[o.status];
+  const status = statusOf(module)[o.status];
   const unpaid = o.status === "awaiting_payment";
   const cancelled = o.status === "cancelled";
   const pickup = o.method === "pickup";
@@ -164,19 +187,21 @@ function OrderView({ o, fresh, onChanged }: { o: StoreOrder; fresh: boolean; onC
     setBusy("pay");
     setError(null);
     try {
-      const { checkoutUrl } = await payStoreOrder(o.id, `${window.location.origin}/orders/shop`);
+      const { checkoutUrl } = await api.payStoreOrder(o.id, `${window.location.origin}${kind.returnTo}`);
       window.location.assign(checkoutUrl);
     } catch (err) {
       setError(formError(err).message);
       setBusy(null);
     }
   };
-  const cancel = () => run("cancel", () => cancelStoreOrder(o.id, reason.trim() || undefined, keyFor(`cancel|${reason.trim()}`)), true);
+  const cancel = () => run("cancel", () => api.cancelStoreOrder(o.id, reason.trim() || undefined, keyFor(`cancel|${reason.trim()}`)), true);
+  // Left out, the lines are everything that can go back.
   const sendReturn = (why: ReturnReason, note: string, picked: Map<string, number>) => {
-    const everything = o.lines.every((l) => picked.get(l.id) === l.quantity);
-    const lines = everything ? undefined : o.lines.filter((l) => (picked.get(l.id) ?? 0) > 0).map((l) => ({ lineId: l.id, quantity: picked.get(l.id)! }));
+    const canGo = returnable(o);
+    const everything = canGo.every((l) => picked.get(l.id) === l.quantity);
+    const lines = everything ? undefined : canGo.filter((l) => (picked.get(l.id) ?? 0) > 0).map((l) => ({ lineId: l.id, quantity: picked.get(l.id)! }));
     const body = { reason: why, ...(note ? { note } : {}), ...(lines ? { lines } : {}) };
-    void run("return", () => returnStoreOrder(o.id, body, keyFor(`return|${JSON.stringify(body)}`)), true);
+    void run("return", () => api.returnStoreOrder(o.id, body, keyFor(`return|${JSON.stringify(body)}`)), true);
   };
 
   const pickupAt = o.pickupAt;
@@ -196,7 +221,7 @@ function OrderView({ o, fresh, onChanged }: { o: StoreOrder; fresh: boolean; onC
       <div className={order.titleRow}>
         <div className={shop.head}>
           <h1 className={order.title}>
-            <Link href={`/shops/${o.business.id}`} className={events.titleLink}>
+            <Link href={kind.store(o.business.id)} className={events.titleLink}>
               {o.business.name}
             </Link>
           </h1>
@@ -208,13 +233,13 @@ function OrderView({ o, fresh, onChanged }: { o: StoreOrder; fresh: boolean; onC
 
       {cancelled && (
         <div className={order.news}>
-          <strong>{cancelledLine(o)}</strong>
+          <strong>{cancelledLine(o, false, word)}</strong>
           {o.cancellation?.reason && <p className={order.small}>{o.cancellation.reason}</p>}
         </div>
       )}
       <RefundLines refunds={o.refunds} />
 
-      {!cancelled && !unpaid && <Timeline steps={orderTimeline(o, false, now)} />}
+      {!cancelled && !unpaid && <Timeline steps={orderTimeline(o, false, now, word)} />}
 
       {error && (
         <p className={order.error} role="alert">
@@ -231,7 +256,9 @@ function OrderView({ o, fresh, onChanged }: { o: StoreOrder; fresh: boolean; onC
         </div>
       )}
 
-      {o.delivery && !cancelled && <RiderCard delivery={o.delivery} code={o.delivery.dropCode} note={o.delivery.carrier === "team" ? "Someone from the shop is bringing it." : undefined} />}
+      {o.delivery && !cancelled && (
+        <RiderCard delivery={o.delivery} code={o.delivery.dropCode} note={o.delivery.carrier === "team" ? `Someone from the ${word} is bringing it.` : undefined} />
+      )}
 
       {pickup && pickupAt && !cancelled && o.status !== "delivered" && (
         <div className={order.panel}>
@@ -244,10 +271,17 @@ function OrderView({ o, fresh, onChanged }: { o: StoreOrder; fresh: boolean; onC
             </a>
             {pickupAt.phone && (
               <a className={events.textLink} href={`tel:${pickupAt.phone}`}>
-                Call the shop
+                {`Call the ${word}`}
               </a>
             )}
           </div>
+        </div>
+      )}
+
+      {o.slot && !cancelled && (
+        <div className={order.panel}>
+          <span className={order.overline}>{o.status === "delivered" ? "Delivery time picked" : "Delivery time"}</span>
+          <p className={order.small}>{slotText(o.slot)}</p>
         </div>
       )}
 
@@ -259,11 +293,11 @@ function OrderView({ o, fresh, onChanged }: { o: StoreOrder; fresh: boolean; onC
         </div>
       )}
 
-      {o.return && <ReturnCard ret={o.return} lines={o.lines} />}
+      {o.return && <ReturnCard ret={o.return} lines={o.lines} word={word} />}
 
       {o.canReturn &&
         (open === "return" ? (
-          <ReturnForm o={o} busy={busy === "return"} onSend={sendReturn} onClose={() => toggle(null)} />
+          <ReturnForm o={o} busy={busy === "return"} onSend={sendReturn} onClose={() => toggle(null)} word={word} />
         ) : (
           <Button variant="secondary" icon={<Icon name="return" size={16} />} onClick={() => toggle("return")}>
             {o.returnUntil ? `Return items · ${leftText(o.returnUntil, now)}` : "Return items"}
@@ -282,7 +316,7 @@ function OrderView({ o, fresh, onChanged }: { o: StoreOrder; fresh: boolean; onC
             <Rate
               key={p.productId}
               orderId={o.id}
-              module="shop"
+              module={module}
               productId={p.productId}
               open={p.canReview}
               until={p.reviewUntil}
@@ -290,14 +324,14 @@ function OrderView({ o, fresh, onChanged }: { o: StoreOrder; fresh: boolean; onC
                 ask: `Rate ${p.title}`,
                 askLine: "How is it? Your review helps others choose.",
                 writeTitle: `Rate ${p.title}`,
-                placeholder: "The quality, the fit or size, how it was packed",
+                placeholder: module === "grocery" ? "How fresh it was, the quality, how it was packed" : "The quality, the fit or size, how it was packed",
               }}
             />
           ))}
         </section>
       )}
 
-      <OrderPrice o={o} />
+      <OrderPrice o={o} module={module} />
       {o.note && <p className={order.small}>{`Your note: “${o.note}”`}</p>}
 
       <div className={events.factRow}>
@@ -331,8 +365,11 @@ function OrderView({ o, fresh, onChanged }: { o: StoreOrder; fresh: boolean; onC
   );
 }
 
-/** One local shop order: where it is, the rider or pickup, cancelling before it's packed, returns, the invoice and reviews. */
-export function StoreOrderScreen({ id, fresh }: { id: string; fresh: boolean }) {
+/**
+ * One local shop or grocery order: where it is, the rider or pickup, cancelling before it's packed, returns, the invoice
+ * and reviews. Grocery orders also show the delivery time picked and the items the store didn't have.
+ */
+export function StoreOrderScreen({ id, fresh, module = "shop" }: { id: string; fresh: boolean; module?: StoreModule }) {
   const onSignedOut = useOnSignedOut();
   const [o, setO] = useState<StoreOrder | null>(null);
   const [error, setError] = useState<unknown>(null);
@@ -340,14 +377,14 @@ export function StoreOrderScreen({ id, fresh }: { id: string; fresh: boolean }) 
 
   const load = useCallback(
     () =>
-      getStoreOrder(id).then(
+      STORE_API[module].getStoreOrder(id).then(
         (next) => {
           setO(next);
           setError(null);
         },
         (err: unknown) => !onSignedOut(err) && setError(err),
       ),
-    [id, onSignedOut],
+    [id, onSignedOut, module],
   );
 
   useEffect(() => {
@@ -363,14 +400,14 @@ export function StoreOrderScreen({ id, fresh }: { id: string; fresh: boolean }) 
     return () => clearInterval(timer);
   }, [moving, load]);
 
-  if (o) return <OrderView o={o} fresh={fresh} onChanged={setO} />;
+  if (o) return <OrderView o={o} fresh={fresh} onChanged={setO} module={module} />;
   if (error) {
     const gone = error instanceof ApiError && error.status === 404;
     return (
       <Empty title={gone ? "Order not found" : "Could not load this order"}>
         <p>{formError(error).message}</p>
         {gone ? (
-          <ButtonLink href="/orders?tab=shops" variant="secondary">
+          <ButtonLink href={STORE_KIND[module].orders} variant="secondary">
             Your orders
           </ButtonLink>
         ) : (

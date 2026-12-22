@@ -8,13 +8,14 @@ import { useMe } from "@/components/social/session";
 import { ListingReviews } from "@/components/reviews/ListingReviews";
 import { Fact, Stepper } from "@/components/stays/pieces";
 import { PriceTag, ProductPhoto } from "@/components/store/cards";
-import { addToCart, cartCount, MAX_QUANTITY, useCart } from "@/components/store/cart";
+import { CARTS, cartCount, MAX_QUANTITY, useCart } from "@/components/store/cart";
+import { aisleLabel, useGroceryCategories } from "@/components/store/grocery";
 import { formError } from "@/lib/api/account";
 import { ApiError } from "@/lib/api/client";
 import { ratingLine, type Review } from "@/lib/api/reviews";
 import type { Page } from "@/lib/api/social";
-import { getProduct, type ProductDetail } from "@/lib/api/store";
-import { findVariant, methodsLine, plural, stockLine, valueInStock, valueSold, variantOptions } from "@/lib/store";
+import { STORE_API, type ProductDetail } from "@/lib/api/store";
+import { findVariant, methodsLine, PERISHABLE_NOTE, plural, STORE_KIND, stockLine, valueInStock, valueSold, variantOptions, type StoreModule } from "@/lib/store";
 import shop from "@/components/shop/shop.module.css";
 import order from "@/components/shop/order.module.css";
 import events from "@/components/events/events.module.css";
@@ -69,8 +70,10 @@ function VariantPicker({ product, picked, onPick }: { product: ProductDetail; pi
   );
 }
 
-function ProductView({ product, reviews }: { product: ProductDetail; reviews: Page<Review> | null }) {
-  const cart = useCart();
+function ProductView({ product, reviews, module }: { product: ProductDetail; reviews: Page<Review> | null; module: StoreModule }) {
+  const kind = STORE_KIND[module];
+  const cart = useCart(module);
+  const aisle = aisleLabel(useGroceryCategories(!!product.grocery), product.grocery?.category);
   const [picked, setPicked] = useState(() => firstPick(product));
   const [quantity, setQuantity] = useState(1);
   const [clash, setClash] = useState(false);
@@ -98,7 +101,7 @@ function ProductView({ product, reviews }: { product: ProductDetail; reviews: Pa
 
   const add = (replace = false) => {
     if (!variant) return;
-    const ok = addToCart(
+    const ok = CARTS[module].addToCart(
       { id: product.business.id, name: product.business.name },
       {
         productId: product.id,
@@ -121,7 +124,7 @@ function ProductView({ product, reviews }: { product: ProductDetail; reviews: Pa
 
   return (
     <div className={order.page}>
-      <Link href={`/shops/${product.business.id}`} className={events.textLink}>
+      <Link href={kind.store(product.business.id)} className={events.textLink}>
         <Icon name="arrow-left" size={16} /> {product.business.name}
       </Link>
       <div className={styles.productTop}>
@@ -142,7 +145,7 @@ function ProductView({ product, reviews }: { product: ProductDetail; reviews: Pa
           {product.status === "hidden" && (
             <div className={order.news} role="status">
               <strong>Off sale</strong>
-              <p className={order.small}>The shop took this product off sale. Only you can see it.</p>
+              <p className={order.small}>{`The ${kind.word} took this product off sale. Only you can see it.`}</p>
             </div>
           )}
 
@@ -158,7 +161,7 @@ function ProductView({ product, reviews }: { product: ProductDetail; reviews: Pa
           {clash ? (
             <div className={order.news} role="alert">
               <strong>Start a new cart?</strong>
-              <p className={order.small}>{`Your cart has items from ${cart?.shop.name ?? "another shop"}. An order is from one shop, so adding this clears them.`}</p>
+              <p className={order.small}>{`Your cart has items from ${cart?.shop.name ?? `another ${kind.word}`}. An order is from one ${kind.word}, so adding this clears them.`}</p>
               <div className={order.actions}>
                 <Button onClick={() => add(true)}>Clear cart and add</Button>
                 <Button variant="ghost" onClick={() => setClash(false)}>
@@ -172,7 +175,7 @@ function ProductView({ product, reviews }: { product: ProductDetail; reviews: Pa
                 {!live ? "Not for sale" : !product.canOrder ? (product.whyNot ?? "Not taking orders") : !variant ? "Pick an option" : stock <= 0 ? "Sold out" : "Add to cart"}
               </Button>
               {shopItems > 0 && (
-                <ButtonLink href="/cart" variant="secondary">
+                <ButtonLink href={kind.cart} variant="secondary">
                   {added ? `Added · View cart (${shopItems})` : `View cart (${shopItems})`}
                 </ButtonLink>
               )}
@@ -189,7 +192,8 @@ function ProductView({ product, reviews }: { product: ProductDetail; reviews: Pa
 
       <div className={shop.panel}>
         <Fact icon="truck" title={methodsLine(product)} detail={`From ${product.business.name}, ${product.city}`} />
-        <Fact icon="return" title={product.returnRule} />
+        {product.grocery?.perishable ? <Fact icon="return" title={PERISHABLE_NOTE} detail={product.returnRule} /> : <Fact icon="return" title={product.returnRule} />}
+        {aisle && <Fact icon="tag" title={aisle} />}
       </div>
 
       {product.description && (
@@ -203,7 +207,7 @@ function ProductView({ product, reviews }: { product: ProductDetail; reviews: Pa
         <p className={order.faint}>{`${plural(product.variants.length, "choice")}${product.options.length ? ` across ${product.options.map((o) => o.name.toLowerCase()).join(" and ")}` : ""}.`}</p>
       )}
 
-      {reviews && <ListingReviews module="shop" id={product.id} initial={reviews} />}
+      {reviews && <ListingReviews module={module} id={product.id} initial={reviews} />}
     </div>
   );
 }
@@ -211,22 +215,33 @@ function ProductView({ product, reviews }: { product: ProductDetail; reviews: Pa
 /**
  * One product: its photo, price and MRP, the variant picker with each combination's price and stock, and reviews. The page
  * arrives from the server; signed in, it is fetched again so stock is current and the owner sees a hidden product.
+ * A grocery product's variants are its packs, and fresh food says it can't be returned.
  */
-export function ProductScreen({ id, initial, reviews }: { id: string; initial: ProductDetail | null; reviews: Page<Review> | null }) {
+export function ProductScreen({
+  id,
+  initial,
+  reviews,
+  module = "shop",
+}: {
+  id: string;
+  initial: ProductDetail | null;
+  reviews: Page<Review> | null;
+  module?: StoreModule;
+}) {
   const me = useMe();
   const [full, setFull] = useState<ProductDetail | null>(null);
   const [error, setError] = useState<unknown>(null);
 
   const load = useCallback(
     () =>
-      getProduct(id).then(
+      STORE_API[module].getProduct(id).then(
         (p) => {
           setFull(p);
           setError(null);
         },
         (err: unknown) => setError(err),
       ),
-    [id],
+    [id, module],
   );
 
   useEffect(() => {
@@ -236,15 +251,15 @@ export function ProductScreen({ id, initial, reviews }: { id: string; initial: P
   }, [me, load, initial]);
 
   const product = full ?? initial;
-  if (product) return <ProductView key={product.id} product={product} reviews={reviews} />;
+  if (product) return <ProductView key={product.id} product={product} reviews={reviews} module={module} />;
   if (error) {
     const gone = error instanceof ApiError && error.status === 404;
     return (
       <Empty title={gone ? "Product not found" : "Could not load this product"}>
-        <p>{gone ? "The shop may have taken it off sale, or the link is wrong." : formError(error).message}</p>
+        <p>{gone ? `The ${STORE_KIND[module].word} may have taken it off sale, or the link is wrong.` : formError(error).message}</p>
         {gone ? (
-          <ButtonLink href="/discover?category=shop" variant="secondary">
-            Find shops
+          <ButtonLink href={STORE_KIND[module].find} variant="secondary">
+            {module === "grocery" ? "Find grocery stores" : "Find shops"}
           </ButtonLink>
         ) : (
           <Button variant="secondary" icon={<Icon name="refresh" size={16} />} onClick={() => void load()}>

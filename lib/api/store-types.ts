@@ -1,6 +1,8 @@
 /**
  * Local shops' API shapes (the `shop` module), written from the backend's `src/modules/shop/contracts.ts`. Amounts are
  * paise; times are ISO strings. "Store" here keeps them apart from print shops, which the rest of the site calls shops.
+ * Grocery stores run on the same engine with the same shapes; their extra fields are optional here, and
+ * `grocery-types.ts` checks them against the grocery routes.
  */
 
 import type { InvoiceRef } from "./invoices";
@@ -95,8 +97,30 @@ export interface StoreDetail extends StoreCard {
   whyNot: string | null;
   /** Live products. */
   products: number;
+  /** Grocery stores: delivery windows and as soon as possible. */
+  grocery?: GroceryStoreInfo;
+}
+export interface GroceryStoreInfo {
+  /** Takes as-soon-as-possible deliveries. */
+  asap: boolean;
+  /** Open now, so as soon as possible can be picked now. */
+  asapNow: boolean;
+  /** Opening hours, "08:00" to "21:00". */
+  hours: { from: string; to: string };
+  /** A window closes this long before it starts. */
+  cutoffMinutes: number;
+  /** Delivery windows a week. */
+  slots: number;
 }
 
+/** Grocery packs: 500 g, 1 L, Pack of 6. */
+export type PackUnit = "g" | "kg" | "ml" | "l" | "pc";
+export interface Pack {
+  quantity: number;
+  unit: PackUnit;
+  /** "500 g", "1 kg", "Pack of 6". */
+  label: string;
+}
 export interface Variant {
   id: string;
   /** One per option, in the options' order; empty without options. */
@@ -106,6 +130,8 @@ export interface Variant {
   mrp: number | null;
   stock: number;
   sku: string | null;
+  /** Grocery: the pack this variant is. */
+  pack?: Pack;
 }
 export interface ProductCard {
   id: string;
@@ -117,12 +143,16 @@ export interface ProductCard {
   mrpFrom: number | null;
   inStock: boolean;
   rating: Rating;
+  /** Grocery: its aisle, and whether it's fresh food that can't be returned. */
+  grocery?: { category: string; perishable: boolean };
 }
 export interface ProductFilters {
   city?: string;
   shop?: string;
   q?: string;
   inStock?: boolean;
+  /** Grocery only: an aisle's key. */
+  category?: string;
 }
 export interface ProductDetail extends ProductCard {
   description: string | null;
@@ -206,7 +236,10 @@ export interface PlaceInput {
   coupon?: string;
   note?: string;
   returnTo: string;
+  /** Grocery deliveries: a window from the store's slots, or as soon as possible. */
+  slot?: SlotChoice;
 }
+export type SlotChoice = { kind: "slot"; slotId: string; date: string } | { kind: "asap" };
 
 /** paid: waiting for the shop to accept. delivered also covers picked up from the shop. */
 export type StoreOrderStatus = "awaiting_payment" | "paid" | "accepted" | "packed" | "out_for_delivery" | "ready_for_pickup" | "delivered" | "cancelled";
@@ -231,6 +264,11 @@ export interface OrderLine {
   mrp: number | null;
   quantity: number;
   total: number;
+  /** Grocery: the aisle and whether it's perishable, so it can't be returned. */
+  category?: string;
+  perishable?: boolean;
+  /** Grocery: the store didn't have it and refunded it. */
+  unavailable?: boolean;
 }
 export interface OrderRefund {
   /** full: the order was cancelled. return: returned items. line: grocery lines the store didn't have. */

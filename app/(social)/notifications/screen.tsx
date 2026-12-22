@@ -165,6 +165,14 @@ function hrefOf(link: Notification["link"]): string | null {
       return `/gym-memberships/${link.id}`;
     case "vendor_gym":
       return `/desk/gym/${link.id}`;
+    case "grocery":
+      return `/grocery/${link.id}`;
+    case "grocery_product":
+      return `/grocery/products/${link.id}`;
+    case "grocery_order":
+      return `/orders/grocery/${link.id}`;
+    case "vendor_grocery_order":
+      return `/desk/grocery/orders/${link.id}`;
     default:
       return null;
   }

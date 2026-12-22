@@ -9,7 +9,7 @@ import { formError } from "@/lib/api/account";
 import { newIdempotencyKey } from "@/lib/api/client";
 import { tripActive, vehicleLine } from "@/lib/api/orders";
 import { money } from "@/lib/api/shops";
-import { assignDeskDelivery, cancelDeskDelivery, deskDeliveryOptions, type AssignChoice, type DeliveryOptions, type DeskOrder } from "@/lib/api/store";
+import { STORE_API, type AssignChoice, type DeliveryOptions, type DeskOrder, type StoreModule } from "@/lib/api/store";
 import { exact } from "@/lib/time";
 import styles from "@/components/shop/order.module.css";
 
@@ -28,9 +28,10 @@ function Choice({ icon, title, line, disabled, busy, onClick }: { icon: ReactNod
 
 /**
  * Who takes a packed order to the customer: the shop itself (with the buttons above), someone on the team, or a Ruxstar
- * partner. The same choices as print orders, for local shop orders.
+ * partner. The same choices as print orders, for local shop and grocery orders.
  */
-export function StoreDelivery({ order, canManage, onChanged }: { order: DeskOrder; canManage: boolean; onChanged: (order: DeskOrder) => void }) {
+export function StoreDelivery({ order, canManage, onChanged, module = "shop" }: { order: DeskOrder; canManage: boolean; onChanged: (order: DeskOrder) => void; module?: StoreModule }) {
+  const { assignDeskDelivery, cancelDeskDelivery, deskDeliveryOptions } = STORE_API[module];
   const onSignedOut = useOnSignedOut();
   const [picking, setPicking] = useState(false);
   const [options, setOptions] = useState<DeliveryOptions | null>(null);

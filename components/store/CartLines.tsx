@@ -4,13 +4,14 @@ import Link from "next/link";
 import { Icon } from "@/components/ui";
 import { Stepper } from "@/components/stays/pieces";
 import { money } from "@/lib/api/shops";
-import { optionsText, stockLine } from "@/lib/store";
-import { MAX_QUANTITY, setQuantity, type CartItem } from "./cart";
+import { optionsText, STORE_KIND, stockLine, type StoreModule } from "@/lib/store";
+import { CARTS, MAX_QUANTITY, type CartItem } from "./cart";
 import order from "@/components/shop/order.module.css";
 import styles from "./store.module.css";
 
 /** The cart's lines: photo, title and options, the price, a quantity stepper and Remove. `stock` comes from the latest quote. */
-export function CartLines({ items, stock, editable = true }: { items: CartItem[]; stock?: Map<string, number>; editable?: boolean }) {
+export function CartLines({ items, stock, editable = true, module = "shop" }: { items: CartItem[]; stock?: Map<string, number>; editable?: boolean; module?: StoreModule }) {
+  const { setQuantity } = CARTS[module];
   return (
     <ul className={styles.lines}>
       {items.map((item) => {
@@ -20,7 +21,7 @@ export function CartLines({ items, stock, editable = true }: { items: CartItem[]
           <li key={item.variantId} className={styles.line}>
             <span className={styles.thumb}>{item.photoUrl ? <img src={item.photoUrl} width={64} height={64} alt="" loading="lazy" decoding="async" /> : <Icon name="bag" size={24} />}</span>
             <span className={styles.lineText}>
-              <Link href={`/products/${item.productId}`} className={styles.lineTitle}>
+              <Link href={STORE_KIND[module].product(item.productId)} className={styles.lineTitle}>
                 {item.title}
               </Link>
               {item.options.length > 0 && <span className={order.small}>{optionsText(item.options)}</span>}

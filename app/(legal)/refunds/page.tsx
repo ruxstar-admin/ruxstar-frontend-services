@@ -191,6 +191,24 @@ export default function RefundsPage() {
         </li>
       </ul>
 
+      <h2>Grocery orders</h2>
+      <ul>
+        <li>
+          Grocery orders follow the local shop rules above: you can cancel until the store packs your order and get everything back,
+          and a paid order the store doesn&apos;t accept in time (usually 2 hours) is cancelled and refunded automatically.
+        </li>
+        <li>
+          If the store doesn&apos;t have an item, it marks it unavailable before packing. You get that item&apos;s price back straight
+          away, with its share of any offer taken off, and the rest of the order goes ahead. If nothing is left, the whole order is
+          cancelled and refunded, including the delivery fee and the Ruxstar fee.
+        </li>
+        <li>
+          Fresh and perishable items, such as fruit, vegetables, dairy and bakery, are marked on the product and can&apos;t be
+          returned. Other grocery items can be returned within the store&apos;s return window (usually 2 days), the same way as local
+          shop returns.
+        </li>
+      </ul>
+
       <h2>Questions</h2>
       <p>
         If a refund hasn&apos;t arrived after 7 working days, or you think a rule was applied wrongly, message us from{" "}

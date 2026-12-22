@@ -1,5 +1,16 @@
 import { signedIn } from "./account";
 import { API_URL, ApiError, type ApiErrorBody } from "./client";
+import type {
+  GroceryCategory,
+  GroceryProductInput,
+  GroceryProductPatch,
+  GroceryRulesView,
+  GrocerySetupInput,
+  GrocerySetupView,
+  GroceryStoreDetail,
+  SlotsView,
+  UnavailableInput,
+} from "./grocery-types";
 import type { MyReview, Review } from "./reviews";
 import type { Page } from "./social";
 import type {
@@ -39,6 +50,26 @@ import type {
 } from "./store-types";
 
 export type * from "./store-types";
+export type {
+  GroceryCategory,
+  GroceryHours,
+  GroceryProductInput,
+  GroceryProductPatch,
+  GroceryRules,
+  GroceryRulesView,
+  GrocerySetupInput,
+  GrocerySetupView,
+  GroceryStoreDetail,
+  OpenSlot,
+  PackInput,
+  SlotsView,
+  UnavailableInput,
+  WeeklySlot,
+  WeeklySlotInput,
+} from "./grocery-types";
+
+/** Local shops and grocery stores run on one engine with the same routes under their own paths. */
+export type StoreModule = "shop" | "grocery";
 
 type Query = Record<string, string | number | boolean | undefined>;
 interface Call {
@@ -96,163 +127,234 @@ async function fetchPublic<T>(path: string): Promise<T | null> {
   }
 }
 
-// Finding shops and products. These work signed out too.
+/** For the server: the first page of a public list, cached for a minute like the page. */
+async function fetchPublicPage<T>(path: string): Promise<Page<T> | null> {
+  try {
+    const res = await fetch(`${API_URL}${path}`, { headers: { "X-Client": "web" }, next: { revalidate: 60 } });
+    if (!res.ok) return null;
+    const body = (await res.json()) as { data: T[]; meta: { nextCursor?: string | null } };
+    return { items: body.data, nextCursor: body.meta?.nextCursor ?? null };
+  } catch {
+    return null;
+  }
+}
+
+/** Where each module's routes are: customers', the owner's and the console's. */
+const BASES: Record<StoreModule, { customer: string; vendor: string; console: string }> = {
+  shop: { customer: "/v1/shop", vendor: "/v1/vendor", console: "/v1/ruxstar/shop" },
+  grocery: { customer: "/v1/grocery", vendor: "/v1/vendor/grocery", console: "/v1/ruxstar/grocery" },
+};
+
+/** Everything the two modules share, against one module's routes. */
+function storeApi(module: StoreModule) {
+  const { customer: at, vendor, console: consoleAt } = BASES[module];
+  const reviewPath = (orderId: string, productId: string) => `${at}/orders/${enc(orderId)}/products/${enc(productId)}/review`;
+
+  return {
+    // Finding stores and products. These work signed out too.
+
+    listStores: (filters: StoreFilters, cursor?: string) => list<StoreCard>(`${at}/`, { ...filters, cursor }),
+
+    getStore: (id: string) => one<StoreDetail>("GET", `${at}/${enc(id)}`),
+
+    fetchPublicStore: (id: string) => (isId(id) ? fetchPublic<StoreDetail>(`${at}/${id}`) : Promise.resolve(null)),
+
+    listProducts: (filters: ProductFilters, cursor?: string, limit?: number) => list<ProductCard>(`${at}/products`, { ...filters, cursor, limit }),
+
+    /** For the server: a store's first products, cached for a minute like its page. */
+    fetchPublicProducts: async (shopId: string, limit: number) =>
+      isId(shopId) ? fetchPublicPage<ProductCard>(`${at}/products?shop=${shopId}&limit=${limit}`) : null,
+
+    getProduct: (id: string) => one<ProductDetail>("GET", `${at}/products/${enc(id)}`),
+
+    fetchPublicProduct: async (id: string): Promise<ProductDetail | null> => {
+      if (!isId(id)) return null;
+      const product = await fetchPublic<ProductDetail>(`${at}/products/${id}`);
+      return product?.status === "live" ? product : null;
+    },
+
+    productReviews: (id: string, cursor?: string, limit?: number) => list<Review>(`${at}/products/${enc(id)}/reviews`, { cursor, limit }),
+
+    /** For the server: a product's first reviews, cached for a minute like the page. */
+    fetchProductReviews: async (id: string, limit: number) => (isId(id) ? fetchPublicPage<Review>(`${at}/products/${id}/reviews?limit=${limit}`) : null),
+
+    // The cart and ordering.
+
+    /** Prices the cart as it is now; nothing is held. A sold-out line is an error naming it. */
+    quoteCart: (shopId: string, body: QuoteInput) => one<Quote>("POST", `${at}/${enc(shopId)}/quote`, { body }),
+
+    /** Pass the same key when retrying the same click. */
+    placeStoreOrder: (shopId: string, body: PlaceInput, key: string) => one<Placed>("POST", `${at}/${enc(shopId)}/orders`, { body, key }),
+
+    // Your orders.
+
+    myStoreOrders: (view: MyOrdersView, cursor?: string) => list<StoreOrder>(`${at}/orders`, { view, cursor }),
+
+    getStoreOrder: (id: string) => one<StoreOrder>("GET", `${at}/orders/${enc(id)}`),
+
+    payStoreOrder: (id: string, returnTo: string) => one<{ checkoutUrl: string }>("POST", `${at}/orders/${enc(id)}/pay`, { body: { returnTo } }),
+
+    /** Before the store packs it: everything back. */
+    cancelStoreOrder: (id: string, reason: string | undefined, key: string) =>
+      one<StoreOrder>("POST", `${at}/orders/${enc(id)}/cancel`, { body: reason ? { reason } : {}, key }),
+
+    returnStoreOrder: (id: string, body: ReturnInput, key: string) => one<StoreOrder>("POST", `${at}/orders/${enc(id)}/return`, { body, key }),
+
+    /** Null until the customer reviews it. */
+    myProductReview: (orderId: string, productId: string) => one<MyReview | null>("GET", reviewPath(orderId, productId)),
+
+    writeProductReview: async (orderId: string, productId: string, body: { rating: number; text?: string | null }) =>
+      (await one<MyReview>("PUT", reviewPath(orderId, productId), { body }))!,
+
+    deleteProductReview: async (orderId: string, productId: string) => {
+      await one<{ done: true }>("DELETE", reviewPath(orderId, productId));
+    },
+
+    reportStoreReview: async (reviewId: string, body: { reason: string; note?: string }) => {
+      await one<{ done: true }>("POST", `${at}/reviews/${enc(reviewId)}/report`, { body });
+    },
+
+    // The owner's products.
+
+    businessProducts: (businessId: string, filters: VendorProductFilters, cursor?: string) =>
+      list<VendorProduct>(`${vendor}/businesses/${enc(businessId)}/products`, { ...filters, cursor }),
+
+    vendorProduct: (id: string) => one<VendorProduct>("GET", `${vendor}/products/${enc(id)}`),
+
+    deleteProduct: (id: string) => one<{ done: true }>("DELETE", `${vendor}/products/${enc(id)}`),
+
+    /** JPEG, PNG or WebP up to 8 MB. One per product; a new one replaces it. */
+    setProductPhoto: (id: string, file: Blob) => one<VendorProduct>("PUT", `${vendor}/products/${enc(id)}/photo`, { file }),
+
+    removeProductPhoto: (id: string) => one<VendorProduct>("DELETE", `${vendor}/products/${enc(id)}/photo`),
+
+    // The desk: the owner, and team members with the module's permissions.
+
+    deskStores: async () => (await list<DeskStore>(`${at}/desk/stores`)).items,
+
+    deskOrders: (shopId: string, view: DeskOrdersView, cursor?: string) => list<DeskOrder>(`${at}/desk/stores/${enc(shopId)}/orders`, { view, cursor }),
+
+    deskOrder: (id: string) => one<DeskOrder>("GET", `${at}/desk/orders/${enc(id)}`),
+
+    moveDeskOrder: (id: string, status: MoveTo, key: string) => one<DeskOrder>("POST", `${at}/desk/orders/${enc(id)}/move`, { body: { status }, key }),
+
+    /** The customer gets everything back and the stock goes back. */
+    cancelDeskOrder: (id: string, reason: string, key: string) => one<DeskOrder>("POST", `${at}/desk/orders/${enc(id)}/cancel`, { body: { reason }, key }),
+
+    deskDeliveryOptions: (id: string) => one<DeliveryOptions>("GET", `${at}/desk/orders/${enc(id)}/delivery`),
+
+    assignDeskDelivery: (id: string, choice: AssignChoice, key: string) => one<DeskOrder>("POST", `${at}/desk/orders/${enc(id)}/delivery`, { body: choice, key }),
+
+    /** Before the rider picks it up; the order stays packed. */
+    cancelDeskDelivery: (id: string) => one<DeskOrder>("DELETE", `${at}/desk/orders/${enc(id)}/delivery`),
+
+    /** Turning it down needs a note the customer reads. */
+    decideDeskReturn: (id: string, body: { decision: "approve" | "reject"; note?: string }, key: string) =>
+      one<DeskOrder>("POST", `${at}/desk/orders/${enc(id)}/return/decide`, { body, key }),
+
+    /** The items are back: the customer is refunded out of the store's share. */
+    receivedDeskReturn: (id: string, note: string | undefined, key: string) =>
+      one<DeskOrder>("POST", `${at}/desk/orders/${enc(id)}/return/received`, { body: note ? { note } : {}, key }),
+
+    deskProducts: (shopId: string, filters: VendorProductFilters, cursor?: string) =>
+      list<VendorProduct>(`${at}/desk/stores/${enc(shopId)}/products`, { ...filters, cursor }),
+
+    /** Each variant sent is set to the number given. */
+    setDeskStock: (id: string, variants: { variantId: string; stock: number }[]) =>
+      one<VendorProduct>("PUT", `${at}/desk/products/${enc(id)}/stock`, { body: { variants } }),
+
+    // The console.
+
+    consoleStores: (filters: { city?: string; q?: string }, cursor?: string) => list<ConsoleStore>(`${consoleAt}/stores`, { ...filters, cursor }),
+
+    consoleStore: (id: string) => one<ConsoleStoreDetail>("GET", `${consoleAt}/stores/${enc(id)}`),
+
+    consoleProducts: (filters: { status?: ProductStatus; shop?: string; city?: string; q?: string }, cursor?: string) =>
+      list<ConsoleProduct>(`${consoleAt}/products`, { ...filters, cursor }),
+
+    consoleProduct: (id: string) => one<ConsoleProduct>("GET", `${consoleAt}/products/${enc(id)}`),
+
+    /** It leaves the listings for good; the store is told the reason. */
+    takeDownProduct: (id: string, reason: string, key: string) => one<ConsoleProduct>("POST", `${consoleAt}/products/${enc(id)}/take-down`, { body: { reason }, key }),
+
+    consoleOrders: (filters: ConsoleOrderFilters, cursor?: string) => list<ConsoleOrder>(`${consoleAt}/orders`, { ...filters, cursor }),
+
+    consoleOrder: (id: string) => one<ConsoleOrder>("GET", `${consoleAt}/orders/${enc(id)}`),
+
+    consoleCancelOrder: (id: string, reason: string, key: string) => one<ConsoleOrder>("POST", `${consoleAt}/orders/${enc(id)}/cancel`, { body: { reason }, key }),
+
+    /** refund: the items are back (or needn't be), pay the customer now. Both sides read the note. */
+    consoleDecideReturn: (id: string, body: { decision: "approve" | "reject" | "refund"; note: string }, key: string) =>
+      one<ConsoleOrder>("POST", `${consoleAt}/orders/${enc(id)}/return`, { body, key }),
+  };
+}
+
+export type StoreApi = ReturnType<typeof storeApi>;
+
+/** Each module's routes, for screens shared by local shops and grocery stores. */
+export const STORE_API: Record<StoreModule, StoreApi> = { shop: storeApi("shop"), grocery: storeApi("grocery") };
+
+export const {
+  listStores,
+  getStore,
+  fetchPublicStore,
+  listProducts,
+  fetchPublicProducts,
+  getProduct,
+  fetchPublicProduct,
+  productReviews,
+  fetchProductReviews,
+  quoteCart,
+  placeStoreOrder,
+  myStoreOrders,
+  getStoreOrder,
+  payStoreOrder,
+  cancelStoreOrder,
+  returnStoreOrder,
+  myProductReview,
+  writeProductReview,
+  deleteProductReview,
+  reportStoreReview,
+  businessProducts,
+  vendorProduct,
+  deleteProduct,
+  setProductPhoto,
+  removeProductPhoto,
+  deskStores,
+  deskOrders,
+  deskOrder,
+  moveDeskOrder,
+  cancelDeskOrder,
+  deskDeliveryOptions,
+  assignDeskDelivery,
+  cancelDeskDelivery,
+  decideDeskReturn,
+  receivedDeskReturn,
+  deskProducts,
+  setDeskStock,
+  consoleStores,
+  consoleStore,
+  consoleProducts,
+  consoleProduct,
+  takeDownProduct,
+  consoleOrders,
+  consoleOrder,
+  consoleCancelOrder,
+  consoleDecideReturn,
+} = STORE_API.shop;
+
+// Local shops only.
 
 export const storeRules = () => one<StoreRulesView>("GET", "/v1/shop/rules");
-
-export const listStores = (filters: StoreFilters, cursor?: string) => list<StoreCard>("/v1/shop/", { ...filters, cursor });
-
-export const getStore = (id: string) => one<StoreDetail>("GET", `/v1/shop/${enc(id)}`);
-
-export const fetchPublicStore = (id: string) => (isId(id) ? fetchPublic<StoreDetail>(`/v1/shop/${id}`) : Promise.resolve(null));
-
-export const listProducts = (filters: ProductFilters, cursor?: string, limit?: number) => list<ProductCard>("/v1/shop/products", { ...filters, cursor, limit });
-
-/** For the server: a shop's first products, cached for a minute like its page. */
-export async function fetchPublicProducts(shopId: string, limit: number): Promise<Page<ProductCard> | null> {
-  if (!isId(shopId)) return null;
-  try {
-    const res = await fetch(`${API_URL}/v1/shop/products?shop=${shopId}&limit=${limit}`, { headers: { "X-Client": "web" }, next: { revalidate: 60 } });
-    if (!res.ok) return null;
-    const body = (await res.json()) as { data: ProductCard[]; meta: { nextCursor?: string | null } };
-    return { items: body.data, nextCursor: body.meta?.nextCursor ?? null };
-  } catch {
-    return null;
-  }
-}
-
-export const getProduct = (id: string) => one<ProductDetail>("GET", `/v1/shop/products/${enc(id)}`);
-
-export async function fetchPublicProduct(id: string): Promise<ProductDetail | null> {
-  if (!isId(id)) return null;
-  const product = await fetchPublic<ProductDetail>(`/v1/shop/products/${id}`);
-  return product?.status === "live" ? product : null;
-}
-
-export const productReviews = (id: string, cursor?: string, limit?: number) => list<Review>(`/v1/shop/products/${enc(id)}/reviews`, { cursor, limit });
-
-/** For the server: a product's first reviews, cached for a minute like the page. */
-export async function fetchProductReviews(id: string, limit: number): Promise<Page<Review> | null> {
-  if (!isId(id)) return null;
-  try {
-    const res = await fetch(`${API_URL}/v1/shop/products/${id}/reviews?limit=${limit}`, { headers: { "X-Client": "web" }, next: { revalidate: 60 } });
-    if (!res.ok) return null;
-    const body = (await res.json()) as { data: Review[]; meta: { nextCursor?: string | null } };
-    return { items: body.data, nextCursor: body.meta?.nextCursor ?? null };
-  } catch {
-    return null;
-  }
-}
-
-// The cart and ordering.
-
-/** Prices the cart as it is now; nothing is held. A sold-out line is an error naming it. */
-export const quoteCart = (shopId: string, body: QuoteInput) => one<Quote>("POST", `/v1/shop/${enc(shopId)}/quote`, { body });
-
-/** Pass the same key when retrying the same click. */
-export const placeStoreOrder = (shopId: string, body: PlaceInput, key: string) => one<Placed>("POST", `/v1/shop/${enc(shopId)}/orders`, { body, key });
-
-// Your orders.
-
-export const myStoreOrders = (view: MyOrdersView, cursor?: string) => list<StoreOrder>("/v1/shop/orders", { view, cursor });
-
-export const getStoreOrder = (id: string) => one<StoreOrder>("GET", `/v1/shop/orders/${enc(id)}`);
-
-export const payStoreOrder = (id: string, returnTo: string) => one<{ checkoutUrl: string }>("POST", `/v1/shop/orders/${enc(id)}/pay`, { body: { returnTo } });
-
-/** Before the shop packs it: everything back. */
-export const cancelStoreOrder = (id: string, reason: string | undefined, key: string) =>
-  one<StoreOrder>("POST", `/v1/shop/orders/${enc(id)}/cancel`, { body: reason ? { reason } : {}, key });
-
-export const returnStoreOrder = (id: string, body: ReturnInput, key: string) => one<StoreOrder>("POST", `/v1/shop/orders/${enc(id)}/return`, { body, key });
-
-const reviewPath = (orderId: string, productId: string) => `/v1/shop/orders/${enc(orderId)}/products/${enc(productId)}/review`;
-
-/** Null until the customer reviews it. */
-export const myProductReview = (orderId: string, productId: string) => one<MyReview | null>("GET", reviewPath(orderId, productId));
-
-export const writeProductReview = async (orderId: string, productId: string, body: { rating: number; text?: string | null }) =>
-  (await one<MyReview>("PUT", reviewPath(orderId, productId), { body }))!;
-
-export const deleteProductReview = async (orderId: string, productId: string) => {
-  await one<{ done: true }>("DELETE", reviewPath(orderId, productId));
-};
-
-export const reportStoreReview = async (reviewId: string, body: { reason: string; note?: string }) => {
-  await one<{ done: true }>("POST", `/v1/shop/reviews/${enc(reviewId)}/report`, { body });
-};
-
-// The owner's setup.
 
 export const storeSetup = (businessId: string) => one<StoreSetupView>("GET", `/v1/vendor/businesses/${enc(businessId)}/shop`);
 
 export const saveStoreSetup = (businessId: string, body: StoreSetupInput) => one<StoreSetupView>("PUT", `/v1/vendor/businesses/${enc(businessId)}/shop`, { body });
 
-export const businessProducts = (businessId: string, filters: VendorProductFilters, cursor?: string) =>
-  list<VendorProduct>(`/v1/vendor/businesses/${enc(businessId)}/products`, { ...filters, cursor });
-
 export const createProduct = (businessId: string, body: ProductInput, key: string) =>
   one<VendorProduct>("POST", `/v1/vendor/businesses/${enc(businessId)}/products`, { body, key });
 
-export const vendorProduct = (id: string) => one<VendorProduct>("GET", `/v1/vendor/products/${enc(id)}`);
-
-export const deleteProduct = (id: string) => one<{ done: true }>("DELETE", `/v1/vendor/products/${enc(id)}`);
-
-/** JPEG, PNG or WebP up to 8 MB. One per product; a new one replaces it. */
-export const setProductPhoto = (id: string, file: Blob) => one<VendorProduct>("PUT", `/v1/vendor/products/${enc(id)}/photo`, { file });
-
-export const removeProductPhoto = (id: string) => one<VendorProduct>("DELETE", `/v1/vendor/products/${enc(id)}/photo`);
-
-// The desk: the owner, and team members with store permissions.
-
-export const deskStores = async () => (await list<DeskStore>("/v1/shop/desk/stores")).items;
-
-export const deskOrders = (shopId: string, view: DeskOrdersView, cursor?: string) => list<DeskOrder>(`/v1/shop/desk/stores/${enc(shopId)}/orders`, { view, cursor });
-
-export const deskOrder = (id: string) => one<DeskOrder>("GET", `/v1/shop/desk/orders/${enc(id)}`);
-
-export const moveDeskOrder = (id: string, status: MoveTo, key: string) => one<DeskOrder>("POST", `/v1/shop/desk/orders/${enc(id)}/move`, { body: { status }, key });
-
-/** The customer gets everything back and the stock goes back. */
-export const cancelDeskOrder = (id: string, reason: string, key: string) => one<DeskOrder>("POST", `/v1/shop/desk/orders/${enc(id)}/cancel`, { body: { reason }, key });
-
-export const deskDeliveryOptions = (id: string) => one<DeliveryOptions>("GET", `/v1/shop/desk/orders/${enc(id)}/delivery`);
-
-export const assignDeskDelivery = (id: string, choice: AssignChoice, key: string) => one<DeskOrder>("POST", `/v1/shop/desk/orders/${enc(id)}/delivery`, { body: choice, key });
-
-/** Before the rider picks it up; the order stays packed. */
-export const cancelDeskDelivery = (id: string) => one<DeskOrder>("DELETE", `/v1/shop/desk/orders/${enc(id)}/delivery`);
-
-/** Turning it down needs a note the customer reads. */
-export const decideDeskReturn = (id: string, body: { decision: "approve" | "reject"; note?: string }, key: string) =>
-  one<DeskOrder>("POST", `/v1/shop/desk/orders/${enc(id)}/return/decide`, { body, key });
-
-/** The items are back: the customer is refunded out of the shop's share. */
-export const receivedDeskReturn = (id: string, note: string | undefined, key: string) =>
-  one<DeskOrder>("POST", `/v1/shop/desk/orders/${enc(id)}/return/received`, { body: note ? { note } : {}, key });
-
-export const deskProducts = (shopId: string, filters: VendorProductFilters, cursor?: string) =>
-  list<VendorProduct>(`/v1/shop/desk/stores/${enc(shopId)}/products`, { ...filters, cursor });
-
 export const deskUpdateProduct = (id: string, body: ProductPatch) => one<VendorProduct>("PATCH", `/v1/shop/desk/products/${enc(id)}`, { body });
-
-/** Each variant sent is set to the number given. */
-export const setDeskStock = (id: string, variants: { variantId: string; stock: number }[]) =>
-  one<VendorProduct>("PUT", `/v1/shop/desk/products/${enc(id)}/stock`, { body: { variants } });
-
-// The console.
-
-export const consoleStores = (filters: { city?: string; q?: string }, cursor?: string) => list<ConsoleStore>("/v1/ruxstar/shop/stores", { ...filters, cursor });
-
-export const consoleStore = (id: string) => one<ConsoleStoreDetail>("GET", `/v1/ruxstar/shop/stores/${enc(id)}`);
-
-export const consoleProducts = (filters: { status?: ProductStatus; shop?: string; city?: string; q?: string }, cursor?: string) =>
-  list<ConsoleProduct>("/v1/ruxstar/shop/products", { ...filters, cursor });
-
-export const consoleProduct = (id: string) => one<ConsoleProduct>("GET", `/v1/ruxstar/shop/products/${enc(id)}`);
-
-/** It leaves the listings for good; the shop is told the reason. */
-export const takeDownProduct = (id: string, reason: string, key: string) => one<ConsoleProduct>("POST", `/v1/ruxstar/shop/products/${enc(id)}/take-down`, { body: { reason }, key });
 
 export const bannedCategories = async () => (await list<BannedCategory>("/v1/ruxstar/shop/banned")).items;
 
@@ -261,12 +363,33 @@ export const createBanned = (body: { key: string; name: string; words: string[] 
 export const updateBanned = (bannedKey: string, body: { name?: string; words?: string[]; active?: boolean }) =>
   one<BannedCategory>("PATCH", `/v1/ruxstar/shop/banned/${enc(bannedKey)}`, { body });
 
-export const consoleOrders = (filters: ConsoleOrderFilters, cursor?: string) => list<ConsoleOrder>("/v1/ruxstar/shop/orders", { ...filters, cursor });
+// Grocery stores only: delivery windows, aisles, packs, and lines the store didn't have.
 
-export const consoleOrder = (id: string) => one<ConsoleOrder>("GET", `/v1/ruxstar/shop/orders/${enc(id)}`);
+export const groceryRules = () => one<GroceryRulesView>("GET", "/v1/grocery/rules");
 
-export const consoleCancelOrder = (id: string, reason: string, key: string) => one<ConsoleOrder>("POST", `/v1/ruxstar/shop/orders/${enc(id)}/cancel`, { body: { reason }, key });
+export const groceryCategories = async () => (await list<GroceryCategory>("/v1/grocery/categories")).items;
 
-/** refund: the items are back (or needn't be), pay the customer now. Both sides read the note. */
-export const consoleDecideReturn = (id: string, body: { decision: "approve" | "reject" | "refund"; note: string }, key: string) =>
-  one<ConsoleOrder>("POST", `/v1/ruxstar/shop/orders/${enc(id)}/return`, { body, key });
+export const getGroceryStore = (id: string) => one<GroceryStoreDetail>("GET", `/v1/grocery/${enc(id)}`);
+
+export const fetchPublicGroceryStore = (id: string) => (isId(id) ? fetchPublic<GroceryStoreDetail>(`/v1/grocery/${id}`) : Promise.resolve(null));
+
+/** As soon as possible, and the windows open in the next few days with what's left in each. */
+export const grocerySlots = (storeId: string) => one<SlotsView>("GET", `/v1/grocery/${enc(storeId)}/slots`);
+
+export const grocerySetup = (businessId: string) => one<GrocerySetupView>("GET", `/v1/vendor/grocery/businesses/${enc(businessId)}/grocery`);
+
+export const saveGrocerySetup = (businessId: string, body: GrocerySetupInput) =>
+  one<GrocerySetupView>("PUT", `/v1/vendor/grocery/businesses/${enc(businessId)}/grocery`, { body });
+
+export const createGroceryProduct = (businessId: string, body: GroceryProductInput, key: string) =>
+  one<VendorProduct>("POST", `/v1/vendor/grocery/businesses/${enc(businessId)}/products`, { body, key });
+
+/** The owner's edit. Sending packs replaces them, stock included. */
+export const updateGroceryProduct = (id: string, body: GroceryProductPatch) => one<VendorProduct>("PATCH", `/v1/vendor/grocery/products/${enc(id)}`, { body });
+
+/** The team's edit, with "Edit products". */
+export const deskUpdateGroceryProduct = (id: string, body: GroceryProductPatch) => one<VendorProduct>("PATCH", `/v1/grocery/desk/products/${enc(id)}`, { body });
+
+/** Before it's packed: the lines are refunded and sold out. Marking every line cancels the order. */
+export const markUnavailable = (id: string, body: UnavailableInput, key: string) =>
+  one<DeskOrder>("POST", `/v1/grocery/desk/orders/${enc(id)}/unavailable`, { body, key });

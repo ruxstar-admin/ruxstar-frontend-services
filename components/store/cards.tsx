@@ -3,7 +3,7 @@ import { Icon } from "@/components/ui";
 import { coverGradient, initialOf, money } from "@/lib/api/shops";
 import { ratingShort } from "@/lib/api/reviews";
 import type { ProductCard, StoreCard as Card, StorePhoto } from "@/lib/api/store-types";
-import { discountPercent, methodsLine, storeTypeLabel } from "@/lib/store";
+import { discountPercent, methodsLine, PERISHABLE_LABEL, STORE_KIND, storeTypeLabel, type StoreModule } from "@/lib/store";
 import shop from "@/components/shop/shop.module.css";
 import events from "@/components/events/events.module.css";
 import styles from "./store.module.css";
@@ -37,17 +37,18 @@ export function ProductPhoto({ photo, title, eager, className = styles.square, o
   );
 }
 
-/** A product in a shop's grid: photo, title, the price with the MRP struck, and "Sold out". */
+/** A product in a store's grid: photo, title, the price with the MRP struck, "Sold out", and "Fresh" for perishable groceries. */
 export function ProductTile({ product, eager }: { product: ProductCard; eager?: boolean }) {
   const many = product.mrpFrom !== null && product.mrpFrom < product.priceFrom;
   return (
-    <Link href={`/products/${product.id}`} className={styles.tile}>
+    <Link href={STORE_KIND[product.grocery ? "grocery" : "shop"].product(product.id)} className={styles.tile}>
       <span className={styles.square} data-out={!product.inStock || undefined}>
         {product.photo ? (
           <img src={product.photo.url} width={product.photo.width} height={product.photo.height} alt="" loading={eager ? "eager" : "lazy"} decoding="async" />
         ) : (
           <Icon name="bag" size={36} />
         )}
+        {product.grocery?.perishable && <span className={styles.fresh}>{PERISHABLE_LABEL}</span>}
         {!product.inStock && <span className={styles.badge}>Sold out</span>}
       </span>
       <span className={styles.tileBody}>
@@ -63,10 +64,10 @@ export function ProductTile({ product, eager }: { product: ProductCard; eager?: 
   );
 }
 
-/** A local shop on Discover: cover, name, kind, where, delivery or pickup, and its rating. */
-export function StoreCard({ store, eager, index }: { store: Card; eager?: boolean; index: number }) {
+/** A local shop or grocery store on Discover: cover, name, kind, where, delivery or pickup, and its rating. */
+export function StoreCard({ store, eager, index, module = "shop" }: { store: Card; eager?: boolean; index: number; module?: StoreModule }) {
   return (
-    <Link href={`/shops/${store.id}`} className={shop.card} style={{ animationDelay: `${Math.min(index, 8) * 30}ms` }}>
+    <Link href={STORE_KIND[module].store(store.id)} className={shop.card} style={{ animationDelay: `${Math.min(index, 8) * 30}ms` }}>
       <div className={shop.cover} data-closed={!store.open || undefined} style={store.photoUrl ? undefined : { background: coverGradient(store.name) }}>
         {store.photoUrl ? (
           <img src={store.photoUrl} width={640} height={360} alt={`Photo of ${store.name}`} loading={eager ? "eager" : "lazy"} decoding="async" />

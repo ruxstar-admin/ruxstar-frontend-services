@@ -27,7 +27,6 @@ const MODULE_ICON: Record<BusinessModule, IconName> = {
   gym: "dumbbell",
   grocery: "bag",
 };
-/** Grocery orders are only in the app for now. */
 const ORDER_PATH: Record<BusinessModule, string | null> = {
   pod: "/orders",
   events: "/tickets",
@@ -40,7 +39,7 @@ const ORDER_PATH: Record<BusinessModule, string | null> = {
   clinic: "/appointments/clinic",
   halls: "/hall-bookings",
   gym: "/gym-memberships",
-  grocery: null,
+  grocery: "/orders/grocery",
 };
 
 function PaymentItem({ payment, open, onToggle }: { payment: Payment; open: boolean; onToggle: () => void }) {

@@ -24,7 +24,7 @@ import { listVenues } from "@/lib/api/halls";
 import { MODULE_LABEL, shops, type BusinessModule } from "@/lib/api/shops";
 import type { Page } from "@/lib/api/social";
 import { listProperties } from "@/lib/api/stays";
-import { listStores } from "@/lib/api/store";
+import { listStores, STORE_API } from "@/lib/api/store";
 import { listGrounds } from "@/lib/api/turf";
 import { MODULE_ICON } from "@/lib/api/vendor";
 import styles from "@/components/shop/shop.module.css";
@@ -74,6 +74,12 @@ function load(module: BusinessModule, q: string): Promise<Page<ReactNode>> {
       return first(listStores(short), (s, i) => (
         <li key={s.id}>
           <StoreCard store={s} index={i} />
+        </li>
+      ));
+    case "grocery":
+      return first(STORE_API.grocery.listStores(short), (s, i) => (
+        <li key={s.id}>
+          <StoreCard store={s} index={i} module="grocery" />
         </li>
       ));
     case "gigs":

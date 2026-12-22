@@ -47,10 +47,9 @@ const WHEN: Record<ReviewModule, string> = {
 function reviewedLink(review: ShopReview, team: boolean): { href: string; label: string } | null {
   const reviewModule = moduleOf(review);
   if (reviewModule === "pod") return { href: team ? `/work/order/${review.orderId}` : `/vendor/orders/${review.orderId}`, label: "Open order" };
-  // Grocery orders are only in the app for now.
-  if (team || !review.listing || reviewModule === "grocery") return null;
+  if (team || !review.listing) return null;
   const type: ListingType = review.listing.type;
-  if (type === "product") return { href: `/store/orders/${review.orderId}`, label: "Open order" };
+  if (type === "product") return { href: reviewModule === "grocery" ? `/desk/grocery/orders/${review.orderId}` : `/store/orders/${review.orderId}`, label: "Open order" };
   if (type === "ground") return { href: `/board/bookings/${review.orderId}`, label: "Open booking" };
   if (type === "property") return { href: `/beds/reservations/${review.orderId}`, label: "Open reservation" };
   if (type === "place") return { href: `/desk/${reviewModule}/bookings/${review.orderId}`, label: "Open appointment" };

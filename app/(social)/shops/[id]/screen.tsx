@@ -8,13 +8,14 @@ import { usePages } from "@/components/social/use-pages";
 import { Fact } from "@/components/stays/pieces";
 import { ProductTile } from "@/components/store/cards";
 import { cartCount, useCart } from "@/components/store/cart";
+import { AisleChips, GroceryFacts } from "@/components/store/grocery";
 import { formError } from "@/lib/api/account";
 import { ApiError } from "@/lib/api/client";
 import { ratingLine } from "@/lib/api/reviews";
 import { coverGradient, initialOf, money } from "@/lib/api/shops";
 import type { Page } from "@/lib/api/social";
-import { getStore, listProducts, type ProductCard, type StoreDetail } from "@/lib/api/store";
-import { deliveryAreaLine, directionsUrl, feeLine, methodsLine, plural, storeTypeLabel } from "@/lib/store";
+import { STORE_API, type ProductCard, type StoreDetail } from "@/lib/api/store";
+import { deliveryAreaLine, directionsUrl, feeLine, methodsLine, plural, STORE_KIND, storeTypeLabel, type StoreModule } from "@/lib/store";
 import social from "@/components/social/social.module.css";
 import shop from "@/components/shop/shop.module.css";
 import order from "@/components/shop/order.module.css";
@@ -24,8 +25,11 @@ import styles from "@/components/store/store.module.css";
 const DEBOUNCE_MS = 300;
 const PAGE_SIZE = 24;
 
-function Products({ storeId, q, initial }: { storeId: string; q: string; initial?: Page<ProductCard> }) {
-  const load = useCallback((cursor?: string) => listProducts({ shop: storeId, ...(q ? { q } : {}) }, cursor, PAGE_SIZE), [storeId, q]);
+function Products({ storeId, q, aisle, initial, module }: { storeId: string; q: string; aisle: string; initial?: Page<ProductCard>; module: StoreModule }) {
+  const load = useCallback(
+    (cursor?: string) => STORE_API[module].listProducts({ shop: storeId, ...(q ? { q } : {}), ...(aisle ? { category: aisle } : {}) }, cursor, PAGE_SIZE),
+    [storeId, q, aisle, module],
+  );
   const { items, loading, loadingMore, hasMore, moreFailed, error, more, reload } = usePages(load, initial);
   if (loading) {
     return (
@@ -47,7 +51,7 @@ function Products({ storeId, q, initial }: { storeId: string; q: string; initial
     );
   }
   if (!items.length) {
-    return <p className={order.small}>{q ? "Nothing here matches. Try another word." : "No products yet. Check back soon."}</p>;
+    return <p className={order.small}>{q ? "Nothing here matches. Try another word." : aisle ? "Nothing in this aisle yet." : "No products yet. Check back soon."}</p>;
   }
   return (
     <>
@@ -74,10 +78,12 @@ function Products({ storeId, q, initial }: { storeId: string; q: string; initial
   );
 }
 
-function StoreView({ store, products }: { store: StoreDetail; products: Page<ProductCard> | null }) {
-  const cart = useCart();
+function StoreView({ store, products, module }: { store: StoreDetail; products: Page<ProductCard> | null; module: StoreModule }) {
+  const kind = STORE_KIND[module];
+  const cart = useCart(module);
   const [text, setText] = useState("");
   const [q, setQ] = useState("");
+  const [aisle, setAisle] = useState("");
   const { setup } = store;
   const photos = store.photos;
   const inCart = cart?.shop.id === store.id ? cartCount(cart) : 0;
@@ -128,13 +134,14 @@ function StoreView({ store, products }: { store: StoreDetail; products: Page<Pro
         <Fact
           icon="truck"
           title={methodsLine(setup)}
-          detail={[setup.delivery ? `${deliveryAreaLine(setup, store.city)} · ${feeLine(setup.deliveryFee)}` : null, setup.pickup ? "Pick up from the shop" : null]
+          detail={[setup.delivery ? `${deliveryAreaLine(setup, store.city)} · ${feeLine(setup.deliveryFee)}` : null, setup.pickup ? `Pick up from the ${kind.word}` : null]
             .filter(Boolean)
             .join(" · ")}
         />
+        {store.grocery && <GroceryFacts info={store.grocery} delivery={setup.delivery} />}
         {setup.minOrder > 0 && <Fact icon="bag" title={`Smallest order ${money(setup.minOrder)}`} />}
         <Fact icon="return" title={store.returnDays ? `Returns within ${plural(store.returnDays, "day")}` : "No returns"} detail={store.returnRule} />
-        {store.rating.count > 0 && <Fact icon="star" title={ratingLine(store.rating)} detail="Across the shop’s products" />}
+        {store.rating.count > 0 && <Fact icon="star" title={ratingLine(store.rating)} detail={`Across the ${kind.word}’s products`} />}
         <a className={events.textLink} href={directionsUrl({ name: store.name, address: store.address, point: store.point })} target="_blank" rel="noreferrer">
           Get directions
         </a>
@@ -161,13 +168,14 @@ function StoreView({ store, products }: { store: StoreDetail; products: Page<Pro
               value={text}
               onChange={(e) => setText(e.target.value)}
               placeholder={`Search ${store.name}`}
-              aria-label="Search this shop"
+              aria-label={`Search this ${kind.word}`}
               autoComplete="off"
               maxLength={60}
             />
           </label>
         )}
-        <Products key={q} storeId={store.id} q={q} initial={!q && products ? products : undefined} />
+        {module === "grocery" && store.products > 0 && <AisleChips value={aisle} onChange={setAisle} />}
+        <Products key={`${q}|${aisle}`} storeId={store.id} q={q} aisle={aisle} module={module} initial={!q && !aisle && products ? products : undefined} />
       </section>
 
       {inCart > 0 && (
@@ -176,7 +184,7 @@ function StoreView({ store, products }: { store: StoreDetail; products: Page<Pro
             <strong>{`${plural(inCart, "item")} in your cart`}</strong>
             <span className={order.faint}>{store.name}</span>
           </span>
-          <ButtonLink href="/cart" icon={<Icon name="bag" size={18} />}>
+          <ButtonLink href={kind.cart} icon={<Icon name="bag" size={18} />}>
             View cart
           </ButtonLink>
         </div>
@@ -186,25 +194,36 @@ function StoreView({ store, products }: { store: StoreDetail; products: Page<Pro
 }
 
 /**
- * A local shop: photos, where it is, delivery or pickup with the fee, returns, and its products. The page arrives from the
- * server with the shop and its first products; when you're signed in the shop is fetched again here, so its owner sees
- * why nobody can order and everyone sees whether it is open right now.
+ * A local shop or grocery store: photos, where it is, delivery or pickup with the fee, returns, and its products. The page
+ * arrives from the server with the store and its first products; when you're signed in the store is fetched again here, so
+ * its owner sees why nobody can order and everyone sees whether it is open right now. Grocery stores add their hours,
+ * delivery windows and aisles.
  */
-export function StoreScreen({ id, initial, products }: { id: string; initial: StoreDetail | null; products: Page<ProductCard> | null }) {
+export function StoreScreen({
+  id,
+  initial,
+  products,
+  module = "shop",
+}: {
+  id: string;
+  initial: StoreDetail | null;
+  products: Page<ProductCard> | null;
+  module?: StoreModule;
+}) {
   const me = useMe();
   const [full, setFull] = useState<StoreDetail | null>(null);
   const [error, setError] = useState<unknown>(null);
 
   const load = useCallback(
     () =>
-      getStore(id).then(
+      STORE_API[module].getStore(id).then(
         (s) => {
           setFull(s);
           setError(null);
         },
         (err: unknown) => setError(err),
       ),
-    [id],
+    [id, module],
   );
 
   useEffect(() => {
@@ -217,15 +236,16 @@ export function StoreScreen({ id, initial, products }: { id: string; initial: St
   }, [me, load, initial]);
 
   const store = full ?? initial;
-  if (store) return <StoreView store={store} products={products} />;
+  if (store) return <StoreView store={store} products={products} module={module} />;
   if (error) {
     const gone = error instanceof ApiError && error.status === 404;
+    const word = STORE_KIND[module].word;
     return (
-      <Empty title={gone ? "Shop not found" : "Could not load this shop"}>
+      <Empty title={gone ? `${word.charAt(0).toUpperCase()}${word.slice(1)} not found` : `Could not load this ${word}`}>
         <p>{gone ? "It may have closed on Ruxstar or the link is wrong." : formError(error).message}</p>
         {gone ? (
-          <ButtonLink href="/discover?category=shop" variant="secondary">
-            Find shops
+          <ButtonLink href={STORE_KIND[module].find} variant="secondary">
+            {module === "grocery" ? "Find grocery stores" : "Find shops"}
           </ButtonLink>
         ) : (
           <Button variant="secondary" icon={<Icon name="refresh" size={16} />} onClick={() => void load()}>

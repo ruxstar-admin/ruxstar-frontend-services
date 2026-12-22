@@ -335,7 +335,9 @@ export function reviewsHref(review: { module?: ReviewModule; listing?: { type: L
         : type === "property"
           ? `/stays/${id}`
           : type === "product"
-            ? `/products/${id}`
+            ? review.module === "grocery"
+              ? `/grocery/products/${id}`
+              : `/products/${id}`
             : type === "gig"
               ? `/gigs/${id}`
               : type === "place"

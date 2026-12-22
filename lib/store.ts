@@ -1,6 +1,8 @@
 import { money } from "@/lib/api/shops";
+import type { StoreModule } from "@/lib/api/store";
 import type {
   ChosenOption,
+  DeliverySlot,
   DeskOrder,
   MoveTo,
   OrderLine,
@@ -16,6 +18,78 @@ import type {
 
 /** Same words as the app. Local shops are the `shop` module; the website calls them stores in code to keep them apart from print shops. */
 
+export type { StoreModule };
+
+/** Where each module's pages are, and what its customers call the business. Grocery stores share the shops' screens. */
+export interface StoreKind {
+  module: StoreModule;
+  /** "shop", "store". */
+  word: string;
+  store: (id: string) => string;
+  product: (id: string) => string;
+  cart: string;
+  checkout: string;
+  orders: string;
+  order: (id: string) => string;
+  /** Where the payment page sends the customer back to, before the order id. */
+  returnTo: string;
+  find: string;
+  desk: string;
+  deskStore: (id: string) => string;
+  deskOrder: (id: string) => string;
+  deskProducts: (id: string) => string;
+  setup: (businessId: string) => string;
+  adminStores: string;
+  adminProducts: string;
+  adminOrders: string;
+  /** Team permissions start with it: "store.move", "grocery.move". */
+  permission: "store" | "grocery";
+}
+export const STORE_KIND: Record<StoreModule, StoreKind> = {
+  shop: {
+    module: "shop",
+    word: "shop",
+    store: (id) => `/shops/${id}`,
+    product: (id) => `/products/${id}`,
+    cart: "/cart",
+    checkout: "/cart/checkout",
+    orders: "/orders?tab=shops",
+    order: (id) => `/orders/shop/${id}`,
+    returnTo: "/orders/shop",
+    find: "/discover?category=shop",
+    desk: "/store",
+    deskStore: (id) => `/store/${id}`,
+    deskOrder: (id) => `/store/orders/${id}`,
+    deskProducts: (id) => `/store/${id}/products`,
+    setup: (id) => `/vendor/businesses/${id}/store`,
+    adminStores: "/admin/stores",
+    adminProducts: "/admin/store-products",
+    adminOrders: "/admin/store-orders",
+    permission: "store",
+  },
+  grocery: {
+    module: "grocery",
+    word: "store",
+    store: (id) => `/grocery/${id}`,
+    product: (id) => `/grocery/products/${id}`,
+    cart: "/grocery/cart",
+    checkout: "/grocery/cart/checkout",
+    orders: "/orders?tab=grocery",
+    order: (id) => `/orders/grocery/${id}`,
+    returnTo: "/orders/grocery",
+    find: "/discover?category=grocery",
+    desk: "/desk/grocery",
+    deskStore: (id) => `/desk/grocery/${id}`,
+    deskOrder: (id) => `/desk/grocery/orders/${id}`,
+    deskProducts: (id) => `/desk/grocery/${id}/products`,
+    setup: (id) => `/vendor/businesses/${id}/grocery`,
+    adminStores: "/admin/grocery-stores",
+    adminProducts: "/admin/grocery-products",
+    adminOrders: "/admin/grocery-orders",
+    permission: "grocery",
+  },
+};
+
 export const STORE_TYPE_LABEL: Record<string, string> = {
   clothing: "Clothing",
   electronics: "Electronics",
@@ -24,7 +98,13 @@ export const STORE_TYPE_LABEL: Record<string, string> = {
   bakery: "Bakery",
   general_store: "General store",
 };
-export const storeTypeLabel = (type: string) => STORE_TYPE_LABEL[type] ?? "Shop";
+export const GROCERY_TYPE_LABEL: Record<string, string> = {
+  supermarket: "Supermarket",
+  kirana: "Kirana store",
+  fruits_vegetables: "Fruits & vegetables",
+  dairy: "Dairy",
+};
+export const storeTypeLabel = (type: string) => STORE_TYPE_LABEL[type] ?? GROCERY_TYPE_LABEL[type] ?? "Shop";
 
 export const STATUS: Record<StoreOrderStatus, { label: string; tone: "neutral" | "solid" | "success" | "warning" | "danger" }> = {
   awaiting_payment: { label: "Waiting for payment", tone: "warning" },
@@ -42,6 +122,9 @@ export const DESK_STATUS: Record<StoreOrderStatus, { label: string; tone: "neutr
   awaiting_payment: { label: "Not paid", tone: "warning" },
   paid: { label: "New", tone: "warning" },
 };
+/** The customer's words, with the module's name for the business. */
+export const statusOf = (module: StoreModule): typeof STATUS =>
+  module === "grocery" ? { ...STATUS, paid: { label: "Waiting for the store", tone: "solid" } } : STATUS;
 
 export const MOVE_ACTION: Record<MoveTo, string> = {
   accepted: "Accept order",
@@ -167,14 +250,19 @@ export interface TimelineStep {
 }
 
 /** Where an order is: paid, accepted, packed, on its way or ready, delivered, and the return window after. */
-export function orderTimeline(o: Pick<StoreOrder | DeskOrder, "status" | "method" | "timeline" | "deliveredAt" | "returnUntil" | "return" | "acceptBy">, forShop = false, now = Date.now()): TimelineStep[] {
+export function orderTimeline(
+  o: Pick<StoreOrder | DeskOrder, "status" | "method" | "timeline" | "deliveredAt" | "returnUntil" | "return" | "acceptBy">,
+  forShop = false,
+  now = Date.now(),
+  word = "shop",
+): TimelineStep[] {
   const at = (s: StoreOrderStatus) => o.timeline.find((t) => t.status === s)?.at ?? null;
   const pickup = o.method === "pickup";
   const path: StoreOrderStatus[] = ["paid", "accepted", "packed", pickup ? "ready_for_pickup" : "out_for_delivery", "delivered"];
   const reached = path.indexOf(o.status);
   const titles: Record<string, string> = {
     paid: "Paid",
-    accepted: forShop ? "Accepted" : "The shop accepted it",
+    accepted: forShop ? "Accepted" : `The ${word} accepted it`,
     packed: "Packed",
     out_for_delivery: "On its way",
     ready_for_pickup: "Ready to collect",
@@ -185,7 +273,7 @@ export function orderTimeline(o: Pick<StoreOrder | DeskOrder, "status" | "method
     const done = i <= reached;
     const next = i === reached + 1;
     let detail: string | null = when ? momentText(when) : null;
-    if (!done && next && s === "accepted" && o.acceptBy) detail = forShop ? `Accept by ${momentText(o.acceptBy)} or it’s refunded` : `The shop has until ${momentText(o.acceptBy)}`;
+    if (!done && next && s === "accepted" && o.acceptBy) detail = forShop ? `Accept by ${momentText(o.acceptBy)} or it’s refunded` : `The ${word} has until ${momentText(o.acceptBy)}`;
     return { title: titles[s]!, detail, state: done ? "done" : next ? "now" : "todo" };
   });
   if (o.status === "delivered" && o.returnUntil) {
@@ -200,7 +288,7 @@ export function orderTimeline(o: Pick<StoreOrder | DeskOrder, "status" | "method
   return steps;
 }
 
-export function cancelledLine(o: Pick<StoreOrder, "cancellation">, forShop = false): string {
+export function cancelledLine(o: Pick<StoreOrder, "cancellation">, forShop = false, word = "shop"): string {
   const c = o.cancellation;
   if (!c) return "Cancelled";
   const by =
@@ -210,8 +298,8 @@ export function cancelledLine(o: Pick<StoreOrder, "cancellation">, forShop = fal
         : "You cancelled"
       : c.by === "vendor" || c.by === "staff"
         ? forShop
-          ? "Cancelled by your shop"
-          : "Cancelled by the shop"
+          ? `Cancelled by your ${word}`
+          : `Cancelled by the ${word}`
         : c.by === "system"
           ? "Cancelled automatically"
           : "Cancelled by Ruxstar";
@@ -225,3 +313,41 @@ export function paiseOfText(text: string): number | null {
   return Math.round(Number(t) * 100);
 }
 export const rupeesOf = (paise: number | null | undefined) => (paise == null ? "" : String(paise / 100));
+
+// Grocery: packs, fresh food and delivery windows.
+
+export const PACK_UNITS = [
+  { key: "g", label: "g" },
+  { key: "kg", label: "kg" },
+  { key: "ml", label: "ml" },
+  { key: "l", label: "L" },
+  { key: "pc", label: "pieces" },
+] as const;
+
+/** Fresh food can't be returned. */
+export const PERISHABLE_LABEL = "Fresh";
+export const PERISHABLE_NOTE = "Fresh and perishable: it can’t be returned.";
+
+/** "7 am", "7:30 pm", "12 noon" from "HH:MM". */
+export function clockText(hhmm: string): string {
+  const [h = 0, m = 0] = hhmm.split(":").map(Number);
+  if (h === 12 && m === 0) return "12 noon";
+  if (h === 0 && m === 0) return "midnight";
+  const hour = h % 12 || 12;
+  return `${hour}${m ? `:${String(m).padStart(2, "0")}` : ""} ${h < 12 ? "am" : "pm"}`;
+}
+export const windowText = (start: string, end: string) => `${clockText(start)} – ${clockText(end)}`;
+
+/** "Today", "Tomorrow", or "Wed 14 Jan", for a store's `YYYY-MM-DD` day. */
+export function slotDayText(date: string, now = Date.now()): string {
+  const ist = (ms: number) => new Date(ms + 330 * 60_000).toISOString().slice(0, 10);
+  if (date === ist(now)) return "Today";
+  if (date === ist(now + DAY_MS)) return "Tomorrow";
+  return new Date(`${date}T12:00:00+05:30`).toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short", timeZone: "Asia/Kolkata" });
+}
+
+/** "Delivery Wed 14 Jan, 7 am – 9 am", or "As soon as possible". */
+export const slotText = (slot: DeliverySlot) => (slot.kind === "asap" ? "As soon as possible" : `${slotDayText(slot.date)}, ${windowText(slot.start, slot.end)}`);
+
+/** Sunday first, as the API counts days. */
+export const WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"] as const;

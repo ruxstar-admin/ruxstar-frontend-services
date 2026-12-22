@@ -47,7 +47,9 @@ export function ListingReviews({ module, id, initial }: { module: ListingModule;
                       ? "Reviews of this venue"
                       : module === "gym"
                         ? "Reviews of this gym"
-                        : "Reviews of this course"}
+                        : module === "grocery"
+                          ? "Reviews of this product"
+                          : "Reviews of this course"}
       </h2>
       <div className={styles.list}>
         {items.map((review) =>

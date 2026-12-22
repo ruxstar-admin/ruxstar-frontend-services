@@ -19,7 +19,7 @@ export const MAX_PER_CUSTOMER = 100;
 const MAX_MIN_ORDER_RUPEES = 5_00_000;
 
 /** Kinds of business whose orders take coupons, and what a coupon comes off there. */
-export const COUPON_MODULES = ["pod", "events", "coaching", "turf", "stays", "shop", "gigs", "salon", "clinic", "halls", "gym"] as const;
+export const COUPON_MODULES = ["pod", "events", "coaching", "turf", "stays", "shop", "grocery", "gigs", "salon", "clinic", "halls", "gym"] as const;
 export type CouponModule = (typeof COUPON_MODULES)[number];
 export const COUPON_WHERE: Record<CouponModule, string> = {
   pod: "print orders",
@@ -28,6 +28,7 @@ export const COUPON_WHERE: Record<CouponModule, string> = {
   turf: "turf bookings",
   stays: "PG and hostel reservations",
   shop: "local shop orders",
+  grocery: "grocery orders",
   gigs: "freelance orders",
   salon: "salon appointments",
   clinic: "clinic appointments",
@@ -41,6 +42,7 @@ const KIND_WORD: Record<CouponModule, string> = {
   turf: "Sports",
   stays: "Stays",
   shop: "Shops",
+  grocery: "Grocery",
   gigs: "Freelance",
   salon: "Salon",
   clinic: "Clinic",
@@ -87,7 +89,9 @@ export const offerWord = (fundedBy: "ruxstar" | "vendor", module: CouponModule =
                     ? "Venue offer"
                     : module === "gym"
                       ? "Gym offer"
-                      : "Shop offer";
+                      : module === "grocery"
+                        ? "Store offer"
+                        : "Shop offer";
 
 export const cleanCode = (text: string) => text.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 16);
 export const cleanAmount = (text: string) => text.replace(/[^0-9.]/g, "").replace(/(\.\d{0,2}).*$/, "$1");

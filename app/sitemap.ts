@@ -19,6 +19,8 @@ const LISTINGS = [
   { list: "/v1/stays/", page: "/stays" },
   { list: "/v1/shop/", page: "/shops" },
   { list: "/v1/shop/products", page: "/products" },
+  { list: "/v1/grocery/", page: "/grocery" },
+  { list: "/v1/grocery/products", page: "/grocery/products" },
   { list: "/v1/gigs/", page: "/gigs" },
   { list: "/v1/salon/", page: "/salons" },
   { list: "/v1/clinic/", page: "/clinics" },

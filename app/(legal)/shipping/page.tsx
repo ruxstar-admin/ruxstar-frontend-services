@@ -4,7 +4,7 @@ import styles from "../legal.module.css";
 
 export const metadata: Metadata = {
   title: "Shipping & delivery policy · Ruxstar",
-  description: "Where Ruxstar delivers print and local shop orders, what it costs, how long it takes, and what to do if something goes wrong.",
+  description: "Where Ruxstar delivers print, local shop and grocery orders, what it costs, how long it takes, and what to do if something goes wrong.",
 };
 
 export default function ShippingPage() {
@@ -13,13 +13,13 @@ export default function ShippingPage() {
       <h1 className={styles.title}>Shipping &amp; delivery policy</h1>
       <p className={styles.updated}>Last updated 15 November 2026</p>
       <p className={styles.lede}>
-        Ruxstar delivers two kinds of orders: print orders and local shop orders. They are delivered within the city by a Ruxstar
+        Ruxstar delivers three kinds of orders: print orders, local shop orders and grocery orders. They are delivered within the city by a Ruxstar
         delivery partner or by the shop&apos;s own team, or you pick them up from the shop. This page explains how that works.
       </p>
 
       <h2>Where we deliver</h2>
       <ul>
-        <li>Local shops deliver within their own city. Some deliver only up to a set distance from the shop, which they show.</li>
+        <li>Local shops and grocery stores deliver within their own city. Some deliver only up to a set distance from the shop, which they show.</li>
         <li>Print shops deliver to the cities listed on their page.</li>
         <li>If a shop doesn&apos;t deliver to your address, checkout tells you before you pay.</li>
         <li>We deliver only within India. We do not ship outside India.</li>
@@ -57,6 +57,12 @@ export default function ShippingPage() {
           <strong>Local shop orders:</strong> the shop accepts, packs and sends out your order. The shop has to accept a paid order
           within a few hours (usually 6), or it is cancelled and refunded. Ruxstar does not set a fixed delivery time; it depends on
           the shop and how far you are.
+        </li>
+        <li>
+          <strong>Grocery orders:</strong> you pick a delivery window at checkout, such as 7 am to 9 am tomorrow, or &ldquo;as soon
+          as possible&rdquo; when the store offers it and is open. Each window takes a set number of orders and closes a little before
+          it starts; a full window can&apos;t be picked. The store has to accept a paid order within a couple of hours (usually 2), or
+          it is cancelled and refunded.
         </li>
         <li>You can follow every step on the order page in the app or on the website, and we notify you as it moves.</li>
       </ul>
