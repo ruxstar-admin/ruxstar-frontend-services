@@ -31,8 +31,8 @@ type Move = "verify" | "reject" | "suspend" | "restore";
 const MOVED: Record<Move, string> = {
   verify: "Verified. Its page is public and the person who asked was told.",
   reject: "Turned down. The person who asked was told why.",
-  suspend: "Put on hold. It left the public list and takes no students.",
-  restore: "Hold lifted. It is public again.",
+  suspend: "Put on hold. It left the public list and its representatives were told why.",
+  restore: "Hold lifted. It is public again and its representatives were told.",
 };
 
 /** Verifying or turning down a waiting institution, and putting a verified one on hold or lifting it. */
@@ -75,7 +75,7 @@ function StatusActions({ i, onChanged }: { i: ConsoleInstitution; onChanged: (ne
         prompt={
           asking === "reject"
             ? "Why isn't it verified? The person who asked sees this and can change the page."
-            : "Why is it going on hold? It leaves the public list, takes no students, and purchases meanwhile earn no share."
+            : "Why is it going on hold? Its representatives see this. It leaves the public list, takes no students, and purchases meanwhile earn no share."
         }
         placeholder={asking === "reject" ? "For example: we couldn't find this registration number." : "For example: reports of fake student links."}
         confirm={asking === "reject" ? "Turn down" : "Put on hold"}

@@ -88,7 +88,7 @@ export function RepDetail({ rep, showInstitution, onChanged }: { rep: ConsoleRep
             prompt={
               asking === "reject"
                 ? "Why aren't they verified? They will see this and can send their proof again."
-                : "Why are you taking their access away? They will see this. They can't be added to this institution again."
+                : "Why are you taking their access away? They will see this. A verified representative can add them again, and Ruxstar checks them once more."
             }
             placeholder={asking === "reject" ? "For example: the ID card photo is unreadable." : "For example: they no longer work there."}
             confirm={asking === "reject" ? "Turn down" : "Take access away"}

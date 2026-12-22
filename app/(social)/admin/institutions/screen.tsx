@@ -1,17 +1,23 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Needs, useCan } from "@/components/admin/AdminFrame";
 import { Failed, MoreFailed, Rows, date, styles } from "@/components/admin/parts";
 import { InstitutionMark } from "@/components/institutions/InstitutionRow";
 import { useOnSignedOut } from "@/components/social/session";
 import { useNearEnd, usePages } from "@/components/social/use-pages";
-import { Button, Icon, Segmented, Skeleton, useToast } from "@/components/ui";
+import { Button, Icon, Input, Segmented, Skeleton, useToast } from "@/components/ui";
 import { formError } from "@/lib/api/account";
 import { keepIdempotencyKey, newIdempotencyKey } from "@/lib/api/client";
-import { consoleInstitutions, runInstitutionShares, type ConsoleInstitutionRow, type InstitutionStatus } from "@/lib/api/institutions";
-import { cardLine, plural } from "@/lib/institutions";
+import {
+  consoleInstitutions,
+  runInstitutionShares,
+  type ConsoleInstitutionFilters,
+  type ConsoleInstitutionRow,
+  type InstitutionStatus,
+} from "@/lib/api/institutions";
+import { cardLine, CITY_MAX, NAME_MAX, plural } from "@/lib/institutions";
 
 const TABS: { value: InstitutionStatus; label: string }[] = [
   { value: "pending", label: "To check" },
@@ -20,9 +26,10 @@ const TABS: { value: InstitutionStatus; label: string }[] = [
   { value: "suspended", label: "On hold" },
 ];
 
-function Results({ status }: { status: InstitutionStatus }) {
+function Results({ filters }: { filters: ConsoleInstitutionFilters }) {
   const onSignedOut = useOnSignedOut();
-  const load = useCallback((cursor?: string) => consoleInstitutions({ status }, cursor), [status]);
+  const load = useCallback((cursor?: string) => consoleInstitutions(filters, cursor), [filters]);
+  const searching = Boolean(filters.q || filters.city);
   const { items, loading, loadingMore, hasMore, error, moreFailed, more, reload } = usePages<ConsoleInstitutionRow>(load);
   const sentinel = useNearEnd(more, hasMore && !error);
 
@@ -32,7 +39,13 @@ function Results({ status }: { status: InstitutionStatus }) {
 
   if (loading) return <Rows count={5} />;
   if (error && items.length === 0) return <Failed error={error} onRetry={reload} />;
-  if (items.length === 0) return <p className={styles.empty}>{status === "pending" ? "Nothing waiting. Institutions people register show up here." : "None here."}</p>;
+  if (items.length === 0) {
+    return (
+      <p className={styles.empty}>
+        {searching ? "No institution matches that. Names match from the start." : filters.status === "pending" ? "Nothing waiting. Institutions people register show up here." : "None here."}
+      </p>
+    );
+  }
 
   return (
     <ul className={styles.list}>
@@ -85,9 +98,24 @@ function RunShares() {
   );
 }
 
-/** Institutions by status, newest first: the ones waiting to be checked by default. */
+/** Institutions by status, newest first, by the start of the name and by city: the ones waiting to be checked by default. */
 export function InstitutionsScreen() {
   const [status, setStatus] = useState<InstitutionStatus>("pending");
+  const [text, setText] = useState("");
+  const [cityText, setCityText] = useState("");
+  const [search, setSearch] = useState<{ q?: string; city?: string }>({});
+
+  useEffect(() => {
+    const t = setTimeout(() => {
+      const q = text.trim();
+      const city = cityText.trim();
+      setSearch({ ...(q ? { q } : {}), ...(city ? { city } : {}) });
+    }, 300);
+    return () => clearTimeout(t);
+  }, [text, cityText]);
+
+  const filters = useMemo<ConsoleInstitutionFilters>(() => ({ status, ...search }), [status, search]);
+
   return (
     <Needs need="institutions.view">
       <div className={styles.page}>
@@ -95,8 +123,12 @@ export function InstitutionsScreen() {
           <h1 className={styles.title}>Institutions</h1>
           <RunShares />
         </div>
+        <div className={styles.toolbar}>
+          <Input label="Find an institution" placeholder="Institution name" type="search" value={text} onChange={(e) => setText(e.target.value)} maxLength={NAME_MAX} autoComplete="off" />
+          <Input label="City" placeholder="Any city" value={cityText} onChange={(e) => setCityText(e.target.value)} maxLength={CITY_MAX} autoComplete="off" />
+        </div>
         <Segmented label="Show" options={TABS} value={status} onChange={setStatus} />
-        <Results key={status} status={status} />
+        <Results key={JSON.stringify(filters)} filters={filters} />
       </div>
     </Needs>
   );

@@ -38,6 +38,12 @@ export function WaitingArea({ q, o }: { q: NonNullable<Stats["queues"]>; o?: Ove
       {q.gigDisputes !== null && (
         <Metric href="/admin/gig-orders?status=disputed" label="Freelance problems" value={count(q.gigDisputes)} tone={waiting(q.gigDisputes)} />
       )}
+      {q.institutions !== null && (
+        <Metric href="/admin/institutions" label="Institutions to check" value={count(q.institutions)} tone={waiting(q.institutions)} />
+      )}
+      {q.institutionReps !== null && (
+        <Metric href="/admin/institution-reps" label="Institution representatives to check" value={count(q.institutionReps)} tone={waiting(q.institutionReps)} />
+      )}
     </Group>
   );
 }

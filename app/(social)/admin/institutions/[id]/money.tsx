@@ -75,7 +75,7 @@ function Bank({ i }: { i: ConsoleInstitution }) {
 }
 
 /** After Ruxstar sends the bank transfer itself: the amount comes out of the available balance. */
-function MarkPaid({ i, onPaid }: { i: ConsoleInstitution; onPaid: (payout: InstitutionPayout) => void }) {
+function MarkPaid({ i, onPaid, onBalanceStale }: { i: ConsoleInstitution; onPaid: (payout: InstitutionPayout) => void; onBalanceStale: () => void }) {
   const onSignedOut = useOnSignedOut();
   const [open, setOpen] = useState(false);
   const [amount, setAmount] = useState("");
@@ -83,6 +83,7 @@ function MarkPaid({ i, onPaid }: { i: ConsoleInstitution; onPaid: (payout: Insti
   const [note, setNote] = useState("");
   const [busy, setBusy] = useState(false);
   const [failure, setFailure] = useState<string | null>(null);
+  const [amountRefused, setAmountRefused] = useState<string | null>(null);
   const key = useRef(newIdempotencyKey());
   const available = i.balance.available;
   const paise = paiseOf(amount);
@@ -106,6 +107,7 @@ function MarkPaid({ i, onPaid }: { i: ConsoleInstitution; onPaid: (payout: Insti
     if (amountProblem || utrProblem || paise === null) return;
     setBusy(true);
     setFailure(null);
+    setAmountRefused(null);
     try {
       const payout = await markInstitutionPaid(i.id, { amount: paise, utr: utr.trim(), ...(note.trim() ? { note: note.trim() } : {}) }, key.current);
       key.current = newIdempotencyKey();
@@ -116,7 +118,12 @@ function MarkPaid({ i, onPaid }: { i: ConsoleInstitution; onPaid: (payout: Insti
       onPaid(payout);
     } catch (err) {
       if (!keepIdempotencyKey(err)) key.current = newIdempotencyKey();
-      if (!onSignedOut(err)) setFailure(formError(err).message);
+      if (onSignedOut(err)) return;
+      const problem = formError(err);
+      if (problem.field === "amount") {
+        setAmountRefused(problem.message);
+        onBalanceStale();
+      } else setFailure(problem.message);
     } finally {
       setBusy(false);
     }
@@ -130,14 +137,17 @@ function MarkPaid({ i, onPaid }: { i: ConsoleInstitution; onPaid: (payout: Insti
         void save();
       }}
     >
-      <p className={styles.muted}>Send the bank transfer first, then record it here with its UTR. The institution&apos;s representatives see it as paid out.</p>
+      <p className={styles.muted}>Send the bank transfer first, then record it here with its UTR. The institution&apos;s representatives are told and see it with the UTR.</p>
       <Input
         label="Amount sent (₹)"
         inputMode="decimal"
         value={amount}
         hint={`Up to ${money(available)}`}
-        error={amount ? (amountProblem ?? undefined) : undefined}
-        onChange={(e) => setAmount(rupeeInput(e.target.value))}
+        error={amountRefused ?? (amount ? (amountProblem ?? undefined) : undefined)}
+        onChange={(e) => {
+          setAmount(rupeeInput(e.target.value));
+          setAmountRefused(null);
+        }}
       />
       <Input label="UTR" value={utr} maxLength={UTR_MAX} autoComplete="off" spellCheck={false} error={utr && utrProblem ? utrProblem : undefined} onChange={(e) => setUtr(e.target.value.toUpperCase())} />
       <Input label="Note (optional)" value={note} maxLength={NOTE_MAX} onChange={(e) => setNote(e.target.value)} />
@@ -249,6 +259,7 @@ export function Money({ i, onChanged }: { i: ConsoleInstitution; onChanged: () =
               toast(`${money(payout.amount)} recorded as paid.`, "success");
               onChanged();
             }}
+            onBalanceStale={onChanged}
           />
         )}
         <Payouts id={i.id} added={added} />
