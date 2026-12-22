@@ -26,6 +26,7 @@ const LISTINGS = [
   { list: "/v1/clinic/", page: "/clinics" },
   { list: "/v1/halls/", page: "/halls" },
   { list: "/v1/gym/", page: "/gyms" },
+  { list: "/v1/social/institutions", page: "/institutions" },
 ];
 
 const isId = (id: unknown): id is string => typeof id === "string" && /^[a-f0-9]{24}$/.test(id);

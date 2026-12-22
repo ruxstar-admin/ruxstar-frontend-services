@@ -106,6 +106,11 @@ export function CommunityScreen({ initial }: { initial: Community }) {
           {membersLabel(community.memberCount)}
         </Link>
         {community.myRole && <Tag tone={community.myRole === "member" ? "neutral" : "solid"}>{ROLE_LABEL[community.myRole]}</Tag>}
+        {community.institutionId && (
+          <Link href={`/institutions/${community.institutionId}`} className={styles.members}>
+            A club for an institution’s students
+          </Link>
+        )}
         {community.about && <p className={styles.about}>{community.about}</p>}
         <div className={styles.actions}>
           {community.myRole === null ? (

@@ -47,6 +47,9 @@ const PRIVATE = [
   "/halls/*/book",
   "/halls/*/visit",
   "/gyms/*/join",
+  "/institutions/new",
+  "/institutions/mine",
+  "/institutions/*/manage",
   "/b/*/order",
 ];
 

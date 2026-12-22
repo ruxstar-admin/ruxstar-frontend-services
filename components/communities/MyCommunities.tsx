@@ -31,6 +31,9 @@ export function MyCommunities() {
         <ButtonLink href="/communities/new" variant="secondary" icon={<Icon name="plus" size={18} />}>
           Start a community
         </ButtonLink>
+        <ButtonLink href="/institutions" variant="secondary" icon={<Icon name="school" size={18} />}>
+          Institutions
+        </ButtonLink>
       </div>
 
       {loading ? (
