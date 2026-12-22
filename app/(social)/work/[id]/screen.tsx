@@ -64,6 +64,13 @@ const WORK_AREAS: { title: string; line: string; icon: IconName; allowed: (permi
     allowed: (permissions) => permissions.some((p) => p.startsWith("clinic.")),
     path: "/desk/clinic",
   },
+  {
+    title: "Hall desk",
+    line: "The month’s bookings, blocked dates and site visits",
+    icon: "hall",
+    allowed: (permissions) => permissions.some((p) => p.startsWith("halls.")),
+    path: "/desk/halls",
+  },
 ];
 
 /** Areas whose `path` starts with "/" live outside Work: the gate and classes serve owners and their team alike. */

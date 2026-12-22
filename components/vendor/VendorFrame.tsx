@@ -16,7 +16,7 @@ const SECTIONS: { href: string; label: string; icon: IconName; fills?: true; und
     label: "Businesses",
     icon: "store",
     fills: true,
-    under: ["/vendor/courses", "/vendor/events", "/vendor/grounds", "/vendor/places", "/vendor/properties"],
+    under: ["/vendor/courses", "/vendor/events", "/vendor/grounds", "/vendor/places", "/vendor/properties", "/vendor/venues"],
   },
   { href: "/vendor/orders", label: "Orders", icon: "print" },
   { href: "/vendor/posts", label: "Posts", icon: "image" },

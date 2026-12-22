@@ -9,6 +9,7 @@ import { PlaceCard } from "@/components/appointments/PlaceCard";
 import { CourseCard } from "@/components/coaching/CourseCard";
 import { EventCard } from "@/components/events/EventCard";
 import { GigCard } from "@/components/gigs/GigCard";
+import { VenueCard } from "@/components/halls/VenueCard";
 import { ShopCard, ShopCardSkeleton } from "@/components/shop/ShopCard";
 import { PropertyCard } from "@/components/stays/PropertyCard";
 import { StoreCard } from "@/components/store/cards";
@@ -17,6 +18,7 @@ import { listPlaces } from "@/lib/api/appointments";
 import { listCourses } from "@/lib/api/coaching";
 import { listEvents } from "@/lib/api/events";
 import { listGigs } from "@/lib/api/gigs";
+import { listVenues } from "@/lib/api/halls";
 import { MODULE_LABEL, shops, type BusinessModule } from "@/lib/api/shops";
 import type { Page } from "@/lib/api/social";
 import { listProperties } from "@/lib/api/stays";
@@ -83,6 +85,12 @@ function load(module: BusinessModule, q: string): Promise<Page<ReactNode>> {
       return first(listPlaces(module, short), (p, i) => (
         <li key={p.id}>
           <PlaceCard place={p} index={i} />
+        </li>
+      ));
+    case "halls":
+      return first(listVenues(short), (v, i) => (
+        <li key={v.id}>
+          <VenueCard venue={v} index={i} />
         </li>
       ));
     default:

@@ -208,6 +208,7 @@ export const MODULE_ICON = {
   gigs: "briefcase",
   salon: "scissors",
   clinic: "stethoscope",
+  halls: "hall",
 } as const satisfies Record<BusinessModule, string>;
 export const TYPE_ICON = {
   print_shop: "print",
@@ -236,6 +237,10 @@ export const TYPE_ICON = {
   dental: "stethoscope",
   hospital: "stethoscope",
   diagnostic: "stethoscope",
+  function_hall: "hall",
+  banquet_hall: "hall",
+  convention_centre: "hall",
+  party_hall: "hall",
 } as const satisfies Record<Business["type"], string>;
 
 export const MISSING_LABEL: Record<BusinessMissing, string> = {

@@ -13,6 +13,7 @@ export const MODULE_LABEL: Record<ModuleName, string> = {
   gigs: "Freelancers",
   salon: "Salons and spas",
   clinic: "Hospitals and clinics",
+  halls: "Function halls and banquets",
   delivery: "Delivery",
   ledger: "Payments and ledger",
 };
@@ -27,6 +28,7 @@ export const MODULE_ICON: Record<ModuleName, IconName> = {
   gigs: "briefcase",
   salon: "scissors",
   clinic: "stethoscope",
+  halls: "hall",
   delivery: "bicycle",
   ledger: "wallet",
 };
@@ -42,6 +44,7 @@ export const MODULE_LIST: Record<StatsModule, string> = {
   gigs: "/admin/freelancers",
   salon: "/admin/salons",
   clinic: "/admin/clinics",
+  halls: "/admin/halls",
   delivery: "/admin/modules/delivery",
 };
 
@@ -56,6 +59,7 @@ export const ORDERS_LABEL: Record<StatsModule, string> = {
   gigs: "Orders",
   salon: "Appointments",
   clinic: "Appointments",
+  halls: "Hall bookings",
   delivery: "Trips",
 };
 
@@ -67,6 +71,7 @@ export const LISTINGS_LABEL: Record<NonNullable<ModuleStats["listings"]>["kind"]
   product: "Products",
   gig: "Gigs",
   place: "Places",
+  venue: "Venues",
 };
 
 export const GST_MODULE_LABEL: Record<GstModule, string> = {
@@ -79,6 +84,7 @@ export const GST_MODULE_LABEL: Record<GstModule, string> = {
   gigs: "Freelancers",
   salon: "Salons and spas",
   clinic: "Hospitals and clinics",
+  halls: "Function halls",
 };
 
 const has = (map: object, key: unknown): boolean => typeof key === "string" && Object.prototype.hasOwnProperty.call(map, key);

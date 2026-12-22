@@ -23,6 +23,7 @@ const MODULE_ICON: Record<BusinessModule, IconName> = {
   gigs: "briefcase",
   salon: "scissors",
   clinic: "stethoscope",
+  halls: "hall",
 };
 const ORDER_PATH: Record<BusinessModule, string> = {
   pod: "/orders",
@@ -34,6 +35,7 @@ const ORDER_PATH: Record<BusinessModule, string> = {
   gigs: "/orders/freelance",
   salon: "/appointments/salon",
   clinic: "/appointments/clinic",
+  halls: "/hall-bookings",
 };
 
 function PaymentItem({ payment, open, onToggle }: { payment: Payment; open: boolean; onToggle: () => void }) {

@@ -107,6 +107,26 @@ export default function RefundsPage() {
         <li>If the salon or clinic cancels, or Ruxstar does, you get everything back, including the Ruxstar fee.</li>
       </ul>
 
+      <h2>Function hall and banquet bookings</h2>
+      <ul>
+        <li>
+          You pay an advance online when you book, and the balance online by a due date the venue sets, usually 7 days before the
+          event. If the event is sooner than that, you pay in full when you book.
+        </li>
+        <li>
+          You can cancel until the event starts. How much of what you paid comes back depends on how many days before the event you
+          cancel: usually everything from 30 days before, half from 7 days before, and nothing after that. Each venue can set its
+          own days within limits Ruxstar sets. The exact rule is shown before you pay, and the booking page shows what you would get
+          back if you cancelled now.
+        </li>
+        <li>The Ruxstar fee comes back in the same share as the booking.</li>
+        <li>
+          If the balance isn&apos;t paid by its due date, the venue may cancel the booking. You then get back what you would have
+          got by cancelling that day.
+        </li>
+        <li>If the venue cancels for any other reason, or Ruxstar does, you get everything back, including the Ruxstar fee.</li>
+      </ul>
+
       <h2>PG and hostel stays</h2>
       <ul>
         <li>

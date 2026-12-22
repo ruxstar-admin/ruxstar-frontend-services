@@ -50,6 +50,9 @@ const ICONS: Record<Notification["type"], IconName> = {
   "gigs.updated": "briefcase",
   "appointment.booked": "calendar",
   "appointment.updated": "calendar",
+  "hall.booked": "hall",
+  "hall.updated": "hall",
+  "hall.visit": "hall",
 };
 
 /** Where a notification opens on the website, or null for screens that only exist in the app. */
@@ -138,6 +141,12 @@ function hrefOf(link: Notification["link"]): string | null {
       return `/desk/salon/${link.id}`;
     case "vendor_clinic":
       return `/desk/clinic/${link.id}`;
+    case "halls":
+      return `/halls/${link.id}`;
+    case "hall_order":
+      return `/hall-bookings/${link.id}`;
+    case "vendor_halls":
+      return `/desk/halls/${link.id}`;
     default:
       return null;
   }

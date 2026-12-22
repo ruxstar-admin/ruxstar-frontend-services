@@ -604,6 +604,110 @@ function ApptRulesForm({ m, module, rules, onSaved }: { m: ModuleSettings; modul
   );
 }
 
+type HallsRules = NonNullable<ModuleSettings["hallsRules"]>;
+type HallsKey = keyof HallsRules;
+
+/** The API's limits for each function hall rule. */
+const HALLS_RULES: { key: HallsKey; min: number; max: number; label: string; unit: string; hint: string }[] = [
+  { key: "advancePercent", min: 1, max: 100, label: "New venues: advance", unit: "%", hint: "Paid online when booking, the platform fee on top. Owners can change it within the limits below." },
+  { key: "minAdvancePercent", min: 1, max: 100, label: "Owners’ advance, at least", unit: "%", hint: "A venue outside new limits is held to them from its next booking." },
+  { key: "maxAdvancePercent", min: 1, max: 100, label: "Owners’ advance, at most", unit: "%", hint: "100 lets a venue take everything up front." },
+  { key: "balanceDueDays", min: 0, max: 180, label: "New venues: balance due", unit: "days", hint: "Days before the event. Events sooner than this are paid in full up front." },
+  { key: "minBalanceDueDays", min: 0, max: 180, label: "Owners’ balance due days, at least", unit: "days", hint: "Bookings already made keep their due date." },
+  { key: "maxBalanceDueDays", min: 0, max: 180, label: "Owners’ balance due days, at most", unit: "days", hint: "" },
+  { key: "refundFullDays", min: 0, max: 365, label: "New venues: full refund from", unit: "days", hint: "Days before the event. Owners can change it within the limits below." },
+  { key: "refundHalfDays", min: 0, max: 365, label: "New venues: part refund from", unit: "days", hint: "Until the full-refund days. The same number means no part refund." },
+  { key: "halfPercent", min: 0, max: 100, label: "Part refund", unit: "%", hint: "The share refunded in the middle tier." },
+  { key: "minFullDays", min: 0, max: 365, label: "Owners’ full-refund days, at least", unit: "days", hint: "Bookings already made keep their rule." },
+  { key: "maxFullDays", min: 0, max: 365, label: "Owners’ full-refund days, at most", unit: "days", hint: "" },
+  { key: "holdMinutes", min: 5, max: 60, label: "Time held for checkout", unit: "minutes", hint: "An unpaid booking frees the hall after this." },
+  { key: "bookAheadDays", min: 1, max: 730, label: "Customers can book ahead", unit: "days", hint: "How far ahead an event can be." },
+  { key: "maxVenues", min: 1, max: 100, label: "Venues per business", unit: "", hint: "Drafts count too." },
+  { key: "maxHalls", min: 1, max: 100, label: "Halls per venue", unit: "", hint: "Paused halls count too." },
+  { key: "maxPackages", min: 1, max: 100, label: "Packages per venue", unit: "", hint: "Paused packages count too." },
+  { key: "maxAddOns", min: 1, max: 100, label: "Add-ons per venue", unit: "", hint: "Paused add-ons count too." },
+];
+
+const hallsText = (rules: HallsRules) => Object.fromEntries(HALLS_RULES.map((f) => [f.key, String(rules[f.key])])) as Record<HallsKey, string>;
+const hallsFact = (f: (typeof HALLS_RULES)[number], value: number) => (f.unit === "%" ? `${value}%` : plural(value, f.unit));
+
+/** Function halls: the advance and balance due days, refund defaults and limits, the checkout hold, booking window and limits per venue. */
+function HallsRulesForm({ m, rules, onSaved }: { m: ModuleSettings; rules: HallsRules; onSaved: (m: ModuleSettings) => void }) {
+  const toast = useToast();
+  const onSignedOut = useOnSignedOut();
+  const canManage = useCan("modules.manage");
+  const [text, setText] = useState(() => hallsText(rules));
+  const [busy, setBusy] = useState(false);
+
+  const typed = Object.fromEntries(HALLS_RULES.map((f) => [f.key, wholeOf(text[f.key])])) as Record<HallsKey, number>;
+  const errors = Object.fromEntries(
+    HALLS_RULES.map((f) => [f.key, typed[f.key] >= f.min && typed[f.key] <= f.max ? undefined : `Enter a whole number from ${f.min} to ${f.max.toLocaleString("en-IN")}`]),
+  ) as Record<HallsKey, string | undefined>;
+  const within = (value: HallsKey, lo: HallsKey, hi: HallsKey, message: string) => {
+    if (errors[value] || errors[lo] || errors[hi]) return;
+    if (typed[hi] < typed[lo]) errors[hi] = "At least the lowest above";
+    else if (typed[value] < typed[lo] || typed[value] > typed[hi]) errors[value] = message;
+  };
+  within("advancePercent", "minAdvancePercent", "maxAdvancePercent", "Within the owners’ advance below");
+  within("balanceDueDays", "minBalanceDueDays", "maxBalanceDueDays", "Within the owners’ balance due days below");
+  within("refundFullDays", "minFullDays", "maxFullDays", "Within the owners’ full-refund days below");
+  if (!errors.refundHalfDays && !errors.refundFullDays && typed.refundHalfDays > typed.refundFullDays) errors.refundHalfDays = "No more than the full-refund days";
+  const invalid = HALLS_RULES.some((f) => errors[f.key]);
+  const changes = Object.fromEntries(HALLS_RULES.filter((f) => typed[f.key] !== rules[f.key]).map((f) => [f.key, typed[f.key]])) as Partial<HallsRules>;
+  const changed = Object.keys(changes).length > 0;
+
+  async function save() {
+    setBusy(true);
+    try {
+      const done = await updateModule(m.module, { hallsRules: changes });
+      onSaved(done);
+      if (done.hallsRules) setText(hallsText(done.hallsRules));
+      toast("Function hall rules saved.", "success");
+    } catch (err) {
+      if (!onSignedOut(err)) toast(formError(err).message, "danger");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <>
+      <div className={styles.group}>
+        <h3 className={styles.label}>Function hall rules</h3>
+        <p className={styles.muted}>Every venue follows these. Bookings already made keep the advance, due date and refund rule they were made with.</p>
+      </div>
+      {canManage ? (
+        <div className={styles.group}>
+          {HALLS_RULES.map((f) => (
+            <Input
+              key={f.key}
+              label={f.label}
+              inputMode="numeric"
+              value={text[f.key]}
+              onChange={(e) => whole((v) => setText((all) => ({ ...all, [f.key]: v })))(e.target.value)}
+              suffix={f.unit || undefined}
+              hint={errors[f.key] ? undefined : f.hint || undefined}
+              error={errors[f.key]}
+              maxLength={4}
+            />
+          ))}
+          <div>
+            <Button variant="secondary" disabled={invalid || !changed} loading={busy} onClick={() => void save()}>
+              Save function hall rules
+            </Button>
+          </div>
+        </div>
+      ) : (
+        <dl className={styles.facts}>
+          {HALLS_RULES.map((f) => (
+            <Fact key={f.key} label={f.label} value={hallsFact(f, rules[f.key])} />
+          ))}
+        </dl>
+      )}
+    </>
+  );
+}
+
 type StaysRules = NonNullable<ModuleSettings["staysRules"]>;
 type StaysKey = keyof StaysRules;
 
@@ -1019,9 +1123,9 @@ function GigCategoriesForm({ m, rules, onSaved }: { m: ModuleSettings; rules: Gi
   );
 }
 
-/** Whichever rules this module has: events, coaching, sports and turf, PG and hostels, local shops, freelancers (with their categories), salons or clinics. */
+/** Whichever rules this module has: events, coaching, sports and turf, PG and hostels, local shops, freelancers (with their categories), salons, clinics or function halls. */
 export function Rules({ m, onSaved }: { m: ModuleSettings; onSaved: (m: ModuleSettings) => void }) {
-  if (!m.eventRules && !m.coachingRules && !m.turfRules && !m.staysRules && !m.shopRules && !m.gigsRules && !m.salonRules && !m.clinicRules) return null;
+  if (!m.eventRules && !m.coachingRules && !m.turfRules && !m.staysRules && !m.shopRules && !m.gigsRules && !m.salonRules && !m.clinicRules && !m.hallsRules) return null;
   return (
     <>
       <Card as="section" padding="lg" className={styles.page}>
@@ -1033,6 +1137,7 @@ export function Rules({ m, onSaved }: { m: ModuleSettings; onSaved: (m: ModuleSe
         {m.gigsRules && <GigsRulesForm m={m} rules={m.gigsRules} onSaved={onSaved} />}
         {m.salonRules && <ApptRulesForm m={m} module="salon" rules={m.salonRules} onSaved={onSaved} />}
         {m.clinicRules && <ApptRulesForm m={m} module="clinic" rules={m.clinicRules} onSaved={onSaved} />}
+        {m.hallsRules && <HallsRulesForm m={m} rules={m.hallsRules} onSaved={onSaved} />}
       </Card>
       {m.gigsRules && (
         <Card as="section" padding="lg" className={styles.page}>

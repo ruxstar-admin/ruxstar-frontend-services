@@ -91,8 +91,8 @@ export default function ShippingPage() {
 
       <h2>Things we don&apos;t ship</h2>
       <p>
-        Event tickets, coaching classes, turf and ground slots, PG and hostel stays, and salon and clinic appointments are bookings,
-        not goods. Nothing is shipped for them. Your tickets, class details and booking confirmations are in the Ruxstar app and on
+        Event tickets, coaching classes, turf and ground slots, PG and hostel stays, salon and clinic appointments, and function hall
+        bookings are bookings, not goods. Nothing is shipped for them. Your tickets, class details and booking confirmations are in the Ruxstar app and on
         ruxstar.com as soon as you pay.
       </p>
 

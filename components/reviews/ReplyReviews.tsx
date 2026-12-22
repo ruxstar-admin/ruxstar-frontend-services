@@ -38,6 +38,7 @@ const WHEN: Record<ReviewModule, string> = {
   gigs: "Customers review an order once it’s completed, for 30 days after.",
   salon: "Customers review their appointment once it’s done, for 30 days after.",
   clinic: "Patients review their appointment once it’s done, for 30 days after.",
+  halls: "Customers review their booking once the event is over, for 30 days after.",
 };
 
 /** Where the owner (or the team, for print) opens what was reviewed. */
@@ -50,6 +51,7 @@ function reviewedLink(review: ShopReview, team: boolean): { href: string; label:
   if (type === "ground") return { href: `/board/bookings/${review.orderId}`, label: "Open booking" };
   if (type === "property") return { href: `/beds/reservations/${review.orderId}`, label: "Open reservation" };
   if (type === "place") return { href: `/desk/${reviewModule}/bookings/${review.orderId}`, label: "Open appointment" };
+  if (type === "venue") return { href: `/desk/halls/bookings/${review.orderId}`, label: "Open booking" };
   return type === "event"
     ? { href: `/vendor/events/${review.listing.id}/bookings`, label: "See bookings" }
     : { href: `/vendor/courses/${review.listing.id}/students`, label: "See students" };

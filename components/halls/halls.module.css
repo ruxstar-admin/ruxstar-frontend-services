@@ -1,0 +1,263 @@
+/* Function halls: month calendars for customers and the desk. Each state has its own icon or mark, so colour is never the only signal. */
+
+.monthHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.monthHead strong {
+  font: 600 16px/24px var(--font);
+}
+
+.monthNav {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  cursor: pointer;
+}
+
+.monthNav:disabled {
+  color: var(--ink-3);
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.month {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.weekday {
+  padding: 2px 0;
+  font: var(--type-caption);
+  color: var(--ink-3);
+  text-align: center;
+}
+
+.date {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 4px;
+  width: 100%;
+  min-height: 56px;
+  padding: 4px 0;
+  font: 600 14px/18px var(--font);
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  cursor: pointer;
+}
+
+.date:hover:not(:disabled) {
+  border-color: var(--ink-3);
+}
+
+.date:disabled {
+  color: var(--ink-3);
+  background: var(--bg);
+  border-color: transparent;
+  cursor: not-allowed;
+}
+
+.date[data-state="full"] {
+  color: var(--ink-3);
+  background: var(--raised);
+  border-color: var(--raised);
+  text-decoration: line-through;
+}
+
+.date[aria-pressed="true"] {
+  color: #fff;
+  background: var(--accent-deep);
+  border-color: var(--accent);
+  text-decoration: none;
+}
+
+.date:focus-visible,
+.half:focus-visible,
+.monthNav:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.marks {
+  display: flex;
+  gap: 3px;
+}
+
+.mark {
+  width: 6px;
+  height: 6px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  opacity: 0.5;
+}
+
+.mark[data-free] {
+  background: var(--success);
+  border-color: var(--success);
+  opacity: 1;
+}
+
+.date[aria-pressed="true"] .mark[data-free] {
+  background: #fff;
+  border-color: #fff;
+}
+
+/* Sessions on a picked day. */
+.sessions {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The desk's month: each day is a morning half over an evening half. */
+.deskMonth {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  min-width: 560px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.deskDay {
+  display: grid;
+  grid-template-rows: auto 1fr 1fr;
+  gap: 2px;
+  min-height: 96px;
+  padding: 4px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+}
+
+.deskDay[data-past] {
+  opacity: 0.55;
+}
+
+.deskDay[data-today] {
+  border-color: var(--accent);
+}
+
+.deskDay > span {
+  font: 600 12px/16px var(--font);
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.half {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  min-height: 32px;
+  padding: 2px 6px;
+  overflow: hidden;
+  font: var(--type-caption);
+  color: var(--ink-2);
+  text-align: left;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.half svg {
+  flex: none;
+}
+
+.half > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.half:hover {
+  border-color: var(--ink-3);
+}
+
+.half[data-state="booked"] {
+  color: var(--ink);
+  background: var(--raised);
+  border-color: var(--raised);
+}
+
+.half[data-state="held"] {
+  color: var(--warning);
+  background: var(--raised);
+  border: 1px dashed var(--warning);
+}
+
+.half[data-state="blocked"] {
+  color: var(--ink-3);
+  background: var(--bg);
+  border: 1px dashed var(--ink-3);
+}
+
+.half[data-overdue] {
+  border-color: var(--warning);
+}
+
+.half[aria-pressed="true"] {
+  color: #fff;
+  background: var(--accent-deep);
+  border-color: var(--accent);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+/* Session rows in the hall form. */
+.sessionRows {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sessionRows > li {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+}
+
+.sessionRows > li[data-off] {
+  background: var(--bg);
+}
+
+.tiers {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font: var(--type-caption);
+  color: var(--ink-2);
+}

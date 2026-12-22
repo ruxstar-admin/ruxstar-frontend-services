@@ -29,6 +29,8 @@ const PRIVATE = [
   "/board",
   "/beds",
   "/appointments",
+  "/hall-bookings",
+  "/hall-bookings",
   "/desk",
   "/design",
   "/freelance",
@@ -41,6 +43,10 @@ const PRIVATE = [
   "/stays/*/reserve",
   "/salons/*/book",
   "/clinics/*/book",
+  "/halls/*/book",
+  "/halls/*/visit",
+  "/halls/*/book",
+  "/halls/*/visit",
   "/b/*/order",
 ];
 

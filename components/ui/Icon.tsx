@@ -362,6 +362,12 @@ const ICONS = {
       <circle cx="20" cy="10" r="2" />
     </>
   ),
+  hall: (
+    <>
+      <path d="M3 9.5 12 4l9 5.5M4 20.5h16M5 10v10.5M19 10v10.5" />
+      <path d="M9 20.5v-5a3 3 0 0 1 6 0v5" />
+    </>
+  ),
 } satisfies Record<string, ReactElement>;
 
 export type IconName = keyof typeof ICONS;
