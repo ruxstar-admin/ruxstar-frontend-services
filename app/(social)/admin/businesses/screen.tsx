@@ -22,7 +22,7 @@ const STATES: { value: State; label: string }[] = [
   { value: "suspended", label: "On hold" },
 ];
 
-const MODULES: Business["module"][] = ["pod", "events", "coaching", "stays", "turf", "shop", "gigs", "salon", "clinic", "halls"];
+const MODULES: Business["module"][] = ["pod", "events", "coaching", "stays", "turf", "shop", "gigs", "salon", "clinic", "halls", "gym"];
 
 function Results({ filter }: { filter: BusinessFilter }) {
   const onSignedOut = useOnSignedOut();

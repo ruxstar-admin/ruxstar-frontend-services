@@ -49,7 +49,7 @@ export const MODULE_LIST: Record<StatsModule, string> = {
   salon: "/admin/salons",
   clinic: "/admin/clinics",
   halls: "/admin/halls",
-  gym: "/admin/businesses",
+  gym: "/admin/gyms",
   grocery: "/admin/businesses",
   delivery: "/admin/modules/delivery",
 };

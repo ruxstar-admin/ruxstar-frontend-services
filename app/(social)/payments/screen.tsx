@@ -39,7 +39,7 @@ const ORDER_PATH: Record<BusinessModule, string | null> = {
   salon: "/appointments/salon",
   clinic: "/appointments/clinic",
   halls: "/hall-bookings",
-  gym: null,
+  gym: "/gym-memberships",
   grocery: null,
 };
 

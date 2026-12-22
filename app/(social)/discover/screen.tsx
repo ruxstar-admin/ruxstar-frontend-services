@@ -27,7 +27,7 @@ import styles from "@/components/shop/shop.module.css";
 
 const DEBOUNCE_MS = 300;
 /** Categories the website can show; the rest say "coming soon". */
-const OPEN_ON_WEB: BusinessModule[] = ["pod", "events", "coaching", "turf", "stays", "shop", "gigs", "salon", "clinic", "halls"];
+const OPEN_ON_WEB: BusinessModule[] = ["pod", "events", "coaching", "turf", "stays", "shop", "gigs", "salon", "clinic", "halls", "gym"];
 
 /** Its own chunk: people who never open Events don't download it. */
 const EventResults = dynamic(() => import("@/components/events/EventResults"), {
@@ -76,6 +76,15 @@ const PlaceResults = dynamic(() => import("@/components/appointments/PlaceResult
 });
 
 const VenueResults = dynamic(() => import("@/components/halls/VenueResults"), {
+  loading: () => (
+    <div className={styles.grid} aria-busy>
+      <ShopCardSkeleton />
+      <ShopCardSkeleton />
+    </div>
+  ),
+});
+
+const GymResults = dynamic(() => import("@/components/gym/GymResults"), {
   loading: () => (
     <div className={styles.grid} aria-busy>
       <ShopCardSkeleton />
@@ -189,6 +198,7 @@ const SEARCH_HINT: Partial<Record<BusinessModule, { placeholder: string; label: 
   salon: { placeholder: "Salon, spa or business", label: "Search salons" },
   clinic: { placeholder: "Clinic, hospital or business", label: "Search clinics" },
   halls: { placeholder: "Venue, hall or business", label: "Search function halls" },
+  gym: { placeholder: "Gym or business", label: "Search gyms" },
 };
 
 /**
@@ -265,6 +275,7 @@ export function DiscoverScreen({ initialCategory = null }: { initialCategory?: B
             <Shortcut href={isLive("salon") ? "/appointments" : "/appointments?module=clinic"} icon="calendar" label="Appointments" spoken="Your appointments" />
           )}
           {isLive("halls") && <Shortcut href="/hall-bookings" icon="hall" label="Halls" spoken="Your hall bookings" />}
+          {isLive("gym") && <Shortcut href="/gym-memberships" icon="dumbbell" label="Gym" spoken="Your gym memberships" />}
           {shown === "shop" && <Shortcut href="/cart" icon="bag" label="Cart" spoken="Your cart" />}
           <Shortcut
             href={shown === "shop" ? "/orders?tab=shops" : shown === "gigs" ? "/orders?tab=freelance" : "/orders"}
@@ -336,9 +347,11 @@ export function DiscoverScreen({ initialCategory = null }: { initialCategory?: B
         <PlaceResults key={shown} module={shown} q={q} />
       ) : shown === "halls" ? (
         <VenueResults q={q} />
+      ) : shown === "gym" ? (
+        <GymResults q={q} />
       ) : shown === "pod" && guest ? (
         <Empty title="Sign in to see print shops">
-          <p>Events, courses, grounds, stays, local shops, freelancers, salons, clinics and function halls are open to browse without an account.</p>
+          <p>Events, courses, grounds, stays, local shops, freelancers, salons, clinics, function halls and gyms are open to browse without an account.</p>
           <ButtonLink href={`/signin?next=${encodeURIComponent("/discover?category=pod")}`}>Sign in</ButtonLink>
         </Empty>
       ) : shown === "pod" ? (

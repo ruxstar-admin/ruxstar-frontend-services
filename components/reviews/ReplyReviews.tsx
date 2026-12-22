@@ -55,7 +55,7 @@ function reviewedLink(review: ShopReview, team: boolean): { href: string; label:
   if (type === "property") return { href: `/beds/reservations/${review.orderId}`, label: "Open reservation" };
   if (type === "place") return { href: `/desk/${reviewModule}/bookings/${review.orderId}`, label: "Open appointment" };
   if (type === "venue") return { href: `/desk/halls/bookings/${review.orderId}`, label: "Open booking" };
-  if (type === "gym") return null;
+  if (type === "gym") return { href: `/desk/gym/members/${review.orderId}`, label: "Open membership" };
   return type === "event"
     ? { href: `/vendor/events/${review.listing.id}/bookings`, label: "See bookings" }
     : { href: `/vendor/courses/${review.listing.id}/students`, label: "See students" };

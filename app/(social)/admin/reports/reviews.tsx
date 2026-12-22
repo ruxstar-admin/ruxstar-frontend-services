@@ -111,7 +111,9 @@ function ReviewDetail({ c, onDone }: { c: ReviewCase; onDone: (message: string) 
                         ? `Open the ${kind}’s page`
                         : kind === "halls"
                           ? "Open the venue’s page"
-                          : "Open the shop’s reviews"}
+                          : kind === "gym"
+                            ? "Open the gym’s page"
+                            : "Open the shop’s reviews"}
               </Link>
             )}
             <Button variant="secondary" onClick={() => act("keep")} loading={busy === "keep"} disabled={!!busy}>

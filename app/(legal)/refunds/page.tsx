@@ -127,6 +127,20 @@ export default function RefundsPage() {
         <li>If the venue cancels for any other reason, or Ruxstar does, you get everything back, including the Ruxstar fee.</li>
       </ul>
 
+      <h2>Gym memberships</h2>
+      <ul>
+        <li>You pay for the whole plan online when you join, plus the Ruxstar fee. A free trial has no fee.</li>
+        <li>
+          You can cancel any time before the day your membership starts. You get back what you paid for the plan; the Ruxstar fee isn&apos;t
+          refunded. The membership page shows what you would get back before you cancel.
+        </li>
+        <li>
+          Once it has started, a membership runs until its end date and isn&apos;t refunded. If your plan has freeze days, you can
+          pause it instead, and it ends later by the days you freeze.
+        </li>
+        <li>If the gym cancels before your start date, or Ruxstar does, you get everything back, including the Ruxstar fee.</li>
+      </ul>
+
       <h2>PG and hostel stays</h2>
       <ul>
         <li>

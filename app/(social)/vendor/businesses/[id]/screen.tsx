@@ -128,6 +128,7 @@ function Details({
   const store = b.module === "shop";
   const appt = isApptModule(b.module) ? b.module : null;
   const halls = b.module === "halls";
+  const gym = b.module === "gym";
 
   return (
     <div className={styles.page}>
@@ -323,6 +324,18 @@ function Details({
               <Tile href="/desk/halls" icon="calendar" title="Desk" subtitle="Each month’s bookings, blocked dates and site visits" />
             </>
           )}
+          {!team && gym && (
+            <>
+              <Tile
+                href={`/vendor/businesses/${id}/gyms`}
+                icon="dumbbell"
+                title="Gyms & plans"
+                subtitle={b.status === "live" ? "Plans, prices, hours, facilities, trainers and photos" : "Set up gyms now; publish the business to take members"}
+                disabled={!editable}
+              />
+              <Tile href="/desk/gym" icon="camera" title="Desk" subtitle="Scan passes, today’s check-ins and members" />
+            </>
+          )}
           {!team && store && (
             <>
               <Tile
@@ -365,7 +378,10 @@ function Details({
           {!team && halls && editable && (
             <Tile href={`/vendor/businesses/${id}/team`} icon="users" title="Team & venue staff" subtitle="Invite people to run the calendar, block dates, cancel and handle site visits" />
           )}
-          {!team && (b.pod || events || coaching || turf || stays || store || appt || halls) && b.status === "live" && (
+          {!team && gym && editable && (
+            <Tile href={`/vendor/businesses/${id}/team`} icon="users" title="Team & front desk" subtitle="Invite people to check members in, see members and cancel" />
+          )}
+          {!team && (b.pod || events || coaching || turf || stays || store || appt || halls || gym) && b.status === "live" && (
             <Tile href={`/vendor/businesses/${id}/reviews`} icon="star" title="Reviews" subtitle={ratingLine(b.rating)} />
           )}
           {!team && b.pod && (

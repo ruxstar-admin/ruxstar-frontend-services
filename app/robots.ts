@@ -30,7 +30,7 @@ const PRIVATE = [
   "/beds",
   "/appointments",
   "/hall-bookings",
-  "/hall-bookings",
+  "/gym-memberships",
   "/desk",
   "/design",
   "/freelance",
@@ -45,8 +45,7 @@ const PRIVATE = [
   "/clinics/*/book",
   "/halls/*/book",
   "/halls/*/visit",
-  "/halls/*/book",
-  "/halls/*/visit",
+  "/gyms/*/join",
   "/b/*/order",
 ];
 

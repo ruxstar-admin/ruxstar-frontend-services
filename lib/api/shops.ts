@@ -51,7 +51,7 @@ type DiscoverCatalog = Pick<Catalog, "categories" | "podProducts"> & { guest: bo
 let catalog: Promise<DiscoverCatalog> | null = null;
 
 /** Modules whose lists the API serves signed out. Print shops need an account to see. */
-export const GUEST_MODULES: readonly BusinessModule[] = ["events", "coaching", "turf", "stays", "shop", "gigs", "salon", "clinic", "halls"];
+export const GUEST_MODULES: readonly BusinessModule[] = ["events", "coaching", "turf", "stays", "shop", "gigs", "salon", "clinic", "halls", "gym"];
 
 /** The catalog needs an account, so signed-out visitors get every module as open; lists with nothing in them stay hidden. */
 const guestCatalog = (): DiscoverCatalog => ({

@@ -708,6 +708,119 @@ function HallsRulesForm({ m, rules, onSaved }: { m: ModuleSettings; rules: Halls
   );
 }
 
+type GymRules = NonNullable<ModuleSettings["gymRules"]>;
+type GymKey = Exclude<keyof GymRules, "reminderDays">;
+
+/** The API's limits for each gym rule. */
+const GYM_RULES: { key: GymKey; min: number; max: number; label: string; unit: string; hint: string }[] = [
+  { key: "holdMinutes", min: 5, max: 60, label: "Time held for checkout", unit: "minutes", hint: "An unpaid membership is dropped after this." },
+  { key: "startAheadDays", min: 0, max: 90, label: "Members can start ahead", unit: "days", hint: "How far from today a new membership can start. Renewals can start the day after the current one ends." },
+  { key: "freezeLeadDays", min: 0, max: 14, label: "Freeze notice", unit: "days", hint: "A freeze starts at least this many days from the day it’s asked for. 0 lets it start today." },
+  { key: "maxFreezeDays", min: 0, max: 180, label: "Freeze days per plan, at most", unit: "days", hint: "What owners can give with one month plan. Memberships bought keep theirs." },
+  { key: "maxTrialDays", min: 1, max: 30, label: "Trial length, at most", unit: "days", hint: "One trial per member and gym." },
+  { key: "maxGyms", min: 1, max: 100, label: "Gyms per business", unit: "", hint: "Drafts count too." },
+  { key: "maxTrainers", min: 0, max: 100, label: "Trainers per gym", unit: "", hint: "Listed on the gym’s page." },
+];
+
+const gymText = (rules: GymRules) => ({
+  ...(Object.fromEntries(GYM_RULES.map((f) => [f.key, String(rules[f.key])])) as Record<GymKey, string>),
+  reminderDays: rules.reminderDays.join(", "),
+});
+const gymFact = (f: (typeof GYM_RULES)[number], value: number) => (f.unit ? plural(value, f.unit) : String(value));
+
+/** "7, 1" as days, or null when it isn't up to 5 different whole numbers from 1 to 30. */
+function reminderDaysOf(text: string): number[] | null {
+  const parts = text
+    .split(",")
+    .map((p) => p.trim())
+    .filter(Boolean);
+  if (parts.length > 5 || parts.some((p) => !/^\d+$/.test(p))) return null;
+  const days = parts.map(Number);
+  if (days.some((d) => d < 1 || d > 30) || new Set(days).size !== days.length) return null;
+  return days.sort((a, b) => b - a);
+}
+
+/** Gyms: the checkout hold, how far ahead a membership starts, freezes, trials, renewal reminders, and limits per business. */
+function GymRulesForm({ m, rules, onSaved }: { m: ModuleSettings; rules: GymRules; onSaved: (m: ModuleSettings) => void }) {
+  const toast = useToast();
+  const onSignedOut = useOnSignedOut();
+  const canManage = useCan("modules.manage");
+  const [text, setText] = useState(() => gymText(rules));
+  const [busy, setBusy] = useState(false);
+
+  const typed = Object.fromEntries(GYM_RULES.map((f) => [f.key, wholeOf(text[f.key])])) as Record<GymKey, number>;
+  const errors = Object.fromEntries(
+    GYM_RULES.map((f) => [f.key, typed[f.key] >= f.min && typed[f.key] <= f.max ? undefined : `Enter a whole number from ${f.min} to ${f.max.toLocaleString("en-IN")}`]),
+  ) as Record<GymKey, string | undefined>;
+  const reminders = reminderDaysOf(text.reminderDays);
+  const remindersError = reminders ? undefined : "Up to 5 different days from 1 to 30, with commas between";
+  const invalid = GYM_RULES.some((f) => errors[f.key]) || !reminders;
+  const changes = Object.fromEntries(GYM_RULES.filter((f) => typed[f.key] !== rules[f.key]).map((f) => [f.key, typed[f.key]])) as Partial<GymRules>;
+  if (reminders && reminders.join() !== [...rules.reminderDays].sort((a, b) => b - a).join()) changes.reminderDays = reminders;
+  const changed = Object.keys(changes).length > 0;
+
+  async function save() {
+    setBusy(true);
+    try {
+      const done = await updateModule(m.module, { gymRules: changes });
+      onSaved(done);
+      if (done.gymRules) setText(gymText(done.gymRules));
+      toast("Gym rules saved.", "success");
+    } catch (err) {
+      if (!onSignedOut(err)) toast(formError(err).message, "danger");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <>
+      <div className={styles.group}>
+        <h3 className={styles.label}>Gym rules</h3>
+        <p className={styles.muted}>Every gym follows these. Memberships bought keep their plan’s freeze days; plans outside new limits keep selling until the owner edits them.</p>
+      </div>
+      {canManage ? (
+        <div className={styles.group}>
+          {GYM_RULES.map((f) => (
+            <Input
+              key={f.key}
+              label={f.label}
+              inputMode="numeric"
+              value={text[f.key]}
+              onChange={(e) => whole((v) => setText((all) => ({ ...all, [f.key]: v })))(e.target.value)}
+              suffix={f.unit || undefined}
+              hint={errors[f.key] ? undefined : f.hint || undefined}
+              error={errors[f.key]}
+              maxLength={4}
+            />
+          ))}
+          <Input
+            label="Renewal reminders"
+            value={text.reminderDays}
+            onChange={(e) => setText((all) => ({ ...all, reminderDays: e.target.value.replace(/[^\d,\s]/g, "") }))}
+            suffix="days before"
+            hint={remindersError ? undefined : "Members of month plans hear on these days before their plan ends, and once it has ended. Like “7, 1”; empty for none."}
+            error={remindersError}
+            maxLength={24}
+          />
+          <div>
+            <Button variant="secondary" disabled={invalid || !changed} loading={busy} onClick={() => void save()}>
+              Save gym rules
+            </Button>
+          </div>
+        </div>
+      ) : (
+        <dl className={styles.facts}>
+          {GYM_RULES.map((f) => (
+            <Fact key={f.key} label={f.label} value={gymFact(f, rules[f.key])} />
+          ))}
+          <Fact label="Renewal reminders" value={rules.reminderDays.length ? `${rules.reminderDays.join(", ")} days before` : "None"} />
+        </dl>
+      )}
+    </>
+  );
+}
+
 type StaysRules = NonNullable<ModuleSettings["staysRules"]>;
 type StaysKey = keyof StaysRules;
 
@@ -1123,9 +1236,9 @@ function GigCategoriesForm({ m, rules, onSaved }: { m: ModuleSettings; rules: Gi
   );
 }
 
-/** Whichever rules this module has: events, coaching, sports and turf, PG and hostels, local shops, freelancers (with their categories), salons, clinics or function halls. */
+/** Whichever rules this module has: events, coaching, sports and turf, PG and hostels, local shops, freelancers (with their categories), salons, clinics, function halls or gyms. */
 export function Rules({ m, onSaved }: { m: ModuleSettings; onSaved: (m: ModuleSettings) => void }) {
-  if (!m.eventRules && !m.coachingRules && !m.turfRules && !m.staysRules && !m.shopRules && !m.gigsRules && !m.salonRules && !m.clinicRules && !m.hallsRules) return null;
+  if (!m.eventRules && !m.coachingRules && !m.turfRules && !m.staysRules && !m.shopRules && !m.gigsRules && !m.salonRules && !m.clinicRules && !m.hallsRules && !m.gymRules) return null;
   return (
     <>
       <Card as="section" padding="lg" className={styles.page}>
@@ -1138,6 +1251,7 @@ export function Rules({ m, onSaved }: { m: ModuleSettings; onSaved: (m: ModuleSe
         {m.salonRules && <ApptRulesForm m={m} module="salon" rules={m.salonRules} onSaved={onSaved} />}
         {m.clinicRules && <ApptRulesForm m={m} module="clinic" rules={m.clinicRules} onSaved={onSaved} />}
         {m.hallsRules && <HallsRulesForm m={m} rules={m.hallsRules} onSaved={onSaved} />}
+        {m.gymRules && <GymRulesForm m={m} rules={m.gymRules} onSaved={onSaved} />}
       </Card>
       {m.gigsRules && (
         <Card as="section" padding="lg" className={styles.page}>
