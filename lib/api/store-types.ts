@@ -471,11 +471,22 @@ export interface ConsoleStore extends StoreCard {
   orders: number;
   createdAt: string;
 }
+/** A grocery store's week of delivery windows and as soon as possible, as its owner set them. */
+export interface ConsoleGrocery {
+  /** `day` 0 is Sunday; an `end` before the `start` runs past midnight. */
+  slots: { id: string; day: number; start: string; end: string; capacity: number }[];
+  cutoffMinutes: number;
+  asap: boolean;
+  /** When as soon as possible orders are taken. */
+  hours: { from: string; to: string };
+}
 export interface ConsoleStoreDetail {
   store: ConsoleStore;
   setup: StoreSetup | null;
   openOrders: number;
   openReturns: number;
+  /** Null for local shops. */
+  grocery: ConsoleGrocery | null;
 }
 export interface ConsoleProduct extends VendorProduct {
   vendorId: string;

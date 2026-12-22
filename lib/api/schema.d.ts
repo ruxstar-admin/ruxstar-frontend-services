@@ -103375,6 +103375,32 @@ export interface paths {
                                 } | null;
                                 openOrders: number;
                                 openReturns: number;
+                                /** @description A grocery store's delivery windows and ASAP; null for local shops */
+                                grocery: {
+                                    /** @description The store's week of delivery windows */
+                                    slots: {
+                                        id: string;
+                                        /** @description 0 is Sunday */
+                                        day: number;
+                                        /** @description HH:MM, India time */
+                                        start: string;
+                                        /** @description HH:MM; before `start` runs past midnight */
+                                        end: string;
+                                        /** @description Orders the store takes in it */
+                                        capacity: number;
+                                    }[];
+                                    /** @description A slot stops taking orders this long before it starts */
+                                    cutoffMinutes: number;
+                                    /** @description Takes orders to deliver as soon as possible */
+                                    asap: boolean;
+                                    /** @description When ASAP orders are taken, while the store is open; `to` before `from` runs past midnight */
+                                    hours: {
+                                        /** @description HH:MM, India time */
+                                        from: string;
+                                        /** @description HH:MM, India time */
+                                        to: string;
+                                    };
+                                } | null;
                             };
                             meta: {
                                 requestId: string;
@@ -105460,6 +105486,32 @@ export interface paths {
                                 } | null;
                                 openOrders: number;
                                 openReturns: number;
+                                /** @description A grocery store's delivery windows and ASAP; null for local shops */
+                                grocery: {
+                                    /** @description The store's week of delivery windows */
+                                    slots: {
+                                        id: string;
+                                        /** @description 0 is Sunday */
+                                        day: number;
+                                        /** @description HH:MM, India time */
+                                        start: string;
+                                        /** @description HH:MM; before `start` runs past midnight */
+                                        end: string;
+                                        /** @description Orders the store takes in it */
+                                        capacity: number;
+                                    }[];
+                                    /** @description A slot stops taking orders this long before it starts */
+                                    cutoffMinutes: number;
+                                    /** @description Takes orders to deliver as soon as possible */
+                                    asap: boolean;
+                                    /** @description When ASAP orders are taken, while the store is open; `to` before `from` runs past midnight */
+                                    hours: {
+                                        /** @description HH:MM, India time */
+                                        from: string;
+                                        /** @description HH:MM, India time */
+                                        to: string;
+                                    };
+                                } | null;
                             };
                             meta: {
                                 requestId: string;

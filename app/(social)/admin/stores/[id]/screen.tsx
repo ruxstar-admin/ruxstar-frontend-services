@@ -7,19 +7,37 @@ import { Avatar } from "@/components/profile/Avatar";
 import { useOnSignedOut } from "@/components/social/session";
 import { ButtonLink, Card, Icon, Skeleton, Tag } from "@/components/ui";
 import { money } from "@/lib/api/shops";
-import { getGroceryStore, STORE_API, type ConsoleStoreDetail, type GroceryStoreInfo } from "@/lib/api/store";
-import { clockText, deliveryAreaLine, feeLine, methodsLine, minutesText, plural, STORE_KIND, storeTypeLabel, type StoreModule } from "@/lib/store";
+import { STORE_API, type ConsoleGrocery, type ConsoleStoreDetail } from "@/lib/api/store";
+import { deliveryAreaLine, feeLine, methodsLine, minutesText, plural, STORE_KIND, storeTypeLabel, WEEKDAYS, windowText, type StoreModule } from "@/lib/store";
 
-/**
- * One local shop or grocery store for the Ruxstar team: how it sells, its counts, and where to go next. Suspending it is
- * on its business page. A grocery store's delivery times come from its public page, so a draft or suspended one has none.
- */
+/** A grocery store's week of delivery windows, Sunday first, each day's windows by start time. */
+function GroceryTimes({ grocery }: { grocery: ConsoleGrocery }) {
+  const days = WEEKDAYS.map((name, day) => ({
+    name,
+    slots: grocery.slots.filter((s) => s.day === day).sort((a, b) => a.start.localeCompare(b.start)),
+  })).filter((d) => d.slots.length > 0);
+  return (
+    <section className={styles.group}>
+      <h2 className={styles.subtitle}>Delivery times</h2>
+      <dl className={styles.facts}>
+        <Fact label="Opening hours" value={windowText(grocery.hours.from, grocery.hours.to)} />
+        <Fact label="As soon as possible" value={grocery.asap ? "On, while it’s open" : "Off"} />
+        <Fact label="Windows close" value={`${minutesText(grocery.cutoffMinutes)} before they start`} />
+        <Fact label="Delivery windows" value={grocery.slots.length ? plural(grocery.slots.length, "window") + " a week" : "None"} warn={!grocery.slots.length && !grocery.asap} />
+        {days.map((d) => (
+          <Fact key={d.name} label={d.name} value={d.slots.map((s) => `${windowText(s.start, s.end)} (${plural(s.capacity, "order")})`).join(", ")} />
+        ))}
+      </dl>
+    </section>
+  );
+}
+
+/** One local shop or grocery store for the Ruxstar team: how it sells, its counts, and where to go next. Suspending it is on its business page. */
 export function StoreCaseScreen({ id, module = "shop" }: { id: string; module?: StoreModule }) {
   const onSignedOut = useOnSignedOut();
   const canAudit = useCan("audit.view");
   const canOrders = useCan("orders.view");
   const [detail, setDetail] = useState<ConsoleStoreDetail | null>(null);
-  const [times, setTimes] = useState<GroceryStoreInfo | null>(null);
   const [error, setError] = useState<unknown>(null);
   const [attempt, setAttempt] = useState(0);
   const kind = STORE_KIND[module];
@@ -31,12 +49,6 @@ export function StoreCaseScreen({ id, module = "shop" }: { id: string; module?: 
       (next) => live && setDetail(next),
       (err) => live && !onSignedOut(err) && setError(err),
     );
-    if (module === "grocery") {
-      getGroceryStore(id).then(
-        (s) => live && setTimes(s.grocery),
-        () => undefined,
-      );
-    }
     return () => {
       live = false;
     };
@@ -99,16 +111,6 @@ export function StoreCaseScreen({ id, module = "shop" }: { id: string; module?: 
                   <Fact label="Ways to get it" value={methodsLine(setup)} warn={!setup.delivery && !setup.pickup} />
                   {setup.delivery && <Fact label="Delivers to" value={deliveryAreaLine(setup, s.city)} />}
                   {setup.delivery && <Fact label="Delivery fee" value={feeLine(setup.deliveryFee)} />}
-                  {setup.delivery && times && (
-                    <Fact label="As soon as possible" value={times.asap ? `${clockText(times.hours.from)} – ${clockText(times.hours.to)}` : "Off"} />
-                  )}
-                  {setup.delivery && times && (
-                    <Fact
-                      label="Delivery windows"
-                      value={times.slots ? `${plural(times.slots, "window")} a week · closes ${minutesText(times.cutoffMinutes)} before` : "None"}
-                      warn={!times.slots && !times.asap}
-                    />
-                  )}
                   <Fact label="Minimum order" value={setup.minOrder ? money(setup.minOrder) : "None"} />
                   {setup.notes && <Fact label="Notes" value={setup.notes} />}
                 </dl>
@@ -116,6 +118,8 @@ export function StoreCaseScreen({ id, module = "shop" }: { id: string; module?: 
                 <p className={styles.muted}>The owner hasn’t set up delivery or pickup yet, so customers can’t order.</p>
               )}
             </section>
+
+            {detail.grocery && <GroceryTimes grocery={detail.grocery} />}
 
             <div className={styles.actions}>
               <ButtonLink href={`/admin/businesses/${s.id}`} variant="ghost" icon={<Icon name="store" size={18} />}>
