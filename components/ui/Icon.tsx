@@ -368,6 +368,14 @@ const ICONS = {
       <path d="M9 20.5v-5a3 3 0 0 1 6 0v5" />
     </>
   ),
+  dumbbell: (
+    <>
+      <path d="M8 12h8" />
+      <rect x="5" y="7" width="3" height="10" rx="1" />
+      <rect x="16" y="7" width="3" height="10" rx="1" />
+      <path d="M3 10v4M21 10v4" />
+    </>
+  ),
 } satisfies Record<string, ReactElement>;
 
 export type IconName = keyof typeof ICONS;

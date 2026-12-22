@@ -19,6 +19,14 @@
   color: color-mix(in srgb, var(--tone) 75%, var(--ink));
 }
 
+.beta {
+  height: 20px;
+  margin-left: var(--space-2);
+  padding: 0 8px;
+  font-size: 11px;
+  vertical-align: 2px;
+}
+
 .neutral {
   background: var(--raised);
   color: var(--ink-2);

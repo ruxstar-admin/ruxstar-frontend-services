@@ -5,5 +5,5 @@ export { Input } from "./Input";
 export { Segmented } from "./Segmented";
 export { Skeleton } from "./Skeleton";
 export { Switch } from "./Switch";
-export { Tag, type TagTone } from "./Tag";
+export { BetaTag, Tag, type TagTone } from "./Tag";
 export { ToastProvider, useToast } from "./Toast";

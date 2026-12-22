@@ -11,6 +11,8 @@ import { FilterRow, FilterSelect } from "@/components/shop/FilterSelect";
 import { ShopCard, ShopCardSkeleton } from "@/components/shop/ShopCard";
 import { formError } from "@/lib/api/account";
 import {
+  betaLabel,
+  betaModules,
   discoverCatalog,
   GUEST_MODULES,
   MODULE_LABEL,
@@ -211,9 +213,10 @@ export function DiscoverScreen({ initialCategory = null }: { initialCategory?: B
     return () => clearTimeout(t);
   }, [text]);
 
+  const who = me === undefined ? undefined : (me?.id ?? null);
   useEffect(() => {
     let live = true;
-    discoverCatalog().then(
+    discoverCatalog(who).then(
       (c) => {
         if (!live) return;
         setCategories(c.categories);
@@ -228,9 +231,10 @@ export function DiscoverScreen({ initialCategory = null }: { initialCategory?: B
     return () => {
       live = false;
     };
-  }, [catalogTry, onSignedOut]);
+  }, [catalogTry, onSignedOut, who]);
 
   const known = categories ?? [];
+  const beta = betaModules(known);
   const isLive = (module: BusinessModule) => known.some((c) => c.module === module && c.live);
   const browsable = known
     .filter((c) => c.live && OPEN_ON_WEB.includes(c.module) && (!guest || GUEST_MODULES.includes(c.module)))
@@ -289,7 +293,7 @@ export function DiscoverScreen({ initialCategory = null }: { initialCategory?: B
           label="Type of business"
           value={category ?? ""}
           onChange={(next) => pickCategory(next || null)}
-          options={[{ value: "", label: "All businesses" }, ...types.map((m) => ({ value: m, label: MODULE_LABEL[m] }))]}
+          options={[{ value: "", label: "All businesses" }, ...types.map((m) => ({ value: m, label: betaLabel(MODULE_LABEL[m], beta.has(m)) }))]}
         />
         {shown === "pod" && (
           <FilterSelect
@@ -340,7 +344,7 @@ export function DiscoverScreen({ initialCategory = null }: { initialCategory?: B
       ) : shown === "pod" ? (
         <Results key={`${q}|${product}`} filters={filters} />
       ) : categories ? (
-        <AllBusinesses key={q} modules={browsable} q={q} onPick={pickCategory} />
+        <AllBusinesses key={q} modules={browsable} beta={beta} q={q} onPick={pickCategory} />
       ) : catalogError ? (
         <div className={social.failed} role="alert">
           <p>{formError(catalogError).message}</p>

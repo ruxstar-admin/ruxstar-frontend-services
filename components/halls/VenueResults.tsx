@@ -17,14 +17,13 @@ import styles from "@/components/shop/shop.module.css";
 
 const DEBOUNCE_MS = 300;
 const GUESTS = ["50", "100", "200", "300", "500", "1000"] as const;
-/** Rupees. The API has no price filter, so these narrow the venues already loaded by their lowest session price. */
+/** Rupees, against each venue's cheapest session. */
 const BUDGETS = ["25000", "50000", "100000", "200000"] as const;
 
-function Cards({ filters, maxPrice }: { filters: VenueFilters; maxPrice: number | null }) {
+function Cards({ filters }: { filters: VenueFilters }) {
   const onSignedOut = useOnSignedOut();
   const { items, loading, loadingMore, hasMore, error, more, reload } = usePages((cursor) => listVenues(filters, cursor));
   const sentinel = useNearEnd(more, hasMore && !error);
-  const shown = maxPrice === null ? items : items.filter((v) => v.priceFrom !== null && v.priceFrom <= maxPrice);
 
   useEffect(() => {
     if (error) onSignedOut(error);
@@ -49,8 +48,8 @@ function Cards({ filters, maxPrice }: { filters: VenueFilters; maxPrice: number 
       </div>
     );
   }
-  if (shown.length === 0 && !hasMore) {
-    const searching = Boolean(filters.q || filters.city || filters.guests || filters.date || maxPrice !== null);
+  if (items.length === 0) {
+    const searching = Boolean(filters.q || filters.city || filters.guests || filters.date || filters.maxPrice);
     return (
       <Empty title={searching ? "No venues match" : "No venues yet"}>
         <p>{searching ? "Try another date, city, guest count or budget." : "Function halls and banquet halls on Ruxstar show up here as soon as they open for bookings."}</p>
@@ -60,7 +59,7 @@ function Cards({ filters, maxPrice }: { filters: VenueFilters; maxPrice: number 
   return (
     <>
       <ul className={styles.grid}>
-        {shown.map((venue, i) => (
+        {items.map((venue, i) => (
           <li key={venue.id}>
             <VenueCard venue={venue} index={i} eager={i < 3} />
           </li>
@@ -78,7 +77,7 @@ function Cards({ filters, maxPrice }: { filters: VenueFilters; maxPrice: number 
 
 /**
  * Function halls taking bookings, for Discover: filter by city, guests and a date with a session free; the search box
- * matches venue and business names. The budget filter works on the lowest session price.
+ * matches venue and business names. The budget is against each venue's cheapest session.
  */
 export default function VenueResults({ q }: { q: string }) {
   const dateId = useId();
@@ -99,6 +98,7 @@ export default function VenueResults({ q }: { q: string }) {
     ...(city.length >= 2 ? { city: city.slice(0, 60) } : {}),
     ...(guests ? { guests: Number(guests) } : {}),
     ...(date && date >= today ? { date } : {}),
+    ...(price ? { maxPrice: Number(price) * 100 } : {}),
   };
   return (
     <>
@@ -135,7 +135,7 @@ export default function VenueResults({ q }: { q: string }) {
           options={[{ value: "", label: "Any price" }, ...BUDGETS.map((b) => ({ value: b, label: `Up to ${money(Number(b) * 100)}` }))]}
         />
       </FilterRow>
-      <Cards key={`${filters.q ?? ""}|${filters.city ?? ""}|${guests}|${filters.date ?? ""}`} filters={filters} maxPrice={price ? Number(price) * 100 : null} />
+      <Cards key={`${filters.q ?? ""}|${filters.city ?? ""}|${guests}|${filters.date ?? ""}|${price}`} filters={filters} />
     </>
   );
 }

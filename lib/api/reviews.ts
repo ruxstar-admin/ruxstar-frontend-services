@@ -54,7 +54,11 @@ export const myReview = async (orderId: string, module: ReviewModule = "pod", pr
                         ? api.GET("/v1/clinic/orders/{id}/review", path(orderId))
                         : module === "halls"
                           ? api.GET("/v1/halls/orders/{id}/review", path(orderId))
-                          : api.GET("/v1/pod/orders/{id}/review", path(orderId)),
+                          : module === "gym"
+                            ? api.GET("/v1/gym/orders/{id}/review", path(orderId))
+                            : module === "grocery"
+                              ? api.GET("/v1/grocery/orders/{id}/products/{productId}/review", productPath(orderId, productId))
+                              : api.GET("/v1/pod/orders/{id}/review", path(orderId)),
       ),
     )
   ).data;
@@ -82,7 +86,11 @@ export const writeReview = async (orderId: string, body: { rating: number; text?
                         ? api.PUT("/v1/clinic/orders/{id}/review", { ...path(orderId), body })
                         : module === "halls"
                           ? api.PUT("/v1/halls/orders/{id}/review", { ...path(orderId), body })
-                          : api.PUT("/v1/pod/orders/{id}/review", { ...path(orderId), body }),
+                          : module === "gym"
+                            ? api.PUT("/v1/gym/orders/{id}/review", { ...path(orderId), body })
+                            : module === "grocery"
+                              ? api.PUT("/v1/grocery/orders/{id}/products/{productId}/review", { ...productPath(orderId, productId), body })
+                              : api.PUT("/v1/pod/orders/{id}/review", { ...path(orderId), body }),
       ),
     )
   ).data!;
@@ -108,7 +116,11 @@ export const deleteReview = async (orderId: string, module: ReviewModule = "pod"
                       ? api.DELETE("/v1/clinic/orders/{id}/review", path(orderId))
                       : module === "halls"
                         ? api.DELETE("/v1/halls/orders/{id}/review", path(orderId))
-                        : api.DELETE("/v1/pod/orders/{id}/review", path(orderId)),
+                        : module === "gym"
+                          ? api.DELETE("/v1/gym/orders/{id}/review", path(orderId))
+                          : module === "grocery"
+                            ? api.DELETE("/v1/grocery/orders/{id}/products/{productId}/review", productPath(orderId, productId))
+                            : api.DELETE("/v1/pod/orders/{id}/review", path(orderId)),
     ),
   );
 };
@@ -138,7 +150,11 @@ export const listingReviews = async (module: ListingModule, id: string, cursor?:
                       ? api.GET("/v1/clinic/{id}/reviews", params)
                       : module === "halls"
                         ? api.GET("/v1/halls/{id}/reviews", params)
-                        : api.GET("/v1/coaching/{id}/reviews", params),
+                        : module === "gym"
+                          ? api.GET("/v1/gym/{id}/reviews", params)
+                          : module === "grocery"
+                            ? api.GET("/v1/grocery/products/{id}/reviews", params)
+                            : api.GET("/v1/coaching/{id}/reviews", params),
       ),
     ),
   );
@@ -150,7 +166,7 @@ export const listingReviews = async (module: ListingModule, id: string, cursor?:
  */
 export async function fetchListingReviews(module: ListingModule, id: string, limit: number): Promise<Page<Review> | null> {
   if (!/^[a-f0-9]{24}$/.test(id)) return null;
-  const at = module === "shop" ? `shop/products/${id}` : `${module}/${id}`;
+  const at = module === "shop" || module === "grocery" ? `${module}/products/${id}` : `${module}/${id}`;
   try {
     const res = await fetch(`${API_URL}/v1/${at}/reviews?limit=${limit}`, { headers: { "X-Client": "web" }, next: { revalidate: 60 } });
     if (!res.ok) return null;
@@ -183,7 +199,11 @@ export const reportReview = async (reviewId: string, reason: ReviewReportReason,
                       ? api.POST("/v1/clinic/reviews/{id}/report", { ...path(reviewId), body })
                       : module === "halls"
                         ? api.POST("/v1/halls/reviews/{id}/report", { ...path(reviewId), body })
-                        : api.POST("/v1/pod/reviews/{id}/report", { ...path(reviewId), body }),
+                        : module === "gym"
+                          ? api.POST("/v1/gym/reviews/{id}/report", { ...path(reviewId), body })
+                          : module === "grocery"
+                            ? api.POST("/v1/grocery/reviews/{id}/report", { ...path(reviewId), body })
+                            : api.POST("/v1/pod/reviews/{id}/report", { ...path(reviewId), body }),
     ),
   );
 };
@@ -268,6 +288,8 @@ export const REPLY_FROM: Record<ReviewModule, string> = {
   salon: "From the salon",
   clinic: "From the clinic",
   halls: "From the venue",
+  gym: "From the gym",
+  grocery: "From the store",
 };
 
 /** What was reviewed, for people who see reviews of every kind: "Event", "Course", or "Order" for print. */
@@ -282,6 +304,8 @@ export const REVIEWED_WORD: Record<ReviewModule, string> = {
   salon: "Salon",
   clinic: "Clinic",
   halls: "Venue",
+  gym: "Gym",
+  grocery: "Product",
 };
 
 /** The order a review came from: "Order #1234", "Booking #1234", "Enrolment #1234". */
@@ -296,6 +320,8 @@ export const ORDER_WORD: Record<ReviewModule, string> = {
   salon: "Appointment",
   clinic: "Appointment",
   halls: "Booking",
+  gym: "Membership",
+  grocery: "Order",
 };
 
 /** Where anyone can read the reviews it sits with. */
@@ -316,7 +342,9 @@ export function reviewsHref(review: { module?: ReviewModule; listing?: { type: L
                 ? `/${review.module === "clinic" ? "clinics" : "salons"}/${id}`
                 : type === "venue"
                   ? `/halls/${id}`
-                  : `/grounds/${id}`;
+                  : type === "gym"
+                    ? `/gyms/${id}`
+                    : `/grounds/${id}`;
   }
   // A custom offer's review has no gig; it shows with the freelancer.
   if (review.module === "gigs") return `/gigs/freelancer/${shopId}`;

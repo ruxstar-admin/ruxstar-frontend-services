@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
-import { Button, ButtonLink, Icon, Segmented, Tag, type IconName } from "@/components/ui";
+import { BetaTag, Button, ButtonLink, Icon, Segmented, Tag, type IconName } from "@/components/ui";
 import { Empty } from "@/components/social/PostList";
 import { useOnSignedOut } from "@/components/social/session";
 import { Back, Failed, Loading } from "@/components/vendor/parts";
@@ -135,7 +135,10 @@ function Details({
       <div className={styles.head}>
         <div className={styles.identity}>
           <h1 className={styles.name}>{b.name}</h1>
-          <p className={styles.muted}>{typeLabel}</p>
+          <p className={styles.muted}>
+            {typeLabel}
+            {category?.live && category.beta && <BetaTag />}
+          </p>
         </div>
         <Tag tone={status.tone}>{status.label}</Tag>
       </div>

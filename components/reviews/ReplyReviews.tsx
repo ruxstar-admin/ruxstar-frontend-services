@@ -39,19 +39,23 @@ const WHEN: Record<ReviewModule, string> = {
   salon: "Customers review their appointment once it’s done, for 30 days after.",
   clinic: "Patients review their appointment once it’s done, for 30 days after.",
   halls: "Customers review their booking once the event is over, for 30 days after.",
+  gym: "Members review their membership once they’ve checked in, until 30 days after it ends.",
+  grocery: "Customers review each product they bought once it’s delivered, for 30 days.",
 };
 
 /** Where the owner (or the team, for print) opens what was reviewed. */
 function reviewedLink(review: ShopReview, team: boolean): { href: string; label: string } | null {
   const reviewModule = moduleOf(review);
   if (reviewModule === "pod") return { href: team ? `/work/order/${review.orderId}` : `/vendor/orders/${review.orderId}`, label: "Open order" };
-  if (team || !review.listing) return null;
+  // Grocery orders are only in the app for now.
+  if (team || !review.listing || reviewModule === "grocery") return null;
   const type: ListingType = review.listing.type;
   if (type === "product") return { href: `/store/orders/${review.orderId}`, label: "Open order" };
   if (type === "ground") return { href: `/board/bookings/${review.orderId}`, label: "Open booking" };
   if (type === "property") return { href: `/beds/reservations/${review.orderId}`, label: "Open reservation" };
   if (type === "place") return { href: `/desk/${reviewModule}/bookings/${review.orderId}`, label: "Open appointment" };
   if (type === "venue") return { href: `/desk/halls/bookings/${review.orderId}`, label: "Open booking" };
+  if (type === "gym") return null;
   return type === "event"
     ? { href: `/vendor/events/${review.listing.id}/bookings`, label: "See bookings" }
     : { href: `/vendor/courses/${review.listing.id}/students`, label: "See students" };

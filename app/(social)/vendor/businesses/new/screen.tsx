@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
-import { Button, Icon } from "@/components/ui";
+import { BetaTag, Button, Icon } from "@/components/ui";
 import { useOnSignedOut } from "@/components/social/session";
 import { PaymentTerms } from "@/components/shop/PaymentTerms";
 import { BusinessFields } from "@/components/vendor/BusinessFields";
@@ -112,7 +112,10 @@ export function CreateBusinessScreen() {
               <button key={c.module} type="button" className={styles.option} disabled={!c.signupsOpen} onClick={() => chooseCategory(c)}>
                 <Icon name={MODULE_ICON[c.module]} size={26} />
                 <span className={styles.rowText}>
-                  <span className={styles.rowTitle}>{c.label}</span>
+                  <span className={styles.rowTitle}>
+                    {c.label}
+                    {c.live && c.beta && <BetaTag />}
+                  </span>
                   <span className={styles.muted}>{c.signupsOpen ? c.description : closedNote(c)}</span>
                 </span>
                 {c.signupsOpen && <Icon name="chevron-right" size={18} />}
@@ -157,7 +160,10 @@ export function CreateBusinessScreen() {
         >
           <div className={styles.chosen}>
             <span className={styles.identity}>
-              <span className={styles.faint}>{category.label}</span>
+              <span className={styles.faint}>
+                {category.label}
+                {category.beta && <BetaTag />}
+              </span>
               <strong>{typeInfo.label}</strong>
             </span>
             <button

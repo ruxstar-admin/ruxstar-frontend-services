@@ -233,7 +233,10 @@ export interface OrderLine {
   total: number;
 }
 export interface OrderRefund {
-  kind: "full" | "return";
+  /** full: the order was cancelled. return: returned items. line: grocery lines the store didn't have. */
+  kind: "full" | "return" | "line";
+  /** line refunds: the lines. */
+  lineIds?: string[];
   amount: number;
   reason: string | null;
   status: "pending" | "done";
@@ -276,6 +279,10 @@ export interface OrderAddressView {
   point: Point | null;
 }
 
+export type DeliverySlot =
+  | { kind: "slot"; slotId: string; date: string; start: string; end: string; startAt: string; endAt: string }
+  | { kind: "asap" };
+
 interface OrderFields {
   id: string;
   orderNo: number;
@@ -283,6 +290,8 @@ interface OrderFields {
   business: { id: string; name: string };
   lines: OrderLine[];
   method: Method;
+  /** Grocery deliveries: the delivery window picked, or as soon as possible. */
+  slot?: DeliverySlot | null;
   /** Null for pickup. */
   address: OrderAddressView | null;
   /** Pickup: where to collect it. */
@@ -344,6 +353,8 @@ export interface DeskOrder extends OrderFields {
   next: StoreOrderStatus[];
   /** Paid and not delivered; always a full refund. */
   canCancel: boolean;
+  /** Grocery only: paid or accepted, so lines can be marked unavailable and refunded. */
+  canMarkUnavailable?: boolean;
 }
 export type DeskOrdersView = "open" | "returns" | "done" | "all";
 export type MoveTo = "accepted" | "packed" | "out_for_delivery" | "ready_for_pickup" | "delivered";

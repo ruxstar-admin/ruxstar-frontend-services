@@ -24,8 +24,11 @@ const MODULE_ICON: Record<BusinessModule, IconName> = {
   salon: "scissors",
   clinic: "stethoscope",
   halls: "hall",
+  gym: "dumbbell",
+  grocery: "bag",
 };
-const ORDER_PATH: Record<BusinessModule, string> = {
+/** Grocery orders are only in the app for now. */
+const ORDER_PATH: Record<BusinessModule, string | null> = {
   pod: "/orders",
   events: "/tickets",
   coaching: "/classes",
@@ -36,6 +39,8 @@ const ORDER_PATH: Record<BusinessModule, string> = {
   salon: "/appointments/salon",
   clinic: "/appointments/clinic",
   halls: "/hall-bookings",
+  gym: null,
+  grocery: null,
 };
 
 function PaymentItem({ payment, open, onToggle }: { payment: Payment; open: boolean; onToggle: () => void }) {
@@ -109,11 +114,13 @@ function PaymentItem({ payment, open, onToggle }: { payment: Payment; open: bool
               <p className={styles.faint}>Refunds go back to how you paid. Banks take up to 7 days to show them.</p>
             </div>
           )}
-          <div className={styles.actions}>
-            <ButtonLink href={`${ORDER_PATH[payment.module]}/${payment.order.id}`} variant="secondary">
-              View order
-            </ButtonLink>
-          </div>
+          {ORDER_PATH[payment.module] && (
+            <div className={styles.actions}>
+              <ButtonLink href={`${ORDER_PATH[payment.module]}/${payment.order.id}`} variant="secondary">
+                View order
+              </ButtonLink>
+            </div>
+          )}
         </div>
       )}
     </li>

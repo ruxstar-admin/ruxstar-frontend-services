@@ -1,4 +1,4 @@
-import { isSignedOut, signedIn } from "./account";
+import { forgetOnSessionChange, isSignedOut, signedIn } from "./account";
 import { api, unwrap } from "./client";
 import type { paths } from "./schema";
 import type { Page } from "./social";
@@ -35,7 +35,16 @@ export const MODULE_LABEL: Record<BusinessModule, string> = {
   salon: "Salons & spas",
   clinic: "Clinics",
   halls: "Function halls",
+  gym: "Gyms",
+  grocery: "Groceries",
 };
+
+/** The modules open to this person only because they test them or are Ruxstar staff: switched off for everyone else. */
+export const betaModules = (categories: readonly Pick<Category, "module" | "live" | "beta">[]): ReadonlySet<BusinessModule> =>
+  new Set(categories.filter((c) => c.live && c.beta).map((c) => c.module));
+
+/** For places that only show text, such as a dropdown option; elsewhere a "Beta" tag sits beside the name. */
+export const betaLabel = (label: string, beta: boolean) => (beta ? `${label} · Beta` : label);
 
 type DiscoverCatalog = Pick<Catalog, "categories" | "podProducts"> & { guest: boolean };
 
@@ -60,8 +69,21 @@ const guestCatalog = (): DiscoverCatalog => ({
   })),
 });
 
-/** The categories and what print shops can make, for the Discover filters. Fetched once per visit. */
-export function discoverCatalog() {
+/** Whose catalog is kept: `undefined` until the caller knows who is signed in. */
+let catalogFor: string | null | undefined;
+forgetOnSessionChange(() => {
+  catalog = null;
+});
+
+/**
+ * The categories and what print shops can make, for the Discover filters. Fetched once per person per visit: testers
+ * and staff see switched-off modules with `beta` set, so a copy fetched for someone else, or signed out, isn't reused.
+ * Pass the signed-in person's id once known, or null when signed out.
+ */
+export function discoverCatalog(who?: string | null) {
+  if (catalog && who !== undefined && catalogFor !== undefined && catalogFor !== who) catalog = null;
+  if (catalog && who !== undefined) catalogFor = who;
+  if (!catalog) catalogFor = who;
   catalog ??= signedIn(() => unwrap(api.GET("/v1/vendor/catalog")))
     .then((r) => ({ categories: r.data.categories.filter((c) => c.module in MODULE_LABEL), podProducts: r.data.podProducts, guest: false }))
     .catch((err) => {

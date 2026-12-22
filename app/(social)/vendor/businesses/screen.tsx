@@ -2,14 +2,14 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { ButtonLink, Icon, Tag } from "@/components/ui";
+import { BetaTag, ButtonLink, Icon, Tag } from "@/components/ui";
 import { Empty } from "@/components/social/PostList";
 import { useOnSignedOut } from "@/components/social/session";
 import { Cover, Failed, Loading, Toggle } from "@/components/vendor/parts";
 import { useLoad } from "@/components/vendor/use-load";
 import { formError } from "@/lib/api/account";
-import { MODULE_LABEL } from "@/lib/api/shops";
-import { canOpen, myBusinesses, setBusinessOpen, statusOf, type Business } from "@/lib/api/vendor";
+import { betaModules, MODULE_LABEL } from "@/lib/api/shops";
+import { canOpen, myBusinesses, setBusinessOpen, statusOf, vendorCatalog, type Business } from "@/lib/api/vendor";
 import styles from "@/components/vendor/vendor.module.css";
 
 /** Matches the API's cap. */
@@ -24,6 +24,8 @@ function subtitleOf(b: Business) {
 export function BusinessesScreen() {
   const onSignedOut = useOnSignedOut();
   const { data, error, reload, setData } = useLoad(myBusinesses);
+  const catalog = useLoad(() => vendorCatalog());
+  const beta = betaModules(catalog.data?.categories ?? []);
   const [busy, setBusy] = useState<Set<string>>(new Set());
   const [failure, setFailure] = useState<string | null>(null);
 
@@ -86,7 +88,10 @@ export function BusinessesScreen() {
                     </span>
                   </span>
                   <span className={styles.businessBody}>
-                    <span className={styles.businessName}>{b.name}</span>
+                    <span className={styles.businessName}>
+                      {b.name}
+                      {beta.has(b.module) && <BetaTag />}
+                    </span>
                     <span className={styles.rowLine}>{subtitleOf(b)}</span>
                   </span>
                 </Link>

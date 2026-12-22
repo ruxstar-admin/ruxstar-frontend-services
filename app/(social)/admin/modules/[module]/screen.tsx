@@ -11,6 +11,7 @@ import { ago } from "@/lib/time";
 import { DeliveryRates, ModuleCore, Rules, Withdrawals } from "../forms";
 import { isGstModule, isModuleName, isStatsModule, MODULE_LABEL } from "../labels";
 import { ModuleNumbers } from "../numbers";
+import { ModuleTesters } from "../testers";
 
 function Back() {
   return (
@@ -86,6 +87,7 @@ function Settings({ module }: { module: ModuleName }) {
       ) : (
         <>
           <ModuleCore m={m} onSaved={setM} />
+          <ModuleTesters module={module} live={m.live} />
           {m.payouts && (
             <Card as="section" padding="lg" className={styles.page} aria-labelledby="module-withdrawals">
               <h2 id="module-withdrawals" className={styles.subtitle}>

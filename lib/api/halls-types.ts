@@ -144,6 +144,8 @@ export interface VenueFilters {
   q?: string;
   /** Venues with a hall that takes this many. */
   guests?: number;
+  /** Paise. Venues whose cheapest session costs at most this. */
+  maxPrice?: number;
   /** A bookable hall has a session free that day. */
   date?: string;
 }

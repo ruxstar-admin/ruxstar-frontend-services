@@ -53,6 +53,18 @@ const ICONS: Record<Notification["type"], IconName> = {
   "hall.booked": "hall",
   "hall.updated": "hall",
   "hall.visit": "hall",
+  "institution.verified": "verified",
+  "institution.rejected": "alert",
+  "institution.rep_verified": "verified",
+  "institution.rep_rejected": "alert",
+  "institution.student_request": "users",
+  "institution.student_approved": "verified",
+  "institution.student_rejected": "alert",
+  "gym.joined": "dumbbell",
+  "gym.reminder": "dumbbell",
+  "gym.updated": "dumbbell",
+  "grocery.ordered": "bag",
+  "grocery.updated": "bag",
 };
 
 /** Where a notification opens on the website, or null for screens that only exist in the app. */

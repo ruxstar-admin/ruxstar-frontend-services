@@ -1,4 +1,4 @@
-import { signedIn } from "./account";
+import { forgetOnSessionChange, signedIn } from "./account";
 import { api, API_URL, ApiError, newIdempotencyKey, unwrap, type ApiErrorBody } from "./client";
 import type { paths } from "./schema";
 import { money } from "./shops";
@@ -38,8 +38,11 @@ const byId = (id: string) => ({ params: { path: { id } } });
 export const businessCatalog = async () => (await signedIn(() => unwrap(api.GET("/v1/vendor/catalog")))).data;
 
 let catalogOnce: Promise<BusinessCatalog> | null = null;
+forgetOnSessionChange(() => {
+  catalogOnce = null;
+});
 
-/** Fetched once per visit. `fresh` asks again, for Add a business, where module state matters. */
+/** Fetched once per person per visit, since testers see switched-off modules. `fresh` asks again, for Add a business, where module state matters. */
 export function vendorCatalog(fresh = false) {
   if (fresh) catalogOnce = null;
   catalogOnce ??= businessCatalog().catch((err: unknown) => {
@@ -209,6 +212,8 @@ export const MODULE_ICON = {
   salon: "scissors",
   clinic: "stethoscope",
   halls: "hall",
+  gym: "dumbbell",
+  grocery: "bag",
 } as const satisfies Record<BusinessModule, string>;
 export const TYPE_ICON = {
   print_shop: "print",
@@ -228,6 +233,10 @@ export const TYPE_ICON = {
   gifts: "star",
   bakery: "flame",
   general_store: "store",
+  supermarket: "store",
+  kirana: "store",
+  fruits_vegetables: "bag",
+  dairy: "bag",
   freelancer: "briefcase",
   salon: "scissors",
   spa: "star",
@@ -241,6 +250,8 @@ export const TYPE_ICON = {
   banquet_hall: "hall",
   convention_centre: "hall",
   party_hall: "hall",
+  gym: "dumbbell",
+  fitness_studio: "dumbbell",
 } as const satisfies Record<Business["type"], string>;
 
 export const MISSING_LABEL: Record<BusinessMissing, string> = {

@@ -1191,7 +1191,7 @@ export function ModuleCore({ m, onSaved }: { m: ModuleSettings; onSaved: (m: Mod
             checked={m.live}
             onChange={(live) => (live ? void save({ live }) : setTurningOff(true))}
             disabled={locked || turningOff}
-            description="Off hides it everywhere, for everyone."
+            description="Off hides it everywhere, for everyone but its testers and Ruxstar staff."
           >
             Live
           </Switch>
@@ -1199,7 +1199,7 @@ export function ModuleCore({ m, onSaved }: { m: ModuleSettings; onSaved: (m: Mod
             <div className={styles.note}>
               <span className={styles.whoRow}>
                 <strong>Turn {MODULE_LABEL[m.module]} off?</strong>
-                <span className={styles.muted}>It&apos;s hidden everywhere, for everyone, at once. You can turn it back on any time.</span>
+                <span className={styles.muted}>It&apos;s hidden everywhere at once, for everyone but its testers and Ruxstar staff. You can turn it back on any time.</span>
               </span>
               <div className={styles.actions}>
                 <Button variant="ghost" disabled={busy === "live"} onClick={() => setTurningOff(false)}>

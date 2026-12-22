@@ -14,6 +14,8 @@ export const MODULE_LABEL: Record<ModuleName, string> = {
   salon: "Salons and spas",
   clinic: "Hospitals and clinics",
   halls: "Function halls and banquets",
+  gym: "Gyms and fitness centres",
+  grocery: "Groceries",
   delivery: "Delivery",
   ledger: "Payments and ledger",
 };
@@ -29,11 +31,13 @@ export const MODULE_ICON: Record<ModuleName, IconName> = {
   salon: "scissors",
   clinic: "stethoscope",
   halls: "hall",
+  gym: "dumbbell",
+  grocery: "bag",
   delivery: "bicycle",
   ledger: "wallet",
 };
 
-/** Where a module's businesses or listings are in the console. Print shops are in Businesses; delivery has no list, so its module page. */
+/** Where a module's businesses or listings are in the console. Print shops and groceries are in Businesses; delivery has no list, so its module page. */
 export const MODULE_LIST: Record<StatsModule, string> = {
   pod: "/admin/businesses",
   events: "/admin/events",
@@ -45,6 +49,8 @@ export const MODULE_LIST: Record<StatsModule, string> = {
   salon: "/admin/salons",
   clinic: "/admin/clinics",
   halls: "/admin/halls",
+  gym: "/admin/businesses",
+  grocery: "/admin/businesses",
   delivery: "/admin/modules/delivery",
 };
 
@@ -60,6 +66,8 @@ export const ORDERS_LABEL: Record<StatsModule, string> = {
   salon: "Appointments",
   clinic: "Appointments",
   halls: "Hall bookings",
+  gym: "Memberships",
+  grocery: "Orders",
   delivery: "Trips",
 };
 
@@ -72,6 +80,7 @@ export const LISTINGS_LABEL: Record<NonNullable<ModuleStats["listings"]>["kind"]
   gig: "Gigs",
   place: "Places",
   venue: "Venues",
+  gym: "Gyms",
 };
 
 export const GST_MODULE_LABEL: Record<GstModule, string> = {
@@ -85,6 +94,8 @@ export const GST_MODULE_LABEL: Record<GstModule, string> = {
   salon: "Salons and spas",
   clinic: "Hospitals and clinics",
   halls: "Function halls",
+  gym: "Gyms",
+  grocery: "Groceries",
 };
 
 const has = (map: object, key: unknown): boolean => typeof key === "string" && Object.prototype.hasOwnProperty.call(map, key);

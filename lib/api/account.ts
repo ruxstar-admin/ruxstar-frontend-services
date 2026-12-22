@@ -16,15 +16,30 @@ export const requestCode = async (phone: string, purpose: Purpose) =>
 export const verifyCode = async (phone: string, purpose: Purpose, code: string) =>
   (await unwrap(api.POST("/v1/account/otp/verify", { body: { phone, purpose, code } }))).data;
 
+const forgetters = new Set<() => void>();
+
+/**
+ * For answers kept for the visit that depend on who is asking, such as the catalog, where testers and staff see
+ * switched-off modules: they are dropped when someone signs in or out.
+ */
+export const forgetOnSessionChange = (forget: () => void) => {
+  forgetters.add(forget);
+};
+
+const sessionChanged = <T>(result: T): T => {
+  forgetters.forEach((forget) => forget());
+  return result;
+};
+
 export const signUp = async (body: Omit<SignupBody, "acceptTerms">) =>
-  (await unwrap(api.POST("/v1/account/signup", { body: { ...body, acceptTerms: true } }))).data.user;
+  sessionChanged((await unwrap(api.POST("/v1/account/signup", { body: { ...body, acceptTerms: true } }))).data.user);
 
 export const signIn = async (phone: string, password: string) =>
-  (await unwrap(api.POST("/v1/account/login", { body: { phone, password } }))).data.user;
+  sessionChanged((await unwrap(api.POST("/v1/account/login", { body: { phone, password } }))).data.user);
 
 /** The code comes from `requestCode(phone, "login")`. */
 export const signInWithCode = async (phone: string, code: string) =>
-  (await unwrap(api.POST("/v1/account/login/code", { body: { phone, code } }))).data.user;
+  sessionChanged((await unwrap(api.POST("/v1/account/login/code", { body: { phone, code } }))).data.user);
 
 /** Before signup: whether a handle is free, and free ones made from the name. */
 export const suggestUsernames = async (name: string, check?: string) =>
@@ -33,7 +48,7 @@ export const suggestUsernames = async (name: string, check?: string) =>
 export const resetPassword = async (verificationToken: string, password: string) =>
   unwrap(api.POST("/v1/account/password/reset", { body: { verificationToken, password } }));
 
-export const signOut = async () => unwrap(api.POST("/v1/account/logout", { body: {} }));
+export const signOut = async () => sessionChanged(await unwrap(api.POST("/v1/account/logout", { body: {} })));
 
 let refreshing: Promise<boolean> | null = null;
 
@@ -95,7 +110,7 @@ export const changePassword = async (currentPassword: string, newPassword: strin
   signedIn(() => unwrap(api.POST("/v1/account/password", { body: { currentPassword, newPassword } })));
 
 export const deleteAccount = async (password: string) =>
-  signedIn(() => unwrap(api.DELETE("/v1/account/me", { body: { password } })));
+  sessionChanged(await signedIn(() => unwrap(api.DELETE("/v1/account/me", { body: { password } }))));
 
 export const checkUsername = async (check?: string) =>
   (await signedIn(() => unwrap(api.GET("/v1/account/usernames", { params: { query: check ? { check } : {} } })))).data;

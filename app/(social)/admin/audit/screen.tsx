@@ -32,6 +32,8 @@ const ACTIONS: Record<string, string> = {
   "staff.update": "Changed staff access",
   "staff.revoke": "Removed from staff",
   "module_settings.update": "Changed module settings",
+  "module_settings.tester_add": "Added a module tester",
+  "module_settings.tester_remove": "Removed a module tester",
   "business.publish": "Published a business",
   "business.suspend": "Put a business on hold",
   "business.restore": "Lifted a hold on a business",

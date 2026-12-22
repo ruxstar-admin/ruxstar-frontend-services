@@ -43,7 +43,6 @@ const GROUPS: { title: string | null; sections: Section[] }[] = [
       { href: "/admin/salons", label: "Salons & spas", icon: "scissors", need: "businesses.view" },
       { href: "/admin/clinics", label: "Clinics", icon: "stethoscope", need: "businesses.view" },
       { href: "/admin/halls", label: "Function halls", icon: "hall", need: "businesses.view" },
-      { href: "/admin/halls", label: "Function halls", icon: "hall", need: "businesses.view" },
       { href: "/admin/facilities", label: "Facilities", icon: "home", need: "businesses.view" },
       { href: "/admin/stores", label: "Local shops", icon: "bag", need: "businesses.view" },
       { href: "/admin/store-products", label: "Shop products", icon: "tag", need: "businesses.view" },

@@ -166,6 +166,20 @@ export const updateModule = async (module: ModuleName, patch: ModulePatch, key =
     )
   ).data;
 
+export type ModuleTester = Json<"/v1/ruxstar/modules/{module}/testers", "get">["data"][number];
+
+/** Who can use a module while it's switched off, besides Ruxstar staff. */
+export const moduleTesters = async (module: ModuleName) =>
+  (await signedIn(() => unwrap(api.GET("/v1/ruxstar/modules/{module}/testers", { params: { path: { module } } })))).data;
+
+/** Takes effect within seconds; adding someone twice changes nothing. Answers the whole list. */
+export const addModuleTester = async (module: ModuleName, userId: string, key = newIdempotencyKey()) =>
+  (await signedIn(() => unwrap(api.PUT("/v1/ruxstar/modules/{module}/testers/{userId}", { params: { path: { module, userId } }, ...keyed(key) })))).data;
+
+/** What they booked or set up stays as it is. Answers the whole list. */
+export const removeModuleTester = async (module: ModuleName, userId: string, key = newIdempotencyKey()) =>
+  (await signedIn(() => unwrap(api.DELETE("/v1/ruxstar/modules/{module}/testers/{userId}", { params: { path: { module, userId } }, ...keyed(key) })))).data;
+
 // Vendors' businesses.
 
 export type BusinessRow = Json<"/v1/ruxstar/businesses", "get">["data"][number];

@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useId, useState, type ReactNode } from "react";
-import { Icon } from "@/components/ui";
+import { BetaTag, Icon } from "@/components/ui";
 import { Empty } from "@/components/social/PostList";
 import { useOnSignedOut } from "@/components/social/session";
 import { usePages } from "@/components/social/use-pages";
@@ -100,11 +100,13 @@ function load(module: BusinessModule, q: string): Promise<Page<ReactNode>> {
 
 function Section({
   module,
+  beta,
   q,
   onSeeAll,
   onShown,
 }: {
   module: BusinessModule;
+  beta: boolean;
   q: string;
   onSeeAll: () => void;
   onShown: (module: BusinessModule, shown: boolean) => void;
@@ -130,6 +132,7 @@ function Section({
         <Icon name={MODULE_ICON[module]} size={20} />
         <h2 id={headingId} className={styles.allTitle}>
           {label}
+          {beta && <BetaTag />}
         </h2>
         {items.length > 0 && (
           <button type="button" className={styles.seeAll} onClick={onSeeAll} aria-label={`See all ${label.toLowerCase()}`}>
@@ -158,7 +161,18 @@ function Section({
 }
 
 /** Every kind of business at once, a few of each, until the customer picks a type. The search box searches them all. Same as the app. */
-export default function AllBusinesses({ modules, q, onPick }: { modules: readonly BusinessModule[]; q: string; onPick: (module: BusinessModule) => void }) {
+export default function AllBusinesses({
+  modules,
+  beta,
+  q,
+  onPick,
+}: {
+  modules: readonly BusinessModule[];
+  /** Switched off for everyone else, open to this person as a tester or Ruxstar staff. */
+  beta: ReadonlySet<BusinessModule>;
+  q: string;
+  onPick: (module: BusinessModule) => void;
+}) {
   const [shown, setShown] = useState<Partial<Record<BusinessModule, boolean>>>({});
   const settled = modules.every((m) => shown[m] !== undefined);
   const nothing = settled && modules.every((m) => !shown[m]);
@@ -167,7 +181,7 @@ export default function AllBusinesses({ modules, q, onPick }: { modules: readonl
   return (
     <div className={styles.all}>
       {modules.map((m) => (
-        <Section key={m} module={m} q={q} onSeeAll={() => onPick(m)} onShown={mark} />
+        <Section key={m} module={m} beta={beta.has(m)} q={q} onSeeAll={() => onPick(m)} onShown={mark} />
       ))}
       {nothing && (
         <Empty title={q ? "Nothing matches" : "No businesses yet"}>
