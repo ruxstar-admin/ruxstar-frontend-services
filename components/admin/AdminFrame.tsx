@@ -58,6 +58,13 @@ const GROUPS: { title: string | null; sections: Section[] }[] = [
     ],
   },
   {
+    title: "Institutions",
+    sections: [
+      { href: "/admin/institutions", label: "Institutions", icon: "school", need: "institutions.view" },
+      { href: "/admin/institution-reps", label: "Representatives", icon: "verified", need: "institutions.view" },
+    ],
+  },
+  {
     title: "Money",
     sections: [
       { href: "/admin/payouts", label: "Payouts", icon: "wallet", need: "payouts.view" },
