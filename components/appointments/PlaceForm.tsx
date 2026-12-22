@@ -21,7 +21,7 @@ import {
   type VendorPlace,
 } from "@/lib/api/appointments";
 import { keepIdempotencyKey, newIdempotencyKey } from "@/lib/api/client";
-import { getBusiness } from "@/lib/api/vendor";
+import { getBusiness, type BusinessLocation } from "@/lib/api/vendor";
 import { AMENITIES, AMENITY_LABEL, AUDIENCE_LABEL, AUDIENCES, capital, isApptModule, minutesText, vendorPlaceHref, WORDS } from "@/lib/appointments";
 import { groundTiers, refundLine } from "@/lib/turf";
 import { HoursFields, hoursOf, weekDraftOf, weekErrors, type WeekDraft } from "./HoursFields";
@@ -51,13 +51,15 @@ const OPEN_HOURS: Record<ApptModule, { open: number[]; from: string; to: string 
 
 const whole = (text: string) => (/^\d+$/.test(text.trim()) ? Number(text.trim()) : null);
 
-function draftOf(module: ApptModule, rules: ApptRulesView, place?: VendorPlace): Draft {
+/** A new place starts at the business's address; most businesses have the one. */
+function draftOf(module: ApptModule, rules: ApptRulesView, place?: VendorPlace, at?: BusinessLocation | null): Draft {
+  const street = at ? [at.doorNo, at.building, at.street, at.area].filter(Boolean).join(", ") : "";
   return {
     name: place?.name ?? "",
     description: place?.description ?? "",
-    address: place?.venue.address ?? "",
-    city: place?.venue.city ?? "",
-    pincode: place?.venue.pincode ?? "",
+    address: place?.venue.address ?? street,
+    city: place?.venue.city ?? at?.city ?? "",
+    pincode: place?.venue.pincode ?? at?.pincode ?? "",
     point: place?.venue.point ?? null,
     amenities: place?.amenities ?? [],
     week: weekDraftOf(place?.hours, OPEN_HOURS[module]),
@@ -97,10 +99,22 @@ function inputOf(d: Draft, module: ApptModule): PlaceInput {
   };
 }
 
-function Form({ module, rules, place, businessId }: { module: ApptModule; rules: ApptRulesView; place?: VendorPlace; businessId?: string }) {
+function Form({
+  module,
+  rules,
+  place,
+  businessId,
+  at,
+}: {
+  module: ApptModule;
+  rules: ApptRulesView;
+  place?: VendorPlace;
+  businessId?: string;
+  at?: BusinessLocation | null;
+}) {
   const router = useRouter();
   const words = WORDS[module];
-  const [draft, setDraft] = useState(() => draftOf(module, rules, place));
+  const [draft, setDraft] = useState(() => draftOf(module, rules, place, at));
   const [shown, setShown] = useState(false);
   const [busy, setBusy] = useState(false);
   const [locating, setLocating] = useState(false);
@@ -318,7 +332,7 @@ export function PlaceForm(props: { businessId: string } | { module: ApptModule; 
     );
   }
   if (kind && rules.data && (!editing || place.data)) {
-    return <Form module={kind} rules={rules.data} place={place.data ?? undefined} businessId={editing ? undefined : props.businessId} />;
+    return <Form module={kind} rules={rules.data} place={place.data ?? undefined} businessId={editing ? undefined : props.businessId} at={business.data?.location} />;
   }
   if (failed)
     return (

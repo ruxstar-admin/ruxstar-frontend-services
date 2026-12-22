@@ -8,10 +8,16 @@ import { getMe } from "@/lib/api/account";
 import { ButtonLink, Icon, Skeleton, type IconName } from "@/components/ui";
 import styles from "@/components/admin/console.module.css";
 
-/** `fills` for icons that still read when solid. */
-const SECTIONS: { href: string; label: string; icon: IconName; fills?: true }[] = [
+/** `fills` for icons that still read when solid. `under`: other paths that belong to the section. */
+const SECTIONS: { href: string; label: string; icon: IconName; fills?: true; under?: string[] }[] = [
   { href: "/vendor", label: "Dashboard", icon: "grid", fills: true },
-  { href: "/vendor/businesses", label: "Businesses", icon: "store", fills: true },
+  {
+    href: "/vendor/businesses",
+    label: "Businesses",
+    icon: "store",
+    fills: true,
+    under: ["/vendor/courses", "/vendor/events", "/vendor/grounds", "/vendor/places", "/vendor/properties"],
+  },
   { href: "/vendor/orders", label: "Orders", icon: "print" },
   { href: "/vendor/posts", label: "Posts", icon: "image" },
   { href: "/vendor/payments", label: "Payments", icon: "wallet" },
@@ -77,7 +83,8 @@ export function VendorFrame({ children }: { children: ReactNode }) {
     );
   }
 
-  const current = [...SECTIONS].sort((a, b) => b.href.length - a.href.length).find((s) => pathname === s.href || pathname.startsWith(`${s.href}/`));
+  const within = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
+  const current = SECTIONS.find((s) => s.under?.some(within)) ?? [...SECTIONS].sort((a, b) => b.href.length - a.href.length).find((s) => within(s.href));
 
   return (
     <div className={styles.frame}>

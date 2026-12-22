@@ -59600,8 +59600,13 @@ export interface paths {
                                         startAt: string;
                                         /** Format: date-time */
                                         endAt: string;
-                                        /** Format: date-time */
+                                        /**
+                                         * Format: date-time
+                                         * @description The staff member is free again: the end and the place's gap
+                                         */
                                         heldUntil: string;
+                                        /** @description Unpaid, the time goes back after this */
+                                        payBy: string | null;
                                         patient: {
                                             name: string;
                                             age: number;
@@ -62639,8 +62644,13 @@ export interface paths {
                                         startAt: string;
                                         /** Format: date-time */
                                         endAt: string;
-                                        /** Format: date-time */
+                                        /**
+                                         * Format: date-time
+                                         * @description The staff member is free again: the end and the place's gap
+                                         */
                                         heldUntil: string;
+                                        /** @description Unpaid, the time goes back after this */
+                                        payBy: string | null;
                                         patient: {
                                             name: string;
                                             age: number;

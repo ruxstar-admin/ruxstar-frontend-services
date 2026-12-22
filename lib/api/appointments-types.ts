@@ -354,7 +354,10 @@ export interface BoardBooking {
   services: string[];
   startAt: string;
   endAt: string;
+  /** The staff member is free again: the end and the place's gap. */
   heldUntil: string;
+  /** Unpaid, the time goes back after this. */
+  payBy: string | null;
   patient: { name: string; age: number; gender: Gender } | null;
 }
 export interface BoardBlock {

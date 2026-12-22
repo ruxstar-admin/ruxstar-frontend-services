@@ -191,7 +191,7 @@ function BookingPanel({
       <span className={order.small}>{`${person.name} · ${rangeText(segment.start, segment.end)} · #${b.orderNo}`}</span>
       <span className={order.small}>{b.services.join(", ")}</span>
       {b.patient && !held && b.patient.name !== b.customerName && <span className={order.faint}>{`Booked by ${b.customerName}`}</span>}
-      {held && <Notice>{`The time is held while they pay, until ${clockText(clockOf(b.heldUntil))}. It frees up if they don’t.`}</Notice>}
+      {held && b.payBy && <Notice>{`The time is held while they pay, until ${clockText(clockOf(b.payBy))}. It frees up if they don’t.`}</Notice>}
       {b.customerPhone && (
         <a className={order.small} href={`tel:${b.customerPhone}`}>
           <Icon name="phone" size={14} /> {b.customerPhone}

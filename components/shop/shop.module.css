@@ -265,7 +265,8 @@
   color: var(--ink);
 }
 
-.subChip[aria-pressed="true"] {
+.subChip[aria-pressed="true"],
+.subChip[aria-checked="true"] {
   color: var(--accent-soft);
   background: color-mix(in srgb, var(--accent) 18%, transparent);
   border-color: var(--accent);
