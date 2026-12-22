@@ -17,10 +17,19 @@ interface PersonSearchProps {
   /** People already on the team or invited: shown, but they can't be picked again. */
   taken: ReadonlySet<string>;
   error?: string;
+  words?: Partial<typeof INVITE_WORDS>;
 }
 
+const INVITE_WORDS = {
+  find: "Who to invite",
+  picked: "Inviting",
+  note: "They get a notification and have 7 days to accept.",
+  taken: "On the team",
+};
+
 /** Find someone to invite by name or username, then pick them. Same as the app. */
-export function PersonSearch({ picked, onPick, taken, error }: PersonSearchProps) {
+export function PersonSearch({ picked, onPick, taken, error, words: custom }: PersonSearchProps) {
+  const words = { ...INVITE_WORDS, ...custom };
   const [query, setQuery] = useState("");
   const term = query.trim().replace(/^@/, "");
   const searching = !picked && term.length >= MIN_CHARS;
@@ -29,7 +38,7 @@ export function PersonSearch({ picked, onPick, taken, error }: PersonSearchProps
   if (picked) {
     return (
       <div className={styles.picker}>
-        <span className={styles.label}>Inviting</span>
+        <span className={styles.label}>{words.picked}</span>
         <div className={styles.pickedPerson} data-invalid={error ? true : undefined}>
           <Avatar name={picked.name} url={picked.avatarUrl} size={44} />
           <span className={styles.text}>
@@ -41,7 +50,7 @@ export function PersonSearch({ picked, onPick, taken, error }: PersonSearchProps
           </button>
         </div>
         <p className={error ? styles.error : styles.muted} role={error ? "alert" : undefined}>
-          {error ?? "They get a notification and have 7 days to accept."}
+          {error ?? words.note}
         </p>
       </div>
     );
@@ -49,7 +58,7 @@ export function PersonSearch({ picked, onPick, taken, error }: PersonSearchProps
 
   return (
     <div className={styles.picker}>
-      <span className={styles.label}>Who to invite</span>
+      <span className={styles.label}>{words.find}</span>
       <label className={chat.searchSmall}>
         <Icon name="search" size={18} />
         <input
@@ -57,7 +66,7 @@ export function PersonSearch({ picked, onPick, taken, error }: PersonSearchProps
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Search by name or username"
-          aria-label="Search people to invite"
+          aria-label={words.find}
           autoComplete="off"
           autoCapitalize="none"
           spellCheck={false}
@@ -87,7 +96,7 @@ export function PersonSearch({ picked, onPick, taken, error }: PersonSearchProps
                     <span className={styles.name}>{person.name}</span>
                     <span className={styles.line}>@{person.username}</span>
                   </span>
-                  {onTeam ? <span className={styles.line}>On the team</span> : <Icon name="plus" size={20} />}
+                  {onTeam ? <span className={styles.line}>{words.taken}</span> : <Icon name="plus" size={20} />}
                 </button>
               </li>
             );

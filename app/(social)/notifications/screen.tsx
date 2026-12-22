@@ -175,6 +175,8 @@ function hrefOf(link: Notification["link"]): string | null {
       return `/desk/grocery/orders/${link.id}`;
     case "institution":
       return `/institutions/${link.id}`;
+    case "institution_requests":
+      return `/institutions/${link.id}/manage/requests`;
     default:
       return null;
   }

@@ -96,10 +96,23 @@
   overflow-wrap: anywhere;
 }
 
+.facts dd[data-big] {
+  font: 700 24px/32px var(--font);
+  font-variant-numeric: tabular-nums;
+}
+
 .split {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
   gap: var(--space-3);
+}
+
+.list {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .proofPhoto {
