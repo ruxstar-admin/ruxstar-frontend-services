@@ -13,7 +13,7 @@ import { ApiError, newIdempotencyKey } from "@/lib/api/client";
 import { cancelTickets, getTicketOrder, payTickets, type TicketOrder } from "@/lib/api/events";
 import { money } from "@/lib/api/shops";
 import { offerWord } from "@/lib/coupons";
-import { dayText, linesText, ORDER_STATUS, timeText, whenLine } from "@/lib/events";
+import { dayText, hostName, linesText, ORDER_STATUS, timeText, whenLine } from "@/lib/events";
 import shop from "@/components/shop/shop.module.css";
 import order from "@/components/shop/order.module.css";
 import styles from "@/components/events/events.module.css";
@@ -130,7 +130,7 @@ function OrderView({ booking, fresh, onChanged }: { booking: TicketOrder; fresh:
           until={booking.reviewUntil ?? null}
           words={{
             ask: "Rate this event",
-            askLine: `How was it? Your review helps others choose ${booking.business.name}’s events.`,
+            askLine: `How was it? Your review helps others choose ${hostName(booking)}’s events.`,
             writeTitle: `Rate ${event.title}`,
             placeholder: "The event, the venue, how it was run",
           }}
@@ -162,7 +162,7 @@ function OrderView({ booking, fresh, onChanged }: { booking: TicketOrder; fresh:
         {!!booking.price.discount && (
           <span className={order.small}>{`${money(booking.price.discount)} off${booking.coupon ? ` with ${booking.coupon.code} · ${offerWord(booking.coupon.fundedBy, "events")}` : ""}`}</span>
         )}
-        <span className={order.faint}>{`By ${booking.business.name}`}</span>
+        <span className={order.faint}>{`By ${hostName(booking)}`}</span>
       </div>
 
       <InvoiceLinks refs={booking.invoices} audience="customer" />

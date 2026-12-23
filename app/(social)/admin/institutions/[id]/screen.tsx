@@ -309,7 +309,7 @@ export function InstitutionCaseScreen({ id }: { id: string }) {
 
             <div className={styles.actions}>
               {i.status === "verified" && (
-                <ButtonLink href={institutionHref(i.id)} variant="ghost" icon={<Icon name="share" size={18} />}>
+                <ButtonLink href={institutionHref(i)} variant="ghost" icon={<Icon name="share" size={18} />}>
                   See its page
                 </ButtonLink>
               )}

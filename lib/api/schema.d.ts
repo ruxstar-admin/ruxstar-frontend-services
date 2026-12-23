@@ -7613,7 +7613,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Find public communities by the start of their name, newest first */
+        /** Find public communities by the start of their name, newest first, of one kind or all */
         get: {
             parameters: {
                 query?: {
@@ -7621,6 +7621,8 @@ export interface paths {
                     limit?: number;
                     /** @description Communities whose name starts with this */
                     q?: string;
+                    /** @description `general`: anyone starts and joins one. `college`: a verified institution's own community; its admins are the institution's verified representatives and its members its linked students. `club`: a community inside a college's, only for its students and representatives. */
+                    kind?: "general" | "college" | "club";
                 };
                 header?: never;
                 path?: never;
@@ -7644,8 +7646,63 @@ export interface paths {
                                 memberCount: number;
                                 /** @description Your role here. Null when you are not a member. */
                                 myRole: ("admin" | "poster" | "member") | null;
-                                /** @description A club of this institution: only its linked students and verified representatives can join */
+                                /** @description `general`: anyone starts and joins one. `college`: a verified institution's own community; its admins are the institution's verified representatives and its members its linked students. `club`: a community inside a college's, only for its students and representatives. */
+                                kind: "general" | "college" | "club";
+                                /** @description The institution of a college community or a club. A club is only for its linked students and verified representatives. */
                                 institutionId: string | null;
+                                /** @description A club's college community. Null for other kinds. */
+                                parent: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    slug: string;
+                                } | null;
+                                /** @description The institution behind a college community. `suspended`: on hold, so no one joins and no clubs start. Null for other kinds. */
+                                college: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    institutionId: string;
+                                    /** @description `coaching` is a coaching institute; `other` any other place of learning */
+                                    type: "school" | "college" | "university" | "coaching" | "other";
+                                    city: string;
+                                    /** @description `pending` waits for Ruxstar. Only `verified` institutions are public, take students and earn a share. */
+                                    status: "pending" | "verified" | "rejected" | "suspended";
+                                    logo: {
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                        /** @description Narrower copies of the same photo, narrowest first, for grids and small screens. Empty for photos posted before they existed. */
+                                        smaller: {
+                                            url: string;
+                                            width: number;
+                                            height: number;
+                                        }[];
+                                    } | null;
+                                    cover: {
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                        /** @description Narrower copies of the same photo, narrowest first, for grids and small screens. Empty for photos posted before they existed. */
+                                        smaller: {
+                                            url: string;
+                                            width: number;
+                                            height: number;
+                                        }[];
+                                    } | null;
+                                    studentCount: number;
+                                    clubCount: number;
+                                    me: {
+                                        /** @description Your place among its representatives. Only verified ones manage the page. */
+                                        representative: ("pending" | "verified" | "rejected" | "revoked") | null;
+                                        /** @description `active`: you are its linked student */
+                                        student: ("requested" | "active") | null;
+                                        /** @description Your latest request to join was turned down, with the representatives' reason. Null once you ask again or were linked since. */
+                                        studentRejection: {
+                                            reason: string | null;
+                                            /** Format: date-time */
+                                            at: string;
+                                        } | null;
+                                    };
+                                } | null;
                                 /** Format: date-time */
                                 createdAt: string;
                             }[];
@@ -7713,8 +7770,63 @@ export interface paths {
                                 memberCount: number;
                                 /** @description Your role here. Null when you are not a member. */
                                 myRole: ("admin" | "poster" | "member") | null;
-                                /** @description A club of this institution: only its linked students and verified representatives can join */
+                                /** @description `general`: anyone starts and joins one. `college`: a verified institution's own community; its admins are the institution's verified representatives and its members its linked students. `club`: a community inside a college's, only for its students and representatives. */
+                                kind: "general" | "college" | "club";
+                                /** @description The institution of a college community or a club. A club is only for its linked students and verified representatives. */
                                 institutionId: string | null;
+                                /** @description A club's college community. Null for other kinds. */
+                                parent: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    slug: string;
+                                } | null;
+                                /** @description The institution behind a college community. `suspended`: on hold, so no one joins and no clubs start. Null for other kinds. */
+                                college: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    institutionId: string;
+                                    /** @description `coaching` is a coaching institute; `other` any other place of learning */
+                                    type: "school" | "college" | "university" | "coaching" | "other";
+                                    city: string;
+                                    /** @description `pending` waits for Ruxstar. Only `verified` institutions are public, take students and earn a share. */
+                                    status: "pending" | "verified" | "rejected" | "suspended";
+                                    logo: {
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                        /** @description Narrower copies of the same photo, narrowest first, for grids and small screens. Empty for photos posted before they existed. */
+                                        smaller: {
+                                            url: string;
+                                            width: number;
+                                            height: number;
+                                        }[];
+                                    } | null;
+                                    cover: {
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                        /** @description Narrower copies of the same photo, narrowest first, for grids and small screens. Empty for photos posted before they existed. */
+                                        smaller: {
+                                            url: string;
+                                            width: number;
+                                            height: number;
+                                        }[];
+                                    } | null;
+                                    studentCount: number;
+                                    clubCount: number;
+                                    me: {
+                                        /** @description Your place among its representatives. Only verified ones manage the page. */
+                                        representative: ("pending" | "verified" | "rejected" | "revoked") | null;
+                                        /** @description `active`: you are its linked student */
+                                        student: ("requested" | "active") | null;
+                                        /** @description Your latest request to join was turned down, with the representatives' reason. Null once you ask again or were linked since. */
+                                        studentRejection: {
+                                            reason: string | null;
+                                            /** Format: date-time */
+                                            at: string;
+                                        } | null;
+                                    };
+                                } | null;
                                 /** Format: date-time */
                                 createdAt: string;
                             };
@@ -7786,8 +7898,63 @@ export interface paths {
                                 memberCount: number;
                                 /** @description Your role here. Null when you are not a member. */
                                 myRole: ("admin" | "poster" | "member") | null;
-                                /** @description A club of this institution: only its linked students and verified representatives can join */
+                                /** @description `general`: anyone starts and joins one. `college`: a verified institution's own community; its admins are the institution's verified representatives and its members its linked students. `club`: a community inside a college's, only for its students and representatives. */
+                                kind: "general" | "college" | "club";
+                                /** @description The institution of a college community or a club. A club is only for its linked students and verified representatives. */
                                 institutionId: string | null;
+                                /** @description A club's college community. Null for other kinds. */
+                                parent: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    slug: string;
+                                } | null;
+                                /** @description The institution behind a college community. `suspended`: on hold, so no one joins and no clubs start. Null for other kinds. */
+                                college: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    institutionId: string;
+                                    /** @description `coaching` is a coaching institute; `other` any other place of learning */
+                                    type: "school" | "college" | "university" | "coaching" | "other";
+                                    city: string;
+                                    /** @description `pending` waits for Ruxstar. Only `verified` institutions are public, take students and earn a share. */
+                                    status: "pending" | "verified" | "rejected" | "suspended";
+                                    logo: {
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                        /** @description Narrower copies of the same photo, narrowest first, for grids and small screens. Empty for photos posted before they existed. */
+                                        smaller: {
+                                            url: string;
+                                            width: number;
+                                            height: number;
+                                        }[];
+                                    } | null;
+                                    cover: {
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                        /** @description Narrower copies of the same photo, narrowest first, for grids and small screens. Empty for photos posted before they existed. */
+                                        smaller: {
+                                            url: string;
+                                            width: number;
+                                            height: number;
+                                        }[];
+                                    } | null;
+                                    studentCount: number;
+                                    clubCount: number;
+                                    me: {
+                                        /** @description Your place among its representatives. Only verified ones manage the page. */
+                                        representative: ("pending" | "verified" | "rejected" | "revoked") | null;
+                                        /** @description `active`: you are its linked student */
+                                        student: ("requested" | "active") | null;
+                                        /** @description Your latest request to join was turned down, with the representatives' reason. Null once you ask again or were linked since. */
+                                        studentRejection: {
+                                            reason: string | null;
+                                            /** Format: date-time */
+                                            at: string;
+                                        } | null;
+                                    };
+                                } | null;
                                 /** Format: date-time */
                                 createdAt: string;
                             }[];
@@ -7862,8 +8029,63 @@ export interface paths {
                                 memberCount: number;
                                 /** @description Your role here. Null when you are not a member. */
                                 myRole: ("admin" | "poster" | "member") | null;
-                                /** @description A club of this institution: only its linked students and verified representatives can join */
+                                /** @description `general`: anyone starts and joins one. `college`: a verified institution's own community; its admins are the institution's verified representatives and its members its linked students. `club`: a community inside a college's, only for its students and representatives. */
+                                kind: "general" | "college" | "club";
+                                /** @description The institution of a college community or a club. A club is only for its linked students and verified representatives. */
                                 institutionId: string | null;
+                                /** @description A club's college community. Null for other kinds. */
+                                parent: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    slug: string;
+                                } | null;
+                                /** @description The institution behind a college community. `suspended`: on hold, so no one joins and no clubs start. Null for other kinds. */
+                                college: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    institutionId: string;
+                                    /** @description `coaching` is a coaching institute; `other` any other place of learning */
+                                    type: "school" | "college" | "university" | "coaching" | "other";
+                                    city: string;
+                                    /** @description `pending` waits for Ruxstar. Only `verified` institutions are public, take students and earn a share. */
+                                    status: "pending" | "verified" | "rejected" | "suspended";
+                                    logo: {
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                        /** @description Narrower copies of the same photo, narrowest first, for grids and small screens. Empty for photos posted before they existed. */
+                                        smaller: {
+                                            url: string;
+                                            width: number;
+                                            height: number;
+                                        }[];
+                                    } | null;
+                                    cover: {
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                        /** @description Narrower copies of the same photo, narrowest first, for grids and small screens. Empty for photos posted before they existed. */
+                                        smaller: {
+                                            url: string;
+                                            width: number;
+                                            height: number;
+                                        }[];
+                                    } | null;
+                                    studentCount: number;
+                                    clubCount: number;
+                                    me: {
+                                        /** @description Your place among its representatives. Only verified ones manage the page. */
+                                        representative: ("pending" | "verified" | "rejected" | "revoked") | null;
+                                        /** @description `active`: you are its linked student */
+                                        student: ("requested" | "active") | null;
+                                        /** @description Your latest request to join was turned down, with the representatives' reason. Null once you ask again or were linked since. */
+                                        studentRejection: {
+                                            reason: string | null;
+                                            /** Format: date-time */
+                                            at: string;
+                                        } | null;
+                                    };
+                                } | null;
                                 /** Format: date-time */
                                 createdAt: string;
                             };
@@ -7900,7 +8122,7 @@ export interface paths {
         head?: never;
         /**
          * Change a community's name or its about text. Admins only.
-         * @description The address (slug) stays as it was made. A new name must not be the name of another community.
+         * @description The address (slug) stays as it was made. A new name must not be the name of another community. A college community takes both from its institution's page: CONFLICT here, change them with PATCH /institutions/:id.
          */
         patch: {
             parameters: {
@@ -7937,8 +8159,63 @@ export interface paths {
                                 memberCount: number;
                                 /** @description Your role here. Null when you are not a member. */
                                 myRole: ("admin" | "poster" | "member") | null;
-                                /** @description A club of this institution: only its linked students and verified representatives can join */
+                                /** @description `general`: anyone starts and joins one. `college`: a verified institution's own community; its admins are the institution's verified representatives and its members its linked students. `club`: a community inside a college's, only for its students and representatives. */
+                                kind: "general" | "college" | "club";
+                                /** @description The institution of a college community or a club. A club is only for its linked students and verified representatives. */
                                 institutionId: string | null;
+                                /** @description A club's college community. Null for other kinds. */
+                                parent: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    slug: string;
+                                } | null;
+                                /** @description The institution behind a college community. `suspended`: on hold, so no one joins and no clubs start. Null for other kinds. */
+                                college: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    institutionId: string;
+                                    /** @description `coaching` is a coaching institute; `other` any other place of learning */
+                                    type: "school" | "college" | "university" | "coaching" | "other";
+                                    city: string;
+                                    /** @description `pending` waits for Ruxstar. Only `verified` institutions are public, take students and earn a share. */
+                                    status: "pending" | "verified" | "rejected" | "suspended";
+                                    logo: {
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                        /** @description Narrower copies of the same photo, narrowest first, for grids and small screens. Empty for photos posted before they existed. */
+                                        smaller: {
+                                            url: string;
+                                            width: number;
+                                            height: number;
+                                        }[];
+                                    } | null;
+                                    cover: {
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                        /** @description Narrower copies of the same photo, narrowest first, for grids and small screens. Empty for photos posted before they existed. */
+                                        smaller: {
+                                            url: string;
+                                            width: number;
+                                            height: number;
+                                        }[];
+                                    } | null;
+                                    studentCount: number;
+                                    clubCount: number;
+                                    me: {
+                                        /** @description Your place among its representatives. Only verified ones manage the page. */
+                                        representative: ("pending" | "verified" | "rejected" | "revoked") | null;
+                                        /** @description `active`: you are its linked student */
+                                        student: ("requested" | "active") | null;
+                                        /** @description Your latest request to join was turned down, with the representatives' reason. Null once you ask again or were linked since. */
+                                        studentRejection: {
+                                            reason: string | null;
+                                            /** Format: date-time */
+                                            at: string;
+                                        } | null;
+                                    };
+                                } | null;
                                 /** Format: date-time */
                                 createdAt: string;
                             };
@@ -7981,7 +8258,7 @@ export interface paths {
         put?: never;
         /**
          * Join a community as a member. Joining again changes nothing.
-         * @description An institution's club is only for its linked students and verified representatives; anyone else is FORBIDDEN.
+         * @description A club is only for its institution's linked students and verified representatives; anyone else is FORBIDDEN. Joining a college community asks its representatives to link you as the institution's student, like POST /institutions/:id/join with the same optional details: `requested` is true while they haven't answered, and you are a member once they approve. A college or club whose institution is on hold is a CONFLICT. The body is only read for a college community.
          */
         post: {
             parameters: {
@@ -7993,7 +8270,17 @@ export interface paths {
                 };
                 cookie?: never;
             };
-            requestBody?: never;
+            /** @description Only for a college community, where joining asks its representatives to link you as a student: the same details as POST /institutions/:id/join */
+            requestBody: {
+                content: {
+                    "application/json": {
+                        rollNo?: string;
+                        course?: string;
+                        /** @description Year of study */
+                        year?: number;
+                    } | null;
+                };
+            };
             responses: {
                 /** @description Default Response */
                 200: {
@@ -8011,10 +8298,67 @@ export interface paths {
                                 memberCount: number;
                                 /** @description Your role here. Null when you are not a member. */
                                 myRole: ("admin" | "poster" | "member") | null;
-                                /** @description A club of this institution: only its linked students and verified representatives can join */
+                                /** @description `general`: anyone starts and joins one. `college`: a verified institution's own community; its admins are the institution's verified representatives and its members its linked students. `club`: a community inside a college's, only for its students and representatives. */
+                                kind: "general" | "college" | "club";
+                                /** @description The institution of a college community or a club. A club is only for its linked students and verified representatives. */
                                 institutionId: string | null;
+                                /** @description A club's college community. Null for other kinds. */
+                                parent: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    slug: string;
+                                } | null;
+                                /** @description The institution behind a college community. `suspended`: on hold, so no one joins and no clubs start. Null for other kinds. */
+                                college: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    institutionId: string;
+                                    /** @description `coaching` is a coaching institute; `other` any other place of learning */
+                                    type: "school" | "college" | "university" | "coaching" | "other";
+                                    city: string;
+                                    /** @description `pending` waits for Ruxstar. Only `verified` institutions are public, take students and earn a share. */
+                                    status: "pending" | "verified" | "rejected" | "suspended";
+                                    logo: {
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                        /** @description Narrower copies of the same photo, narrowest first, for grids and small screens. Empty for photos posted before they existed. */
+                                        smaller: {
+                                            url: string;
+                                            width: number;
+                                            height: number;
+                                        }[];
+                                    } | null;
+                                    cover: {
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                        /** @description Narrower copies of the same photo, narrowest first, for grids and small screens. Empty for photos posted before they existed. */
+                                        smaller: {
+                                            url: string;
+                                            width: number;
+                                            height: number;
+                                        }[];
+                                    } | null;
+                                    studentCount: number;
+                                    clubCount: number;
+                                    me: {
+                                        /** @description Your place among its representatives. Only verified ones manage the page. */
+                                        representative: ("pending" | "verified" | "rejected" | "revoked") | null;
+                                        /** @description `active`: you are its linked student */
+                                        student: ("requested" | "active") | null;
+                                        /** @description Your latest request to join was turned down, with the representatives' reason. Null once you ask again or were linked since. */
+                                        studentRejection: {
+                                            reason: string | null;
+                                            /** Format: date-time */
+                                            at: string;
+                                        } | null;
+                                    };
+                                } | null;
                                 /** Format: date-time */
                                 createdAt: string;
+                                /** @description True when joining a college community asked its representatives to link you as a student: you are in once they approve */
+                                requested: boolean;
                             };
                             meta: {
                                 requestId: string;
@@ -8059,7 +8403,7 @@ export interface paths {
         put?: never;
         /**
          * Leave a community. The last admin must make another member an admin first.
-         * @description When the last admin is also the last member, leaving closes the community.
+         * @description When the last admin is also the last member, leaving closes the community. Leaving a college community ends your link to its institution as a student (you leave its clubs too) or takes back your request to join; its admins are its representatives and can't leave this way (CONFLICT).
          */
         post: {
             parameters: {
@@ -8089,8 +8433,63 @@ export interface paths {
                                 memberCount: number;
                                 /** @description Your role here. Null when you are not a member. */
                                 myRole: ("admin" | "poster" | "member") | null;
-                                /** @description A club of this institution: only its linked students and verified representatives can join */
+                                /** @description `general`: anyone starts and joins one. `college`: a verified institution's own community; its admins are the institution's verified representatives and its members its linked students. `club`: a community inside a college's, only for its students and representatives. */
+                                kind: "general" | "college" | "club";
+                                /** @description The institution of a college community or a club. A club is only for its linked students and verified representatives. */
                                 institutionId: string | null;
+                                /** @description A club's college community. Null for other kinds. */
+                                parent: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    slug: string;
+                                } | null;
+                                /** @description The institution behind a college community. `suspended`: on hold, so no one joins and no clubs start. Null for other kinds. */
+                                college: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    institutionId: string;
+                                    /** @description `coaching` is a coaching institute; `other` any other place of learning */
+                                    type: "school" | "college" | "university" | "coaching" | "other";
+                                    city: string;
+                                    /** @description `pending` waits for Ruxstar. Only `verified` institutions are public, take students and earn a share. */
+                                    status: "pending" | "verified" | "rejected" | "suspended";
+                                    logo: {
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                        /** @description Narrower copies of the same photo, narrowest first, for grids and small screens. Empty for photos posted before they existed. */
+                                        smaller: {
+                                            url: string;
+                                            width: number;
+                                            height: number;
+                                        }[];
+                                    } | null;
+                                    cover: {
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                        /** @description Narrower copies of the same photo, narrowest first, for grids and small screens. Empty for photos posted before they existed. */
+                                        smaller: {
+                                            url: string;
+                                            width: number;
+                                            height: number;
+                                        }[];
+                                    } | null;
+                                    studentCount: number;
+                                    clubCount: number;
+                                    me: {
+                                        /** @description Your place among its representatives. Only verified ones manage the page. */
+                                        representative: ("pending" | "verified" | "rejected" | "revoked") | null;
+                                        /** @description `active`: you are its linked student */
+                                        student: ("requested" | "active") | null;
+                                        /** @description Your latest request to join was turned down, with the representatives' reason. Null once you ask again or were linked since. */
+                                        studentRejection: {
+                                            reason: string | null;
+                                            /** Format: date-time */
+                                            at: string;
+                                        } | null;
+                                    };
+                                } | null;
                                 /** Format: date-time */
                                 createdAt: string;
                             };
@@ -8214,7 +8613,7 @@ export interface paths {
         get?: never;
         /**
          * Make a member an admin, a poster or a member. Admins only.
-         * @description A community always keeps at least one admin.
+         * @description A community always keeps at least one admin. In a college community the admins are the institution's verified representatives: making someone admin there, or an admin anything else, is a CONFLICT.
          */
         put: {
             parameters: {
@@ -8290,7 +8689,10 @@ export interface paths {
         get?: never;
         put?: never;
         post?: never;
-        /** Remove a member from a community. Admins only. To leave yourself, use leave. */
+        /**
+         * Remove a member from a community. Admins only. To leave yourself, use leave.
+         * @description In a college community this removes a linked student from the institution, like DELETE /institutions/:id/students/:userId: they leave its clubs too. Its admins are its representatives and can't be removed here (CONFLICT).
+         */
         delete: {
             parameters: {
                 query?: never;
@@ -8342,6 +8744,1795 @@ export interface paths {
                 };
             };
         };
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/social/communities/{id}/clubs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A college community's clubs, newest first
+         * @description Only a college community has clubs; for any other this is NOT_FOUND.
+         */
+        get: {
+            parameters: {
+                query?: {
+                    cursor?: string;
+                    limit?: number;
+                };
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                name: string;
+                                slug: string;
+                                about: string;
+                                memberCount: number;
+                                /** @description Your role here. Null when you are not a member. */
+                                myRole: ("admin" | "poster" | "member") | null;
+                                /** @description `general`: anyone starts and joins one. `college`: a verified institution's own community; its admins are the institution's verified representatives and its members its linked students. `club`: a community inside a college's, only for its students and representatives. */
+                                kind: "general" | "college" | "club";
+                                /** @description The institution of a college community or a club. A club is only for its linked students and verified representatives. */
+                                institutionId: string | null;
+                                /** @description A club's college community. Null for other kinds. */
+                                parent: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    slug: string;
+                                } | null;
+                                /** @description The institution behind a college community. `suspended`: on hold, so no one joins and no clubs start. Null for other kinds. */
+                                college: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    institutionId: string;
+                                    /** @description `coaching` is a coaching institute; `other` any other place of learning */
+                                    type: "school" | "college" | "university" | "coaching" | "other";
+                                    city: string;
+                                    /** @description `pending` waits for Ruxstar. Only `verified` institutions are public, take students and earn a share. */
+                                    status: "pending" | "verified" | "rejected" | "suspended";
+                                    logo: {
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                        /** @description Narrower copies of the same photo, narrowest first, for grids and small screens. Empty for photos posted before they existed. */
+                                        smaller: {
+                                            url: string;
+                                            width: number;
+                                            height: number;
+                                        }[];
+                                    } | null;
+                                    cover: {
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                        /** @description Narrower copies of the same photo, narrowest first, for grids and small screens. Empty for photos posted before they existed. */
+                                        smaller: {
+                                            url: string;
+                                            width: number;
+                                            height: number;
+                                        }[];
+                                    } | null;
+                                    studentCount: number;
+                                    clubCount: number;
+                                    me: {
+                                        /** @description Your place among its representatives. Only verified ones manage the page. */
+                                        representative: ("pending" | "verified" | "rejected" | "revoked") | null;
+                                        /** @description `active`: you are its linked student */
+                                        student: ("requested" | "active") | null;
+                                        /** @description Your latest request to join was turned down, with the representatives' reason. Null once you ask again or were linked since. */
+                                        studentRejection: {
+                                            reason: string | null;
+                                            /** Format: date-time */
+                                            at: string;
+                                        } | null;
+                                    };
+                                } | null;
+                                /** Format: date-time */
+                                createdAt: string;
+                            }[];
+                            meta: {
+                                requestId: string;
+                                nextCursor: string | null;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        /**
+         * Start a club in a college community. Its admins only; you become the club's admin.
+         * @description A club is only for the institution's linked students and verified representatives. CONFLICT while the college is on hold. The same as POST /institutions/:id/clubs.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        name: string;
+                        about?: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                name: string;
+                                slug: string;
+                                about: string;
+                                memberCount: number;
+                                /** @description Your role here. Null when you are not a member. */
+                                myRole: ("admin" | "poster" | "member") | null;
+                                /** @description `general`: anyone starts and joins one. `college`: a verified institution's own community; its admins are the institution's verified representatives and its members its linked students. `club`: a community inside a college's, only for its students and representatives. */
+                                kind: "general" | "college" | "club";
+                                /** @description The institution of a college community or a club. A club is only for its linked students and verified representatives. */
+                                institutionId: string | null;
+                                /** @description A club's college community. Null for other kinds. */
+                                parent: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    slug: string;
+                                } | null;
+                                /** @description The institution behind a college community. `suspended`: on hold, so no one joins and no clubs start. Null for other kinds. */
+                                college: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    institutionId: string;
+                                    /** @description `coaching` is a coaching institute; `other` any other place of learning */
+                                    type: "school" | "college" | "university" | "coaching" | "other";
+                                    city: string;
+                                    /** @description `pending` waits for Ruxstar. Only `verified` institutions are public, take students and earn a share. */
+                                    status: "pending" | "verified" | "rejected" | "suspended";
+                                    logo: {
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                        /** @description Narrower copies of the same photo, narrowest first, for grids and small screens. Empty for photos posted before they existed. */
+                                        smaller: {
+                                            url: string;
+                                            width: number;
+                                            height: number;
+                                        }[];
+                                    } | null;
+                                    cover: {
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                        /** @description Narrower copies of the same photo, narrowest first, for grids and small screens. Empty for photos posted before they existed. */
+                                        smaller: {
+                                            url: string;
+                                            width: number;
+                                            height: number;
+                                        }[];
+                                    } | null;
+                                    studentCount: number;
+                                    clubCount: number;
+                                    me: {
+                                        /** @description Your place among its representatives. Only verified ones manage the page. */
+                                        representative: ("pending" | "verified" | "rejected" | "revoked") | null;
+                                        /** @description `active`: you are its linked student */
+                                        student: ("requested" | "active") | null;
+                                        /** @description Your latest request to join was turned down, with the representatives' reason. Null once you ask again or were linked since. */
+                                        studentRejection: {
+                                            reason: string | null;
+                                            /** Format: date-time */
+                                            at: string;
+                                        } | null;
+                                    };
+                                } | null;
+                                /** Format: date-time */
+                                createdAt: string;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/social/communities/{id}/events": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A community's events: upcoming soonest first, then past ones
+         * @description Members-only events are listed for its members only, and drafts for its admins and posters only. Up to 100. Book with POST /v1/events/:id/tickets.
+         */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                title: string;
+                                /** @description show: concerts and live shows. sports: matches and tournaments. meetup: workshops, talks and meetups */
+                                kind: "show" | "sports" | "meetup";
+                                /** @description The events business running it. Null on a community's event: see `host` */
+                                business: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                } | null;
+                                /** @description Who runs it, to show “by …”: an events business, or a community (its admins and posters) */
+                                host: {
+                                    kind: "business" | "community";
+                                    business: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                    } | null;
+                                    community: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        slug: string;
+                                        kind: "general" | "college" | "club";
+                                        /** @description The institution of a college community or club, which gets the ticket money */
+                                        institutionId: string | null;
+                                    } | null;
+                                };
+                                /** @description public: listed and open to everyone. members: only the community's members see it and book; business events are always public */
+                                visibility: "public" | "members";
+                                photo: {
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                } | null;
+                                /** Format: date-time */
+                                startsAt: string;
+                                /** Format: date-time */
+                                endsAt: string;
+                                city: string | null;
+                                venueName: string | null;
+                                online: boolean;
+                                /** @description Team entries: the price is per team */
+                                team: boolean;
+                                /** @description Amount in paise */
+                                priceFrom: number;
+                                /** @description Every ticket type is free */
+                                free: boolean;
+                                soldOut: boolean;
+                                /** @description Drafts are listed for the community's admins and posters only */
+                                status: "draft" | "live" | "cancelled" | "ended";
+                            }[];
+                            meta: {
+                                requestId: string;
+                                nextCursor: string | null;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        /**
+         * Make an event for the community as a draft. Its admins and posters only.
+         * @description The same details as an organiser's event (GET /v1/events/rules has the limits), and `visibility`, public unless set. Add a poster next if you like, then publish it.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            /** @description Paid ticket types only in a college community or one of its clubs, while the institution is verified, not on hold, and has a bank account set: the organiser's share goes to the institution. Anywhere else every ticket type is free. */
+            requestBody: {
+                content: {
+                    "application/json": {
+                        title: string;
+                        description: string | null;
+                        /** @description show: concerts and live shows. sports: matches and tournaments. meetup: workshops, talks and meetups */
+                        kind: "show" | "sports" | "meetup";
+                        /** @description Null for an online event */
+                        venue: {
+                            name: string;
+                            address: string;
+                            city: string;
+                            point?: {
+                                lat: number;
+                                lng: number;
+                            } | null;
+                        } | null;
+                        /** @description Set for an online event, which has no venue and nothing to scan */
+                        online: {
+                            /** @description The meeting link. Only people with a ticket see it */
+                            link: string;
+                        } | null;
+                        /** Format: date-time */
+                        startsAt: string;
+                        /** Format: date-time */
+                        endsAt: string;
+                        team: {
+                            min: number;
+                            max: number;
+                        } | null;
+                        /** @description Ruxstar sets how many; GET /v1/events/rules says */
+                        tiers: {
+                            /** @description When editing: the ticket type it changes. Leave out for a new one */
+                            id?: string;
+                            /** @description For example General, VIP or Early bird */
+                            name: string;
+                            /** @description Paise per person, or per team for team entries. 0 is free */
+                            price: number;
+                            /** @description People, or teams for team entries */
+                            capacity: number;
+                        }[];
+                        /** @description Ruxstar sets how many; GET /v1/events/rules says */
+                        questions: {
+                            id?: string;
+                            /** @description Asked for each ticket holder, for example T-shirt size */
+                            label: string;
+                            required: boolean;
+                        }[];
+                        /** @description standard: customers can cancel for a full refund until Ruxstar's refund hours before the start. none: no refunds */
+                        refunds: "standard" | "none";
+                        /** @description public: listed and open to everyone. members: only the community's members see it and book; business events are always public */
+                        visibility?: "public" | "members";
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                title: string;
+                                /** @description show: concerts and live shows. sports: matches and tournaments. meetup: workshops, talks and meetups */
+                                kind: "show" | "sports" | "meetup";
+                                /** @description The events business running it. Null on a community's event: see `host` */
+                                business: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                } | null;
+                                /** @description Who runs it, to show “by …”: an events business, or a community (its admins and posters) */
+                                host: {
+                                    kind: "business" | "community";
+                                    business: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                    } | null;
+                                    community: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        slug: string;
+                                        kind: "general" | "college" | "club";
+                                        /** @description The institution of a college community or club, which gets the ticket money */
+                                        institutionId: string | null;
+                                    } | null;
+                                };
+                                /** @description public: listed and open to everyone. members: only the community's members see it and book; business events are always public */
+                                visibility: "public" | "members";
+                                photo: {
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                } | null;
+                                /** Format: date-time */
+                                startsAt: string;
+                                /** Format: date-time */
+                                endsAt: string;
+                                city: string | null;
+                                venueName: string | null;
+                                online: boolean;
+                                /** @description Team entries: the price is per team */
+                                team: boolean;
+                                /** @description Amount in paise */
+                                priceFrom: number;
+                                /** @description Every ticket type is free */
+                                free: boolean;
+                                soldOut: boolean;
+                                description: string | null;
+                                venue: {
+                                    name: string;
+                                    address: string;
+                                    city: string;
+                                    point: {
+                                        lat: number;
+                                        lng: number;
+                                    } | null;
+                                } | null;
+                                onlineLink: string | null;
+                                teamSize: {
+                                    min: number;
+                                    max: number;
+                                } | null;
+                                tiers: {
+                                    id: string;
+                                    name: string;
+                                    /** @description Amount in paise */
+                                    price: number;
+                                    capacity: number;
+                                    /** @description Paid or free tickets (or teams) confirmed */
+                                    sold: number;
+                                    /** @description Waiting for payment, or held for someone on the waitlist */
+                                    held: number;
+                                    left: number;
+                                }[];
+                                questions: {
+                                    id: string;
+                                    label: string;
+                                    required: boolean;
+                                }[];
+                                /** @description standard: customers can cancel for a full refund until Ruxstar's refund hours before the start. none: no refunds */
+                                refunds: "standard" | "none";
+                                status: "draft" | "live" | "cancelled" | "ended";
+                                publishedAt: string | null;
+                                cancellation: {
+                                    by: "vendor" | "staff";
+                                    reason: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
+                                counts: {
+                                    /** @description Confirmed tickets, one per person */
+                                    tickets: number;
+                                    /** @description Tickets checked in today */
+                                    checkedIn: number;
+                                    /** @description People on the waitlist */
+                                    waiting: number;
+                                };
+                                money: {
+                                    /** @description Amount in paise */
+                                    sales: number;
+                                    /** @description Amount in paise */
+                                    share: number;
+                                    commissionBps: number;
+                                };
+                                /** @description What publishing still needs, in words */
+                                missing: string[];
+                                /** Format: date-time */
+                                createdAt: string;
+                                /** Format: date-time */
+                                updatedAt: string;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/social/communities/{id}/events/{eventId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** One of the community's events, with its sales, as its admins and posters see it */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                    /** @description MongoDB ObjectId as hex */
+                    eventId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                title: string;
+                                /** @description show: concerts and live shows. sports: matches and tournaments. meetup: workshops, talks and meetups */
+                                kind: "show" | "sports" | "meetup";
+                                /** @description The events business running it. Null on a community's event: see `host` */
+                                business: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                } | null;
+                                /** @description Who runs it, to show “by …”: an events business, or a community (its admins and posters) */
+                                host: {
+                                    kind: "business" | "community";
+                                    business: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                    } | null;
+                                    community: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        slug: string;
+                                        kind: "general" | "college" | "club";
+                                        /** @description The institution of a college community or club, which gets the ticket money */
+                                        institutionId: string | null;
+                                    } | null;
+                                };
+                                /** @description public: listed and open to everyone. members: only the community's members see it and book; business events are always public */
+                                visibility: "public" | "members";
+                                photo: {
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                } | null;
+                                /** Format: date-time */
+                                startsAt: string;
+                                /** Format: date-time */
+                                endsAt: string;
+                                city: string | null;
+                                venueName: string | null;
+                                online: boolean;
+                                /** @description Team entries: the price is per team */
+                                team: boolean;
+                                /** @description Amount in paise */
+                                priceFrom: number;
+                                /** @description Every ticket type is free */
+                                free: boolean;
+                                soldOut: boolean;
+                                description: string | null;
+                                venue: {
+                                    name: string;
+                                    address: string;
+                                    city: string;
+                                    point: {
+                                        lat: number;
+                                        lng: number;
+                                    } | null;
+                                } | null;
+                                onlineLink: string | null;
+                                teamSize: {
+                                    min: number;
+                                    max: number;
+                                } | null;
+                                tiers: {
+                                    id: string;
+                                    name: string;
+                                    /** @description Amount in paise */
+                                    price: number;
+                                    capacity: number;
+                                    /** @description Paid or free tickets (or teams) confirmed */
+                                    sold: number;
+                                    /** @description Waiting for payment, or held for someone on the waitlist */
+                                    held: number;
+                                    left: number;
+                                }[];
+                                questions: {
+                                    id: string;
+                                    label: string;
+                                    required: boolean;
+                                }[];
+                                /** @description standard: customers can cancel for a full refund until Ruxstar's refund hours before the start. none: no refunds */
+                                refunds: "standard" | "none";
+                                status: "draft" | "live" | "cancelled" | "ended";
+                                publishedAt: string | null;
+                                cancellation: {
+                                    by: "vendor" | "staff";
+                                    reason: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
+                                counts: {
+                                    /** @description Confirmed tickets, one per person */
+                                    tickets: number;
+                                    /** @description Tickets checked in today */
+                                    checkedIn: number;
+                                    /** @description People on the waitlist */
+                                    waiting: number;
+                                };
+                                money: {
+                                    /** @description Amount in paise */
+                                    sales: number;
+                                    /** @description Amount in paise */
+                                    share: number;
+                                    commissionBps: number;
+                                };
+                                /** @description What publishing still needs, in words */
+                                missing: string[];
+                                /** Format: date-time */
+                                createdAt: string;
+                                /** Format: date-time */
+                                updatedAt: string;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        /** Delete one of the community's draft events. Its admins and posters only. */
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                    /** @description MongoDB ObjectId as hex */
+                    eventId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @enum {boolean} */
+                                done: true;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        options?: never;
+        head?: never;
+        /** Change one of the community's events. Its admins and posters only. */
+        patch: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                    /** @description MongoDB ObjectId as hex */
+                    eventId: string;
+                };
+                cookie?: never;
+            };
+            /** @description Send only what changes, as with an organiser's event. Paid ticket types only in a college community or one of its clubs, while the institution is verified, not on hold, and has a bank account set: the organiser's share goes to the institution. Anywhere else every ticket type is free. */
+            requestBody: {
+                content: {
+                    "application/json": {
+                        title?: string;
+                        description?: string | null;
+                        /** @description show: concerts and live shows. sports: matches and tournaments. meetup: workshops, talks and meetups */
+                        kind?: "show" | "sports" | "meetup";
+                        /** @description Null for an online event */
+                        venue?: {
+                            name: string;
+                            address: string;
+                            city: string;
+                            point?: {
+                                lat: number;
+                                lng: number;
+                            } | null;
+                        } | null;
+                        /** @description Set for an online event, which has no venue and nothing to scan */
+                        online?: {
+                            /** @description The meeting link. Only people with a ticket see it */
+                            link: string;
+                        } | null;
+                        /** Format: date-time */
+                        startsAt?: string;
+                        /** Format: date-time */
+                        endsAt?: string;
+                        team?: {
+                            min: number;
+                            max: number;
+                        } | null;
+                        /** @description Ruxstar sets how many; GET /v1/events/rules says */
+                        tiers?: {
+                            /** @description When editing: the ticket type it changes. Leave out for a new one */
+                            id?: string;
+                            /** @description For example General, VIP or Early bird */
+                            name: string;
+                            /** @description Paise per person, or per team for team entries. 0 is free */
+                            price: number;
+                            /** @description People, or teams for team entries */
+                            capacity: number;
+                        }[];
+                        /** @description Ruxstar sets how many; GET /v1/events/rules says */
+                        questions?: {
+                            id?: string;
+                            /** @description Asked for each ticket holder, for example T-shirt size */
+                            label: string;
+                            required: boolean;
+                        }[];
+                        /** @description standard: customers can cancel for a full refund until Ruxstar's refund hours before the start. none: no refunds */
+                        refunds?: "standard" | "none";
+                        /** @description public: listed and open to everyone. members: only the community's members see it and book; business events are always public */
+                        visibility?: "public" | "members";
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                title: string;
+                                /** @description show: concerts and live shows. sports: matches and tournaments. meetup: workshops, talks and meetups */
+                                kind: "show" | "sports" | "meetup";
+                                /** @description The events business running it. Null on a community's event: see `host` */
+                                business: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                } | null;
+                                /** @description Who runs it, to show “by …”: an events business, or a community (its admins and posters) */
+                                host: {
+                                    kind: "business" | "community";
+                                    business: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                    } | null;
+                                    community: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        slug: string;
+                                        kind: "general" | "college" | "club";
+                                        /** @description The institution of a college community or club, which gets the ticket money */
+                                        institutionId: string | null;
+                                    } | null;
+                                };
+                                /** @description public: listed and open to everyone. members: only the community's members see it and book; business events are always public */
+                                visibility: "public" | "members";
+                                photo: {
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                } | null;
+                                /** Format: date-time */
+                                startsAt: string;
+                                /** Format: date-time */
+                                endsAt: string;
+                                city: string | null;
+                                venueName: string | null;
+                                online: boolean;
+                                /** @description Team entries: the price is per team */
+                                team: boolean;
+                                /** @description Amount in paise */
+                                priceFrom: number;
+                                /** @description Every ticket type is free */
+                                free: boolean;
+                                soldOut: boolean;
+                                description: string | null;
+                                venue: {
+                                    name: string;
+                                    address: string;
+                                    city: string;
+                                    point: {
+                                        lat: number;
+                                        lng: number;
+                                    } | null;
+                                } | null;
+                                onlineLink: string | null;
+                                teamSize: {
+                                    min: number;
+                                    max: number;
+                                } | null;
+                                tiers: {
+                                    id: string;
+                                    name: string;
+                                    /** @description Amount in paise */
+                                    price: number;
+                                    capacity: number;
+                                    /** @description Paid or free tickets (or teams) confirmed */
+                                    sold: number;
+                                    /** @description Waiting for payment, or held for someone on the waitlist */
+                                    held: number;
+                                    left: number;
+                                }[];
+                                questions: {
+                                    id: string;
+                                    label: string;
+                                    required: boolean;
+                                }[];
+                                /** @description standard: customers can cancel for a full refund until Ruxstar's refund hours before the start. none: no refunds */
+                                refunds: "standard" | "none";
+                                status: "draft" | "live" | "cancelled" | "ended";
+                                publishedAt: string | null;
+                                cancellation: {
+                                    by: "vendor" | "staff";
+                                    reason: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
+                                counts: {
+                                    /** @description Confirmed tickets, one per person */
+                                    tickets: number;
+                                    /** @description Tickets checked in today */
+                                    checkedIn: number;
+                                    /** @description People on the waitlist */
+                                    waiting: number;
+                                };
+                                money: {
+                                    /** @description Amount in paise */
+                                    sales: number;
+                                    /** @description Amount in paise */
+                                    share: number;
+                                    commissionBps: number;
+                                };
+                                /** @description What publishing still needs, in words */
+                                missing: string[];
+                                /** Format: date-time */
+                                createdAt: string;
+                                /** Format: date-time */
+                                updatedAt: string;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        trace?: never;
+    };
+    "/v1/social/communities/{id}/events/{eventId}/photo": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Set the poster of one of the community's events. Its admins and posters only.
+         * @description Send the image itself with Content-Type image/jpeg, image/png or image/webp, up to 8 MB. It replaces the one there was.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                    /** @description MongoDB ObjectId as hex */
+                    eventId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                title: string;
+                                /** @description show: concerts and live shows. sports: matches and tournaments. meetup: workshops, talks and meetups */
+                                kind: "show" | "sports" | "meetup";
+                                /** @description The events business running it. Null on a community's event: see `host` */
+                                business: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                } | null;
+                                /** @description Who runs it, to show “by …”: an events business, or a community (its admins and posters) */
+                                host: {
+                                    kind: "business" | "community";
+                                    business: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                    } | null;
+                                    community: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        slug: string;
+                                        kind: "general" | "college" | "club";
+                                        /** @description The institution of a college community or club, which gets the ticket money */
+                                        institutionId: string | null;
+                                    } | null;
+                                };
+                                /** @description public: listed and open to everyone. members: only the community's members see it and book; business events are always public */
+                                visibility: "public" | "members";
+                                photo: {
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                } | null;
+                                /** Format: date-time */
+                                startsAt: string;
+                                /** Format: date-time */
+                                endsAt: string;
+                                city: string | null;
+                                venueName: string | null;
+                                online: boolean;
+                                /** @description Team entries: the price is per team */
+                                team: boolean;
+                                /** @description Amount in paise */
+                                priceFrom: number;
+                                /** @description Every ticket type is free */
+                                free: boolean;
+                                soldOut: boolean;
+                                description: string | null;
+                                venue: {
+                                    name: string;
+                                    address: string;
+                                    city: string;
+                                    point: {
+                                        lat: number;
+                                        lng: number;
+                                    } | null;
+                                } | null;
+                                onlineLink: string | null;
+                                teamSize: {
+                                    min: number;
+                                    max: number;
+                                } | null;
+                                tiers: {
+                                    id: string;
+                                    name: string;
+                                    /** @description Amount in paise */
+                                    price: number;
+                                    capacity: number;
+                                    /** @description Paid or free tickets (or teams) confirmed */
+                                    sold: number;
+                                    /** @description Waiting for payment, or held for someone on the waitlist */
+                                    held: number;
+                                    left: number;
+                                }[];
+                                questions: {
+                                    id: string;
+                                    label: string;
+                                    required: boolean;
+                                }[];
+                                /** @description standard: customers can cancel for a full refund until Ruxstar's refund hours before the start. none: no refunds */
+                                refunds: "standard" | "none";
+                                status: "draft" | "live" | "cancelled" | "ended";
+                                publishedAt: string | null;
+                                cancellation: {
+                                    by: "vendor" | "staff";
+                                    reason: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
+                                counts: {
+                                    /** @description Confirmed tickets, one per person */
+                                    tickets: number;
+                                    /** @description Tickets checked in today */
+                                    checkedIn: number;
+                                    /** @description People on the waitlist */
+                                    waiting: number;
+                                };
+                                money: {
+                                    /** @description Amount in paise */
+                                    sales: number;
+                                    /** @description Amount in paise */
+                                    share: number;
+                                    commissionBps: number;
+                                };
+                                /** @description What publishing still needs, in words */
+                                missing: string[];
+                                /** Format: date-time */
+                                createdAt: string;
+                                /** Format: date-time */
+                                updatedAt: string;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/social/communities/{id}/events/{eventId}/publish": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Put one of the community's draft events on sale. Its admins and posters only.
+         * @description Needs a start in the future, the venue or online link and a ticket type; paid tickets need a verified college with its bank account; and a college or club can't publish while Ruxstar has the college on hold. Everything missing comes back at once (BUSINESS_INCOMPLETE).
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                    /** @description MongoDB ObjectId as hex */
+                    eventId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                title: string;
+                                /** @description show: concerts and live shows. sports: matches and tournaments. meetup: workshops, talks and meetups */
+                                kind: "show" | "sports" | "meetup";
+                                /** @description The events business running it. Null on a community's event: see `host` */
+                                business: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                } | null;
+                                /** @description Who runs it, to show “by …”: an events business, or a community (its admins and posters) */
+                                host: {
+                                    kind: "business" | "community";
+                                    business: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                    } | null;
+                                    community: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        slug: string;
+                                        kind: "general" | "college" | "club";
+                                        /** @description The institution of a college community or club, which gets the ticket money */
+                                        institutionId: string | null;
+                                    } | null;
+                                };
+                                /** @description public: listed and open to everyone. members: only the community's members see it and book; business events are always public */
+                                visibility: "public" | "members";
+                                photo: {
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                } | null;
+                                /** Format: date-time */
+                                startsAt: string;
+                                /** Format: date-time */
+                                endsAt: string;
+                                city: string | null;
+                                venueName: string | null;
+                                online: boolean;
+                                /** @description Team entries: the price is per team */
+                                team: boolean;
+                                /** @description Amount in paise */
+                                priceFrom: number;
+                                /** @description Every ticket type is free */
+                                free: boolean;
+                                soldOut: boolean;
+                                description: string | null;
+                                venue: {
+                                    name: string;
+                                    address: string;
+                                    city: string;
+                                    point: {
+                                        lat: number;
+                                        lng: number;
+                                    } | null;
+                                } | null;
+                                onlineLink: string | null;
+                                teamSize: {
+                                    min: number;
+                                    max: number;
+                                } | null;
+                                tiers: {
+                                    id: string;
+                                    name: string;
+                                    /** @description Amount in paise */
+                                    price: number;
+                                    capacity: number;
+                                    /** @description Paid or free tickets (or teams) confirmed */
+                                    sold: number;
+                                    /** @description Waiting for payment, or held for someone on the waitlist */
+                                    held: number;
+                                    left: number;
+                                }[];
+                                questions: {
+                                    id: string;
+                                    label: string;
+                                    required: boolean;
+                                }[];
+                                /** @description standard: customers can cancel for a full refund until Ruxstar's refund hours before the start. none: no refunds */
+                                refunds: "standard" | "none";
+                                status: "draft" | "live" | "cancelled" | "ended";
+                                publishedAt: string | null;
+                                cancellation: {
+                                    by: "vendor" | "staff";
+                                    reason: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
+                                counts: {
+                                    /** @description Confirmed tickets, one per person */
+                                    tickets: number;
+                                    /** @description Tickets checked in today */
+                                    checkedIn: number;
+                                    /** @description People on the waitlist */
+                                    waiting: number;
+                                };
+                                money: {
+                                    /** @description Amount in paise */
+                                    sales: number;
+                                    /** @description Amount in paise */
+                                    share: number;
+                                    commissionBps: number;
+                                };
+                                /** @description What publishing still needs, in words */
+                                missing: string[];
+                                /** Format: date-time */
+                                createdAt: string;
+                                /** Format: date-time */
+                                updatedAt: string;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/social/communities/{id}/events/{eventId}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Cancel one of the community's events. Its admins and posters only.
+         * @description Every booking is cancelled and refunded in full, platform fee included, and every ticket holder is told why. It can't be undone.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                    /** @description MongoDB ObjectId as hex */
+                    eventId: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** @description Every ticket holder is told */
+                        reason: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                title: string;
+                                /** @description show: concerts and live shows. sports: matches and tournaments. meetup: workshops, talks and meetups */
+                                kind: "show" | "sports" | "meetup";
+                                /** @description The events business running it. Null on a community's event: see `host` */
+                                business: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                } | null;
+                                /** @description Who runs it, to show “by …”: an events business, or a community (its admins and posters) */
+                                host: {
+                                    kind: "business" | "community";
+                                    business: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                    } | null;
+                                    community: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        slug: string;
+                                        kind: "general" | "college" | "club";
+                                        /** @description The institution of a college community or club, which gets the ticket money */
+                                        institutionId: string | null;
+                                    } | null;
+                                };
+                                /** @description public: listed and open to everyone. members: only the community's members see it and book; business events are always public */
+                                visibility: "public" | "members";
+                                photo: {
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                } | null;
+                                /** Format: date-time */
+                                startsAt: string;
+                                /** Format: date-time */
+                                endsAt: string;
+                                city: string | null;
+                                venueName: string | null;
+                                online: boolean;
+                                /** @description Team entries: the price is per team */
+                                team: boolean;
+                                /** @description Amount in paise */
+                                priceFrom: number;
+                                /** @description Every ticket type is free */
+                                free: boolean;
+                                soldOut: boolean;
+                                description: string | null;
+                                venue: {
+                                    name: string;
+                                    address: string;
+                                    city: string;
+                                    point: {
+                                        lat: number;
+                                        lng: number;
+                                    } | null;
+                                } | null;
+                                onlineLink: string | null;
+                                teamSize: {
+                                    min: number;
+                                    max: number;
+                                } | null;
+                                tiers: {
+                                    id: string;
+                                    name: string;
+                                    /** @description Amount in paise */
+                                    price: number;
+                                    capacity: number;
+                                    /** @description Paid or free tickets (or teams) confirmed */
+                                    sold: number;
+                                    /** @description Waiting for payment, or held for someone on the waitlist */
+                                    held: number;
+                                    left: number;
+                                }[];
+                                questions: {
+                                    id: string;
+                                    label: string;
+                                    required: boolean;
+                                }[];
+                                /** @description standard: customers can cancel for a full refund until Ruxstar's refund hours before the start. none: no refunds */
+                                refunds: "standard" | "none";
+                                status: "draft" | "live" | "cancelled" | "ended";
+                                publishedAt: string | null;
+                                cancellation: {
+                                    by: "vendor" | "staff";
+                                    reason: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
+                                counts: {
+                                    /** @description Confirmed tickets, one per person */
+                                    tickets: number;
+                                    /** @description Tickets checked in today */
+                                    checkedIn: number;
+                                    /** @description People on the waitlist */
+                                    waiting: number;
+                                };
+                                money: {
+                                    /** @description Amount in paise */
+                                    sales: number;
+                                    /** @description Amount in paise */
+                                    share: number;
+                                    commissionBps: number;
+                                };
+                                /** @description What publishing still needs, in words */
+                                missing: string[];
+                                /** Format: date-time */
+                                createdAt: string;
+                                /** Format: date-time */
+                                updatedAt: string;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/social/communities/{id}/events/{eventId}/attendees": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Who booked one of the community's events, newest first, with each ticket and its answers. Its admins and posters only.
+         * @description Like an organiser's bookings: `share` is the organiser's share of a paid booking, which goes to the institution.
+         */
+        get: {
+            parameters: {
+                query?: {
+                    cursor?: string;
+                    limit?: number;
+                    status?: "confirmed" | "cancelled";
+                };
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                    /** @description MongoDB ObjectId as hex */
+                    eventId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                orderNo: number;
+                                status: "awaiting_payment" | "confirmed" | "cancelled";
+                                team: string | null;
+                                /** @description Amount in paise */
+                                total: number;
+                                /** @description Amount in paise */
+                                share: number;
+                                /** @description Amount in paise */
+                                refunded: number;
+                                tickets: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    phone: string | null;
+                                    tier: string;
+                                    code: string;
+                                    answers: {
+                                        label: string;
+                                        answer: string;
+                                    }[];
+                                    status: "awaiting_payment" | "valid" | "cancelled";
+                                    lastIn: string | null;
+                                }[];
+                                /** Format: date-time */
+                                createdAt: string;
+                            }[];
+                            meta: {
+                                requestId: string;
+                                nextCursor: string | null;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/social/communities/{id}/events/{eventId}/checkin": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Check a ticket in at the gate of one of the community's events. Its admins and posters only.
+         * @description Send the QR code the camera read, or the ticket's six letters (recorded as by hand). The same answers as the events desk, whose /v1/events/desk routes (offline list, sync, lookup, guest list) also work for these events.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                    /** @description MongoDB ObjectId as hex */
+                    eventId: string;
+                };
+                cookie?: never;
+            };
+            /** @description The QR code read, or the six letters */
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** @description What the camera read */
+                        qr?: string;
+                        /** @description The ticket's six letters, typed in: recorded as by hand */
+                        code?: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description ok (green): let them in. inside (amber): already checked in today, let them back in. wrong_event, wrong_day, cancelled, unknown (red): don't */
+                                result: "ok" | "inside" | "wrong_event" | "wrong_day" | "cancelled" | "unknown";
+                                ticket: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    tier: string;
+                                    team: string | null;
+                                    code: string;
+                                } | null;
+                                /** @description With inside: when they first came in today */
+                                firstAt: string | null;
+                                message: string;
+                                counts: {
+                                    tickets: number;
+                                    inToday: number;
+                                };
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -8399,6 +10590,8 @@ export interface paths {
                                 } | null;
                                 /** @description `pending` waits for Ruxstar. Only `verified` institutions are public, take students and earn a share. */
                                 status: "pending" | "verified" | "rejected" | "suspended";
+                                /** @description Its college community, made when Ruxstar verifies it. Null before. */
+                                communityId: string | null;
                             }[];
                             meta: {
                                 requestId: string;
@@ -8497,6 +10690,8 @@ export interface paths {
                                 } | null;
                                 /** @description `pending` waits for Ruxstar. Only `verified` institutions are public, take students and earn a share. */
                                 status: "pending" | "verified" | "rejected" | "suspended";
+                                /** @description Its college community, made when Ruxstar verifies it. Null before. */
+                                communityId: string | null;
                                 address: string;
                                 about: string;
                                 website: string | null;
@@ -8610,6 +10805,8 @@ export interface paths {
                                         } | null;
                                         /** @description `pending` waits for Ruxstar. Only `verified` institutions are public, take students and earn a share. */
                                         status: "pending" | "verified" | "rejected" | "suspended";
+                                        /** @description Its college community, made when Ruxstar verifies it. Null before. */
+                                        communityId: string | null;
                                     };
                                     /** Format: date-time */
                                     since: string;
@@ -8640,6 +10837,8 @@ export interface paths {
                                         } | null;
                                         /** @description `pending` waits for Ruxstar. Only `verified` institutions are public, take students and earn a share. */
                                         status: "pending" | "verified" | "rejected" | "suspended";
+                                        /** @description Its college community, made when Ruxstar verifies it. Null before. */
+                                        communityId: string | null;
                                     };
                                     /** Format: date-time */
                                     requestedAt: string;
@@ -8665,6 +10864,8 @@ export interface paths {
                                         } | null;
                                         /** @description `pending` waits for Ruxstar. Only `verified` institutions are public, take students and earn a share. */
                                         status: "pending" | "verified" | "rejected" | "suspended";
+                                        /** @description Its college community, made when Ruxstar verifies it. Null before. */
+                                        communityId: string | null;
                                     };
                                     status: "pending" | "verified" | "rejected" | "revoked";
                                 }[];
@@ -8692,6 +10893,8 @@ export interface paths {
                                         } | null;
                                         /** @description `pending` waits for Ruxstar. Only `verified` institutions are public, take students and earn a share. */
                                         status: "pending" | "verified" | "rejected" | "suspended";
+                                        /** @description Its college community, made when Ruxstar verifies it. Null before. */
+                                        communityId: string | null;
                                     };
                                     reason: string | null;
                                     /** Format: date-time */
@@ -8782,6 +10985,8 @@ export interface paths {
                                 } | null;
                                 /** @description `pending` waits for Ruxstar. Only `verified` institutions are public, take students and earn a share. */
                                 status: "pending" | "verified" | "rejected" | "suspended";
+                                /** @description Its college community, made when Ruxstar verifies it. Null before. */
+                                communityId: string | null;
                                 address: string;
                                 about: string;
                                 website: string | null;
@@ -8907,6 +11112,8 @@ export interface paths {
                                 } | null;
                                 /** @description `pending` waits for Ruxstar. Only `verified` institutions are public, take students and earn a share. */
                                 status: "pending" | "verified" | "rejected" | "suspended";
+                                /** @description Its college community, made when Ruxstar verifies it. Null before. */
+                                communityId: string | null;
                                 address: string;
                                 about: string;
                                 website: string | null;
@@ -8976,7 +11183,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** An institution's clubs, newest first */
+        /**
+         * An institution's clubs, newest first
+         * @description The same list as GET /communities/:communityId/clubs for its college community.
+         */
         get: {
             parameters: {
                 query?: {
@@ -9008,8 +11218,63 @@ export interface paths {
                                 memberCount: number;
                                 /** @description Your role here. Null when you are not a member. */
                                 myRole: ("admin" | "poster" | "member") | null;
-                                /** @description A club of this institution: only its linked students and verified representatives can join */
+                                /** @description `general`: anyone starts and joins one. `college`: a verified institution's own community; its admins are the institution's verified representatives and its members its linked students. `club`: a community inside a college's, only for its students and representatives. */
+                                kind: "general" | "college" | "club";
+                                /** @description The institution of a college community or a club. A club is only for its linked students and verified representatives. */
                                 institutionId: string | null;
+                                /** @description A club's college community. Null for other kinds. */
+                                parent: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    slug: string;
+                                } | null;
+                                /** @description The institution behind a college community. `suspended`: on hold, so no one joins and no clubs start. Null for other kinds. */
+                                college: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    institutionId: string;
+                                    /** @description `coaching` is a coaching institute; `other` any other place of learning */
+                                    type: "school" | "college" | "university" | "coaching" | "other";
+                                    city: string;
+                                    /** @description `pending` waits for Ruxstar. Only `verified` institutions are public, take students and earn a share. */
+                                    status: "pending" | "verified" | "rejected" | "suspended";
+                                    logo: {
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                        /** @description Narrower copies of the same photo, narrowest first, for grids and small screens. Empty for photos posted before they existed. */
+                                        smaller: {
+                                            url: string;
+                                            width: number;
+                                            height: number;
+                                        }[];
+                                    } | null;
+                                    cover: {
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                        /** @description Narrower copies of the same photo, narrowest first, for grids and small screens. Empty for photos posted before they existed. */
+                                        smaller: {
+                                            url: string;
+                                            width: number;
+                                            height: number;
+                                        }[];
+                                    } | null;
+                                    studentCount: number;
+                                    clubCount: number;
+                                    me: {
+                                        /** @description Your place among its representatives. Only verified ones manage the page. */
+                                        representative: ("pending" | "verified" | "rejected" | "revoked") | null;
+                                        /** @description `active`: you are its linked student */
+                                        student: ("requested" | "active") | null;
+                                        /** @description Your latest request to join was turned down, with the representatives' reason. Null once you ask again or were linked since. */
+                                        studentRejection: {
+                                            reason: string | null;
+                                            /** Format: date-time */
+                                            at: string;
+                                        } | null;
+                                    };
+                                } | null;
                                 /** Format: date-time */
                                 createdAt: string;
                             }[];
@@ -9043,7 +11308,7 @@ export interface paths {
         put?: never;
         /**
          * Start a club for the institution. Verified representatives only; you become its admin.
-         * @description A club is a community only the institution's linked students and verified representatives can join.
+         * @description A club is a community inside the institution's college community that only its linked students and verified representatives can join. The same as POST /communities/:communityId/clubs for its college community.
          */
         post: {
             parameters: {
@@ -9080,8 +11345,63 @@ export interface paths {
                                 memberCount: number;
                                 /** @description Your role here. Null when you are not a member. */
                                 myRole: ("admin" | "poster" | "member") | null;
-                                /** @description A club of this institution: only its linked students and verified representatives can join */
+                                /** @description `general`: anyone starts and joins one. `college`: a verified institution's own community; its admins are the institution's verified representatives and its members its linked students. `club`: a community inside a college's, only for its students and representatives. */
+                                kind: "general" | "college" | "club";
+                                /** @description The institution of a college community or a club. A club is only for its linked students and verified representatives. */
                                 institutionId: string | null;
+                                /** @description A club's college community. Null for other kinds. */
+                                parent: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    slug: string;
+                                } | null;
+                                /** @description The institution behind a college community. `suspended`: on hold, so no one joins and no clubs start. Null for other kinds. */
+                                college: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    institutionId: string;
+                                    /** @description `coaching` is a coaching institute; `other` any other place of learning */
+                                    type: "school" | "college" | "university" | "coaching" | "other";
+                                    city: string;
+                                    /** @description `pending` waits for Ruxstar. Only `verified` institutions are public, take students and earn a share. */
+                                    status: "pending" | "verified" | "rejected" | "suspended";
+                                    logo: {
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                        /** @description Narrower copies of the same photo, narrowest first, for grids and small screens. Empty for photos posted before they existed. */
+                                        smaller: {
+                                            url: string;
+                                            width: number;
+                                            height: number;
+                                        }[];
+                                    } | null;
+                                    cover: {
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                        /** @description Narrower copies of the same photo, narrowest first, for grids and small screens. Empty for photos posted before they existed. */
+                                        smaller: {
+                                            url: string;
+                                            width: number;
+                                            height: number;
+                                        }[];
+                                    } | null;
+                                    studentCount: number;
+                                    clubCount: number;
+                                    me: {
+                                        /** @description Your place among its representatives. Only verified ones manage the page. */
+                                        representative: ("pending" | "verified" | "rejected" | "revoked") | null;
+                                        /** @description `active`: you are its linked student */
+                                        student: ("requested" | "active") | null;
+                                        /** @description Your latest request to join was turned down, with the representatives' reason. Null once you ask again or were linked since. */
+                                        studentRejection: {
+                                            reason: string | null;
+                                            /** Format: date-time */
+                                            at: string;
+                                        } | null;
+                                    };
+                                } | null;
                                 /** Format: date-time */
                                 createdAt: string;
                             };
@@ -9462,7 +11782,7 @@ export interface paths {
         put?: never;
         /**
          * Ask to be linked to the institution as its student
-         * @description Its representatives approve or turn it down. You can be the linked student of one institution at a time: being approved here ends your link to any other.
+         * @description Its representatives approve or turn it down. You can be the linked student of one institution at a time: being approved here ends your link to any other. Joining its college community asks the same way.
          */
         post: {
             parameters: {
@@ -9556,7 +11876,7 @@ export interface paths {
         put?: never;
         /**
          * Stop being the institution's linked student, or take back your join request
-         * @description Your link is kept as history with its dates. You leave its clubs too.
+         * @description Your link is kept as history with its dates. You leave its college community and clubs too, unless you represent it.
          */
         post: {
             parameters: {
@@ -9974,7 +12294,7 @@ export interface paths {
         post?: never;
         /**
          * Remove a linked student. Verified representatives only.
-         * @description Their link is kept as history with its dates, and they leave the institution's clubs.
+         * @description Their link is kept as history with its dates, and they leave the institution's college community and clubs.
          */
         delete: {
             parameters: {
@@ -10064,9 +12384,9 @@ export interface paths {
                         "application/json": {
                             data: {
                                 balance: {
-                                    /** @description Paise booked this month and not closed yet. Can be below zero after a refund. */
+                                    /** @description Paise booked this month and not closed yet, and ticket money for its communities' events not over yet. Can be below zero after a refund. */
                                     pending: number;
-                                    /** @description Paise from closed months, not paid yet */
+                                    /** @description Paise from closed months and events that have ended, not paid yet */
                                     available: number;
                                     /** @description Amount in paise */
                                     paidOut: number;
@@ -10157,9 +12477,9 @@ export interface paths {
                         "application/json": {
                             data: {
                                 balance: {
-                                    /** @description Paise booked this month and not closed yet. Can be below zero after a refund. */
+                                    /** @description Paise booked this month and not closed yet, and ticket money for its communities' events not over yet. Can be below zero after a refund. */
                                     pending: number;
-                                    /** @description Paise from closed months, not paid yet */
+                                    /** @description Paise from closed months and events that have ended, not paid yet */
                                     available: number;
                                     /** @description Amount in paise */
                                     paidOut: number;
@@ -10236,7 +12556,7 @@ export interface paths {
                         "application/json": {
                             data: {
                                 month: string;
-                                /** @description `closed`: its net moved to the available balance */
+                                /** @description `closed`: its shares' net moved to the available balance. Ticket earnings are available as each event ends, open or closed */
                                 status: "open" | "closed";
                                 closedAt: string | null;
                                 totals: {
@@ -10244,6 +12564,9 @@ export interface paths {
                                     shares: number;
                                     /** @description Amount in paise */
                                     clawbacks: number;
+                                    /** @description Amount in paise */
+                                    tickets: number;
+                                    /** @description Shares less clawbacks, plus tickets */
                                     net: number;
                                     count: number;
                                 };
@@ -10317,7 +12640,7 @@ export interface paths {
                         "application/json": {
                             data: {
                                 month: string;
-                                /** @description `closed`: its net moved to the available balance */
+                                /** @description `closed`: its shares' net moved to the available balance. Ticket earnings are available as each event ends, open or closed */
                                 status: "open" | "closed";
                                 closedAt: string | null;
                                 totals: {
@@ -10325,29 +12648,45 @@ export interface paths {
                                     shares: number;
                                     /** @description Amount in paise */
                                     clawbacks: number;
+                                    /** @description Amount in paise */
+                                    tickets: number;
+                                    /** @description Shares less clawbacks, plus tickets */
                                     net: number;
                                     count: number;
                                 };
                                 entries: {
                                     id: string;
-                                    /** @description `clawback` takes back a share after a refund */
-                                    kind: "share" | "clawback";
-                                    /** @description Where the student bought: pod, events, coaching, stays, turf, shop, gigs, salon, clinic, halls, gym or grocery */
+                                    /** @description `share`: its part of Ruxstar's commission on a student's purchase. `clawback` takes back a share after a refund. `tickets`: the organiser's share of a booking for one of its communities' events, available since the event ended */
+                                    kind: "share" | "clawback" | "tickets";
+                                    /** @description Where the student bought: pod, events, coaching, stays, turf, shop, gigs, salon, clinic, halls, gym or grocery. `events` for tickets */
                                     module: string;
                                     /** @description Paise, minus for a clawback */
                                     amount: number;
-                                    /** @description Ruxstar's commission it was worked out from, minus for a refund */
+                                    /** @description Ruxstar's commission it was worked out from, minus for a refund. On tickets, the commission Ruxstar kept */
                                     commission: number;
+                                    /** @description 0 on tickets */
                                     percent: number;
                                     /** Format: date-time */
                                     purchasedAt: string;
                                     /** Format: date-time */
                                     at: string;
-                                    /** @description For the Ruxstar team only */
+                                    /** @description For the Ruxstar team only. On tickets, the buyer */
                                     student: {
                                         /** @description MongoDB ObjectId as hex */
                                         id: string;
                                         name: string;
+                                    } | null;
+                                    /** @description On tickets: the event, the booking and the community that ran it. Null on shares and clawbacks */
+                                    event: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        title: string;
+                                        orderNo: number;
+                                        community: {
+                                            /** @description MongoDB ObjectId as hex */
+                                            id: string;
+                                            name: string;
+                                        };
                                     } | null;
                                 }[];
                             };
@@ -15515,11 +17854,32 @@ export interface paths {
                                 title: string;
                                 /** @description show: concerts and live shows. sports: matches and tournaments. meetup: workshops, talks and meetups */
                                 kind: "show" | "sports" | "meetup";
+                                /** @description The events business running it. Null on a community's event: see `host` */
                                 business: {
                                     /** @description MongoDB ObjectId as hex */
                                     id: string;
                                     name: string;
+                                } | null;
+                                /** @description Who runs it, to show “by …”: an events business, or a community (its admins and posters) */
+                                host: {
+                                    kind: "business" | "community";
+                                    business: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                    } | null;
+                                    community: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        slug: string;
+                                        kind: "general" | "college" | "club";
+                                        /** @description The institution of a college community or club, which gets the ticket money */
+                                        institutionId: string | null;
+                                    } | null;
                                 };
+                                /** @description public: listed and open to everyone. members: only the community's members see it and book; business events are always public */
+                                visibility: "public" | "members";
                                 photo: {
                                     url: string;
                                     width: number;
@@ -15712,11 +18072,32 @@ export interface paths {
                                 title: string;
                                 /** @description show: concerts and live shows. sports: matches and tournaments. meetup: workshops, talks and meetups */
                                 kind: "show" | "sports" | "meetup";
+                                /** @description The events business running it. Null on a community's event: see `host` */
                                 business: {
                                     /** @description MongoDB ObjectId as hex */
                                     id: string;
                                     name: string;
+                                } | null;
+                                /** @description Who runs it, to show “by …”: an events business, or a community (its admins and posters) */
+                                host: {
+                                    kind: "business" | "community";
+                                    business: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                    } | null;
+                                    community: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        slug: string;
+                                        kind: "general" | "college" | "club";
+                                        /** @description The institution of a college community or club, which gets the ticket money */
+                                        institutionId: string | null;
+                                    } | null;
                                 };
+                                /** @description public: listed and open to everyone. members: only the community's members see it and book; business events are always public */
+                                visibility: "public" | "members";
                                 photo: {
                                     url: string;
                                     width: number;
@@ -15865,11 +18246,32 @@ export interface paths {
                                 title: string;
                                 /** @description show: concerts and live shows. sports: matches and tournaments. meetup: workshops, talks and meetups */
                                 kind: "show" | "sports" | "meetup";
+                                /** @description The events business running it. Null on a community's event: see `host` */
                                 business: {
                                     /** @description MongoDB ObjectId as hex */
                                     id: string;
                                     name: string;
+                                } | null;
+                                /** @description Who runs it, to show “by …”: an events business, or a community (its admins and posters) */
+                                host: {
+                                    kind: "business" | "community";
+                                    business: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                    } | null;
+                                    community: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        slug: string;
+                                        kind: "general" | "college" | "club";
+                                        /** @description The institution of a college community or club, which gets the ticket money */
+                                        institutionId: string | null;
+                                    } | null;
                                 };
+                                /** @description public: listed and open to everyone. members: only the community's members see it and book; business events are always public */
+                                visibility: "public" | "members";
                                 photo: {
                                     url: string;
                                     width: number;
@@ -16112,11 +18514,32 @@ export interface paths {
                                 title: string;
                                 /** @description show: concerts and live shows. sports: matches and tournaments. meetup: workshops, talks and meetups */
                                 kind: "show" | "sports" | "meetup";
+                                /** @description The events business running it. Null on a community's event: see `host` */
                                 business: {
                                     /** @description MongoDB ObjectId as hex */
                                     id: string;
                                     name: string;
+                                } | null;
+                                /** @description Who runs it, to show “by …”: an events business, or a community (its admins and posters) */
+                                host: {
+                                    kind: "business" | "community";
+                                    business: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                    } | null;
+                                    community: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        slug: string;
+                                        kind: "general" | "college" | "club";
+                                        /** @description The institution of a college community or club, which gets the ticket money */
+                                        institutionId: string | null;
+                                    } | null;
                                 };
+                                /** @description public: listed and open to everyone. members: only the community's members see it and book; business events are always public */
+                                visibility: "public" | "members";
                                 photo: {
                                     url: string;
                                     width: number;
@@ -16266,11 +18689,32 @@ export interface paths {
                                 title: string;
                                 /** @description show: concerts and live shows. sports: matches and tournaments. meetup: workshops, talks and meetups */
                                 kind: "show" | "sports" | "meetup";
+                                /** @description The events business running it. Null on a community's event: see `host` */
                                 business: {
                                     /** @description MongoDB ObjectId as hex */
                                     id: string;
                                     name: string;
+                                } | null;
+                                /** @description Who runs it, to show “by …”: an events business, or a community (its admins and posters) */
+                                host: {
+                                    kind: "business" | "community";
+                                    business: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                    } | null;
+                                    community: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        slug: string;
+                                        kind: "general" | "college" | "club";
+                                        /** @description The institution of a college community or club, which gets the ticket money */
+                                        institutionId: string | null;
+                                    } | null;
                                 };
+                                /** @description public: listed and open to everyone. members: only the community's members see it and book; business events are always public */
+                                visibility: "public" | "members";
                                 photo: {
                                     url: string;
                                     width: number;
@@ -16424,11 +18868,32 @@ export interface paths {
                                 title: string;
                                 /** @description show: concerts and live shows. sports: matches and tournaments. meetup: workshops, talks and meetups */
                                 kind: "show" | "sports" | "meetup";
+                                /** @description The events business running it. Null on a community's event: see `host` */
                                 business: {
                                     /** @description MongoDB ObjectId as hex */
                                     id: string;
                                     name: string;
+                                } | null;
+                                /** @description Who runs it, to show “by …”: an events business, or a community (its admins and posters) */
+                                host: {
+                                    kind: "business" | "community";
+                                    business: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                    } | null;
+                                    community: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        slug: string;
+                                        kind: "general" | "college" | "club";
+                                        /** @description The institution of a college community or club, which gets the ticket money */
+                                        institutionId: string | null;
+                                    } | null;
                                 };
+                                /** @description public: listed and open to everyone. members: only the community's members see it and book; business events are always public */
+                                visibility: "public" | "members";
                                 photo: {
                                     url: string;
                                     width: number;
@@ -16589,11 +19054,32 @@ export interface paths {
                                 title: string;
                                 /** @description show: concerts and live shows. sports: matches and tournaments. meetup: workshops, talks and meetups */
                                 kind: "show" | "sports" | "meetup";
+                                /** @description The events business running it. Null on a community's event: see `host` */
                                 business: {
                                     /** @description MongoDB ObjectId as hex */
                                     id: string;
                                     name: string;
+                                } | null;
+                                /** @description Who runs it, to show “by …”: an events business, or a community (its admins and posters) */
+                                host: {
+                                    kind: "business" | "community";
+                                    business: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                    } | null;
+                                    community: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        slug: string;
+                                        kind: "general" | "college" | "club";
+                                        /** @description The institution of a college community or club, which gets the ticket money */
+                                        institutionId: string | null;
+                                    } | null;
                                 };
+                                /** @description public: listed and open to everyone. members: only the community's members see it and book; business events are always public */
+                                visibility: "public" | "members";
                                 photo: {
                                     url: string;
                                     width: number;
@@ -40538,7 +43024,7 @@ export interface paths {
         };
         /**
          * Events you can check people in at, soonest first
-         * @description Your own events, and those of businesses where you're on the team with “Scan tickets”. Online events have nothing to scan.
+         * @description Your own events, those of businesses where you're on the team with “Scan tickets”, and those of communities where you're an admin or poster. Online events have nothing to scan.
          */
         get: {
             parameters: {
@@ -40560,10 +43046,29 @@ export interface paths {
                                 /** @description MongoDB ObjectId as hex */
                                 id: string;
                                 title: string;
+                                /** @description The events business running it. Null on a community's event: see `host` */
                                 business: {
                                     /** @description MongoDB ObjectId as hex */
                                     id: string;
                                     name: string;
+                                } | null;
+                                /** @description Who runs it, to show “by …”: an events business, or a community (its admins and posters) */
+                                host: {
+                                    kind: "business" | "community";
+                                    business: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                    } | null;
+                                    community: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        slug: string;
+                                        kind: "general" | "college" | "club";
+                                        /** @description The institution of a college community or club, which gets the ticket money */
+                                        institutionId: string | null;
+                                    } | null;
                                 };
                                 /** Format: date-time */
                                 startsAt: string;
@@ -40654,10 +43159,29 @@ export interface paths {
                                 /** @description MongoDB ObjectId as hex */
                                 id: string;
                                 title: string;
+                                /** @description The events business running it. Null on a community's event: see `host` */
                                 business: {
                                     /** @description MongoDB ObjectId as hex */
                                     id: string;
                                     name: string;
+                                } | null;
+                                /** @description Who runs it, to show “by …”: an events business, or a community (its admins and posters) */
+                                host: {
+                                    kind: "business" | "community";
+                                    business: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                    } | null;
+                                    community: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        slug: string;
+                                        kind: "general" | "college" | "club";
+                                        /** @description The institution of a college community or club, which gets the ticket money */
+                                        institutionId: string | null;
+                                    } | null;
                                 };
                                 /** Format: date-time */
                                 startsAt: string;
@@ -41735,7 +44259,7 @@ export interface paths {
         };
         /**
          * Events on sale, soonest first
-         * @description No sign-in needed. Including ones under way. With `city`, events there and online ones. Empty while Ruxstar has events switched off.
+         * @description No sign-in needed. Including ones under way. With `city`, events there and online ones. Empty while Ruxstar has events switched off. Businesses' events and communities' public ones; members-only events are listed on their community.
          */
         get: {
             parameters: {
@@ -41767,11 +44291,32 @@ export interface paths {
                                 title: string;
                                 /** @description show: concerts and live shows. sports: matches and tournaments. meetup: workshops, talks and meetups */
                                 kind: "show" | "sports" | "meetup";
+                                /** @description The events business running it. Null on a community's event: see `host` */
                                 business: {
                                     /** @description MongoDB ObjectId as hex */
                                     id: string;
                                     name: string;
+                                } | null;
+                                /** @description Who runs it, to show “by …”: an events business, or a community (its admins and posters) */
+                                host: {
+                                    kind: "business" | "community";
+                                    business: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                    } | null;
+                                    community: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        slug: string;
+                                        kind: "general" | "college" | "club";
+                                        /** @description The institution of a college community or club, which gets the ticket money */
+                                        institutionId: string | null;
+                                    } | null;
                                 };
+                                /** @description public: listed and open to everyone. members: only the community's members see it and book; business events are always public */
+                                visibility: "public" | "members";
                                 photo: {
                                     url: string;
                                     width: number;
@@ -41863,11 +44408,32 @@ export interface paths {
                                 title: string;
                                 /** @description show: concerts and live shows. sports: matches and tournaments. meetup: workshops, talks and meetups */
                                 kind: "show" | "sports" | "meetup";
+                                /** @description The events business running it. Null on a community's event: see `host` */
                                 business: {
                                     /** @description MongoDB ObjectId as hex */
                                     id: string;
                                     name: string;
+                                } | null;
+                                /** @description Who runs it, to show “by …”: an events business, or a community (its admins and posters) */
+                                host: {
+                                    kind: "business" | "community";
+                                    business: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                    } | null;
+                                    community: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        slug: string;
+                                        kind: "general" | "college" | "club";
+                                        /** @description The institution of a college community or club, which gets the ticket money */
+                                        institutionId: string | null;
+                                    } | null;
                                 };
+                                /** @description public: listed and open to everyone. members: only the community's members see it and book; business events are always public */
+                                visibility: "public" | "members";
                                 photo: {
                                     url: string;
                                     width: number;
@@ -42163,10 +44729,29 @@ export interface paths {
                                         } | null;
                                         cancelled: boolean;
                                     };
+                                    /** @description The events business running it. Null on a community's event: see `host` */
                                     business: {
                                         /** @description MongoDB ObjectId as hex */
                                         id: string;
                                         name: string;
+                                    } | null;
+                                    /** @description Who runs it, to show “by …”: an events business, or a community (its admins and posters) */
+                                    host: {
+                                        kind: "business" | "community";
+                                        business: {
+                                            /** @description MongoDB ObjectId as hex */
+                                            id: string;
+                                            name: string;
+                                        } | null;
+                                        community: {
+                                            /** @description MongoDB ObjectId as hex */
+                                            id: string;
+                                            name: string;
+                                            slug: string;
+                                            kind: "general" | "college" | "club";
+                                            /** @description The institution of a college community or club, which gets the ticket money */
+                                            institutionId: string | null;
+                                        } | null;
                                     };
                                     lines: {
                                         tierId: string;
@@ -42477,10 +45062,29 @@ export interface paths {
                                     } | null;
                                     cancelled: boolean;
                                 };
+                                /** @description The events business running it. Null on a community's event: see `host` */
                                 business: {
                                     /** @description MongoDB ObjectId as hex */
                                     id: string;
                                     name: string;
+                                } | null;
+                                /** @description Who runs it, to show “by …”: an events business, or a community (its admins and posters) */
+                                host: {
+                                    kind: "business" | "community";
+                                    business: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                    } | null;
+                                    community: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        slug: string;
+                                        kind: "general" | "college" | "club";
+                                        /** @description The institution of a college community or club, which gets the ticket money */
+                                        institutionId: string | null;
+                                    } | null;
                                 };
                                 lines: {
                                     tierId: string;
@@ -42648,10 +45252,29 @@ export interface paths {
                                     } | null;
                                     cancelled: boolean;
                                 };
+                                /** @description The events business running it. Null on a community's event: see `host` */
                                 business: {
                                     /** @description MongoDB ObjectId as hex */
                                     id: string;
                                     name: string;
+                                } | null;
+                                /** @description Who runs it, to show “by …”: an events business, or a community (its admins and posters) */
+                                host: {
+                                    kind: "business" | "community";
+                                    business: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                    } | null;
+                                    community: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        slug: string;
+                                        kind: "general" | "college" | "club";
+                                        /** @description The institution of a college community or club, which gets the ticket money */
+                                        institutionId: string | null;
+                                    } | null;
                                 };
                                 lines: {
                                     tierId: string;
@@ -42891,10 +45514,29 @@ export interface paths {
                                     } | null;
                                     cancelled: boolean;
                                 };
+                                /** @description The events business running it. Null on a community's event: see `host` */
                                 business: {
                                     /** @description MongoDB ObjectId as hex */
                                     id: string;
                                     name: string;
+                                } | null;
+                                /** @description Who runs it, to show “by …”: an events business, or a community (its admins and posters) */
+                                host: {
+                                    kind: "business" | "community";
+                                    business: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                    } | null;
+                                    community: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        slug: string;
+                                        kind: "general" | "college" | "club";
+                                        /** @description The institution of a college community or club, which gets the ticket money */
+                                        institutionId: string | null;
+                                    } | null;
                                 };
                                 lines: {
                                     tierId: string;
@@ -100515,11 +103157,32 @@ export interface paths {
                                 title: string;
                                 /** @description show: concerts and live shows. sports: matches and tournaments. meetup: workshops, talks and meetups */
                                 kind: "show" | "sports" | "meetup";
+                                /** @description The events business running it. Null on a community's event: see `host` */
                                 business: {
                                     /** @description MongoDB ObjectId as hex */
                                     id: string;
                                     name: string;
+                                } | null;
+                                /** @description Who runs it, to show “by …”: an events business, or a community (its admins and posters) */
+                                host: {
+                                    kind: "business" | "community";
+                                    business: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                    } | null;
+                                    community: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        slug: string;
+                                        kind: "general" | "college" | "club";
+                                        /** @description The institution of a college community or club, which gets the ticket money */
+                                        institutionId: string | null;
+                                    } | null;
                                 };
+                                /** @description public: listed and open to everyone. members: only the community's members see it and book; business events are always public */
+                                visibility: "public" | "members";
                                 photo: {
                                     url: string;
                                     width: number;
@@ -100671,11 +103334,32 @@ export interface paths {
                                 title: string;
                                 /** @description show: concerts and live shows. sports: matches and tournaments. meetup: workshops, talks and meetups */
                                 kind: "show" | "sports" | "meetup";
+                                /** @description The events business running it. Null on a community's event: see `host` */
                                 business: {
                                     /** @description MongoDB ObjectId as hex */
                                     id: string;
                                     name: string;
+                                } | null;
+                                /** @description Who runs it, to show “by …”: an events business, or a community (its admins and posters) */
+                                host: {
+                                    kind: "business" | "community";
+                                    business: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                    } | null;
+                                    community: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        slug: string;
+                                        kind: "general" | "college" | "club";
+                                        /** @description The institution of a college community or club, which gets the ticket money */
+                                        institutionId: string | null;
+                                    } | null;
                                 };
+                                /** @description public: listed and open to everyone. members: only the community's members see it and book; business events are always public */
+                                visibility: "public" | "members";
                                 photo: {
                                     url: string;
                                     width: number;
@@ -100838,11 +103522,32 @@ export interface paths {
                                 title: string;
                                 /** @description show: concerts and live shows. sports: matches and tournaments. meetup: workshops, talks and meetups */
                                 kind: "show" | "sports" | "meetup";
+                                /** @description The events business running it. Null on a community's event: see `host` */
                                 business: {
                                     /** @description MongoDB ObjectId as hex */
                                     id: string;
                                     name: string;
+                                } | null;
+                                /** @description Who runs it, to show “by …”: an events business, or a community (its admins and posters) */
+                                host: {
+                                    kind: "business" | "community";
+                                    business: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                    } | null;
+                                    community: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        slug: string;
+                                        kind: "general" | "college" | "club";
+                                        /** @description The institution of a college community or club, which gets the ticket money */
+                                        institutionId: string | null;
+                                    } | null;
                                 };
+                                /** @description public: listed and open to everyone. members: only the community's members see it and book; business events are always public */
+                                visibility: "public" | "members";
                                 photo: {
                                     url: string;
                                     width: number;
@@ -109102,6 +111807,8 @@ export interface paths {
                                 } | null;
                                 /** @description `pending` waits for Ruxstar. Only `verified` institutions are public, take students and earn a share. */
                                 status: "pending" | "verified" | "rejected" | "suspended";
+                                /** @description Its college community, made when Ruxstar verifies it. Null before. */
+                                communityId: string | null;
                                 /** Format: date-time */
                                 createdAt: string;
                             }[];
@@ -109187,6 +111894,8 @@ export interface paths {
                                 } | null;
                                 /** @description `pending` waits for Ruxstar. Only `verified` institutions are public, take students and earn a share. */
                                 status: "pending" | "verified" | "rejected" | "suspended";
+                                /** @description Its college community, made when Ruxstar verifies it. Null before. */
+                                communityId: string | null;
                                 address: string;
                                 about: string;
                                 website: string | null;
@@ -109229,9 +111938,9 @@ export interface paths {
                                 };
                                 verifiedAt: string | null;
                                 balance: {
-                                    /** @description Paise booked this month and not closed yet. Can be below zero after a refund. */
+                                    /** @description Paise booked this month and not closed yet, and ticket money for its communities' events not over yet. Can be below zero after a refund. */
                                     pending: number;
-                                    /** @description Paise from closed months, not paid yet */
+                                    /** @description Paise from closed months and events that have ended, not paid yet */
                                     available: number;
                                     /** @description Amount in paise */
                                     paidOut: number;
@@ -109328,7 +112037,7 @@ export interface paths {
         put?: never;
         /**
          * Verify a waiting institution: it becomes public, takes students and earns a share
-         * @description Its representatives are checked one by one in the representatives queue. Audited; the person who asked is told.
+         * @description Its representatives are checked one by one in the representatives queue. Its college community is made, with its verified representatives as admins and linked students as members. Audited; the person who asked is told.
          */
         post: {
             parameters: {
@@ -109369,6 +112078,8 @@ export interface paths {
                                 } | null;
                                 /** @description `pending` waits for Ruxstar. Only `verified` institutions are public, take students and earn a share. */
                                 status: "pending" | "verified" | "rejected" | "suspended";
+                                /** @description Its college community, made when Ruxstar verifies it. Null before. */
+                                communityId: string | null;
                                 address: string;
                                 about: string;
                                 website: string | null;
@@ -109411,9 +112122,9 @@ export interface paths {
                                 };
                                 verifiedAt: string | null;
                                 balance: {
-                                    /** @description Paise booked this month and not closed yet. Can be below zero after a refund. */
+                                    /** @description Paise booked this month and not closed yet, and ticket money for its communities' events not over yet. Can be below zero after a refund. */
                                     pending: number;
-                                    /** @description Paise from closed months, not paid yet */
+                                    /** @description Paise from closed months and events that have ended, not paid yet */
                                     available: number;
                                     /** @description Amount in paise */
                                     paidOut: number;
@@ -109555,6 +112266,8 @@ export interface paths {
                                 } | null;
                                 /** @description `pending` waits for Ruxstar. Only `verified` institutions are public, take students and earn a share. */
                                 status: "pending" | "verified" | "rejected" | "suspended";
+                                /** @description Its college community, made when Ruxstar verifies it. Null before. */
+                                communityId: string | null;
                                 address: string;
                                 about: string;
                                 website: string | null;
@@ -109597,9 +112310,9 @@ export interface paths {
                                 };
                                 verifiedAt: string | null;
                                 balance: {
-                                    /** @description Paise booked this month and not closed yet. Can be below zero after a refund. */
+                                    /** @description Paise booked this month and not closed yet, and ticket money for its communities' events not over yet. Can be below zero after a refund. */
                                     pending: number;
-                                    /** @description Paise from closed months, not paid yet */
+                                    /** @description Paise from closed months and events that have ended, not paid yet */
                                     available: number;
                                     /** @description Amount in paise */
                                     paidOut: number;
@@ -109694,7 +112407,7 @@ export interface paths {
         put?: never;
         /**
          * Put a verified institution on hold
-         * @description It leaves the public list, takes no students, and purchases while it is on hold earn no share. Audited; its verified representatives are told the reason.
+         * @description It leaves the public list, takes no students, and purchases while it is on hold earn no share. Its college community stays, showing the hold, but no one joins it or its clubs and no clubs start. Audited; its verified representatives are told the reason.
          */
         post: {
             parameters: {
@@ -109741,6 +112454,8 @@ export interface paths {
                                 } | null;
                                 /** @description `pending` waits for Ruxstar. Only `verified` institutions are public, take students and earn a share. */
                                 status: "pending" | "verified" | "rejected" | "suspended";
+                                /** @description Its college community, made when Ruxstar verifies it. Null before. */
+                                communityId: string | null;
                                 address: string;
                                 about: string;
                                 website: string | null;
@@ -109783,9 +112498,9 @@ export interface paths {
                                 };
                                 verifiedAt: string | null;
                                 balance: {
-                                    /** @description Paise booked this month and not closed yet. Can be below zero after a refund. */
+                                    /** @description Paise booked this month and not closed yet, and ticket money for its communities' events not over yet. Can be below zero after a refund. */
                                     pending: number;
-                                    /** @description Paise from closed months, not paid yet */
+                                    /** @description Paise from closed months and events that have ended, not paid yet */
                                     available: number;
                                     /** @description Amount in paise */
                                     paidOut: number;
@@ -109921,6 +112636,8 @@ export interface paths {
                                 } | null;
                                 /** @description `pending` waits for Ruxstar. Only `verified` institutions are public, take students and earn a share. */
                                 status: "pending" | "verified" | "rejected" | "suspended";
+                                /** @description Its college community, made when Ruxstar verifies it. Null before. */
+                                communityId: string | null;
                                 address: string;
                                 about: string;
                                 website: string | null;
@@ -109963,9 +112680,9 @@ export interface paths {
                                 };
                                 verifiedAt: string | null;
                                 balance: {
-                                    /** @description Paise booked this month and not closed yet. Can be below zero after a refund. */
+                                    /** @description Paise booked this month and not closed yet, and ticket money for its communities' events not over yet. Can be below zero after a refund. */
                                     pending: number;
-                                    /** @description Paise from closed months, not paid yet */
+                                    /** @description Paise from closed months and events that have ended, not paid yet */
                                     available: number;
                                     /** @description Amount in paise */
                                     paidOut: number;
@@ -110112,6 +112829,8 @@ export interface paths {
                                 } | null;
                                 /** @description `pending` waits for Ruxstar. Only `verified` institutions are public, take students and earn a share. */
                                 status: "pending" | "verified" | "rejected" | "suspended";
+                                /** @description Its college community, made when Ruxstar verifies it. Null before. */
+                                communityId: string | null;
                                 address: string;
                                 about: string;
                                 website: string | null;
@@ -110154,9 +112873,9 @@ export interface paths {
                                 };
                                 verifiedAt: string | null;
                                 balance: {
-                                    /** @description Paise booked this month and not closed yet. Can be below zero after a refund. */
+                                    /** @description Paise booked this month and not closed yet, and ticket money for its communities' events not over yet. Can be below zero after a refund. */
                                     pending: number;
-                                    /** @description Paise from closed months, not paid yet */
+                                    /** @description Paise from closed months and events that have ended, not paid yet */
                                     available: number;
                                     /** @description Amount in paise */
                                     paidOut: number;
@@ -110331,7 +113050,7 @@ export interface paths {
                         "application/json": {
                             data: {
                                 month: string;
-                                /** @description `closed`: its net moved to the available balance */
+                                /** @description `closed`: its shares' net moved to the available balance. Ticket earnings are available as each event ends, open or closed */
                                 status: "open" | "closed";
                                 closedAt: string | null;
                                 totals: {
@@ -110339,6 +113058,9 @@ export interface paths {
                                     shares: number;
                                     /** @description Amount in paise */
                                     clawbacks: number;
+                                    /** @description Amount in paise */
+                                    tickets: number;
+                                    /** @description Shares less clawbacks, plus tickets */
                                     net: number;
                                     count: number;
                                 };
@@ -110409,7 +113131,7 @@ export interface paths {
                         "application/json": {
                             data: {
                                 month: string;
-                                /** @description `closed`: its net moved to the available balance */
+                                /** @description `closed`: its shares' net moved to the available balance. Ticket earnings are available as each event ends, open or closed */
                                 status: "open" | "closed";
                                 closedAt: string | null;
                                 totals: {
@@ -110417,29 +113139,45 @@ export interface paths {
                                     shares: number;
                                     /** @description Amount in paise */
                                     clawbacks: number;
+                                    /** @description Amount in paise */
+                                    tickets: number;
+                                    /** @description Shares less clawbacks, plus tickets */
                                     net: number;
                                     count: number;
                                 };
                                 entries: {
                                     id: string;
-                                    /** @description `clawback` takes back a share after a refund */
-                                    kind: "share" | "clawback";
-                                    /** @description Where the student bought: pod, events, coaching, stays, turf, shop, gigs, salon, clinic, halls, gym or grocery */
+                                    /** @description `share`: its part of Ruxstar's commission on a student's purchase. `clawback` takes back a share after a refund. `tickets`: the organiser's share of a booking for one of its communities' events, available since the event ended */
+                                    kind: "share" | "clawback" | "tickets";
+                                    /** @description Where the student bought: pod, events, coaching, stays, turf, shop, gigs, salon, clinic, halls, gym or grocery. `events` for tickets */
                                     module: string;
                                     /** @description Paise, minus for a clawback */
                                     amount: number;
-                                    /** @description Ruxstar's commission it was worked out from, minus for a refund */
+                                    /** @description Ruxstar's commission it was worked out from, minus for a refund. On tickets, the commission Ruxstar kept */
                                     commission: number;
+                                    /** @description 0 on tickets */
                                     percent: number;
                                     /** Format: date-time */
                                     purchasedAt: string;
                                     /** Format: date-time */
                                     at: string;
-                                    /** @description For the Ruxstar team only */
+                                    /** @description For the Ruxstar team only. On tickets, the buyer */
                                     student: {
                                         /** @description MongoDB ObjectId as hex */
                                         id: string;
                                         name: string;
+                                    } | null;
+                                    /** @description On tickets: the event, the booking and the community that ran it. Null on shares and clawbacks */
+                                    event: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        title: string;
+                                        orderNo: number;
+                                        community: {
+                                            /** @description MongoDB ObjectId as hex */
+                                            id: string;
+                                            name: string;
+                                        };
                                     } | null;
                                 }[];
                             };

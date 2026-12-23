@@ -5,15 +5,31 @@ import { CommunityRow } from "@/components/communities/CommunityRow";
 import { Empty } from "@/components/social/PostList";
 import { useMe } from "@/components/social/session";
 import { useNearEnd, usePages } from "@/components/social/use-pages";
-import { Button, ButtonLink, Icon, Skeleton } from "@/components/ui";
+import { Button, ButtonLink, Icon, Segmented, Skeleton } from "@/components/ui";
 import { formError } from "@/lib/api/account";
-import { COMMUNITY_NAME_MAX, findCommunities } from "@/lib/api/communities";
+import { COMMUNITY_NAME_MAX, findCommunities, type CommunityKind } from "@/lib/api/communities";
 import social from "@/components/social/social.module.css";
 
 const DEBOUNCE_MS = 300;
 
-function Results({ term }: { term: string }) {
-  const pages = usePages((cursor) => findCommunities(term, cursor));
+type Filter = CommunityKind | "all";
+
+const FILTERS: { value: Filter; label: string }[] = [
+  { value: "all", label: "All" },
+  { value: "general", label: "Communities" },
+  { value: "college", label: "Colleges" },
+  { value: "club", label: "Clubs" },
+];
+
+const NOTHING: Record<Filter, { title: string; line: string }> = {
+  all: { title: "No communities yet", line: "Start one and you become its admin." },
+  general: { title: "No communities yet", line: "Start one and you become its admin." },
+  college: { title: "No colleges yet", line: "A college shows up here once Ruxstar verifies it." },
+  club: { title: "No clubs yet", line: "Clubs start inside a college’s community." },
+};
+
+function Results({ term, filter }: { term: string; filter: Filter }) {
+  const pages = usePages((cursor) => findCommunities(term, filter === "all" ? null : filter, cursor));
   const { items, loading, loadingMore, hasMore, error, more, reload } = pages;
   const sentinel = useNearEnd(more, hasMore && !error);
 
@@ -38,8 +54,8 @@ function Results({ term }: { term: string }) {
   }
   if (items.length === 0) {
     return (
-      <Empty title={term ? `No communities start with “${term}”` : "No communities yet"}>
-        <p>Start one and you become its admin.</p>
+      <Empty title={term ? `Nothing starts with “${term}”` : NOTHING[filter].title}>
+        <p>{NOTHING[filter].line}</p>
       </Empty>
     );
   }
@@ -54,11 +70,12 @@ function Results({ term }: { term: string }) {
   );
 }
 
-/** Public communities by the start of their name, newest first; all of them before typing. */
-export function FindCommunitiesScreen() {
+/** Public communities, colleges and clubs by the start of their name, newest first; all of them before typing. */
+export function FindCommunitiesScreen({ initialKind }: { initialKind: CommunityKind | null }) {
   const me = useMe();
   const [query, setQuery] = useState("");
   const [term, setTerm] = useState("");
+  const [filter, setFilter] = useState<Filter>(initialKind ?? "all");
 
   useEffect(() => {
     const next = query.trim();
@@ -66,12 +83,17 @@ export function FindCommunitiesScreen() {
     return () => clearTimeout(timer);
   }, [query]);
 
+  const pick = (next: Filter) => {
+    setFilter(next);
+    window.history.replaceState(null, "", next === "all" ? "/communities" : `/communities?kind=${next}`);
+  };
+
   return (
     <div className={social.column}>
       <div className={social.headRow}>
         <h1 className={social.title}>Communities</h1>
         <ButtonLink href={me ? "/communities/new" : "/signin?next=%2Fcommunities%2Fnew"} variant="secondary" icon={<Icon name="plus" size={18} />}>
-          Start one
+          New community
         </ButtonLink>
       </div>
       <label className={social.searchBox}>
@@ -81,12 +103,13 @@ export function FindCommunitiesScreen() {
           type="search"
           value={query}
           maxLength={COMMUNITY_NAME_MAX}
-          placeholder="Search communities by name"
-          aria-label="Search communities by name"
+          placeholder="Search by name"
+          aria-label="Search by name"
           onChange={(e) => setQuery(e.target.value)}
         />
       </label>
-      <Results key={term} term={term} />
+      <Segmented label="Show" options={FILTERS} value={filter} onChange={pick} />
+      <Results key={`${filter}:${term}`} term={term} filter={filter} />
     </div>
   );
 }

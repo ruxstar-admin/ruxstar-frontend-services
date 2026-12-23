@@ -9,7 +9,7 @@ import { useOnSignedOut } from "@/components/social/session";
 import { useNearEnd, usePages } from "@/components/social/use-pages";
 import { Icon, Input, Segmented, Skeleton, Tag } from "@/components/ui";
 import { staffEvents, type StaffEventStatus, type VendorEvent } from "@/lib/api/events";
-import { dayText, EVENT_STATUS, soldLine } from "@/lib/events";
+import { dayText, EVENT_STATUS, hostName, soldLine } from "@/lib/events";
 
 type Status = StaffEventStatus | "all";
 type Filter = { status?: StaffEventStatus; q?: string };
@@ -49,7 +49,7 @@ function Results({ filter }: { filter: Filter }) {
               <span className={styles.whoRow}>
                 <span className={styles.name}>{e.title}</span>
                 <span className={`${styles.muted} ${styles.line}`}>
-                  {`${e.business.name} · ${dayText(e.startsAt)} · ${e.status === "draft" ? "Not published" : soldLine(e)}`}
+                  {`${hostName(e)} · ${dayText(e.startsAt)} · ${e.status === "draft" ? "Not published" : soldLine(e)}`}
                 </span>
               </span>
               <span className={styles.tags}>

@@ -17,7 +17,7 @@ export function InstitutionMark({ name, logo, large }: { name: string; logo: Ins
 export function InstitutionRow({ institution: i, href, sub, tag }: { institution: InstitutionCard; href?: string; sub?: string; tag?: ReactNode }) {
   return (
     <li>
-      <Link href={href ?? institutionHref(i.id)} className={social.row}>
+      <Link href={href ?? institutionHref(i)} className={social.row}>
         <InstitutionMark name={i.name} logo={i.logo} />
         <span className={social.rowText}>
           <span className={social.rowTitle}>{i.name}</span>

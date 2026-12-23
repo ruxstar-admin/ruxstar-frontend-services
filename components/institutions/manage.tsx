@@ -32,12 +32,12 @@ export function Managed({
   if (data.me.representative !== "verified") {
     return (
       <div className={vendor.page}>
-        <Back href={institutionHref(id)}>{data.name}</Back>
+        <Back href={institutionHref(data)}>{data.name}</Back>
         <Empty title="For its representatives">
           <p>Only the institution&apos;s representatives verified by Ruxstar can manage it.</p>
         </Empty>
         <div>
-          <ButtonLink href={institutionHref(id)} variant="secondary">
+          <ButtonLink href={institutionHref(data)} variant="secondary">
             Back to its page
           </ButtonLink>
         </div>
@@ -46,7 +46,7 @@ export function Managed({
   }
   return (
     <div className={vendor.page}>
-      {back ? <Back href={back.href}>{back.label}</Back> : <Back href={hub ? institutionHref(id) : manageHref(id)}>{hub ? data.name : `Manage ${data.name}`}</Back>}
+      {back ? <Back href={back.href}>{back.label}</Back> : <Back href={hub ? institutionHref(data) : manageHref(id)}>{hub ? data.name : `Manage ${data.name}`}</Back>}
       {children(data, reload)}
     </div>
   );

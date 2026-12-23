@@ -14,7 +14,7 @@ import { getEvent, joinWaitlist, leaveWaitlist, type EventDetail, type MyWait, t
 import { ratingLine, type Review } from "@/lib/api/reviews";
 import { money } from "@/lib/api/shops";
 import type { Page } from "@/lib/api/social";
-import { dayText, KIND_LABEL, mapsUrl, placeLine, priceLine, refundText, timeText, whenLine } from "@/lib/events";
+import { dayText, hostHref, hostName, KIND_LABEL, mapsUrl, placeLine, priceLine, refundText, timeText, whenLine } from "@/lib/events";
 import shop from "@/components/shop/shop.module.css";
 import order from "@/components/shop/order.module.css";
 import styles from "@/components/events/events.module.css";
@@ -158,6 +158,8 @@ function EventView({
     }
   };
 
+  const host = hostHref(event);
+
   const action = (() => {
     if (event.status !== "live" || offered || joining) return null;
     if (signedOut) return <Button onClick={signIn}>Sign in to get tickets</Button>;
@@ -176,7 +178,14 @@ function EventView({
           <Tag>{KIND_LABEL[event.kind]}</Tag>
         </div>
         <h1 className={styles.eventTitle}>{event.title}</h1>
-        <p className={styles.byLine}>{`By ${event.business.name}`}</p>
+        <p className={styles.byLine}>
+          {host ? (
+            <Link href={host} className={styles.textLink}>{`By ${hostName(event)}`}</Link>
+          ) : (
+            `By ${hostName(event)}`
+          )}
+          {event.visibility === "members" && " · For its members"}
+        </p>
       </div>
 
       {event.status === "cancelled" ? (
@@ -250,7 +259,7 @@ function EventView({
             detail="The captain books and pays once for the team. Every player gets their own QR code."
           />
         )}
-        {event.rating && event.rating.count > 0 && <Fact icon="star" title={ratingLine(event.rating)} detail={`Across ${event.business.name}’s events`} />}
+        {event.rating && event.rating.count > 0 && <Fact icon="star" title={ratingLine(event.rating)} detail={`Across ${hostName(event)}’s events`} />}
         {event.venue && !event.online && (
           <a className={styles.textLink} href={mapsUrl(event.venue)} target="_blank" rel="noreferrer">
             Open in maps

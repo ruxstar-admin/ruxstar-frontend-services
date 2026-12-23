@@ -95,8 +95,8 @@ export function CommunityForm({ id }: { id?: string }) {
 
   return (
     <div className={social.column}>
-      <Link href={id ? `/communities/${id}` : "/communities"} className={social.back}>
-        <Icon name="arrow-left" size={18} /> {existing?.name ?? "Communities"}
+      <Link href={id ? `/communities/${id}` : "/communities/new"} className={social.back}>
+        <Icon name="arrow-left" size={18} /> {existing?.name ?? "New community"}
       </Link>
       <h1 className={social.title}>{id ? "Edit community" : "Start a community"}</h1>
       {!id && <p className={social.subtitle}>Anyone can find it, read it and join. You are its admin: you choose who else can post.</p>}

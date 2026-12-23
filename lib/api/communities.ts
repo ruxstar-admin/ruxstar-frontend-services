@@ -11,7 +11,18 @@ type Json<P extends keyof paths, M extends keyof paths[P]> = paths[P][M] extends
 
 export type Community = Json<"/v1/social/communities/{id}", "get">["data"];
 export type CommunityRole = NonNullable<Community["myRole"]>;
+export type CommunityKind = Community["kind"];
+export type College = NonNullable<Community["college"]>;
 export type CommunityMember = Json<"/v1/social/communities/{id}/members", "get">["data"][number];
+/** After joining. `requested`: a college's representatives still have to link you as its student. */
+export type Joined = Json<"/v1/social/communities/{id}/join", "post">["data"];
+/** Only read for a college community. */
+export interface CollegeJoin {
+  rollNo?: string;
+  course?: string;
+  /** Year of study, 1 to 10. */
+  year?: number;
+}
 
 export const COMMUNITY_NAME_MIN = 3;
 export const COMMUNITY_NAME_MAX = 60;
@@ -41,9 +52,13 @@ const id = (value: string) => ({ params: { path: { id: value } } });
 const member = (communityId: string, userId: string) => ({ params: { path: { id: communityId, userId } } });
 const keyed = (key: string) => ({ headers: { "Idempotency-Key": key } });
 
-/** Communities whose name starts with `q`, newest first; all of them without `q`. Signed out works too. */
-export const findCommunities = async (q: string, cursor?: string) =>
-  toPage(await unwrap(api.GET("/v1/social/communities", { params: { query: { ...(q.trim() ? { q: q.trim() } : {}), cursor } } })));
+/** Communities whose name starts with `q`, newest first, of one kind or all; all of them without `q`. Signed out works too. */
+export const findCommunities = async (q: string, kind: CommunityKind | null, cursor?: string) =>
+  toPage(
+    await unwrap(
+      api.GET("/v1/social/communities", { params: { query: { ...(q.trim() ? { q: q.trim() } : {}), ...(kind ? { kind } : {}), cursor } } }),
+    ),
+  );
 
 /** The ones you are in, the one you joined last first. */
 export const myCommunities = async (cursor?: string) =>
@@ -55,16 +70,20 @@ export const getCommunity = async (communityId: string) => (await unwrap(api.GET
 export const createCommunity = (body: { name: string; about?: string }) =>
   withActionKey("community-create", body, async (key) => (await signedIn(() => unwrap(api.POST("/v1/social/communities", { body, ...keyed(key) })))).data);
 
-/** Admins only. Its address stays as it was made. */
+/** Admins only. Its address stays as it was made. A college community is edited through its institution. */
 export const updateCommunity = async (communityId: string, body: { name?: string; about?: string }) =>
   (await signedIn(() => unwrap(api.PATCH("/v1/social/communities/{id}", { ...id(communityId), body })))).data;
 
-export const joinCommunity = (communityId: string) =>
-  withActionKey("community-join", communityId, async (key) =>
-    (await signedIn(() => unwrap(api.POST("/v1/social/communities/{id}/join", { ...id(communityId), ...keyed(key) })))).data,
+/** A club is only for its college's students and representatives. Joining a college asks its representatives to link you. */
+export const joinCommunity = (communityId: string, body: CollegeJoin = {}) =>
+  withActionKey("community-join", { communityId, body }, async (key) =>
+    (await signedIn(() => unwrap(api.POST("/v1/social/communities/{id}/join", { ...id(communityId), body, ...keyed(key) })))).data,
   );
 
-/** When you are its last member and its admin, this closes the community. */
+/**
+ * When you are its last member and its admin, this closes the community. On a college it ends your student link (and
+ * your clubs) or withdraws your request; its representatives can't leave.
+ */
 export const leaveCommunity = (communityId: string) =>
   withActionKey("community-leave", communityId, async (key) =>
     (await signedIn(() => unwrap(api.POST("/v1/social/communities/{id}/leave", { ...id(communityId), ...keyed(key) })))).data,
@@ -76,7 +95,17 @@ export const communityPosts = async (communityId: string, cursor?: string) =>
 export const communityMembers = async (communityId: string, cursor?: string) =>
   toPage(await unwrap(api.GET("/v1/social/communities/{id}/members", { params: { path: { id: communityId }, query: { cursor } } })));
 
-/** Admins only. A community always keeps one admin. */
+/** A college's clubs, newest first. */
+export const communityClubs = async (communityId: string, cursor?: string) =>
+  toPage(await unwrap(api.GET("/v1/social/communities/{id}/clubs", { params: { path: { id: communityId }, query: { cursor } } })));
+
+/** A college's admins only, while it isn't on hold. */
+export const startCommunityClub = (communityId: string, body: { name: string; about?: string }) =>
+  withActionKey("community-club", { communityId, body }, async (key) =>
+    (await signedIn(() => unwrap(api.POST("/v1/social/communities/{id}/clubs", { ...id(communityId), body, ...keyed(key) })))).data,
+  );
+
+/** Admins only. A community always keeps one admin; a college's admins are its verified representatives. */
 export const setMemberRole = (communityId: string, userId: string, role: CommunityRole) =>
   signedIn(() => unwrap(api.PUT("/v1/social/communities/{id}/members/{userId}/role", { ...member(communityId, userId), body: { role } })));
 

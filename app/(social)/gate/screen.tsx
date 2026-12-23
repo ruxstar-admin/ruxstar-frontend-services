@@ -6,7 +6,7 @@ import { Empty } from "@/components/social/PostList";
 import { useLoad } from "@/components/vendor/use-load";
 import { formError } from "@/lib/api/account";
 import { deskEvents, type DeskEvent } from "@/lib/api/events";
-import { dayText, timeText } from "@/lib/events";
+import { dayText, hostName, timeText } from "@/lib/events";
 import social from "@/components/social/social.module.css";
 import order from "@/components/shop/order.module.css";
 
@@ -18,7 +18,7 @@ function DeskRow({ event }: { event: DeskEvent }) {
       </span>
       <span className={order.rowText}>
         <span className={order.rowTitle}>{event.title}</span>
-        <span className={order.small}>{`${event.business.name} · ${dayText(event.startsAt)}, ${timeText(event.startsAt)}`}</span>
+        <span className={order.small}>{`${hostName(event)} · ${dayText(event.startsAt)}, ${timeText(event.startsAt)}`}</span>
         <span className={order.faint}>{event.today ? `${event.counts.inToday} of ${event.counts.tickets} in today` : `${event.counts.tickets} tickets`}</span>
       </span>
       {event.today && <Tag tone="success">Today</Tag>}

@@ -70,7 +70,7 @@ function ProofForm({ institution, rep }: { institution: Institution; rep: MyRep 
       );
       key.current = newIdempotencyKey();
       toast("Sent. Ruxstar will check it and tell you.", "success");
-      router.push(institutionHref(institution.id));
+      router.push(institutionHref(institution));
     } catch (err) {
       if (!keepIdempotencyKey(err)) key.current = newIdempotencyKey();
       if (!onSignedOut(err)) setFailure(formError(err).message);
@@ -146,7 +146,7 @@ export function MyProofScreen({ id }: { id: string }) {
 
   return (
     <div className={vendor.page}>
-      <Back href={institutionHref(id)}>{i.name}</Back>
+      <Back href={institutionHref(i)}>{i.name}</Back>
       <div className={vendor.head}>
         <h1 className={vendor.title}>Your proof</h1>
         {r && <Tag tone={REP_LABEL[r.status].tone}>{REP_LABEL[r.status].label}</Tag>}

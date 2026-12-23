@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { cache } from "react";
 import { fetchPublicEvent } from "@/lib/api/events";
 import { fetchListingReviews } from "@/lib/api/reviews";
-import { dayText, placeLine, priceLine, timeText } from "@/lib/events";
+import { dayText, hostName, placeLine, priceLine, timeText } from "@/lib/events";
 import { EventScreen } from "./screen";
 
 type Props = { params: Promise<{ id: string }> };
@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!event) return { title: "Event · Ruxstar", robots: { index: false } };
   const title = `${event.title} · Ruxstar`;
   const place = placeLine(event);
-  const description = `${dayText(event.startsAt)}, ${timeText(event.startsAt)}${place ? ` · ${place}` : ""}. ${priceLine(event)}. By ${event.business.name}.`;
+  const description = `${dayText(event.startsAt)}, ${timeText(event.startsAt)}${place ? ` · ${place}` : ""}. ${priceLine(event)}. By ${hostName(event)}.`;
   const images = event.photo ? [{ url: event.photo.url, width: event.photo.width, height: event.photo.height, alt: event.title }] : undefined;
   return {
     title,

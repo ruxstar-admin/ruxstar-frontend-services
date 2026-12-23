@@ -11,7 +11,7 @@ import { formError } from "@/lib/api/account";
 import { newIdempotencyKey } from "@/lib/api/client";
 import { getStaffEvent, takeDownEvent, type VendorEvent } from "@/lib/api/events";
 import { money } from "@/lib/api/shops";
-import { EVENT_STATUS, KIND_LABEL, whenLine } from "@/lib/events";
+import { EVENT_STATUS, hostName, KIND_LABEL, whenLine } from "@/lib/events";
 import { ago } from "@/lib/time";
 import eventStyles from "@/components/events/events.module.css";
 
@@ -137,7 +137,8 @@ export function EventCaseScreen({ id }: { id: string }) {
             <EventSales event={event} shareLabel="Organiser’s share" />
 
             <dl className={styles.facts}>
-              <Fact label="Organiser" value={event.business.name} />
+              <Fact label="Organiser" value={event.host.community ? `${hostName(event)} (community)` : hostName(event)} />
+              {event.host.community && <Fact label="Who sees it" value={event.visibility === "members" ? "Its members only" : "Everyone"} />}
               <Fact label="Where" value={event.online ? "Online" : [event.venue?.name, event.venue?.address, event.venue?.city].filter(Boolean).join(", ")} />
               {event.online && event.onlineLink && <Fact label="Meeting link" value={event.onlineLink} />}
               <Fact label="Ticket sales" value={money(event.money.sales)} />
@@ -162,9 +163,19 @@ export function EventCaseScreen({ id }: { id: string }) {
             />
 
             <div className={styles.actions}>
-              <ButtonLink href={`/admin/businesses/${event.business.id}`} variant="ghost" icon={<Icon name="store" size={18} />}>
-                Open the organiser’s business
-              </ButtonLink>
+              {event.business ? (
+                <ButtonLink href={`/admin/businesses/${event.business.id}`} variant="ghost" icon={<Icon name="store" size={18} />}>
+                  Open the organiser’s business
+                </ButtonLink>
+              ) : event.host.community?.institutionId ? (
+                <ButtonLink href={`/admin/institutions/${event.host.community.institutionId}`} variant="ghost" icon={<Icon name="school" size={18} />}>
+                  Open its institution
+                </ButtonLink>
+              ) : event.host.community ? (
+                <ButtonLink href={`/communities/${event.host.community.id}`} variant="ghost" icon={<Icon name="users" size={18} />}>
+                  Open the community
+                </ButtonLink>
+              ) : null}
               {canAudit && (
                 <ButtonLink href={`/admin/audit?target=${event.id}`} variant="ghost" icon={<Icon name="clock" size={18} />}>
                   History for this event

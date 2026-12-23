@@ -64,7 +64,10 @@ const MODULE_LABEL: Record<string, string> = {
 };
 export const moduleLabel = (module: string) => MODULE_LABEL[module] ?? module;
 
-export const institutionHref = (id: string) => `/institutions/${id}`;
+type Linked = { id: string; communityId: string | null };
+
+/** Its college community once Ruxstar verified it; before that, the page that shows it waiting. */
+export const institutionHref = (i: Linked) => (i.communityId ? `/communities/${i.communityId}` : `/institutions/${i.id}`);
 export const manageHref = (id: string, page?: "edit" | "proof" | "representatives" | "requests" | "students" | "clubs" | "earnings") =>
   `/institutions/${id}/manage${page ? `/${page}` : ""}`;
 export const statementHref = (id: string, month: string) => `/institutions/${id}/manage/statements/${month}`;

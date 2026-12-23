@@ -88,6 +88,12 @@ export function priceLine(card: Pick<EventCard, "free" | "team" | "priceFrom">):
   return card.team ? `${money(card.priceFrom)} per team` : `From ${money(card.priceFrom)}`;
 }
 
+/** Who runs it: the organiser's business, or the community that made it. */
+export const hostName = (event: Pick<EventCard, "host">) => event.host.community?.name ?? event.host.business?.name ?? "Ruxstar";
+
+/** The host's page for a community event. Businesses have no public page. */
+export const hostHref = (event: Pick<EventCard, "host">) => (event.host.community ? `/communities/${event.host.community.id}` : null);
+
 const titleCase = (city: string) => city.charAt(0).toUpperCase() + city.slice(1);
 
 /** "Online", or the venue and city. */

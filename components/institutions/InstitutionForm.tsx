@@ -48,7 +48,7 @@ const valuesOf = (i: Institution): Values => ({
 const photoOf = (p: Institution["logo"]): Picked[] => (p ? [{ id: KEPT, url: p.url }] : []);
 
 /** Its verified representatives manage it; anyone else goes back to its page. */
-const homeOf = (i: Institution) => (i.status === "verified" && i.me.representative === "verified" ? manageHref(i.id) : institutionHref(i.id));
+const homeOf = (i: Institution) => (i.status === "verified" && i.me.representative === "verified" ? manageHref(i.id) : institutionHref(i));
 
 function check(v: Values): Errors {
   const found: Errors = {};
@@ -174,7 +174,7 @@ export function InstitutionForm({ id }: { id?: string }) {
         );
         key.current = newIdempotencyKey();
         toast(`${made.name} is sent to Ruxstar. You'll hear once it's checked.`, "success");
-        router.push(institutionHref(made.id));
+        router.push(institutionHref(made));
       }
     } catch (err) {
       if (!keepIdempotencyKey(err)) key.current = newIdempotencyKey();
@@ -203,14 +203,14 @@ export function InstitutionForm({ id }: { id?: string }) {
 
   return (
     <div className={vendor.page}>
-      <Back href={existing ? homeOf(existing) : "/institutions"}>{existing?.name ?? "Institutions"}</Back>
+      <Back href={existing ? homeOf(existing) : "/communities/new"}>{existing?.name ?? "New community"}</Back>
       <div className={vendor.head}>
-        <h1 className={vendor.title}>{id ? "Edit institution" : "Register an institution"}</h1>
+        <h1 className={vendor.title}>{id ? "Edit institution" : "Add a college or institution"}</h1>
       </div>
       {!id && (
         <p className={vendor.muted}>
-          For colleges, schools and coaching institutes. Ruxstar checks that you speak for it before its page goes live. Then
-          students can ask to join, you can start clubs, and it earns a share of what its students buy on Ruxstar.
+          For colleges, schools and coaching institutes. Ruxstar checks that you speak for it, then it becomes a college
+          community: students join it, you run its clubs and events, and it earns a share of what its students buy on Ruxstar.
         </p>
       )}
       {existing?.status === "rejected" && existing.reason && (

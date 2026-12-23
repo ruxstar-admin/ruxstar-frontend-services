@@ -49,6 +49,7 @@ function Dashboard({ event, setEvent, reload, fresh }: { event: VendorEvent; set
   const status = EVENT_STATUS[event.status];
   const draft = event.status === "draft";
   const open = event.status === "draft" || event.status === "live";
+  const list = event.business ? `/vendor/businesses/${event.business.id}/events` : "/vendor/businesses";
 
   const run = async (name: string, action: () => Promise<VendorEvent>) => {
     setBusy(name);
@@ -75,7 +76,7 @@ function Dashboard({ event, setEvent, reload, fresh }: { event: VendorEvent; set
     setBusy("delete");
     try {
       await deleteEvent(event.id);
-      router.replace(`/vendor/businesses/${event.business.id}/events`);
+      router.replace(list);
     } catch (err) {
       setBusy(null);
       setDeleting(false);
@@ -85,7 +86,7 @@ function Dashboard({ event, setEvent, reload, fresh }: { event: VendorEvent; set
 
   return (
     <div className={vendor.page}>
-      <Back href={`/vendor/businesses/${event.business.id}/events`}>Events</Back>
+      <Back href={list}>Events</Back>
 
       {fresh && draft && (
         <p className={vendor.note}>
@@ -181,7 +182,7 @@ function Dashboard({ event, setEvent, reload, fresh }: { event: VendorEvent; set
       <ul className={vendor.rows}>
         {!draft && <Row href={`/vendor/events/${event.id}/bookings`} icon="users" title="Bookings" subtitle="Who booked, their answers, and who came in" />}
         {open && <Row href={`/vendor/events/${event.id}/edit`} icon="edit" title="Edit details" subtitle="Name, time, venue, ticket types and questions" />}
-        {event.status === "live" && !event.online && (
+        {event.status === "live" && !event.online && event.business && (
           <Row href={`/vendor/businesses/${event.business.id}/team`} icon="shield" title="Gate keepers" subtitle="Invite people who only scan tickets" />
         )}
       </ul>

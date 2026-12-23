@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { Icon } from "@/components/ui";
 import type { EventCard as Card } from "@/lib/api/events";
 import { coverGradient, initialOf } from "@/lib/api/shops";
-import { dayText, KIND_LABEL, placeLine, priceLine, timeText } from "@/lib/events";
+import { dayText, hostName, KIND_LABEL, placeLine, priceLine, timeText } from "@/lib/events";
 import shop from "@/components/shop/shop.module.css";
 import styles from "./events.module.css";
 
@@ -58,10 +58,10 @@ function DateTag({ iso }: { iso: string }) {
 }
 
 /** An event on Discover: the poster with its date, then the title, when, where and price. Same as the app. */
-export function EventCard({ event, eager, index }: { event: Card; eager?: boolean; index: number }) {
+export function EventCard({ event, eager, index, href }: { event: Card; eager?: boolean; index: number; href?: string }) {
   const price = priceLine(event);
   return (
-    <Link href={`/events/${event.id}`} className={shop.card} style={{ animationDelay: `${Math.min(index, 8) * 30}ms` }}>
+    <Link href={href ?? `/events/${event.id}`} className={shop.card} style={{ animationDelay: `${Math.min(index, 8) * 30}ms` }}>
       <Poster photo={event.photo} title={event.title} eager={eager} dimmed={event.soldOut}>
         <span className={styles.overlay}>
           <DateTag iso={event.startsAt} />
@@ -70,7 +70,7 @@ export function EventCard({ event, eager, index }: { event: Card; eager?: boolea
       </Poster>
       <div className={shop.cardBody}>
         <span className={styles.cardTitle}>{event.title}</span>
-        <span className={shop.meta}>{`${dayText(event.startsAt)} · ${timeText(event.startsAt)} · ${event.business.name}`}</span>
+        <span className={shop.meta}>{`${dayText(event.startsAt)} · ${timeText(event.startsAt)} · ${hostName(event)}`}</span>
         <span className={styles.cardFacts}>
           <span>
             <Icon name={event.online ? "play" : "map-pin"} size={14} />
