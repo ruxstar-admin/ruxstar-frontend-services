@@ -1,13 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { cache } from "react";
-import { fetchPublicCommunity } from "@/lib/api/communities";
+import { loadCommunity as load } from "./load";
 import { CommunityScreen } from "./screen";
 
 type Props = { params: Promise<{ id: string }> };
-
-/** Shared by the page and its metadata, so a visit makes one API call. */
-const load = cache(fetchPublicCommunity);
 
 const excerpt = (text: string, max: number) => (text.length > max ? `${text.slice(0, max - 1).trimEnd()}…` : text);
 
@@ -15,7 +11,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const community = await load((await params).id);
   if (!community) return { title: "Community not found · Ruxstar", robots: { index: false } };
   const title = `${community.name} · Ruxstar`;
-  const description = community.about ? excerpt(community.about, 160) : `${community.name}, a public community on Ruxstar.`;
+  const description = community.about
+    ? excerpt(community.about, 160)
+    : community.college
+      ? `${community.name}, a ${community.college.city} college community on Ruxstar.`
+      : `${community.name}, a public community on Ruxstar.`;
   return {
     title,
     description,

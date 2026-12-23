@@ -166,7 +166,7 @@ export function MyProofScreen({ id }: { id: string }) {
           ) : (
             r.status === "verified" && (
               <div>
-                <ButtonLink href={manageHref(id)} variant="secondary">
+                <ButtonLink href={manageHref(i)} variant="secondary">
                   Manage
                 </ButtonLink>
               </div>

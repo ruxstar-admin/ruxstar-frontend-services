@@ -166,7 +166,7 @@ function Statements({ institution }: { institution: Institution }) {
     <ul className={vendor.rows}>
       {data.map((s) => (
         <li key={s.month}>
-          <Link href={statementHref(institution.id, s.month)} className={vendor.row}>
+          <Link href={statementHref(institution, s.month)} className={vendor.row}>
             <span className={vendor.rowText}>
               <span className={vendor.rowTitle}>{monthText(s.month)}</span>
               <span className={vendor.muted}>{plural(s.totals.count, "purchase")}</span>
@@ -245,7 +245,7 @@ function EarningsBody({ institution }: { institution: Institution }) {
           </div>
         </dl>
         <p className={vendor.faint}>
-          {`The institution gets ${data.sharePercent}% of Ruxstar's commission on what linked students buy, for ${windowText(data.windowDays)} from when each one is linked. A month's total is ready to pay out once the month closes. Refunds take back their share.`}
+          {`The institution gets ${data.sharePercent}% of Ruxstar's commission on what linked students buy, for ${windowText(data.windowDays)} from when each one is linked. A month's shares are ready to pay out once the month closes. Refunds take back their share. Ticket money from its and its clubs' paid events is ready as each event ends.`}
         </p>
       </section>
       <Bank institution={institution} bank={data.bank} onSaved={setData} />

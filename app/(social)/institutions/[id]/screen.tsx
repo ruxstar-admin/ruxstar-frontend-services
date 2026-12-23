@@ -94,7 +94,7 @@ function Clubs({ institution }: { institution: Institution }) {
       <div className={social.sectionRow}>
         <h2 className={social.subtitle}>Clubs</h2>
         {rep && institution.status === "verified" && (
-          <ButtonLink href={manageHref(institution.id, "clubs")} variant="ghost" icon={<Icon name="plus" size={18} />}>
+          <ButtonLink href={manageHref(institution, "clubs")} variant="ghost" icon={<Icon name="plus" size={18} />}>
             Start a club
           </ButtonLink>
         )}
@@ -139,7 +139,7 @@ function Standing({ institution: i }: { institution: Institution }) {
       <div className={styles.panel}>
         <p>{`Ruxstar didn't verify it${i.reason ? `: ${i.reason}` : "."}`}</p>
         <div>
-          <ButtonLink href={manageHref(i.id, "edit")} variant="secondary" icon={<Icon name="edit" size={18} />}>
+          <ButtonLink href={manageHref(i, "edit")} variant="secondary" icon={<Icon name="edit" size={18} />}>
             Change and send again
           </ButtonLink>
         </div>
@@ -160,7 +160,7 @@ function Standing({ institution: i }: { institution: Institution }) {
               : "Ruxstar took away your access as its representative."}
         </p>
         <div>
-          <ButtonLink href={manageHref(i.id, "proof")} variant="secondary">
+          <ButtonLink href={manageHref(i, "proof")} variant="secondary">
             {rep === "pending" ? "Change your proof" : rep === "rejected" ? "See why and send again" : "See why"}
           </ButtonLink>
         </div>
@@ -286,7 +286,7 @@ export function InstitutionScreen({ id, initial }: { id: string; initial: Instit
             </Button>
           )}
           {rep === "verified" && (
-            <ButtonLink href={manageHref(i.id)} variant="secondary" icon={<Icon name="grid" size={18} />}>
+            <ButtonLink href={manageHref(i)} variant="secondary" icon={<Icon name="grid" size={18} />}>
               Manage
             </ButtonLink>
           )}

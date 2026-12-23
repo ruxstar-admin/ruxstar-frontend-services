@@ -7,12 +7,17 @@ import styles from "./institutions.module.css";
 const dayText = (iso: string) => new Date(iso).toLocaleDateString("en-IN", { day: "numeric", month: "short", timeZone: "Asia/Kolkata" });
 
 function EntryRow({ entry: e }: { entry: StatementEntry }) {
+  const tickets = e.kind === "tickets" && e.event;
   return (
     <li className={vendor.row}>
       <span className={vendor.rowText}>
-        <span className={vendor.rowTitle}>{`${moduleLabel(e.module)}${e.kind === "clawback" ? " refund" : ""}`}</span>
+        <span className={vendor.rowTitle}>
+          {tickets ? `Tickets: ${tickets.title}` : `${moduleLabel(e.module)}${e.kind === "clawback" ? " refund" : ""}`}
+        </span>
         <span className={vendor.muted}>
-          {[e.student?.name, `bought ${dayText(e.purchasedAt)}`, `${e.percent}% of ${money(e.commission)} commission`].filter(Boolean).join(" · ")}
+          {tickets
+            ? [tickets.community.name, `Booking #${tickets.orderNo}`, e.student?.name, `booked ${dayText(e.purchasedAt)}`].filter(Boolean).join(" · ")
+            : [e.student?.name, `bought ${dayText(e.purchasedAt)}`, `${e.percent}% of ${money(e.commission)} commission`].filter(Boolean).join(" · ")}
         </span>
       </span>
       <span className={styles.amount} data-minus={e.amount < 0 ? true : undefined}>
@@ -22,7 +27,7 @@ function EntryRow({ entry: e }: { entry: StatementEntry }) {
   );
 }
 
-/** A month's totals and every share and clawback in it. Student names show for the Ruxstar team only. */
+/** A month's totals and every share, clawback and ticket sale in it. Buyer and student names show for the Ruxstar team only. */
 export function StatementView({ statement }: { statement: Statement }) {
   const { totals } = statement;
   return (
@@ -37,6 +42,12 @@ export function StatementView({ statement }: { statement: Statement }) {
             <dt>Taken back for refunds</dt>
             <dd>{money(Math.abs(totals.clawbacks))}</dd>
           </div>
+          {totals.tickets !== 0 && (
+            <div>
+              <dt>Event tickets</dt>
+              <dd>{money(totals.tickets)}</dd>
+            </div>
+          )}
           <div>
             <dt>Total</dt>
             <dd data-big>{signedMoney(totals.net)}</dd>
@@ -44,8 +55,9 @@ export function StatementView({ statement }: { statement: Statement }) {
         </dl>
         <p className={vendor.faint}>
           {statement.status === "closed"
-            ? `Closed${statement.closedAt ? ` on ${dayText(statement.closedAt)}` : ""}. Its total moved to the balance ready to pay out.`
-            : "Still open. Its total moves to the balance ready to pay out after the month ends."}
+            ? `Closed${statement.closedAt ? ` on ${dayText(statement.closedAt)}` : ""}. Its shares moved to the balance ready to pay out.`
+            : "Still open. Its shares move to the balance ready to pay out after the month ends."}
+          {totals.tickets !== 0 && " Ticket money is ready to pay out as each event ends."}
         </p>
       </section>
       <h2 className={vendor.section}>{plural(totals.count, "entry", "entries")}</h2>

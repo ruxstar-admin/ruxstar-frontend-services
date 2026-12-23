@@ -94,7 +94,7 @@ export function MyInstitutionsScreen() {
                   <InstitutionRow
                     key={r.institution.id}
                     institution={r.institution}
-                    href={r.status === "verified" && r.institution.status === "verified" ? manageHref(r.institution.id) : undefined}
+                    href={r.status === "verified" && r.institution.status === "verified" ? manageHref(r.institution) : undefined}
                     tag={<Tag tone={REP_LABEL[r.status].tone}>{r.status === "verified" ? "Representative" : REP_LABEL[r.status].label}</Tag>}
                   />
                 ))}

@@ -5,7 +5,7 @@ import { StatementView } from "@/components/institutions/StatementView";
 import { Failed, Loading } from "@/components/vendor/parts";
 import { useLoad } from "@/components/vendor/use-load";
 import { institutionStatement } from "@/lib/api/institutions";
-import { manageHref, monthText } from "@/lib/institutions";
+import { monthText } from "@/lib/institutions";
 import vendor from "@/components/vendor/vendor.module.css";
 
 function Body({ id, month }: { id: string; month: string }) {
@@ -18,7 +18,7 @@ function Body({ id, month }: { id: string; month: string }) {
 /** One month's shares and clawbacks. */
 export function StatementScreen({ id, month }: { id: string; month: string }) {
   return (
-    <Managed id={id} back={{ href: manageHref(id, "earnings"), label: "Earnings" }}>
+    <Managed id={id} back={{ page: "earnings", label: "Earnings" }}>
       {() => (
         <>
           <h1 className={vendor.title}>{monthText(month)}</h1>

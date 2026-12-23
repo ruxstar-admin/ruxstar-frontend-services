@@ -7,7 +7,7 @@ import { ButtonLink, Icon, type IconName } from "@/components/ui";
 import { Back, Failed, Loading } from "@/components/vendor/parts";
 import { useLoad } from "@/components/vendor/use-load";
 import { getInstitution, type Institution } from "@/lib/api/institutions";
-import { institutionHref, manageHref } from "@/lib/institutions";
+import { institutionHref, manageHref, type ManagePage } from "@/lib/institutions";
 import vendor from "@/components/vendor/vendor.module.css";
 
 /**
@@ -23,7 +23,7 @@ export function Managed({
 }: {
   id: string;
   hub?: boolean;
-  back?: { href: string; label: string };
+  back?: { page: ManagePage; label: string };
   children: (institution: Institution, reload: () => void) => ReactNode;
 }) {
   const { data, error, reload } = useLoad(() => getInstitution(id), id);
@@ -46,7 +46,7 @@ export function Managed({
   }
   return (
     <div className={vendor.page}>
-      {back ? <Back href={back.href}>{back.label}</Back> : <Back href={hub ? institutionHref(data) : manageHref(id)}>{hub ? data.name : `Manage ${data.name}`}</Back>}
+      {back ? <Back href={manageHref(data, back.page)}>{back.label}</Back> : <Back href={hub ? institutionHref(data) : manageHref(data)}>{hub ? data.name : `Manage ${data.name}`}</Back>}
       {children(data, reload)}
     </div>
   );

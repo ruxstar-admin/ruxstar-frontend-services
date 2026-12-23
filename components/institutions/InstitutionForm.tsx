@@ -48,7 +48,7 @@ const valuesOf = (i: Institution): Values => ({
 const photoOf = (p: Institution["logo"]): Picked[] => (p ? [{ id: KEPT, url: p.url }] : []);
 
 /** Its verified representatives manage it; anyone else goes back to its page. */
-const homeOf = (i: Institution) => (i.status === "verified" && i.me.representative === "verified" ? manageHref(i.id) : institutionHref(i));
+const homeOf = (i: Institution) => (i.status === "verified" && i.me.representative === "verified" ? manageHref(i) : institutionHref(i));
 
 function check(v: Values): Errors {
   const found: Errors = {};

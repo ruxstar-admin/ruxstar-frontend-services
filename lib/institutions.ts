@@ -68,9 +68,12 @@ type Linked = { id: string; communityId: string | null };
 
 /** Its college community once Ruxstar verified it; before that, the page that shows it waiting. */
 export const institutionHref = (i: Linked) => (i.communityId ? `/communities/${i.communityId}` : `/institutions/${i.id}`);
-export const manageHref = (id: string, page?: "edit" | "proof" | "representatives" | "requests" | "students" | "clubs" | "earnings") =>
-  `/institutions/${id}/manage${page ? `/${page}` : ""}`;
-export const statementHref = (id: string, month: string) => `/institutions/${id}/manage/statements/${month}`;
+export type ManagePage = "edit" | "proof" | "representatives" | "requests" | "students" | "clubs" | "earnings";
+
+/** Under its college community once there is one; editing and your proof also work before, while Ruxstar checks it. */
+const manageRoot = (i: Linked) => (i.communityId ? `/communities/${i.communityId}/manage` : `/institutions/${i.id}/manage`);
+export const manageHref = (i: Linked, page?: ManagePage) => `${manageRoot(i)}${page ? `/${page}` : ""}`;
+export const statementHref = (i: Linked, month: string) => `${manageRoot(i)}/statements/${month}`;
 
 /** "School · Hyderabad". */
 export const cardLine = (i: { type: InstitutionType; city: string }) => `${TYPE_LABEL[i.type]} · ${i.city}`;

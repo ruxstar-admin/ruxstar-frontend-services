@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { MyProofScreen } from "./screen";
+import { MyProofScreen } from "@/app/(social)/communities/[id]/manage/proof/screen";
 
 type Props = { params: Promise<{ id: string }> };
 
