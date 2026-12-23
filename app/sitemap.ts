@@ -12,7 +12,7 @@ const PAGE_SIZE = 50;
 const STATIC_PAGES = ["/", "/discover", "/terms", "/privacy", "/refunds", "/shipping", "/contact", "/delete-account"];
 
 /** Each signed-out list on the API, and where its items open on the website. */
-const LISTINGS = [
+const LISTINGS: { list: string; page: string; filter?: Record<string, string> }[] = [
   { list: "/v1/events/", page: "/events" },
   { list: "/v1/coaching/", page: "/courses" },
   { list: "/v1/turf/", page: "/grounds" },
@@ -26,18 +26,18 @@ const LISTINGS = [
   { list: "/v1/clinic/", page: "/clinics" },
   { list: "/v1/halls/", page: "/halls" },
   { list: "/v1/gym/", page: "/gyms" },
-  { list: "/v1/social/institutions", page: "/institutions" },
+  { list: "/v1/social/communities", page: "/communities", filter: { kind: "college" } },
 ];
 
 const isId = (id: unknown): id is string => typeof id === "string" && /^[a-f0-9]{24}$/.test(id);
 
 /** The ids on a list, up to `PER_KIND`. Whatever loaded before a failure is kept; a failure never fails the sitemap. */
-async function idsOf(list: string): Promise<string[]> {
+async function idsOf(list: string, filter: Record<string, string> = {}): Promise<string[]> {
   const ids: string[] = [];
   let cursor: string | null = null;
   try {
     do {
-      const query = new URLSearchParams({ limit: String(PAGE_SIZE) });
+      const query = new URLSearchParams({ ...filter, limit: String(PAGE_SIZE) });
       if (cursor) query.set("cursor", cursor);
       const res = await fetch(`${API_URL}${list}?${query}`, {
         headers: { "X-Client": "web" },
@@ -55,6 +55,6 @@ async function idsOf(list: string): Promise<string[]> {
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const pages: MetadataRoute.Sitemap = STATIC_PAGES.map((path) => ({ url: `${SITE}${path}` }));
-  const found = await Promise.all(LISTINGS.map(async ({ list, page }) => (await idsOf(list)).map((id) => ({ url: `${SITE}${page}/${id}` }))));
+  const found = await Promise.all(LISTINGS.map(async ({ list, page, filter }) => (await idsOf(list, filter)).map((id) => ({ url: `${SITE}${page}/${id}` }))));
   return [...pages, ...found.flat()];
 }

@@ -17,10 +17,10 @@ export function MyInstitutionsScreen() {
 
   return (
     <div className={social.column}>
-      <Back href="/institutions">Institutions</Back>
+      <Back href="/communities">Communities</Back>
       <div className={social.headRow}>
         <h1 className={social.title}>Your institutions</h1>
-        <ButtonLink href="/institutions/new" variant="secondary" icon={<Icon name="plus" size={18} />}>
+        <ButtonLink href="/communities/new/college" variant="secondary" icon={<Icon name="plus" size={18} />}>
           Register one
         </ButtonLink>
       </div>

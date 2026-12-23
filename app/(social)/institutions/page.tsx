@@ -1,11 +1,6 @@
-import type { Metadata } from "next";
-import { FindInstitutionsScreen } from "./screen";
+import { permanentRedirect } from "next/navigation";
 
-export const metadata: Metadata = {
-  title: "Institutions · Ruxstar",
-  description: "Colleges, schools and coaching institutes on Ruxstar: find yours, join it and get into its clubs.",
-};
-
+/** Colleges are communities now: the Colleges filter in Find communities. */
 export default function InstitutionsPage() {
-  return <FindInstitutionsScreen />;
+  permanentRedirect("/communities?kind=college");
 }

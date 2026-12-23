@@ -1,8 +1,6 @@
-import type { Metadata } from "next";
-import { InstitutionForm } from "@/components/institutions/InstitutionForm";
+import { permanentRedirect } from "next/navigation";
 
-export const metadata: Metadata = { title: "Register an institution · Ruxstar", robots: { index: false } };
-
+/** Registering an institution is one of the two choices under New community. */
 export default function NewInstitutionPage() {
-  return <InstitutionForm />;
+  permanentRedirect("/communities/new/college");
 }

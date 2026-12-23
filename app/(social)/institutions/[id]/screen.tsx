@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { CommunityRow } from "@/components/communities/CommunityRow";
 import { InstitutionMark } from "@/components/institutions/InstitutionRow";
@@ -210,6 +211,13 @@ export function InstitutionScreen({ id, initial }: { id: string; initial: Instit
     };
   }, [id, me, initial]);
 
+  // Once Ruxstar verifies it, it is a college community; on-hold ones only show up after the signed-in read.
+  const router = useRouter();
+  const communityId = institution?.communityId;
+  useEffect(() => {
+    if (communityId) router.replace(`/communities/${communityId}`);
+  }, [communityId, router]);
+
   const leave = async () => {
     if (!institution) return;
     setBusy(true);
@@ -230,8 +238,8 @@ export function InstitutionScreen({ id, initial }: { id: string; initial: Instit
   if (!institution) {
     return (
       <div className={social.column}>
-        <Link href="/institutions" className={social.back}>
-          <Icon name="arrow-left" size={18} /> Institutions
+        <Link href="/communities" className={social.back}>
+          <Icon name="arrow-left" size={18} /> Communities
         </Link>
         {loadError ? (
           <Empty title="That institution isn't here">
@@ -252,8 +260,8 @@ export function InstitutionScreen({ id, initial }: { id: string; initial: Instit
 
   return (
     <div className={social.column}>
-      <Link href="/institutions" className={social.back}>
-        <Icon name="arrow-left" size={18} /> Institutions
+      <Link href="/communities" className={social.back}>
+        <Icon name="arrow-left" size={18} /> Communities
       </Link>
 
       {i.cover && <img src={i.cover.url} alt="" width={i.cover.width} height={i.cover.height} className={styles.cover} />}

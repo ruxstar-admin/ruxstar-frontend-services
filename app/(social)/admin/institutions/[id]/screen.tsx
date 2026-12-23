@@ -308,9 +308,9 @@ export function InstitutionCaseScreen({ id }: { id: string }) {
             <Money i={i} onChanged={reload} />
 
             <div className={styles.actions}>
-              {i.status === "verified" && (
+              {i.communityId && (
                 <ButtonLink href={institutionHref(i)} variant="ghost" icon={<Icon name="share" size={18} />}>
-                  See its page
+                  Open its community
                 </ButtonLink>
               )}
               {canAudit && (
