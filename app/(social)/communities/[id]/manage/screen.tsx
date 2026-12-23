@@ -24,6 +24,7 @@ export function ManageScreen({ id }: { id: string }) {
           <ul className={vendor.tiles}>
             <Tile href={manageHref(i, "requests")} icon="users" title="Join requests" line="Students asking to be linked. Approve them or turn them down." />
             <Tile href={manageHref(i, "students")} icon="school" title="Students" line={`${plural(i.studentCount, "linked student")}.`} />
+            <Tile href={`/communities/${i.communityId}/events`} icon="ticket" title="Events" line="Free or paid events for its students and anyone else. Make one, sell tickets, check people in." />
             <Tile href={manageHref(i, "clubs")} icon="chat" title="Clubs" line={i.clubCount ? `${plural(i.clubCount, "club")}. Start another.` : "Start a club for its students."} />
             <Tile href={manageHref(i, "representatives")} icon="verified" title="Representatives" line="Who manages it with you. Add someone; Ruxstar checks them." />
             <Tile href={manageHref(i, "earnings")} icon="wallet" title="Earnings" line="Its share of what students buy, ticket money from its events, the bank account and statements." />

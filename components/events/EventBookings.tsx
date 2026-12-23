@@ -1,18 +1,19 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Button, Icon, Segmented, Skeleton, Tag } from "@/components/ui";
 import { Empty } from "@/components/social/PostList";
 import { useOnSignedOut } from "@/components/social/session";
 import { useNearEnd, usePages } from "@/components/social/use-pages";
 import { Back } from "@/components/vendor/parts";
 import { formError } from "@/lib/api/account";
-import { eventBookings, type Booking, type BookingStatus } from "@/lib/api/events";
+import type { Booking, BookingStatus } from "@/lib/api/events";
 import { money } from "@/lib/api/shops";
 import { dayText, ORDER_STATUS, timeText } from "@/lib/events";
+import { organiserOf, type EventHost, type Organiser } from "./organiser";
 import social from "@/components/social/social.module.css";
 import vendor from "@/components/vendor/vendor.module.css";
-import styles from "@/components/events/events.module.css";
+import styles from "./events.module.css";
 
 const VIEWS = [
   { value: "confirmed", label: "Booked" },
@@ -57,9 +58,9 @@ function BookingCard({ booking }: { booking: Booking }) {
   );
 }
 
-function List({ eventId, view }: { eventId: string; view: BookingStatus }) {
+function List({ eventId, view, organiser }: { eventId: string; view: BookingStatus; organiser: Organiser }) {
   const onSignedOut = useOnSignedOut();
-  const { items, loading, loadingMore, hasMore, error, more, reload } = usePages((cursor) => eventBookings(eventId, view, cursor));
+  const { items, loading, loadingMore, hasMore, error, more, reload } = usePages((cursor) => organiser.bookings(eventId, view, cursor));
   const sentinel = useNearEnd(more, hasMore && !error);
 
   useEffect(() => {
@@ -103,15 +104,20 @@ function List({ eventId, view }: { eventId: string; view: BookingStatus }) {
   );
 }
 
-/** Who booked an event, newest first: open one for each person's ticket, answers and check-in. Same as the app. */
-export function EventBookingsScreen({ id }: { id: string }) {
+/**
+ * Who booked an event, a business's or a community's (`host`), newest first: open one for each person's ticket, answers
+ * and check-in. Same as the app.
+ */
+export function EventBookingsScreen({ id, host }: { id: string; host?: EventHost }) {
   const [view, setView] = useState<BookingStatus>("confirmed");
+  const communityId = host?.kind === "community" ? host.communityId : null;
+  const organiser = useMemo(() => organiserOf(communityId ? { kind: "community", communityId } : { kind: "business" }), [communityId]);
   return (
     <div className={vendor.page}>
-      <Back href={`/vendor/events/${id}`}>Event</Back>
-      <h1 className={vendor.title}>Bookings</h1>
+      <Back href={organiser.eventHref(id)}>Event</Back>
+      <h1 className={vendor.title}>{communityId ? "Attendees" : "Bookings"}</h1>
       <Segmented label="Which bookings" options={VIEWS} value={view} onChange={setView} />
-      <List key={view} eventId={id} view={view} />
+      <List key={view} eventId={id} view={view} organiser={organiser} />
     </div>
   );
 }

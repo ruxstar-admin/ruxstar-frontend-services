@@ -19,6 +19,7 @@ export type CommunityTab = "posts" | "events" | "clubs" | "members" | "about";
 
 const TABS: { tab: CommunityTab; label: string; path: string; colleges?: boolean }[] = [
   { tab: "posts", label: "Posts", path: "" },
+  { tab: "events", label: "Events", path: "/events" },
   { tab: "clubs", label: "Clubs", path: "/clubs", colleges: true },
   { tab: "members", label: "Members", path: "/members" },
   { tab: "about", label: "About", path: "/about" },

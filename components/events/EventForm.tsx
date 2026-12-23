@@ -1,13 +1,15 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useId, useRef, useState } from "react";
+import { useId, useMemo, useRef, useState } from "react";
 import { Button, Icon, Input, Switch } from "@/components/ui";
 import { Back, Failed, Loading, TextArea } from "@/components/vendor/parts";
 import { useLoad } from "@/components/vendor/use-load";
 import { formError } from "@/lib/api/account";
 import { keepIdempotencyKey, newIdempotencyKey } from "@/lib/api/client";
-import { createEvent, eventRules, getVendorEvent, updateEvent, type EventKind, type EventRules, type VendorEvent } from "@/lib/api/events";
+import type { EventVisibility } from "@/lib/api/community-events";
+import { eventRules, type EventKind, type EventRules, type VendorEvent } from "@/lib/api/events";
+import { organiserOf, type EventHost, type Organiser } from "./organiser";
 import { money } from "@/lib/api/shops";
 import {
   DRAFT_STEPS,
@@ -71,10 +73,12 @@ function StepBar({ at }: { at: number }) {
   );
 }
 
-function Form({ rules, event, businessId }: { rules: EventRules; event?: VendorEvent; businessId?: string }) {
+function Form({ rules, event, organiser }: { rules: EventRules; event?: VendorEvent; organiser: Organiser }) {
   const router = useRouter();
   const editing = !!event;
+  const community = organiser.host.kind === "community";
   const [draft, setDraft] = useState<EventDraft>(() => (event ? draftOf(event) : emptyDraft()));
+  const [visibility, setVisibility] = useState<EventVisibility>(event?.visibility ?? "public");
   const [step, setStep] = useState(0);
   const [shown, setShown] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -89,7 +93,7 @@ function Form({ rules, event, businessId }: { rules: EventRules; event?: VendorE
   const err = (field: string) => (shown ? errors[field] : undefined);
   const sold = draft.tiers.some((t) => t.taken > 0);
   const last = step === DRAFT_STEPS.length - 1;
-  const back = event ? `/vendor/events/${event.id}` : `/vendor/businesses/${businessId}/events`;
+  const back = event ? organiser.eventHref(event.id) : organiser.listHref();
 
   const set = <K extends keyof EventDraft>(key: K, value: EventDraft[K]) => setDraft((d) => ({ ...d, [key]: value }));
   const setTier = (i: number, patch: Partial<TierDraft>) => setDraft((d) => ({ ...d, tiers: d.tiers.map((t, j) => (j === i ? { ...t, ...patch } : t)) }));
@@ -102,13 +106,14 @@ function Form({ rules, event, businessId }: { rules: EventRules; event?: VendorE
     setBusy(true);
     setFailure(null);
     try {
-      const body = toEventInput(draft);
+      // Business events are always public; only a community's can be for its members.
+      const body = { ...toEventInput(draft), ...(community ? { visibility } : {}) };
       if (event) {
-        await updateEvent(event.id, body);
-        router.push(`/vendor/events/${event.id}`);
+        await organiser.update(event.id, body);
+        router.push(organiser.eventHref(event.id));
       } else {
-        const created = await createEvent(businessId!, body, attempt.current);
-        router.replace(`/vendor/events/${created.id}?fresh=1`);
+        const created = await organiser.create(body, attempt.current);
+        router.replace(`${organiser.eventHref(created.id)}?fresh=1`);
       }
     } catch (e) {
       setFailure(formError(e).message);
@@ -171,6 +176,24 @@ function Form({ rules, event, businessId }: { rules: EventRules; event?: VendorE
               max={2000}
               placeholder="Who’s performing, what to bring, age limits, parking…"
             />
+            {community && (
+              <div className={vendor.field}>
+                <span className={vendor.label} id="visibility-label">
+                  Who can see it?
+                </span>
+                <div className={vendor.chips} role="group" aria-labelledby="visibility-label">
+                  <button type="button" className={vendor.chip} aria-pressed={visibility === "public"} onClick={() => setVisibility("public")}>
+                    Everyone
+                  </button>
+                  <button type="button" className={vendor.chip} aria-pressed={visibility === "members"} onClick={() => setVisibility("members")}>
+                    Members only
+                  </button>
+                </div>
+                <p className={vendor.faint}>
+                  {visibility === "public" ? "Anyone can find it and get tickets." : "Only the community’s members see it and get tickets."}
+                </p>
+              </div>
+            )}
           </>
         )}
 
@@ -230,6 +253,7 @@ function Form({ rules, event, businessId }: { rules: EventRules; event?: VendorE
 
         {stepKey === "tickets" && (
           <>
+            {community && <p className={vendor.faint}>Free tickets work in any community. Paid ones only in a verified college or its clubs, once the college has a bank account.</p>}
             {draft.kind === "sports" && (
               <div className={vendor.switches}>
                 <Switch
@@ -388,12 +412,17 @@ function Form({ rules, event, businessId }: { rules: EventRules; event?: VendorE
   );
 }
 
-/** Making an event for `businessId` or changing `eventId`, a step at a time. A new event is saved as a draft. Same as the app. */
-export function EventForm({ businessId, eventId }: { businessId?: string; eventId?: string }) {
+/**
+ * Making an event for `businessId` or a community (`host`), or changing `eventId`, a step at a time. A new event is saved
+ * as a draft. Same as the app.
+ */
+export function EventForm({ businessId, host, eventId }: { businessId?: string; host?: EventHost; eventId?: string }) {
+  const communityId = host?.kind === "community" ? host.communityId : null;
+  const organiser = useMemo(() => organiserOf(communityId ? { kind: "community", communityId } : { kind: "business", businessId }), [communityId, businessId]);
   const rules = useLoad(() => eventRules(), "rules");
-  const event = useLoad(() => (eventId ? getVendorEvent(eventId) : Promise.resolve(null)), eventId ?? "new");
+  const event = useLoad(() => (eventId ? organiser.get(eventId) : Promise.resolve(null)), eventId ?? "new");
   const failed = rules.error ?? event.error;
-  if (rules.data && (!eventId || event.data)) return <Form rules={rules.data} event={event.data ?? undefined} businessId={businessId} />;
+  if (rules.data && (!eventId || event.data)) return <Form rules={rules.data} event={event.data ?? undefined} organiser={organiser} />;
   if (failed)
     return (
       <Failed

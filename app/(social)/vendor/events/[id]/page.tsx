@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ManageEventScreen } from "./screen";
+import { ManageEventScreen } from "@/components/events/EventDashboard";
 
 type Props = { params: Promise<{ id: string }>; searchParams: Promise<{ fresh?: string }> };
 

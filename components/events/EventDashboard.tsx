@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Button, ButtonLink, Icon, Tag, type IconName } from "@/components/ui";
 import { Empty } from "@/components/social/PostList";
 import { Poster } from "@/components/events/EventCard";
@@ -11,11 +11,12 @@ import { Back, Failed, Loading, TextArea } from "@/components/vendor/parts";
 import { useLoad } from "@/components/vendor/use-load";
 import { formError } from "@/lib/api/account";
 import { ApiError, newIdempotencyKey } from "@/lib/api/client";
-import { cancelEvent, deleteEvent, getVendorEvent, publishEvent, setPoster, type VendorEvent } from "@/lib/api/events";
+import type { VendorEvent } from "@/lib/api/events";
 import { EVENT_STATUS, KIND_LABEL, whenLine } from "@/lib/events";
 import { shrinkPhoto } from "@/lib/photo";
 import vendor from "@/components/vendor/vendor.module.css";
-import styles from "@/components/events/events.module.css";
+import styles from "./events.module.css";
+import { organiserOf, type EventHost, type Organiser } from "./organiser";
 
 /** Posters are 16:9 on the event card; the API keeps them within 1440 px. */
 const POSTER_SIDE = 1440;
@@ -36,7 +37,19 @@ function Row({ href, icon, title, subtitle }: { href: string; icon: IconName; ti
   );
 }
 
-function Dashboard({ event, setEvent, reload, fresh }: { event: VendorEvent; setEvent: (e: VendorEvent) => void; reload: () => void; fresh: boolean }) {
+function Dashboard({
+  event,
+  setEvent,
+  reload,
+  fresh,
+  organiser,
+}: {
+  event: VendorEvent;
+  setEvent: (e: VendorEvent) => void;
+  reload: () => void;
+  fresh: boolean;
+  organiser: Organiser;
+}) {
   const router = useRouter();
   const [busy, setBusy] = useState<string | null>(null);
   const [failure, setFailure] = useState<string | null>(null);
@@ -49,7 +62,8 @@ function Dashboard({ event, setEvent, reload, fresh }: { event: VendorEvent; set
   const status = EVENT_STATUS[event.status];
   const draft = event.status === "draft";
   const open = event.status === "draft" || event.status === "live";
-  const list = event.business ? `/vendor/businesses/${event.business.id}/events` : "/vendor/businesses";
+  const community = organiser.host.kind === "community";
+  const list = organiser.listHref(event);
 
   const run = async (name: string, action: () => Promise<VendorEvent>) => {
     setBusy(name);
@@ -66,16 +80,16 @@ function Dashboard({ event, setEvent, reload, fresh }: { event: VendorEvent; set
     }
   };
 
-  const poster = (picked: File) => void run("photo", async () => setPoster(event.id, await shrinkPhoto(picked, POSTER_SIDE, POSTER_ASPECT)));
+  const poster = (picked: File) => void run("photo", async () => organiser.poster(event.id, await shrinkPhoto(picked, POSTER_SIDE, POSTER_ASPECT)));
 
   const cancel = async () => {
-    if (await run("cancel", () => cancelEvent(event.id, reason.trim(), cancelKey.current))) setCancelling(false);
+    if (await run("cancel", () => organiser.cancel(event.id, reason.trim(), cancelKey.current))) setCancelling(false);
   };
 
   const remove = async () => {
     setBusy("delete");
     try {
-      await deleteEvent(event.id);
+      await organiser.remove(event.id);
       router.replace(list);
     } catch (err) {
       setBusy(null);
@@ -161,27 +175,28 @@ function Dashboard({ event, setEvent, reload, fresh }: { event: VendorEvent; set
             size="lg"
             loading={busy === "publish"}
             disabled={event.missing.length > 0}
-            onClick={() => void run("publish", () => publishEvent(event.id, publishKey.current))}
+            onClick={() => void run("publish", () => organiser.publish(event.id, publishKey.current))}
           >
-            Publish and start selling
+            {community ? "Publish" : "Publish and start selling"}
           </Button>
         </div>
       ) : (
         event.status === "live" &&
         !event.online && (
           <div className={vendor.actions}>
-            <ButtonLink href={`/gate/${event.id}`} size="lg" icon={<Icon name="ticket" size={18} />}>
+            <ButtonLink href={organiser.checkInHref(event.id)} size="lg" icon={<Icon name="ticket" size={18} />}>
               Scan tickets
             </ButtonLink>
           </div>
         )
       )}
 
-      <EventSales event={event} shareLabel="Your share" />
+      <EventSales event={event} shareLabel={community ? "Its share" : "Your share"} />
 
       <ul className={vendor.rows}>
-        {!draft && <Row href={`/vendor/events/${event.id}/bookings`} icon="users" title="Bookings" subtitle="Who booked, their answers, and who came in" />}
-        {open && <Row href={`/vendor/events/${event.id}/edit`} icon="edit" title="Edit details" subtitle="Name, time, venue, ticket types and questions" />}
+        {!draft && <Row href={organiser.bookingsHref(event.id)} icon="users" title={community ? "Attendees" : "Bookings"} subtitle="Who booked, their answers, and who came in" />}
+        {open && <Row href={organiser.editHref(event.id)} icon="edit" title="Edit details" subtitle="Name, time, venue, ticket types and questions" />}
+        {!draft && community && <Row href={`/events/${event.id}`} icon="share" title="Its event page" subtitle="What people see when they book" />}
         {event.status === "live" && !event.online && event.business && (
           <Row href={`/vendor/businesses/${event.business.id}/team`} icon="shield" title="Gate keepers" subtitle="Invite people who only scan tickets" />
         )}
@@ -236,9 +251,14 @@ function Dashboard({ event, setEvent, reload, fresh }: { event: VendorEvent; set
   );
 }
 
-/** An organiser's event: poster, publishing, sales by ticket type, check-ins, and cancelling. Same as the app. */
-export function ManageEventScreen({ id, fresh }: { id: string; fresh: boolean }) {
-  const { data, error, reload, setData } = useLoad(() => getVendorEvent(id), id);
+/**
+ * An organiser's event, a business's or a community's (`host`): poster, publishing, sales by ticket type, check-ins, and
+ * cancelling. Same as the app.
+ */
+export function ManageEventScreen({ id, fresh, host }: { id: string; fresh: boolean; host?: EventHost }) {
+  const communityId = host?.kind === "community" ? host.communityId : null;
+  const organiser = useMemo(() => organiserOf(communityId ? { kind: "community", communityId } : { kind: "business" }), [communityId]);
+  const { data, error, reload, setData } = useLoad(() => organiser.get(id), id);
 
   useEffect(() => {
     const onShow = () => document.visibilityState === "visible" && reload();
@@ -246,13 +266,13 @@ export function ManageEventScreen({ id, fresh }: { id: string; fresh: boolean })
     return () => document.removeEventListener("visibilitychange", onShow);
   }, [reload]);
 
-  if (data) return <Dashboard event={data} setEvent={setData} reload={reload} fresh={fresh} />;
+  if (data) return <Dashboard event={data} setEvent={setData} reload={reload} fresh={fresh} organiser={organiser} />;
   if (error) {
     if (error instanceof ApiError && error.status === 404) {
       return (
         <Empty title="Event not found">
-          <ButtonLink href="/vendor/businesses" variant="secondary">
-            Businesses
+          <ButtonLink href={organiser.listHref()} variant="secondary">
+            {communityId ? "Its events" : "Businesses"}
           </ButtonLink>
         </Empty>
       );

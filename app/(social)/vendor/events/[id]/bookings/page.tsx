@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { EventBookingsScreen } from "./screen";
+import { EventBookingsScreen } from "@/components/events/EventBookings";
 
 type Props = { params: Promise<{ id: string }> };
 

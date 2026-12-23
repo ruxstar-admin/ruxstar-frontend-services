@@ -118,11 +118,11 @@ export const getVendorEvent = async (id: string) => (await signedIn(() => unwrap
 export const updateEvent = async (id: string, body: EventPatch) =>
   (await signedIn(() => unwrap(api.PATCH("/v1/vendor/events/{id}", { ...byId(id), body })))).data;
 
-/** The spec has no body for this route (it is the raw image), so it skips the typed client. */
-async function postPoster(id: string, photo: Blob): Promise<VendorEvent> {
+/** The spec has no body for poster routes (they take the raw image), so they skip the typed client. */
+export async function postPoster(path: string, photo: Blob): Promise<VendorEvent> {
   let response: Response;
   try {
-    response = await fetch(`${API_URL}/v1/vendor/events/${encodeURIComponent(id)}/photo`, {
+    response = await fetch(`${API_URL}${path}`, {
       method: "POST",
       credentials: "include",
       headers: { "X-Client": "web", "Content-Type": photo.type },
@@ -137,7 +137,7 @@ async function postPoster(id: string, photo: Blob): Promise<VendorEvent> {
   throw new ApiError(response.status, "INTERNAL", "Something went wrong on our side.");
 }
 
-export const setPoster = (id: string, photo: Blob) => signedIn(() => postPoster(id, photo));
+export const setPoster = (id: string, photo: Blob) => signedIn(() => postPoster(`/v1/vendor/events/${encodeURIComponent(id)}/photo`, photo));
 
 export const publishEvent = async (id: string, key: string) =>
   (await signedIn(() => unwrap(api.POST("/v1/vendor/events/{id}/publish", { ...byId(id), ...keyed(key) })))).data;
