@@ -9,7 +9,7 @@ import { PersonSearch } from "@/components/team/PersonSearch";
 import { Button, Tag, useToast } from "@/components/ui";
 import { Failed, Loading } from "@/components/vendor/parts";
 import { useLoad } from "@/components/vendor/use-load";
-import { formError, type PublicProfile } from "@/lib/api/account";
+import { formError, type ProfileCard } from "@/lib/api/account";
 import { keepIdempotencyKey, newIdempotencyKey } from "@/lib/api/client";
 import { addRep, institutionReps, type Institution, type Rep } from "@/lib/api/institutions";
 import { REP_LABEL } from "@/lib/institutions";
@@ -27,7 +27,7 @@ const WORDS = {
 function AddRep({ institution, reps, onAdded, onCancel }: { institution: Institution; reps: Rep[]; onAdded: (rep: Rep) => void; onCancel: () => void }) {
   const me = useMe();
   const onSignedOut = useOnSignedOut();
-  const [person, setPerson] = useState<PublicProfile | null>(null);
+  const [person, setPerson] = useState<ProfileCard | null>(null);
   const [proof, setProof] = useState<Proof>(NO_PROOF);
   const [errors, setErrors] = useState<ProofErrors>({});
   const [personError, setPersonError] = useState<string | undefined>();

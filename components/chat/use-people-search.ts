@@ -2,14 +2,14 @@
 
 import { useEffect, useState } from "react";
 import { useOnSignedOut } from "@/components/social/session";
-import type { PublicProfile } from "@/lib/api/account";
+import type { ProfileCard } from "@/lib/api/account";
 import { findPeople } from "@/lib/api/social";
 
 const DEBOUNCE_MS = 250;
 
 interface Outcome {
   term: string;
-  people: PublicProfile[];
+  people: ProfileCard[];
   failed: boolean;
 }
 

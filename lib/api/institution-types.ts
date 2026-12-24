@@ -13,6 +13,8 @@ export type InstitutionType = "school" | "college" | "university" | "coaching" |
 export type InstitutionStatus = "pending" | "verified" | "rejected" | "suspended";
 export type RepStatus = "pending" | "verified" | "rejected" | "revoked";
 export type StudentStatus = "requested" | "rejected" | "active" | "ended";
+/** What a Ruxstar share rule matches on a purchase: the selling business's module, the business itself, or where it is. */
+export type ShareRuleScope = "module" | "business" | "state" | "city" | "pincode";
 
 export interface InstitutionPhoto {
   url: string;
@@ -211,6 +213,8 @@ export interface StatementEntry {
   commission: number;
   /** 0 on tickets. */
   percent: number;
+  /** The version of the Ruxstar share rule that set `percent`. Null when the institution's own share did, and on tickets. */
+  rule: { id: string; version: number; scope: ShareRuleScope; value: string } | null;
   purchasedAt: string;
   at: string;
   /** The Ruxstar team only. On tickets, the buyer. */

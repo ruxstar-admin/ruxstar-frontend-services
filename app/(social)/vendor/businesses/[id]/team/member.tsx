@@ -12,7 +12,7 @@ import { PersonSearch } from "@/components/team/PersonSearch";
 import { Button, ButtonLink, Icon, Tag } from "@/components/ui";
 import { Back, Failed, Loading } from "@/components/vendor/parts";
 import { useLoad } from "@/components/vendor/use-load";
-import { formError, type PublicProfile } from "@/lib/api/account";
+import { formError, type ProfileCard } from "@/lib/api/account";
 import { keepIdempotencyKey, newIdempotencyKey } from "@/lib/api/client";
 import {
   MEMBER_STATUS,
@@ -34,7 +34,7 @@ const dayText = (iso: string) => new Date(iso).toLocaleDateString("en-IN", { day
 function Invite({ businessId, data }: { businessId: string; data: Team }) {
   const router = useRouter();
   const onSignedOut = useOnSignedOut();
-  const [person, setPerson] = useState<PublicProfile | null>(null);
+  const [person, setPerson] = useState<ProfileCard | null>(null);
   const [permissions, setPermissions] = useState<TeamPermission[]>([]);
   const [pay, setPay] = useState<PayDraft>(() => payDraft(null));
   const [busy, setBusy] = useState(false);

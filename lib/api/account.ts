@@ -6,6 +6,8 @@ export type User = Awaited<ReturnType<typeof getMe>>;
 export type Gender = NonNullable<User["gender"]>;
 export type DeviceSession = Awaited<ReturnType<typeof listSessions>>[number];
 export type PublicProfile = paths["/v1/account/profiles/{ref}"]["get"]["responses"][200]["content"]["application/json"]["data"];
+/** Someone as people search lists them: their public profile without the ambassador position and certificates. */
+export type ProfileCard = paths["/v1/account/profiles"]["get"]["responses"][200]["content"]["application/json"]["data"][number];
 type SignupBody = paths["/v1/account/signup"]["post"]["requestBody"]["content"]["application/json"];
 type MePatch = paths["/v1/account/me"]["patch"]["requestBody"]["content"]["application/json"];
 type PhotoResult = paths["/v1/account/me/photo"]["put"]["responses"][200]["content"]["application/json"];

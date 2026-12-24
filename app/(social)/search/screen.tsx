@@ -6,7 +6,7 @@ import { Avatar } from "@/components/profile/Avatar";
 import { ButtonLink, Icon, Tag } from "@/components/ui";
 import { Empty } from "@/components/social/PostList";
 import { useMe } from "@/components/social/session";
-import { isSignedOut, type PublicProfile } from "@/lib/api/account";
+import { isSignedOut, type ProfileCard } from "@/lib/api/account";
 import { findPeople } from "@/lib/api/social";
 import { SkeletonRows } from "../notifications/screen";
 import styles from "@/components/social/social.module.css";
@@ -17,7 +17,7 @@ const RECENT_MAX = 10;
 
 interface Outcome {
   term: string;
-  people: PublicProfile[];
+  people: ProfileCard[];
   failed: boolean;
   signedOut?: boolean;
 }

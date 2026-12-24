@@ -1,10 +1,11 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { Empty } from "@/components/social/PostList";
 import { useMe, useOnSignedOut, useSignInFirst } from "@/components/social/session";
-import { Button, Input, Skeleton, useToast } from "@/components/ui";
+import { Button, Icon, Input, Skeleton, useToast } from "@/components/ui";
 import { Back, TextArea } from "@/components/vendor/parts";
 import { formError } from "@/lib/api/account";
 import { ApiError, keepIdempotencyKey, newIdempotencyKey } from "@/lib/api/client";
@@ -74,6 +75,43 @@ function apiErrors(err: unknown): Errors {
   return found;
 }
 
+/** The institution already on Ruxstar that a CONFLICT on the name or registration number names. */
+type Duplicate = { id: string; name: string; status: Institution["status"]; communityId: string | null };
+
+function duplicateOf(err: unknown): Duplicate | null {
+  if (!(err instanceof ApiError) || err.code !== "CONFLICT") return null;
+  for (const d of err.details) {
+    const found = d.existing as Partial<Duplicate> | undefined;
+    if (found && typeof found.id === "string" && typeof found.name === "string") {
+      return { id: found.id, name: found.name, status: found.status ?? "pending", communityId: found.communityId ?? null };
+    }
+  }
+  return null;
+}
+
+function DuplicateNote({ found }: { found: Duplicate }) {
+  const open = found.status === "verified" && found.communityId;
+  return (
+    <div className={vendor.note} data-tone="danger" role="alert">
+      <Icon name="school" size={18} />
+      <div>
+        <strong>This college is already on Ruxstar</strong>
+        <p>
+          {open ? (
+            <>
+              {`${found.name} has its own community. `}
+              <Link href={`/communities/${found.communityId}`}>Open it</Link>
+              {" and ask to join, or ask its representatives to add you."}
+            </>
+          ) : (
+            `${found.name} is already waiting for review. Ruxstar is checking it, so there is no need to add it again.`
+          )}
+        </p>
+      </div>
+    </div>
+  );
+}
+
 /**
  * Asking for an institution's page (you become its first representative once Ruxstar checks you), or with `id`, changing
  * it. Photos are uploaded as they are picked.
@@ -93,6 +131,7 @@ export function InstitutionForm({ id }: { id?: string }) {
   const [proof, setProof] = useState<Proof>(NO_PROOF);
   const [errors, setErrors] = useState<Errors>({});
   const [failure, setFailure] = useState<string | null>(null);
+  const [duplicate, setDuplicate] = useState<Duplicate | null>(null);
   const [saving, setSaving] = useState(false);
   const key = useRef(newIdempotencyKey());
 
@@ -117,6 +156,7 @@ export function InstitutionForm({ id }: { id?: string }) {
   const set = (field: Field) => (text: string) => {
     setValues((v) => ({ ...v, [field]: text }));
     setErrors((e) => ({ ...e, [field]: undefined }));
+    if (field === "name" || field === "city" || field === "registrationNo") setDuplicate(null);
   };
 
   /** Only what changed, for an edit. */
@@ -142,6 +182,7 @@ export function InstitutionForm({ id }: { id?: string }) {
     const found: Errors = { ...check(values), ...(id ? {} : checkProof(proof)) };
     setErrors(found);
     setFailure(null);
+    setDuplicate(null);
     if (Object.values(found).some(Boolean)) return;
     setSaving(true);
     try {
@@ -179,6 +220,8 @@ export function InstitutionForm({ id }: { id?: string }) {
     } catch (err) {
       if (!keepIdempotencyKey(err)) key.current = newIdempotencyKey();
       if (onSignedOut(err)) return;
+      const same = duplicateOf(err);
+      if (same) return setDuplicate(same);
       const named = apiErrors(err);
       if (Object.keys(named).length) setErrors(named);
       else setFailure(formError(err).message);
@@ -285,6 +328,7 @@ export function InstitutionForm({ id }: { id?: string }) {
           </>
         )}
 
+        {duplicate && <DuplicateNote found={duplicate} />}
         {failure && (
           <p className={vendor.error} role="alert">
             {failure}

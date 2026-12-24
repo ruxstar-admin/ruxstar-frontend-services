@@ -8,7 +8,7 @@ import { Empty } from "@/components/social/PostList";
 import { useBack } from "@/components/social/Shell";
 import { useOnSignedOut } from "@/components/social/session";
 import { Button, Icon, Input, Segmented, Tag, useToast } from "@/components/ui";
-import { formError, type PublicProfile } from "@/lib/api/account";
+import { formError, type ProfileCard } from "@/lib/api/account";
 import { addPeople, createGroup, GROUP_MAX, GROUP_TITLE_MAX, startDm } from "@/lib/api/chats";
 import { SkeletonRows } from "../../notifications/screen";
 import styles from "@/components/chat/chat.module.css";
@@ -24,7 +24,7 @@ export function NewChatScreen({ addTo }: { addTo: { id: string; size: number } |
   const onSignedOut = useOnSignedOut();
   const [mode, setMode] = useState<Mode>(addTo ? "group" : "direct");
   const [query, setQuery] = useState("");
-  const [picked, setPicked] = useState<PublicProfile[]>([]);
+  const [picked, setPicked] = useState<ProfileCard[]>([]);
   const [title, setTitle] = useState("");
   const [busy, setBusy] = useState<string | null>(null);
   const results = usePeopleSearch(query);
@@ -35,7 +35,7 @@ export function NewChatScreen({ addTo }: { addTo: { id: string; size: number } |
     if (!onSignedOut(err)) toast(formError(err).message, "danger");
   };
 
-  const open = async (person: PublicProfile) => {
+  const open = async (person: ProfileCard) => {
     setBusy(person.id);
     try {
       const chat = await startDm(person.id);
@@ -46,7 +46,7 @@ export function NewChatScreen({ addTo }: { addTo: { id: string; size: number } |
     }
   };
 
-  const toggle = (person: PublicProfile) =>
+  const toggle = (person: ProfileCard) =>
     setPicked((prev) => (prev.some((p) => p.id === person.id) ? prev.filter((p) => p.id !== person.id) : prev.length >= room ? prev : [...prev, person]));
 
   const submit = async () => {

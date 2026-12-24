@@ -2259,6 +2259,61 @@ export interface paths {
                                 };
                                 /** Format: date-time */
                                 memberSince: string;
+                                /** @description Their position as a campus ambassador, if they hold one */
+                                ambassador: {
+                                    /** @description One ambassador per position at each college. `event_lead` and `content_creator` can post in its college community and run its events. */
+                                    position: "campus_lead" | "community_lead" | "content_creator" | "business_lead" | "event_lead";
+                                    college: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        communityId: string | null;
+                                    };
+                                } | null;
+                                /** @description Certificates they chose to show on their education board, newest first */
+                                certificates: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    /** @description Its public credential ID, like RX-7K2M-9QHD-W4TP. Anyone can check it. */
+                                    credentialId: string;
+                                    title: string;
+                                    description: string;
+                                    /** @description YYYY-MM-DD */
+                                    issuedOn: string;
+                                    /** @description A picture of the certificate */
+                                    file: {
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                        /** @description Narrower copies of the same photo, narrowest first, for grids and small screens. Empty for photos posted before they existed. */
+                                        smaller: {
+                                            url: string;
+                                            width: number;
+                                            height: number;
+                                        }[];
+                                    } | null;
+                                    issuer: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        logo: {
+                                            url: string;
+                                            width: number;
+                                            height: number;
+                                            /** @description Narrower copies of the same photo, narrowest first, for grids and small screens. Empty for photos posted before they existed. */
+                                            smaller: {
+                                                url: string;
+                                                width: number;
+                                                height: number;
+                                            }[];
+                                        } | null;
+                                    };
+                                    college: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                    };
+                                }[];
                             };
                             meta: {
                                 requestId: string;
@@ -5292,7 +5347,7 @@ export interface paths {
                                 post: {
                                     /** @description MongoDB ObjectId as hex */
                                     id: string;
-                                    /** @description False when the post was deleted, or you can't see its author */
+                                    /** @description False when the post was deleted, you can't see its author, or it is members-only and you aren't a member of its community now */
                                     available: boolean;
                                     author: {
                                         /** @description MongoDB ObjectId as hex */
@@ -5405,7 +5460,7 @@ export interface paths {
         put?: never;
         /**
          * Send text, a post, or a post with a note
-         * @description Send an Idempotency-Key, so a retry never sends twice. Sending accepts a request you had. In a 1:1 chat the other person hasn't accepted, you get one message: the next answers CHAT_REQUEST_PENDING.
+         * @description Send an Idempotency-Key, so a retry never sends twice. Sending accepts a request you had. In a 1:1 chat the other person hasn't accepted, you get one message: the next answers CHAT_REQUEST_PENDING. A members-only post can be shared by its community's members only, and shows as not available to anyone in the chat who isn't one.
          */
         post: {
             parameters: {
@@ -5459,7 +5514,7 @@ export interface paths {
                                 post: {
                                     /** @description MongoDB ObjectId as hex */
                                     id: string;
-                                    /** @description False when the post was deleted, or you can't see its author */
+                                    /** @description False when the post was deleted, you can't see its author, or it is members-only and you aren't a member of its community now */
                                     available: boolean;
                                     author: {
                                         /** @description MongoDB ObjectId as hex */
@@ -5633,7 +5688,7 @@ export interface paths {
                                     post: {
                                         /** @description MongoDB ObjectId as hex */
                                         id: string;
-                                        /** @description False when the post was deleted, or you can't see its author */
+                                        /** @description False when the post was deleted, you can't see its author, or it is members-only and you aren't a member of its community now */
                                         available: boolean;
                                         author: {
                                             /** @description MongoDB ObjectId as hex */
@@ -5740,7 +5795,7 @@ export interface paths {
                                     post: {
                                         /** @description MongoDB ObjectId as hex */
                                         id: string;
-                                        /** @description False when the post was deleted, or you can't see its author */
+                                        /** @description False when the post was deleted, you can't see its author, or it is members-only and you aren't a member of its community now */
                                         available: boolean;
                                         author: {
                                             /** @description MongoDB ObjectId as hex */
@@ -6013,7 +6068,7 @@ export interface paths {
                                 post: {
                                     /** @description MongoDB ObjectId as hex */
                                     id: string;
-                                    /** @description False when the post was deleted, or you can't see its author */
+                                    /** @description False when the post was deleted, you can't see its author, or it is members-only and you aren't a member of its community now */
                                     available: boolean;
                                     author: {
                                         /** @description MongoDB ObjectId as hex */
@@ -6201,7 +6256,7 @@ export interface paths {
                                 post: {
                                     /** @description MongoDB ObjectId as hex */
                                     id: string;
-                                    /** @description False when the post was deleted, or you can't see its author */
+                                    /** @description False when the post was deleted, you can't see its author, or it is members-only and you aren't a member of its community now */
                                     available: boolean;
                                     author: {
                                         /** @description MongoDB ObjectId as hex */
@@ -6377,7 +6432,7 @@ export interface paths {
                                 post: {
                                     /** @description MongoDB ObjectId as hex */
                                     id: string;
-                                    /** @description False when the post was deleted, or you can't see its author */
+                                    /** @description False when the post was deleted, you can't see its author, or it is members-only and you aren't a member of its community now */
                                     available: boolean;
                                     author: {
                                         /** @description MongoDB ObjectId as hex */
@@ -6554,7 +6609,7 @@ export interface paths {
                                 post: {
                                     /** @description MongoDB ObjectId as hex */
                                     id: string;
-                                    /** @description False when the post was deleted, or you can't see its author */
+                                    /** @description False when the post was deleted, you can't see its author, or it is members-only and you aren't a member of its community now */
                                     available: boolean;
                                     author: {
                                         /** @description MongoDB ObjectId as hex */
@@ -6709,7 +6764,7 @@ export interface paths {
                                 post: {
                                     /** @description MongoDB ObjectId as hex */
                                     id: string;
-                                    /** @description False when the post was deleted, or you can't see its author */
+                                    /** @description False when the post was deleted, you can't see its author, or it is members-only and you aren't a member of its community now */
                                     available: boolean;
                                     author: {
                                         /** @description MongoDB ObjectId as hex */
@@ -7703,6 +7758,18 @@ export interface paths {
                                         } | null;
                                     };
                                 } | null;
+                                /** @description A college community's campus ambassadors, in position order. Empty for other kinds. */
+                                ambassadors: {
+                                    /** @description One ambassador per position at each college. `event_lead` and `content_creator` can post in its college community and run its events. */
+                                    position: "campus_lead" | "community_lead" | "content_creator" | "business_lead" | "event_lead";
+                                    user: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        username: string | null;
+                                        avatarUrl: string | null;
+                                    };
+                                }[];
                                 /** Format: date-time */
                                 createdAt: string;
                             }[];
@@ -7827,6 +7894,18 @@ export interface paths {
                                         } | null;
                                     };
                                 } | null;
+                                /** @description A college community's campus ambassadors, in position order. Empty for other kinds. */
+                                ambassadors: {
+                                    /** @description One ambassador per position at each college. `event_lead` and `content_creator` can post in its college community and run its events. */
+                                    position: "campus_lead" | "community_lead" | "content_creator" | "business_lead" | "event_lead";
+                                    user: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        username: string | null;
+                                        avatarUrl: string | null;
+                                    };
+                                }[];
                                 /** Format: date-time */
                                 createdAt: string;
                             };
@@ -7955,6 +8034,18 @@ export interface paths {
                                         } | null;
                                     };
                                 } | null;
+                                /** @description A college community's campus ambassadors, in position order. Empty for other kinds. */
+                                ambassadors: {
+                                    /** @description One ambassador per position at each college. `event_lead` and `content_creator` can post in its college community and run its events. */
+                                    position: "campus_lead" | "community_lead" | "content_creator" | "business_lead" | "event_lead";
+                                    user: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        username: string | null;
+                                        avatarUrl: string | null;
+                                    };
+                                }[];
                                 /** Format: date-time */
                                 createdAt: string;
                             }[];
@@ -8086,6 +8177,18 @@ export interface paths {
                                         } | null;
                                     };
                                 } | null;
+                                /** @description A college community's campus ambassadors, in position order. Empty for other kinds. */
+                                ambassadors: {
+                                    /** @description One ambassador per position at each college. `event_lead` and `content_creator` can post in its college community and run its events. */
+                                    position: "campus_lead" | "community_lead" | "content_creator" | "business_lead" | "event_lead";
+                                    user: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        username: string | null;
+                                        avatarUrl: string | null;
+                                    };
+                                }[];
                                 /** Format: date-time */
                                 createdAt: string;
                             };
@@ -8216,6 +8319,18 @@ export interface paths {
                                         } | null;
                                     };
                                 } | null;
+                                /** @description A college community's campus ambassadors, in position order. Empty for other kinds. */
+                                ambassadors: {
+                                    /** @description One ambassador per position at each college. `event_lead` and `content_creator` can post in its college community and run its events. */
+                                    position: "campus_lead" | "community_lead" | "content_creator" | "business_lead" | "event_lead";
+                                    user: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        username: string | null;
+                                        avatarUrl: string | null;
+                                    };
+                                }[];
                                 /** Format: date-time */
                                 createdAt: string;
                             };
@@ -8355,6 +8470,18 @@ export interface paths {
                                         } | null;
                                     };
                                 } | null;
+                                /** @description A college community's campus ambassadors, in position order. Empty for other kinds. */
+                                ambassadors: {
+                                    /** @description One ambassador per position at each college. `event_lead` and `content_creator` can post in its college community and run its events. */
+                                    position: "campus_lead" | "community_lead" | "content_creator" | "business_lead" | "event_lead";
+                                    user: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        username: string | null;
+                                        avatarUrl: string | null;
+                                    };
+                                }[];
                                 /** Format: date-time */
                                 createdAt: string;
                                 /** @description True when joining a college community asked its representatives to link you as a student: you are in once they approve */
@@ -8490,6 +8617,18 @@ export interface paths {
                                         } | null;
                                     };
                                 } | null;
+                                /** @description A college community's campus ambassadors, in position order. Empty for other kinds. */
+                                ambassadors: {
+                                    /** @description One ambassador per position at each college. `event_lead` and `content_creator` can post in its college community and run its events. */
+                                    position: "campus_lead" | "community_lead" | "content_creator" | "business_lead" | "event_lead";
+                                    user: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        username: string | null;
+                                        avatarUrl: string | null;
+                                    };
+                                }[];
                                 /** Format: date-time */
                                 createdAt: string;
                             };
@@ -8848,6 +8987,18 @@ export interface paths {
                                         } | null;
                                     };
                                 } | null;
+                                /** @description A college community's campus ambassadors, in position order. Empty for other kinds. */
+                                ambassadors: {
+                                    /** @description One ambassador per position at each college. `event_lead` and `content_creator` can post in its college community and run its events. */
+                                    position: "campus_lead" | "community_lead" | "content_creator" | "business_lead" | "event_lead";
+                                    user: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        username: string | null;
+                                        avatarUrl: string | null;
+                                    };
+                                }[];
                                 /** Format: date-time */
                                 createdAt: string;
                             }[];
@@ -8881,7 +9032,7 @@ export interface paths {
         put?: never;
         /**
          * Start a club in a college community. Its admins only; you become the club's admin.
-         * @description A club is only for the institution's linked students and verified representatives. CONFLICT while the college is on hold. The same as POST /institutions/:id/clubs.
+         * @description A club is only for the institution's linked students and verified representatives. CONFLICT while the college is on hold. The same as POST /institutions/:id/clubs. Students propose clubs with POST /communities/:id/club-proposals instead.
          */
         post: {
             parameters: {
@@ -8975,6 +9126,18 @@ export interface paths {
                                         } | null;
                                     };
                                 } | null;
+                                /** @description A college community's campus ambassadors, in position order. Empty for other kinds. */
+                                ambassadors: {
+                                    /** @description One ambassador per position at each college. `event_lead` and `content_creator` can post in its college community and run its events. */
+                                    position: "campus_lead" | "community_lead" | "content_creator" | "business_lead" | "event_lead";
+                                    user: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        username: string | null;
+                                        avatarUrl: string | null;
+                                    };
+                                }[];
                                 /** Format: date-time */
                                 createdAt: string;
                             };
@@ -9004,6 +9167,510 @@ export interface paths {
                 };
             };
         };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/social/communities/{id}/club-proposals": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A college community's club proposals, newest first, of one status or all
+         * @description Its verified representatives see every proposal; anyone else sees only their own.
+         */
+        get: {
+            parameters: {
+                query?: {
+                    cursor?: string;
+                    limit?: number;
+                    /** @description `pending` waits for the college's verified representatives. A student has one pending proposal per college at a time. */
+                    status?: "pending" | "approved" | "rejected";
+                };
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                /** @description The college community the club is for */
+                                communityId: string;
+                                name: string;
+                                about: string;
+                                /** @description `pending` waits for the college's verified representatives. A student has one pending proposal per college at a time. */
+                                status: "pending" | "approved" | "rejected";
+                                proposer: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    username: string | null;
+                                    avatarUrl: string | null;
+                                };
+                                /** @description Who runs the club approving made. Null until approved. */
+                                head: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    username: string | null;
+                                    avatarUrl: string | null;
+                                } | null;
+                                /** @description The club approving made. Null until approved. */
+                                club: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    slug: string;
+                                } | null;
+                                /** @description Why the representatives turned it down */
+                                reason: string | null;
+                                decidedAt: string | null;
+                                /** Format: date-time */
+                                createdAt: string;
+                            }[];
+                            meta: {
+                                requestId: string;
+                                nextCursor: string | null;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        /**
+         * Propose a club in your college community. Its linked students only.
+         * @description Its verified representatives are told and answer. You have one pending proposal per college at a time: another is a CONFLICT. A name another community uses is COMMUNITY_NAME_TAKEN. Representatives start clubs themselves with POST /communities/:id/clubs (FORBIDDEN here). CONFLICT while the college is on hold.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        name: string;
+                        about?: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                /** @description The college community the club is for */
+                                communityId: string;
+                                name: string;
+                                about: string;
+                                /** @description `pending` waits for the college's verified representatives. A student has one pending proposal per college at a time. */
+                                status: "pending" | "approved" | "rejected";
+                                proposer: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    username: string | null;
+                                    avatarUrl: string | null;
+                                };
+                                /** @description Who runs the club approving made. Null until approved. */
+                                head: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    username: string | null;
+                                    avatarUrl: string | null;
+                                } | null;
+                                /** @description The club approving made. Null until approved. */
+                                club: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    slug: string;
+                                } | null;
+                                /** @description Why the representatives turned it down */
+                                reason: string | null;
+                                decidedAt: string | null;
+                                /** Format: date-time */
+                                createdAt: string;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/social/communities/{id}/club-proposals/{proposalId}/approve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Approve a club proposal: the club is made with its head as admin. Verified representatives only.
+         * @description The proposer runs it unless you choose `headId`. A head who isn't the institution's linked student or verified representative is a VALIDATION_FAILED; a proposer who no longer is, a CONFLICT until you choose someone. The proposer is told, and so is a head you chose. A name another community took since is COMMUNITY_NAME_TAKEN, and the proposal waits.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                    /** @description MongoDB ObjectId as hex */
+                    proposalId: string;
+                };
+                cookie?: never;
+            };
+            /** @description Optional: the proposer runs the club unless you choose someone else */
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** @description Who runs the club: one of the institution's linked students or verified representatives. The proposer when left out. */
+                        headId?: string;
+                    } | null;
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                /** @description The college community the club is for */
+                                communityId: string;
+                                name: string;
+                                about: string;
+                                /** @description `pending` waits for the college's verified representatives. A student has one pending proposal per college at a time. */
+                                status: "pending" | "approved" | "rejected";
+                                proposer: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    username: string | null;
+                                    avatarUrl: string | null;
+                                };
+                                /** @description Who runs the club approving made. Null until approved. */
+                                head: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    username: string | null;
+                                    avatarUrl: string | null;
+                                } | null;
+                                /** @description The club approving made. Null until approved. */
+                                club: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    slug: string;
+                                } | null;
+                                /** @description Why the representatives turned it down */
+                                reason: string | null;
+                                decidedAt: string | null;
+                                /** Format: date-time */
+                                createdAt: string;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/social/communities/{id}/club-proposals/{proposalId}/reject": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Turn down a club proposal. Verified representatives only.
+         * @description The proposer is told, with your reason, and can propose again.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                    /** @description MongoDB ObjectId as hex */
+                    proposalId: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        reason?: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                /** @description The college community the club is for */
+                                communityId: string;
+                                name: string;
+                                about: string;
+                                /** @description `pending` waits for the college's verified representatives. A student has one pending proposal per college at a time. */
+                                status: "pending" | "approved" | "rejected";
+                                proposer: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    username: string | null;
+                                    avatarUrl: string | null;
+                                };
+                                /** @description Who runs the club approving made. Null until approved. */
+                                head: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    username: string | null;
+                                    avatarUrl: string | null;
+                                } | null;
+                                /** @description The club approving made. Null until approved. */
+                                club: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    slug: string;
+                                } | null;
+                                /** @description Why the representatives turned it down */
+                                reason: string | null;
+                                decidedAt: string | null;
+                                /** Format: date-time */
+                                createdAt: string;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/social/communities/{id}/heads": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Choose a club's heads, its admins. Its institution's verified representatives only, member or not.
+         * @description The people listed are its heads from now on, joining it if they hadn't; each must be the institution's linked student or verified representative (VALIDATION_FAILED otherwise). Other admins become members, or leave if they no longer belong to the institution. New heads are told. Heads run only their own club. NOT_FOUND for anything but a club.
+         */
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** @description The club's heads from now on, each one of the institution's linked students or verified representatives */
+                        userIds: string[];
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @description The club's heads now, its admins */
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                name: string;
+                                username: string;
+                                avatarUrl: string | null;
+                                vendor: boolean;
+                                /** @description Identity verified by Ruxstar */
+                                verified: boolean;
+                                role: "admin" | "poster" | "member";
+                                /** Format: date-time */
+                                joinedAt: string;
+                            }[];
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -10623,7 +11290,7 @@ export interface paths {
         put?: never;
         /**
          * Ask for an institution's page. You become its first representative once Ruxstar checks you.
-         * @description The page stays hidden until Ruxstar verifies it. Send your designation and proof (an official email, an ID card number or a letter, and photos of it uploaded with POST /social/media); only the Ruxstar team sees the proof. Up to 3 waiting at once.
+         * @description The page stays hidden until Ruxstar verifies it. Send your designation and proof (an official email, an ID card number or a letter, and photos of it uploaded with POST /social/media); only the Ruxstar team sees the proof. Up to 3 waiting at once. An institution already on Ruxstar (waiting, verified or on hold, not turned down) with the same name in the same city, ignoring case, spaces, punctuation and the words the, of and and, or with the same registration number, is a CONFLICT: its one detail has `path` body/name or body/registrationNo and `existing: { id, name, status, communityId }`, the institution found.
          */
         post: {
             parameters: {
@@ -11054,7 +11721,7 @@ export interface paths {
         head?: never;
         /**
          * Change an institution's page. Its verified representatives, or the person who asked for it while it waits.
-         * @description Changing one Ruxstar turned down sends it back to Ruxstar to check again. Photos come from POST /social/media; null removes one.
+         * @description Changing one Ruxstar turned down sends it back to Ruxstar to check again. Photos come from POST /social/media; null removes one. A new name, city or registration number, or sending one back, is checked like asking: An institution already on Ruxstar (waiting, verified or on hold, not turned down) with the same name in the same city, ignoring case, spaces, punctuation and the words the, of and and, or with the same registration number, is a CONFLICT: its one detail has `path` body/name or body/registrationNo and `existing: { id, name, status, communityId }`, the institution found.
          */
         patch: {
             parameters: {
@@ -11275,6 +11942,18 @@ export interface paths {
                                         } | null;
                                     };
                                 } | null;
+                                /** @description A college community's campus ambassadors, in position order. Empty for other kinds. */
+                                ambassadors: {
+                                    /** @description One ambassador per position at each college. `event_lead` and `content_creator` can post in its college community and run its events. */
+                                    position: "campus_lead" | "community_lead" | "content_creator" | "business_lead" | "event_lead";
+                                    user: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        username: string | null;
+                                        avatarUrl: string | null;
+                                    };
+                                }[];
                                 /** Format: date-time */
                                 createdAt: string;
                             }[];
@@ -11402,6 +12081,18 @@ export interface paths {
                                         } | null;
                                     };
                                 } | null;
+                                /** @description A college community's campus ambassadors, in position order. Empty for other kinds. */
+                                ambassadors: {
+                                    /** @description One ambassador per position at each college. `event_lead` and `content_creator` can post in its college community and run its events. */
+                                    position: "campus_lead" | "community_lead" | "content_creator" | "business_lead" | "event_lead";
+                                    user: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        username: string | null;
+                                        avatarUrl: string | null;
+                                    };
+                                }[];
                                 /** Format: date-time */
                                 createdAt: string;
                             };
@@ -12391,7 +13082,7 @@ export interface paths {
                                     /** @description Amount in paise */
                                     paidOut: number;
                                 };
-                                /** @description Its share of Ruxstar's commission, never of the platform fee */
+                                /** @description Its share of Ruxstar's commission, never of the platform fee. Event tickets earn none. */
                                 sharePercent: number;
                                 /** @description Days from a student's first link that their purchases earn a share */
                                 windowDays: number;
@@ -12484,7 +13175,7 @@ export interface paths {
                                     /** @description Amount in paise */
                                     paidOut: number;
                                 };
-                                /** @description Its share of Ruxstar's commission, never of the platform fee */
+                                /** @description Its share of Ruxstar's commission, never of the platform fee. Event tickets earn none. */
                                 sharePercent: number;
                                 /** @description Days from a student's first link that their purchases earn a share */
                                 windowDays: number;
@@ -12656,9 +13347,9 @@ export interface paths {
                                 };
                                 entries: {
                                     id: string;
-                                    /** @description `share`: its part of Ruxstar's commission on a student's purchase. `clawback` takes back a share after a refund. `tickets`: the organiser's share of a booking for one of its communities' events, available since the event ended */
+                                    /** @description `share`: its part of Ruxstar's commission on a student's purchase; event tickets earn none, whoever runs the event. `clawback` takes back a share after a refund. `tickets`: the organiser's share of a booking for one of its communities' events, available since the event ended */
                                     kind: "share" | "clawback" | "tickets";
-                                    /** @description Where the student bought: pod, events, coaching, stays, turf, shop, gigs, salon, clinic, halls, gym or grocery. `events` for tickets */
+                                    /** @description Where the student bought: pod, coaching, stays, turf, shop, gigs, salon, clinic, halls, gym or grocery. `events` for tickets, and on shares booked on tickets before they stopped earning one */
                                     module: string;
                                     /** @description Paise, minus for a clawback */
                                     amount: number;
@@ -12666,6 +13357,15 @@ export interface paths {
                                     commission: number;
                                     /** @description 0 on tickets */
                                     percent: number;
+                                    /** @description The version of the Ruxstar share rule that set `percent`. Null when the institution's own share did, and on tickets */
+                                    rule: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        version: number;
+                                        /** @description What a share rule matches on a purchase: `module` the selling business's module, `business` the business itself, `state`, `city` or `pincode` where the business is. The most specific active rule wins: business, pincode, city, state, module, then the institution's own share. */
+                                        scope: "module" | "business" | "state" | "city" | "pincode";
+                                        value: string;
+                                    } | null;
                                     /** Format: date-time */
                                     purchasedAt: string;
                                     /** Format: date-time */
@@ -12799,6 +13499,1851 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/social/institutions/{id}/ambassadors": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** A verified institution's campus ambassadors, in position order */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description One ambassador per position at each college. `event_lead` and `content_creator` can post in its college community and run its events. */
+                                position: "campus_lead" | "community_lead" | "content_creator" | "business_lead" | "event_lead";
+                                user: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    username: string | null;
+                                    avatarUrl: string | null;
+                                };
+                            }[];
+                            meta: {
+                                requestId: string;
+                                nextCursor: string | null;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/social/institutions/{id}/ambassadors/apply": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Apply to be one of the institution's campus ambassadors. Its linked students only.
+         * @description One open application at a time, for a position no one holds. Its verified representatives see it and can back it; Ruxstar approves or turns it down. An event lead or content creator can post in its college community and run its events.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** @description One ambassador per position at each college. `event_lead` and `content_creator` can post in its college community and run its events. */
+                        position: "campus_lead" | "community_lead" | "content_creator" | "business_lead" | "event_lead";
+                        /** @description Why you, in a few lines. The college's representatives and Ruxstar read it. */
+                        pitch: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                /** @description One ambassador per position at each college. `event_lead` and `content_creator` can post in its college community and run its events. */
+                                position: "campus_lead" | "community_lead" | "content_creator" | "business_lead" | "event_lead";
+                                user: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    username: string | null;
+                                    avatarUrl: string | null;
+                                };
+                                pitch: string;
+                                /** @description `applied` waits for Ruxstar. `approved`: in the position. `withdrawn` by the student, `removed` by Ruxstar, `ended` when their student link ended */
+                                status: "applied" | "approved" | "rejected" | "withdrawn" | "removed" | "ended";
+                                /** @description The college's representatives who back it */
+                                endorsements: {
+                                    user: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        username: string | null;
+                                        avatarUrl: string | null;
+                                    };
+                                    /** Format: date-time */
+                                    at: string;
+                                }[];
+                                /** @description Why Ruxstar turned it down or removed them */
+                                reason: string | null;
+                                decidedAt: string | null;
+                                endedAt: string | null;
+                                /** Format: date-time */
+                                createdAt: string;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/social/institutions/{id}/ambassadors/me": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Your ambassador applications at the institution, newest first, with Ruxstar's answers */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                /** @description One ambassador per position at each college. `event_lead` and `content_creator` can post in its college community and run its events. */
+                                position: "campus_lead" | "community_lead" | "content_creator" | "business_lead" | "event_lead";
+                                user: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    username: string | null;
+                                    avatarUrl: string | null;
+                                };
+                                pitch: string;
+                                /** @description `applied` waits for Ruxstar. `approved`: in the position. `withdrawn` by the student, `removed` by Ruxstar, `ended` when their student link ended */
+                                status: "applied" | "approved" | "rejected" | "withdrawn" | "removed" | "ended";
+                                /** @description The college's representatives who back it */
+                                endorsements: {
+                                    user: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        username: string | null;
+                                        avatarUrl: string | null;
+                                    };
+                                    /** Format: date-time */
+                                    at: string;
+                                }[];
+                                /** @description Why Ruxstar turned it down or removed them */
+                                reason: string | null;
+                                decidedAt: string | null;
+                                endedAt: string | null;
+                                /** Format: date-time */
+                                createdAt: string;
+                            }[];
+                            meta: {
+                                requestId: string;
+                                nextCursor: string | null;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/social/institutions/{id}/ambassadors/withdraw": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Take back your open ambassador application */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                /** @description One ambassador per position at each college. `event_lead` and `content_creator` can post in its college community and run its events. */
+                                position: "campus_lead" | "community_lead" | "content_creator" | "business_lead" | "event_lead";
+                                user: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    username: string | null;
+                                    avatarUrl: string | null;
+                                };
+                                pitch: string;
+                                /** @description `applied` waits for Ruxstar. `approved`: in the position. `withdrawn` by the student, `removed` by Ruxstar, `ended` when their student link ended */
+                                status: "applied" | "approved" | "rejected" | "withdrawn" | "removed" | "ended";
+                                /** @description The college's representatives who back it */
+                                endorsements: {
+                                    user: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        username: string | null;
+                                        avatarUrl: string | null;
+                                    };
+                                    /** Format: date-time */
+                                    at: string;
+                                }[];
+                                /** @description Why Ruxstar turned it down or removed them */
+                                reason: string | null;
+                                decidedAt: string | null;
+                                endedAt: string | null;
+                                /** Format: date-time */
+                                createdAt: string;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/social/institutions/{id}/ambassador-applications": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Ambassador applications and ambassadors, newest first: open applications by default. Verified representatives only. */
+        get: {
+            parameters: {
+                query?: {
+                    cursor?: string;
+                    limit?: number;
+                    /** @description `applied` waits for Ruxstar. `approved`: in the position. `withdrawn` by the student, `removed` by Ruxstar, `ended` when their student link ended */
+                    status?: "applied" | "approved" | "rejected" | "withdrawn" | "removed" | "ended";
+                };
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                /** @description One ambassador per position at each college. `event_lead` and `content_creator` can post in its college community and run its events. */
+                                position: "campus_lead" | "community_lead" | "content_creator" | "business_lead" | "event_lead";
+                                user: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    username: string | null;
+                                    avatarUrl: string | null;
+                                };
+                                pitch: string;
+                                /** @description `applied` waits for Ruxstar. `approved`: in the position. `withdrawn` by the student, `removed` by Ruxstar, `ended` when their student link ended */
+                                status: "applied" | "approved" | "rejected" | "withdrawn" | "removed" | "ended";
+                                /** @description The college's representatives who back it */
+                                endorsements: {
+                                    user: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        username: string | null;
+                                        avatarUrl: string | null;
+                                    };
+                                    /** Format: date-time */
+                                    at: string;
+                                }[];
+                                /** @description Why Ruxstar turned it down or removed them */
+                                reason: string | null;
+                                decidedAt: string | null;
+                                endedAt: string | null;
+                                /** Format: date-time */
+                                createdAt: string;
+                            }[];
+                            meta: {
+                                requestId: string;
+                                nextCursor: string | null;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/social/institutions/{id}/ambassador-applications/{applicationId}/endorse": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Back an open ambassador application, for Ruxstar to see. Verified representatives only.
+         * @description Backing it again changes nothing. Ruxstar decides either way.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                    /** @description MongoDB ObjectId as hex */
+                    applicationId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                /** @description One ambassador per position at each college. `event_lead` and `content_creator` can post in its college community and run its events. */
+                                position: "campus_lead" | "community_lead" | "content_creator" | "business_lead" | "event_lead";
+                                user: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    username: string | null;
+                                    avatarUrl: string | null;
+                                };
+                                pitch: string;
+                                /** @description `applied` waits for Ruxstar. `approved`: in the position. `withdrawn` by the student, `removed` by Ruxstar, `ended` when their student link ended */
+                                status: "applied" | "approved" | "rejected" | "withdrawn" | "removed" | "ended";
+                                /** @description The college's representatives who back it */
+                                endorsements: {
+                                    user: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        username: string | null;
+                                        avatarUrl: string | null;
+                                    };
+                                    /** Format: date-time */
+                                    at: string;
+                                }[];
+                                /** @description Why Ruxstar turned it down or removed them */
+                                reason: string | null;
+                                decidedAt: string | null;
+                                endedAt: string | null;
+                                /** Format: date-time */
+                                createdAt: string;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/social/institutions/{id}/welcome-kit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The college's welcome kit from Ruxstar: a QR code to its community, a welcome announcement, a poster and a reel. Verified representatives only.
+         * @description NOT_FOUND until Ruxstar sends it. Print the QR code for the campus; approving the kit posts the announcement in the college community.
+         */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                institutionId: string;
+                                /** @description MongoDB ObjectId as hex */
+                                communityId: string;
+                                /** @description The college community's page on the website. The QR code opens it. */
+                                link: string;
+                                qr: {
+                                    /** @description A PNG */
+                                    url: string;
+                                    width: number;
+                                };
+                                /** @description Posted in the college community when the representatives approve the kit */
+                                announcement: string;
+                                poster: {
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                    /** @description Narrower copies of the same photo, narrowest first, for grids and small screens. Empty for photos posted before they existed. */
+                                    smaller: {
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                    }[];
+                                } | null;
+                                /** @description A link to the reel. Videos aren't uploaded to Ruxstar. */
+                                reelUrl: string | null;
+                                /** @description `draft` while Ruxstar prepares it; the representatives see it once `ready`. `changes`: they asked for changes in `note`. `approved` posted the announcement in the college community */
+                                status: "draft" | "ready" | "changes" | "approved";
+                                /** @description The changes the representatives asked for */
+                                note: string | null;
+                                sentAt: string | null;
+                                decidedBy: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    username: string | null;
+                                    avatarUrl: string | null;
+                                } | null;
+                                decidedAt: string | null;
+                                /** @description The welcome post, once approved */
+                                postId: string | null;
+                                /** Format: date-time */
+                                updatedAt: string;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/social/institutions/{id}/welcome-kit/approve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Approve the welcome kit. Verified representatives only.
+         * @description Posts its announcement, with the poster, in the college community as you: a public announcement its members are told about (community.announcement). Only a kit waiting for you (`ready`).
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                institutionId: string;
+                                /** @description MongoDB ObjectId as hex */
+                                communityId: string;
+                                /** @description The college community's page on the website. The QR code opens it. */
+                                link: string;
+                                qr: {
+                                    /** @description A PNG */
+                                    url: string;
+                                    width: number;
+                                };
+                                /** @description Posted in the college community when the representatives approve the kit */
+                                announcement: string;
+                                poster: {
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                    /** @description Narrower copies of the same photo, narrowest first, for grids and small screens. Empty for photos posted before they existed. */
+                                    smaller: {
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                    }[];
+                                } | null;
+                                /** @description A link to the reel. Videos aren't uploaded to Ruxstar. */
+                                reelUrl: string | null;
+                                /** @description `draft` while Ruxstar prepares it; the representatives see it once `ready`. `changes`: they asked for changes in `note`. `approved` posted the announcement in the college community */
+                                status: "draft" | "ready" | "changes" | "approved";
+                                /** @description The changes the representatives asked for */
+                                note: string | null;
+                                sentAt: string | null;
+                                decidedBy: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    username: string | null;
+                                    avatarUrl: string | null;
+                                } | null;
+                                decidedAt: string | null;
+                                /** @description The welcome post, once approved */
+                                postId: string | null;
+                                /** Format: date-time */
+                                updatedAt: string;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/social/institutions/{id}/welcome-kit/request-changes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Ask Ruxstar to change the welcome kit. Verified representatives only.
+         * @description Ruxstar changes it and sends it again.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** @description What to change */
+                        note: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                institutionId: string;
+                                /** @description MongoDB ObjectId as hex */
+                                communityId: string;
+                                /** @description The college community's page on the website. The QR code opens it. */
+                                link: string;
+                                qr: {
+                                    /** @description A PNG */
+                                    url: string;
+                                    width: number;
+                                };
+                                /** @description Posted in the college community when the representatives approve the kit */
+                                announcement: string;
+                                poster: {
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                    /** @description Narrower copies of the same photo, narrowest first, for grids and small screens. Empty for photos posted before they existed. */
+                                    smaller: {
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                    }[];
+                                } | null;
+                                /** @description A link to the reel. Videos aren't uploaded to Ruxstar. */
+                                reelUrl: string | null;
+                                /** @description `draft` while Ruxstar prepares it; the representatives see it once `ready`. `changes`: they asked for changes in `note`. `approved` posted the announcement in the college community */
+                                status: "draft" | "ready" | "changes" | "approved";
+                                /** @description The changes the representatives asked for */
+                                note: string | null;
+                                sentAt: string | null;
+                                decidedBy: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    username: string | null;
+                                    avatarUrl: string | null;
+                                } | null;
+                                decidedAt: string | null;
+                                /** @description The welcome post, once approved */
+                                postId: string | null;
+                                /** Format: date-time */
+                                updatedAt: string;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/social/institutions/{id}/certificate-issuers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Who issues the institution's certificates, by name. Verified representatives only. */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                name: string;
+                                logo: {
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                    /** @description Narrower copies of the same photo, narrowest first, for grids and small screens. Empty for photos posted before they existed. */
+                                    smaller: {
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                    }[];
+                                } | null;
+                                /** Format: date-time */
+                                createdAt: string;
+                            }[];
+                            meta: {
+                                requestId: string;
+                                nextCursor: string | null;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        /**
+         * Add an issuer of certificates, like a department or a club. Verified representatives only.
+         * @description The logo is a photo uploaded with POST /social/media. Names are unique in the institution.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** @description Like Department of CSE or Coding Club */
+                        name: string;
+                        /** @description MongoDB ObjectId as hex */
+                        logoId?: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                name: string;
+                                logo: {
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                    /** @description Narrower copies of the same photo, narrowest first, for grids and small screens. Empty for photos posted before they existed. */
+                                    smaller: {
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                    }[];
+                                } | null;
+                                /** Format: date-time */
+                                createdAt: string;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/social/institutions/{id}/certificate-issuers/{issuerId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Rename an issuer or change its logo. Verified representatives only.
+         * @description Certificates already issued keep the name they were issued under.
+         */
+        patch: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                    /** @description MongoDB ObjectId as hex */
+                    issuerId: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** @description Like Department of CSE or Coding Club */
+                        name?: string;
+                        /** @description A photo uploaded with POST /social/media; null removes it */
+                        logoId?: string | null;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                name: string;
+                                logo: {
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                    /** @description Narrower copies of the same photo, narrowest first, for grids and small screens. Empty for photos posted before they existed. */
+                                    smaller: {
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                    }[];
+                                } | null;
+                                /** Format: date-time */
+                                createdAt: string;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        trace?: never;
+    };
+    "/v1/social/institutions/{id}/certificates": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Certificates the institution issued, newest first, for one student or all. Verified representatives only. */
+        get: {
+            parameters: {
+                query?: {
+                    cursor?: string;
+                    limit?: number;
+                    /** @description MongoDB ObjectId as hex */
+                    userId?: string;
+                    status?: "valid" | "revoked";
+                };
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                /** @description Its public credential ID, like RX-7K2M-9QHD-W4TP. Anyone can check it. */
+                                credentialId: string;
+                                title: string;
+                                description: string;
+                                /** @description YYYY-MM-DD */
+                                issuedOn: string;
+                                /** @description A picture of the certificate */
+                                file: {
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                    /** @description Narrower copies of the same photo, narrowest first, for grids and small screens. Empty for photos posted before they existed. */
+                                    smaller: {
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                    }[];
+                                } | null;
+                                issuer: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    logo: {
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                        /** @description Narrower copies of the same photo, narrowest first, for grids and small screens. Empty for photos posted before they existed. */
+                                        smaller: {
+                                            url: string;
+                                            width: number;
+                                            height: number;
+                                        }[];
+                                    } | null;
+                                };
+                                college: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                student: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    username: string | null;
+                                    avatarUrl: string | null;
+                                };
+                                shown: boolean;
+                                status: "valid" | "revoked";
+                                revokedAt: string | null;
+                                revokeReason: string | null;
+                                /** Format: date-time */
+                                createdAt: string;
+                            }[];
+                            meta: {
+                                requestId: string;
+                                nextCursor: string | null;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        /**
+         * Issue a certificate to a student who is or was linked to the institution. Verified representatives only.
+         * @description From one of its issuers. The file is a picture of the certificate uploaded with POST /social/media; PDFs aren't taken. It gets a public credential ID anyone can check, and the student is told. It stays off their public profile until they show it.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** @description MongoDB ObjectId as hex */
+                        issuerId: string;
+                        /** @description MongoDB ObjectId as hex */
+                        userId: string;
+                        title: string;
+                        description?: string;
+                        /** @description YYYY-MM-DD, not in the future */
+                        issuedOn: string;
+                        /** @description MongoDB ObjectId as hex */
+                        fileId?: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                /** @description Its public credential ID, like RX-7K2M-9QHD-W4TP. Anyone can check it. */
+                                credentialId: string;
+                                title: string;
+                                description: string;
+                                /** @description YYYY-MM-DD */
+                                issuedOn: string;
+                                /** @description A picture of the certificate */
+                                file: {
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                    /** @description Narrower copies of the same photo, narrowest first, for grids and small screens. Empty for photos posted before they existed. */
+                                    smaller: {
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                    }[];
+                                } | null;
+                                issuer: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    logo: {
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                        /** @description Narrower copies of the same photo, narrowest first, for grids and small screens. Empty for photos posted before they existed. */
+                                        smaller: {
+                                            url: string;
+                                            width: number;
+                                            height: number;
+                                        }[];
+                                    } | null;
+                                };
+                                college: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                student: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    username: string | null;
+                                    avatarUrl: string | null;
+                                };
+                                shown: boolean;
+                                status: "valid" | "revoked";
+                                revokedAt: string | null;
+                                revokeReason: string | null;
+                                /** Format: date-time */
+                                createdAt: string;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/social/institutions/{id}/certificates/{certificateId}/revoke": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Revoke a certificate. Verified representatives only.
+         * @description It leaves the student's profile and checks of its credential ID say it was revoked. It can't be undone; issue a new one instead.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                    /** @description MongoDB ObjectId as hex */
+                    certificateId: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** @description Why, for the student and the college's records */
+                        reason: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                /** @description Its public credential ID, like RX-7K2M-9QHD-W4TP. Anyone can check it. */
+                                credentialId: string;
+                                title: string;
+                                description: string;
+                                /** @description YYYY-MM-DD */
+                                issuedOn: string;
+                                /** @description A picture of the certificate */
+                                file: {
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                    /** @description Narrower copies of the same photo, narrowest first, for grids and small screens. Empty for photos posted before they existed. */
+                                    smaller: {
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                    }[];
+                                } | null;
+                                issuer: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    logo: {
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                        /** @description Narrower copies of the same photo, narrowest first, for grids and small screens. Empty for photos posted before they existed. */
+                                        smaller: {
+                                            url: string;
+                                            width: number;
+                                            height: number;
+                                        }[];
+                                    } | null;
+                                };
+                                college: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                student: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    username: string | null;
+                                    avatarUrl: string | null;
+                                };
+                                shown: boolean;
+                                status: "valid" | "revoked";
+                                revokedAt: string | null;
+                                revokeReason: string | null;
+                                /** Format: date-time */
+                                createdAt: string;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/social/me/certificates": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Your certificates, for your education board, newest first
+         * @description Shown or not on your public profile; revoked ones are left out.
+         */
+        get: {
+            parameters: {
+                query?: {
+                    cursor?: string;
+                    limit?: number;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                /** @description Its public credential ID, like RX-7K2M-9QHD-W4TP. Anyone can check it. */
+                                credentialId: string;
+                                title: string;
+                                description: string;
+                                /** @description YYYY-MM-DD */
+                                issuedOn: string;
+                                /** @description A picture of the certificate */
+                                file: {
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                    /** @description Narrower copies of the same photo, narrowest first, for grids and small screens. Empty for photos posted before they existed. */
+                                    smaller: {
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                    }[];
+                                } | null;
+                                issuer: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    logo: {
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                        /** @description Narrower copies of the same photo, narrowest first, for grids and small screens. Empty for photos posted before they existed. */
+                                        smaller: {
+                                            url: string;
+                                            width: number;
+                                            height: number;
+                                        }[];
+                                    } | null;
+                                };
+                                college: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                /** @description On your public profile. New certificates are hidden until you show them. */
+                                shown: boolean;
+                            }[];
+                            meta: {
+                                requestId: string;
+                                nextCursor: string | null;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/social/me/certificates/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Show one of your certificates on your public profile, or hide it */
+        patch: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        shown: boolean;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                /** @description Its public credential ID, like RX-7K2M-9QHD-W4TP. Anyone can check it. */
+                                credentialId: string;
+                                title: string;
+                                description: string;
+                                /** @description YYYY-MM-DD */
+                                issuedOn: string;
+                                /** @description A picture of the certificate */
+                                file: {
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                    /** @description Narrower copies of the same photo, narrowest first, for grids and small screens. Empty for photos posted before they existed. */
+                                    smaller: {
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                    }[];
+                                } | null;
+                                issuer: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    logo: {
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                        /** @description Narrower copies of the same photo, narrowest first, for grids and small screens. Empty for photos posted before they existed. */
+                                        smaller: {
+                                            url: string;
+                                            width: number;
+                                            height: number;
+                                        }[];
+                                    } | null;
+                                };
+                                college: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                /** @description On your public profile. New certificates are hidden until you show them. */
+                                shown: boolean;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        trace?: never;
+    };
+    "/v1/social/certificates/verify/{credentialId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Check a certificate by its credential ID
+         * @description No sign-in needed. Says who it was issued to, by whom and when, and whether the college revoked it.
+         */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    credentialId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description Its public credential ID, like RX-7K2M-9QHD-W4TP. Anyone can check it. */
+                                credentialId: string;
+                                /** @description `revoked`: the college took it back */
+                                status: "valid" | "revoked";
+                                title: string;
+                                description: string;
+                                student: {
+                                    name: string;
+                                    username: string | null;
+                                };
+                                college: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                issuer: {
+                                    name: string;
+                                    logo: {
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                        /** @description Narrower copies of the same photo, narrowest first, for grids and small screens. Empty for photos posted before they existed. */
+                                        smaller: {
+                                            url: string;
+                                            width: number;
+                                            height: number;
+                                        }[];
+                                    } | null;
+                                };
+                                /** @description YYYY-MM-DD */
+                                issuedOn: string;
+                                revokedAt: string | null;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/social/feed": {
         parameters: {
             query?: never;
@@ -12875,6 +15420,12 @@ export interface paths {
                                 likedByMe: boolean;
                                 savedByMe: boolean;
                                 mine: boolean;
+                                /** @description The community it was posted in. Null on a profile post. */
+                                communityId: string | null;
+                                /** @description public: anyone can read it. members: only its community's current members, not people waiting to join; leaving or being removed takes it away at once, from its author too. Only posts in a community can be members-only */
+                                visibility: "public" | "members";
+                                /** @description Marked as an announcement by its community's admins */
+                                announcement: boolean;
                             }[];
                             meta: {
                                 requestId: string;
@@ -12918,7 +15469,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** A community's posts, newest first. Anyone can read them. */
+        /**
+         * A community's posts, newest first. Anyone can read them, except members-only ones.
+         * @description Members-only posts are listed for its current members only; people waiting to join a college community aren't members yet.
+         */
         get: {
             parameters: {
                 query?: {
@@ -12986,6 +15540,132 @@ export interface paths {
                                 likedByMe: boolean;
                                 savedByMe: boolean;
                                 mine: boolean;
+                                /** @description The community it was posted in. Null on a profile post. */
+                                communityId: string | null;
+                                /** @description public: anyone can read it. members: only its community's current members, not people waiting to join; leaving or being removed takes it away at once, from its author too. Only posts in a community can be members-only */
+                                visibility: "public" | "members";
+                                /** @description Marked as an announcement by its community's admins */
+                                announcement: boolean;
+                            }[];
+                            meta: {
+                                requestId: string;
+                                nextCursor: string | null;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/social/communities/{id}/announcements": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A community's announcements, newest first
+         * @description Its posts its admins marked as announcements; members-only ones for its current members only, like its posts.
+         */
+        get: {
+            parameters: {
+                query?: {
+                    cursor?: string;
+                    limit?: number;
+                };
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                author: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    username: string;
+                                    avatarUrl: string | null;
+                                    vendor: boolean;
+                                    /** @description Identity verified by Ruxstar */
+                                    verified: boolean;
+                                };
+                                kind: "personal" | "business";
+                                /** @description The business a business post is for */
+                                business: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    module: "pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "grocery" | "gigs" | "salon" | "clinic" | "halls" | "gym";
+                                    /** @description A live print shop: show Order, which opens its order page */
+                                    orderable: boolean;
+                                } | null;
+                                text: string;
+                                media: {
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                    /** @description Narrower copies of the same photo, narrowest first, for grids and small screens. Empty for photos posted before they existed. */
+                                    smaller: {
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                    }[];
+                                }[];
+                                counts: {
+                                    likes: number;
+                                    comments: number;
+                                };
+                                /** Format: date-time */
+                                createdAt: string;
+                                editedAt: string | null;
+                                likedByMe: boolean;
+                                savedByMe: boolean;
+                                mine: boolean;
+                                /** @description The community it was posted in. Null on a profile post. */
+                                communityId: string | null;
+                                /** @description public: anyone can read it. members: only its community's current members, not people waiting to join; leaving or being removed takes it away at once, from its author too. Only posts in a community can be members-only */
+                                visibility: "public" | "members";
+                                /** @description Marked as an announcement by its community's admins */
+                                announcement: boolean;
                             }[];
                             meta: {
                                 requestId: string;
@@ -13101,6 +15781,12 @@ export interface paths {
                                 likedByMe: boolean;
                                 savedByMe: boolean;
                                 mine: boolean;
+                                /** @description The community it was posted in. Null on a profile post. */
+                                communityId: string | null;
+                                /** @description public: anyone can read it. members: only its community's current members, not people waiting to join; leaving or being removed takes it away at once, from its author too. Only posts in a community can be members-only */
+                                visibility: "public" | "members";
+                                /** @description Marked as an announcement by its community's admins */
+                                announcement: boolean;
                             }[];
                             meta: {
                                 requestId: string;
@@ -13209,6 +15895,12 @@ export interface paths {
                                 likedByMe: boolean;
                                 savedByMe: boolean;
                                 mine: boolean;
+                                /** @description The community it was posted in. Null on a profile post. */
+                                communityId: string | null;
+                                /** @description public: anyone can read it. members: only its community's current members, not people waiting to join; leaving or being removed takes it away at once, from its author too. Only posts in a community can be members-only */
+                                visibility: "public" | "members";
+                                /** @description Marked as an announcement by its community's admins */
+                                announcement: boolean;
                             }[];
                             meta: {
                                 requestId: string;
@@ -13254,7 +15946,7 @@ export interface paths {
         };
         /**
          * One post
-         * @description No sign-in needed. Removed posts, and posts by deleted accounts, answer NOT_FOUND.
+         * @description No sign-in needed. Removed posts, posts by deleted accounts, and members-only posts for anyone not a member of their community now answer NOT_FOUND.
          */
         get: {
             parameters: {
@@ -13320,6 +16012,12 @@ export interface paths {
                                 likedByMe: boolean;
                                 savedByMe: boolean;
                                 mine: boolean;
+                                /** @description The community it was posted in. Null on a profile post. */
+                                communityId: string | null;
+                                /** @description public: anyone can read it. members: only its community's current members, not people waiting to join; leaving or being removed takes it away at once, from its author too. Only posts in a community can be members-only */
+                                visibility: "public" | "members";
+                                /** @description Marked as an announcement by its community's admins */
+                                announcement: boolean;
                             };
                             meta: {
                                 requestId: string;
@@ -13419,6 +16117,8 @@ export interface paths {
                 content: {
                     "application/json": {
                         text: string;
+                        /** @description public: anyone can read it. members: only its community's current members, not people waiting to join; leaving or being removed takes it away at once, from its author too. Only posts in a community can be members-only */
+                        visibility?: "public" | "members";
                     };
                 };
             };
@@ -13475,6 +16175,12 @@ export interface paths {
                                 likedByMe: boolean;
                                 savedByMe: boolean;
                                 mine: boolean;
+                                /** @description The community it was posted in. Null on a profile post. */
+                                communityId: string | null;
+                                /** @description public: anyone can read it. members: only its community's current members, not people waiting to join; leaving or being removed takes it away at once, from its author too. Only posts in a community can be members-only */
+                                visibility: "public" | "members";
+                                /** @description Marked as an announcement by its community's admins */
+                                announcement: boolean;
                             };
                             meta: {
                                 requestId: string;
@@ -13589,7 +16295,7 @@ export interface paths {
         put?: never;
         /**
          * Make a post: text, up to 4 photos, or both
-         * @description Upload photos first with POST /media. `kind: business` is for vendors from the vendor portal, and for people on a business's team with "Post as the business", from Work; theirs is posted as the owner.
+         * @description Upload photos first with POST /media. `kind: business` is for vendors from the vendor portal, and for people on a business's team with "Post as the business", from Work; theirs is posted as the owner. In a community, `visibility: members` keeps it for its current members, and its admins can post it as an announcement, which tells up to 5,000 of its newest members (a community.announcement notification opening the post). Outside a community both are VALIDATION_FAILED.
          */
         post: {
             parameters: {
@@ -13608,6 +16314,10 @@ export interface paths {
                         businessId?: string | null;
                         /** @description MongoDB ObjectId as hex */
                         communityId?: string;
+                        /** @description public: anyone can read it. members: only its community's current members, not people waiting to join; leaving or being removed takes it away at once, from its author too. Only posts in a community can be members-only */
+                        visibility?: "public" | "members";
+                        /** @description Community posts only, by its admins (a club's heads in a club): an announcement, which its members are told about */
+                        announcement?: boolean;
                     };
                 };
             };
@@ -13664,6 +16374,12 @@ export interface paths {
                                 likedByMe: boolean;
                                 savedByMe: boolean;
                                 mine: boolean;
+                                /** @description The community it was posted in. Null on a profile post. */
+                                communityId: string | null;
+                                /** @description public: anyone can read it. members: only its community's current members, not people waiting to join; leaving or being removed takes it away at once, from its author too. Only posts in a community can be members-only */
+                                visibility: "public" | "members";
+                                /** @description Marked as an announcement by its community's admins */
+                                announcement: boolean;
                             };
                             meta: {
                                 requestId: string;
@@ -13923,6 +16639,222 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/social/posts/{id}/announcement": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Make a post in your community an announcement
+         * @description Its community's admins only; in a club, its heads. The first time a post is marked, up to 5,000 of the community's newest members are told (community.announcement, opening the post), never its author or you. A post outside a community is a CONFLICT.
+         */
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                author: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    username: string;
+                                    avatarUrl: string | null;
+                                    vendor: boolean;
+                                    /** @description Identity verified by Ruxstar */
+                                    verified: boolean;
+                                };
+                                kind: "personal" | "business";
+                                /** @description The business a business post is for */
+                                business: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    module: "pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "grocery" | "gigs" | "salon" | "clinic" | "halls" | "gym";
+                                    /** @description A live print shop: show Order, which opens its order page */
+                                    orderable: boolean;
+                                } | null;
+                                text: string;
+                                media: {
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                    /** @description Narrower copies of the same photo, narrowest first, for grids and small screens. Empty for photos posted before they existed. */
+                                    smaller: {
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                    }[];
+                                }[];
+                                counts: {
+                                    likes: number;
+                                    comments: number;
+                                };
+                                /** Format: date-time */
+                                createdAt: string;
+                                editedAt: string | null;
+                                likedByMe: boolean;
+                                savedByMe: boolean;
+                                mine: boolean;
+                                /** @description The community it was posted in. Null on a profile post. */
+                                communityId: string | null;
+                                /** @description public: anyone can read it. members: only its community's current members, not people waiting to join; leaving or being removed takes it away at once, from its author too. Only posts in a community can be members-only */
+                                visibility: "public" | "members";
+                                /** @description Marked as an announcement by its community's admins */
+                                announcement: boolean;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        post?: never;
+        /**
+         * Make an announcement a plain post again
+         * @description Its community's admins only; in a club, its heads. The first time a post is marked, up to 5,000 of the community's newest members are told (community.announcement, opening the post), never its author or you. A post outside a community is a CONFLICT.
+         */
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                author: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    username: string;
+                                    avatarUrl: string | null;
+                                    vendor: boolean;
+                                    /** @description Identity verified by Ruxstar */
+                                    verified: boolean;
+                                };
+                                kind: "personal" | "business";
+                                /** @description The business a business post is for */
+                                business: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    module: "pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "grocery" | "gigs" | "salon" | "clinic" | "halls" | "gym";
+                                    /** @description A live print shop: show Order, which opens its order page */
+                                    orderable: boolean;
+                                } | null;
+                                text: string;
+                                media: {
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                    /** @description Narrower copies of the same photo, narrowest first, for grids and small screens. Empty for photos posted before they existed. */
+                                    smaller: {
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                    }[];
+                                }[];
+                                counts: {
+                                    likes: number;
+                                    comments: number;
+                                };
+                                /** Format: date-time */
+                                createdAt: string;
+                                editedAt: string | null;
+                                likedByMe: boolean;
+                                savedByMe: boolean;
+                                mine: boolean;
+                                /** @description The community it was posted in. Null on a profile post. */
+                                communityId: string | null;
+                                /** @description public: anyone can read it. members: only its community's current members, not people waiting to join; leaving or being removed takes it away at once, from its author too. Only posts in a community can be members-only */
+                                visibility: "public" | "members";
+                                /** @description Marked as an announcement by its community's admins */
+                                announcement: boolean;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/social/posts/{id}/comments": {
         parameters: {
             query?: never;
@@ -13932,7 +16864,7 @@ export interface paths {
         };
         /**
          * A post's comments, newest first
-         * @description No sign-in needed.
+         * @description No sign-in needed, except for a members-only post: only its community's current members read its comments.
          */
         get: {
             parameters: {
@@ -14329,12 +17261,12 @@ export interface paths {
                                 /** @description MongoDB ObjectId as hex */
                                 id: string;
                                 kind: "social" | "account";
-                                type: "post.like" | "post.comment" | "post.removed" | "post.mention" | "report.resolved" | "kyc.approved" | "kyc.rejected" | "business.suspended" | "business.restored" | "order.placed" | "order.updated" | "user.followed" | "payout.updated" | "team.invited" | "team.joined" | "team.ended" | "review.posted" | "review.replied" | "review.removed" | "delivery.offer" | "delivery.updated" | "support.replied" | "support.resolved" | "kyc.reopened" | "event.ticket" | "event.updated" | "coaching.enrolled" | "coaching.updated" | "turf.booked" | "turf.updated" | "stays.reserved" | "stays.updated" | "shop.ordered" | "shop.updated" | "gigs.ordered" | "gigs.updated" | "appointment.booked" | "appointment.updated" | "hall.booked" | "hall.updated" | "hall.visit" | "institution.verified" | "institution.rejected" | "institution.rep_verified" | "institution.rep_rejected" | "institution.student_request" | "institution.student_approved" | "institution.student_rejected" | "institution.suspended" | "institution.restored" | "institution.rep_revoked" | "institution.paid_out" | "gym.joined" | "gym.reminder" | "gym.updated" | "grocery.ordered" | "grocery.updated";
+                                type: "post.like" | "post.comment" | "post.removed" | "post.mention" | "report.resolved" | "kyc.approved" | "kyc.rejected" | "business.suspended" | "business.restored" | "order.placed" | "order.updated" | "user.followed" | "payout.updated" | "team.invited" | "team.joined" | "team.ended" | "review.posted" | "review.replied" | "review.removed" | "delivery.offer" | "delivery.updated" | "support.replied" | "support.resolved" | "kyc.reopened" | "event.ticket" | "event.updated" | "coaching.enrolled" | "coaching.updated" | "turf.booked" | "turf.updated" | "stays.reserved" | "stays.updated" | "shop.ordered" | "shop.updated" | "gigs.ordered" | "gigs.updated" | "appointment.booked" | "appointment.updated" | "hall.booked" | "hall.updated" | "hall.visit" | "institution.verified" | "institution.rejected" | "institution.rep_verified" | "institution.rep_rejected" | "institution.student_request" | "institution.student_approved" | "institution.student_rejected" | "institution.suspended" | "institution.restored" | "institution.rep_revoked" | "institution.paid_out" | "institution.ambassador_applied" | "institution.ambassador_approved" | "institution.ambassador_rejected" | "institution.ambassador_removed" | "institution.welcome_kit_ready" | "institution.welcome_kit_changes" | "institution.certificate_issued" | "gym.joined" | "gym.reminder" | "gym.updated" | "grocery.ordered" | "grocery.updated" | "community.announcement" | "community.club_proposal" | "community.club_approved" | "community.club_rejected" | "community.club_head";
                                 title: string;
                                 body: string;
                                 link: {
-                                    /** @description `verification` opens the KYC screen (`id` is the track: base or delivery), `business` one of your businesses in the vendor portal, `order` one of your print orders, `shop_order` an order to your shop in the vendor portal, `profile` someone's profile (by user id), `payments` Payments in the vendor portal (`id` is the payout), `work` the Work area (`id` is the place on the team), `team` a business's Team in the vendor portal (`id` is the business), `work_order` an order to a shop you work at, in the Work area, `reviews` a business's reviews in the vendor portal (`id` is the business), `work_reviews` the reviews of a shop you work at (`id` is the place on the team), `delivery_job` a delivery in the Ruxstar Delivery app and `delivery_earnings` Earnings in the Ruxstar Delivery app (`id` is the payout), `support` one of your help tickets, `event` an event's page, `event_order` your tickets for an event (`id` is the ticket order), `vendor_event` one of your events in the vendor portal, `coaching_course` a course's page, `coaching_order` your enrolment or demo class, `vendor_course` one of your courses in the vendor portal, `coaching_batch` a batch's classes for its owner or coaches, `turf_ground` a ground's page, `turf_order` your turf booking, `vendor_ground` a ground's board for its owner or team, `stay_property` a PG or hostel's page, `stay_order` your PG or hostel reservation, `vendor_property` a property's bed board for its owner or team, `store` a local shop's page, `store_product` one of its products, `store_order` your order at a local shop, `vendor_store_order` an order at the desk of a local shop you own or work at, `gig` a freelancer's gig, `gig_order` your freelance order, `vendor_gig_order` an order you are doing as a freelancer, `freelance` your Freelancing home (`id` is your freelancer business), `freelance_payments` Payments in Freelancing, sent instead of `payments` when all your businesses are freelancer ones (`id` is the payout); apps that don't know a screen ignore it, `salon` and `clinic` a place's page, `salon_order` and `clinic_order` your appointment, `vendor_salon` and `vendor_clinic` a place's board for its owner or team, `halls` a function hall venue's page, `hall_order` your hall booking, `vendor_halls` a venue's calendar for its owner or team (`id` is the venue), `institution` an institution's page, `institution_requests` its students' join requests for its representatives, `gym` a gym's page, `gym_order` your gym membership, `vendor_gym` a gym's desk for its owner or team, `grocery` a grocery store's page, `grocery_product` one of its products, `grocery_order` your grocery order, `vendor_grocery_order` an order at the desk of a grocery store you own or work at; `id` says which */
-                                    screen: "post" | "verification" | "business" | "order" | "shop_order" | "profile" | "payments" | "work" | "team" | "work_order" | "reviews" | "work_reviews" | "delivery_job" | "delivery_earnings" | "support" | "event" | "event_order" | "vendor_event" | "coaching_course" | "coaching_order" | "vendor_course" | "coaching_batch" | "turf_ground" | "turf_order" | "vendor_ground" | "stay_property" | "stay_order" | "vendor_property" | "store" | "store_product" | "store_order" | "vendor_store_order" | "gig" | "gig_order" | "vendor_gig_order" | "freelance" | "freelance_payments" | "salon" | "salon_order" | "vendor_salon" | "clinic" | "clinic_order" | "vendor_clinic" | "halls" | "hall_order" | "vendor_halls" | "institution" | "institution_requests" | "gym" | "gym_order" | "vendor_gym" | "grocery" | "grocery_product" | "grocery_order" | "vendor_grocery_order";
+                                    /** @description `verification` opens the KYC screen (`id` is the track: base or delivery), `business` one of your businesses in the vendor portal, `order` one of your print orders, `shop_order` an order to your shop in the vendor portal, `profile` someone's profile (by user id), `payments` Payments in the vendor portal (`id` is the payout), `work` the Work area (`id` is the place on the team), `team` a business's Team in the vendor portal (`id` is the business), `work_order` an order to a shop you work at, in the Work area, `reviews` a business's reviews in the vendor portal (`id` is the business), `work_reviews` the reviews of a shop you work at (`id` is the place on the team), `delivery_job` a delivery in the Ruxstar Delivery app and `delivery_earnings` Earnings in the Ruxstar Delivery app (`id` is the payout), `support` one of your help tickets, `event` an event's page, `event_order` your tickets for an event (`id` is the ticket order), `vendor_event` one of your events in the vendor portal, `coaching_course` a course's page, `coaching_order` your enrolment or demo class, `vendor_course` one of your courses in the vendor portal, `coaching_batch` a batch's classes for its owner or coaches, `turf_ground` a ground's page, `turf_order` your turf booking, `vendor_ground` a ground's board for its owner or team, `stay_property` a PG or hostel's page, `stay_order` your PG or hostel reservation, `vendor_property` a property's bed board for its owner or team, `store` a local shop's page, `store_product` one of its products, `store_order` your order at a local shop, `vendor_store_order` an order at the desk of a local shop you own or work at, `gig` a freelancer's gig, `gig_order` your freelance order, `vendor_gig_order` an order you are doing as a freelancer, `freelance` your Freelancing home (`id` is your freelancer business), `freelance_payments` Payments in Freelancing, sent instead of `payments` when all your businesses are freelancer ones (`id` is the payout); apps that don't know a screen ignore it, `salon` and `clinic` a place's page, `salon_order` and `clinic_order` your appointment, `vendor_salon` and `vendor_clinic` a place's board for its owner or team, `halls` a function hall venue's page, `hall_order` your hall booking, `vendor_halls` a venue's calendar for its owner or team (`id` is the venue), `institution` an institution's page, `institution_requests` its students' join requests for its representatives, `institution_ambassadors` its ambassador applications for its representatives, `institution_welcome_kit` its welcome kit for its representatives (`id` is the institution), `console_institution` an institution in the Ruxstar console, `certificates` your certificates on your education board (`id` is the certificate), `gym` a gym's page, `gym_order` your gym membership, `vendor_gym` a gym's desk for its owner or team, `grocery` a grocery store's page, `grocery_product` one of its products, `grocery_order` your grocery order, `vendor_grocery_order` an order at the desk of a grocery store you own or work at, `community` a community or club, `club_proposals` a college community's club proposals (`id` is the college community); `id` says which */
+                                    screen: "post" | "verification" | "business" | "order" | "shop_order" | "profile" | "payments" | "work" | "team" | "work_order" | "reviews" | "work_reviews" | "delivery_job" | "delivery_earnings" | "support" | "event" | "event_order" | "vendor_event" | "coaching_course" | "coaching_order" | "vendor_course" | "coaching_batch" | "turf_ground" | "turf_order" | "vendor_ground" | "stay_property" | "stay_order" | "vendor_property" | "store" | "store_product" | "store_order" | "vendor_store_order" | "gig" | "gig_order" | "vendor_gig_order" | "freelance" | "freelance_payments" | "salon" | "salon_order" | "vendor_salon" | "clinic" | "clinic_order" | "vendor_clinic" | "halls" | "hall_order" | "vendor_halls" | "institution" | "institution_requests" | "institution_ambassadors" | "institution_welcome_kit" | "console_institution" | "certificates" | "gym" | "gym_order" | "vendor_gym" | "grocery" | "grocery_product" | "grocery_order" | "vendor_grocery_order" | "community" | "club_proposals";
                                     id: string;
                                 };
                                 read: boolean;
@@ -111945,7 +114877,7 @@ export interface paths {
                                     /** @description Amount in paise */
                                     paidOut: number;
                                 };
-                                /** @description Its share of Ruxstar's commission, never of the platform fee */
+                                /** @description Its share of Ruxstar's commission, never of the platform fee. Event tickets earn none. */
                                 sharePercent: number;
                                 /** @description Days from a student's first link that their purchases earn a share */
                                 windowDays: number;
@@ -112037,7 +114969,7 @@ export interface paths {
         put?: never;
         /**
          * Verify a waiting institution: it becomes public, takes students and earns a share
-         * @description Its representatives are checked one by one in the representatives queue. Its college community is made, with its verified representatives as admins and linked students as members. Audited; the person who asked is told.
+         * @description Its representatives are checked one by one in the representatives queue. Its college community is made, with its verified representatives as admins and linked students as members, and its welcome kit drafted. Audited; the person who asked is told.
          */
         post: {
             parameters: {
@@ -112129,7 +115061,7 @@ export interface paths {
                                     /** @description Amount in paise */
                                     paidOut: number;
                                 };
-                                /** @description Its share of Ruxstar's commission, never of the platform fee */
+                                /** @description Its share of Ruxstar's commission, never of the platform fee. Event tickets earn none. */
                                 sharePercent: number;
                                 /** @description Days from a student's first link that their purchases earn a share */
                                 windowDays: number;
@@ -112317,7 +115249,7 @@ export interface paths {
                                     /** @description Amount in paise */
                                     paidOut: number;
                                 };
-                                /** @description Its share of Ruxstar's commission, never of the platform fee */
+                                /** @description Its share of Ruxstar's commission, never of the platform fee. Event tickets earn none. */
                                 sharePercent: number;
                                 /** @description Days from a student's first link that their purchases earn a share */
                                 windowDays: number;
@@ -112505,7 +115437,7 @@ export interface paths {
                                     /** @description Amount in paise */
                                     paidOut: number;
                                 };
-                                /** @description Its share of Ruxstar's commission, never of the platform fee */
+                                /** @description Its share of Ruxstar's commission, never of the platform fee. Event tickets earn none. */
                                 sharePercent: number;
                                 /** @description Days from a student's first link that their purchases earn a share */
                                 windowDays: number;
@@ -112687,7 +115619,7 @@ export interface paths {
                                     /** @description Amount in paise */
                                     paidOut: number;
                                 };
-                                /** @description Its share of Ruxstar's commission, never of the platform fee */
+                                /** @description Its share of Ruxstar's commission, never of the platform fee. Event tickets earn none. */
                                 sharePercent: number;
                                 /** @description Days from a student's first link that their purchases earn a share */
                                 windowDays: number;
@@ -112880,7 +115812,7 @@ export interface paths {
                                     /** @description Amount in paise */
                                     paidOut: number;
                                 };
-                                /** @description Its share of Ruxstar's commission, never of the platform fee */
+                                /** @description Its share of Ruxstar's commission, never of the platform fee. Event tickets earn none. */
                                 sharePercent: number;
                                 /** @description Days from a student's first link that their purchases earn a share */
                                 windowDays: number;
@@ -113147,9 +116079,9 @@ export interface paths {
                                 };
                                 entries: {
                                     id: string;
-                                    /** @description `share`: its part of Ruxstar's commission on a student's purchase. `clawback` takes back a share after a refund. `tickets`: the organiser's share of a booking for one of its communities' events, available since the event ended */
+                                    /** @description `share`: its part of Ruxstar's commission on a student's purchase; event tickets earn none, whoever runs the event. `clawback` takes back a share after a refund. `tickets`: the organiser's share of a booking for one of its communities' events, available since the event ended */
                                     kind: "share" | "clawback" | "tickets";
-                                    /** @description Where the student bought: pod, events, coaching, stays, turf, shop, gigs, salon, clinic, halls, gym or grocery. `events` for tickets */
+                                    /** @description Where the student bought: pod, coaching, stays, turf, shop, gigs, salon, clinic, halls, gym or grocery. `events` for tickets, and on shares booked on tickets before they stopped earning one */
                                     module: string;
                                     /** @description Paise, minus for a clawback */
                                     amount: number;
@@ -113157,6 +116089,15 @@ export interface paths {
                                     commission: number;
                                     /** @description 0 on tickets */
                                     percent: number;
+                                    /** @description The version of the Ruxstar share rule that set `percent`. Null when the institution's own share did, and on tickets */
+                                    rule: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        version: number;
+                                        /** @description What a share rule matches on a purchase: `module` the selling business's module, `business` the business itself, `state`, `city` or `pincode` where the business is. The most specific active rule wins: business, pincode, city, state, module, then the institution's own share. */
+                                        scope: "module" | "business" | "state" | "city" | "pincode";
+                                        value: string;
+                                    } | null;
                                     /** Format: date-time */
                                     purchasedAt: string;
                                     /** Format: date-time */
@@ -113806,6 +116747,1517 @@ export interface paths {
                                     }[];
                                 }[];
                                 decidedAt: string | null;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/ruxstar/institution-share-rules": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Share rules for every institution, the latest changed first
+         * @description Current rules, or removed ones with `removed`. Filter by scope.
+         */
+        get: {
+            parameters: {
+                query?: {
+                    cursor?: string;
+                    limit?: number;
+                    /** @description What a share rule matches on a purchase: `module` the selling business's module, `business` the business itself, `state`, `city` or `pincode` where the business is. The most specific active rule wins: business, pincode, city, state, module, then the institution's own share. */
+                    scope?: "module" | "business" | "state" | "city" | "pincode";
+                    /** @description Removed rules instead of current ones */
+                    removed?: boolean;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                /** @description Its latest version. Shares name the version that set their percent */
+                                version: number;
+                                /** @description What a share rule matches on a purchase: `module` the selling business's module, `business` the business itself, `state`, `city` or `pincode` where the business is. The most specific active rule wins: business, pincode, city, state, module, then the institution's own share. */
+                                scope: "module" | "business" | "state" | "city" | "pincode";
+                                /** @description As matched: a module, a business id, a state or city in lower case, or a pincode */
+                                value: string;
+                                /** @description As typed */
+                                label: string;
+                                /** @description On a `business` rule */
+                                business: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    module: string;
+                                } | null;
+                                percent: number;
+                                active: boolean;
+                                note: string | null;
+                                removed: boolean;
+                                by: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    username: string | null;
+                                    avatarUrl: string | null;
+                                };
+                                /** Format: date-time */
+                                updatedAt: string;
+                                /** Format: date-time */
+                                createdAt: string;
+                            }[];
+                            meta: {
+                                requestId: string;
+                                nextCursor: string | null;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        /**
+         * Add a share rule: the share of Ruxstar's commission on purchases from a module, a business, or a state, city or pincode
+         * @description Applies to every institution's share of commission released from now on, instead of its own share, when it is the most specific active rule that matches: business, pincode, city, state, then module. Location is the selling business's; businesses without a pincode match only state and city rules. 0% shares nothing on matching purchases. One rule per scope and value. Audited.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** @description What a share rule matches on a purchase: `module` the selling business's module, `business` the business itself, `state`, `city` or `pincode` where the business is. The most specific active rule wins: business, pincode, city, state, module, then the institution's own share. */
+                        scope: "module" | "business" | "state" | "city" | "pincode";
+                        /** @description A module (pod, events, coaching, stays, turf, shop, gigs, salon, clinic, halls, gym or grocery), a business id, a state, a city, or a 6-digit pincode */
+                        value: string;
+                        /** @description Of Ruxstar's commission, never the platform fee. 0 shares nothing on matching purchases. */
+                        percent: number;
+                        /** @description An inactive rule is skipped. Defaults to true. */
+                        active?: boolean;
+                        /** @description Why, for the Ruxstar team */
+                        note?: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                /** @description Its latest version. Shares name the version that set their percent */
+                                version: number;
+                                /** @description What a share rule matches on a purchase: `module` the selling business's module, `business` the business itself, `state`, `city` or `pincode` where the business is. The most specific active rule wins: business, pincode, city, state, module, then the institution's own share. */
+                                scope: "module" | "business" | "state" | "city" | "pincode";
+                                /** @description As matched: a module, a business id, a state or city in lower case, or a pincode */
+                                value: string;
+                                /** @description As typed */
+                                label: string;
+                                /** @description On a `business` rule */
+                                business: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    module: string;
+                                } | null;
+                                percent: number;
+                                active: boolean;
+                                note: string | null;
+                                removed: boolean;
+                                by: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    username: string | null;
+                                    avatarUrl: string | null;
+                                };
+                                /** Format: date-time */
+                                updatedAt: string;
+                                /** Format: date-time */
+                                createdAt: string;
+                                /** @description Newest first */
+                                versions: {
+                                    version: number;
+                                    percent: number;
+                                    active: boolean;
+                                    note: string | null;
+                                    by: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        username: string | null;
+                                        avatarUrl: string | null;
+                                    };
+                                    /** Format: date-time */
+                                    at: string;
+                                    /** @description When the next version replaced it or the rule was removed. Null on the current one */
+                                    endedAt: string | null;
+                                }[];
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/ruxstar/institution-share-rules/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** A share rule with every version of it */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                /** @description Its latest version. Shares name the version that set their percent */
+                                version: number;
+                                /** @description What a share rule matches on a purchase: `module` the selling business's module, `business` the business itself, `state`, `city` or `pincode` where the business is. The most specific active rule wins: business, pincode, city, state, module, then the institution's own share. */
+                                scope: "module" | "business" | "state" | "city" | "pincode";
+                                /** @description As matched: a module, a business id, a state or city in lower case, or a pincode */
+                                value: string;
+                                /** @description As typed */
+                                label: string;
+                                /** @description On a `business` rule */
+                                business: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    module: string;
+                                } | null;
+                                percent: number;
+                                active: boolean;
+                                note: string | null;
+                                removed: boolean;
+                                by: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    username: string | null;
+                                    avatarUrl: string | null;
+                                };
+                                /** Format: date-time */
+                                updatedAt: string;
+                                /** Format: date-time */
+                                createdAt: string;
+                                /** @description Newest first */
+                                versions: {
+                                    version: number;
+                                    percent: number;
+                                    active: boolean;
+                                    note: string | null;
+                                    by: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        username: string | null;
+                                        avatarUrl: string | null;
+                                    };
+                                    /** Format: date-time */
+                                    at: string;
+                                    /** @description When the next version replaced it or the rule was removed. Null on the current one */
+                                    endedAt: string | null;
+                                }[];
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        /**
+         * Remove a share rule
+         * @description Its versions stay, for the shares they set. A new rule for the same scope and value can be added after. Audited.
+         */
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                /** @description Its latest version. Shares name the version that set their percent */
+                                version: number;
+                                /** @description What a share rule matches on a purchase: `module` the selling business's module, `business` the business itself, `state`, `city` or `pincode` where the business is. The most specific active rule wins: business, pincode, city, state, module, then the institution's own share. */
+                                scope: "module" | "business" | "state" | "city" | "pincode";
+                                /** @description As matched: a module, a business id, a state or city in lower case, or a pincode */
+                                value: string;
+                                /** @description As typed */
+                                label: string;
+                                /** @description On a `business` rule */
+                                business: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    module: string;
+                                } | null;
+                                percent: number;
+                                active: boolean;
+                                note: string | null;
+                                removed: boolean;
+                                by: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    username: string | null;
+                                    avatarUrl: string | null;
+                                };
+                                /** Format: date-time */
+                                updatedAt: string;
+                                /** Format: date-time */
+                                createdAt: string;
+                                /** @description Newest first */
+                                versions: {
+                                    version: number;
+                                    percent: number;
+                                    active: boolean;
+                                    note: string | null;
+                                    by: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        username: string | null;
+                                        avatarUrl: string | null;
+                                    };
+                                    /** Format: date-time */
+                                    at: string;
+                                    /** @description When the next version replaced it or the rule was removed. Null on the current one */
+                                    endedAt: string | null;
+                                }[];
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        options?: never;
+        head?: never;
+        /**
+         * Change a share rule's percent, switch it on or off, or change its note
+         * @description Saves a new version and keeps the one before. Commission released before the change keeps the version that was in force. Audited.
+         */
+        patch: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** @description Of Ruxstar's commission, never the platform fee. 0 shares nothing on matching purchases. */
+                        percent?: number;
+                        active?: boolean;
+                        note?: string | null;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                /** @description Its latest version. Shares name the version that set their percent */
+                                version: number;
+                                /** @description What a share rule matches on a purchase: `module` the selling business's module, `business` the business itself, `state`, `city` or `pincode` where the business is. The most specific active rule wins: business, pincode, city, state, module, then the institution's own share. */
+                                scope: "module" | "business" | "state" | "city" | "pincode";
+                                /** @description As matched: a module, a business id, a state or city in lower case, or a pincode */
+                                value: string;
+                                /** @description As typed */
+                                label: string;
+                                /** @description On a `business` rule */
+                                business: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    module: string;
+                                } | null;
+                                percent: number;
+                                active: boolean;
+                                note: string | null;
+                                removed: boolean;
+                                by: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    username: string | null;
+                                    avatarUrl: string | null;
+                                };
+                                /** Format: date-time */
+                                updatedAt: string;
+                                /** Format: date-time */
+                                createdAt: string;
+                                /** @description Newest first */
+                                versions: {
+                                    version: number;
+                                    percent: number;
+                                    active: boolean;
+                                    note: string | null;
+                                    by: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        username: string | null;
+                                        avatarUrl: string | null;
+                                    };
+                                    /** Format: date-time */
+                                    at: string;
+                                    /** @description When the next version replaced it or the rule was removed. Null on the current one */
+                                    endedAt: string | null;
+                                }[];
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        trace?: never;
+    };
+    "/v1/ruxstar/ambassadors": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Campus ambassador applications and ambassadors, newest first: open applications by default */
+        get: {
+            parameters: {
+                query?: {
+                    cursor?: string;
+                    limit?: number;
+                    /** @description `applied` waits for Ruxstar. `approved`: in the position. `withdrawn` by the student, `removed` by Ruxstar, `ended` when their student link ended */
+                    status?: "applied" | "approved" | "rejected" | "withdrawn" | "removed" | "ended";
+                    /** @description MongoDB ObjectId as hex */
+                    institutionId?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                /** @description One ambassador per position at each college. `event_lead` and `content_creator` can post in its college community and run its events. */
+                                position: "campus_lead" | "community_lead" | "content_creator" | "business_lead" | "event_lead";
+                                user: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    username: string | null;
+                                    avatarUrl: string | null;
+                                };
+                                pitch: string;
+                                /** @description `applied` waits for Ruxstar. `approved`: in the position. `withdrawn` by the student, `removed` by Ruxstar, `ended` when their student link ended */
+                                status: "applied" | "approved" | "rejected" | "withdrawn" | "removed" | "ended";
+                                /** @description The college's representatives who back it */
+                                endorsements: {
+                                    user: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        username: string | null;
+                                        avatarUrl: string | null;
+                                    };
+                                    /** Format: date-time */
+                                    at: string;
+                                }[];
+                                /** @description Why Ruxstar turned it down or removed them */
+                                reason: string | null;
+                                decidedAt: string | null;
+                                endedAt: string | null;
+                                /** Format: date-time */
+                                createdAt: string;
+                                institution: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                            }[];
+                            meta: {
+                                requestId: string;
+                                nextCursor: string | null;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/ruxstar/ambassadors/{id}/approve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Approve an ambassador application: they take the position
+         * @description Only while they are a linked student and no one holds the position. An event lead or content creator becomes a poster in the college community. Audited; they are told.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                /** @description One ambassador per position at each college. `event_lead` and `content_creator` can post in its college community and run its events. */
+                                position: "campus_lead" | "community_lead" | "content_creator" | "business_lead" | "event_lead";
+                                user: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    username: string | null;
+                                    avatarUrl: string | null;
+                                };
+                                pitch: string;
+                                /** @description `applied` waits for Ruxstar. `approved`: in the position. `withdrawn` by the student, `removed` by Ruxstar, `ended` when their student link ended */
+                                status: "applied" | "approved" | "rejected" | "withdrawn" | "removed" | "ended";
+                                /** @description The college's representatives who back it */
+                                endorsements: {
+                                    user: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        username: string | null;
+                                        avatarUrl: string | null;
+                                    };
+                                    /** Format: date-time */
+                                    at: string;
+                                }[];
+                                /** @description Why Ruxstar turned it down or removed them */
+                                reason: string | null;
+                                decidedAt: string | null;
+                                endedAt: string | null;
+                                /** Format: date-time */
+                                createdAt: string;
+                                institution: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/ruxstar/ambassadors/{id}/reject": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Turn down an ambassador application, with the reason they see
+         * @description They can apply again. Audited.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        reason: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                /** @description One ambassador per position at each college. `event_lead` and `content_creator` can post in its college community and run its events. */
+                                position: "campus_lead" | "community_lead" | "content_creator" | "business_lead" | "event_lead";
+                                user: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    username: string | null;
+                                    avatarUrl: string | null;
+                                };
+                                pitch: string;
+                                /** @description `applied` waits for Ruxstar. `approved`: in the position. `withdrawn` by the student, `removed` by Ruxstar, `ended` when their student link ended */
+                                status: "applied" | "approved" | "rejected" | "withdrawn" | "removed" | "ended";
+                                /** @description The college's representatives who back it */
+                                endorsements: {
+                                    user: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        username: string | null;
+                                        avatarUrl: string | null;
+                                    };
+                                    /** Format: date-time */
+                                    at: string;
+                                }[];
+                                /** @description Why Ruxstar turned it down or removed them */
+                                reason: string | null;
+                                decidedAt: string | null;
+                                endedAt: string | null;
+                                /** Format: date-time */
+                                createdAt: string;
+                                institution: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/ruxstar/ambassadors/{id}/remove": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Remove an ambassador from their position, with the reason they see
+         * @description A poster role that came with the position goes back to member; admins stay admins. Audited.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        reason: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                /** @description One ambassador per position at each college. `event_lead` and `content_creator` can post in its college community and run its events. */
+                                position: "campus_lead" | "community_lead" | "content_creator" | "business_lead" | "event_lead";
+                                user: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    username: string | null;
+                                    avatarUrl: string | null;
+                                };
+                                pitch: string;
+                                /** @description `applied` waits for Ruxstar. `approved`: in the position. `withdrawn` by the student, `removed` by Ruxstar, `ended` when their student link ended */
+                                status: "applied" | "approved" | "rejected" | "withdrawn" | "removed" | "ended";
+                                /** @description The college's representatives who back it */
+                                endorsements: {
+                                    user: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        username: string | null;
+                                        avatarUrl: string | null;
+                                    };
+                                    /** Format: date-time */
+                                    at: string;
+                                }[];
+                                /** @description Why Ruxstar turned it down or removed them */
+                                reason: string | null;
+                                decidedAt: string | null;
+                                endedAt: string | null;
+                                /** Format: date-time */
+                                createdAt: string;
+                                institution: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/ruxstar/institutions/{id}/welcome-kit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A verified college's welcome kit
+         * @description Made when Ruxstar verifies the college, with a QR code opening its college community and a drafted announcement.
+         */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                institutionId: string;
+                                /** @description MongoDB ObjectId as hex */
+                                communityId: string;
+                                /** @description The college community's page on the website. The QR code opens it. */
+                                link: string;
+                                qr: {
+                                    /** @description A PNG */
+                                    url: string;
+                                    width: number;
+                                };
+                                /** @description Posted in the college community when the representatives approve the kit */
+                                announcement: string;
+                                poster: {
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                    /** @description Narrower copies of the same photo, narrowest first, for grids and small screens. Empty for photos posted before they existed. */
+                                    smaller: {
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                    }[];
+                                } | null;
+                                /** @description A link to the reel. Videos aren't uploaded to Ruxstar. */
+                                reelUrl: string | null;
+                                /** @description `draft` while Ruxstar prepares it; the representatives see it once `ready`. `changes`: they asked for changes in `note`. `approved` posted the announcement in the college community */
+                                status: "draft" | "ready" | "changes" | "approved";
+                                /** @description The changes the representatives asked for */
+                                note: string | null;
+                                sentAt: string | null;
+                                decidedBy: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    username: string | null;
+                                    avatarUrl: string | null;
+                                } | null;
+                                decidedAt: string | null;
+                                /** @description The welcome post, once approved */
+                                postId: string | null;
+                                /** Format: date-time */
+                                updatedAt: string;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        /**
+         * Change the welcome announcement
+         * @description Until the college approves the kit. Audited.
+         */
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        announcement: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                institutionId: string;
+                                /** @description MongoDB ObjectId as hex */
+                                communityId: string;
+                                /** @description The college community's page on the website. The QR code opens it. */
+                                link: string;
+                                qr: {
+                                    /** @description A PNG */
+                                    url: string;
+                                    width: number;
+                                };
+                                /** @description Posted in the college community when the representatives approve the kit */
+                                announcement: string;
+                                poster: {
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                    /** @description Narrower copies of the same photo, narrowest first, for grids and small screens. Empty for photos posted before they existed. */
+                                    smaller: {
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                    }[];
+                                } | null;
+                                /** @description A link to the reel. Videos aren't uploaded to Ruxstar. */
+                                reelUrl: string | null;
+                                /** @description `draft` while Ruxstar prepares it; the representatives see it once `ready`. `changes`: they asked for changes in `note`. `approved` posted the announcement in the college community */
+                                status: "draft" | "ready" | "changes" | "approved";
+                                /** @description The changes the representatives asked for */
+                                note: string | null;
+                                sentAt: string | null;
+                                decidedBy: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    username: string | null;
+                                    avatarUrl: string | null;
+                                } | null;
+                                decidedAt: string | null;
+                                /** @description The welcome post, once approved */
+                                postId: string | null;
+                                /** Format: date-time */
+                                updatedAt: string;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/ruxstar/institutions/{id}/welcome-kit/poster": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Put a poster in the welcome kit, or take it off
+         * @description Upload it first with POST /social/media. It is posted with the announcement. Until the college approves the kit. Audited.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** @description A photo you uploaded with POST /social/media; null takes the poster off */
+                        photoId: string | null;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                institutionId: string;
+                                /** @description MongoDB ObjectId as hex */
+                                communityId: string;
+                                /** @description The college community's page on the website. The QR code opens it. */
+                                link: string;
+                                qr: {
+                                    /** @description A PNG */
+                                    url: string;
+                                    width: number;
+                                };
+                                /** @description Posted in the college community when the representatives approve the kit */
+                                announcement: string;
+                                poster: {
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                    /** @description Narrower copies of the same photo, narrowest first, for grids and small screens. Empty for photos posted before they existed. */
+                                    smaller: {
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                    }[];
+                                } | null;
+                                /** @description A link to the reel. Videos aren't uploaded to Ruxstar. */
+                                reelUrl: string | null;
+                                /** @description `draft` while Ruxstar prepares it; the representatives see it once `ready`. `changes`: they asked for changes in `note`. `approved` posted the announcement in the college community */
+                                status: "draft" | "ready" | "changes" | "approved";
+                                /** @description The changes the representatives asked for */
+                                note: string | null;
+                                sentAt: string | null;
+                                decidedBy: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    username: string | null;
+                                    avatarUrl: string | null;
+                                } | null;
+                                decidedAt: string | null;
+                                /** @description The welcome post, once approved */
+                                postId: string | null;
+                                /** Format: date-time */
+                                updatedAt: string;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/ruxstar/institutions/{id}/welcome-kit/reel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Put a link to a reel in the welcome kit, or take it off
+         * @description Videos aren't uploaded to Ruxstar: link to where the reel is. Until the college approves the kit. Audited.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        url: string | null;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                institutionId: string;
+                                /** @description MongoDB ObjectId as hex */
+                                communityId: string;
+                                /** @description The college community's page on the website. The QR code opens it. */
+                                link: string;
+                                qr: {
+                                    /** @description A PNG */
+                                    url: string;
+                                    width: number;
+                                };
+                                /** @description Posted in the college community when the representatives approve the kit */
+                                announcement: string;
+                                poster: {
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                    /** @description Narrower copies of the same photo, narrowest first, for grids and small screens. Empty for photos posted before they existed. */
+                                    smaller: {
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                    }[];
+                                } | null;
+                                /** @description A link to the reel. Videos aren't uploaded to Ruxstar. */
+                                reelUrl: string | null;
+                                /** @description `draft` while Ruxstar prepares it; the representatives see it once `ready`. `changes`: they asked for changes in `note`. `approved` posted the announcement in the college community */
+                                status: "draft" | "ready" | "changes" | "approved";
+                                /** @description The changes the representatives asked for */
+                                note: string | null;
+                                sentAt: string | null;
+                                decidedBy: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    username: string | null;
+                                    avatarUrl: string | null;
+                                } | null;
+                                decidedAt: string | null;
+                                /** @description The welcome post, once approved */
+                                postId: string | null;
+                                /** Format: date-time */
+                                updatedAt: string;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/ruxstar/institutions/{id}/welcome-kit/send": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Send the welcome kit to the college's verified representatives to review
+         * @description A draft, or after they asked for changes. They approve it, which posts the announcement, or ask for changes. Audited; they are told.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                institutionId: string;
+                                /** @description MongoDB ObjectId as hex */
+                                communityId: string;
+                                /** @description The college community's page on the website. The QR code opens it. */
+                                link: string;
+                                qr: {
+                                    /** @description A PNG */
+                                    url: string;
+                                    width: number;
+                                };
+                                /** @description Posted in the college community when the representatives approve the kit */
+                                announcement: string;
+                                poster: {
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                    /** @description Narrower copies of the same photo, narrowest first, for grids and small screens. Empty for photos posted before they existed. */
+                                    smaller: {
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                    }[];
+                                } | null;
+                                /** @description A link to the reel. Videos aren't uploaded to Ruxstar. */
+                                reelUrl: string | null;
+                                /** @description `draft` while Ruxstar prepares it; the representatives see it once `ready`. `changes`: they asked for changes in `note`. `approved` posted the announcement in the college community */
+                                status: "draft" | "ready" | "changes" | "approved";
+                                /** @description The changes the representatives asked for */
+                                note: string | null;
+                                sentAt: string | null;
+                                decidedBy: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    username: string | null;
+                                    avatarUrl: string | null;
+                                } | null;
+                                decidedAt: string | null;
+                                /** @description The welcome post, once approved */
+                                postId: string | null;
+                                /** Format: date-time */
+                                updatedAt: string;
                             };
                             meta: {
                                 requestId: string;

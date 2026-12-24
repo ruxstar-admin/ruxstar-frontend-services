@@ -4,7 +4,7 @@ import { useState } from "react";
 import { usePeopleSearch } from "@/components/chat/use-people-search";
 import { Avatar } from "@/components/profile/Avatar";
 import { Icon } from "@/components/ui";
-import type { PublicProfile } from "@/lib/api/account";
+import type { ProfileCard } from "@/lib/api/account";
 import chat from "@/components/chat/chat.module.css";
 import styles from "./team.module.css";
 
@@ -12,8 +12,8 @@ const MIN_CHARS = 2;
 const MAX_SHOWN = 8;
 
 interface PersonSearchProps {
-  picked: PublicProfile | null;
-  onPick: (person: PublicProfile | null) => void;
+  picked: ProfileCard | null;
+  onPick: (person: ProfileCard | null) => void;
   /** People already on the team or invited: shown, but they can't be picked again. */
   taken: ReadonlySet<string>;
   error?: string;
