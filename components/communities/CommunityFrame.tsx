@@ -155,6 +155,22 @@ function Header({ community: c, setCommunity }: { community: Community; setCommu
   const [busy, setBusy] = useState(false);
   const [joining, setJoining] = useState(false);
   const [leaving, setLeaving] = useState(false);
+  const [collegeRep, setCollegeRep] = useState(false);
+
+  // A club's heads are chosen by its college's representatives, which only the college's own view says.
+  const parentId = c.kind === "club" ? (c.parent?.id ?? null) : null;
+  const meId = me?.id;
+  useEffect(() => {
+    if (!parentId || !meId) return;
+    let live = true;
+    getCommunity(parentId).then(
+      (p) => live && setCollegeRep(isCollegeAdmin(p)),
+      () => undefined,
+    );
+    return () => {
+      live = false;
+    };
+  }, [parentId, meId]);
 
   const college = c.college;
   const held = college?.status === "suspended";
@@ -250,6 +266,11 @@ function Header({ community: c, setCommunity }: { community: Community; setCommu
           {!college && admin && (
             <ButtonLink href={`/communities/${c.id}/edit`} variant="secondary" icon={<Icon name="edit" size={18} />}>
               Edit
+            </ButtonLink>
+          )}
+          {collegeRep && parentId && (
+            <ButtonLink href={`/communities/${c.id}/heads`} variant="secondary" icon={<Icon name="users" size={18} />}>
+              Heads
             </ButtonLink>
           )}
         </div>

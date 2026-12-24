@@ -163,7 +163,7 @@ function Members({ community, setCommunity }: { community: Community; setCommuni
                 <span className={social.rowTitle}>{mine ? `${m.name} (you)` : m.name}</span>
                 <span className={social.rowSub}>@{m.username}</span>
               </span>
-              {m.role !== "member" && <Tag tone="solid">{college && m.role === "admin" ? "Representative" : ROLE_LABEL[m.role]}</Tag>}
+              {m.role !== "member" && <Tag tone="solid">{m.role === "admin" && college ? "Representative" : m.role === "admin" && community.kind === "club" ? "Head" : ROLE_LABEL[m.role]}</Tag>}
             </Link>
             {admin && !mine && !(college && m.role === "admin") && (
               <MemberMenu

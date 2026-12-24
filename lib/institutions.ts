@@ -68,7 +68,18 @@ type Linked = { id: string; communityId: string | null };
 
 /** Its college community once Ruxstar verified it; before that, the page that shows it waiting. */
 export const institutionHref = (i: Linked) => (i.communityId ? `/communities/${i.communityId}` : `/institutions/${i.id}`);
-export type ManagePage = "edit" | "proof" | "representatives" | "requests" | "students" | "clubs" | "earnings";
+export type ManagePage =
+  | "edit"
+  | "proof"
+  | "representatives"
+  | "requests"
+  | "students"
+  | "clubs"
+  | "club-proposals"
+  | "ambassadors"
+  | "welcome-kit"
+  | "certificates"
+  | "earnings";
 
 /** Under its college community once there is one; editing and your proof also work before, while Ruxstar checks it. */
 const manageRoot = (i: Linked) => (i.communityId ? `/communities/${i.communityId}/manage` : `/institutions/${i.id}/manage`);

@@ -6,12 +6,13 @@ import { CommunityRow } from "@/components/communities/CommunityRow";
 import { Managed, NotVerifiedNote } from "@/components/institutions/manage";
 import { useOnSignedOut } from "@/components/social/session";
 import { usePages } from "@/components/social/use-pages";
-import { Button, Input, Skeleton, useToast } from "@/components/ui";
+import { Button, ButtonLink, Icon, Input, Skeleton, useToast } from "@/components/ui";
 import { Failed, TextArea } from "@/components/vendor/parts";
 import { formError } from "@/lib/api/account";
 import { ApiError, keepIdempotencyKey, newIdempotencyKey } from "@/lib/api/client";
 import { COMMUNITY_ABOUT_MAX, COMMUNITY_NAME_MAX, COMMUNITY_NAME_MIN } from "@/lib/api/communities";
 import { institutionClubs, startClub, type Institution } from "@/lib/api/institutions";
+import { manageHref } from "@/lib/institutions";
 import social from "@/components/social/social.module.css";
 import vendor from "@/components/vendor/vendor.module.css";
 
@@ -107,8 +108,14 @@ export function ClubsScreen({ id }: { id: string }) {
     <Managed id={id}>
       {(i) => (
         <>
-          <h1 className={vendor.title}>Clubs</h1>
+          <div className={vendor.head}>
+            <h1 className={vendor.title}>Clubs</h1>
+            <ButtonLink href={manageHref(i, "club-proposals")} variant="secondary" icon={<Icon name="users" size={18} />}>
+              Club proposals
+            </ButtonLink>
+          </div>
           <NotVerifiedNote institution={i} />
+          <p className={vendor.faint}>To change who runs a club, open it and choose Heads.</p>
           <Clubs institution={i} />
           {i.status === "verified" && <StartClub institution={i} />}
         </>

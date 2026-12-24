@@ -16,6 +16,11 @@ export type College = NonNullable<Community["college"]>;
 export type CommunityMember = Json<"/v1/social/communities/{id}/members", "get">["data"][number];
 /** After joining. `requested`: a college's representatives still have to link you as its student. */
 export type Joined = Json<"/v1/social/communities/{id}/join", "post">["data"];
+/** A student's idea for a club in their college, which its representatives approve with a head or turn down. */
+export type ClubProposal = Json<"/v1/social/communities/{id}/club-proposals", "get">["data"][number];
+export type ProposalStatus = ClubProposal["status"];
+export type Ambassador = Community["ambassadors"][number];
+export const CLUB_HEADS_MAX = 5;
 /** Only read for a college community. */
 export interface CollegeJoin {
   rollNo?: string;
@@ -108,6 +113,56 @@ export const startCommunityClub = (communityId: string, body: { name: string; ab
   withActionKey("community-club", { communityId, body }, async (key) =>
     (await signedIn(() => unwrap(api.POST("/v1/social/communities/{id}/clubs", { ...id(communityId), body, ...keyed(key) })))).data,
   );
+
+/** Its verified representatives see every proposal; a student only their own. */
+export const clubProposals = async (communityId: string, status: ProposalStatus | null, cursor?: string) =>
+  toPage(
+    await signedIn(() =>
+      unwrap(api.GET("/v1/social/communities/{id}/club-proposals", { params: { path: { id: communityId }, query: { ...(status ? { status } : {}), cursor } } })),
+    ),
+  );
+
+/** A college's linked students only, one pending proposal at a time. Its representatives start clubs themselves. */
+export const proposeClub = (communityId: string, body: { name: string; about?: string }) =>
+  withActionKey("club-propose", { communityId, body }, async (key) =>
+    (await signedIn(() => unwrap(api.POST("/v1/social/communities/{id}/club-proposals", { ...id(communityId), body, ...keyed(key) })))).data,
+  );
+
+/** Makes the club with `headId` (the proposer when left out) as its head. Verified representatives only. */
+export const approveClubProposal = (communityId: string, proposalId: string, headId?: string) =>
+  withActionKey("club-proposal-approve", { communityId, proposalId, headId }, async (key) =>
+    (
+      await signedIn(() =>
+        unwrap(
+          api.POST("/v1/social/communities/{id}/club-proposals/{proposalId}/approve", {
+            params: { path: { id: communityId, proposalId } },
+            body: headId ? { headId } : {},
+            ...keyed(key),
+          }),
+        ),
+      )
+    ).data,
+  );
+
+/** The proposer is told, with the reason, and can propose again. */
+export const rejectClubProposal = (communityId: string, proposalId: string, reason?: string) =>
+  withActionKey("club-proposal-reject", { communityId, proposalId }, async (key) =>
+    (
+      await signedIn(() =>
+        unwrap(
+          api.POST("/v1/social/communities/{id}/club-proposals/{proposalId}/reject", {
+            params: { path: { id: communityId, proposalId } },
+            body: reason ? { reason } : {},
+            ...keyed(key),
+          }),
+        ),
+      )
+    ).data,
+  );
+
+/** A club's heads from now on, its admins: 1 to 5 of its college's linked students or verified representatives. Those representatives only. */
+export const setClubHeads = async (clubId: string, userIds: string[]) =>
+  (await signedIn(() => unwrap(api.PUT("/v1/social/communities/{id}/heads", { ...id(clubId), body: { userIds } })))).data;
 
 /** Admins only. A community always keeps one admin; a college's admins are its verified representatives. */
 export const setMemberRole = (communityId: string, userId: string, role: CommunityRole) =>
