@@ -92,6 +92,10 @@ export const leaveCommunity = (communityId: string) =>
 export const communityPosts = async (communityId: string, cursor?: string) =>
   toPage(await unwrap(api.GET("/v1/social/communities/{id}/posts", { params: { path: { id: communityId }, query: { cursor } } })));
 
+/** Its posts its admins marked as announcements, newest first. */
+export const communityAnnouncements = async (communityId: string, cursor?: string) =>
+  toPage(await unwrap(api.GET("/v1/social/communities/{id}/announcements", { params: { path: { id: communityId }, query: { cursor } } })));
+
 export const communityMembers = async (communityId: string, cursor?: string) =>
   toPage(await unwrap(api.GET("/v1/social/communities/{id}/members", { params: { path: { id: communityId }, query: { cursor } } })));
 

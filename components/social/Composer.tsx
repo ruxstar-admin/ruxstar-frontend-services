@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type ClipboardEvent, type DragEvent, type KeyboardEvent, type PointerEvent } from "react";
 import { Avatar } from "@/components/profile/Avatar";
-import { Button, Icon, Segmented, useToast } from "@/components/ui";
+import { Button, Icon, Segmented, Switch, useToast } from "@/components/ui";
 import { formError, type User } from "@/lib/api/account";
 import { createPost, POST_PHOTO_SIDE, POST_PHOTOS_MAX, POST_TEXT_MAX, uploadPhoto, type Post, type PostKind } from "@/lib/api/social";
 import { shrinkPhoto } from "@/lib/photo";
@@ -58,13 +58,15 @@ export function Composer({
   me: User;
   kind?: PostKind;
   businessId?: string;
-  /** Posts into this community, the only place it then shows. */
-  community?: { id: string; name: string };
+  /** Posts into this community, the only place it then shows. `admin`: may post it as an announcement. */
+  community?: { id: string; name: string; admin?: boolean };
   onPosted: (post: Post) => void;
 }) {
   const toast = useToast();
   const onSignedOut = useOnSignedOut();
   const [text, setText] = useState("");
+  const [membersOnly, setMembersOnly] = useState(false);
+  const [announce, setAnnounce] = useState(false);
   const [drafts, setDrafts] = useState<Draft[]>([]);
   const [shape, setShape] = useState<Shape>("original");
   const [selected, setSelected] = useState<string | null>(null);
@@ -208,12 +210,16 @@ export function Composer({
         kind,
         ...(kind === "business" && businessId ? { businessId } : {}),
         ...(community ? { communityId: community.id } : {}),
+        ...(community && membersOnly ? { visibility: "members" as const } : {}),
+        ...(community?.admin && announce ? { announcement: true } : {}),
       });
       onPosted(post);
       setText("");
       drafts.forEach((d) => removeDraft(d.key));
       setShape("original");
-      toast("Posted.", "success");
+      setMembersOnly(false);
+      setAnnounce(false);
+      toast(post.announcement ? "Posted. Its members are told." : "Posted.", "success");
     } catch (err) {
       if (!onSignedOut(err)) toast(formError(err).message, "danger");
     } finally {
@@ -354,6 +360,18 @@ export function Composer({
           onPaste={onPaste}
           onKeyDown={(e) => (e.metaKey || e.ctrlKey) && e.key === "Enter" && submit()}
         />
+        {community && (
+          <div className={styles.composerOptions}>
+            <Switch checked={membersOnly} onChange={setMembersOnly} description="Only people in the community see it.">
+              Members only
+            </Switch>
+            {community.admin && (
+              <Switch checked={announce} onChange={setAnnounce} description="Its members are told, and it stays under Announcements.">
+                Post as announcement
+              </Switch>
+            )}
+          </div>
+        )}
         <div className={styles.composerBar}>
           <div className={styles.tools}>
             <button type="button" className={styles.photoTool} onClick={() => fileInput.current?.click()} disabled={room === 0} aria-label={`Add photos, ${room} left`}>

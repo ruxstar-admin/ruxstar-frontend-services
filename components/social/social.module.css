@@ -101,6 +101,11 @@
   color: var(--ink-3);
 }
 
+.composerOptions {
+  display: grid;
+  gap: var(--space-2);
+}
+
 .composerBar {
   display: flex;
   align-items: center;

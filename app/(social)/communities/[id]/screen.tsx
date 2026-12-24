@@ -16,13 +16,14 @@ function Posts({ community }: { community: Community }) {
       {me && canPost(community.myRole) && (
         <Composer
           me={me}
-          community={{ id: community.id, name: community.name }}
+          community={{ id: community.id, name: community.name, admin: community.myRole === "admin" }}
           onPosted={(post) => setItems((list) => [post, ...list.filter((p) => p.id !== post.id)])}
         />
       )}
       <PostList
         pages={pages}
         canRemove={community.myRole === "admin"}
+        canAnnounce={community.myRole === "admin"}
         empty={
           <Empty title="No posts yet">
             <p>{canPost(community.myRole) ? "Be the first to post here." : "Its admins have not posted yet."}</p>

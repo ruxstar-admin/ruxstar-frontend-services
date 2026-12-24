@@ -15,10 +15,11 @@ import menu from "@/components/social/PostCard.module.css";
 import social from "@/components/social/social.module.css";
 import styles from "./communities.module.css";
 
-export type CommunityTab = "posts" | "events" | "clubs" | "members" | "about";
+export type CommunityTab = "posts" | "announcements" | "events" | "clubs" | "members" | "about";
 
 const TABS: { tab: CommunityTab; label: string; path: string; colleges?: boolean }[] = [
   { tab: "posts", label: "Posts", path: "" },
+  { tab: "announcements", label: "Announcements", path: "/announcements" },
   { tab: "events", label: "Events", path: "/events" },
   { tab: "clubs", label: "Clubs", path: "/clubs", colleges: true },
   { tab: "members", label: "Members", path: "/members" },
@@ -289,7 +290,7 @@ function Header({ community: c, setCommunity }: { community: Community; setCommu
 }
 
 /**
- * A community of any kind with its tabs: Posts, Events, Clubs (colleges), Members and About. The server page renders it
+ * A community of any kind with its tabs: Posts, Announcements, Events, Clubs (colleges), Members and About. The server page renders it
  * signed out; your place in it comes from a signed-in read here.
  */
 export function CommunityFrame({

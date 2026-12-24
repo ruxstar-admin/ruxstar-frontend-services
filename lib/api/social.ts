@@ -13,6 +13,8 @@ export type Photo = Post["media"][number];
 export type Comment = Json<"/v1/social/posts/{id}/comments", "get">["data"][number];
 export type Notification = Json<"/v1/notifications/", "get">["data"][number];
 export type PostKind = Post["kind"];
+/** `members`: only its community's current members see it. Only community posts can be members-only. */
+export type PostVisibility = Post["visibility"];
 export type ReportReason = paths["/v1/social/posts/{id}/report"]["post"]["requestBody"]["content"]["application/json"]["reason"];
 export type FeedTab = NonNullable<NonNullable<paths["/v1/social/feed"]["get"]["parameters"]["query"]>["tab"]>;
 export type Person = Json<"/v1/social/users/{ref}/followers", "get">["data"][number];
@@ -90,13 +92,31 @@ export const uploadPhoto = async (photo: Blob) => (await signedIn(() => unwrap(p
 
 /**
  * `businessId` names which of the vendor's businesses a business post is for. `communityId` posts into a community,
- * where only its admins and granted posters may post; it shows only there.
+ * where only its admins and granted posters may post; it shows only there. `visibility` and `announcement` are for
+ * community posts only, and only its admins (a club's heads) announce, which tells its members.
  */
-export const createPost = async (body: { text: string; mediaIds: string[]; kind: PostKind; businessId?: string; communityId?: string }) =>
+export const createPost = async (body: {
+  text: string;
+  mediaIds: string[];
+  kind: PostKind;
+  businessId?: string;
+  communityId?: string;
+  visibility?: PostVisibility;
+  announcement?: boolean;
+}) =>
   (await signedIn(() => unwrap(api.POST("/v1/social/posts", { body })))).data;
 
-export const editPost = async (postId: string, text: string) =>
-  (await signedIn(() => unwrap(api.PATCH("/v1/social/posts/{id}", { ...id(postId), body: { text } })))).data;
+/** `visibility` only on a community post. */
+export const editPost = async (postId: string, body: { text: string; visibility?: PostVisibility }) =>
+  (await signedIn(() => unwrap(api.PATCH("/v1/social/posts/{id}", { ...id(postId), body })))).data;
+
+/** A community's admins only (a club's heads). Marking it the first time tells its members. */
+export const setAnnouncement = async (postId: string, on: boolean) =>
+  (
+    await signedIn(() =>
+      unwrap(on ? api.PUT("/v1/social/posts/{id}/announcement", id(postId)) : api.DELETE("/v1/social/posts/{id}/announcement", id(postId))),
+    )
+  ).data;
 
 export const deletePost = (postId: string) => signedIn(() => unwrap(api.DELETE("/v1/social/posts/{id}", id(postId))));
 

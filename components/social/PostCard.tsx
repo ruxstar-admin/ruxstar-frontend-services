@@ -5,9 +5,9 @@ import { memo, useEffect, useRef, useState, type KeyboardEvent as KeyEvent } fro
 import { SharePostDialog } from "@/components/chat/SharePostDialog";
 import { VerifiedTick } from "@/components/kyc/VerifiedTick";
 import { Avatar } from "@/components/profile/Avatar";
-import { Button, ButtonLink, Icon, Tag, useToast } from "@/components/ui";
+import { Button, ButtonLink, Icon, Switch, Tag, useToast } from "@/components/ui";
 import { formError } from "@/lib/api/account";
-import { deletePost, editPost, POST_TEXT_MAX, REPORT_REASONS, reportPost, setLike, setSave, type Post } from "@/lib/api/social";
+import { deletePost, editPost, POST_TEXT_MAX, REPORT_REASONS, reportPost, setAnnouncement, setLike, setSave, type Post } from "@/lib/api/social";
 import { ago, compact, exact } from "@/lib/time";
 import { PostPhotos } from "./PostPhotos";
 import { PostText } from "./PostText";
@@ -24,11 +24,27 @@ interface PostCardProps {
   onComment?: () => void;
   /** A community's admins can delete other people's posts there. */
   canRemove?: boolean;
+  /** A community's admins (a club's heads) mark its posts as announcements. */
+  canAnnounce?: boolean;
 }
 
 type MenuView = "main" | "delete" | "report";
 
-function Menu({ post, onEdit, onRemove, canRemove }: { post: Post; onEdit: () => void; onRemove: (id: string) => void; canRemove?: boolean }) {
+function Menu({
+  post,
+  onEdit,
+  onChange,
+  onRemove,
+  canRemove,
+  canAnnounce,
+}: {
+  post: Post;
+  onEdit: () => void;
+  onChange: (post: Post) => void;
+  onRemove: (id: string) => void;
+  canRemove?: boolean;
+  canAnnounce?: boolean;
+}) {
   const toast = useToast();
   const onSignedOut = useOnSignedOut();
   const [open, setOpen] = useState(false);
@@ -104,6 +120,22 @@ function Menu({ post, onEdit, onRemove, canRemove }: { post: Post; onEdit: () =>
       </button>
       {open && (
         <div ref={list} id={`menu-${post.id}`} className={styles.menu} role="menu" aria-label="Post options" onKeyDown={onMenuKey}>
+          {view === "main" && canAnnounce && post.communityId && (
+            <button
+              type="button"
+              role="menuitem"
+              className={styles.menuItem}
+              disabled={busy}
+              onClick={() =>
+                run(
+                  () => setAnnouncement(post.id, !post.announcement).then(onChange),
+                  () => toast(post.announcement ? "No longer an announcement." : "Marked as an announcement. Its members are told.", "success"),
+                )
+              }
+            >
+              <Icon name="bell" size={18} /> {post.announcement ? "Remove announcement" : "Mark as announcement"}
+            </button>
+          )}
           {view === "main" &&
             (post.mine ? (
               <>
@@ -170,14 +202,19 @@ function Editor({ post, onDone }: { post: Post; onDone: (post?: Post) => void })
   const toast = useToast();
   const onSignedOut = useOnSignedOut();
   const [text, setText] = useState(post.text);
+  const [membersOnly, setMembersOnly] = useState(post.visibility === "members");
   const [saving, setSaving] = useState(false);
   // Same as the app: photos can't be changed here, so an edit always keeps some text.
   const empty = !text.trim();
+  const visibility = membersOnly ? "members" : "public";
+  const unchanged = text.trim() === post.text && visibility === post.visibility;
 
   const save = async () => {
     setSaving(true);
     try {
-      onDone(await editPost(post.id, text.trim()));
+      onDone(
+        await editPost(post.id, { text: text.trim(), ...(visibility !== post.visibility ? { visibility } : {}) }),
+      );
     } catch (err) {
       if (!onSignedOut(err)) toast(formError(err).message, "danger");
       setSaving(false);
@@ -196,12 +233,17 @@ function Editor({ post, onDone }: { post: Post; onDone: (post?: Post) => void })
         autoFocus
         rows={3}
       />
+      {post.communityId && (
+        <Switch checked={membersOnly} onChange={setMembersOnly} description="Only people in the community see it.">
+          Members only
+        </Switch>
+      )}
       <div className={styles.editActions}>
         <span className={styles.count}>{`${text.length}/${POST_TEXT_MAX}`}</span>
         <Button variant="ghost" onClick={() => onDone()}>
           Cancel
         </Button>
-        <Button onClick={save} loading={saving} disabled={empty || text.trim() === post.text}>
+        <Button onClick={save} loading={saving} disabled={empty || unchanged}>
           Save
         </Button>
       </div>
@@ -210,7 +252,7 @@ function Editor({ post, onDone }: { post: Post; onDone: (post?: Post) => void })
 }
 
 /** One post: author, text, photos, and like, comment, share and save. Likes and saves show at once and undo on failure. */
-export const PostCard = memo(function PostCard({ post, onChange, onRemove, eager, onComment, canRemove }: PostCardProps) {
+export const PostCard = memo(function PostCard({ post, onChange, onRemove, eager, onComment, canRemove, canAnnounce }: PostCardProps) {
   const me = useMe();
   const toast = useToast();
   const signInFirst = useSignInFirst();
@@ -282,8 +324,23 @@ export const PostCard = memo(function PostCard({ post, onChange, onRemove, eager
             </span>
           </span>
         </Link>
-        {me && <Menu post={post} onEdit={() => setEditing(true)} onRemove={onRemove} canRemove={canRemove} />}
+        {me && <Menu post={post} onEdit={() => setEditing(true)} onChange={onChange} onRemove={onRemove} canRemove={canRemove} canAnnounce={canAnnounce} />}
       </header>
+
+      {(post.announcement || post.visibility === "members") && (
+        <div className={styles.badges}>
+          {post.announcement && (
+            <Tag tone="solid">
+              <Icon name="bell" size={14} /> Announcement
+            </Tag>
+          )}
+          {post.visibility === "members" && (
+            <Tag>
+              <Icon name="lock" size={14} /> Members only
+            </Tag>
+          )}
+        </div>
+      )}
 
       {editing ? (
         <Editor
