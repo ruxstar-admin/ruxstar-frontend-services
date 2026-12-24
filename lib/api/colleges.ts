@@ -256,3 +256,50 @@ export const myCertificates = async (cursor?: string) =>
 
 export const showCertificate = async (id: string, shown: boolean) =>
   (await signedIn(() => unwrap(api.PATCH("/v1/social/me/certificates/{id}", { params: { path: { id } }, body: { shown } })))).data;
+// Share rules: Ruxstar's share of its commission for every institution, by module, business or place. Each change is a new version.
+
+export type ShareRule = Ok<"/v1/ruxstar/institution-share-rules", "get">["data"][number];
+export type ShareRuleDetail = Ok<"/v1/ruxstar/institution-share-rules/{id}", "get">["data"];
+export type RuleScope = ShareRule["scope"];
+export type RuleInput = NonNullable<paths["/v1/ruxstar/institution-share-rules"]["post"]["requestBody"]>["content"]["application/json"];
+export type RulePatch = NonNullable<paths["/v1/ruxstar/institution-share-rules/{id}"]["patch"]["requestBody"]>["content"]["application/json"];
+
+export const RULE_NOTE_MAX = 200;
+export const RULE_VALUE_MAX = 80;
+
+/** Most specific first: the first active rule that matches a purchase sets the share. */
+export const SCOPES: { value: RuleScope; label: string; line: string }[] = [
+  { value: "business", label: "Business", line: "One business, by its id." },
+  { value: "pincode", label: "Pincode", line: "Businesses with this 6-digit pincode." },
+  { value: "city", label: "City", line: "Businesses in this city." },
+  { value: "state", label: "State", line: "Businesses in this state." },
+  { value: "module", label: "Module", line: "Every business in a module." },
+];
+export const SCOPE_LABEL = Object.fromEntries(SCOPES.map((s) => [s.value, s.label])) as Record<RuleScope, string>;
+
+/** Event tickets earn no share, so there is no rule for them. */
+export const RULE_MODULES = ["pod", "coaching", "stays", "turf", "shop", "gigs", "salon", "clinic", "halls", "gym", "grocery"] as const;
+
+const rule = (id: string) => ({ params: { path: { id } } });
+
+export const shareRules = async (filters: { scope?: RuleScope; removed?: boolean }, cursor?: string) =>
+  toPage(await signedIn(() => unwrap(api.GET("/v1/ruxstar/institution-share-rules", { params: { query: { ...filters, cursor } } }))));
+
+export const shareRule = async (id: string) => (await signedIn(() => unwrap(api.GET("/v1/ruxstar/institution-share-rules/{id}", rule(id))))).data;
+
+/** One rule per scope and value. */
+export const addShareRule = (body: RuleInput) =>
+  withActionKey("share-rule-add", body, async (key) =>
+    (await signedIn(() => unwrap(api.POST("/v1/ruxstar/institution-share-rules", { body, ...keyed(key) })))).data,
+  );
+
+/** A new version of the rule; shares already made keep the version that set them. */
+export const changeShareRule = (id: string, body: RulePatch) =>
+  withActionKey("share-rule-change", { id, ...body }, async (key) =>
+    (await signedIn(() => unwrap(api.PATCH("/v1/ruxstar/institution-share-rules/{id}", { ...rule(id), body, ...keyed(key) })))).data,
+  );
+
+export const removeShareRule = (id: string) =>
+  withActionKey("share-rule-remove", id, async (key) =>
+    (await signedIn(() => unwrap(api.DELETE("/v1/ruxstar/institution-share-rules/{id}", { ...rule(id), ...keyed(key) })))).data,
+  );

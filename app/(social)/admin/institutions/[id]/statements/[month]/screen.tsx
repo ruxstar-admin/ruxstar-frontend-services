@@ -20,7 +20,7 @@ export function ConsoleStatementScreen({ id, month }: { id: string; month: strin
           </ButtonLink>
         </div>
         <h1 className={styles.title}>{monthText(month)}</h1>
-        {error && !data ? <Failed error={error} onRetry={reload} /> : !data ? <Skeleton height={320} radius={16} /> : <StatementView statement={data} />}
+        {error && !data ? <Failed error={error} onRetry={reload} /> : !data ? <Skeleton height={320} radius={16} /> : <StatementView statement={data} rules />}
       </div>
     </Needs>
   );

@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { SCOPE_LABEL } from "@/lib/api/colleges";
 import type { Statement, StatementEntry } from "@/lib/api/institutions";
 import { money } from "@/lib/api/shops";
 import { moduleLabel, plural, signedMoney } from "@/lib/institutions";
@@ -6,7 +8,7 @@ import styles from "./institutions.module.css";
 
 const dayText = (iso: string) => new Date(iso).toLocaleDateString("en-IN", { day: "numeric", month: "short", timeZone: "Asia/Kolkata" });
 
-function EntryRow({ entry: e }: { entry: StatementEntry }) {
+function EntryRow({ entry: e, rules }: { entry: StatementEntry; rules: boolean }) {
   const tickets = e.kind === "tickets" && e.event;
   return (
     <li className={vendor.row}>
@@ -19,6 +21,17 @@ function EntryRow({ entry: e }: { entry: StatementEntry }) {
             ? [tickets.community.name, `Booking #${tickets.orderNo}`, e.student?.name, `booked ${dayText(e.purchasedAt)}`].filter(Boolean).join(" · ")
             : [e.student?.name, `bought ${dayText(e.purchasedAt)}`, `${e.percent}% of ${money(e.commission)} commission`].filter(Boolean).join(" · ")}
         </span>
+        {rules && !tickets && (
+          <span className={vendor.faint}>
+            {e.rule ? (
+              <Link href={`/admin/share-rules/${e.rule.id}`}>
+                {`Rule: ${SCOPE_LABEL[e.rule.scope]} ${e.rule.scope === "module" ? moduleLabel(e.rule.value) : e.rule.value}, version ${e.rule.version}`}
+              </Link>
+            ) : (
+              "Rule: the college's own share"
+            )}
+          </span>
+        )}
       </span>
       <span className={styles.amount} data-minus={e.amount < 0 ? true : undefined}>
         {signedMoney(e.amount)}
@@ -27,8 +40,11 @@ function EntryRow({ entry: e }: { entry: StatementEntry }) {
   );
 }
 
-/** A month's totals and every share, clawback and ticket sale in it. Buyer and student names show for the Ruxstar team only. */
-export function StatementView({ statement }: { statement: Statement }) {
+/**
+ * A month's totals and every share, clawback and ticket sale in it. Buyer and student names show for the Ruxstar team only,
+ * and with `rules` each share names the share rule version that set its percent.
+ */
+export function StatementView({ statement, rules = false }: { statement: Statement; rules?: boolean }) {
   const { totals } = statement;
   return (
     <>
@@ -66,7 +82,7 @@ export function StatementView({ statement }: { statement: Statement }) {
       ) : (
         <ul className={vendor.rows}>
           {statement.entries.map((e) => (
-            <EntryRow key={e.id} entry={e} />
+            <EntryRow key={e.id} entry={e} rules={rules} />
           ))}
         </ul>
       )}
