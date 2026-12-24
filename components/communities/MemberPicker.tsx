@@ -6,6 +6,8 @@ import { usePages } from "@/components/social/use-pages";
 import { Button, Icon, Input } from "@/components/ui";
 import { Failed, Loading } from "@/components/vendor/parts";
 import { communityMembers } from "@/lib/api/communities";
+import { institutionStudents } from "@/lib/api/institutions";
+import type { Page } from "@/lib/api/social";
 import vendor from "@/components/vendor/vendor.module.css";
 import styles from "@/components/institutions/institutions.module.css";
 
@@ -16,27 +18,41 @@ export interface Picked {
   avatarUrl: string | null;
 }
 
-/**
- * Choose up to `max` of a community's members, newest first, narrowed by name among those loaded. With `max` 1 a pick
- * replaces the one before.
- */
-export function MemberPicker({
-  communityId,
+/** Choose up to `max` of a community's members, newest first. */
+export function MemberPicker({ communityId, ...rest }: { communityId: string; picked: Picked[]; max: number; onChange: (picked: Picked[]) => void }) {
+  const load = useCallback((cursor?: string) => communityMembers(communityId, cursor), [communityId]);
+  return <PeoplePicker load={load} {...rest} />;
+}
+
+/** Choose up to `max` of a college's linked students, newest first. */
+export function StudentPicker({ institutionId, ...rest }: { institutionId: string; picked: Picked[]; max: number; onChange: (picked: Picked[]) => void }) {
+  const load = useCallback(
+    async (cursor?: string): Promise<Page<Picked>> => {
+      const page = await institutionStudents(institutionId, cursor);
+      return { items: page.items.map((link) => link.user), nextCursor: page.nextCursor };
+    },
+    [institutionId],
+  );
+  return <PeoplePicker load={load} {...rest} />;
+}
+
+/** Narrowed by name among those loaded. With `max` 1 a pick replaces the one before. */
+function PeoplePicker({
+  load,
   picked,
   max,
   onChange,
 }: {
-  communityId: string;
+  load: (cursor?: string) => Promise<Page<Picked>>;
   picked: Picked[];
   max: number;
   onChange: (picked: Picked[]) => void;
 }) {
-  const load = useCallback((cursor?: string) => communityMembers(communityId, cursor), [communityId]);
   const { items, loading, loadingMore, hasMore, error, more, reload } = usePages(load);
   const [q, setQ] = useState("");
   const term = q.trim().toLowerCase();
   const ids = new Set(picked.map((p) => p.id));
-  const shown = items.filter((m) => !ids.has(m.id) && (!term || m.name.toLowerCase().includes(term) || m.username.toLowerCase().includes(term)));
+  const shown = items.filter((m) => !ids.has(m.id) && (!term || m.name.toLowerCase().includes(term) || !!m.username?.toLowerCase().includes(term)));
   const full = max > 1 && picked.length >= max;
 
   const pick = (m: Picked) => onChange(max === 1 ? [m] : [...picked, m]);
@@ -71,7 +87,7 @@ export function MemberPicker({
               <Avatar name={m.name} url={m.avatarUrl} size={36} />
               <span className={vendor.rowText}>
                 <span className={vendor.rowTitle}>{m.name}</span>
-                <span className={vendor.muted}>@{m.username}</span>
+                {m.username && <span className={vendor.muted}>@{m.username}</span>}
               </span>
               <Button variant="secondary" disabled={full} onClick={() => pick(m)}>
                 Choose

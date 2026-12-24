@@ -179,3 +179,80 @@ export const askWelcomeChanges = (institutionId: string, note: string) =>
       )
     ).data,
   );
+// Certificates: a college's representatives issue them from its issuers; students choose which show on their profile; anyone can check one.
+
+export type CertificateIssuer = Ok<"/v1/social/institutions/{id}/certificate-issuers", "get">["data"][number];
+export type RepCertificate = Ok<"/v1/social/institutions/{id}/certificates", "get">["data"][number];
+export type MyCertificate = Ok<"/v1/social/me/certificates", "get">["data"][number];
+export type CertificateCheck = Ok<"/v1/social/certificates/verify/{credentialId}", "get">["data"];
+export type CertificateStatus = RepCertificate["status"];
+export type IssueInput = NonNullable<paths["/v1/social/institutions/{id}/certificates"]["post"]["requestBody"]>["content"]["application/json"];
+
+export const ISSUER_NAME_MIN = 2;
+export const ISSUER_NAME_MAX = 80;
+export const CERT_TITLE_MIN = 3;
+export const CERT_TITLE_MAX = 120;
+export const CERT_DESCRIPTION_MAX = 1000;
+export const REVOKE_REASON_MIN = 3;
+export const REVOKE_REASON_MAX = 300;
+export const CREDENTIAL_ID = /^[A-Za-z0-9-]{6,24}$/;
+
+export const certificateIssuers = async (institutionId: string) =>
+  (await signedIn(() => unwrap(api.GET("/v1/social/institutions/{id}/certificate-issuers", inst(institutionId))))).data;
+
+export const addIssuer = (institutionId: string, body: { name: string; logoId?: string }) =>
+  withActionKey("issuer-add", { institutionId, ...body }, async (key) =>
+    (await signedIn(() => unwrap(api.POST("/v1/social/institutions/{id}/certificate-issuers", { ...inst(institutionId), body, ...keyed(key) })))).data,
+  );
+
+/** Certificates already issued keep the name they were issued under. */
+export const editIssuer = (institutionId: string, issuerId: string, body: { name?: string; logoId?: string | null }) =>
+  withActionKey("issuer-edit", { institutionId, issuerId, ...body }, async (key) =>
+    (
+      await signedIn(() =>
+        unwrap(
+          api.PATCH("/v1/social/institutions/{id}/certificate-issuers/{issuerId}", {
+            params: { path: { id: institutionId, issuerId } },
+            body,
+            ...keyed(key),
+          }),
+        ),
+      )
+    ).data,
+  );
+
+export const issuedCertificates = async (institutionId: string, filters: { userId?: string; status?: CertificateStatus }, cursor?: string) =>
+  toPage(
+    await signedIn(() =>
+      unwrap(api.GET("/v1/social/institutions/{id}/certificates", { params: { path: { id: institutionId }, query: { ...filters, cursor } } })),
+    ),
+  );
+
+/** The student is told; it stays off their profile until they show it. */
+export const issueCertificate = (institutionId: string, body: IssueInput) =>
+  withActionKey("certificate-issue", { institutionId, ...body }, async (key) =>
+    (await signedIn(() => unwrap(api.POST("/v1/social/institutions/{id}/certificates", { ...inst(institutionId), body, ...keyed(key) })))).data,
+  );
+
+/** Can't be undone. */
+export const revokeCertificate = (institutionId: string, certificateId: string, reason: string) =>
+  withActionKey("certificate-revoke", { institutionId, certificateId, reason }, async (key) =>
+    (
+      await signedIn(() =>
+        unwrap(
+          api.POST("/v1/social/institutions/{id}/certificates/{certificateId}/revoke", {
+            params: { path: { id: institutionId, certificateId } },
+            body: { reason },
+            ...keyed(key),
+          }),
+        ),
+      )
+    ).data,
+  );
+
+/** Revoked ones are left out. */
+export const myCertificates = async (cursor?: string) =>
+  toPage(await signedIn(() => unwrap(api.GET("/v1/social/me/certificates", { params: { query: { cursor } } }))));
+
+export const showCertificate = async (id: string, shown: boolean) =>
+  (await signedIn(() => unwrap(api.PATCH("/v1/social/me/certificates/{id}", { params: { path: { id } }, body: { shown } })))).data;

@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import { cache } from "react";
+import { CertificateCard } from "@/components/certificates/CertificateCard";
+import certificates from "@/components/certificates/certificates.module.css";
 import { VerifiedTick } from "@/components/kyc/VerifiedTick";
 import { Avatar } from "@/components/profile/Avatar";
 import { Icon, Tag } from "@/components/ui";
@@ -128,6 +130,20 @@ export default async function ProfilePage({ params }: Props) {
         </header>
         <ProfileChecklist />
         <UnlessBlocked>
+          {profile.certificates.length > 0 && (
+            <section className={certificates.section} aria-labelledby="certificates">
+              <h2 id="certificates" className={certificates.sectionTitle}>
+                Certificates
+              </h2>
+              <ul className={certificates.list}>
+                {profile.certificates.map((c) => (
+                  <li key={c.id}>
+                    <CertificateCard c={c} />
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
           <ProfilePosts ownerId={profile.id} username={profile.username} vendor={profile.badges.vendor} initial={posts ?? { items: [], nextCursor: null }} />
         </UnlessBlocked>
       </ProfileRelation>

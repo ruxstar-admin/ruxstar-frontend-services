@@ -18,6 +18,7 @@ import {
 } from "@/lib/api/account";
 import { contactSupport } from "@/lib/support";
 import { loadGigsRules, loadMyFreelancer } from "@/components/gigs/use-gigs";
+import { CertificatesPanel } from "./certificates";
 import { DeletePanel } from "./delete";
 import { PasswordPanel } from "./password";
 import { ProfilePanel } from "./profile";
@@ -285,6 +286,12 @@ export function AccountScreen() {
                   ))}
             </ul>
           </Setting>
+
+          {user && (
+            <Setting id="certificates" title="My certificates" description="Certificates your college issued you. Choose which show on your public profile.">
+              <CertificatesPanel username={user.username} onSignedOut={toSignIn} />
+            </Setting>
+          )}
 
           {user && (
             <Setting id="orders" title="Orders & bookings" description="Prints, tickets, classes and stays">
