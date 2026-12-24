@@ -48,6 +48,9 @@ export function MoreFailed({ onRetry }: { onRetry: () => void }) {
   );
 }
 
+/** The fewest characters the API takes in any required reason. */
+export const REASON_MIN = 5;
+
 /** A 5 to 300 character reason that the person affected will read. */
 export function ReasonForm({
   prompt,
@@ -66,6 +69,7 @@ export function ReasonForm({
 }) {
   const id = useId();
   const [reason, setReason] = useState("");
+  const short = reason.trim().length < REASON_MIN;
   return (
     <div className={styles.reason}>
       <label className={styles.label} htmlFor={id}>
@@ -81,12 +85,17 @@ export function ReasonForm({
         placeholder={placeholder}
         autoFocus
       />
+      {reason.trim() && short && (
+        <p className={styles.muted} role="alert">
+          {`At least ${REASON_MIN} characters.`}
+        </p>
+      )}
       <div className={styles.actions}>
         <span className={styles.count}>{reason.length}/300</span>
         <Button variant="ghost" onClick={onCancel} disabled={busy}>
           Cancel
         </Button>
-        <Button variant="danger" disabled={reason.trim().length < 5} loading={busy} onClick={() => onSubmit(reason.trim())}>
+        <Button variant="danger" disabled={short} loading={busy} onClick={() => onSubmit(reason.trim())}>
           {confirm}
         </Button>
       </div>

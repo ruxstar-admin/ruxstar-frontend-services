@@ -193,7 +193,7 @@ export const ISSUER_NAME_MAX = 80;
 export const CERT_TITLE_MIN = 3;
 export const CERT_TITLE_MAX = 120;
 export const CERT_DESCRIPTION_MAX = 1000;
-export const REVOKE_REASON_MIN = 3;
+export const REVOKE_REASON_MIN = 5;
 export const REVOKE_REASON_MAX = 300;
 export const CREDENTIAL_ID = /^[A-Za-z0-9-]{6,24}$/;
 
