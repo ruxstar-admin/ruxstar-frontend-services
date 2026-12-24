@@ -313,6 +313,9 @@ export function InstitutionCaseScreen({ id }: { id: string }) {
                   Open its community
                 </ButtonLink>
               )}
+              <ButtonLink href={`/admin/ambassadors?institutionId=${i.id}`} variant="ghost" icon={<Icon name="star" size={18} />}>
+                Its campus ambassadors
+              </ButtonLink>
               {canAudit && (
                 <ButtonLink href={`/admin/audit?target=${i.id}`} variant="ghost" icon={<Icon name="clock" size={18} />}>
                   History for this institution

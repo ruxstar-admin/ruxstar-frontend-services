@@ -62,6 +62,7 @@ const GROUPS: { title: string | null; sections: Section[] }[] = [
     sections: [
       { href: "/admin/institutions", label: "Institutions", icon: "school", need: "institutions.view" },
       { href: "/admin/institution-reps", label: "Representatives", icon: "verified", need: "institutions.view" },
+      { href: "/admin/ambassadors", label: "Campus ambassadors", icon: "star", need: "institutions.view" },
     ],
   },
   {

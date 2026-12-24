@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import { cache } from "react";
 import { VerifiedTick } from "@/components/kyc/VerifiedTick";
@@ -6,6 +7,7 @@ import { Avatar } from "@/components/profile/Avatar";
 import { Icon, Tag } from "@/components/ui";
 import type { PublicProfile } from "@/lib/api/account";
 import { API_URL } from "@/lib/api/client";
+import { POSITION_LABEL } from "@/lib/api/colleges";
 import { fetchPublicPosts } from "@/lib/api/social";
 import styles from "../profile.module.css";
 import { ProfilePosts } from "./posts";
@@ -75,6 +77,7 @@ export default async function ProfilePage({ params }: Props) {
   };
 
   const { posts: postCount, followers, following } = profile.stats;
+  const { ambassador } = profile;
 
   return (
     <article className={styles.page}>
@@ -95,9 +98,21 @@ export default async function ProfilePage({ params }: Props) {
               {badges.map((badge) => (
                 <Tag key={badge}>{badge}</Tag>
               ))}
+              {ambassador && <Tag tone="solid">{`Campus ambassador · ${POSITION_LABEL[ambassador.position]}`}</Tag>}
             </p>
             {profile.bio && <p className={styles.bio}>{profile.bio}</p>}
             <ul className={styles.facts}>
+              {ambassador && (
+                <li>
+                  <Icon name="star" size={16} />
+                  {`${POSITION_LABEL[ambassador.position]} at `}
+                  {ambassador.college.communityId ? (
+                    <Link href={`/communities/${ambassador.college.communityId}`}>{ambassador.college.name}</Link>
+                  ) : (
+                    ambassador.college.name
+                  )}
+                </li>
+              )}
               {profile.city && (
                 <li>
                   <Icon name="map-pin" size={16} />

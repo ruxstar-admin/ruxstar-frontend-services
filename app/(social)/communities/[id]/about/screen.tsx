@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { CampusAmbassadors } from "@/components/communities/Ambassadors";
 import { CommunityFrame } from "@/components/communities/CommunityFrame";
 import { Skeleton } from "@/components/ui";
 import { useLoad } from "@/components/vendor/use-load";
@@ -46,7 +47,14 @@ function CollegeAbout({ institutionId }: { institutionId: string }) {
 }
 
 function About({ community: c }: { community: Community }) {
-  if (c.college) return <CollegeAbout institutionId={c.college.institutionId} />;
+  if (c.college) {
+    return (
+      <>
+        <CollegeAbout institutionId={c.college.institutionId} />
+        <CampusAmbassadors community={c} />
+      </>
+    );
+  }
   return (
     <>
       {c.about ? <p className={styles.about}>{c.about}</p> : <p className={styles.line}>No description yet.</p>}
@@ -62,7 +70,7 @@ function About({ community: c }: { community: Community }) {
   );
 }
 
-/** What a community is about; for a college, its address, website and registration too. */
+/** What a community is about; for a college, its address, website, registration and campus ambassadors too. */
 export function CommunityAboutScreen({ id, initial }: { id: string; initial: Community | null }) {
   return (
     <CommunityFrame id={id} initial={initial} tab="about">
