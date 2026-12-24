@@ -84,7 +84,7 @@ const ICONS: Record<Notification["type"], IconName> = {
 };
 
 /** Where a notification opens on the website, or null for screens that only exist in the app. */
-function hrefOf(link: Notification["link"]): string | null {
+function hrefOf({ type, link }: Pick<Notification, "type" | "link">): string | null {
   switch (link.screen as string) {
     case "post":
       return `/p/${link.id}`;
@@ -193,6 +193,19 @@ function hrefOf(link: Notification["link"]): string | null {
       return `/institutions/${link.id}`;
     case "institution_requests":
       return `/institutions/${link.id}/manage/requests`;
+    case "institution_ambassadors":
+      return `/institutions/${link.id}/manage/ambassadors`;
+    case "institution_welcome_kit":
+      return `/institutions/${link.id}/manage/welcome-kit`;
+    case "console_institution":
+      return `/admin/institutions/${link.id}`;
+    case "certificates":
+      return "/account#certificates";
+    case "community":
+      return `/communities/${link.id}`;
+    case "club_proposals":
+      // The student whose proposal was turned down sees it on the Clubs tab; representatives answer proposals in Manage.
+      return type === "community.club_rejected" ? `/communities/${link.id}/clubs` : `/communities/${link.id}/manage/club-proposals`;
     default:
       return null;
   }
@@ -237,7 +250,7 @@ export function NotificationsScreen() {
       ) : (
         <ul className={styles.rows}>
           {items.map((n) => {
-            const href = hrefOf(n.link);
+            const href = hrefOf(n);
             const row = (
               <>
                 <span className={styles.rowIcon}>
