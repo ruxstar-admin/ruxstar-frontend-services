@@ -228,7 +228,7 @@ function IssueForm({ institution, issuers, onIssued }: { institution: Institutio
             </div>
           </div>
           <div className={vendor.field}>
-            <span className={vendor.label}>To</span>
+            <span className={vendor.label}>To (a student, or a former one)</span>
             {chosen ? (
               <div className={vendor.row}>
                 <span className={vendor.rowText}>
@@ -240,7 +240,7 @@ function IssueForm({ institution, issuers, onIssued }: { institution: Institutio
                 </Button>
               </div>
             ) : (
-              <StudentPicker institutionId={institution.id} picked={student} max={1} onChange={setStudent} />
+              <StudentPicker institutionId={institution.id} status="all" picked={student} max={1} onChange={setStudent} />
             )}
           </div>
           <Input
@@ -284,6 +284,7 @@ function Revoke({ institutionId, c, onRevoked }: { institutionId: string; c: Rep
   const [asking, setAsking] = useState(false);
   const [reason, setReason] = useState("");
   const [busy, setBusy] = useState(false);
+  const short = reason.trim().length < REVOKE_REASON_MIN;
 
   const revoke = async () => {
     setBusy(true);
@@ -308,10 +309,17 @@ function Revoke({ institutionId, c, onRevoked }: { institutionId: string; c: Rep
   }
   return (
     <div className={vendor.form}>
-      <TextArea label="Why? (the student sees it)" value={reason} max={REVOKE_REASON_MAX} placeholder="For example: issued by mistake." onChange={setReason} />
+      <TextArea
+        label="Why? (the student sees it)"
+        value={reason}
+        max={REVOKE_REASON_MAX}
+        placeholder="For example: issued by mistake."
+        error={reason.trim() && short ? `At least ${REVOKE_REASON_MIN} characters.` : undefined}
+        onChange={setReason}
+      />
       <p className={vendor.faint}>It leaves their profile and checks of its credential ID say it was revoked. This can&apos;t be undone.</p>
       <div className={vendor.actions}>
-        <Button variant="danger" loading={busy} disabled={reason.trim().length < REVOKE_REASON_MIN} onClick={() => void revoke()}>
+        <Button variant="danger" loading={busy} disabled={short} onClick={() => void revoke()}>
           Revoke
         </Button>
         <Button variant="ghost" disabled={busy} onClick={() => setAsking(false)}>

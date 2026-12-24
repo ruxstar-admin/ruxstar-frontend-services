@@ -160,6 +160,9 @@ export const rejectClubProposal = (communityId: string, proposalId: string, reas
     ).data,
   );
 
+/** A club's heads, its admins, the one made head last first. Anyone can read them; NOT_FOUND for anything but a club. */
+export const clubHeads = async (clubId: string) => (await unwrap(api.GET("/v1/social/communities/{id}/heads", id(clubId)))).data;
+
 /** A club's heads from now on, its admins: 1 to 5 of its college's linked students or verified representatives. Those representatives only. */
 export const setClubHeads = async (clubId: string, userIds: string[]) =>
   (await signedIn(() => unwrap(api.PUT("/v1/social/communities/{id}/heads", { ...id(clubId), body: { userIds } })))).data;

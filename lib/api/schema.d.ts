@@ -1720,6 +1720,61 @@ export interface paths {
                                 showActivity: boolean;
                                 /** Format: date-time */
                                 createdAt: string;
+                                /** @description Their position as a campus ambassador, if they hold one */
+                                ambassador: {
+                                    /** @description One ambassador per position at each college. `event_lead` and `content_creator` can post in its college community and run its events. */
+                                    position: "campus_lead" | "community_lead" | "content_creator" | "business_lead" | "event_lead";
+                                    college: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        communityId: string | null;
+                                    };
+                                } | null;
+                                /** @description The certificates you show on your public profile, newest first, as anyone sees them. All of yours, shown or not, are at GET /v1/social/me/certificates */
+                                certificates: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    /** @description Its public credential ID, like RX-7K2M-9QHD-W4TP. Anyone can check it. */
+                                    credentialId: string;
+                                    title: string;
+                                    description: string;
+                                    /** @description YYYY-MM-DD */
+                                    issuedOn: string;
+                                    /** @description A picture of the certificate */
+                                    file: {
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                        /** @description Narrower copies of the same photo, narrowest first, for grids and small screens. Empty for photos posted before they existed. */
+                                        smaller: {
+                                            url: string;
+                                            width: number;
+                                            height: number;
+                                        }[];
+                                    } | null;
+                                    issuer: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        logo: {
+                                            url: string;
+                                            width: number;
+                                            height: number;
+                                            /** @description Narrower copies of the same photo, narrowest first, for grids and small screens. Empty for photos posted before they existed. */
+                                            smaller: {
+                                                url: string;
+                                                width: number;
+                                                height: number;
+                                            }[];
+                                        } | null;
+                                    };
+                                    college: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                    };
+                                }[];
                             };
                             meta: {
                                 requestId: string;
@@ -1886,6 +1941,61 @@ export interface paths {
                                 showActivity: boolean;
                                 /** Format: date-time */
                                 createdAt: string;
+                                /** @description Their position as a campus ambassador, if they hold one */
+                                ambassador: {
+                                    /** @description One ambassador per position at each college. `event_lead` and `content_creator` can post in its college community and run its events. */
+                                    position: "campus_lead" | "community_lead" | "content_creator" | "business_lead" | "event_lead";
+                                    college: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        communityId: string | null;
+                                    };
+                                } | null;
+                                /** @description The certificates you show on your public profile, newest first, as anyone sees them. All of yours, shown or not, are at GET /v1/social/me/certificates */
+                                certificates: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    /** @description Its public credential ID, like RX-7K2M-9QHD-W4TP. Anyone can check it. */
+                                    credentialId: string;
+                                    title: string;
+                                    description: string;
+                                    /** @description YYYY-MM-DD */
+                                    issuedOn: string;
+                                    /** @description A picture of the certificate */
+                                    file: {
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                        /** @description Narrower copies of the same photo, narrowest first, for grids and small screens. Empty for photos posted before they existed. */
+                                        smaller: {
+                                            url: string;
+                                            width: number;
+                                            height: number;
+                                        }[];
+                                    } | null;
+                                    issuer: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        logo: {
+                                            url: string;
+                                            width: number;
+                                            height: number;
+                                            /** @description Narrower copies of the same photo, narrowest first, for grids and small screens. Empty for photos posted before they existed. */
+                                            smaller: {
+                                                url: string;
+                                                width: number;
+                                                height: number;
+                                            }[];
+                                        } | null;
+                                    };
+                                    college: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                    };
+                                }[];
                             };
                             meta: {
                                 requestId: string;
@@ -1989,6 +2099,61 @@ export interface paths {
                                 showActivity: boolean;
                                 /** Format: date-time */
                                 createdAt: string;
+                                /** @description Their position as a campus ambassador, if they hold one */
+                                ambassador: {
+                                    /** @description One ambassador per position at each college. `event_lead` and `content_creator` can post in its college community and run its events. */
+                                    position: "campus_lead" | "community_lead" | "content_creator" | "business_lead" | "event_lead";
+                                    college: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        communityId: string | null;
+                                    };
+                                } | null;
+                                /** @description The certificates you show on your public profile, newest first, as anyone sees them. All of yours, shown or not, are at GET /v1/social/me/certificates */
+                                certificates: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    /** @description Its public credential ID, like RX-7K2M-9QHD-W4TP. Anyone can check it. */
+                                    credentialId: string;
+                                    title: string;
+                                    description: string;
+                                    /** @description YYYY-MM-DD */
+                                    issuedOn: string;
+                                    /** @description A picture of the certificate */
+                                    file: {
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                        /** @description Narrower copies of the same photo, narrowest first, for grids and small screens. Empty for photos posted before they existed. */
+                                        smaller: {
+                                            url: string;
+                                            width: number;
+                                            height: number;
+                                        }[];
+                                    } | null;
+                                    issuer: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        logo: {
+                                            url: string;
+                                            width: number;
+                                            height: number;
+                                            /** @description Narrower copies of the same photo, narrowest first, for grids and small screens. Empty for photos posted before they existed. */
+                                            smaller: {
+                                                url: string;
+                                                width: number;
+                                                height: number;
+                                            }[];
+                                        } | null;
+                                    };
+                                    college: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                    };
+                                }[];
                             };
                             meta: {
                                 requestId: string;
@@ -2080,6 +2245,61 @@ export interface paths {
                                 showActivity: boolean;
                                 /** Format: date-time */
                                 createdAt: string;
+                                /** @description Their position as a campus ambassador, if they hold one */
+                                ambassador: {
+                                    /** @description One ambassador per position at each college. `event_lead` and `content_creator` can post in its college community and run its events. */
+                                    position: "campus_lead" | "community_lead" | "content_creator" | "business_lead" | "event_lead";
+                                    college: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        communityId: string | null;
+                                    };
+                                } | null;
+                                /** @description The certificates you show on your public profile, newest first, as anyone sees them. All of yours, shown or not, are at GET /v1/social/me/certificates */
+                                certificates: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    /** @description Its public credential ID, like RX-7K2M-9QHD-W4TP. Anyone can check it. */
+                                    credentialId: string;
+                                    title: string;
+                                    description: string;
+                                    /** @description YYYY-MM-DD */
+                                    issuedOn: string;
+                                    /** @description A picture of the certificate */
+                                    file: {
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                        /** @description Narrower copies of the same photo, narrowest first, for grids and small screens. Empty for photos posted before they existed. */
+                                        smaller: {
+                                            url: string;
+                                            width: number;
+                                            height: number;
+                                        }[];
+                                    } | null;
+                                    issuer: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        logo: {
+                                            url: string;
+                                            width: number;
+                                            height: number;
+                                            /** @description Narrower copies of the same photo, narrowest first, for grids and small screens. Empty for photos posted before they existed. */
+                                            smaller: {
+                                                url: string;
+                                                width: number;
+                                                height: number;
+                                            }[];
+                                        } | null;
+                                    };
+                                    college: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                    };
+                                }[];
                             };
                             meta: {
                                 requestId: string;
@@ -2497,6 +2717,61 @@ export interface paths {
                                 showActivity: boolean;
                                 /** Format: date-time */
                                 createdAt: string;
+                                /** @description Their position as a campus ambassador, if they hold one */
+                                ambassador: {
+                                    /** @description One ambassador per position at each college. `event_lead` and `content_creator` can post in its college community and run its events. */
+                                    position: "campus_lead" | "community_lead" | "content_creator" | "business_lead" | "event_lead";
+                                    college: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        communityId: string | null;
+                                    };
+                                } | null;
+                                /** @description The certificates you show on your public profile, newest first, as anyone sees them. All of yours, shown or not, are at GET /v1/social/me/certificates */
+                                certificates: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    /** @description Its public credential ID, like RX-7K2M-9QHD-W4TP. Anyone can check it. */
+                                    credentialId: string;
+                                    title: string;
+                                    description: string;
+                                    /** @description YYYY-MM-DD */
+                                    issuedOn: string;
+                                    /** @description A picture of the certificate */
+                                    file: {
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                        /** @description Narrower copies of the same photo, narrowest first, for grids and small screens. Empty for photos posted before they existed. */
+                                        smaller: {
+                                            url: string;
+                                            width: number;
+                                            height: number;
+                                        }[];
+                                    } | null;
+                                    issuer: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        logo: {
+                                            url: string;
+                                            width: number;
+                                            height: number;
+                                            /** @description Narrower copies of the same photo, narrowest first, for grids and small screens. Empty for photos posted before they existed. */
+                                            smaller: {
+                                                url: string;
+                                                width: number;
+                                                height: number;
+                                            }[];
+                                        } | null;
+                                    };
+                                    college: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                    };
+                                }[];
                             };
                             meta: {
                                 requestId: string;
@@ -9599,7 +9874,69 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get?: never;
+        /**
+         * A club's heads, its admins, the one made head last first
+         * @description Anyone can read them, like the club. NOT_FOUND for anything but a club.
+         */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @description The club's heads now, its admins */
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                name: string;
+                                username: string;
+                                avatarUrl: string | null;
+                                vendor: boolean;
+                                /** @description Identity verified by Ruxstar */
+                                verified: boolean;
+                                role: "admin" | "poster" | "member";
+                                /** Format: date-time */
+                                joinedAt: string;
+                            }[];
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
         /**
          * Choose a club's heads, its admins. Its institution's verified representatives only, member or not.
          * @description The people listed are its heads from now on, joining it if they hadn't; each must be the institution's linked student or verified representative (VALIDATION_FAILED otherwise). Other admins become members, or leave if they no longer belong to the institution. New heads are told. Heads run only their own club. NOT_FOUND for anything but a club.
@@ -12631,12 +12968,17 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Students waiting for an answer, newest first. Verified representatives only. */
+        /**
+         * Students waiting for an answer, newest first. Verified representatives only.
+         * @description `q` finds them by part of their name, username or roll number, in any case.
+         */
         get: {
             parameters: {
                 query?: {
                     cursor?: string;
                     limit?: number;
+                    /** @description Part of a name, username or roll number, in any case */
+                    q?: string;
                 };
                 header?: never;
                 path: {
@@ -12717,12 +13059,19 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** The institution's linked students, newest first. Verified representatives only. */
+        /**
+         * The institution's linked students, newest first, or its former ones. Verified representatives only.
+         * @description `status` picks linked students (the default), former ones whose link ended, or both; `q` finds them by part of their name, username or roll number, in any case. Certificates can go to either.
+         */
         get: {
             parameters: {
                 query?: {
                     cursor?: string;
                     limit?: number;
+                    /** @description Part of a name, username or roll number, in any case */
+                    q?: string;
+                    /** @description `active`, the default: linked now. `ended`: former students, whose link ended (they left, were removed or switched). `all`: both. Each link is a row, so someone linked again shows once for each. */
+                    status?: "active" | "ended" | "all";
                 };
                 header?: never;
                 path: {
@@ -115166,6 +115515,7 @@ export interface paths {
             requestBody: {
                 content: {
                     "application/json": {
+                        /** @description Shown to the person, so be clear */
                         reason: string;
                     };
                 };
@@ -115354,6 +115704,7 @@ export interface paths {
             requestBody: {
                 content: {
                     "application/json": {
+                        /** @description Shown to the person, so be clear */
                         reason: string;
                     };
                 };
@@ -116592,6 +116943,7 @@ export interface paths {
             requestBody: {
                 content: {
                     "application/json": {
+                        /** @description Shown to the person, so be clear */
                         reason: string;
                     };
                 };
@@ -116699,6 +117051,7 @@ export interface paths {
             requestBody: {
                 content: {
                     "application/json": {
+                        /** @description Shown to the person, so be clear */
                         reason: string;
                     };
                 };
@@ -117551,6 +117904,7 @@ export interface paths {
             requestBody: {
                 content: {
                     "application/json": {
+                        /** @description Shown to the person, so be clear */
                         reason: string;
                     };
                 };
@@ -117660,6 +118014,7 @@ export interface paths {
             requestBody: {
                 content: {
                     "application/json": {
+                        /** @description Shown to the person, so be clear */
                         reason: string;
                     };
                 };

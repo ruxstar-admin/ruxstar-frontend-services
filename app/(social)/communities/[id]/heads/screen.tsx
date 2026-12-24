@@ -3,33 +3,21 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { isCollegeAdmin } from "@/components/communities/CommunityFrame";
-import { MemberPicker, type Picked } from "@/components/communities/MemberPicker";
+import { StudentPicker, type Picked } from "@/components/communities/MemberPicker";
 import { Empty } from "@/components/social/PostList";
 import { useOnSignedOut } from "@/components/social/session";
 import { Button, useToast } from "@/components/ui";
 import { Back, Failed, Loading } from "@/components/vendor/parts";
 import { useLoad } from "@/components/vendor/use-load";
 import { formError } from "@/lib/api/account";
-import { CLUB_HEADS_MAX, communityMembers, getCommunity, setClubHeads, type Community } from "@/lib/api/communities";
+import { CLUB_HEADS_MAX, clubHeads, getCommunity, setClubHeads, type Community } from "@/lib/api/communities";
 import vendor from "@/components/vendor/vendor.module.css";
-
-/** Every page of a club's members; clubs are small, and its heads can be anywhere in the newest-first list. */
-async function headsOf(clubId: string): Promise<Picked[]> {
-  const heads: Picked[] = [];
-  let cursor: string | undefined;
-  for (let page = 0; page < 20; page++) {
-    const { items, nextCursor } = await communityMembers(clubId, cursor);
-    heads.push(...items.filter((m) => m.role === "admin"));
-    if (!nextCursor) break;
-    cursor = nextCursor;
-  }
-  return heads;
-}
 
 async function loadClub(id: string) {
   const club = await getCommunity(id);
   const college = club.kind === "club" && club.parent ? await getCommunity(club.parent.id) : null;
-  return { club, college, heads: college && isCollegeAdmin(college) ? await headsOf(id) : [] };
+  const heads: Picked[] = college && isCollegeAdmin(college) ? await clubHeads(id) : [];
+  return { club, college, heads };
 }
 
 function Heads({ club, college, heads }: { club: Community; college: Community; heads: Picked[] }) {
@@ -57,9 +45,11 @@ function Heads({ club, college, heads }: { club: Community; college: Community; 
   return (
     <div className={`${vendor.card} ${vendor.form}`}>
       <p className={vendor.faint}>
-        {`Heads run the club as its admins: they post, make announcements and choose who else can post. Choose 1 to ${CLUB_HEADS_MAX} of ${college.name}'s students or representatives. Heads you leave out stay as members.`}
+        {`Heads run the club as its admins: they post, make announcements and choose who else can post. Choose 1 to ${CLUB_HEADS_MAX} of ${college.name}'s linked students. Heads you leave out stay as members.`}
       </p>
-      <MemberPicker communityId={college.id} picked={picked} max={CLUB_HEADS_MAX} onChange={setPicked} />
+      {college.college ? (
+        <StudentPicker institutionId={college.college.institutionId} status="active" picked={picked} max={CLUB_HEADS_MAX} onChange={setPicked} />
+      ) : null}
       <div className={vendor.actions}>
         <Button loading={saving} disabled={!picked.length || same} onClick={() => void save()}>
           Save heads

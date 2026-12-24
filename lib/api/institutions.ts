@@ -74,6 +74,9 @@ const list = async <T>(path: string, query?: Query): Promise<Page<T>> => {
   return { items: envelope.data, nextCursor: envelope.meta?.nextCursor ?? null };
 };
 const enc = encodeURIComponent;
+
+export type StudentStatusFilter = "active" | "ended" | "all";
+export const STUDENT_QUERY_MAX = 60;
 const at = (id: string) => `/v1/social/institutions/${enc(id)}`;
 const consoleAt = (id: string) => `/v1/ruxstar/institutions/${enc(id)}`;
 
@@ -130,9 +133,12 @@ export const myRep = (id: string) => one<MyRep>("GET", `${at(id)}/representative
 /** Your own proof while Ruxstar hasn't verified you; after a rejection it asks Ruxstar again. */
 export const sendMyProof = (id: string, body: RepProofInput, key: string) => one<Rep>("PUT", `${at(id)}/representatives/me`, { body, key });
 
-export const joinRequests = (id: string, cursor?: string) => list<StudentLink>(`${at(id)}/requests`, { cursor });
+/** `q` finds them by part of their name, username or roll number. */
+export const joinRequests = (id: string, cursor?: string, q?: string) => list<StudentLink>(`${at(id)}/requests`, { cursor, q });
 
-export const institutionStudents = (id: string, cursor?: string) => list<StudentLink>(`${at(id)}/students`, { cursor });
+/** Linked students by default; `ended` former ones, `all` both. `q` finds them by part of their name, username or roll number. */
+export const institutionStudents = (id: string, cursor?: string, filters: { q?: string; status?: StudentStatusFilter } = {}) =>
+  list<StudentLink>(`${at(id)}/students`, { cursor, ...filters });
 
 export const approveRequest = (id: string, requestId: string, key: string) => one<StudentLink>("POST", `${at(id)}/requests/${enc(requestId)}/approve`, { key });
 
