@@ -132,3 +132,43 @@
 .amount[data-minus] {
   color: var(--danger);
 }
+
+.kit {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  align-items: start;
+  gap: var(--space-4);
+}
+
+.kitItem {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.kitItem img {
+  width: 100%;
+  height: auto;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+}
+
+.kitItem figcaption {
+  display: grid;
+  gap: 2px;
+  font: var(--type-small);
+  color: var(--ink-2);
+}
+
+.kitItem a,
+.kitText a {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.kitText {
+  display: grid;
+  gap: var(--space-3);
+  grid-column: 1 / -1;
+}

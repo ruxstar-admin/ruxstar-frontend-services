@@ -118,3 +118,64 @@ export const decideAmbassador = (id: string, action: "reject" | "remove", reason
       )
     ).data,
   );
+
+// Welcome kits: Ruxstar prepares one when it verifies a college, its representatives approve it, which posts its announcement.
+
+export type WelcomeKit = Ok<"/v1/ruxstar/institutions/{id}/welcome-kit", "get">["data"];
+export type WelcomeKitStatus = WelcomeKit["status"];
+export const WELCOME_TEXT_MIN = 20;
+export const WELCOME_TEXT_MAX = 500;
+export const CHANGES_NOTE_MAX = 500;
+export const REEL_URL_MAX = 300;
+
+export const KIT_STATUS: Record<WelcomeKitStatus, { label: string; tone: TagTone }> = {
+  draft: { label: "Draft", tone: "neutral" },
+  ready: { label: "With its representatives", tone: "warning" },
+  changes: { label: "Changes asked", tone: "danger" },
+  approved: { label: "Approved and posted", tone: "success" },
+};
+
+export const consoleWelcomeKit = async (institutionId: string) =>
+  (await signedIn(() => unwrap(api.GET("/v1/ruxstar/institutions/{id}/welcome-kit", inst(institutionId))))).data;
+
+export const setWelcomeAnnouncement = (institutionId: string, announcement: string) =>
+  withActionKey("welcome-kit-text", { institutionId, announcement }, async (key) =>
+    (await signedIn(() => unwrap(api.PUT("/v1/ruxstar/institutions/{id}/welcome-kit", { ...inst(institutionId), body: { announcement }, ...keyed(key) })))).data,
+  );
+
+/** A photo uploaded with `uploadPhoto`; null takes the poster off. */
+export const setWelcomePoster = (institutionId: string, photoId: string | null) =>
+  withActionKey("welcome-kit-poster", { institutionId, photoId }, async (key) =>
+    (await signedIn(() => unwrap(api.POST("/v1/ruxstar/institutions/{id}/welcome-kit/poster", { ...inst(institutionId), body: { photoId }, ...keyed(key) })))).data,
+  );
+
+/** An https link to the reel, like Instagram or YouTube; null takes it off. */
+export const setWelcomeReel = (institutionId: string, url: string | null) =>
+  withActionKey("welcome-kit-reel", { institutionId, url }, async (key) =>
+    (await signedIn(() => unwrap(api.POST("/v1/ruxstar/institutions/{id}/welcome-kit/reel", { ...inst(institutionId), body: { url }, ...keyed(key) })))).data,
+  );
+
+/** To its verified representatives, as a draft or after they asked for changes. */
+export const sendWelcomeKit = (institutionId: string) =>
+  withActionKey("welcome-kit-send", institutionId, async (key) =>
+    (await signedIn(() => unwrap(api.POST("/v1/ruxstar/institutions/{id}/welcome-kit/send", { ...inst(institutionId), ...keyed(key) })))).data,
+  );
+
+/** Verified representatives only; NOT_FOUND until Ruxstar sends it. */
+export const collegeWelcomeKit = async (institutionId: string) =>
+  (await signedIn(() => unwrap(api.GET("/v1/social/institutions/{id}/welcome-kit", inst(institutionId))))).data;
+
+/** Posts its announcement in the college community. */
+export const approveWelcomeKit = (institutionId: string) =>
+  withActionKey("welcome-kit-approve", institutionId, async (key) =>
+    (await signedIn(() => unwrap(api.POST("/v1/social/institutions/{id}/welcome-kit/approve", { ...inst(institutionId), ...keyed(key) })))).data,
+  );
+
+export const askWelcomeChanges = (institutionId: string, note: string) =>
+  withActionKey("welcome-kit-changes", { institutionId, note }, async (key) =>
+    (
+      await signedIn(() =>
+        unwrap(api.POST("/v1/social/institutions/{id}/welcome-kit/request-changes", { ...inst(institutionId), body: { note }, ...keyed(key) })),
+      )
+    ).data,
+  );

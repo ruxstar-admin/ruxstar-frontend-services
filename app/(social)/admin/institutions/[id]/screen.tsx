@@ -25,6 +25,7 @@ import {
 import { REP_LABEL, STATUS_LABEL, cardLine, institutionHref, plural, websiteOf, windowText } from "@/lib/institutions";
 import { RepDetail } from "../../institution-reps/rep";
 import { Money } from "./money";
+import { WelcomeKitSection } from "./welcome-kit";
 
 type Move = "verify" | "reject" | "suspend" | "restore";
 
@@ -306,6 +307,8 @@ export function InstitutionCaseScreen({ id }: { id: string }) {
             <Share i={i} onChanged={setData} />
 
             <Money i={i} onChanged={reload} />
+
+            <WelcomeKitSection i={i} />
 
             <div className={styles.actions}>
               {i.communityId && (
