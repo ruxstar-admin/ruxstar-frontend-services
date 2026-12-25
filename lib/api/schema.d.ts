@@ -15693,6 +15693,1202 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/social/me/passport": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Your private Student Passport: privacy settings, all six sections, verified records and chronological My Journey timeline */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                privacy: {
+                                    /** @description `private` (the default) hides all Passport entries from public profiles; `selected` shows only entries you marked `shown: true`. */
+                                    visibility: "private" | "selected";
+                                    updatedAt: string | null;
+                                };
+                                counts: {
+                                    education: number;
+                                    career: number;
+                                    skills: number;
+                                    achievements: number;
+                                    projects: number;
+                                    portfolio: number;
+                                    verifiedRecords: number;
+                                    total: number;
+                                };
+                                sections: {
+                                    education: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        /** @description Passport section: education, career, skills, achievements, projects or portfolio */
+                                        section: "education" | "career" | "skills" | "achievements" | "projects" | "portfolio";
+                                        title: string;
+                                        organization: string | null;
+                                        subtitle: string | null;
+                                        description: string;
+                                        startDate: string | null;
+                                        endDate: string | null;
+                                        ongoing: boolean;
+                                        url: string | null;
+                                        tags: string[];
+                                        /** @description Private attachment metadata; download via GET /v1/social/me/passport/entries/:id/file */
+                                        attachment: {
+                                            name: string;
+                                            contentType: "application/pdf" | "image/jpeg" | "image/png";
+                                            bytes: number;
+                                        } | null;
+                                        /** @enum {string} */
+                                        verification: "self_added";
+                                        shown: boolean;
+                                        /** Format: date-time */
+                                        createdAt: string;
+                                        /** Format: date-time */
+                                        updatedAt: string;
+                                    }[];
+                                    career: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        /** @description Passport section: education, career, skills, achievements, projects or portfolio */
+                                        section: "education" | "career" | "skills" | "achievements" | "projects" | "portfolio";
+                                        title: string;
+                                        organization: string | null;
+                                        subtitle: string | null;
+                                        description: string;
+                                        startDate: string | null;
+                                        endDate: string | null;
+                                        ongoing: boolean;
+                                        url: string | null;
+                                        tags: string[];
+                                        /** @description Private attachment metadata; download via GET /v1/social/me/passport/entries/:id/file */
+                                        attachment: {
+                                            name: string;
+                                            contentType: "application/pdf" | "image/jpeg" | "image/png";
+                                            bytes: number;
+                                        } | null;
+                                        /** @enum {string} */
+                                        verification: "self_added";
+                                        shown: boolean;
+                                        /** Format: date-time */
+                                        createdAt: string;
+                                        /** Format: date-time */
+                                        updatedAt: string;
+                                    }[];
+                                    skills: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        /** @description Passport section: education, career, skills, achievements, projects or portfolio */
+                                        section: "education" | "career" | "skills" | "achievements" | "projects" | "portfolio";
+                                        title: string;
+                                        organization: string | null;
+                                        subtitle: string | null;
+                                        description: string;
+                                        startDate: string | null;
+                                        endDate: string | null;
+                                        ongoing: boolean;
+                                        url: string | null;
+                                        tags: string[];
+                                        /** @description Private attachment metadata; download via GET /v1/social/me/passport/entries/:id/file */
+                                        attachment: {
+                                            name: string;
+                                            contentType: "application/pdf" | "image/jpeg" | "image/png";
+                                            bytes: number;
+                                        } | null;
+                                        /** @enum {string} */
+                                        verification: "self_added";
+                                        shown: boolean;
+                                        /** Format: date-time */
+                                        createdAt: string;
+                                        /** Format: date-time */
+                                        updatedAt: string;
+                                    }[];
+                                    achievements: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        /** @description Passport section: education, career, skills, achievements, projects or portfolio */
+                                        section: "education" | "career" | "skills" | "achievements" | "projects" | "portfolio";
+                                        title: string;
+                                        organization: string | null;
+                                        subtitle: string | null;
+                                        description: string;
+                                        startDate: string | null;
+                                        endDate: string | null;
+                                        ongoing: boolean;
+                                        url: string | null;
+                                        tags: string[];
+                                        /** @description Private attachment metadata; download via GET /v1/social/me/passport/entries/:id/file */
+                                        attachment: {
+                                            name: string;
+                                            contentType: "application/pdf" | "image/jpeg" | "image/png";
+                                            bytes: number;
+                                        } | null;
+                                        /** @enum {string} */
+                                        verification: "self_added";
+                                        shown: boolean;
+                                        /** Format: date-time */
+                                        createdAt: string;
+                                        /** Format: date-time */
+                                        updatedAt: string;
+                                    }[];
+                                    projects: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        /** @description Passport section: education, career, skills, achievements, projects or portfolio */
+                                        section: "education" | "career" | "skills" | "achievements" | "projects" | "portfolio";
+                                        title: string;
+                                        organization: string | null;
+                                        subtitle: string | null;
+                                        description: string;
+                                        startDate: string | null;
+                                        endDate: string | null;
+                                        ongoing: boolean;
+                                        url: string | null;
+                                        tags: string[];
+                                        /** @description Private attachment metadata; download via GET /v1/social/me/passport/entries/:id/file */
+                                        attachment: {
+                                            name: string;
+                                            contentType: "application/pdf" | "image/jpeg" | "image/png";
+                                            bytes: number;
+                                        } | null;
+                                        /** @enum {string} */
+                                        verification: "self_added";
+                                        shown: boolean;
+                                        /** Format: date-time */
+                                        createdAt: string;
+                                        /** Format: date-time */
+                                        updatedAt: string;
+                                    }[];
+                                    portfolio: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        /** @description Passport section: education, career, skills, achievements, projects or portfolio */
+                                        section: "education" | "career" | "skills" | "achievements" | "projects" | "portfolio";
+                                        title: string;
+                                        organization: string | null;
+                                        subtitle: string | null;
+                                        description: string;
+                                        startDate: string | null;
+                                        endDate: string | null;
+                                        ongoing: boolean;
+                                        url: string | null;
+                                        tags: string[];
+                                        /** @description Private attachment metadata; download via GET /v1/social/me/passport/entries/:id/file */
+                                        attachment: {
+                                            name: string;
+                                            contentType: "application/pdf" | "image/jpeg" | "image/png";
+                                            bytes: number;
+                                        } | null;
+                                        /** @enum {string} */
+                                        verification: "self_added";
+                                        shown: boolean;
+                                        /** Format: date-time */
+                                        createdAt: string;
+                                        /** Format: date-time */
+                                        updatedAt: string;
+                                    }[];
+                                };
+                                verifiedRecords: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    /** @description Its public credential ID, like RX-7K2M-9QHD-W4TP. Anyone can check it. */
+                                    credentialId: string;
+                                    title: string;
+                                    description: string;
+                                    /** @description YYYY-MM-DD */
+                                    issuedOn: string;
+                                    /** @description A picture of the certificate */
+                                    file: {
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                        /** @description Narrower copies of the same photo, narrowest first, for grids and small screens. Empty for photos posted before they existed. */
+                                        smaller: {
+                                            url: string;
+                                            width: number;
+                                            height: number;
+                                        }[];
+                                    } | null;
+                                    issuer: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        logo: {
+                                            url: string;
+                                            width: number;
+                                            height: number;
+                                            /** @description Narrower copies of the same photo, narrowest first, for grids and small screens. Empty for photos posted before they existed. */
+                                            smaller: {
+                                                url: string;
+                                                width: number;
+                                                height: number;
+                                            }[];
+                                        } | null;
+                                    };
+                                    college: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                    };
+                                    /** @enum {string} */
+                                    verification: "institution_verified";
+                                    /** @description Passport section: education, career, skills, achievements, projects or portfolio */
+                                    section: "education" | "career" | "skills" | "achievements" | "projects" | "portfolio";
+                                    status: "valid" | "revoked";
+                                    shown: boolean;
+                                    revokedAt: string | null;
+                                    revokeReason: string | null;
+                                    /** Format: date-time */
+                                    createdAt: string;
+                                }[];
+                                timeline: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    itemType: "entry" | "record";
+                                    /** @description `self_added` entries are written by the student; `institution_verified` records are issued directly by a verified institution. */
+                                    verification: "self_added" | "institution_verified";
+                                    /** @description Passport section: education, career, skills, achievements, projects or portfolio */
+                                    section: "education" | "career" | "skills" | "achievements" | "projects" | "portfolio";
+                                    title: string;
+                                    organization: string | null;
+                                    subtitle: string | null;
+                                    /** @description YYYY-MM-DD chronological sort date (issuedOn for verified records, endDate or startDate or created date for self-added entries) */
+                                    date: string;
+                                    startDate: string | null;
+                                    endDate: string | null;
+                                    ongoing: boolean;
+                                    status: "active" | "valid" | "revoked";
+                                    credentialId: string | null;
+                                    shown: boolean;
+                                    hasAttachment: boolean;
+                                    /** Format: date-time */
+                                    createdAt: string;
+                                }[];
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/social/me/passport/timeline": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Your chronological My Journey timeline, combining self-added entries and institution-verified records newest first */
+        get: {
+            parameters: {
+                query?: {
+                    cursor?: string;
+                    limit?: number;
+                    /** @description Passport section: education, career, skills, achievements, projects or portfolio */
+                    section?: "education" | "career" | "skills" | "achievements" | "projects" | "portfolio";
+                    /** @description `self_added` entries are written by the student; `institution_verified` records are issued directly by a verified institution. */
+                    verification?: "self_added" | "institution_verified";
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                itemType: "entry" | "record";
+                                /** @description `self_added` entries are written by the student; `institution_verified` records are issued directly by a verified institution. */
+                                verification: "self_added" | "institution_verified";
+                                /** @description Passport section: education, career, skills, achievements, projects or portfolio */
+                                section: "education" | "career" | "skills" | "achievements" | "projects" | "portfolio";
+                                title: string;
+                                organization: string | null;
+                                subtitle: string | null;
+                                /** @description YYYY-MM-DD chronological sort date (issuedOn for verified records, endDate or startDate or created date for self-added entries) */
+                                date: string;
+                                startDate: string | null;
+                                endDate: string | null;
+                                ongoing: boolean;
+                                status: "active" | "valid" | "revoked";
+                                credentialId: string | null;
+                                shown: boolean;
+                                hasAttachment: boolean;
+                                /** Format: date-time */
+                                createdAt: string;
+                            }[];
+                            meta: {
+                                requestId: string;
+                                nextCursor: string | null;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/social/me/passport/entries": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Your self-added Passport entries, newest first, optionally filtered by section */
+        get: {
+            parameters: {
+                query?: {
+                    cursor?: string;
+                    limit?: number;
+                    /** @description Passport section: education, career, skills, achievements, projects or portfolio */
+                    section?: "education" | "career" | "skills" | "achievements" | "projects" | "portfolio";
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                /** @description Passport section: education, career, skills, achievements, projects or portfolio */
+                                section: "education" | "career" | "skills" | "achievements" | "projects" | "portfolio";
+                                title: string;
+                                organization: string | null;
+                                subtitle: string | null;
+                                description: string;
+                                startDate: string | null;
+                                endDate: string | null;
+                                ongoing: boolean;
+                                url: string | null;
+                                tags: string[];
+                                /** @description Private attachment metadata; download via GET /v1/social/me/passport/entries/:id/file */
+                                attachment: {
+                                    name: string;
+                                    contentType: "application/pdf" | "image/jpeg" | "image/png";
+                                    bytes: number;
+                                } | null;
+                                /** @enum {string} */
+                                verification: "self_added";
+                                shown: boolean;
+                                /** Format: date-time */
+                                createdAt: string;
+                                /** Format: date-time */
+                                updatedAt: string;
+                            }[];
+                            meta: {
+                                requestId: string;
+                                nextCursor: string | null;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        /**
+         * Add a self-added entry to your Passport
+         * @description Always stored as `self_added` and hidden from public profiles by default (`shown: false`). Survives employer or college changes.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** @description Passport section: education, career, skills, achievements, projects or portfolio */
+                        section: "education" | "career" | "skills" | "achievements" | "projects" | "portfolio";
+                        title: string;
+                        organization?: string | null;
+                        subtitle?: string | null;
+                        description?: string;
+                        startDate?: string | null;
+                        endDate?: string | null;
+                        /** @description True while still in progress; when true, `endDate` must be null or omitted. */
+                        ongoing?: boolean;
+                        url?: string | null;
+                        /** @description Optional short labels such as skills or technologies */
+                        tags?: string[];
+                        /** @description A private file uploaded with POST /v1/social/me/passport/files */
+                        attachmentId?: string | null;
+                        /** @description Defaults to false. Only shown publicly when Passport privacy is also set to `selected`. */
+                        shown?: boolean;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                /** @description Passport section: education, career, skills, achievements, projects or portfolio */
+                                section: "education" | "career" | "skills" | "achievements" | "projects" | "portfolio";
+                                title: string;
+                                organization: string | null;
+                                subtitle: string | null;
+                                description: string;
+                                startDate: string | null;
+                                endDate: string | null;
+                                ongoing: boolean;
+                                url: string | null;
+                                tags: string[];
+                                /** @description Private attachment metadata; download via GET /v1/social/me/passport/entries/:id/file */
+                                attachment: {
+                                    name: string;
+                                    contentType: "application/pdf" | "image/jpeg" | "image/png";
+                                    bytes: number;
+                                } | null;
+                                /** @enum {string} */
+                                verification: "self_added";
+                                shown: boolean;
+                                /** Format: date-time */
+                                createdAt: string;
+                                /** Format: date-time */
+                                updatedAt: string;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/social/me/passport/entries/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read one of your self-added Passport entries */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                /** @description Passport section: education, career, skills, achievements, projects or portfolio */
+                                section: "education" | "career" | "skills" | "achievements" | "projects" | "portfolio";
+                                title: string;
+                                organization: string | null;
+                                subtitle: string | null;
+                                description: string;
+                                startDate: string | null;
+                                endDate: string | null;
+                                ongoing: boolean;
+                                url: string | null;
+                                tags: string[];
+                                /** @description Private attachment metadata; download via GET /v1/social/me/passport/entries/:id/file */
+                                attachment: {
+                                    name: string;
+                                    contentType: "application/pdf" | "image/jpeg" | "image/png";
+                                    bytes: number;
+                                } | null;
+                                /** @enum {string} */
+                                verification: "self_added";
+                                shown: boolean;
+                                /** Format: date-time */
+                                createdAt: string;
+                                /** Format: date-time */
+                                updatedAt: string;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        /** Delete one of your self-added Passport entries */
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @enum {boolean} */
+                                done: true;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        options?: never;
+        head?: never;
+        /** Edit one of your self-added Passport entries */
+        patch: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** @description Passport section: education, career, skills, achievements, projects or portfolio */
+                        section?: "education" | "career" | "skills" | "achievements" | "projects" | "portfolio";
+                        title?: string;
+                        organization?: string | null;
+                        subtitle?: string | null;
+                        description?: string;
+                        startDate?: string | null;
+                        endDate?: string | null;
+                        ongoing?: boolean;
+                        url?: string | null;
+                        /** @description Optional short labels such as skills or technologies */
+                        tags?: string[];
+                        /** @description A private file uploaded with POST /v1/social/me/passport/files; null removes it */
+                        attachmentId?: string | null;
+                        shown?: boolean;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                /** @description Passport section: education, career, skills, achievements, projects or portfolio */
+                                section: "education" | "career" | "skills" | "achievements" | "projects" | "portfolio";
+                                title: string;
+                                organization: string | null;
+                                subtitle: string | null;
+                                description: string;
+                                startDate: string | null;
+                                endDate: string | null;
+                                ongoing: boolean;
+                                url: string | null;
+                                tags: string[];
+                                /** @description Private attachment metadata; download via GET /v1/social/me/passport/entries/:id/file */
+                                attachment: {
+                                    name: string;
+                                    contentType: "application/pdf" | "image/jpeg" | "image/png";
+                                    bytes: number;
+                                } | null;
+                                /** @enum {string} */
+                                verification: "self_added";
+                                shown: boolean;
+                                /** Format: date-time */
+                                createdAt: string;
+                                /** Format: date-time */
+                                updatedAt: string;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        trace?: never;
+    };
+    "/v1/social/me/passport/files": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Upload a private PDF, JPEG or PNG for a Passport entry
+         * @description Send the file itself with Content-Type application/pdf, image/jpeg or image/png, up to 15 MB. Optionally pass `X-File-Name`. Stored in Ruxstar's private bucket and served only after an access check.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                name: string;
+                                contentType: "application/pdf" | "image/jpeg" | "image/png";
+                                bytes: number;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/social/me/passport/entries/{id}/file": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read the private file attached to one of your Passport entries */
+        get: {
+            parameters: {
+                query?: {
+                    download?: "1";
+                };
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/social/me/passport/privacy": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Your Passport privacy setting (private by default) */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description `private` (the default) hides all Passport entries from public profiles; `selected` shows only entries you marked `shown: true`. */
+                                visibility: "private" | "selected";
+                                updatedAt: string | null;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Change your Passport privacy setting
+         * @description `private` hides all Passport entries from public views. `selected` exposes only entries explicitly marked `shown: true`.
+         */
+        patch: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** @description `private` (the default) hides all Passport entries from public profiles; `selected` shows only entries you marked `shown: true`. */
+                        visibility: "private" | "selected";
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description `private` (the default) hides all Passport entries from public profiles; `selected` shows only entries you marked `shown: true`. */
+                                visibility: "private" | "selected";
+                                updatedAt: string | null;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        trace?: never;
+    };
+    "/v1/social/users/{ref}/passport": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Someone's public Passport tab. Empty by default unless they explicitly show entries.
+         * @description Respects Passport privacy (`private` by default) and per-entry `shown` flags, plus the existing certificate show/hide. Never returns private attachments, internal notes, marks or unshown entries.
+         */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description A username, or a user id */
+                    ref: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description `private` (the default) hides all Passport entries from public profiles; `selected` shows only entries you marked `shown: true`. */
+                                visibility: "private" | "selected";
+                                /** @description Empty whenever visibility is `private`. Only entries explicitly marked `shown: true` when `selected`. */
+                                entries: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    /** @description Passport section: education, career, skills, achievements, projects or portfolio */
+                                    section: "education" | "career" | "skills" | "achievements" | "projects" | "portfolio";
+                                    title: string;
+                                    organization: string | null;
+                                    subtitle: string | null;
+                                    description: string;
+                                    startDate: string | null;
+                                    endDate: string | null;
+                                    ongoing: boolean;
+                                    url: string | null;
+                                    tags: string[];
+                                    /** @enum {string} */
+                                    verification: "self_added";
+                                }[];
+                                /** @description Valid certificates explicitly shown by the student on their public profile. */
+                                certificates: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    /** @description Its public credential ID, like RX-7K2M-9QHD-W4TP. Anyone can check it. */
+                                    credentialId: string;
+                                    title: string;
+                                    description: string;
+                                    /** @description YYYY-MM-DD */
+                                    issuedOn: string;
+                                    /** @description A picture of the certificate */
+                                    file: {
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                        /** @description Narrower copies of the same photo, narrowest first, for grids and small screens. Empty for photos posted before they existed. */
+                                        smaller: {
+                                            url: string;
+                                            width: number;
+                                            height: number;
+                                        }[];
+                                    } | null;
+                                    issuer: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        logo: {
+                                            url: string;
+                                            width: number;
+                                            height: number;
+                                            /** @description Narrower copies of the same photo, narrowest first, for grids and small screens. Empty for photos posted before they existed. */
+                                            smaller: {
+                                                url: string;
+                                                width: number;
+                                                height: number;
+                                            }[];
+                                        } | null;
+                                    };
+                                    college: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                    };
+                                }[];
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/social/feed": {
         parameters: {
             query?: never;

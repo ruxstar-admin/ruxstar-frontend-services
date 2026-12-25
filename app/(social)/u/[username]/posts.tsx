@@ -1,7 +1,9 @@
 "use client";
 
-import { useState, type KeyboardEvent } from "react";
+import { useState, useSyncExternalStore, type KeyboardEvent } from "react";
 import { ButtonLink, Icon, type IconName } from "@/components/ui";
+import { MyPassport } from "@/components/passport/MyPassport";
+import { SharedPassport, useSharedPassport } from "@/components/passport/SharedPassport";
 import { PostGrid } from "@/components/social/PostGrid";
 import { Empty } from "@/components/social/PostList";
 import { useMe } from "@/components/social/session";
@@ -9,10 +11,20 @@ import { usePages } from "@/components/social/use-pages";
 import { userPosts, type Page, type Post, type PostKind } from "@/lib/api/social";
 import styles from "../profile.module.css";
 
-const TABS: { value: PostKind; label: string; icon: IconName }[] = [
+type ProfileTab = PostKind | "passport";
+
+const TABS: { value: ProfileTab; label: string; icon: IconName }[] = [
   { value: "personal", label: "Posts", icon: "grid" },
   { value: "business", label: "Business", icon: "store" },
+  { value: "passport", label: "Passport", icon: "passport" },
 ];
+
+const onHash = (changed: () => void) => {
+  window.addEventListener("hashchange", changed);
+  return () => window.removeEventListener("hashchange", changed);
+};
+/** `#passport` and `#journey` open the Passport tab straight away. */
+const useHash = () => useSyncExternalStore(onHash, () => window.location.hash, () => "");
 
 function Tab({ ownerId, username, kind, initial, mine }: { ownerId: string; username: string; kind: PostKind; initial?: Page<Post>; mine: boolean }) {
   const me = useMe();
@@ -46,12 +58,19 @@ function Tab({ ownerId, username, kind, initial, mine }: { ownerId: string; user
   );
 }
 
-/** A profile's posts as a grid. Vendors also have a Business tab, filled from the vendor portal. */
+/**
+ * A profile's posts as a grid. Vendors also have a Business tab, filled from the vendor portal. Your own profile has
+ * your Passport; someone else's only when they share entries from it.
+ */
 export function ProfilePosts({ ownerId, username, vendor, initial }: { ownerId: string; username: string; vendor: boolean; initial: Page<Post> }) {
   const me = useMe();
   const mine = me?.id === ownerId;
-  const [kind, setKind] = useState<PostKind>("personal");
-  const tabs = vendor ? TABS : TABS.slice(0, 1);
+  const hash = useHash();
+  const shared = useSharedPassport(ownerId, me !== undefined && !mine);
+  const [picked, setKind] = useState<ProfileTab | null>(null);
+  const tabs = TABS.filter((t) => t.value === "personal" || (t.value === "business" ? vendor : mine || shared));
+  const wanted = picked ?? (hash === "#passport" || hash === "#journey" ? "passport" : "personal");
+  const kind = tabs.some((t) => t.value === wanted) ? wanted : "personal";
 
   // Arrow keys move between tabs and pick one, as in any tab list; Tab moves on to the posts.
   const onKey = (event: KeyboardEvent<HTMLDivElement>) => {
@@ -65,8 +84,8 @@ export function ProfilePosts({ ownerId, username, vendor, initial }: { ownerId: 
   };
 
   return (
-    <section className={styles.posts} aria-label="Posts">
-      <div className={styles.tabs} role="tablist" aria-label="Which posts" onKeyDown={onKey}>
+    <section className={styles.posts} aria-label="Posts and Passport">
+      <div className={styles.tabs} role="tablist" aria-label="What to show" onKeyDown={onKey}>
         {tabs.map((tab) => (
           <button
             key={tab.value}
@@ -86,14 +105,20 @@ export function ProfilePosts({ ownerId, username, vendor, initial }: { ownerId: 
       </div>
       <div id="profile-posts" role="tabpanel" aria-labelledby={`tab-${kind}`}>
         {/* The server's first page is cached for a short while, so your own grid loads fresh to show what you just posted. */}
-        <Tab
-          key={`${kind}-${mine}`}
-          ownerId={ownerId}
-          username={username}
-          kind={kind}
-          initial={kind === "personal" && !mine ? initial : undefined}
-          mine={mine}
-        />
+        {kind !== "passport" ? (
+          <Tab
+            key={`${kind}-${mine}`}
+            ownerId={ownerId}
+            username={username}
+            kind={kind}
+            initial={kind === "personal" && !mine ? initial : undefined}
+            mine={mine}
+          />
+        ) : mine ? (
+          <MyPassport journeyFirst={hash === "#journey"} />
+        ) : (
+          shared && <SharedPassport passport={shared} />
+        )}
       </div>
     </section>
   );

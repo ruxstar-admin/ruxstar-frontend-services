@@ -376,6 +376,13 @@ const ICONS = {
       <path d="M3 10v4M21 10v4" />
     </>
   ),
+  passport: (
+    <>
+      <rect x="5" y="3" width="14" height="18" rx="2.5" />
+      <circle cx="12" cy="10" r="3" />
+      <path d="M9 17h6" />
+    </>
+  ),
   school: (
     <>
       <path d="M2.5 9 12 4.5 21.5 9 12 13.5z" />
