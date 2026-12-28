@@ -19,7 +19,7 @@ export function ProfilePhoto({ ownerId, username, name, url }: { ownerId: string
       <div className={styles.photoStage}>
         <button type="button" className={styles.photoTurn} aria-label={label} title={flipped ? "Show the photo" : "Show QR code"} onClick={() => setFlipped((f) => !f)}>
           <span className={styles.photoFace} aria-hidden>
-            <Avatar name={name} url={url} size="100%" />
+            <Avatar name={name} url={url} size="var(--avatar)" />
           </span>
           <span className={styles.photoFace} data-back aria-hidden>
             <QrCode value={`https://ruxstar.com/u/${username}`} label="" />
