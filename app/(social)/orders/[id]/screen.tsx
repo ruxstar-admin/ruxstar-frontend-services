@@ -72,6 +72,7 @@ function News({ order }: { order: Order }) {
     );
   }
   if (order.status === "awaiting_payment") {
+    if (order.paymentPending) return null;
     return (
       <div className={styles.news}>
         <strong>Not paid yet</strong>
