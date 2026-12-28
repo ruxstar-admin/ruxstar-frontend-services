@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { InstitutionMark } from "@/components/institutions/InstitutionRow";
-import { JoinForm } from "@/components/institutions/JoinForm";
+import { consentEnd, ConsentFields, consentProblems, JoinForm } from "@/components/institutions/JoinForm";
 import { PassportDialog } from "@/components/passport/views";
 import { Empty } from "@/components/social/PostList";
 import { useMe, useOnSignedOut } from "@/components/social/session";
@@ -13,7 +13,7 @@ import { useLoad } from "@/components/vendor/use-load";
 import { formError } from "@/lib/api/account";
 import { newIdempotencyKey } from "@/lib/api/client";
 import { leaveInstitution, resendRequest } from "@/lib/api/institutions";
-import { exitCollege, myColleges, withdrawCollegeAccess, type CollegeLink } from "@/lib/api/passport";
+import { exitCollege, myColleges, setCollegeConsent, withdrawCollegeAccess, type CollegeLink } from "@/lib/api/passport";
 import { cardLine, institutionHref, placeWord, scopeText, studentDetails } from "@/lib/institutions";
 import { dateText } from "@/lib/passport";
 import { exact, istDate } from "@/lib/time";
@@ -115,7 +115,7 @@ function Withdraw({ link, onClose, onDone }: { link: CollegeLink; onClose: () =>
   return (
     <PassportDialog title="Withdraw access?" keepOpen onClose={onClose}>
       <p>{`${name} stops seeing your student details immediately. You stay its student, and records it issued stay in your Passport.`}</p>
-      <p className={records.muted}>To give access again later, you leave and ask to join again.</p>
+      <p className={records.muted}>You can give access again any time from this page.</p>
       {error && (
         <p className={records.error} role="alert">
           {error}
@@ -142,9 +142,53 @@ function Withdraw({ link, onClose, onDone }: { link: CollegeLink; onClose: () =>
   );
 }
 
+/** Gives access again after withdrawing it or its end date, or changes what the college sees now. */
+function Consent({ link, onClose, onDone }: { link: CollegeLink; onClose: () => void; onDone: () => void }) {
+  const { busy, error, run } = useAsk();
+  const { name } = link.institution;
+  const [scope, setScope] = useState(link.consentScope);
+  // An end date that has passed can't be sent again.
+  const [until, setUntil] = useState(link.consentExpiresAt && istDate(link.consentExpiresAt) >= istDate() ? istDate(link.consentExpiresAt) : "");
+  const [tried, setTried] = useState(false);
+  const problems = consentProblems(scope, until);
+  return (
+    <PassportDialog title={link.accessActive ? "Change access" : "Give access again"} keepOpen onClose={onClose}>
+      <form
+        className={vendor.form}
+        noValidate
+        onSubmit={(e) => {
+          e.preventDefault();
+          setTried(true);
+          if (problems.scope || problems.until) return;
+          void run(async () => {
+            await setCollegeConsent(link.institution.id, { consentScope: scope, consentExpiresAt: consentEnd(until) });
+            onDone();
+          });
+        }}
+      >
+        <p>{`This starts immediately and doesn't need ${name}'s approval.`}</p>
+        <ConsentFields institution={link.institution} scope={scope} onScope={setScope} until={until} onUntil={setUntil} errors={tried ? problems : {}} />
+        {error && (
+          <p className={records.error} role="alert">
+            {error}
+          </p>
+        )}
+        <div className={vendor.actions}>
+          <Button type="submit" loading={busy}>
+            {link.accessActive ? "Save" : "Give access"}
+          </Button>
+          <Button variant="ghost" disabled={busy} onClick={onClose}>
+            Cancel
+          </Button>
+        </div>
+      </form>
+    </PassportDialog>
+  );
+}
+
 function Current({ link, onChanged }: { link: CollegeLink; onChanged: () => void }) {
   const toast = useToast();
-  const [asking, setAsking] = useState<"exit" | "withdraw" | null>(null);
+  const [asking, setAsking] = useState<"exit" | "withdraw" | "consent" | null>(null);
   const word = placeWord(link.institution.type);
   const close = () => setAsking(null);
   return (
@@ -175,6 +219,9 @@ function Current({ link, onChanged }: { link: CollegeLink; onChanged: () => void
         </div>
       </dl>
       <div className={vendor.actions}>
+        <Button variant={link.accessActive ? "secondary" : "primary"} onClick={() => setAsking("consent")}>
+          {link.accessActive ? "Change access" : "Give access again"}
+        </Button>
         {link.accessActive && (
           <Button variant="secondary" onClick={() => setAsking("withdraw")}>
             Withdraw access
@@ -189,6 +236,17 @@ function Current({ link, onChanged }: { link: CollegeLink; onChanged: () => void
         <Link href="/communities">Find it</Link>
         {` and ask to join. This stays your current ${word} until the new one approves you, then this link ends by itself.`}
       </p>
+      {asking === "consent" && (
+        <Consent
+          link={link}
+          onClose={close}
+          onDone={() => {
+            close();
+            toast(`Saved. ${link.institution.name} sees only what you chose.`, "success");
+            onChanged();
+          }}
+        />
+      )}
       {asking === "withdraw" && (
         <Withdraw
           link={link}

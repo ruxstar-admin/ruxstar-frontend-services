@@ -34,6 +34,66 @@ export const joinInput = ({ year, enrollmentStart, enrollmentEnd, ...rest }: Joi
   ...(enrollmentEnd ? { enrollmentEnd } : {}),
 });
 
+/** What the API reads from "Stop sharing after": the end of that day in India. */
+export const consentEnd = (until: string) => (until ? new Date(`${until}T23:59:59+05:30`).toISOString() : null);
+
+export const consentProblems = (scope: ConsentScope[], until: string) => ({
+  scope: scope.length ? undefined : "Choose at least one.",
+  until: until && until < istDate() ? "Today or later." : undefined,
+});
+
+/** What the college may see, and until when. */
+export function ConsentFields({
+  institution,
+  scope,
+  onScope,
+  until,
+  onUntil,
+  errors,
+}: {
+  institution: { name: string };
+  scope: ConsentScope[];
+  onScope: (scope: ConsentScope[]) => void;
+  until: string;
+  onUntil: (until: string) => void;
+  errors: { scope?: string; until?: string };
+}) {
+  return (
+    <>
+        <fieldset className={records.checks}>
+          <legend>{`What ${institution.name} can see while you're its student`}</legend>
+          {SCOPES.map((s) => (
+            <label key={s.value} className={records.check}>
+              <input
+                type="checkbox"
+                checked={scope.includes(s.value)}
+                onChange={(e) => onScope(e.target.checked ? [...scope, s.value] : scope.filter((x) => x !== s.value))}
+              />
+              <span className={records.checkText}>
+                <span>{s.label}</span>
+                <span className={records.muted}>{s.line}</span>
+              </span>
+            </label>
+          ))}
+          {errors.scope && (
+            <p className={records.error} role="alert">
+              {errors.scope}
+            </p>
+          )}
+        </fieldset>
+        <Input
+          label="Stop sharing after (optional)"
+          type="date"
+          min={istDate()}
+          value={until}
+          error={errors.until}
+          hint="Leave it empty to share until you leave or your course ends. You can withdraw it any time from your Passport."
+          onChange={(e) => onUntil(e.target.value)}
+        />
+    </>
+  );
+}
+
 /**
  * Asks a college to link you as its student: your details, what it may see and until when, then a review before it goes.
  * With `request`, the one it sent back for a correction, to change and send again.
@@ -51,7 +111,6 @@ export function JoinForm({
   onCancel: () => void;
 }) {
   const onSignedOut = useOnSignedOut();
-  const today = istDate();
   const [rollNo, setRollNo] = useState(request?.rollNo ?? "");
   const [course, setCourse] = useState(request?.course ?? "");
   const [batch, setBatch] = useState(request?.batch ?? "");
@@ -73,9 +132,7 @@ export function JoinForm({
     batch: batch.trim() ? undefined : "Enter your batch.",
     year: year && !(yearNumber >= 1 && yearNumber <= 10) ? "1 to 10." : undefined,
     end: start && end && end < start ? "After the start." : undefined,
-    // The API reads an empty list as everything, so one has to be chosen.
-    scope: scope.length ? undefined : "Choose at least one.",
-    until: until && until < today ? "Today or later." : undefined,
+    ...consentProblems(scope, until),
   };
   const shown = tried ? problems : ({} as Partial<typeof problems>);
 
@@ -91,7 +148,7 @@ export function JoinForm({
         enrollmentStart: start || null,
         enrollmentEnd: end || null,
         consentScope: scope,
-        consentExpiresAt: until ? new Date(`${until}T23:59:59+05:30`).toISOString() : null,
+        consentExpiresAt: consentEnd(until),
       });
     } catch (err) {
       if (!onSignedOut(err)) setError(formError(err).message);
@@ -180,36 +237,7 @@ export function JoinForm({
         <Input label="Started on (optional)" type="date" value={start} onChange={(e) => setStart(e.target.value)} />
         <Input label="Course ends on (optional)" type="date" value={end} error={shown.end} onChange={(e) => setEnd(e.target.value)} />
       </div>
-      <fieldset className={records.checks}>
-        <legend>{`What ${institution.name} can see while you're its student`}</legend>
-        {SCOPES.map((s) => (
-          <label key={s.value} className={records.check}>
-            <input
-              type="checkbox"
-              checked={scope.includes(s.value)}
-              onChange={(e) => setScope(e.target.checked ? [...scope, s.value] : scope.filter((x) => x !== s.value))}
-            />
-            <span className={records.checkText}>
-              <span>{s.label}</span>
-              <span className={records.muted}>{s.line}</span>
-            </span>
-          </label>
-        ))}
-        {shown.scope && (
-          <p className={records.error} role="alert">
-            {shown.scope}
-          </p>
-        )}
-      </fieldset>
-      <Input
-        label="Stop sharing after (optional)"
-        type="date"
-        min={today}
-        value={until}
-        error={shown.until}
-        hint="Leave it empty to share until you leave or your course ends. You can withdraw it any time from your Passport."
-        onChange={(e) => setUntil(e.target.value)}
-      />
+      <ConsentFields institution={institution} scope={scope} onScope={setScope} until={until} onUntil={setUntil} errors={shown} />
       <div className={vendor.actions}>
         <Button type="submit">Review</Button>
         <Button variant="ghost" onClick={onCancel}>

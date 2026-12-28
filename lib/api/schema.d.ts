@@ -14720,6 +14720,128 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/social/me/passport/institutions/{id}/consent": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Restore or change what your current college may see, without a new join request
+         * @description Replaces the consent on your own active link and takes effect at once, also after withdrawing it or letting it expire. At least one scope is needed; to share nothing, use withdraw-consent. Your enrollment and revenue sharing don't change. A link that has ended is NOT_FOUND or CONFLICT.
+         */
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** @description Everything the college may see from now on; replaces the earlier choice */
+                        consentScope: ("profile" | "academic_records" | "achievements" | "reviews")[];
+                        /** @description When this consent ends. Null for no end; left out, the current end stays, and is required again if it has passed */
+                        consentExpiresAt?: string | null;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                institution: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    /** @description `coaching` is a coaching institute; `other` any other place of learning */
+                                    type: "school" | "college" | "university" | "coaching" | "other";
+                                    city: string;
+                                    logo: {
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                        /** @description Narrower copies of the same photo, narrowest first, for grids and small screens. Empty for photos posted before they existed. */
+                                        smaller: {
+                                            url: string;
+                                            width: number;
+                                            height: number;
+                                        }[];
+                                    } | null;
+                                    /** @description `pending` waits for Ruxstar. Only `verified` institutions are public, take students and earn a share. */
+                                    status: "pending" | "verified" | "rejected" | "suspended";
+                                    /** @description Its college community, made when Ruxstar verifies it. Null before. */
+                                    communityId: string | null;
+                                };
+                                rollNo: string | null;
+                                course: string | null;
+                                batch: string | null;
+                                year: number | null;
+                                enrollmentStart: string | null;
+                                enrollmentEnd: string | null;
+                                status: "requested" | "correction_requested" | "rejected" | "active" | "ended";
+                                /** Format: date-time */
+                                requestedAt: string;
+                                startAt: string | null;
+                                endAt: string | null;
+                                endReason: ("left" | "removed" | "switched" | "graduated" | "course_ended") | null;
+                                departureKind: ("alumni" | "former") | null;
+                                reason: string | null;
+                                correctionFields: string[];
+                                consentScope: ("profile" | "academic_records" | "achievements" | "reviews")[];
+                                consentGrantedAt: string | null;
+                                consentExpiresAt: string | null;
+                                consentWithdrawnAt: string | null;
+                                courseEndAt: string | null;
+                                accessActive: boolean;
+                                revenueEligible: boolean;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/social/me/passport/institutions/{id}/exit": {
         parameters: {
             query?: never;

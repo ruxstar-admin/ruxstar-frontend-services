@@ -1,5 +1,6 @@
 import { signedIn } from "./account";
 import { api, unwrap, withActionKey } from "./client";
+import type { ConsentScope } from "./institutions";
 import { readPrivateFile, sendPrivateFile } from "./private-files";
 import type { paths } from "./schema";
 
@@ -67,6 +68,12 @@ export const myColleges = async () => (await signedIn(() => unwrap(api.GET("/v1/
 export const withdrawCollegeAccess = (id: string) =>
   withActionKey("college-withdraw", id, async (key) =>
     (await signedIn(() => unwrap(api.POST("/v1/social/me/passport/institutions/{id}/withdraw-consent", { ...byId(id), body: {}, ...keyed(key) })))).data,
+  );
+
+/** Gives access again, or changes it, on the current link; it replaces the earlier choice at once. */
+export const setCollegeConsent = (id: string, consent: { consentScope: ConsentScope[]; consentExpiresAt: string | null }) =>
+  withActionKey("college-consent", { id, ...consent }, async (key) =>
+    (await signedIn(() => unwrap(api.PUT("/v1/social/me/passport/institutions/{id}/consent", { ...byId(id), body: consent, ...keyed(key) })))).data,
   );
 
 /** Ends the link now, without asking the college. Doing it again changes nothing. */
