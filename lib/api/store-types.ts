@@ -339,6 +339,7 @@ interface OrderFields {
   note: string | null;
   timeline: { status: StoreOrderStatus; at: string; by: Actor }[];
   payBy: string | null;
+  paymentPending: boolean;
   paidAt: string | null;
   /** Paid: refunded if the shop hasn't accepted by then. */
   acceptBy: string | null;

@@ -24055,6 +24055,8 @@ export interface paths {
                                 /** @description Amount in paise */
                                 refunded: number;
                                 reason: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 /** @description While placed: cancelled and refunded if the shop hasn't accepted by then */
                                 acceptBy: string | null;
                                 /** @description When the shop promised it ready: accepted plus the ready-in days */
@@ -24302,6 +24304,8 @@ export interface paths {
                                 /** @description Amount in paise */
                                 refunded: number;
                                 reason: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 /** @description While placed: cancelled and refunded if the shop hasn't accepted by then */
                                 acceptBy: string | null;
                                 /** @description When the shop promised it ready: accepted plus the ready-in days */
@@ -24561,6 +24565,8 @@ export interface paths {
                                 /** @description Amount in paise */
                                 refunded: number;
                                 reason: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 /** @description While placed: cancelled and refunded if the shop hasn't accepted by then */
                                 acceptBy: string | null;
                                 /** @description When the shop promised it ready: accepted plus the ready-in days */
@@ -24819,6 +24825,8 @@ export interface paths {
                                 /** @description Amount in paise */
                                 refunded: number;
                                 reason: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 /** @description While placed: cancelled and refunded if the shop hasn't accepted by then */
                                 acceptBy: string | null;
                                 /** @description When the shop promised it ready: accepted plus the ready-in days */
@@ -25157,6 +25165,8 @@ export interface paths {
                                 /** @description Amount in paise */
                                 refunded: number;
                                 reason: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 /** @description While placed: cancelled and refunded if the shop hasn't accepted by then */
                                 acceptBy: string | null;
                                 /** @description When the shop promised it ready: accepted plus the ready-in days */
@@ -25388,6 +25398,8 @@ export interface paths {
                                 /** @description Amount in paise */
                                 refunded: number;
                                 reason: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 /** @description While placed: cancelled and refunded if the shop hasn't accepted by then */
                                 acceptBy: string | null;
                                 /** @description When the shop promised it ready: accepted plus the ready-in days */
@@ -49265,6 +49277,8 @@ export interface paths {
                                 /** @description Amount in paise */
                                 refunded: number;
                                 reason: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 /** @description While placed: cancelled and refunded if the shop hasn't accepted by then */
                                 acceptBy: string | null;
                                 /** @description When the shop promised it ready: accepted plus the ready-in days */
@@ -49520,6 +49534,8 @@ export interface paths {
                                     /** @description Amount in paise */
                                     refunded: number;
                                     reason: string | null;
+                                    /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                    paymentPending: boolean;
                                     /** @description While placed: cancelled and refunded if the shop hasn't accepted by then */
                                     acceptBy: string | null;
                                     /** @description When the shop promised it ready: accepted plus the ready-in days */
@@ -49824,6 +49840,8 @@ export interface paths {
                                 /** @description Amount in paise */
                                 refunded: number;
                                 reason: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 /** @description While placed: cancelled and refunded if the shop hasn't accepted by then */
                                 acceptBy: string | null;
                                 /** @description When the shop promised it ready: accepted plus the ready-in days */
@@ -50058,6 +50076,8 @@ export interface paths {
                                 /** @description Amount in paise */
                                 refunded: number;
                                 reason: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 /** @description While placed: cancelled and refunded if the shop hasn't accepted by then */
                                 acceptBy: string | null;
                                 /** @description When the shop promised it ready: accepted plus the ready-in days */
@@ -50367,6 +50387,8 @@ export interface paths {
                                 /** @description Amount in paise */
                                 refunded: number;
                                 reason: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 /** @description While placed: cancelled and refunded if the shop hasn't accepted by then */
                                 acceptBy: string | null;
                                 /** @description When the shop promised it ready: accepted plus the ready-in days */
@@ -50599,6 +50621,8 @@ export interface paths {
                                 /** @description Amount in paise */
                                 refunded: number;
                                 reason: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 /** @description While placed: cancelled and refunded if the shop hasn't accepted by then */
                                 acceptBy: string | null;
                                 /** @description When the shop promised it ready: accepted plus the ready-in days */
@@ -53283,6 +53307,8 @@ export interface paths {
                                     cancelUntil: string | null;
                                     /** @description Unpaid orders give their seats back after this */
                                     payBy: string | null;
+                                    /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                    paymentPending: boolean;
                                     tickets: {
                                         /** @description MongoDB ObjectId as hex */
                                         id: string;
@@ -53616,6 +53642,8 @@ export interface paths {
                                 cancelUntil: string | null;
                                 /** @description Unpaid orders give their seats back after this */
                                 payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 tickets: {
                                     /** @description MongoDB ObjectId as hex */
                                     id: string;
@@ -53806,6 +53834,8 @@ export interface paths {
                                 cancelUntil: string | null;
                                 /** @description Unpaid orders give their seats back after this */
                                 payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 tickets: {
                                     /** @description MongoDB ObjectId as hex */
                                     id: string;
@@ -54068,6 +54098,8 @@ export interface paths {
                                 cancelUntil: string | null;
                                 /** @description Unpaid orders give their seats back after this */
                                 payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 tickets: {
                                     /** @description MongoDB ObjectId as hex */
                                     id: string;
@@ -56351,6 +56383,8 @@ export interface paths {
                                 cancelUntil: string | null;
                                 /** @description Unpaid, the seat goes back after this */
                                 payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 /** @description Every class of the batch, or the demo class */
                                 classes: {
                                     /** @description MongoDB ObjectId as hex */
@@ -56553,6 +56587,8 @@ export interface paths {
                                 cancelUntil: string | null;
                                 /** @description Unpaid, the seat goes back after this */
                                 payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 /** @description Every class of the batch, or the demo class */
                                 classes: {
                                     /** @description MongoDB ObjectId as hex */
@@ -56827,6 +56863,8 @@ export interface paths {
                                 cancelUntil: string | null;
                                 /** @description Unpaid, the seat goes back after this */
                                 payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 /** @description Every class of the batch, or the demo class */
                                 classes: {
                                     /** @description MongoDB ObjectId as hex */
@@ -57915,6 +57953,8 @@ export interface paths {
                                     cancelUntil: string | null;
                                     /** @description Unpaid, the seat goes back after this */
                                     payBy: string | null;
+                                    /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                    paymentPending: boolean;
                                     /** @description Every class of the batch, or the demo class */
                                     classes: {
                                         /** @description MongoDB ObjectId as hex */
@@ -58132,6 +58172,8 @@ export interface paths {
                                     cancelUntil: string | null;
                                     /** @description Unpaid, the seat goes back after this */
                                     payBy: string | null;
+                                    /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                    paymentPending: boolean;
                                     /** @description Every class of the batch, or the demo class */
                                     classes: {
                                         /** @description MongoDB ObjectId as hex */
@@ -58610,6 +58652,8 @@ export interface paths {
                                 reason: string | null;
                                 /** @description Unpaid, the beds go back after this */
                                 payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 /** Format: date-time */
                                 createdAt: string;
                                 tenant: {
@@ -58821,6 +58865,8 @@ export interface paths {
                                 reason: string | null;
                                 /** @description Unpaid, the beds go back after this */
                                 payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 /** Format: date-time */
                                 createdAt: string;
                                 tenant: {
@@ -59032,6 +59078,8 @@ export interface paths {
                                 reason: string | null;
                                 /** @description Unpaid, the beds go back after this */
                                 payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 /** Format: date-time */
                                 createdAt: string;
                                 tenant: {
@@ -59244,6 +59292,8 @@ export interface paths {
                                 reason: string | null;
                                 /** @description Unpaid, the beds go back after this */
                                 payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 /** Format: date-time */
                                 createdAt: string;
                                 tenant: {
@@ -59465,6 +59515,8 @@ export interface paths {
                                 reason: string | null;
                                 /** @description Unpaid, the beds go back after this */
                                 payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 /** Format: date-time */
                                 createdAt: string;
                                 tenant: {
@@ -59682,6 +59734,8 @@ export interface paths {
                                 reason: string | null;
                                 /** @description Unpaid, the beds go back after this */
                                 payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 /** Format: date-time */
                                 createdAt: string;
                                 tenant: {
@@ -61406,6 +61460,8 @@ export interface paths {
                                 reason: string | null;
                                 /** @description Unpaid, the beds go back after this */
                                 payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 /** Format: date-time */
                                 createdAt: string;
                                 /** @description Unpaid, or paid and not moved in */
@@ -61634,6 +61690,8 @@ export interface paths {
                                 reason: string | null;
                                 /** @description Unpaid, the beds go back after this */
                                 payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 /** Format: date-time */
                                 createdAt: string;
                                 /** @description Unpaid, or paid and not moved in */
@@ -61940,6 +61998,8 @@ export interface paths {
                                 reason: string | null;
                                 /** @description Unpaid, the beds go back after this */
                                 payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 /** Format: date-time */
                                 createdAt: string;
                                 /** @description Unpaid, or paid and not moved in */
@@ -62174,6 +62234,8 @@ export interface paths {
                                 reason: string | null;
                                 /** @description Unpaid, the beds go back after this */
                                 payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 /** Format: date-time */
                                 createdAt: string;
                                 /** @description Unpaid, or paid and not moved in */
@@ -62386,6 +62448,8 @@ export interface paths {
                                 reason: string | null;
                                 /** @description Unpaid, the beds go back after this */
                                 payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 /** Format: date-time */
                                 createdAt: string;
                                 /** @description Unpaid, or paid and not moved in */
@@ -62622,6 +62686,8 @@ export interface paths {
                                 reason: string | null;
                                 /** @description Unpaid, the beds go back after this */
                                 payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 /** Format: date-time */
                                 createdAt: string;
                                 /** @description Unpaid, or paid and not moved in */
@@ -63088,6 +63154,8 @@ export interface paths {
                                     reason: string | null;
                                     /** @description Unpaid, the beds go back after this */
                                     payBy: string | null;
+                                    /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                    paymentPending: boolean;
                                     /** Format: date-time */
                                     createdAt: string;
                                     /** @description Unpaid, or paid and not moved in */
@@ -64074,6 +64142,8 @@ export interface paths {
                                 reason: string | null;
                                 /** @description Unpaid, the slots go back after this */
                                 payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 /** Format: date-time */
                                 createdAt: string;
                                 customer: {
@@ -64270,6 +64340,8 @@ export interface paths {
                                 reason: string | null;
                                 /** @description Unpaid, the slots go back after this */
                                 payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 /** Format: date-time */
                                 createdAt: string;
                                 customer: {
@@ -64476,6 +64548,8 @@ export interface paths {
                                 reason: string | null;
                                 /** @description Unpaid, the slots go back after this */
                                 payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 /** Format: date-time */
                                 createdAt: string;
                                 customer: {
@@ -64678,6 +64752,8 @@ export interface paths {
                                 reason: string | null;
                                 /** @description Unpaid, the slots go back after this */
                                 payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 /** Format: date-time */
                                 createdAt: string;
                                 customer: {
@@ -65551,6 +65627,8 @@ export interface paths {
                                 reason: string | null;
                                 /** @description Unpaid, the slots go back after this */
                                 payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 /** Format: date-time */
                                 createdAt: string;
                                 /** @description Some date can be cancelled now, or it is unpaid */
@@ -65763,6 +65841,8 @@ export interface paths {
                                 reason: string | null;
                                 /** @description Unpaid, the slots go back after this */
                                 payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 /** Format: date-time */
                                 createdAt: string;
                                 /** @description Some date can be cancelled now, or it is unpaid */
@@ -66055,6 +66135,8 @@ export interface paths {
                                 reason: string | null;
                                 /** @description Unpaid, the slots go back after this */
                                 payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 /** Format: date-time */
                                 createdAt: string;
                                 /** @description Some date can be cancelled now, or it is unpaid */
@@ -66490,6 +66572,8 @@ export interface paths {
                                     reason: string | null;
                                     /** @description Unpaid, the slots go back after this */
                                     payBy: string | null;
+                                    /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                    paymentPending: boolean;
                                     /** Format: date-time */
                                     createdAt: string;
                                     /** @description Some date can be cancelled now, or it is unpaid */
@@ -66942,6 +67026,8 @@ export interface paths {
                                 }[];
                                 /** @description Unpaid: the checkout closes then */
                                 payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 paidAt: string | null;
                                 /** @description Paid: refunded if the shop hasn't accepted by then */
                                 acceptBy: string | null;
@@ -67233,6 +67319,8 @@ export interface paths {
                                 }[];
                                 /** @description Unpaid: the checkout closes then */
                                 payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 paidAt: string | null;
                                 /** @description Paid: refunded if the shop hasn't accepted by then */
                                 acceptBy: string | null;
@@ -67532,6 +67620,8 @@ export interface paths {
                                 }[];
                                 /** @description Unpaid: the checkout closes then */
                                 payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 paidAt: string | null;
                                 /** @description Paid: refunded if the shop hasn't accepted by then */
                                 acceptBy: string | null;
@@ -67829,6 +67919,8 @@ export interface paths {
                                 }[];
                                 /** @description Unpaid: the checkout closes then */
                                 payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 paidAt: string | null;
                                 /** @description Paid: refunded if the shop hasn't accepted by then */
                                 acceptBy: string | null;
@@ -68208,6 +68300,8 @@ export interface paths {
                                 }[];
                                 /** @description Unpaid: the checkout closes then */
                                 payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 paidAt: string | null;
                                 /** @description Paid: refunded if the shop hasn't accepted by then */
                                 acceptBy: string | null;
@@ -68483,6 +68577,8 @@ export interface paths {
                                 }[];
                                 /** @description Unpaid: the checkout closes then */
                                 payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 paidAt: string | null;
                                 /** @description Paid: refunded if the shop hasn't accepted by then */
                                 acceptBy: string | null;
@@ -68780,6 +68876,8 @@ export interface paths {
                                 }[];
                                 /** @description Unpaid: the checkout closes then */
                                 payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 paidAt: string | null;
                                 /** @description Paid: refunded if the shop hasn't accepted by then */
                                 acceptBy: string | null;
@@ -69076,6 +69174,8 @@ export interface paths {
                                 }[];
                                 /** @description Unpaid: the checkout closes then */
                                 payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 paidAt: string | null;
                                 /** @description Paid: refunded if the shop hasn't accepted by then */
                                 acceptBy: string | null;
@@ -70378,6 +70478,8 @@ export interface paths {
                                 }[];
                                 /** @description Unpaid: the checkout closes then */
                                 payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 paidAt: string | null;
                                 /** @description Paid: refunded if the shop hasn't accepted by then */
                                 acceptBy: string | null;
@@ -70663,6 +70765,8 @@ export interface paths {
                                 }[];
                                 /** @description Unpaid: the checkout closes then */
                                 payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 paidAt: string | null;
                                 /** @description Paid: refunded if the shop hasn't accepted by then */
                                 acceptBy: string | null;
@@ -71026,6 +71130,8 @@ export interface paths {
                                 }[];
                                 /** @description Unpaid: the checkout closes then */
                                 payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 paidAt: string | null;
                                 /** @description Paid: refunded if the shop hasn't accepted by then */
                                 acceptBy: string | null;
@@ -71324,6 +71430,8 @@ export interface paths {
                                 }[];
                                 /** @description Unpaid: the checkout closes then */
                                 payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 paidAt: string | null;
                                 /** @description Paid: refunded if the shop hasn't accepted by then */
                                 acceptBy: string | null;
@@ -72112,6 +72220,8 @@ export interface paths {
                                     }[];
                                     /** @description Unpaid: the checkout closes then */
                                     payBy: string | null;
+                                    /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                    paymentPending: boolean;
                                     paidAt: string | null;
                                     /** @description Paid: refunded if the shop hasn't accepted by then */
                                     acceptBy: string | null;
@@ -72877,6 +72987,8 @@ export interface paths {
                                 }[];
                                 /** @description Unpaid: the checkout closes then */
                                 payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 paidAt: string | null;
                                 /** @description Paid: refunded if the shop hasn't accepted by then */
                                 acceptBy: string | null;
@@ -73168,6 +73280,8 @@ export interface paths {
                                 }[];
                                 /** @description Unpaid: the checkout closes then */
                                 payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 paidAt: string | null;
                                 /** @description Paid: refunded if the shop hasn't accepted by then */
                                 acceptBy: string | null;
@@ -73467,6 +73581,8 @@ export interface paths {
                                 }[];
                                 /** @description Unpaid: the checkout closes then */
                                 payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 paidAt: string | null;
                                 /** @description Paid: refunded if the shop hasn't accepted by then */
                                 acceptBy: string | null;
@@ -73764,6 +73880,8 @@ export interface paths {
                                 }[];
                                 /** @description Unpaid: the checkout closes then */
                                 payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 paidAt: string | null;
                                 /** @description Paid: refunded if the shop hasn't accepted by then */
                                 acceptBy: string | null;
@@ -74063,6 +74181,8 @@ export interface paths {
                                 }[];
                                 /** @description Unpaid: the checkout closes then */
                                 payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 paidAt: string | null;
                                 /** @description Paid: refunded if the shop hasn't accepted by then */
                                 acceptBy: string | null;
@@ -74442,6 +74562,8 @@ export interface paths {
                                 }[];
                                 /** @description Unpaid: the checkout closes then */
                                 payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 paidAt: string | null;
                                 /** @description Paid: refunded if the shop hasn't accepted by then */
                                 acceptBy: string | null;
@@ -74717,6 +74839,8 @@ export interface paths {
                                 }[];
                                 /** @description Unpaid: the checkout closes then */
                                 payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 paidAt: string | null;
                                 /** @description Paid: refunded if the shop hasn't accepted by then */
                                 acceptBy: string | null;
@@ -75014,6 +75138,8 @@ export interface paths {
                                 }[];
                                 /** @description Unpaid: the checkout closes then */
                                 payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 paidAt: string | null;
                                 /** @description Paid: refunded if the shop hasn't accepted by then */
                                 acceptBy: string | null;
@@ -75310,6 +75436,8 @@ export interface paths {
                                 }[];
                                 /** @description Unpaid: the checkout closes then */
                                 payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 paidAt: string | null;
                                 /** @description Paid: refunded if the shop hasn't accepted by then */
                                 acceptBy: string | null;
@@ -76594,6 +76722,8 @@ export interface paths {
                                 }[];
                                 /** @description Unpaid: the checkout closes then */
                                 payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 paidAt: string | null;
                                 /** @description Paid: refunded if the shop hasn't accepted by then */
                                 acceptBy: string | null;
@@ -76879,6 +77009,8 @@ export interface paths {
                                 }[];
                                 /** @description Unpaid: the checkout closes then */
                                 payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 paidAt: string | null;
                                 /** @description Paid: refunded if the shop hasn't accepted by then */
                                 acceptBy: string | null;
@@ -77242,6 +77374,8 @@ export interface paths {
                                 }[];
                                 /** @description Unpaid: the checkout closes then */
                                 payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 paidAt: string | null;
                                 /** @description Paid: refunded if the shop hasn't accepted by then */
                                 acceptBy: string | null;
@@ -77540,6 +77674,8 @@ export interface paths {
                                 }[];
                                 /** @description Unpaid: the checkout closes then */
                                 payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 paidAt: string | null;
                                 /** @description Paid: refunded if the shop hasn't accepted by then */
                                 acceptBy: string | null;
@@ -78339,6 +78475,8 @@ export interface paths {
                                     }[];
                                     /** @description Unpaid: the checkout closes then */
                                     payBy: string | null;
+                                    /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                    paymentPending: boolean;
                                     paidAt: string | null;
                                     /** @description Paid: refunded if the shop hasn't accepted by then */
                                     acceptBy: string | null;
@@ -80845,6 +80983,8 @@ export interface paths {
                                 }[];
                                 /** @description Unpaid, it is cancelled after this */
                                 payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 paidAt: string | null;
                                 /** @description Paid, the freelancer must accept by then or it is refunded */
                                 acceptBy: string | null;
@@ -81094,6 +81234,8 @@ export interface paths {
                                 }[];
                                 /** @description Unpaid, it is cancelled after this */
                                 payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 paidAt: string | null;
                                 /** @description Paid, the freelancer must accept by then or it is refunded */
                                 acceptBy: string | null;
@@ -81347,6 +81489,8 @@ export interface paths {
                                 }[];
                                 /** @description Unpaid, it is cancelled after this */
                                 payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 paidAt: string | null;
                                 /** @description Paid, the freelancer must accept by then or it is refunded */
                                 acceptBy: string | null;
@@ -81605,6 +81749,8 @@ export interface paths {
                                 }[];
                                 /** @description Unpaid, it is cancelled after this */
                                 payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 paidAt: string | null;
                                 /** @description Paid, the freelancer must accept by then or it is refunded */
                                 acceptBy: string | null;
@@ -81866,6 +82012,8 @@ export interface paths {
                                 }[];
                                 /** @description Unpaid, it is cancelled after this */
                                 payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 paidAt: string | null;
                                 /** @description Paid, the freelancer must accept by then or it is refunded */
                                 acceptBy: string | null;
@@ -82124,6 +82272,8 @@ export interface paths {
                                 }[];
                                 /** @description Unpaid, it is cancelled after this */
                                 payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 paidAt: string | null;
                                 /** @description Paid, the freelancer must accept by then or it is refunded */
                                 acceptBy: string | null;
@@ -83324,6 +83474,8 @@ export interface paths {
                                 }[];
                                 /** @description Unpaid, it is cancelled after this */
                                 payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 paidAt: string | null;
                                 /** @description Paid, the freelancer must accept by then or it is refunded */
                                 acceptBy: string | null;
@@ -83576,6 +83728,8 @@ export interface paths {
                                 }[];
                                 /** @description Unpaid, it is cancelled after this */
                                 payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 paidAt: string | null;
                                 /** @description Paid, the freelancer must accept by then or it is refunded */
                                 acceptBy: string | null;
@@ -83906,6 +84060,8 @@ export interface paths {
                                 }[];
                                 /** @description Unpaid, it is cancelled after this */
                                 payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 paidAt: string | null;
                                 /** @description Paid, the freelancer must accept by then or it is refunded */
                                 acceptBy: string | null;
@@ -84163,6 +84319,8 @@ export interface paths {
                                 }[];
                                 /** @description Unpaid, it is cancelled after this */
                                 payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 paidAt: string | null;
                                 /** @description Paid, the freelancer must accept by then or it is refunded */
                                 acceptBy: string | null;
@@ -84421,6 +84579,8 @@ export interface paths {
                                 }[];
                                 /** @description Unpaid, it is cancelled after this */
                                 payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 paidAt: string | null;
                                 /** @description Paid, the freelancer must accept by then or it is refunded */
                                 acceptBy: string | null;
@@ -84679,6 +84839,8 @@ export interface paths {
                                 }[];
                                 /** @description Unpaid, it is cancelled after this */
                                 payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 paidAt: string | null;
                                 /** @description Paid, the freelancer must accept by then or it is refunded */
                                 acceptBy: string | null;
@@ -85125,6 +85287,8 @@ export interface paths {
                                     }[];
                                     /** @description Unpaid, it is cancelled after this */
                                     payBy: string | null;
+                                    /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                    paymentPending: boolean;
                                     paidAt: string | null;
                                     /** @description Paid, the freelancer must accept by then or it is refunded */
                                     acceptBy: string | null;
@@ -85482,6 +85646,8 @@ export interface paths {
                                     }[];
                                     /** @description Unpaid, it is cancelled after this */
                                     payBy: string | null;
+                                    /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                    paymentPending: boolean;
                                     paidAt: string | null;
                                     /** @description Paid, the freelancer must accept by then or it is refunded */
                                     acceptBy: string | null;
@@ -86258,6 +86424,8 @@ export interface paths {
                                 reason: string | null;
                                 /** @description Unpaid, the time goes back after this */
                                 payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 /** Format: date-time */
                                 createdAt: string;
                                 customer: {
@@ -86434,6 +86602,8 @@ export interface paths {
                                 reason: string | null;
                                 /** @description Unpaid, the time goes back after this */
                                 payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 /** Format: date-time */
                                 createdAt: string;
                                 customer: {
@@ -86618,6 +86788,8 @@ export interface paths {
                                 reason: string | null;
                                 /** @description Unpaid, the time goes back after this */
                                 payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 /** Format: date-time */
                                 createdAt: string;
                                 customer: {
@@ -86799,6 +86971,8 @@ export interface paths {
                                 reason: string | null;
                                 /** @description Unpaid, the time goes back after this */
                                 payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 /** Format: date-time */
                                 createdAt: string;
                                 customer: {
@@ -87659,6 +87833,8 @@ export interface paths {
                                 reason: string | null;
                                 /** @description Unpaid, the time goes back after this */
                                 payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 /** Format: date-time */
                                 createdAt: string;
                                 /** @description It hasn't started, or it is unpaid */
@@ -87857,6 +88033,8 @@ export interface paths {
                                 reason: string | null;
                                 /** @description Unpaid, the time goes back after this */
                                 payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 /** Format: date-time */
                                 createdAt: string;
                                 /** @description It hasn't started, or it is unpaid */
@@ -88133,6 +88311,8 @@ export interface paths {
                                 reason: string | null;
                                 /** @description Unpaid, the time goes back after this */
                                 payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 /** Format: date-time */
                                 createdAt: string;
                                 /** @description It hasn't started, or it is unpaid */
@@ -88553,6 +88733,8 @@ export interface paths {
                                     reason: string | null;
                                     /** @description Unpaid, the time goes back after this */
                                     payBy: string | null;
+                                    /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                    paymentPending: boolean;
                                     /** Format: date-time */
                                     createdAt: string;
                                     /** @description It hasn't started, or it is unpaid */
@@ -89302,6 +89484,8 @@ export interface paths {
                                 reason: string | null;
                                 /** @description Unpaid, the time goes back after this */
                                 payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 /** Format: date-time */
                                 createdAt: string;
                                 customer: {
@@ -89478,6 +89662,8 @@ export interface paths {
                                 reason: string | null;
                                 /** @description Unpaid, the time goes back after this */
                                 payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 /** Format: date-time */
                                 createdAt: string;
                                 customer: {
@@ -89662,6 +89848,8 @@ export interface paths {
                                 reason: string | null;
                                 /** @description Unpaid, the time goes back after this */
                                 payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 /** Format: date-time */
                                 createdAt: string;
                                 customer: {
@@ -89843,6 +90031,8 @@ export interface paths {
                                 reason: string | null;
                                 /** @description Unpaid, the time goes back after this */
                                 payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 /** Format: date-time */
                                 createdAt: string;
                                 customer: {
@@ -90703,6 +90893,8 @@ export interface paths {
                                 reason: string | null;
                                 /** @description Unpaid, the time goes back after this */
                                 payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 /** Format: date-time */
                                 createdAt: string;
                                 /** @description It hasn't started, or it is unpaid */
@@ -90901,6 +91093,8 @@ export interface paths {
                                 reason: string | null;
                                 /** @description Unpaid, the time goes back after this */
                                 payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 /** Format: date-time */
                                 createdAt: string;
                                 /** @description It hasn't started, or it is unpaid */
@@ -91177,6 +91371,8 @@ export interface paths {
                                 reason: string | null;
                                 /** @description Unpaid, the time goes back after this */
                                 payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 /** Format: date-time */
                                 createdAt: string;
                                 /** @description It hasn't started, or it is unpaid */
@@ -91597,6 +91793,8 @@ export interface paths {
                                     reason: string | null;
                                     /** @description Unpaid, the time goes back after this */
                                     payBy: string | null;
+                                    /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                    paymentPending: boolean;
                                     /** Format: date-time */
                                     createdAt: string;
                                     /** @description It hasn't started, or it is unpaid */
@@ -92393,6 +92591,8 @@ export interface paths {
                                 reason: string | null;
                                 /** @description Unpaid, the hall goes back after this */
                                 payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 /** Format: date-time */
                                 createdAt: string;
                                 customer: {
@@ -92605,6 +92805,8 @@ export interface paths {
                                 reason: string | null;
                                 /** @description Unpaid, the hall goes back after this */
                                 payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 /** Format: date-time */
                                 createdAt: string;
                                 customer: {
@@ -92825,6 +93027,8 @@ export interface paths {
                                 reason: string | null;
                                 /** @description Unpaid, the hall goes back after this */
                                 payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 /** Format: date-time */
                                 createdAt: string;
                                 customer: {
@@ -93043,6 +93247,8 @@ export interface paths {
                                 reason: string | null;
                                 /** @description Unpaid, the hall goes back after this */
                                 payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 /** Format: date-time */
                                 createdAt: string;
                                 customer: {
@@ -94208,6 +94414,8 @@ export interface paths {
                                 reason: string | null;
                                 /** @description Unpaid, the hall goes back after this */
                                 payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 /** Format: date-time */
                                 createdAt: string;
                                 /** @description It hasn't started, or it is unpaid */
@@ -94442,6 +94650,8 @@ export interface paths {
                                 reason: string | null;
                                 /** @description Unpaid, the hall goes back after this */
                                 payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 /** Format: date-time */
                                 createdAt: string;
                                 /** @description It hasn't started, or it is unpaid */
@@ -94828,6 +95038,8 @@ export interface paths {
                                 reason: string | null;
                                 /** @description Unpaid, the hall goes back after this */
                                 payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 /** Format: date-time */
                                 createdAt: string;
                                 /** @description It hasn't started, or it is unpaid */
@@ -95487,6 +95699,8 @@ export interface paths {
                                     reason: string | null;
                                     /** @description Unpaid, the hall goes back after this */
                                     payBy: string | null;
+                                    /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                    paymentPending: boolean;
                                     /** Format: date-time */
                                     createdAt: string;
                                     /** @description It hasn't started, or it is unpaid */
@@ -96087,6 +96301,8 @@ export interface paths {
                                 reason: string | null;
                                 /** @description Unpaid, it is dropped after this */
                                 payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 /** Format: date-time */
                                 createdAt: string;
                                 customer: {
@@ -96274,6 +96490,8 @@ export interface paths {
                                 reason: string | null;
                                 /** @description Unpaid, it is dropped after this */
                                 payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 /** Format: date-time */
                                 createdAt: string;
                                 customer: {
@@ -96718,6 +96936,8 @@ export interface paths {
                                 reason: string | null;
                                 /** @description Unpaid, it is dropped after this */
                                 payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 /** Format: date-time */
                                 createdAt: string;
                                 customer: {
@@ -97664,6 +97884,8 @@ export interface paths {
                                 reason: string | null;
                                 /** @description Unpaid, it is dropped after this */
                                 payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 /** Format: date-time */
                                 createdAt: string;
                                 /** @description Unpaid, or paid and not started yet */
@@ -97868,6 +98090,8 @@ export interface paths {
                                 reason: string | null;
                                 /** @description Unpaid, it is dropped after this */
                                 payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 /** Format: date-time */
                                 createdAt: string;
                                 /** @description Unpaid, or paid and not started yet */
@@ -98150,6 +98374,8 @@ export interface paths {
                                 reason: string | null;
                                 /** @description Unpaid, it is dropped after this */
                                 payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 /** Format: date-time */
                                 createdAt: string;
                                 /** @description Unpaid, or paid and not started yet */
@@ -98365,6 +98591,8 @@ export interface paths {
                                 reason: string | null;
                                 /** @description Unpaid, it is dropped after this */
                                 payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 /** Format: date-time */
                                 createdAt: string;
                                 /** @description Unpaid, or paid and not started yet */
@@ -98568,6 +98796,8 @@ export interface paths {
                                 reason: string | null;
                                 /** @description Unpaid, it is dropped after this */
                                 payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 /** Format: date-time */
                                 createdAt: string;
                                 /** @description Unpaid, or paid and not started yet */
@@ -99037,6 +99267,8 @@ export interface paths {
                                     reason: string | null;
                                     /** @description Unpaid, it is dropped after this */
                                     payBy: string | null;
+                                    /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                    paymentPending: boolean;
                                     /** Format: date-time */
                                     createdAt: string;
                                     /** @description Unpaid, or paid and not started yet */
@@ -99365,6 +99597,8 @@ export interface paths {
                                 /** @description Amount in paise */
                                 refunded: number;
                                 reason: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 /** @description While placed: cancelled and refunded if the shop hasn't accepted by then */
                                 acceptBy: string | null;
                                 /** @description When the shop promised it ready: accepted plus the ready-in days */
@@ -99612,6 +99846,8 @@ export interface paths {
                                 /** @description Amount in paise */
                                 refunded: number;
                                 reason: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 /** @description While placed: cancelled and refunded if the shop hasn't accepted by then */
                                 acceptBy: string | null;
                                 /** @description When the shop promised it ready: accepted plus the ready-in days */
@@ -99871,6 +100107,8 @@ export interface paths {
                                 /** @description Amount in paise */
                                 refunded: number;
                                 reason: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 /** @description While placed: cancelled and refunded if the shop hasn't accepted by then */
                                 acceptBy: string | null;
                                 /** @description When the shop promised it ready: accepted plus the ready-in days */
@@ -100129,6 +100367,8 @@ export interface paths {
                                 /** @description Amount in paise */
                                 refunded: number;
                                 reason: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 /** @description While placed: cancelled and refunded if the shop hasn't accepted by then */
                                 acceptBy: string | null;
                                 /** @description When the shop promised it ready: accepted plus the ready-in days */
@@ -100467,6 +100707,8 @@ export interface paths {
                                 /** @description Amount in paise */
                                 refunded: number;
                                 reason: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 /** @description While placed: cancelled and refunded if the shop hasn't accepted by then */
                                 acceptBy: string | null;
                                 /** @description When the shop promised it ready: accepted plus the ready-in days */
@@ -100701,6 +100943,8 @@ export interface paths {
                                 /** @description Amount in paise */
                                 refunded: number;
                                 reason: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 /** @description While placed: cancelled and refunded if the shop hasn't accepted by then */
                                 acceptBy: string | null;
                                 /** @description When the shop promised it ready: accepted plus the ready-in days */
@@ -107698,6 +107942,8 @@ export interface paths {
                                 /** @description Amount in paise */
                                 refunded: number;
                                 reason: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 /** @description While placed: cancelled and refunded if the shop hasn't accepted by then */
                                 acceptBy: string | null;
                                 /** @description When the shop promised it ready: accepted plus the ready-in days */
@@ -107956,6 +108202,8 @@ export interface paths {
                                 /** @description Amount in paise */
                                 refunded: number;
                                 reason: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 /** @description While placed: cancelled and refunded if the shop hasn't accepted by then */
                                 acceptBy: string | null;
                                 /** @description When the shop promised it ready: accepted plus the ready-in days */
@@ -108229,6 +108477,8 @@ export interface paths {
                                 /** @description Amount in paise */
                                 refunded: number;
                                 reason: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 /** @description While placed: cancelled and refunded if the shop hasn't accepted by then */
                                 acceptBy: string | null;
                                 /** @description When the shop promised it ready: accepted plus the ready-in days */
@@ -114130,6 +114380,8 @@ export interface paths {
                                 reason: string | null;
                                 /** @description Unpaid, the beds go back after this */
                                 payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 /** Format: date-time */
                                 createdAt: string;
                                 tenant: {
@@ -114346,6 +114598,8 @@ export interface paths {
                                 reason: string | null;
                                 /** @description Unpaid, the beds go back after this */
                                 payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 /** Format: date-time */
                                 createdAt: string;
                                 tenant: {
@@ -115652,6 +115906,8 @@ export interface paths {
                                 }[];
                                 /** @description Unpaid: the checkout closes then */
                                 payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 paidAt: string | null;
                                 /** @description Paid: refunded if the shop hasn't accepted by then */
                                 acceptBy: string | null;
@@ -115945,6 +116201,8 @@ export interface paths {
                                 }[];
                                 /** @description Unpaid: the checkout closes then */
                                 payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 paidAt: string | null;
                                 /** @description Paid: refunded if the shop hasn't accepted by then */
                                 acceptBy: string | null;
@@ -116249,6 +116507,8 @@ export interface paths {
                                 }[];
                                 /** @description Unpaid: the checkout closes then */
                                 payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 paidAt: string | null;
                                 /** @description Paid: refunded if the shop hasn't accepted by then */
                                 acceptBy: string | null;
@@ -116553,6 +116813,8 @@ export interface paths {
                                 }[];
                                 /** @description Unpaid: the checkout closes then */
                                 payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 paidAt: string | null;
                                 /** @description Paid: refunded if the shop hasn't accepted by then */
                                 acceptBy: string | null;
@@ -117550,6 +117812,8 @@ export interface paths {
                                 }[];
                                 /** @description Unpaid: the checkout closes then */
                                 payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 paidAt: string | null;
                                 /** @description Paid: refunded if the shop hasn't accepted by then */
                                 acceptBy: string | null;
@@ -117843,6 +118107,8 @@ export interface paths {
                                 }[];
                                 /** @description Unpaid: the checkout closes then */
                                 payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 paidAt: string | null;
                                 /** @description Paid: refunded if the shop hasn't accepted by then */
                                 acceptBy: string | null;
@@ -118147,6 +118413,8 @@ export interface paths {
                                 }[];
                                 /** @description Unpaid: the checkout closes then */
                                 payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 paidAt: string | null;
                                 /** @description Paid: refunded if the shop hasn't accepted by then */
                                 acceptBy: string | null;
@@ -118451,6 +118719,8 @@ export interface paths {
                                 }[];
                                 /** @description Unpaid: the checkout closes then */
                                 payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 paidAt: string | null;
                                 /** @description Paid: refunded if the shop hasn't accepted by then */
                                 acceptBy: string | null;
@@ -119595,6 +119865,8 @@ export interface paths {
                                 }[];
                                 /** @description Unpaid, it is cancelled after this */
                                 payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 paidAt: string | null;
                                 /** @description Paid, the freelancer must accept by then or it is refunded */
                                 acceptBy: string | null;
@@ -119844,6 +120116,8 @@ export interface paths {
                                 }[];
                                 /** @description Unpaid, it is cancelled after this */
                                 payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 paidAt: string | null;
                                 /** @description Paid, the freelancer must accept by then or it is refunded */
                                 acceptBy: string | null;
@@ -120108,6 +120382,8 @@ export interface paths {
                                 }[];
                                 /** @description Unpaid, it is cancelled after this */
                                 payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
                                 paidAt: string | null;
                                 /** @description Paid, the freelancer must accept by then or it is refunded */
                                 acceptBy: string | null;
@@ -128227,7 +128503,7 @@ export interface components {
     schemas: {
         Error: {
             error: {
-                code: "VALIDATION_FAILED" | "BAD_REQUEST" | "CLIENT_HEADER_REQUIRED" | "IDEMPOTENCY_KEY_REQUIRED" | "UNAUTHENTICATED" | "FORBIDDEN" | "KYC_REQUIRED" | "NOT_FOUND" | "CONFLICT" | "IDEMPOTENCY_IN_PROGRESS" | "PAYLOAD_TOO_LARGE" | "UNSUPPORTED_MEDIA_TYPE" | "IDEMPOTENCY_KEY_REUSED" | "UPGRADE_REQUIRED" | "RATE_LIMITED" | "INTERNAL" | "MODULE_OFF" | "NOT_READY" | "PHONE_TAKEN" | "USERNAME_TAKEN" | "COMMUNITY_NAME_TAKEN" | "OTP_INVALID" | "OTP_EXPIRED" | "OTP_LIMIT" | "VERIFICATION_INVALID" | "INVALID_CREDENTIALS" | "ACCOUNT_LOCKED" | "PASSWORD_REUSED" | "SMS_UNAVAILABLE" | "LOCATION_UNAVAILABLE" | "EMAIL_TAKEN" | "EMAIL_UNAVAILABLE" | "PHOTO_INVALID" | "PHOTO_UNAVAILABLE" | "ACCOUNT_ON_HOLD" | "KYC_CHECK_FAILED" | "KYC_STEP_ORDER" | "KYC_LOCKED" | "KYC_UNAVAILABLE" | "SIGNUPS_CLOSED" | "BUSINESS_INCOMPLETE" | "BUSINESS_SUSPENDED" | "PAYOUTS_UNAVAILABLE" | "PAYOUT_METHOD_REQUIRED" | "PAYOUT_TOO_SMALL" | "PAYOUT_IN_PROGRESS" | "FILE_INVALID" | "FILES_UNAVAILABLE" | "ORDER_INVALID" | "SHOP_CLOSED" | "COUPON_INVALID" | "ORDER_STATE" | "DROP_CODE_INVALID" | "JOB_TAKEN" | "REPORT_CLOSED" | "PAYMENTS_UNAVAILABLE" | "CHAT_REQUEST_PENDING" | "CHAT_GROUP_FULL";
+                code: "VALIDATION_FAILED" | "BAD_REQUEST" | "CLIENT_HEADER_REQUIRED" | "IDEMPOTENCY_KEY_REQUIRED" | "UNAUTHENTICATED" | "FORBIDDEN" | "KYC_REQUIRED" | "NOT_FOUND" | "CONFLICT" | "IDEMPOTENCY_IN_PROGRESS" | "PAYLOAD_TOO_LARGE" | "UNSUPPORTED_MEDIA_TYPE" | "IDEMPOTENCY_KEY_REUSED" | "UPGRADE_REQUIRED" | "RATE_LIMITED" | "INTERNAL" | "MODULE_OFF" | "NOT_READY" | "PHONE_TAKEN" | "USERNAME_TAKEN" | "COMMUNITY_NAME_TAKEN" | "OTP_INVALID" | "OTP_EXPIRED" | "OTP_LIMIT" | "VERIFICATION_INVALID" | "INVALID_CREDENTIALS" | "ACCOUNT_LOCKED" | "PASSWORD_REUSED" | "SMS_UNAVAILABLE" | "LOCATION_UNAVAILABLE" | "EMAIL_TAKEN" | "EMAIL_UNAVAILABLE" | "PHOTO_INVALID" | "PHOTO_UNAVAILABLE" | "ACCOUNT_ON_HOLD" | "KYC_CHECK_FAILED" | "KYC_STEP_ORDER" | "KYC_LOCKED" | "KYC_UNAVAILABLE" | "SIGNUPS_CLOSED" | "BUSINESS_INCOMPLETE" | "BUSINESS_SUSPENDED" | "PAYOUTS_UNAVAILABLE" | "PAYOUT_METHOD_REQUIRED" | "PAYOUT_TOO_SMALL" | "PAYOUT_IN_PROGRESS" | "FILE_INVALID" | "FILES_UNAVAILABLE" | "ORDER_INVALID" | "SHOP_CLOSED" | "COUPON_INVALID" | "ORDER_STATE" | "DROP_CODE_INVALID" | "JOB_TAKEN" | "REPORT_CLOSED" | "PAYMENTS_UNAVAILABLE" | "PAYMENT_PENDING" | "CHAT_REQUEST_PENDING" | "CHAT_GROUP_FULL";
                 message: string;
                 details: ({
                     path?: string;

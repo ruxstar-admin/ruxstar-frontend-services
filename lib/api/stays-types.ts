@@ -267,6 +267,7 @@ interface ReservationFields {
   staying: boolean;
   reason: string | null;
   payBy: string | null;
+  paymentPending: boolean;
   createdAt: string;
 }
 export interface StayReservation extends ReservationFields {

@@ -21,6 +21,7 @@ import shop from "@/components/shop/shop.module.css";
 import order from "@/components/shop/order.module.css";
 import events from "@/components/events/events.module.css";
 import styles from "@/components/coaching/coaching.module.css";
+import { PendingPayment } from "@/components/shop/PendingPayment";
 
 /** While it waits for payment, each look also asks Cashfree whether it was paid. */
 const POLL_MS = 8000;
@@ -161,7 +162,7 @@ function EnrolmentView({ item, fresh, onChanged }: { item: CoachingOrder; fresh:
         <Tag tone={status.tone}>{status.label}</Tag>
       </div>
 
-      {unpaid && item.payBy && (
+      {unpaid && !item.paymentPending && item.payBy && (
         <div className={order.news}>
           <strong>Not paid yet</strong>
           <p className={order.small}>{`Pay by ${timeText(item.payBy)} or the seat goes back.`}</p>
@@ -196,7 +197,8 @@ function EnrolmentView({ item, fresh, onChanged }: { item: CoachingOrder; fresh:
         </p>
       )}
 
-      {unpaid && (
+      {unpaid && item.paymentPending && <PendingPayment />}
+      {unpaid && !item.paymentPending && (
         <Button size="lg" loading={paying} onClick={() => void pay()}>
           {`Pay ${money(total)}`}
         </Button>

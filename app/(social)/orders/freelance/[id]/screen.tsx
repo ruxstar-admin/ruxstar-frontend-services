@@ -19,6 +19,7 @@ import { deadlineText, momentText, orderStatus, orderTimeline, packageLine } fro
 import shop from "@/components/shop/shop.module.css";
 import order from "@/components/shop/order.module.css";
 import events from "@/components/events/events.module.css";
+import { PendingPayment } from "@/components/shop/PendingPayment";
 
 /** While it's open, each look also asks whether it was paid, delivered or answered. */
 const POLL_MS = 8000;
@@ -119,7 +120,7 @@ function OrderView({ item, fresh, onChanged }: { item: GigOrder; fresh: boolean;
         <Tag tone={status.tone}>{status.label}</Tag>
       </div>
 
-      {unpaid && item.payBy && (
+      {unpaid && !item.paymentPending && item.payBy && (
         <div className={order.news} role="status">
           <p className={order.small}>{`Pay by ${momentText(item.payBy)} or the order is cancelled.`}</p>
         </div>
@@ -169,7 +170,8 @@ function OrderView({ item, fresh, onChanged }: { item: GigOrder; fresh: boolean;
           {error}
         </p>
       )}
-      {unpaid && (
+      {unpaid && item.paymentPending && <PendingPayment />}
+      {unpaid && !item.paymentPending && (
         <Button size="lg" loading={busy === "pay"} onClick={() => void pay()}>
           {`Pay ${money(item.price.total)}`}
         </Button>

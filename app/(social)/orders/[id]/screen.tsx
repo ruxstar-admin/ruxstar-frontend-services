@@ -37,6 +37,7 @@ import { contactSupport } from "@/lib/support";
 import { exact } from "@/lib/time";
 import shopStyles from "@/components/shop/shop.module.css";
 import styles from "@/components/shop/order.module.css";
+import { PendingPayment } from "@/components/shop/PendingPayment";
 
 const POLL_MS = 8000;
 const PHOTO_SIDE = 1600;
@@ -237,7 +238,8 @@ function OrderDetails({ order, onChanged }: { order: Order; onChanged: (order: O
         </p>
       )}
 
-      {order.status === "awaiting_payment" && (
+      {order.status === "awaiting_payment" && order.paymentPending && <PendingPayment />}
+      {order.status === "awaiting_payment" && !order.paymentPending && (
         <Button size="lg" onClick={pay} loading={paying}>
           {`Pay ${money(order.price.total)}`}
         </Button>

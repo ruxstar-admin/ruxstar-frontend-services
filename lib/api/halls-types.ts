@@ -280,6 +280,7 @@ interface BookingFields {
   reason: string | null;
   /** Unpaid, the hall goes back after this. */
   payBy: string | null;
+  paymentPending: boolean;
   createdAt: string;
 }
 export interface HallBooking extends BookingFields {

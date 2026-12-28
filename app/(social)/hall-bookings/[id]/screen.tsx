@@ -18,6 +18,7 @@ import { BOOKING_STATUS, dayShort, dayText, directionsUrl, FOOD_LABEL, PAYMENT_L
 import shop from "@/components/shop/shop.module.css";
 import order from "@/components/shop/order.module.css";
 import events from "@/components/events/events.module.css";
+import { PendingPayment } from "@/components/shop/PendingPayment";
 
 /** While it waits for payment, each look also asks Cashfree whether it was paid. */
 const POLL_MS = 8000;
@@ -129,7 +130,7 @@ function BookingView({ item, fresh, onChanged }: { item: HallBooking; fresh: boo
         <Tag tone={status.tone}>{status.label}</Tag>
       </div>
 
-      {unpaid && item.payBy && (
+      {unpaid && !item.paymentPending && item.payBy && (
         <div className={order.news}>
           <strong>Not paid yet</strong>
           <p className={order.small}>{`Pay by ${timeText(item.payBy)} or the date goes back.`}</p>
@@ -168,12 +169,13 @@ function BookingView({ item, fresh, onChanged }: { item: HallBooking; fresh: boo
         </p>
       )}
 
-      {unpaid && (
+      {item.paymentPending && <PendingPayment />}
+      {unpaid && !item.paymentPending && (
         <Button size="lg" loading={paying} onClick={() => void pay()}>
           {`Pay ${money(item.payment.advance)}`}
         </Button>
       )}
-      {item.canPayBalance && (
+      {item.canPayBalance && !item.paymentPending && (
         <Button size="lg" loading={paying} onClick={() => void payBalance()}>
           {`Pay the balance, ${money(item.payment.due)}`}
         </Button>
@@ -322,7 +324,7 @@ export function HallBookingScreen({ id, fresh }: { id: string; fresh: boolean })
   const onSignedOut = useOnSignedOut();
   const [item, setItem] = useState<HallBooking | null>(null);
   const [error, setError] = useState<unknown>(null);
-  const waiting = item?.status === "awaiting_payment" || (fresh && item?.canPayBalance === true && item.payments.some((p) => p.kind === "balance" && !p.paidAt));
+  const waiting = item?.status === "awaiting_payment" || item?.paymentPending || (fresh && item?.canPayBalance === true && item.payments.some((p) => p.kind === "balance" && !p.paidAt));
 
   const load = useCallback(
     () =>

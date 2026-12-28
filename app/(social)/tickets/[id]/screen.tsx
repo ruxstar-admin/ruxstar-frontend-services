@@ -17,6 +17,7 @@ import { dayText, hostName, linesText, ORDER_STATUS, timeText, whenLine } from "
 import shop from "@/components/shop/shop.module.css";
 import order from "@/components/shop/order.module.css";
 import styles from "@/components/events/events.module.css";
+import { PendingPayment } from "@/components/shop/PendingPayment";
 
 /** While it waits for payment, each look also asks Cashfree whether it was paid. */
 const POLL_MS = 8000;
@@ -88,7 +89,7 @@ function OrderView({ booking, fresh, onChanged }: { booking: TicketOrder; fresh:
         <Tag tone={status.tone}>{status.label}</Tag>
       </div>
 
-      {unpaid && booking.payBy && (
+      {unpaid && !booking.paymentPending && booking.payBy && (
         <div className={order.news}>
           <strong>Not paid yet</strong>
           <p className={order.small}>{`Pay by ${timeText(booking.payBy)} or the tickets go back on sale.`}</p>
@@ -116,7 +117,8 @@ function OrderView({ booking, fresh, onChanged }: { booking: TicketOrder; fresh:
         </p>
       )}
 
-      {unpaid && (
+      {unpaid && booking.paymentPending && <PendingPayment />}
+      {unpaid && !booking.paymentPending && (
         <Button size="lg" loading={paying} onClick={() => void pay()}>
           {`Pay ${money(total)}`}
         </Button>

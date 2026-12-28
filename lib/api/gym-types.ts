@@ -201,6 +201,7 @@ interface MembershipFields {
   refunds: { amount: number; status: "pending" | "done"; reason: string; at: string }[];
   reason: string | null;
   payBy: string | null;
+  paymentPending: boolean;
   createdAt: string;
 }
 

@@ -182,6 +182,7 @@ export interface CoachingOrder {
   cancelUntil: string | null;
   /** Unpaid, the seat goes back after this. */
   payBy: string | null;
+  paymentPending: boolean;
   classes: ClassView[];
   attendance: { attended: number; held: number; percent: number; needed: number };
   certificate: CertificateRef | null;

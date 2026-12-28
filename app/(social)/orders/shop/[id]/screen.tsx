@@ -35,6 +35,7 @@ import shop from "@/components/shop/shop.module.css";
 import order from "@/components/shop/order.module.css";
 import events from "@/components/events/events.module.css";
 import styles from "@/components/store/store.module.css";
+import { PendingPayment } from "@/components/shop/PendingPayment";
 
 /** While it waits for payment, each look also asks Cashfree whether it was paid. While it's on its way, the rider's status. */
 const POLL_MS = 8000;
@@ -247,7 +248,8 @@ function OrderView({ o, fresh, onChanged, module }: { o: StoreOrder; fresh: bool
         </p>
       )}
 
-      {unpaid && (
+      {unpaid && o.paymentPending && <PendingPayment />}
+      {unpaid && !o.paymentPending && (
         <div className={order.actions}>
           <Button size="lg" loading={busy === "pay"} onClick={() => void pay()}>
             {`Pay ${money(o.price.total)}`}

@@ -261,6 +261,7 @@ interface BookingFields {
   reason: string | null;
   /** Unpaid, the time goes back after this. */
   payBy: string | null;
+  paymentPending: boolean;
   createdAt: string;
 }
 export interface Appointment extends BookingFields {

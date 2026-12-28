@@ -19,6 +19,7 @@ import shop from "@/components/shop/shop.module.css";
 import order from "@/components/shop/order.module.css";
 import events from "@/components/events/events.module.css";
 import styles from "@/components/stays/stays.module.css";
+import { PendingPayment } from "@/components/shop/PendingPayment";
 
 /** While it waits for payment, each look also asks Cashfree whether it was paid. */
 const POLL_MS = 8000;
@@ -157,7 +158,8 @@ function StayView({ item, fresh, onChanged }: { item: StayReservation; fresh: bo
         </p>
       )}
 
-      {unpaid && (
+      {unpaid && item.paymentPending && <PendingPayment />}
+      {unpaid && !item.paymentPending && (
         <Button size="lg" loading={busy === "pay"} onClick={() => void pay()}>
           {`Pay ${money(item.price.total)}`}
         </Button>
