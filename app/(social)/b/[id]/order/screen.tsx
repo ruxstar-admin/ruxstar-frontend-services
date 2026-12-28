@@ -4,7 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import { Button, ButtonLink, Icon, Input } from "@/components/ui";
 import { Empty } from "@/components/social/PostList";
 import { useBack } from "@/components/social/Shell";
-import { useOnSignedOut } from "@/components/social/session";
+import { useMe, useOnSignedOut } from "@/components/social/session";
+import { keepTyped, numberError } from "@/lib/numbers";
 import { CheckoutCoupons } from "@/components/coupons/CheckoutCoupons";
 import { DropLocation } from "@/components/shop/DropLocation";
 import { FileItem, PriceList } from "@/components/shop/OrderParts";
@@ -129,7 +130,8 @@ function OrderForm({ shop, initialProduct }: { shop: Shop; initialProduct?: stri
     };
   }, []);
 
-  const qty = Number(quantity) || 0;
+  const quantityError = numberError(quantity, "whole", { min: 1, max: MAX_QUANTITY });
+  const qty = quantityError ? 0 : Number(quantity);
   const fileIds = files.map((f) => f.id);
   const needs = requiredOption(product);
   const missing = product.options.some((o) => o.option === needs) && !options[needs];
@@ -317,10 +319,10 @@ function OrderForm({ shop, initialProduct }: { shop: Shop; initialProduct?: stri
 
       <Input
         label={perPage ? "Copies" : "Quantity"}
-        inputMode="numeric"
+        inputMode="decimal"
         value={quantity}
-        onChange={(e) => setQuantity(String(Math.min(MAX_QUANTITY, Number(digits(e.target.value, 5)) || 0) || ""))}
-        error={show(qty < 1 ? `Enter how many ${perPage ? "copies" : "you want"}` : undefined)}
+        onChange={(e) => setQuantity(keepTyped(e.target.value, 8))}
+        error={quantityError === "Enter at least 1" ? `Enter at least 1` : quantityError}
         hint={product.minQuantity > 1 ? `Minimum ${product.minQuantity}${perPage ? " pages" : ""}` : perPage ? "Every page of your files, this many times" : undefined}
       />
 
@@ -486,21 +488,36 @@ function OrderForm({ shop, initialProduct }: { shop: Shop; initialProduct?: stri
 
 /** Ordering from a print shop: what to print, the file, where to deliver, then payment on Cashfree. Same as the app. */
 export function PlaceOrderScreen({ id, product }: { id: string; product?: string }) {
+  const me = useMe();
   const onSignedOut = useOnSignedOut();
-  const [shop, setShop] = useState<Shop | null>(null);
-  const [error, setError] = useState<unknown>(null);
+  const viewer = me === undefined ? undefined : (me?.id ?? "signed-out");
+  const [loaded, setLoaded] = useState<{ viewer: string; shop: Shop } | null>(null);
+  const [failed, setFailed] = useState<{ viewer: string; error: unknown } | null>(null);
+  const shop = loaded && loaded.viewer === viewer ? loaded.shop : null;
+  const error = failed && failed.viewer === viewer ? failed.error : null;
 
   useEffect(() => {
+    if (viewer === undefined) return;
     let live = true;
     getShop(id).then(
-      (s) => live && setShop(s),
-      (err) => live && !onSignedOut(err) && setError(err),
+      (s) => live && setLoaded({ viewer, shop: s }),
+      (err) => live && !onSignedOut(err) && setFailed({ viewer, error: err }),
     );
     return () => {
       live = false;
     };
-  }, [id, onSignedOut]);
+  }, [id, onSignedOut, viewer]);
 
+  if (shop?.yours) {
+    return (
+      <Empty title="This is your shop">
+        <p>You can&apos;t order from your own print shop.</p>
+        <ButtonLink href={`/b/${id}`} variant="secondary">
+          Back to the shop
+        </ButtonLink>
+      </Empty>
+    );
+  }
   if (shop && shop.catalog.length) return <OrderForm shop={shop} initialProduct={product} />;
   if (shop || error) {
     return (

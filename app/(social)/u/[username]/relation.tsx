@@ -6,7 +6,7 @@ import { createContext, useContext, useEffect, useRef, useState, type ReactNode 
 import { Button, ButtonLink, Icon, useToast } from "@/components/ui";
 import { useMe, useOnSignedOut } from "@/components/social/session";
 import { useMenu } from "@/components/social/use-menu";
-import { formError, type User } from "@/lib/api/account";
+import { formError, signOut, type User } from "@/lib/api/account";
 import { ApiError } from "@/lib/api/client";
 import { relation as loadRelation, reportUser, setBlock, setFollow, USER_REPORT_REASONS, type Relation } from "@/lib/api/social";
 import { compact } from "@/lib/time";
@@ -292,6 +292,10 @@ export function ProfileChecklist() {
 /** The three dots on your own profile. */
 function OwnMenu({ onShare }: { onShare: () => void }) {
   const { open, setOpen, root, trigger, list } = useMenu();
+  const router = useRouter();
+  const toast = useToast();
+  const onSignedOut = useOnSignedOut();
+  const [leaving, setLeaving] = useState(false);
   return (
     <div className={menu.menuRoot} ref={root}>
       <button
@@ -322,6 +326,24 @@ function OwnMenu({ onShare }: { onShare: () => void }) {
           <Link href="/account#profile" role="menuitem" className={menu.menuItem}>
             <Icon name="camera" size={18} /> Change photo
           </Link>
+          <button
+            type="button"
+            role="menuitem"
+            className={menu.menuItem}
+            disabled={leaving}
+            onClick={() => {
+              setLeaving(true);
+              void signOut()
+                .then(() => router.replace("/signin"))
+                .catch((err) => {
+                  if (onSignedOut(err)) return;
+                  toast(formError(err).message, "danger");
+                  setLeaving(false);
+                });
+            }}
+          >
+            <Icon name="close" size={18} /> {leaving ? "Signing out…" : "Sign out"}
+          </button>
         </div>
       )}
     </div>

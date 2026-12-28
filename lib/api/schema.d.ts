@@ -51392,6 +51392,8 @@ export interface paths {
                                     /** @description Amount in paise */
                                     perKm: number;
                                 };
+                                /** @description True when the signed-in person owns this shop. False when they are signed out or it is someone else's. */
+                                yours: boolean;
                             };
                             meta: {
                                 requestId: string;

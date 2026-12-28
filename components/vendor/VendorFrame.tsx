@@ -1,10 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
 import { useMe, useSetMe } from "@/components/social/session";
-import { getMe } from "@/lib/api/account";
+import { getMe, signOut } from "@/lib/api/account";
 import { ButtonLink, Icon, Skeleton, type IconName } from "@/components/ui";
 import styles from "@/components/admin/console.module.css";
 
@@ -39,7 +39,9 @@ function Closed({ title, body, action }: { title: string; body: string; action: 
 export function VendorFrame({ children }: { children: ReactNode }) {
   const me = useMe();
   const setMe = useSetMe();
+  const router = useRouter();
   const pathname = usePathname();
+  const [leaving, setLeaving] = useState(false);
   const [checked, setChecked] = useState(false);
   const notYet = !!me && !me.roles.vendor;
 
@@ -100,6 +102,20 @@ export function VendorFrame({ children }: { children: ReactNode }) {
               <span>{s.label}</span>
             </Link>
           ))}
+          <button
+            type="button"
+            className={styles.section}
+            disabled={leaving}
+            onClick={() => {
+              setLeaving(true);
+              void signOut()
+                .then(() => router.replace("/signin"))
+                .catch(() => setLeaving(false));
+            }}
+          >
+            <Icon name="close" size={20} />
+            <span>{leaving ? "Signing out…" : "Sign out"}</span>
+          </button>
         </nav>
       </aside>
       <div className={styles.body}>{children}</div>

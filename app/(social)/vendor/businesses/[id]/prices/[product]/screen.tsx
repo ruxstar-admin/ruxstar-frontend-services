@@ -9,7 +9,8 @@ import { Back, Failed, Loading } from "@/components/vendor/parts";
 import { useLoad } from "@/components/vendor/use-load";
 import { formError } from "@/lib/api/account";
 import { OPTION_LABELS } from "@/lib/api/shops";
-import { digitsOnly, paiseOf, rupeeInput, rupeesText, shopDesk, vendorCatalog, type Business, type PodProductInfo } from "@/lib/api/vendor";
+import { paiseOf, rupeesText, shopDesk, vendorCatalog, type Business, type PodProductInfo } from "@/lib/api/vendor";
+import { keepTyped, numberError } from "@/lib/numbers";
 import styles from "@/components/vendor/vendor.module.css";
 
 const extraKey = (option: string, value: string) => `${option}|${value}`;
@@ -21,7 +22,7 @@ interface TierRow {
   price: string;
 }
 
-type Errors = Partial<Record<"base" | "page" | "minQuantity" | "turnaround" | "tiers", string>>;
+type Errors = Partial<Record<"base" | "page" | "bw" | "color" | "minQuantity" | "turnaround" | "tiers" | "extras", string>>;
 
 let nextTierKey = 0;
 
@@ -58,17 +59,43 @@ function Form({
   const [failure, setFailure] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
 
-  const check = (): Errors => {
+  const moneyProblem = (text: string) => (text.trim() ? numberError(text, "rupees", { min: 0.01 }) : undefined);
+  const typed = (): Errors => {
     const e: Errors = {};
     if (perPage) {
-      if (!(paiseOf(bw) ?? 0) && !(paiseOf(color) ?? 0)) e.page = "Set a black & white or a colour price per page.";
-    } else if (!(paiseOf(base) ?? 0)) e.base = `Enter the price for one ${unit}.`;
-    const min = Number(minQuantity);
-    if (!Number.isInteger(min) || min < 1) e.minQuantity = `Enter at least 1 ${unit}.`;
-    if (turnaround && Number(turnaround) > maxDays) e.turnaround = `At most ${maxDays} days.`;
+      const bwProblem = moneyProblem(bw);
+      const colorProblem = moneyProblem(color);
+      if (bwProblem) e.bw = bwProblem;
+      if (colorProblem) e.color = colorProblem;
+    } else {
+      const baseProblem = moneyProblem(base);
+      if (baseProblem) e.base = baseProblem;
+    }
+    if (minQuantity.trim()) {
+      const problem = numberError(minQuantity, "whole", { min: 1 });
+      if (problem) e.minQuantity = problem === "Enter at least 1" ? `Enter at least 1 ${unit}.` : problem;
+    }
+    if (turnaround.trim()) {
+      const problem = numberError(turnaround, "whole", { allowBlank: true, min: 0, max: maxDays });
+      if (problem) e.turnaround = problem.startsWith("At most") ? `At most ${maxDays} days.` : problem;
+    }
+    if (tiers.some((t) => (t.from.trim() && numberError(t.from, "whole", { min: 2 })) || (t.price.trim() && numberError(t.price, "rupees", { min: 0.01 })))) {
+      e.tiers = `Each bulk price needs a whole quantity of 2 or more and a price per ${unit}.`;
+    }
+    if (Object.values(extras).some((text) => text.trim() && numberError(text, "rupees", { min: 0 }))) e.extras = "Enter an extra as rupees, such as 1.50.";
+    return e;
+  };
+
+  const check = (): Errors => {
+    const e = typed();
+    if (perPage) {
+      if (!e.bw && !e.color && !(paiseOf(bw) ?? 0) && !(paiseOf(color) ?? 0)) e.page = "Set a black & white or a colour price per page.";
+    } else if (!e.base && !(paiseOf(base) ?? 0)) e.base = `Enter the price for one ${unit}.`;
+    if (!e.minQuantity && (!Number.isInteger(Number(minQuantity)) || Number(minQuantity) < 1)) e.minQuantity = `Enter at least 1 ${unit}.`;
+    if (!e.turnaround && turnaround && Number(turnaround) > maxDays) e.turnaround = `At most ${maxDays} days.`;
     const froms = tiers.map((t) => Number(t.from));
-    if (tiers.some((t) => Number(t.from) < 2 || !(paiseOf(t.price) ?? 0))) e.tiers = `Each bulk price needs a quantity of 2 or more and a price per ${unit}.`;
-    else if (new Set(froms).size !== froms.length) e.tiers = "Each bulk price needs a different quantity.";
+    if (!e.tiers && tiers.some((t) => Number(t.from) < 2 || !(paiseOf(t.price) ?? 0))) e.tiers = `Each bulk price needs a quantity of 2 or more and a price per ${unit}.`;
+    else if (!e.tiers && new Set(froms).size !== froms.length) e.tiers = "Each bulk price needs a different quantity.";
     return e;
   };
 
@@ -79,7 +106,7 @@ function Form({
     if (Object.keys(found).length) return;
     const extraList = Object.entries(extras).flatMap(([key, text]) => {
       const price = paiseOf(text);
-      if (!price) return [];
+      if (!price || price < 0) return [];
       const [option, value] = key.split("|") as [string, string];
       return [{ option, value, price }];
     });
@@ -110,7 +137,7 @@ function Form({
       label={label}
       value={value}
       onChange={(e) => {
-        set(rupeeInput(e.target.value));
+        set(keepTyped(e.target.value));
         setErrors({});
       }}
       prefix="₹"
@@ -122,6 +149,7 @@ function Form({
   );
 
   const setTier = (key: number, changes: Partial<TierRow>) => setTiers((list) => list.map((t) => (t.key === key ? { ...t, ...changes } : t)));
+  const live = typed();
 
   return (
     <form
@@ -136,29 +164,29 @@ function Form({
 
       {perPage ? (
         <div className={styles.pair} data-even>
-          {rupees("Black & white, per page", bw, setBw, errors.page)}
-          {rupees("Colour, per page", color, setColor, undefined, "Leave one empty if you print only the other.")}
+          {rupees("Black & white, per page", bw, setBw, live.bw ?? errors.page)}
+          {rupees("Colour, per page", color, setColor, live.color, "Leave one empty if you print only the other.")}
         </div>
       ) : (
-        rupees(`Price per ${unit}`, base, setBase, errors.base, "Before any extras below.")
+        rupees(`Price per ${unit}`, base, setBase, live.base ?? errors.base, "Before any extras below.")
       )}
 
       <div className={styles.pair} data-even>
         <Input
           label={`Minimum ${unit}s`}
           value={minQuantity}
-          onChange={(e) => setMinQuantity(digitsOnly(e.target.value, 6))}
-          inputMode="numeric"
-          error={errors.minQuantity}
+          onChange={(e) => setMinQuantity(keepTyped(e.target.value, 8))}
+          inputMode="decimal"
+          error={live.minQuantity ?? errors.minQuantity}
         />
         <Input
           label="Ready in (days)"
           value={turnaround}
-          onChange={(e) => setTurnaround(digitsOnly(e.target.value, 2))}
-          inputMode="numeric"
+          onChange={(e) => setTurnaround(keepTyped(e.target.value, 4))}
+          inputMode="decimal"
           placeholder={String(business.pod?.turnaroundDays ?? 3)}
           hint="Empty uses your usual time."
-          error={errors.turnaround}
+          error={live.turnaround ?? errors.turnaround}
         />
       </div>
 
@@ -176,7 +204,8 @@ function Form({
                   label={`Extra for ${value}`}
                   className={styles.bare}
                   value={extras[extraKey(option, value)] ?? ""}
-                  onChange={(e) => setExtras((x) => ({ ...x, [extraKey(option, value)]: rupeeInput(e.target.value) }))}
+                  onChange={(e) => setExtras((x) => ({ ...x, [extraKey(option, value)]: keepTyped(e.target.value) }))}
+                  error={extras[extraKey(option, value)]?.trim() ? numberError(extras[extraKey(option, value)] ?? "", "rupees", { min: 0 }) : undefined}
                   prefix="+₹"
                   inputMode="decimal"
                   placeholder="0"
@@ -194,16 +223,16 @@ function Form({
         </div>
         {tiers.map((tier) => (
           <div key={tier.key} className={styles.tier}>
-            <Input label={`From (${unit}s)`} value={tier.from} onChange={(e) => setTier(tier.key, { from: digitsOnly(e.target.value, 6) })} inputMode="numeric" />
-            <Input label={`Price per ${unit}`} value={tier.price} onChange={(e) => setTier(tier.key, { price: rupeeInput(e.target.value) })} prefix="₹" inputMode="decimal" />
+            <Input label={`From (${unit}s)`} value={tier.from} onChange={(e) => setTier(tier.key, { from: keepTyped(e.target.value, 8) })} inputMode="decimal" error={tier.from.trim() ? numberError(tier.from, "whole", { min: 2 }) : undefined} />
+            <Input label={`Price per ${unit}`} value={tier.price} onChange={(e) => setTier(tier.key, { price: keepTyped(e.target.value) })} prefix="₹" inputMode="decimal" error={tier.price.trim() ? numberError(tier.price, "rupees", { min: 0.01 }) : undefined} />
             <button type="button" className={styles.iconButton} aria-label="Remove this bulk price" onClick={() => setTiers((list) => list.filter((t) => t.key !== tier.key))}>
               <Icon name="trash" size={18} />
             </button>
           </div>
         ))}
-        {errors.tiers && (
+        {(live.tiers ?? errors.tiers) && (
           <p className={styles.error} role="alert">
-            {errors.tiers}
+            {live.tiers ?? errors.tiers}
           </p>
         )}
         {tiers.length < maxTiers && (

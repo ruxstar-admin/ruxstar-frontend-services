@@ -1,4 +1,5 @@
 import type { CouponPatch, ManagedCoupon, NewCoupon } from "@/lib/api/admin";
+import { keepTyped, numberError } from "@/lib/numbers";
 
 type CouponState = ManagedCoupon["state"];
 type CouponKind = ManagedCoupon["kind"];
@@ -94,8 +95,9 @@ export const offerWord = (fundedBy: "ruxstar" | "vendor", module: CouponModule =
                         : "Shop offer";
 
 export const cleanCode = (text: string) => text.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 16);
-export const cleanAmount = (text: string) => text.replace(/[^0-9.]/g, "").replace(/(\.\d{0,2}).*$/, "$1");
-export const cleanCount = (text: string) => text.replace(/\D/g, "").slice(0, 7);
+/** Keeps `.` and `-` so 1.5 and -100 stay on screen and fail validation instead of becoming 15 and 100. */
+export const cleanAmount = (text: string) => keepTyped(text);
+export const cleanCount = (text: string) => keepTyped(text);
 
 const paiseOf = (rupees: string) => Math.round(Number(rupees) * 100);
 const rupeesOf = (paise: number) => String(paise / 100);
@@ -166,16 +168,22 @@ export function draftErrors(d: CouponDraft, { creating, needsShops, today }: { c
   const most = `From ₹1 to ₹${MAX_OFF_RUPEES.toLocaleString("en-IN")}`;
   if (creating) {
     if (!/^[A-Z0-9]{4,16}$/.test(d.code)) errors.code = "4 to 16 letters and digits";
-    const value = Number(d.value);
-    if (d.kind === "percent" && !(Number.isInteger(value) && value >= 1 && value <= 100)) errors.value = "A whole number from 1 to 100";
-    if (d.kind === "flat" && !(d.value && paiseOf(d.value) >= 100 && value <= MAX_OFF_RUPEES)) errors.value = most;
-    if (d.kind === "percent" && d.cap && !(paiseOf(d.cap) >= 100 && Number(d.cap) <= MAX_OFF_RUPEES)) errors.cap = `${most}, or empty for no most`;
+    if (numberError(d.value, d.kind === "percent" ? "whole" : "rupees", d.kind === "percent" ? { min: 1, max: 100 } : { min: 1, max: MAX_OFF_RUPEES })) {
+      errors.value = d.kind === "percent" ? "A whole number from 1 to 100" : d.value.includes("-") ? "Enter a price of ₹0 or more" : most;
+    }
+    if (d.kind === "percent" && d.cap.trim() && numberError(d.cap, "rupees", { min: 1, max: MAX_OFF_RUPEES })) {
+      errors.cap = d.cap.includes("-") ? "Enter a price of ₹0 or more" : `${most}, or empty for no most`;
+    }
     if (d.starts && d.starts < today) errors.starts = "Pick today or a later day";
   }
-  if (d.minOrder && Number(d.minOrder) > MAX_MIN_ORDER_RUPEES) errors.minOrder = "Up to ₹5,00,000, or empty for none";
+  if (d.minOrder.trim() && numberError(d.minOrder, "rupees", { min: 0, max: MAX_MIN_ORDER_RUPEES })) {
+    errors.minOrder = d.minOrder.includes("-") ? "Enter ₹0 or more, or leave it empty" : "Up to ₹5,00,000, or empty for none";
+  }
   if (d.ends && (d.ends < today || (d.starts && d.ends < d.starts))) errors.ends = "Pick a day on or after the start";
-  if (d.limit && !(Number(d.limit) >= 1 && Number(d.limit) <= MAX_USES)) errors.limit = "At least 1, or empty for no limit";
-  if (d.perCustomer && !(Number(d.perCustomer) >= 1 && Number(d.perCustomer) <= MAX_PER_CUSTOMER)) errors.perCustomer = `1 to ${MAX_PER_CUSTOMER}, or empty for no limit`;
+  if (d.limit.trim() && numberError(d.limit, "whole", { min: 1, max: MAX_USES })) errors.limit = d.limit.includes(".") || d.limit.includes("-") ? "Enter a whole number, or leave it empty" : "At least 1, or empty for no limit";
+  if (d.perCustomer.trim() && numberError(d.perCustomer, "whole", { min: 1, max: MAX_PER_CUSTOMER })) {
+    errors.perCustomer = d.perCustomer.includes(".") || d.perCustomer.includes("-") ? "Enter a whole number, or leave it empty" : `1 to ${MAX_PER_CUSTOMER}, or empty for no limit`;
+  }
   if (needsShops && !d.businessIds.length) errors.shops = "Pick at least one business";
   return errors;
 }

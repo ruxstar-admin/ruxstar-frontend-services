@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { Button, ButtonLink, Icon, Tag } from "@/components/ui";
 import { Empty } from "@/components/social/PostList";
 import { useBack } from "@/components/social/Shell";
-import { useSignInFirst } from "@/components/social/session";
+import { useMe, useSignInFirst } from "@/components/social/session";
 import { isSignedOut } from "@/lib/api/account";
 import { ReviewCard } from "@/components/reviews/Reviews";
 import { ShopCover } from "@/components/shop/ShopCard";
@@ -164,7 +164,9 @@ function ShopView({ shop }: { shop: Shop }) {
           {price && <strong>{price}</strong>}
           <span className={styles.faint}>{shop.open ? readyLine(shop.turnaroundDays) : "Closed right now"}</span>
         </span>
-        {shop.open && shop.catalog.length > 0 ? (
+        {shop.yours ? (
+          <span className={styles.faint}>This is your shop</span>
+        ) : shop.open && shop.catalog.length > 0 ? (
           <ButtonLink size="lg" href={`/b/${shop.id}/order`}>
             Order
           </ButtonLink>
@@ -180,21 +182,27 @@ function ShopView({ shop }: { shop: Shop }) {
 
 /** A print shop's page: photos, what it prints and for how much, and the Order button. Same as the app. The API shows print shops to signed-in people only. */
 export function ShopScreen({ id }: { id: string }) {
+  const me = useMe();
   const signIn = useSignInFirst();
-  const [shop, setShop] = useState<Shop | null>(null);
-  const [error, setError] = useState<unknown>(null);
+  const viewer = me === undefined ? undefined : (me?.id ?? "signed-out");
   const [attempt, setAttempt] = useState(0);
+  const key = viewer === undefined ? undefined : `${viewer}:${attempt}`;
+  const [loaded, setLoaded] = useState<{ key: string; shop: Shop } | null>(null);
+  const [failed, setFailed] = useState<{ key: string; error: unknown } | null>(null);
+  const shop = loaded && loaded.key === key ? loaded.shop : null;
+  const error = failed && failed.key === key ? failed.error : null;
 
   useEffect(() => {
+    if (!key) return;
     let live = true;
     getShop(id).then(
-      (s) => live && setShop(s),
-      (err) => live && setError(err),
+      (s) => live && setLoaded({ key, shop: s }),
+      (err) => live && setFailed({ key, error: err }),
     );
     return () => {
       live = false;
     };
-  }, [id, attempt]);
+  }, [id, key]);
 
   if (shop) return <ShopView shop={shop} />;
   if (isSignedOut(error)) {
@@ -217,10 +225,7 @@ export function ShopScreen({ id }: { id: string }) {
         ) : (
           <Button
             variant="secondary"
-            onClick={() => {
-              setError(null);
-              setAttempt((n) => n + 1);
-            }}
+            onClick={() => setAttempt((n) => n + 1)}
           >
             Try again
           </Button>

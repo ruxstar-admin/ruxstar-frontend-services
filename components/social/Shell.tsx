@@ -6,7 +6,7 @@ import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { useChatUnread } from "@/components/chat/use-chat-unread";
 import { Avatar } from "@/components/profile/Avatar";
 import { ButtonLink, Icon, ToastProvider, type IconName } from "@/components/ui";
-import { homeFor } from "@/lib/api/account";
+import { homeFor, signOut } from "@/lib/api/account";
 import { unreadCount } from "@/lib/api/social";
 import { getWork } from "@/lib/api/team";
 import { SessionProvider, useMe } from "./session";
@@ -94,6 +94,25 @@ function useCount(signedIn: boolean, fetch: () => Promise<number>) {
   return signedIn ? count : 0;
 }
 
+function SignOutButton() {
+  const router = useRouter();
+  const [leaving, setLeaving] = useState(false);
+  const leave = async () => {
+    setLeaving(true);
+    try {
+      await signOut();
+      router.replace("/signin");
+    } catch {
+      setLeaving(false);
+    }
+  };
+  return (
+    <button type="button" className={styles.signOut} onClick={() => void leave()} disabled={leaving}>
+      {leaving ? "Signing out…" : "Sign out"}
+    </button>
+  );
+}
+
 function Nav() {
   const me = useMe();
   const pathname = usePathname();
@@ -145,6 +164,7 @@ function Nav() {
         ) : (
           <div className={styles.end}>
             {me?.roles.vendor && <PortalSwitch />}
+            <SignOutButton />
             <nav className={styles.nav} aria-label="Main" data-ready={me ? true : undefined}>
               {tabs.map(tab)}
               <Link href={profileHref} className={styles.tab} aria-current={pathname === profileHref ? "page" : undefined}>

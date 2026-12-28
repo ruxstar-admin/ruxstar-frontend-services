@@ -62,7 +62,7 @@ export function CouponFields({ draft, onChange, errors, creating, canMoveStart, 
               suffix={percent ? "%" : undefined}
               inputMode={percent ? "numeric" : "decimal"}
               value={draft.value}
-              onChange={(e) => set("value", percent ? cleanCount(e.target.value).slice(0, 3) : cleanAmount(e.target.value))}
+              onChange={(e) => set("value", percent ? cleanCount(e.target.value) : cleanAmount(e.target.value))}
               error={draft.value ? errors.value : undefined}
             />
             {percent && (
@@ -142,7 +142,7 @@ export function CouponFields({ draft, onChange, errors, creating, canMoveStart, 
           inputMode="numeric"
           placeholder="No limit"
           value={draft.perCustomer}
-          onChange={(e) => set("perCustomer", cleanCount(e.target.value).slice(0, 3))}
+          onChange={(e) => set("perCustomer", cleanCount(e.target.value))}
           error={errors.perCustomer}
         />
       </div>
