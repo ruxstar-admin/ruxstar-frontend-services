@@ -1,14 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import { CertificateCard } from "@/components/certificates/CertificateCard";
 import { Empty } from "@/components/social/PostList";
 import { useOnSignedOut } from "@/components/social/session";
-import { Button, Icon, Segmented, Skeleton, Switch, Tag, useToast } from "@/components/ui";
+import { Button, Icon, Segmented, Skeleton, Switch, useToast } from "@/components/ui";
 import { useLoad } from "@/components/vendor/use-load";
 import { formError } from "@/lib/api/account";
-import { showCertificate } from "@/lib/api/colleges";
 import { fileSize } from "@/lib/api/orders";
+import { saveFile } from "@/lib/api/private-files";
 import {
   deletePassportEntry,
   editPassportEntry,
@@ -17,13 +16,14 @@ import {
   setPassportPrivacy,
   type Passport,
   type PassportEntry,
-  type PassportRecord,
   type PassportSection,
   type PassportVisibility,
 } from "@/lib/api/passport";
 import { ownRows, SECTION } from "@/lib/passport";
 import { EntryForm } from "./EntryForm";
-import { EntryDetails, PassportDialog, PassportViews, SourceTag } from "./views";
+import { PassportMenu } from "./PassportMenu";
+import { RecordView } from "./RecordView";
+import { EntryDetails, PassportDialog, PassportViews } from "./views";
 import order from "@/components/shop/order.module.css";
 import styles from "./passport.module.css";
 
@@ -33,17 +33,6 @@ const WHO = [
 ] as const satisfies readonly { value: PassportVisibility; label: string }[];
 
 const entriesOf = (passport: Passport) => Object.values(passport.sections).flat();
-
-function saveFile(blob: Blob, name: string) {
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = name;
-  document.body.append(a);
-  a.click();
-  a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 10_000);
-}
 
 /** Who sees the Passport, in one place, with what that means right now. */
 function Privacy({ passport, onSaved }: { passport: Passport; onSaved: (privacy: Passport["privacy"]) => void }) {
@@ -72,7 +61,7 @@ function Privacy({ passport, onSaved }: { passport: Passport; onSaved: (privacy:
     <section className={styles.privacy} aria-labelledby="passport-privacy">
       <div className={styles.sectionHead}>
         <Icon name={visibility === "private" ? "lock" : "users"} size={20} />
-        <h2 id="passport-privacy" className={styles.privacyTitle}>
+        <h2 id="passport-privacy" tabIndex={-1} className={styles.privacyTitle}>
           Who can see your Passport
         </h2>
       </div>
@@ -200,48 +189,6 @@ function MyEntry({
   );
 }
 
-/** A certificate an institution issued: read-only, apart from whether it shows. */
-function MyRecord({ record, onChanged }: { record: PassportRecord; onChanged: (shown: boolean) => void }) {
-  const onSignedOut = useOnSignedOut();
-  const [saving, setSaving] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-
-  const toggle = async (shown: boolean) => {
-    setSaving(true);
-    setError(null);
-    try {
-      onChanged((await showCertificate(record.id, shown)).shown);
-    } catch (err) {
-      if (!onSignedOut(err)) setError(formError(err).message);
-    } finally {
-      setSaving(false);
-    }
-  };
-
-  return (
-    <div className={styles.details}>
-      <div className={styles.marks}>
-        <SourceTag verified />
-        {record.status === "revoked" && <Tag tone="danger">Revoked</Tag>}
-      </div>
-      <CertificateCard c={record} />
-      {record.status === "revoked" ? (
-        <p className={styles.muted}>{`The institution took this certificate back, so it isn't on your profile.${record.revokeReason ? ` Reason: ${record.revokeReason}` : ""}`}</p>
-      ) : (
-        <Switch checked={record.shown} disabled={saving} onChange={(shown) => void toggle(shown)} description="Works on its own: it shows even while your Passport is private.">
-          Show on my profile
-        </Switch>
-      )}
-      {error && (
-        <p className={styles.error} role="alert">
-          {error}
-        </p>
-      )}
-      <p className={styles.muted}>Issued by your institution, so it can&apos;t be edited or deleted here.</p>
-    </div>
-  );
-}
-
 type Open = { mode: "add"; section: PassportSection } | { mode: "view" | "edit"; id: string };
 
 const swapEntry = (passport: Passport, next: PassportEntry): Passport => ({
@@ -304,6 +251,10 @@ export function MyPassport({ journeyFirst }: { journeyFirst: boolean }) {
           </Button>
         </div>
       )}
+      <div className={styles.top}>
+        <h2 className={styles.sectionTitle}>Student Passport</h2>
+        <PassportMenu sharing={sharing} />
+      </div>
       <Privacy passport={data} onSaved={(privacy) => update((now) => ({ ...now, privacy }))} />
       <PassportViews
         start={journeyFirst ? "journey" : "sections"}
@@ -342,7 +293,7 @@ export function MyPassport({ journeyFirst }: { journeyFirst: boolean }) {
       )}
       {record && (
         <PassportDialog key="record" title={SECTION[record.section].label} onClose={close}>
-          <MyRecord record={record} onChanged={(shown) => update((now) => showRecord(now, record.id, shown))} />
+          <RecordView record={record} onChanged={(shown) => update((now) => showRecord(now, record.id, shown))} />
         </PassportDialog>
       )}
     </div>

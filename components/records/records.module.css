@@ -1,0 +1,275 @@
+.muted {
+  margin: 0;
+  font: var(--type-small);
+  color: var(--ink-2);
+}
+
+.error {
+  margin: 0;
+  font: var(--type-small);
+  color: var(--danger);
+}
+
+.stack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+.heading {
+  margin: 0;
+  font: 600 16px/24px var(--font);
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: var(--space-3) var(--space-4);
+  margin: 0;
+}
+
+.facts dt {
+  font: var(--type-caption);
+  color: var(--ink-2);
+}
+
+.facts dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
+.wide dd {
+  white-space: pre-line;
+}
+
+.internal {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-4);
+  font: var(--type-small);
+  background: var(--raised);
+  border-radius: var(--radius-control);
+}
+
+.internal p {
+  margin: 0;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+/* Wide tables scroll inside themselves on phones. */
+.scroll {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+}
+
+.scroll:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.table {
+  width: 100%;
+  font: var(--type-small);
+  border-collapse: collapse;
+}
+
+.table th,
+.table td {
+  padding: var(--space-2) var(--space-3);
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+}
+
+.table tr:last-child td {
+  border-bottom: 0;
+}
+
+.table th {
+  font-weight: 600;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.table td {
+  font-variant-numeric: tabular-nums;
+}
+
+.history {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.history li {
+  display: grid;
+  gap: 2px;
+  padding-left: var(--space-3);
+  border-left: 2px solid var(--line);
+}
+
+.history li p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.qr {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.qr > svg,
+.qr > img {
+  flex: none;
+  border-radius: var(--radius-control);
+}
+
+.qrText {
+  display: grid;
+  flex: 1 1 180px;
+  gap: var(--space-2);
+}
+
+.qrText a {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.pages {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.sheets {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.sheets canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #fff;
+  border-radius: var(--radius-control);
+  user-select: none;
+}
+
+.subject {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr)) var(--size-touch);
+  align-items: end;
+  gap: var(--space-2);
+}
+
+.remove {
+  display: grid;
+  place-items: center;
+  width: var(--size-touch);
+  height: var(--size-field);
+  color: var(--ink-2);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.remove:hover {
+  color: var(--ink);
+}
+
+.quad {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: var(--space-3);
+}
+
+.paste {
+  width: 100%;
+  min-height: 140px;
+  padding: var(--space-3) var(--space-4);
+  font: 13px/20px ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: var(--ink);
+  white-space: pre;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  resize: vertical;
+}
+
+.checks {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.checks legend {
+  padding: 0 0 var(--space-2);
+  font: 600 14px/20px var(--font);
+}
+
+.check {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  cursor: pointer;
+}
+
+.check:has(input:checked) {
+  border-color: var(--accent-soft);
+}
+
+.check:has(input:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.check input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 1px 0 0;
+  accent-color: var(--accent-deep);
+}
+
+.checkText {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 640px) {
+  .subject {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) var(--size-touch);
+  }
+
+  .subject > :first-child {
+    grid-column: 1 / -1;
+  }
+
+  /* 16 px keeps iOS Safari from zooming in. */
+  .paste {
+    font-size: 16px;
+  }
+}

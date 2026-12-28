@@ -5,10 +5,11 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
 import { Empty } from "@/components/social/PostList";
 import { useMe, useOnSignedOut, useSignInFirst } from "@/components/social/session";
-import { Button, ButtonLink, Icon, Input, Skeleton, Tag, useToast } from "@/components/ui";
+import { JoinForm, joinInput } from "@/components/institutions/JoinForm";
+import { Button, ButtonLink, Icon, Skeleton, Tag, useToast } from "@/components/ui";
 import { formError } from "@/lib/api/account";
 import { canPost, getCommunity, joinCommunity, leaveCommunity, ROLE_LABEL, type Community } from "@/lib/api/communities";
-import { COURSE_MAX, manageHref, plural, REP_LABEL, ROLL_MAX } from "@/lib/institutions";
+import { manageHref, placeWord, plural, REP_LABEL } from "@/lib/institutions";
 import { ago, exact } from "@/lib/time";
 import { CommunityLogo, kindLine, membersLabel } from "./CommunityRow";
 import menu from "@/components/social/PostCard.module.css";
@@ -37,76 +38,13 @@ function leaveText(c: Community) {
   if (c.college) {
     return c.college.me.student === "requested"
       ? { text: `Take back your request to join ${c.name}?`, confirm: "Take it back" }
-      : { text: `Leave ${c.name}? It ends your link as its student and you leave its clubs too. You can ask again later.`, confirm: "Leave" };
+      : { text: `Leave ${c.name}? It ends your link as its student immediately: it stops seeing your student details, your new purchases earn it nothing, and you leave its clubs too. You keep the records it issued. You can ask again later.`, confirm: "Leave" };
   }
   if (c.myRole === "admin" && c.memberCount <= 1) {
     return { text: "You are its only member, so leaving closes it. Its name stays taken and no one can join it again.", confirm: "Leave and close" };
   }
   if (c.myRole === "admin") return { text: "If you are its only admin, make someone else an admin first. You can join again later.", confirm: "Leave" };
   return { text: `Leave ${c.name}? You can join again later.`, confirm: "Leave" };
-}
-
-/** Roll number, course and year: all optional, for its representatives to tell who is asking. */
-function CollegeJoinForm({ community, onJoined, onCancel }: { community: Community; onJoined: (c: Community) => void; onCancel: () => void }) {
-  const toast = useToast();
-  const onSignedOut = useOnSignedOut();
-  const [rollNo, setRollNo] = useState("");
-  const [course, setCourse] = useState("");
-  const [year, setYear] = useState("");
-  const [busy, setBusy] = useState(false);
-  const yearNumber = year ? Number(year) : undefined;
-  const yearBad = yearNumber !== undefined && !(Number.isInteger(yearNumber) && yearNumber >= 1 && yearNumber <= 10);
-
-  const send = async () => {
-    if (yearBad) return;
-    setBusy(true);
-    try {
-      const joined = await joinCommunity(community.id, {
-        ...(rollNo.trim() ? { rollNo: rollNo.trim() } : {}),
-        ...(course.trim() ? { course: course.trim() } : {}),
-        ...(yearNumber ? { year: yearNumber } : {}),
-      });
-      toast(joined.requested ? `Asked. ${community.name}'s representatives will answer.` : `You joined ${community.name}.`, "success");
-      onJoined(joined);
-    } catch (err) {
-      if (!onSignedOut(err)) toast(formError(err).message, "danger");
-    } finally {
-      setBusy(false);
-    }
-  };
-
-  return (
-    <form
-      className={styles.panel}
-      onSubmit={(e) => {
-        e.preventDefault();
-        void send();
-      }}
-    >
-      <div className={styles.form}>
-        <p>{`Ask ${community.name} to link you as its student. These help its representatives know who you are.`}</p>
-        <Input label="Roll number (optional)" value={rollNo} maxLength={ROLL_MAX} autoComplete="off" onChange={(e) => setRollNo(e.target.value)} />
-        <Input label="Course (optional)" value={course} maxLength={COURSE_MAX} placeholder="B.Tech CSE, Class 10" onChange={(e) => setCourse(e.target.value)} />
-        <Input
-          label="Year (optional)"
-          value={year}
-          inputMode="numeric"
-          maxLength={2}
-          error={yearBad ? "1 to 10." : undefined}
-          onChange={(e) => setYear(e.target.value.replace(/\D/g, ""))}
-        />
-        <p className={styles.note}>You can be a student of one place at a time. Being approved here ends your link to any other.</p>
-        <div className={menu.confirmActions}>
-          <Button variant="ghost" onClick={onCancel} disabled={busy}>
-            Cancel
-          </Button>
-          <Button type="submit" loading={busy}>
-            Ask to join
-          </Button>
-        </div>
-      </div>
-    </form>
-  );
 }
 
 /** What your place in a college means, when it needs saying. */
@@ -130,6 +68,18 @@ function Standing({ community: c }: { community: Community }) {
         <div>
           <ButtonLink href={manageHref(collegeLinks(c), "proof")} variant="secondary">
             {rep === "pending" ? "Change your proof" : rep === "rejected" ? "See why and send again" : "See why"}
+          </ButtonLink>
+        </div>
+      </div>
+    );
+  }
+  if (college.me.student === "requested") {
+    return (
+      <div className={styles.panel}>
+        <p>Your request is pending. Its representatives check your details, and see nothing from your Passport until they approve you.</p>
+        <div>
+          <ButtonLink href="/passport/institutions" variant="secondary">
+            See or correct your request
           </ButtonLink>
         </div>
       </div>
@@ -243,14 +193,14 @@ function Header({ community: c, setCommunity }: { community: Community; setCommu
         <div className={styles.tags}>
           {held && <Tag tone="danger">On hold</Tag>}
           {c.myRole && <Tag tone={c.myRole === "member" ? "neutral" : "solid"}>{isCollegeAdmin(c) ? "Representative" : ROLE_LABEL[c.myRole]}</Tag>}
-          {student === "requested" && <Tag tone="warning">You asked to join</Tag>}
+          {student === "requested" && <Tag tone="warning">Pending</Tag>}
           {rep && rep !== "verified" && <Tag tone={REP_LABEL[rep].tone}>{`You: ${REP_LABEL[rep].label.toLowerCase()}`}</Tag>}
         </div>
         {!college && c.about && <p className={styles.about}>{c.about}</p>}
         <div className={styles.actions}>
           {canJoin && !joining && (
             <Button onClick={() => void join()} loading={busy} disabled={me === undefined} icon={<Icon name="plus" size={18} />}>
-              {college ? "Ask to join" : "Join"}
+              {college ? `Set as current ${placeWord(college.type)}` : "Join"}
             </Button>
           )}
           {canLeave && !leaving && (
@@ -280,13 +230,15 @@ function Header({ community: c, setCommunity }: { community: Community; setCommu
 
       <Standing community={c} />
 
-      {joining && (
-        <CollegeJoinForm
-          community={c}
+      {joining && college && (
+        <JoinForm
+          institution={{ name: c.name, type: college.type }}
           onCancel={() => setJoining(false)}
-          onJoined={(next) => {
+          onSend={async (details) => {
+            const next = await joinCommunity(c.id, joinInput(details));
             setJoining(false);
             setCommunity(next);
+            toast(next.requested ? `Asked. ${c.name}'s representatives will answer.` : `You joined ${c.name}.`, "success");
           }}
         />
       )}

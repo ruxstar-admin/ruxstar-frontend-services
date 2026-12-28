@@ -1737,6 +1737,8 @@ export interface paths {
                                     id: string;
                                     /** @description Its public credential ID, like RX-7K2M-9QHD-W4TP. Anyone can check it. */
                                     credentialId: string;
+                                    /** @description Type of institution-verified record */
+                                    kind: "certificate" | "marksheet" | "achievement" | "academic_review";
                                     title: string;
                                     description: string;
                                     /** @description YYYY-MM-DD */
@@ -1958,6 +1960,8 @@ export interface paths {
                                     id: string;
                                     /** @description Its public credential ID, like RX-7K2M-9QHD-W4TP. Anyone can check it. */
                                     credentialId: string;
+                                    /** @description Type of institution-verified record */
+                                    kind: "certificate" | "marksheet" | "achievement" | "academic_review";
                                     title: string;
                                     description: string;
                                     /** @description YYYY-MM-DD */
@@ -2116,6 +2120,8 @@ export interface paths {
                                     id: string;
                                     /** @description Its public credential ID, like RX-7K2M-9QHD-W4TP. Anyone can check it. */
                                     credentialId: string;
+                                    /** @description Type of institution-verified record */
+                                    kind: "certificate" | "marksheet" | "achievement" | "academic_review";
                                     title: string;
                                     description: string;
                                     /** @description YYYY-MM-DD */
@@ -2262,6 +2268,8 @@ export interface paths {
                                     id: string;
                                     /** @description Its public credential ID, like RX-7K2M-9QHD-W4TP. Anyone can check it. */
                                     credentialId: string;
+                                    /** @description Type of institution-verified record */
+                                    kind: "certificate" | "marksheet" | "achievement" | "academic_review";
                                     title: string;
                                     description: string;
                                     /** @description YYYY-MM-DD */
@@ -2496,6 +2504,8 @@ export interface paths {
                                     id: string;
                                     /** @description Its public credential ID, like RX-7K2M-9QHD-W4TP. Anyone can check it. */
                                     credentialId: string;
+                                    /** @description Type of institution-verified record */
+                                    kind: "certificate" | "marksheet" | "achievement" | "academic_review";
                                     title: string;
                                     description: string;
                                     /** @description YYYY-MM-DD */
@@ -2734,6 +2744,8 @@ export interface paths {
                                     id: string;
                                     /** @description Its public credential ID, like RX-7K2M-9QHD-W4TP. Anyone can check it. */
                                     credentialId: string;
+                                    /** @description Type of institution-verified record */
+                                    kind: "certificate" | "marksheet" | "achievement" | "academic_review";
                                     title: string;
                                     description: string;
                                     /** @description YYYY-MM-DD */
@@ -8666,8 +8678,18 @@ export interface paths {
                     "application/json": {
                         rollNo?: string;
                         course?: string;
+                        /** @description Academic batch, e.g. 2023-2027 */
+                        batch?: string;
                         /** @description Year of study */
                         year?: number;
+                        /** @description YYYY-MM-DD */
+                        enrollmentStart?: string;
+                        /** @description YYYY-MM-DD */
+                        enrollmentEnd?: string;
+                        /** @description Student-chosen consent scope; defaults to profile and academic_records */
+                        consentScope?: ("profile" | "academic_records" | "achievements" | "reviews")[];
+                        /** @description Optional student-chosen expiry timestamp for general college access */
+                        consentExpiresAt?: string | null;
                     } | null;
                 };
             };
@@ -12827,8 +12849,18 @@ export interface paths {
                     "application/json": {
                         rollNo?: string;
                         course?: string;
+                        /** @description Academic batch, e.g. 2023-2027 */
+                        batch?: string;
                         /** @description Year of study */
                         year?: number;
+                        /** @description YYYY-MM-DD */
+                        enrollmentStart?: string;
+                        /** @description YYYY-MM-DD */
+                        enrollmentEnd?: string;
+                        /** @description Student-chosen consent scope; defaults to profile and academic_records */
+                        consentScope?: ("profile" | "academic_records" | "achievements" | "reviews")[];
+                        /** @description Optional student-chosen expiry timestamp for general college access */
+                        consentExpiresAt?: string | null;
                     };
                 };
             };
@@ -12852,14 +12884,35 @@ export interface paths {
                                 };
                                 rollNo: string | null;
                                 course: string | null;
+                                batch: string | null;
                                 year: number | null;
-                                status: "requested" | "rejected" | "active" | "ended";
+                                enrollmentStart: string | null;
+                                enrollmentEnd: string | null;
+                                status: "requested" | "correction_requested" | "rejected" | "active" | "ended";
                                 /** Format: date-time */
                                 requestedAt: string;
                                 startAt: string | null;
                                 endAt: string | null;
-                                endReason: ("left" | "removed" | "switched") | null;
+                                endReason: ("left" | "removed" | "switched" | "graduated" | "course_ended") | null;
+                                departureKind: ("alumni" | "former") | null;
                                 reason: string | null;
+                                correctionFields: string[];
+                                consentScope: ("profile" | "academic_records" | "achievements" | "reviews")[];
+                                consentGrantedAt: string | null;
+                                consentExpiresAt: string | null;
+                                consentWithdrawnAt: string | null;
+                                courseEndAt: string | null;
+                                accessActive: boolean;
+                                revenueEligible: boolean;
+                                rosterMatch: {
+                                    status: "match" | "mismatch" | "ambiguous" | "no_roster";
+                                    matchedEntryId: string | null;
+                                    studentName: string | null;
+                                    courseEndDate: string | null;
+                                    mismatchedFields: string[];
+                                    candidateCount: number;
+                                    reason: string | null;
+                                } | null;
                             };
                             meta: {
                                 requestId: string;
@@ -12961,6 +13014,301 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/social/institutions/{id}/roster": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List the institution's private student roster. Verified representatives only. */
+        get: {
+            parameters: {
+                query?: {
+                    cursor?: string;
+                    limit?: number;
+                    q?: string;
+                    course?: string;
+                    batch?: string;
+                    status?: "active" | "graduated" | "inactive";
+                };
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                rollNo: string;
+                                course: string;
+                                batch: string;
+                                studentName: string | null;
+                                courseEndDate: string | null;
+                                status: "active" | "graduated" | "inactive";
+                                /** Format: date-time */
+                                createdAt: string;
+                                /** Format: date-time */
+                                updatedAt: string;
+                            }[];
+                            meta: {
+                                requestId: string;
+                                nextCursor: string | null;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        /** Upload or update rows in the institution's private student roster (up to 500 rows). Verified representatives only. */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        rows: {
+                            rollNo?: string;
+                            course?: string;
+                            batch?: string;
+                            studentName?: string | null;
+                            courseEndDate?: string | null;
+                            status?: string;
+                        }[];
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                summary: {
+                                    total: number;
+                                    added: number;
+                                    updated: number;
+                                    errors: number;
+                                };
+                                rows: {
+                                    rowIndex: number;
+                                    status: "added" | "updated" | "error";
+                                    id: string | null;
+                                    rollNo: string | null;
+                                    errors: string[];
+                                }[];
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/social/institutions/{id}/roster/{entryId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete a row from the institution's private student roster. Verified representatives only. */
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                    /** @description MongoDB ObjectId as hex */
+                    entryId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @enum {boolean} */
+                                done: true;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        options?: never;
+        head?: never;
+        /** Update a row in the institution's private student roster. Verified representatives only. */
+        patch: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                    /** @description MongoDB ObjectId as hex */
+                    entryId: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        rollNo?: string;
+                        course?: string;
+                        batch?: string;
+                        studentName?: string | null;
+                        courseEndDate?: string | null;
+                        status?: "active" | "graduated" | "inactive";
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                rollNo: string;
+                                course: string;
+                                batch: string;
+                                studentName: string | null;
+                                courseEndDate: string | null;
+                                status: "active" | "graduated" | "inactive";
+                                /** Format: date-time */
+                                createdAt: string;
+                                /** Format: date-time */
+                                updatedAt: string;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        trace?: never;
+    };
     "/v1/social/institutions/{id}/requests": {
         parameters: {
             query?: never;
@@ -12969,8 +13317,8 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Students waiting for an answer, newest first. Verified representatives only.
-         * @description `q` finds them by part of their name, username or roll number, in any case.
+         * Students waiting for an answer (and those asked for corrections), newest first, with roster match checks. Verified representatives only.
+         * @description `q` finds them by part of their name, username or roll number, in any case. `status` filters requested, correction_requested or all.
          */
         get: {
             parameters: {
@@ -12979,6 +13327,7 @@ export interface paths {
                     limit?: number;
                     /** @description Part of a name, username or roll number, in any case */
                     q?: string;
+                    status?: "requested" | "correction_requested" | "all";
                 };
                 header?: never;
                 path: {
@@ -13008,14 +13357,35 @@ export interface paths {
                                 };
                                 rollNo: string | null;
                                 course: string | null;
+                                batch: string | null;
                                 year: number | null;
-                                status: "requested" | "rejected" | "active" | "ended";
+                                enrollmentStart: string | null;
+                                enrollmentEnd: string | null;
+                                status: "requested" | "correction_requested" | "rejected" | "active" | "ended";
                                 /** Format: date-time */
                                 requestedAt: string;
                                 startAt: string | null;
                                 endAt: string | null;
-                                endReason: ("left" | "removed" | "switched") | null;
+                                endReason: ("left" | "removed" | "switched" | "graduated" | "course_ended") | null;
+                                departureKind: ("alumni" | "former") | null;
                                 reason: string | null;
+                                correctionFields: string[];
+                                consentScope: ("profile" | "academic_records" | "achievements" | "reviews")[];
+                                consentGrantedAt: string | null;
+                                consentExpiresAt: string | null;
+                                consentWithdrawnAt: string | null;
+                                courseEndAt: string | null;
+                                accessActive: boolean;
+                                revenueEligible: boolean;
+                                rosterMatch: {
+                                    status: "match" | "mismatch" | "ambiguous" | "no_roster";
+                                    matchedEntryId: string | null;
+                                    studentName: string | null;
+                                    courseEndDate: string | null;
+                                    mismatchedFields: string[];
+                                    candidateCount: number;
+                                    reason: string | null;
+                                } | null;
                             }[];
                             meta: {
                                 requestId: string;
@@ -13052,6 +13422,124 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/social/institutions/{id}/requests/{requestId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Update and resubmit your own pending or correction-requested college join request */
+        patch: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                    /** @description MongoDB ObjectId as hex */
+                    requestId: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        rollNo?: string | null;
+                        course?: string | null;
+                        batch?: string | null;
+                        year?: number | null;
+                        enrollmentStart?: string | null;
+                        enrollmentEnd?: string | null;
+                        consentScope?: ("profile" | "academic_records" | "achievements" | "reviews")[];
+                        consentExpiresAt?: string | null;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                user: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    username: string | null;
+                                    avatarUrl: string | null;
+                                };
+                                rollNo: string | null;
+                                course: string | null;
+                                batch: string | null;
+                                year: number | null;
+                                enrollmentStart: string | null;
+                                enrollmentEnd: string | null;
+                                status: "requested" | "correction_requested" | "rejected" | "active" | "ended";
+                                /** Format: date-time */
+                                requestedAt: string;
+                                startAt: string | null;
+                                endAt: string | null;
+                                endReason: ("left" | "removed" | "switched" | "graduated" | "course_ended") | null;
+                                departureKind: ("alumni" | "former") | null;
+                                reason: string | null;
+                                correctionFields: string[];
+                                consentScope: ("profile" | "academic_records" | "achievements" | "reviews")[];
+                                consentGrantedAt: string | null;
+                                consentExpiresAt: string | null;
+                                consentWithdrawnAt: string | null;
+                                courseEndAt: string | null;
+                                accessActive: boolean;
+                                revenueEligible: boolean;
+                                rosterMatch: {
+                                    status: "match" | "mismatch" | "ambiguous" | "no_roster";
+                                    matchedEntryId: string | null;
+                                    studentName: string | null;
+                                    courseEndDate: string | null;
+                                    mismatchedFields: string[];
+                                    candidateCount: number;
+                                    reason: string | null;
+                                } | null;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        trace?: never;
+    };
     "/v1/social/institutions/{id}/students": {
         parameters: {
             query?: never;
@@ -13060,8 +13548,8 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * The institution's linked students, newest first, or its former ones. Verified representatives only.
-         * @description `status` picks linked students (the default), former ones whose link ended, or both; `q` finds them by part of their name, username or roll number, in any case. Certificates can go to either.
+         * The institution's linked students, newest first, or its former ones/alumni. Verified representatives only.
+         * @description `status` picks linked students (the default), former ones/alumni whose link ended, or both; `q` finds them by part of their name, username or roll number, in any case. Certificates can go to either.
          */
         get: {
             parameters: {
@@ -13070,7 +13558,7 @@ export interface paths {
                     limit?: number;
                     /** @description Part of a name, username or roll number, in any case */
                     q?: string;
-                    /** @description `active`, the default: linked now. `ended`: former students, whose link ended (they left, were removed or switched). `all`: both. Each link is a row, so someone linked again shows once for each. */
+                    /** @description `active`, the default: linked now. `ended`: former students and alumni, whose link ended. `all`: both. Each link is a row, so someone linked again shows once for each. */
                     status?: "active" | "ended" | "all";
                 };
                 header?: never;
@@ -13101,14 +13589,35 @@ export interface paths {
                                 };
                                 rollNo: string | null;
                                 course: string | null;
+                                batch: string | null;
                                 year: number | null;
-                                status: "requested" | "rejected" | "active" | "ended";
+                                enrollmentStart: string | null;
+                                enrollmentEnd: string | null;
+                                status: "requested" | "correction_requested" | "rejected" | "active" | "ended";
                                 /** Format: date-time */
                                 requestedAt: string;
                                 startAt: string | null;
                                 endAt: string | null;
-                                endReason: ("left" | "removed" | "switched") | null;
+                                endReason: ("left" | "removed" | "switched" | "graduated" | "course_ended") | null;
+                                departureKind: ("alumni" | "former") | null;
                                 reason: string | null;
+                                correctionFields: string[];
+                                consentScope: ("profile" | "academic_records" | "achievements" | "reviews")[];
+                                consentGrantedAt: string | null;
+                                consentExpiresAt: string | null;
+                                consentWithdrawnAt: string | null;
+                                courseEndAt: string | null;
+                                accessActive: boolean;
+                                revenueEligible: boolean;
+                                rosterMatch: {
+                                    status: "match" | "mismatch" | "ambiguous" | "no_roster";
+                                    matchedEntryId: string | null;
+                                    studentName: string | null;
+                                    courseEndDate: string | null;
+                                    mismatchedFields: string[];
+                                    candidateCount: number;
+                                    reason: string | null;
+                                } | null;
                             }[];
                             meta: {
                                 requestId: string;
@@ -13145,6 +13654,188 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/social/institutions/{id}/students/{userId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Read one linked student's consented details. Verified representatives only; re-checked live on every request.
+         * @description Enforces live active enrollment, course end date, consent withdrawal, and consent expiry on every read, returning only fields covered by the student's consentScope.
+         */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                    /** @description MongoDB ObjectId as hex */
+                    userId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                link: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    user: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        username: string | null;
+                                        avatarUrl: string | null;
+                                    };
+                                    rollNo: string | null;
+                                    course: string | null;
+                                    batch: string | null;
+                                    year: number | null;
+                                    enrollmentStart: string | null;
+                                    enrollmentEnd: string | null;
+                                    status: "requested" | "correction_requested" | "rejected" | "active" | "ended";
+                                    /** Format: date-time */
+                                    requestedAt: string;
+                                    startAt: string | null;
+                                    endAt: string | null;
+                                    endReason: ("left" | "removed" | "switched" | "graduated" | "course_ended") | null;
+                                    departureKind: ("alumni" | "former") | null;
+                                    reason: string | null;
+                                    correctionFields: string[];
+                                    consentScope: ("profile" | "academic_records" | "achievements" | "reviews")[];
+                                    consentGrantedAt: string | null;
+                                    consentExpiresAt: string | null;
+                                    consentWithdrawnAt: string | null;
+                                    courseEndAt: string | null;
+                                    accessActive: boolean;
+                                    revenueEligible: boolean;
+                                    rosterMatch: {
+                                        status: "match" | "mismatch" | "ambiguous" | "no_roster";
+                                        matchedEntryId: string | null;
+                                        studentName: string | null;
+                                        courseEndDate: string | null;
+                                        mismatchedFields: string[];
+                                        candidateCount: number;
+                                        reason: string | null;
+                                    } | null;
+                                };
+                                consentedData: {
+                                    profile: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        username: string | null;
+                                        avatarUrl: string | null;
+                                        rollNo: string | null;
+                                        course: string | null;
+                                        batch: string | null;
+                                        year: number | null;
+                                        enrollmentStart: string | null;
+                                        enrollmentEnd: string | null;
+                                    } | null;
+                                    academicRecordsCount: number | null;
+                                    achievementsCount: number | null;
+                                    reviewsCount: number | null;
+                                };
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        /**
+         * Remove a linked student. Verified representatives only.
+         * @description Their link is kept as history with its dates (`former`), and they leave the institution's college community and clubs.
+         */
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                    /** @description MongoDB ObjectId as hex */
+                    userId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @enum {boolean} */
+                                done: true;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/social/institutions/{id}/requests/{requestId}/approve": {
         parameters: {
             query?: never;
@@ -13156,7 +13847,7 @@ export interface paths {
         put?: never;
         /**
          * Link the student to the institution. Verified representatives only.
-         * @description Ends the student's link to any other institution: a student is linked to one at a time.
+         * @description Blocks ambiguous roster matches. Atomically ends the student's active link to any other institution (at most one active college at a time) and sets the verified course end date when provided or matched from the roster.
          */
         post: {
             parameters: {
@@ -13170,7 +13861,14 @@ export interface paths {
                 };
                 cookie?: never;
             };
-            requestBody?: never;
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** @description Verified course end date (YYYY-MM-DD); defaults to matched roster row when omitted */
+                        courseEndDate?: string | null;
+                    } | null;
+                };
+            };
             responses: {
                 /** @description Default Response */
                 200: {
@@ -13191,14 +13889,148 @@ export interface paths {
                                 };
                                 rollNo: string | null;
                                 course: string | null;
+                                batch: string | null;
                                 year: number | null;
-                                status: "requested" | "rejected" | "active" | "ended";
+                                enrollmentStart: string | null;
+                                enrollmentEnd: string | null;
+                                status: "requested" | "correction_requested" | "rejected" | "active" | "ended";
                                 /** Format: date-time */
                                 requestedAt: string;
                                 startAt: string | null;
                                 endAt: string | null;
-                                endReason: ("left" | "removed" | "switched") | null;
+                                endReason: ("left" | "removed" | "switched" | "graduated" | "course_ended") | null;
+                                departureKind: ("alumni" | "former") | null;
                                 reason: string | null;
+                                correctionFields: string[];
+                                consentScope: ("profile" | "academic_records" | "achievements" | "reviews")[];
+                                consentGrantedAt: string | null;
+                                consentExpiresAt: string | null;
+                                consentWithdrawnAt: string | null;
+                                courseEndAt: string | null;
+                                accessActive: boolean;
+                                revenueEligible: boolean;
+                                rosterMatch: {
+                                    status: "match" | "mismatch" | "ambiguous" | "no_roster";
+                                    matchedEntryId: string | null;
+                                    studentName: string | null;
+                                    courseEndDate: string | null;
+                                    mismatchedFields: string[];
+                                    candidateCount: number;
+                                    reason: string | null;
+                                } | null;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/social/institutions/{id}/requests/{requestId}/request-correction": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Ask the student to correct and resubmit their enrollment request. Verified representatives only. */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                    /** @description MongoDB ObjectId as hex */
+                    requestId: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** @description What the student needs to fix */
+                        reason: string;
+                        fields?: ("rollNo" | "course" | "batch" | "year" | "enrollmentStart" | "enrollmentEnd" | "consentScope")[];
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                user: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    username: string | null;
+                                    avatarUrl: string | null;
+                                };
+                                rollNo: string | null;
+                                course: string | null;
+                                batch: string | null;
+                                year: number | null;
+                                enrollmentStart: string | null;
+                                enrollmentEnd: string | null;
+                                status: "requested" | "correction_requested" | "rejected" | "active" | "ended";
+                                /** Format: date-time */
+                                requestedAt: string;
+                                startAt: string | null;
+                                endAt: string | null;
+                                endReason: ("left" | "removed" | "switched" | "graduated" | "course_ended") | null;
+                                departureKind: ("alumni" | "former") | null;
+                                reason: string | null;
+                                correctionFields: string[];
+                                consentScope: ("profile" | "academic_records" | "achievements" | "reviews")[];
+                                consentGrantedAt: string | null;
+                                consentExpiresAt: string | null;
+                                consentWithdrawnAt: string | null;
+                                courseEndAt: string | null;
+                                accessActive: boolean;
+                                revenueEligible: boolean;
+                                rosterMatch: {
+                                    status: "match" | "mismatch" | "ambiguous" | "no_roster";
+                                    matchedEntryId: string | null;
+                                    studentName: string | null;
+                                    courseEndDate: string | null;
+                                    mismatchedFields: string[];
+                                    candidateCount: number;
+                                    reason: string | null;
+                                } | null;
                             };
                             meta: {
                                 requestId: string;
@@ -13281,14 +14113,35 @@ export interface paths {
                                 };
                                 rollNo: string | null;
                                 course: string | null;
+                                batch: string | null;
                                 year: number | null;
-                                status: "requested" | "rejected" | "active" | "ended";
+                                enrollmentStart: string | null;
+                                enrollmentEnd: string | null;
+                                status: "requested" | "correction_requested" | "rejected" | "active" | "ended";
                                 /** Format: date-time */
                                 requestedAt: string;
                                 startAt: string | null;
                                 endAt: string | null;
-                                endReason: ("left" | "removed" | "switched") | null;
+                                endReason: ("left" | "removed" | "switched" | "graduated" | "course_ended") | null;
+                                departureKind: ("alumni" | "former") | null;
                                 reason: string | null;
+                                correctionFields: string[];
+                                consentScope: ("profile" | "academic_records" | "achievements" | "reviews")[];
+                                consentGrantedAt: string | null;
+                                consentExpiresAt: string | null;
+                                consentWithdrawnAt: string | null;
+                                courseEndAt: string | null;
+                                accessActive: boolean;
+                                revenueEligible: boolean;
+                                rosterMatch: {
+                                    status: "match" | "mismatch" | "ambiguous" | "no_roster";
+                                    matchedEntryId: string | null;
+                                    studentName: string | null;
+                                    courseEndDate: string | null;
+                                    mismatchedFields: string[];
+                                    candidateCount: number;
+                                    reason: string | null;
+                                } | null;
                             };
                             meta: {
                                 requestId: string;
@@ -13322,7 +14175,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/v1/social/institutions/{id}/students/{userId}": {
+    "/v1/social/institutions/{id}/students/{userId}/course-end": {
         parameters: {
             query?: never;
             header?: never;
@@ -13332,11 +14185,11 @@ export interface paths {
         get?: never;
         put?: never;
         post?: never;
-        /**
-         * Remove a linked student. Verified representatives only.
-         * @description Their link is kept as history with its dates, and they leave the institution's college community and clubs.
-         */
-        delete: {
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Set or extend a linked student's verified course end date. Verified representatives only. */
+        patch: {
             parameters: {
                 query?: never;
                 header?: never;
@@ -13348,7 +14201,16 @@ export interface paths {
                 };
                 cookie?: never;
             };
-            requestBody?: never;
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** @description YYYY-MM-DD */
+                        courseEndDate: string;
+                        /** @description Why the enrollment end date is being set or extended */
+                        reason: string;
+                    };
+                };
+            };
             responses: {
                 /** @description Default Response */
                 200: {
@@ -13358,8 +14220,46 @@ export interface paths {
                     content: {
                         "application/json": {
                             data: {
-                                /** @enum {boolean} */
-                                done: true;
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                user: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    username: string | null;
+                                    avatarUrl: string | null;
+                                };
+                                rollNo: string | null;
+                                course: string | null;
+                                batch: string | null;
+                                year: number | null;
+                                enrollmentStart: string | null;
+                                enrollmentEnd: string | null;
+                                status: "requested" | "correction_requested" | "rejected" | "active" | "ended";
+                                /** Format: date-time */
+                                requestedAt: string;
+                                startAt: string | null;
+                                endAt: string | null;
+                                endReason: ("left" | "removed" | "switched" | "graduated" | "course_ended") | null;
+                                departureKind: ("alumni" | "former") | null;
+                                reason: string | null;
+                                correctionFields: string[];
+                                consentScope: ("profile" | "academic_records" | "achievements" | "reviews")[];
+                                consentGrantedAt: string | null;
+                                consentExpiresAt: string | null;
+                                consentWithdrawnAt: string | null;
+                                courseEndAt: string | null;
+                                accessActive: boolean;
+                                revenueEligible: boolean;
+                                rosterMatch: {
+                                    status: "match" | "mismatch" | "ambiguous" | "no_roster";
+                                    matchedEntryId: string | null;
+                                    studentName: string | null;
+                                    courseEndDate: string | null;
+                                    mismatchedFields: string[];
+                                    candidateCount: number;
+                                    reason: string | null;
+                                } | null;
                             };
                             meta: {
                                 requestId: string;
@@ -13387,6 +14287,557 @@ export interface paths {
                 };
             };
         };
+        trace?: never;
+    };
+    "/v1/social/institutions/{id}/students/{userId}/graduate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Mark an active student as graduated (`alumni`), immediately ending college access and revenue sharing. Verified representatives only. */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                    /** @description MongoDB ObjectId as hex */
+                    userId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                user: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    username: string | null;
+                                    avatarUrl: string | null;
+                                };
+                                rollNo: string | null;
+                                course: string | null;
+                                batch: string | null;
+                                year: number | null;
+                                enrollmentStart: string | null;
+                                enrollmentEnd: string | null;
+                                status: "requested" | "correction_requested" | "rejected" | "active" | "ended";
+                                /** Format: date-time */
+                                requestedAt: string;
+                                startAt: string | null;
+                                endAt: string | null;
+                                endReason: ("left" | "removed" | "switched" | "graduated" | "course_ended") | null;
+                                departureKind: ("alumni" | "former") | null;
+                                reason: string | null;
+                                correctionFields: string[];
+                                consentScope: ("profile" | "academic_records" | "achievements" | "reviews")[];
+                                consentGrantedAt: string | null;
+                                consentExpiresAt: string | null;
+                                consentWithdrawnAt: string | null;
+                                courseEndAt: string | null;
+                                accessActive: boolean;
+                                revenueEligible: boolean;
+                                rosterMatch: {
+                                    status: "match" | "mismatch" | "ambiguous" | "no_roster";
+                                    matchedEntryId: string | null;
+                                    studentName: string | null;
+                                    courseEndDate: string | null;
+                                    mismatchedFields: string[];
+                                    candidateCount: number;
+                                    reason: string | null;
+                                } | null;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/social/me/passport/institutions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Manage Institution Access: your current college, open requests, and past colleges with consent and revenue status */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                current: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    institution: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        /** @description `coaching` is a coaching institute; `other` any other place of learning */
+                                        type: "school" | "college" | "university" | "coaching" | "other";
+                                        city: string;
+                                        logo: {
+                                            url: string;
+                                            width: number;
+                                            height: number;
+                                            /** @description Narrower copies of the same photo, narrowest first, for grids and small screens. Empty for photos posted before they existed. */
+                                            smaller: {
+                                                url: string;
+                                                width: number;
+                                                height: number;
+                                            }[];
+                                        } | null;
+                                        /** @description `pending` waits for Ruxstar. Only `verified` institutions are public, take students and earn a share. */
+                                        status: "pending" | "verified" | "rejected" | "suspended";
+                                        /** @description Its college community, made when Ruxstar verifies it. Null before. */
+                                        communityId: string | null;
+                                    };
+                                    rollNo: string | null;
+                                    course: string | null;
+                                    batch: string | null;
+                                    year: number | null;
+                                    enrollmentStart: string | null;
+                                    enrollmentEnd: string | null;
+                                    status: "requested" | "correction_requested" | "rejected" | "active" | "ended";
+                                    /** Format: date-time */
+                                    requestedAt: string;
+                                    startAt: string | null;
+                                    endAt: string | null;
+                                    endReason: ("left" | "removed" | "switched" | "graduated" | "course_ended") | null;
+                                    departureKind: ("alumni" | "former") | null;
+                                    reason: string | null;
+                                    correctionFields: string[];
+                                    consentScope: ("profile" | "academic_records" | "achievements" | "reviews")[];
+                                    consentGrantedAt: string | null;
+                                    consentExpiresAt: string | null;
+                                    consentWithdrawnAt: string | null;
+                                    courseEndAt: string | null;
+                                    accessActive: boolean;
+                                    revenueEligible: boolean;
+                                } | null;
+                                requests: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    institution: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        /** @description `coaching` is a coaching institute; `other` any other place of learning */
+                                        type: "school" | "college" | "university" | "coaching" | "other";
+                                        city: string;
+                                        logo: {
+                                            url: string;
+                                            width: number;
+                                            height: number;
+                                            /** @description Narrower copies of the same photo, narrowest first, for grids and small screens. Empty for photos posted before they existed. */
+                                            smaller: {
+                                                url: string;
+                                                width: number;
+                                                height: number;
+                                            }[];
+                                        } | null;
+                                        /** @description `pending` waits for Ruxstar. Only `verified` institutions are public, take students and earn a share. */
+                                        status: "pending" | "verified" | "rejected" | "suspended";
+                                        /** @description Its college community, made when Ruxstar verifies it. Null before. */
+                                        communityId: string | null;
+                                    };
+                                    rollNo: string | null;
+                                    course: string | null;
+                                    batch: string | null;
+                                    year: number | null;
+                                    enrollmentStart: string | null;
+                                    enrollmentEnd: string | null;
+                                    status: "requested" | "correction_requested" | "rejected" | "active" | "ended";
+                                    /** Format: date-time */
+                                    requestedAt: string;
+                                    startAt: string | null;
+                                    endAt: string | null;
+                                    endReason: ("left" | "removed" | "switched" | "graduated" | "course_ended") | null;
+                                    departureKind: ("alumni" | "former") | null;
+                                    reason: string | null;
+                                    correctionFields: string[];
+                                    consentScope: ("profile" | "academic_records" | "achievements" | "reviews")[];
+                                    consentGrantedAt: string | null;
+                                    consentExpiresAt: string | null;
+                                    consentWithdrawnAt: string | null;
+                                    courseEndAt: string | null;
+                                    accessActive: boolean;
+                                    revenueEligible: boolean;
+                                }[];
+                                history: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    institution: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        /** @description `coaching` is a coaching institute; `other` any other place of learning */
+                                        type: "school" | "college" | "university" | "coaching" | "other";
+                                        city: string;
+                                        logo: {
+                                            url: string;
+                                            width: number;
+                                            height: number;
+                                            /** @description Narrower copies of the same photo, narrowest first, for grids and small screens. Empty for photos posted before they existed. */
+                                            smaller: {
+                                                url: string;
+                                                width: number;
+                                                height: number;
+                                            }[];
+                                        } | null;
+                                        /** @description `pending` waits for Ruxstar. Only `verified` institutions are public, take students and earn a share. */
+                                        status: "pending" | "verified" | "rejected" | "suspended";
+                                        /** @description Its college community, made when Ruxstar verifies it. Null before. */
+                                        communityId: string | null;
+                                    };
+                                    rollNo: string | null;
+                                    course: string | null;
+                                    batch: string | null;
+                                    year: number | null;
+                                    enrollmentStart: string | null;
+                                    enrollmentEnd: string | null;
+                                    status: "requested" | "correction_requested" | "rejected" | "active" | "ended";
+                                    /** Format: date-time */
+                                    requestedAt: string;
+                                    startAt: string | null;
+                                    endAt: string | null;
+                                    endReason: ("left" | "removed" | "switched" | "graduated" | "course_ended") | null;
+                                    departureKind: ("alumni" | "former") | null;
+                                    reason: string | null;
+                                    correctionFields: string[];
+                                    consentScope: ("profile" | "academic_records" | "achievements" | "reviews")[];
+                                    consentGrantedAt: string | null;
+                                    consentExpiresAt: string | null;
+                                    consentWithdrawnAt: string | null;
+                                    courseEndAt: string | null;
+                                    accessActive: boolean;
+                                    revenueEligible: boolean;
+                                }[];
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/social/me/passport/institutions/{id}/withdraw-consent": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Withdraw general college access consent without changing your enrollment or graduation status
+         * @description Immediately stops the institution's general access to your student profile and consented counts.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        reason?: string;
+                    } | null;
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                institution: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    /** @description `coaching` is a coaching institute; `other` any other place of learning */
+                                    type: "school" | "college" | "university" | "coaching" | "other";
+                                    city: string;
+                                    logo: {
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                        /** @description Narrower copies of the same photo, narrowest first, for grids and small screens. Empty for photos posted before they existed. */
+                                        smaller: {
+                                            url: string;
+                                            width: number;
+                                            height: number;
+                                        }[];
+                                    } | null;
+                                    /** @description `pending` waits for Ruxstar. Only `verified` institutions are public, take students and earn a share. */
+                                    status: "pending" | "verified" | "rejected" | "suspended";
+                                    /** @description Its college community, made when Ruxstar verifies it. Null before. */
+                                    communityId: string | null;
+                                };
+                                rollNo: string | null;
+                                course: string | null;
+                                batch: string | null;
+                                year: number | null;
+                                enrollmentStart: string | null;
+                                enrollmentEnd: string | null;
+                                status: "requested" | "correction_requested" | "rejected" | "active" | "ended";
+                                /** Format: date-time */
+                                requestedAt: string;
+                                startAt: string | null;
+                                endAt: string | null;
+                                endReason: ("left" | "removed" | "switched" | "graduated" | "course_ended") | null;
+                                departureKind: ("alumni" | "former") | null;
+                                reason: string | null;
+                                correctionFields: string[];
+                                consentScope: ("profile" | "academic_records" | "achievements" | "reviews")[];
+                                consentGrantedAt: string | null;
+                                consentExpiresAt: string | null;
+                                consentWithdrawnAt: string | null;
+                                courseEndAt: string | null;
+                                accessActive: boolean;
+                                revenueEligible: boolean;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/social/me/passport/institutions/{id}/exit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Self-exit a college ("I'm out of this college") without college approval or transferring to another college
+         * @description Records the server exit timestamp, immediately stops college access and revenue sharing eligibility, and leaves its college community and clubs. Repeated taps are idempotent and preserve the original end timestamp.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** @description True if leaving as a graduate (`alumni`); defaults to false (`former`) */
+                        graduated?: boolean;
+                    } | null;
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                alreadyEnded: boolean;
+                                link: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    institution: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        /** @description `coaching` is a coaching institute; `other` any other place of learning */
+                                        type: "school" | "college" | "university" | "coaching" | "other";
+                                        city: string;
+                                        logo: {
+                                            url: string;
+                                            width: number;
+                                            height: number;
+                                            /** @description Narrower copies of the same photo, narrowest first, for grids and small screens. Empty for photos posted before they existed. */
+                                            smaller: {
+                                                url: string;
+                                                width: number;
+                                                height: number;
+                                            }[];
+                                        } | null;
+                                        /** @description `pending` waits for Ruxstar. Only `verified` institutions are public, take students and earn a share. */
+                                        status: "pending" | "verified" | "rejected" | "suspended";
+                                        /** @description Its college community, made when Ruxstar verifies it. Null before. */
+                                        communityId: string | null;
+                                    };
+                                    rollNo: string | null;
+                                    course: string | null;
+                                    batch: string | null;
+                                    year: number | null;
+                                    enrollmentStart: string | null;
+                                    enrollmentEnd: string | null;
+                                    status: "requested" | "correction_requested" | "rejected" | "active" | "ended";
+                                    /** Format: date-time */
+                                    requestedAt: string;
+                                    startAt: string | null;
+                                    endAt: string | null;
+                                    endReason: ("left" | "removed" | "switched" | "graduated" | "course_ended") | null;
+                                    departureKind: ("alumni" | "former") | null;
+                                    reason: string | null;
+                                    correctionFields: string[];
+                                    consentScope: ("profile" | "academic_records" | "achievements" | "reviews")[];
+                                    consentGrantedAt: string | null;
+                                    consentExpiresAt: string | null;
+                                    consentWithdrawnAt: string | null;
+                                    courseEndAt: string | null;
+                                    accessActive: boolean;
+                                    revenueEligible: boolean;
+                                };
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -14761,7 +16212,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Who issues the institution's certificates, by name. Verified representatives only. */
+        /** Who issues the institution's records, by name. Verified representatives only. */
         get: {
             parameters: {
                 query?: never;
@@ -14828,7 +16279,7 @@ export interface paths {
         };
         put?: never;
         /**
-         * Add an issuer of certificates, like a department or a club. Verified representatives only.
+         * Add an issuer of records, like a department or a club. Verified representatives only.
          * @description The logo is a photo uploaded with POST /social/media. Names are unique in the institution.
          */
         post: {
@@ -14924,7 +16375,7 @@ export interface paths {
         head?: never;
         /**
          * Rename an issuer or change its logo. Verified representatives only.
-         * @description Certificates already issued keep the name they were issued under.
+         * @description Records already issued keep the name they were issued under.
          */
         patch: {
             parameters: {
@@ -15002,6 +16453,490 @@ export interface paths {
         };
         trace?: never;
     };
+    "/v1/social/institutions/{id}/certificates/files": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Upload a private PDF for a college record. Verified representatives only.
+         * @description Send the PDF itself with Content-Type application/pdf, up to 15 MB. Optionally pass `X-File-Name`. Stored in Ruxstar's private bucket and served only after an access check.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                name: string;
+                                /** @enum {string} */
+                                contentType: "application/pdf";
+                                bytes: number;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/social/institutions/{id}/certificates/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Preview a college record before issuing it to a student's Passport. Verified representatives only.
+         * @description Checks the issuer, student link, dates, attachments and duplicates without creating a record or notifying the student.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** @description MongoDB ObjectId as hex */
+                        issuerId: string;
+                        /** @description MongoDB ObjectId as hex */
+                        userId: string;
+                        /** @description Type of institution-verified record */
+                        kind?: "certificate" | "marksheet" | "achievement" | "academic_review";
+                        title: string;
+                        description?: string;
+                        /** @description YYYY-MM-DD, not in the future */
+                        issuedOn: string;
+                        period?: string | null;
+                        eventOrCourse?: string | null;
+                        marks?: {
+                            score: string;
+                            maxScore?: string | null;
+                            grade?: string | null;
+                            percentage?: number | null;
+                            subjects?: {
+                                name: string;
+                                score: string;
+                                maxScore?: string | null;
+                                grade?: string | null;
+                            }[];
+                        } | null;
+                        feedback?: string | null;
+                        internalNotes?: string | null;
+                        /** @description MongoDB ObjectId as hex */
+                        fileId?: string;
+                        /** @description Private PDF uploaded with POST /institutions/:id/certificates/files */
+                        pdfFileId?: string | null;
+                        /** @description Optional caller-chosen reference to prevent duplicates on retry */
+                        clientRef?: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                recipient: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    username: string | null;
+                                    avatarUrl: string | null;
+                                };
+                                issuer: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    logo: {
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                        /** @description Narrower copies of the same photo, narrowest first, for grids and small screens. Empty for photos posted before they existed. */
+                                        smaller: {
+                                            url: string;
+                                            width: number;
+                                            height: number;
+                                        }[];
+                                    } | null;
+                                };
+                                college: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                studentVisible: {
+                                    /** @description Type of institution-verified record */
+                                    kind: "certificate" | "marksheet" | "achievement" | "academic_review";
+                                    title: string;
+                                    description: string;
+                                    issuedOn: string;
+                                    period: string | null;
+                                    eventOrCourse: string | null;
+                                    marks: {
+                                        score: string;
+                                        maxScore: string | null;
+                                        grade: string | null;
+                                        percentage: number | null;
+                                        subjects: {
+                                            name: string;
+                                            score: string;
+                                            maxScore: string | null;
+                                            grade: string | null;
+                                        }[];
+                                    } | null;
+                                    feedback: string | null;
+                                    hasPhoto: boolean;
+                                    hasPdf: boolean;
+                                    pdfName: string | null;
+                                };
+                                internalNotes: string | null;
+                                duplicate: boolean;
+                                existingRecordId: string | null;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/social/institutions/{id}/certificates/bulk-preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Preview a bulk issue of college records, reporting matches, row errors, unmatched students and duplicates. Verified representatives only. */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** @description MongoDB ObjectId as hex */
+                        issuerId: string;
+                        rows: {
+                            userId?: string;
+                            rollNo?: string;
+                            kind?: string;
+                            title?: string;
+                            description?: string;
+                            issuedOn?: string;
+                            period?: string | null;
+                            eventOrCourse?: string | null;
+                            marks?: {
+                                score: string;
+                                maxScore?: string | null;
+                                grade?: string | null;
+                                percentage?: number | null;
+                                subjects?: {
+                                    name: string;
+                                    score: string;
+                                    maxScore?: string | null;
+                                    grade?: string | null;
+                                }[];
+                            } | null;
+                            feedback?: string | null;
+                            internalNotes?: string | null;
+                            clientRef?: string;
+                        }[];
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                issuer: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    logo: {
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                        /** @description Narrower copies of the same photo, narrowest first, for grids and small screens. Empty for photos posted before they existed. */
+                                        smaller: {
+                                            url: string;
+                                            width: number;
+                                            height: number;
+                                        }[];
+                                    } | null;
+                                };
+                                summary: {
+                                    total: number;
+                                    ready: number;
+                                    duplicates: number;
+                                    unmatched: number;
+                                    ambiguous: number;
+                                    errors: number;
+                                };
+                                rows: {
+                                    rowIndex: number;
+                                    status: "ready" | "error" | "unmatched" | "ambiguous" | "duplicate";
+                                    student: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        username: string | null;
+                                        avatarUrl: string | null;
+                                    } | null;
+                                    rollNo: string | null;
+                                    title: string | null;
+                                    kind: ("certificate" | "marksheet" | "achievement" | "academic_review") | null;
+                                    errors: string[];
+                                    existingRecordId: string | null;
+                                }[];
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/social/institutions/{id}/certificates/bulk": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Issue up to 200 college records in bulk, skipping unmatched students and preventing duplicates on retry. Verified representatives only. */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** @description MongoDB ObjectId as hex */
+                        issuerId: string;
+                        rows: {
+                            userId?: string;
+                            rollNo?: string;
+                            kind?: string;
+                            title?: string;
+                            description?: string;
+                            issuedOn?: string;
+                            period?: string | null;
+                            eventOrCourse?: string | null;
+                            marks?: {
+                                score: string;
+                                maxScore?: string | null;
+                                grade?: string | null;
+                                percentage?: number | null;
+                                subjects?: {
+                                    name: string;
+                                    score: string;
+                                    maxScore?: string | null;
+                                    grade?: string | null;
+                                }[];
+                            } | null;
+                            feedback?: string | null;
+                            internalNotes?: string | null;
+                            clientRef?: string;
+                        }[];
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                summary: {
+                                    total: number;
+                                    issued: number;
+                                    duplicates: number;
+                                    unmatched: number;
+                                    ambiguous: number;
+                                    errors: number;
+                                };
+                                rows: {
+                                    rowIndex: number;
+                                    status: "issued" | "duplicate" | "unmatched" | "ambiguous" | "error";
+                                    recordId: string | null;
+                                    credentialId: string | null;
+                                    student: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        username: string | null;
+                                        avatarUrl: string | null;
+                                    } | null;
+                                    rollNo: string | null;
+                                    errors: string[];
+                                }[];
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/social/institutions/{id}/certificates": {
         parameters: {
             query?: never;
@@ -15009,7 +16944,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Certificates the institution issued, newest first, for one student or all. Verified representatives only. */
+        /** Records the institution issued, newest first, for one student or all. Verified representatives only. */
         get: {
             parameters: {
                 query?: {
@@ -15017,6 +16952,8 @@ export interface paths {
                     limit?: number;
                     /** @description MongoDB ObjectId as hex */
                     userId?: string;
+                    /** @description Type of institution-verified record */
+                    kind?: "certificate" | "marksheet" | "achievement" | "academic_review";
                     status?: "valid" | "revoked";
                 };
                 header?: never;
@@ -15040,6 +16977,8 @@ export interface paths {
                                 id: string;
                                 /** @description Its public credential ID, like RX-7K2M-9QHD-W4TP. Anyone can check it. */
                                 credentialId: string;
+                                /** @description Type of institution-verified record */
+                                kind: "certificate" | "marksheet" | "achievement" | "academic_review";
                                 title: string;
                                 description: string;
                                 /** @description YYYY-MM-DD */
@@ -15084,8 +17023,73 @@ export interface paths {
                                     username: string | null;
                                     avatarUrl: string | null;
                                 };
+                                period: string | null;
+                                eventOrCourse: string | null;
+                                marks: {
+                                    score: string;
+                                    maxScore: string | null;
+                                    grade: string | null;
+                                    percentage: number | null;
+                                    subjects: {
+                                        name: string;
+                                        score: string;
+                                        maxScore: string | null;
+                                        grade: string | null;
+                                    }[];
+                                } | null;
+                                feedback: string | null;
+                                /** @description Internal college notes; never visible to the student or publicly. */
+                                internalNotes: string | null;
+                                /** @description Private PDF metadata; read via GET /institutions/:id/certificates/:certificateId/file */
+                                pdf: {
+                                    name: string;
+                                    /** @enum {string} */
+                                    contentType: "application/pdf";
+                                    bytes: number;
+                                } | null;
                                 shown: boolean;
                                 status: "valid" | "revoked";
+                                version: number;
+                                versions: {
+                                    version: number;
+                                    action: "issued" | "corrected" | "revoked";
+                                    reason: string | null;
+                                    actor: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        username: string | null;
+                                        avatarUrl: string | null;
+                                    };
+                                    /** Format: date-time */
+                                    at: string;
+                                    snapshot: {
+                                        /** @description Type of institution-verified record */
+                                        kind: "certificate" | "marksheet" | "achievement" | "academic_review";
+                                        title: string;
+                                        description: string;
+                                        issuedOn: string;
+                                        period: string | null;
+                                        eventOrCourse: string | null;
+                                        marks: {
+                                            score: string;
+                                            maxScore: string | null;
+                                            grade: string | null;
+                                            percentage: number | null;
+                                            subjects: {
+                                                name: string;
+                                                score: string;
+                                                maxScore: string | null;
+                                                grade: string | null;
+                                            }[];
+                                        } | null;
+                                        feedback: string | null;
+                                        hasPhoto: boolean;
+                                        hasPdf: boolean;
+                                    };
+                                }[];
+                                /** @enum {string} */
+                                deliveryStatus: "delivered";
                                 revokedAt: string | null;
                                 revokeReason: string | null;
                                 /** Format: date-time */
@@ -15120,8 +17124,8 @@ export interface paths {
         };
         put?: never;
         /**
-         * Issue a certificate to a student who is or was linked to the institution. Verified representatives only.
-         * @description From one of its issuers. The file is a picture of the certificate uploaded with POST /social/media; PDFs aren't taken. It gets a public credential ID anyone can check, and the student is told. It stays off their public profile until they show it.
+         * Issue a verified record (certificate, marksheet, achievement or academic review) to a student. Verified representatives only.
+         * @description From one of its issuers. Supports an optional photo (`fileId` from POST /social/media) and/or a private PDF (`pdfFileId` from POST /institutions/:id/certificates/files). `feedback` is private to the student; `internalNotes` stays strictly with the issuing college. It gets a public credential ID anyone can check without exposing marks, feedback or notes.
          */
         post: {
             parameters: {
@@ -15140,12 +17144,34 @@ export interface paths {
                         issuerId: string;
                         /** @description MongoDB ObjectId as hex */
                         userId: string;
+                        /** @description Type of institution-verified record */
+                        kind?: "certificate" | "marksheet" | "achievement" | "academic_review";
                         title: string;
                         description?: string;
                         /** @description YYYY-MM-DD, not in the future */
                         issuedOn: string;
+                        period?: string | null;
+                        eventOrCourse?: string | null;
+                        marks?: {
+                            score: string;
+                            maxScore?: string | null;
+                            grade?: string | null;
+                            percentage?: number | null;
+                            subjects?: {
+                                name: string;
+                                score: string;
+                                maxScore?: string | null;
+                                grade?: string | null;
+                            }[];
+                        } | null;
+                        feedback?: string | null;
+                        internalNotes?: string | null;
                         /** @description MongoDB ObjectId as hex */
                         fileId?: string;
+                        /** @description Private PDF uploaded with POST /institutions/:id/certificates/files */
+                        pdfFileId?: string | null;
+                        /** @description Optional caller-chosen reference to prevent duplicates on retry */
+                        clientRef?: string;
                     };
                 };
             };
@@ -15162,6 +17188,8 @@ export interface paths {
                                 id: string;
                                 /** @description Its public credential ID, like RX-7K2M-9QHD-W4TP. Anyone can check it. */
                                 credentialId: string;
+                                /** @description Type of institution-verified record */
+                                kind: "certificate" | "marksheet" | "achievement" | "academic_review";
                                 title: string;
                                 description: string;
                                 /** @description YYYY-MM-DD */
@@ -15206,8 +17234,73 @@ export interface paths {
                                     username: string | null;
                                     avatarUrl: string | null;
                                 };
+                                period: string | null;
+                                eventOrCourse: string | null;
+                                marks: {
+                                    score: string;
+                                    maxScore: string | null;
+                                    grade: string | null;
+                                    percentage: number | null;
+                                    subjects: {
+                                        name: string;
+                                        score: string;
+                                        maxScore: string | null;
+                                        grade: string | null;
+                                    }[];
+                                } | null;
+                                feedback: string | null;
+                                /** @description Internal college notes; never visible to the student or publicly. */
+                                internalNotes: string | null;
+                                /** @description Private PDF metadata; read via GET /institutions/:id/certificates/:certificateId/file */
+                                pdf: {
+                                    name: string;
+                                    /** @enum {string} */
+                                    contentType: "application/pdf";
+                                    bytes: number;
+                                } | null;
                                 shown: boolean;
                                 status: "valid" | "revoked";
+                                version: number;
+                                versions: {
+                                    version: number;
+                                    action: "issued" | "corrected" | "revoked";
+                                    reason: string | null;
+                                    actor: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        username: string | null;
+                                        avatarUrl: string | null;
+                                    };
+                                    /** Format: date-time */
+                                    at: string;
+                                    snapshot: {
+                                        /** @description Type of institution-verified record */
+                                        kind: "certificate" | "marksheet" | "achievement" | "academic_review";
+                                        title: string;
+                                        description: string;
+                                        issuedOn: string;
+                                        period: string | null;
+                                        eventOrCourse: string | null;
+                                        marks: {
+                                            score: string;
+                                            maxScore: string | null;
+                                            grade: string | null;
+                                            percentage: number | null;
+                                            subjects: {
+                                                name: string;
+                                                score: string;
+                                                maxScore: string | null;
+                                                grade: string | null;
+                                            }[];
+                                        } | null;
+                                        feedback: string | null;
+                                        hasPhoto: boolean;
+                                        hasPdf: boolean;
+                                    };
+                                }[];
+                                /** @enum {string} */
+                                deliveryStatus: "delivered";
                                 revokedAt: string | null;
                                 revokeReason: string | null;
                                 /** Format: date-time */
@@ -15245,20 +17338,15 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/v1/social/institutions/{id}/certificates/{certificateId}/revoke": {
+    "/v1/social/institutions/{id}/certificates/{certificateId}": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get?: never;
-        put?: never;
-        /**
-         * Revoke a certificate. Verified representatives only.
-         * @description It leaves the student's profile and checks of its credential ID say it was revoked. It can't be undone; issue a new one instead.
-         */
-        post: {
+        /** Read one record issued by this institution, with full version history and internal notes. Issuing college representatives only. */
+        get: {
             parameters: {
                 query?: never;
                 header?: never;
@@ -15270,14 +17358,7 @@ export interface paths {
                 };
                 cookie?: never;
             };
-            requestBody: {
-                content: {
-                    "application/json": {
-                        /** @description Why, for the student and the college's records */
-                        reason: string;
-                    };
-                };
-            };
+            requestBody?: never;
             responses: {
                 /** @description Default Response */
                 200: {
@@ -15291,6 +17372,8 @@ export interface paths {
                                 id: string;
                                 /** @description Its public credential ID, like RX-7K2M-9QHD-W4TP. Anyone can check it. */
                                 credentialId: string;
+                                /** @description Type of institution-verified record */
+                                kind: "certificate" | "marksheet" | "achievement" | "academic_review";
                                 title: string;
                                 description: string;
                                 /** @description YYYY-MM-DD */
@@ -15335,8 +17418,527 @@ export interface paths {
                                     username: string | null;
                                     avatarUrl: string | null;
                                 };
+                                period: string | null;
+                                eventOrCourse: string | null;
+                                marks: {
+                                    score: string;
+                                    maxScore: string | null;
+                                    grade: string | null;
+                                    percentage: number | null;
+                                    subjects: {
+                                        name: string;
+                                        score: string;
+                                        maxScore: string | null;
+                                        grade: string | null;
+                                    }[];
+                                } | null;
+                                feedback: string | null;
+                                /** @description Internal college notes; never visible to the student or publicly. */
+                                internalNotes: string | null;
+                                /** @description Private PDF metadata; read via GET /institutions/:id/certificates/:certificateId/file */
+                                pdf: {
+                                    name: string;
+                                    /** @enum {string} */
+                                    contentType: "application/pdf";
+                                    bytes: number;
+                                } | null;
                                 shown: boolean;
                                 status: "valid" | "revoked";
+                                version: number;
+                                versions: {
+                                    version: number;
+                                    action: "issued" | "corrected" | "revoked";
+                                    reason: string | null;
+                                    actor: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        username: string | null;
+                                        avatarUrl: string | null;
+                                    };
+                                    /** Format: date-time */
+                                    at: string;
+                                    snapshot: {
+                                        /** @description Type of institution-verified record */
+                                        kind: "certificate" | "marksheet" | "achievement" | "academic_review";
+                                        title: string;
+                                        description: string;
+                                        issuedOn: string;
+                                        period: string | null;
+                                        eventOrCourse: string | null;
+                                        marks: {
+                                            score: string;
+                                            maxScore: string | null;
+                                            grade: string | null;
+                                            percentage: number | null;
+                                            subjects: {
+                                                name: string;
+                                                score: string;
+                                                maxScore: string | null;
+                                                grade: string | null;
+                                            }[];
+                                        } | null;
+                                        feedback: string | null;
+                                        hasPhoto: boolean;
+                                        hasPdf: boolean;
+                                    };
+                                }[];
+                                /** @enum {string} */
+                                deliveryStatus: "delivered";
+                                revokedAt: string | null;
+                                revokeReason: string | null;
+                                /** Format: date-time */
+                                createdAt: string;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Correct a record this institution issued, keeping full version history. Issuing college verified representatives only.
+         * @description Requires a reason. Revoked records cannot be corrected; issue a new record instead.
+         */
+        patch: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                    /** @description MongoDB ObjectId as hex */
+                    certificateId: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** @description Why this record is being corrected, audited in version history */
+                        reason: string;
+                        /** @description Type of institution-verified record */
+                        kind?: "certificate" | "marksheet" | "achievement" | "academic_review";
+                        title?: string;
+                        description?: string;
+                        /** @description YYYY-MM-DD, not in the future */
+                        issuedOn?: string;
+                        period?: string | null;
+                        eventOrCourse?: string | null;
+                        marks?: {
+                            score: string;
+                            maxScore?: string | null;
+                            grade?: string | null;
+                            percentage?: number | null;
+                            subjects?: {
+                                name: string;
+                                score: string;
+                                maxScore?: string | null;
+                                grade?: string | null;
+                            }[];
+                        } | null;
+                        feedback?: string | null;
+                        internalNotes?: string | null;
+                        fileId?: string | null;
+                        pdfFileId?: string | null;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                /** @description Its public credential ID, like RX-7K2M-9QHD-W4TP. Anyone can check it. */
+                                credentialId: string;
+                                /** @description Type of institution-verified record */
+                                kind: "certificate" | "marksheet" | "achievement" | "academic_review";
+                                title: string;
+                                description: string;
+                                /** @description YYYY-MM-DD */
+                                issuedOn: string;
+                                /** @description A picture of the certificate */
+                                file: {
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                    /** @description Narrower copies of the same photo, narrowest first, for grids and small screens. Empty for photos posted before they existed. */
+                                    smaller: {
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                    }[];
+                                } | null;
+                                issuer: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    logo: {
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                        /** @description Narrower copies of the same photo, narrowest first, for grids and small screens. Empty for photos posted before they existed. */
+                                        smaller: {
+                                            url: string;
+                                            width: number;
+                                            height: number;
+                                        }[];
+                                    } | null;
+                                };
+                                college: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                student: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    username: string | null;
+                                    avatarUrl: string | null;
+                                };
+                                period: string | null;
+                                eventOrCourse: string | null;
+                                marks: {
+                                    score: string;
+                                    maxScore: string | null;
+                                    grade: string | null;
+                                    percentage: number | null;
+                                    subjects: {
+                                        name: string;
+                                        score: string;
+                                        maxScore: string | null;
+                                        grade: string | null;
+                                    }[];
+                                } | null;
+                                feedback: string | null;
+                                /** @description Internal college notes; never visible to the student or publicly. */
+                                internalNotes: string | null;
+                                /** @description Private PDF metadata; read via GET /institutions/:id/certificates/:certificateId/file */
+                                pdf: {
+                                    name: string;
+                                    /** @enum {string} */
+                                    contentType: "application/pdf";
+                                    bytes: number;
+                                } | null;
+                                shown: boolean;
+                                status: "valid" | "revoked";
+                                version: number;
+                                versions: {
+                                    version: number;
+                                    action: "issued" | "corrected" | "revoked";
+                                    reason: string | null;
+                                    actor: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        username: string | null;
+                                        avatarUrl: string | null;
+                                    };
+                                    /** Format: date-time */
+                                    at: string;
+                                    snapshot: {
+                                        /** @description Type of institution-verified record */
+                                        kind: "certificate" | "marksheet" | "achievement" | "academic_review";
+                                        title: string;
+                                        description: string;
+                                        issuedOn: string;
+                                        period: string | null;
+                                        eventOrCourse: string | null;
+                                        marks: {
+                                            score: string;
+                                            maxScore: string | null;
+                                            grade: string | null;
+                                            percentage: number | null;
+                                            subjects: {
+                                                name: string;
+                                                score: string;
+                                                maxScore: string | null;
+                                                grade: string | null;
+                                            }[];
+                                        } | null;
+                                        feedback: string | null;
+                                        hasPhoto: boolean;
+                                        hasPdf: boolean;
+                                    };
+                                }[];
+                                /** @enum {string} */
+                                deliveryStatus: "delivered";
+                                revokedAt: string | null;
+                                revokeReason: string | null;
+                                /** Format: date-time */
+                                createdAt: string;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        trace?: never;
+    };
+    "/v1/social/institutions/{id}/certificates/{certificateId}/file": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read the private PDF attached to a record this institution issued. Issuing college representatives only. */
+        get: {
+            parameters: {
+                query?: {
+                    download?: "1";
+                };
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                    /** @description MongoDB ObjectId as hex */
+                    certificateId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/social/institutions/{id}/certificates/{certificateId}/revoke": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Revoke a record this institution issued. Issuing college verified representatives only.
+         * @description It leaves the student's public profile and checks of its credential ID say it was revoked. History is preserved; it can't be undone.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                    /** @description MongoDB ObjectId as hex */
+                    certificateId: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** @description Why, for the student and the college's records */
+                        reason: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                /** @description Its public credential ID, like RX-7K2M-9QHD-W4TP. Anyone can check it. */
+                                credentialId: string;
+                                /** @description Type of institution-verified record */
+                                kind: "certificate" | "marksheet" | "achievement" | "academic_review";
+                                title: string;
+                                description: string;
+                                /** @description YYYY-MM-DD */
+                                issuedOn: string;
+                                /** @description A picture of the certificate */
+                                file: {
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                    /** @description Narrower copies of the same photo, narrowest first, for grids and small screens. Empty for photos posted before they existed. */
+                                    smaller: {
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                    }[];
+                                } | null;
+                                issuer: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    logo: {
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                        /** @description Narrower copies of the same photo, narrowest first, for grids and small screens. Empty for photos posted before they existed. */
+                                        smaller: {
+                                            url: string;
+                                            width: number;
+                                            height: number;
+                                        }[];
+                                    } | null;
+                                };
+                                college: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                student: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    username: string | null;
+                                    avatarUrl: string | null;
+                                };
+                                period: string | null;
+                                eventOrCourse: string | null;
+                                marks: {
+                                    score: string;
+                                    maxScore: string | null;
+                                    grade: string | null;
+                                    percentage: number | null;
+                                    subjects: {
+                                        name: string;
+                                        score: string;
+                                        maxScore: string | null;
+                                        grade: string | null;
+                                    }[];
+                                } | null;
+                                feedback: string | null;
+                                /** @description Internal college notes; never visible to the student or publicly. */
+                                internalNotes: string | null;
+                                /** @description Private PDF metadata; read via GET /institutions/:id/certificates/:certificateId/file */
+                                pdf: {
+                                    name: string;
+                                    /** @enum {string} */
+                                    contentType: "application/pdf";
+                                    bytes: number;
+                                } | null;
+                                shown: boolean;
+                                status: "valid" | "revoked";
+                                version: number;
+                                versions: {
+                                    version: number;
+                                    action: "issued" | "corrected" | "revoked";
+                                    reason: string | null;
+                                    actor: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        username: string | null;
+                                        avatarUrl: string | null;
+                                    };
+                                    /** Format: date-time */
+                                    at: string;
+                                    snapshot: {
+                                        /** @description Type of institution-verified record */
+                                        kind: "certificate" | "marksheet" | "achievement" | "academic_review";
+                                        title: string;
+                                        description: string;
+                                        issuedOn: string;
+                                        period: string | null;
+                                        eventOrCourse: string | null;
+                                        marks: {
+                                            score: string;
+                                            maxScore: string | null;
+                                            grade: string | null;
+                                            percentage: number | null;
+                                            subjects: {
+                                                name: string;
+                                                score: string;
+                                                maxScore: string | null;
+                                                grade: string | null;
+                                            }[];
+                                        } | null;
+                                        feedback: string | null;
+                                        hasPhoto: boolean;
+                                        hasPdf: boolean;
+                                    };
+                                }[];
+                                /** @enum {string} */
+                                deliveryStatus: "delivered";
                                 revokedAt: string | null;
                                 revokeReason: string | null;
                                 /** Format: date-time */
@@ -15409,6 +18011,8 @@ export interface paths {
                                 id: string;
                                 /** @description Its public credential ID, like RX-7K2M-9QHD-W4TP. Anyone can check it. */
                                 credentialId: string;
+                                /** @description Type of institution-verified record */
+                                kind: "certificate" | "marksheet" | "achievement" | "academic_review";
                                 title: string;
                                 description: string;
                                 /** @description YYYY-MM-DD */
@@ -15528,6 +18132,8 @@ export interface paths {
                                 id: string;
                                 /** @description Its public credential ID, like RX-7K2M-9QHD-W4TP. Anyone can check it. */
                                 credentialId: string;
+                                /** @description Type of institution-verified record */
+                                kind: "certificate" | "marksheet" | "achievement" | "academic_review";
                                 title: string;
                                 description: string;
                                 /** @description YYYY-MM-DD */
@@ -15604,8 +18210,8 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Check a certificate by its credential ID
-         * @description No sign-in needed. Says who it was issued to, by whom and when, and whether the college revoked it.
+         * Check a college record by its credential ID
+         * @description No sign-in needed. Confirms issuer, recipient, date, version and live status without exposing marks, feedback, notes or private PDFs.
          */
         get: {
             parameters: {
@@ -15628,8 +18234,11 @@ export interface paths {
                             data: {
                                 /** @description Its public credential ID, like RX-7K2M-9QHD-W4TP. Anyone can check it. */
                                 credentialId: string;
+                                /** @description Type of institution-verified record */
+                                kind: "certificate" | "marksheet" | "achievement" | "academic_review";
                                 /** @description `revoked`: the college took it back */
                                 status: "valid" | "revoked";
+                                version: number;
                                 title: string;
                                 description: string;
                                 student: {
@@ -15908,6 +18517,8 @@ export interface paths {
                                     id: string;
                                     /** @description Its public credential ID, like RX-7K2M-9QHD-W4TP. Anyone can check it. */
                                     credentialId: string;
+                                    /** @description Type of institution-verified record */
+                                    kind: "certificate" | "marksheet" | "achievement" | "academic_review";
                                     title: string;
                                     description: string;
                                     /** @description YYYY-MM-DD */
@@ -15949,7 +18560,69 @@ export interface paths {
                                     verification: "institution_verified";
                                     /** @description Passport section: education, career, skills, achievements, projects or portfolio */
                                     section: "education" | "career" | "skills" | "achievements" | "projects" | "portfolio";
+                                    period: string | null;
+                                    eventOrCourse: string | null;
+                                    marks: {
+                                        score: string;
+                                        maxScore: string | null;
+                                        grade: string | null;
+                                        percentage: number | null;
+                                        subjects: {
+                                            name: string;
+                                            score: string;
+                                            maxScore: string | null;
+                                            grade: string | null;
+                                        }[];
+                                    } | null;
+                                    /** @description Feedback shared with the student by the issuing college */
+                                    feedback: string | null;
+                                    /** @description Private PDF metadata; read via GET /v1/social/me/passport/records/:id/file */
+                                    pdf: {
+                                        name: string;
+                                        /** @enum {string} */
+                                        contentType: "application/pdf";
+                                        bytes: number;
+                                    } | null;
                                     status: "valid" | "revoked";
+                                    version: number;
+                                    versions: {
+                                        version: number;
+                                        action: "issued" | "corrected" | "revoked";
+                                        reason: string | null;
+                                        actor: {
+                                            /** @description MongoDB ObjectId as hex */
+                                            id: string;
+                                            name: string;
+                                            username: string | null;
+                                            avatarUrl: string | null;
+                                        };
+                                        /** Format: date-time */
+                                        at: string;
+                                        snapshot: {
+                                            /** @description Type of institution-verified record */
+                                            kind: "certificate" | "marksheet" | "achievement" | "academic_review";
+                                            title: string;
+                                            description: string;
+                                            issuedOn: string;
+                                            period: string | null;
+                                            eventOrCourse: string | null;
+                                            marks: {
+                                                score: string;
+                                                maxScore: string | null;
+                                                grade: string | null;
+                                                percentage: number | null;
+                                                subjects: {
+                                                    name: string;
+                                                    score: string;
+                                                    maxScore: string | null;
+                                                    grade: string | null;
+                                                }[];
+                                            } | null;
+                                            feedback: string | null;
+                                            hasPhoto: boolean;
+                                            hasPdf: boolean;
+                                        };
+                                    }[];
                                     shown: boolean;
                                     revokedAt: string | null;
                                     revokeReason: string | null;
@@ -15964,6 +18637,7 @@ export interface paths {
                                     verification: "self_added" | "institution_verified";
                                     /** @description Passport section: education, career, skills, achievements, projects or portfolio */
                                     section: "education" | "career" | "skills" | "achievements" | "projects" | "portfolio";
+                                    recordKind: ("certificate" | "marksheet" | "achievement" | "academic_review") | null;
                                     title: string;
                                     organization: string | null;
                                     subtitle: string | null;
@@ -16053,6 +18727,7 @@ export interface paths {
                                 verification: "self_added" | "institution_verified";
                                 /** @description Passport section: education, career, skills, achievements, projects or portfolio */
                                 section: "education" | "career" | "skills" | "achievements" | "projects" | "portfolio";
+                                recordKind: ("certificate" | "marksheet" | "achievement" | "academic_review") | null;
                                 title: string;
                                 organization: string | null;
                                 subtitle: string | null;
@@ -16639,6 +19314,419 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/social/me/passport/records": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Your institution-verified records (valid and revoked), newest first
+         * @description Includes marks, shared feedback, private PDF metadata and version history. Never includes the college's internal notes.
+         */
+        get: {
+            parameters: {
+                query?: {
+                    cursor?: string;
+                    limit?: number;
+                    /** @description Type of institution-verified record */
+                    kind?: "certificate" | "marksheet" | "achievement" | "academic_review";
+                    status?: "valid" | "revoked";
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                /** @description Its public credential ID, like RX-7K2M-9QHD-W4TP. Anyone can check it. */
+                                credentialId: string;
+                                /** @description Type of institution-verified record */
+                                kind: "certificate" | "marksheet" | "achievement" | "academic_review";
+                                title: string;
+                                description: string;
+                                /** @description YYYY-MM-DD */
+                                issuedOn: string;
+                                /** @description A picture of the certificate */
+                                file: {
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                    /** @description Narrower copies of the same photo, narrowest first, for grids and small screens. Empty for photos posted before they existed. */
+                                    smaller: {
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                    }[];
+                                } | null;
+                                issuer: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    logo: {
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                        /** @description Narrower copies of the same photo, narrowest first, for grids and small screens. Empty for photos posted before they existed. */
+                                        smaller: {
+                                            url: string;
+                                            width: number;
+                                            height: number;
+                                        }[];
+                                    } | null;
+                                };
+                                college: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                /** @enum {string} */
+                                verification: "institution_verified";
+                                /** @description Passport section: education, career, skills, achievements, projects or portfolio */
+                                section: "education" | "career" | "skills" | "achievements" | "projects" | "portfolio";
+                                period: string | null;
+                                eventOrCourse: string | null;
+                                marks: {
+                                    score: string;
+                                    maxScore: string | null;
+                                    grade: string | null;
+                                    percentage: number | null;
+                                    subjects: {
+                                        name: string;
+                                        score: string;
+                                        maxScore: string | null;
+                                        grade: string | null;
+                                    }[];
+                                } | null;
+                                /** @description Feedback shared with the student by the issuing college */
+                                feedback: string | null;
+                                /** @description Private PDF metadata; read via GET /v1/social/me/passport/records/:id/file */
+                                pdf: {
+                                    name: string;
+                                    /** @enum {string} */
+                                    contentType: "application/pdf";
+                                    bytes: number;
+                                } | null;
+                                status: "valid" | "revoked";
+                                version: number;
+                                versions: {
+                                    version: number;
+                                    action: "issued" | "corrected" | "revoked";
+                                    reason: string | null;
+                                    actor: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        username: string | null;
+                                        avatarUrl: string | null;
+                                    };
+                                    /** Format: date-time */
+                                    at: string;
+                                    snapshot: {
+                                        /** @description Type of institution-verified record */
+                                        kind: "certificate" | "marksheet" | "achievement" | "academic_review";
+                                        title: string;
+                                        description: string;
+                                        issuedOn: string;
+                                        period: string | null;
+                                        eventOrCourse: string | null;
+                                        marks: {
+                                            score: string;
+                                            maxScore: string | null;
+                                            grade: string | null;
+                                            percentage: number | null;
+                                            subjects: {
+                                                name: string;
+                                                score: string;
+                                                maxScore: string | null;
+                                                grade: string | null;
+                                            }[];
+                                        } | null;
+                                        feedback: string | null;
+                                        hasPhoto: boolean;
+                                        hasPdf: boolean;
+                                    };
+                                }[];
+                                shown: boolean;
+                                revokedAt: string | null;
+                                revokeReason: string | null;
+                                /** Format: date-time */
+                                createdAt: string;
+                            }[];
+                            meta: {
+                                requestId: string;
+                                nextCursor: string | null;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/social/me/passport/records/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read one of your institution-verified Passport records */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                /** @description Its public credential ID, like RX-7K2M-9QHD-W4TP. Anyone can check it. */
+                                credentialId: string;
+                                /** @description Type of institution-verified record */
+                                kind: "certificate" | "marksheet" | "achievement" | "academic_review";
+                                title: string;
+                                description: string;
+                                /** @description YYYY-MM-DD */
+                                issuedOn: string;
+                                /** @description A picture of the certificate */
+                                file: {
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                    /** @description Narrower copies of the same photo, narrowest first, for grids and small screens. Empty for photos posted before they existed. */
+                                    smaller: {
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                    }[];
+                                } | null;
+                                issuer: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    logo: {
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                        /** @description Narrower copies of the same photo, narrowest first, for grids and small screens. Empty for photos posted before they existed. */
+                                        smaller: {
+                                            url: string;
+                                            width: number;
+                                            height: number;
+                                        }[];
+                                    } | null;
+                                };
+                                college: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                /** @enum {string} */
+                                verification: "institution_verified";
+                                /** @description Passport section: education, career, skills, achievements, projects or portfolio */
+                                section: "education" | "career" | "skills" | "achievements" | "projects" | "portfolio";
+                                period: string | null;
+                                eventOrCourse: string | null;
+                                marks: {
+                                    score: string;
+                                    maxScore: string | null;
+                                    grade: string | null;
+                                    percentage: number | null;
+                                    subjects: {
+                                        name: string;
+                                        score: string;
+                                        maxScore: string | null;
+                                        grade: string | null;
+                                    }[];
+                                } | null;
+                                /** @description Feedback shared with the student by the issuing college */
+                                feedback: string | null;
+                                /** @description Private PDF metadata; read via GET /v1/social/me/passport/records/:id/file */
+                                pdf: {
+                                    name: string;
+                                    /** @enum {string} */
+                                    contentType: "application/pdf";
+                                    bytes: number;
+                                } | null;
+                                status: "valid" | "revoked";
+                                version: number;
+                                versions: {
+                                    version: number;
+                                    action: "issued" | "corrected" | "revoked";
+                                    reason: string | null;
+                                    actor: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        username: string | null;
+                                        avatarUrl: string | null;
+                                    };
+                                    /** Format: date-time */
+                                    at: string;
+                                    snapshot: {
+                                        /** @description Type of institution-verified record */
+                                        kind: "certificate" | "marksheet" | "achievement" | "academic_review";
+                                        title: string;
+                                        description: string;
+                                        issuedOn: string;
+                                        period: string | null;
+                                        eventOrCourse: string | null;
+                                        marks: {
+                                            score: string;
+                                            maxScore: string | null;
+                                            grade: string | null;
+                                            percentage: number | null;
+                                            subjects: {
+                                                name: string;
+                                                score: string;
+                                                maxScore: string | null;
+                                                grade: string | null;
+                                            }[];
+                                        } | null;
+                                        feedback: string | null;
+                                        hasPhoto: boolean;
+                                        hasPdf: boolean;
+                                    };
+                                }[];
+                                shown: boolean;
+                                revokedAt: string | null;
+                                revokeReason: string | null;
+                                /** Format: date-time */
+                                createdAt: string;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/social/me/passport/records/{id}/file": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read the private PDF attached to one of your institution-verified Passport records */
+        get: {
+            parameters: {
+                query?: {
+                    download?: "1";
+                };
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/social/me/passport/privacy": {
         parameters: {
             query?: never;
@@ -16816,6 +19904,8 @@ export interface paths {
                                     id: string;
                                     /** @description Its public credential ID, like RX-7K2M-9QHD-W4TP. Anyone can check it. */
                                     credentialId: string;
+                                    /** @description Type of institution-verified record */
+                                    kind: "certificate" | "marksheet" | "achievement" | "academic_review";
                                     title: string;
                                     description: string;
                                     /** @description YYYY-MM-DD */
@@ -16878,6 +19968,808 @@ export interface paths {
                     content: {
                         "application/json": components["schemas"]["Error"];
                     };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/social/me/passport/shares": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List your temporary passport shares, newest first (never exposes raw tokens) */
+        get: {
+            parameters: {
+                query?: {
+                    cursor?: string;
+                    limit?: number;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                label: string | null;
+                                entryIds: string[];
+                                recordIds: string[];
+                                /** Format: date-time */
+                                startsAt: string;
+                                /** Format: date-time */
+                                endsAt: string;
+                                allowDownload: boolean;
+                                status: "scheduled" | "active" | "expired" | "revoked";
+                                revokedAt: string | null;
+                                revokeReason: string | null;
+                                viewCount: number;
+                                lastViewedAt: string | null;
+                                /** Format: date-time */
+                                createdAt: string;
+                            }[];
+                            meta: {
+                                requestId: string;
+                                nextCursor: string | null;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        /**
+         * Create a temporary QR & link share for selected Academic Passport entries and verified records
+         * @description Returns a one-time random token, `shareUrl`, and inline PNG `qrDataUrl` (never uploaded to public storage). Only the SHA-256 hash is stored. Defaults to view-only (`allowDownload: false`).
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** @description Optional label for this share, e.g. Placement Drive */
+                        label?: string;
+                        entryIds?: string[];
+                        recordIds?: string[];
+                        /** Format: date-time */
+                        startsAt?: string;
+                        /** Format: date-time */
+                        endsAt: string;
+                        /** @description Defaults to false (view-only). When false, file downloads are rejected and logged. */
+                        allowDownload?: boolean;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                share: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    label: string | null;
+                                    entryIds: string[];
+                                    recordIds: string[];
+                                    /** Format: date-time */
+                                    startsAt: string;
+                                    /** Format: date-time */
+                                    endsAt: string;
+                                    allowDownload: boolean;
+                                    status: "scheduled" | "active" | "expired" | "revoked";
+                                    revokedAt: string | null;
+                                    revokeReason: string | null;
+                                    viewCount: number;
+                                    lastViewedAt: string | null;
+                                    /** Format: date-time */
+                                    createdAt: string;
+                                };
+                                /** @description Returned once at creation; only its SHA-256 hash is stored on the server. */
+                                token: string;
+                                /** @description Full website share link encoded in the QR code. */
+                                shareUrl: string;
+                                /** @description Inline PNG data URL (`data:image/png;base64,...`) encoding `shareUrl`; never stored in public storage. */
+                                qrDataUrl: string;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/social/me/passport/shares/{shareId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Inspect one of your temporary passport shares */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    shareId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                label: string | null;
+                                entryIds: string[];
+                                recordIds: string[];
+                                /** Format: date-time */
+                                startsAt: string;
+                                /** Format: date-time */
+                                endsAt: string;
+                                allowDownload: boolean;
+                                status: "scheduled" | "active" | "expired" | "revoked";
+                                revokedAt: string | null;
+                                revokeReason: string | null;
+                                viewCount: number;
+                                lastViewedAt: string | null;
+                                /** Format: date-time */
+                                createdAt: string;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/social/me/passport/shares/{shareId}/revoke": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Immediately revoke one of your temporary passport shares and its QR code */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    shareId: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        reason?: string;
+                    } | null;
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                label: string | null;
+                                entryIds: string[];
+                                recordIds: string[];
+                                /** Format: date-time */
+                                startsAt: string;
+                                /** Format: date-time */
+                                endsAt: string;
+                                allowDownload: boolean;
+                                status: "scheduled" | "active" | "expired" | "revoked";
+                                revokedAt: string | null;
+                                revokeReason: string | null;
+                                viewCount: number;
+                                lastViewedAt: string | null;
+                                /** Format: date-time */
+                                createdAt: string;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/social/me/passport/shares/{shareId}/logs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Access logs for one of your temporary passport shares, newest first */
+        get: {
+            parameters: {
+                query?: {
+                    cursor?: string;
+                    limit?: number;
+                };
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    shareId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                /** @description MongoDB ObjectId as hex */
+                                shareId: string;
+                                action: "view" | "view_file" | "download_file" | "denied_download";
+                                itemType: "share" | "entry" | "record";
+                                itemId: string | null;
+                                viewerUserId: string | null;
+                                viewerName: string | null;
+                                ip: string | null;
+                                userAgent: string | null;
+                                /** Format: date-time */
+                                at: string;
+                            }[];
+                            meta: {
+                                requestId: string;
+                                nextCursor: string | null;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/social/me/passport/access-logs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Access logs across all of your temporary passport shares, newest first */
+        get: {
+            parameters: {
+                query?: {
+                    cursor?: string;
+                    limit?: number;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                /** @description MongoDB ObjectId as hex */
+                                shareId: string;
+                                action: "view" | "view_file" | "download_file" | "denied_download";
+                                itemType: "share" | "entry" | "record";
+                                itemId: string | null;
+                                viewerUserId: string | null;
+                                viewerName: string | null;
+                                ip: string | null;
+                                userAgent: string | null;
+                                /** Format: date-time */
+                                at: string;
+                            }[];
+                            meta: {
+                                requestId: string;
+                                nextCursor: string | null;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/social/passport/share/{token}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Open a student's temporary shared Academic Passport via token or QR link
+         * @description Enforces live revocation and [startsAt, endsAt) validity window, returns only selected entries and verified records (with live verification/revoked status and never internal college notes), includes watermark metadata, and logs every access.
+         */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    token: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                share: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    label: string | null;
+                                    /** Format: date-time */
+                                    startsAt: string;
+                                    /** Format: date-time */
+                                    endsAt: string;
+                                    allowDownload: boolean;
+                                };
+                                owner: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    username: string | null;
+                                    avatarUrl: string | null;
+                                };
+                                entries: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    /** @description Passport section: education, career, skills, achievements, projects or portfolio */
+                                    section: "education" | "career" | "skills" | "achievements" | "projects" | "portfolio";
+                                    title: string;
+                                    organization: string | null;
+                                    subtitle: string | null;
+                                    description: string;
+                                    startDate: string | null;
+                                    endDate: string | null;
+                                    ongoing: boolean;
+                                    url: string | null;
+                                    tags: string[];
+                                    /** @description Private attachment metadata; download via GET /v1/social/me/passport/entries/:id/file */
+                                    attachment: {
+                                        name: string;
+                                        contentType: "application/pdf" | "image/jpeg" | "image/png";
+                                        bytes: number;
+                                    } | null;
+                                    /** @enum {string} */
+                                    verification: "self_added";
+                                    shown: boolean;
+                                    /** Format: date-time */
+                                    createdAt: string;
+                                    /** Format: date-time */
+                                    updatedAt: string;
+                                }[];
+                                records: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    /** @description Its public credential ID, like RX-7K2M-9QHD-W4TP. Anyone can check it. */
+                                    credentialId: string;
+                                    /** @description Type of institution-verified record */
+                                    kind: "certificate" | "marksheet" | "achievement" | "academic_review";
+                                    title: string;
+                                    description: string;
+                                    /** @description YYYY-MM-DD */
+                                    issuedOn: string;
+                                    /** @description A picture of the certificate */
+                                    file: {
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                        /** @description Narrower copies of the same photo, narrowest first, for grids and small screens. Empty for photos posted before they existed. */
+                                        smaller: {
+                                            url: string;
+                                            width: number;
+                                            height: number;
+                                        }[];
+                                    } | null;
+                                    issuer: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        logo: {
+                                            url: string;
+                                            width: number;
+                                            height: number;
+                                            /** @description Narrower copies of the same photo, narrowest first, for grids and small screens. Empty for photos posted before they existed. */
+                                            smaller: {
+                                                url: string;
+                                                width: number;
+                                                height: number;
+                                            }[];
+                                        } | null;
+                                    };
+                                    college: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                    };
+                                    /** @enum {string} */
+                                    verification: "institution_verified";
+                                    /** @description Passport section: education, career, skills, achievements, projects or portfolio */
+                                    section: "education" | "career" | "skills" | "achievements" | "projects" | "portfolio";
+                                    period: string | null;
+                                    eventOrCourse: string | null;
+                                    marks: {
+                                        score: string;
+                                        maxScore: string | null;
+                                        grade: string | null;
+                                        percentage: number | null;
+                                        subjects: {
+                                            name: string;
+                                            score: string;
+                                            maxScore: string | null;
+                                            grade: string | null;
+                                        }[];
+                                    } | null;
+                                    /** @description Feedback shared with the student by the issuing college */
+                                    feedback: string | null;
+                                    /** @description Private PDF metadata; read via GET /v1/social/me/passport/records/:id/file */
+                                    pdf: {
+                                        name: string;
+                                        /** @enum {string} */
+                                        contentType: "application/pdf";
+                                        bytes: number;
+                                    } | null;
+                                    status: "valid" | "revoked";
+                                    version: number;
+                                    versions: {
+                                        version: number;
+                                        action: "issued" | "corrected" | "revoked";
+                                        reason: string | null;
+                                        actor: {
+                                            /** @description MongoDB ObjectId as hex */
+                                            id: string;
+                                            name: string;
+                                            username: string | null;
+                                            avatarUrl: string | null;
+                                        };
+                                        /** Format: date-time */
+                                        at: string;
+                                        snapshot: {
+                                            /** @description Type of institution-verified record */
+                                            kind: "certificate" | "marksheet" | "achievement" | "academic_review";
+                                            title: string;
+                                            description: string;
+                                            issuedOn: string;
+                                            period: string | null;
+                                            eventOrCourse: string | null;
+                                            marks: {
+                                                score: string;
+                                                maxScore: string | null;
+                                                grade: string | null;
+                                                percentage: number | null;
+                                                subjects: {
+                                                    name: string;
+                                                    score: string;
+                                                    maxScore: string | null;
+                                                    grade: string | null;
+                                                }[];
+                                            } | null;
+                                            feedback: string | null;
+                                            hasPhoto: boolean;
+                                            hasPdf: boolean;
+                                        };
+                                    }[];
+                                    shown: boolean;
+                                    revokedAt: string | null;
+                                    revokeReason: string | null;
+                                    /** Format: date-time */
+                                    createdAt: string;
+                                }[];
+                                watermark: {
+                                    text: string;
+                                    screenshotNotice: string;
+                                };
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/social/passport/share/{token}/entries/{id}/file": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** View or download (when permitted) the private file attached to a shared self-added passport entry */
+        get: {
+            parameters: {
+                query?: {
+                    download?: "1";
+                };
+                header?: never;
+                path: {
+                    token: string;
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/social/passport/share/{token}/records/{id}/file": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** View or download (when permitted) the private PDF attached to a shared institution-verified record */
+        get: {
+            parameters: {
+                query?: {
+                    download?: "1";
+                };
+                header?: never;
+                path: {
+                    token: string;
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
                 };
             };
         };
@@ -18806,7 +22698,7 @@ export interface paths {
                                 /** @description MongoDB ObjectId as hex */
                                 id: string;
                                 kind: "social" | "account";
-                                type: "post.like" | "post.comment" | "post.removed" | "post.mention" | "report.resolved" | "kyc.approved" | "kyc.rejected" | "business.suspended" | "business.restored" | "order.placed" | "order.updated" | "user.followed" | "payout.updated" | "team.invited" | "team.joined" | "team.ended" | "review.posted" | "review.replied" | "review.removed" | "delivery.offer" | "delivery.updated" | "support.replied" | "support.resolved" | "kyc.reopened" | "event.ticket" | "event.updated" | "coaching.enrolled" | "coaching.updated" | "turf.booked" | "turf.updated" | "stays.reserved" | "stays.updated" | "shop.ordered" | "shop.updated" | "gigs.ordered" | "gigs.updated" | "appointment.booked" | "appointment.updated" | "hall.booked" | "hall.updated" | "hall.visit" | "institution.verified" | "institution.rejected" | "institution.rep_verified" | "institution.rep_rejected" | "institution.student_request" | "institution.student_approved" | "institution.student_rejected" | "institution.suspended" | "institution.restored" | "institution.rep_revoked" | "institution.paid_out" | "institution.ambassador_applied" | "institution.ambassador_approved" | "institution.ambassador_rejected" | "institution.ambassador_removed" | "institution.welcome_kit_ready" | "institution.welcome_kit_changes" | "institution.certificate_issued" | "gym.joined" | "gym.reminder" | "gym.updated" | "grocery.ordered" | "grocery.updated" | "community.announcement" | "community.club_proposal" | "community.club_approved" | "community.club_rejected" | "community.club_head";
+                                type: "post.like" | "post.comment" | "post.removed" | "post.mention" | "report.resolved" | "kyc.approved" | "kyc.rejected" | "business.suspended" | "business.restored" | "order.placed" | "order.updated" | "user.followed" | "payout.updated" | "team.invited" | "team.joined" | "team.ended" | "review.posted" | "review.replied" | "review.removed" | "delivery.offer" | "delivery.updated" | "support.replied" | "support.resolved" | "kyc.reopened" | "event.ticket" | "event.updated" | "coaching.enrolled" | "coaching.updated" | "turf.booked" | "turf.updated" | "stays.reserved" | "stays.updated" | "shop.ordered" | "shop.updated" | "gigs.ordered" | "gigs.updated" | "appointment.booked" | "appointment.updated" | "hall.booked" | "hall.updated" | "hall.visit" | "institution.verified" | "institution.rejected" | "institution.rep_verified" | "institution.rep_rejected" | "institution.student_request" | "institution.student_approved" | "institution.student_rejected" | "institution.student_correction_requested" | "institution.student_graduated" | "institution.course_end_extended" | "institution.link_expired" | "institution.suspended" | "institution.restored" | "institution.rep_revoked" | "institution.paid_out" | "institution.ambassador_applied" | "institution.ambassador_approved" | "institution.ambassador_rejected" | "institution.ambassador_removed" | "institution.welcome_kit_ready" | "institution.welcome_kit_changes" | "institution.certificate_issued" | "institution.certificate_corrected" | "institution.certificate_revoked" | "gym.joined" | "gym.reminder" | "gym.updated" | "grocery.ordered" | "grocery.updated" | "community.announcement" | "community.club_proposal" | "community.club_approved" | "community.club_rejected" | "community.club_head";
                                 title: string;
                                 body: string;
                                 link: {

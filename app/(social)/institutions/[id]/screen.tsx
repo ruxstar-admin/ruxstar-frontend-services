@@ -8,81 +8,16 @@ import { InstitutionMark } from "@/components/institutions/InstitutionRow";
 import { Empty } from "@/components/social/PostList";
 import { useMe, useOnSignedOut, useSignInFirst } from "@/components/social/session";
 import { useNearEnd, usePages } from "@/components/social/use-pages";
-import { Button, ButtonLink, Icon, Input, Skeleton, Tag, useToast } from "@/components/ui";
+import { JoinForm, joinInput } from "@/components/institutions/JoinForm";
+import { Button, ButtonLink, Icon, Skeleton, Tag, useToast } from "@/components/ui";
 import { formError } from "@/lib/api/account";
 import { keepIdempotencyKey, newIdempotencyKey } from "@/lib/api/client";
 import { getInstitution, institutionClubs, joinInstitution, leaveInstitution, type Institution } from "@/lib/api/institutions";
-import { COURSE_MAX, manageHref, plural, REP_LABEL, ROLL_MAX, STATUS_LABEL, TYPE_LABEL } from "@/lib/institutions";
+import { manageHref, placeWord, plural, REP_LABEL, STATUS_LABEL, TYPE_LABEL } from "@/lib/institutions";
 import menu from "@/components/social/PostCard.module.css";
 import social from "@/components/social/social.module.css";
 import { ago, exact } from "@/lib/time";
 import styles from "@/components/institutions/institutions.module.css";
-
-/** Roll number, course and year: all optional, for its representatives to tell who is asking. */
-function JoinForm({ institution, onJoined, onCancel }: { institution: Institution; onJoined: () => void; onCancel: () => void }) {
-  const toast = useToast();
-  const onSignedOut = useOnSignedOut();
-  const [rollNo, setRollNo] = useState("");
-  const [course, setCourse] = useState("");
-  const [year, setYear] = useState("");
-  const [busy, setBusy] = useState(false);
-  const key = useRef(newIdempotencyKey());
-  const yearNumber = year ? Number(year) : undefined;
-  const yearBad = yearNumber !== undefined && !(Number.isInteger(yearNumber) && yearNumber >= 1 && yearNumber <= 10);
-
-  const send = async () => {
-    if (yearBad) return;
-    setBusy(true);
-    try {
-      await joinInstitution(
-        institution.id,
-        { ...(rollNo.trim() ? { rollNo: rollNo.trim() } : {}), ...(course.trim() ? { course: course.trim() } : {}), ...(yearNumber ? { year: yearNumber } : {}) },
-        key.current,
-      );
-      key.current = newIdempotencyKey();
-      toast(`Asked. ${institution.name}'s representatives will answer.`, "success");
-      onJoined();
-    } catch (err) {
-      if (!keepIdempotencyKey(err)) key.current = newIdempotencyKey();
-      if (!onSignedOut(err)) toast(formError(err).message, "danger");
-    } finally {
-      setBusy(false);
-    }
-  };
-
-  return (
-    <form
-      className={styles.panel}
-      onSubmit={(e) => {
-        e.preventDefault();
-        void send();
-      }}
-    >
-      <p>{`Ask ${institution.name} to link you as its student. These help its representatives know who you are.`}</p>
-      <div className={styles.split}>
-        <Input label="Roll number (optional)" value={rollNo} maxLength={ROLL_MAX} autoComplete="off" onChange={(e) => setRollNo(e.target.value)} />
-        <Input label="Course (optional)" value={course} maxLength={COURSE_MAX} placeholder="B.Tech CSE, Class 10" onChange={(e) => setCourse(e.target.value)} />
-        <Input
-          label="Year (optional)"
-          value={year}
-          inputMode="numeric"
-          maxLength={2}
-          error={yearBad ? "1 to 10." : undefined}
-          onChange={(e) => setYear(e.target.value.replace(/\D/g, ""))}
-        />
-      </div>
-      <p className={styles.line}>You can be linked to one institution at a time. Being approved here ends your link to any other.</p>
-      <div className={menu.confirmActions}>
-        <Button variant="ghost" onClick={onCancel} disabled={busy}>
-          Cancel
-        </Button>
-        <Button type="submit" loading={busy}>
-          Ask to join
-        </Button>
-      </div>
-    </form>
-  );
-}
 
 function Clubs({ institution }: { institution: Institution }) {
   const load = useCallback((cursor?: string) => institutionClubs(institution.id, cursor), [institution.id]);
@@ -285,7 +220,7 @@ export function InstitutionScreen({ id, initial }: { id: string; initial: Instit
               disabled={me === undefined}
               icon={<Icon name="plus" size={18} />}
             >
-              Ask to join
+              {`Set as current ${placeWord(i.type)}`}
             </Button>
           )}
           {student !== null && !leaving && (
@@ -307,8 +242,10 @@ export function InstitutionScreen({ id, initial }: { id: string; initial: Instit
         <JoinForm
           institution={i}
           onCancel={() => setJoining(false)}
-          onJoined={() => {
+          onSend={async (details) => {
+            await joinInstitution(i.id, joinInput(details), newIdempotencyKey());
             setJoining(false);
+            toast(`Asked. ${i.name}'s representatives will answer.`, "success");
             refresh();
           }}
         />

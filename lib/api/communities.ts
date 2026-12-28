@@ -22,12 +22,7 @@ export type ProposalStatus = ClubProposal["status"];
 export type Ambassador = Community["ambassadors"][number];
 export const CLUB_HEADS_MAX = 5;
 /** Only read for a college community. */
-export interface CollegeJoin {
-  rollNo?: string;
-  course?: string;
-  /** Year of study, 1 to 10. */
-  year?: number;
-}
+export type CollegeJoin = NonNullable<NonNullable<paths["/v1/social/communities/{id}/join"]["post"]["requestBody"]>["content"]["application/json"]>;
 
 export const COMMUNITY_NAME_MIN = 3;
 export const COMMUNITY_NAME_MAX = 60;

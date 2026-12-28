@@ -4,6 +4,7 @@ import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { Button, Icon, Segmented, Tag } from "@/components/ui";
 import type { PassportSection, PublicPassportEntry } from "@/lib/api/passport";
 import { byYear, dateText, rangeText, SECTION, SECTIONS, type PassportRow } from "@/lib/passport";
+import { kindLabel } from "@/lib/records";
 import styles from "./passport.module.css";
 
 /** Who stands behind it: the student alone, or the institution that issued it. */
@@ -34,6 +35,7 @@ function Row({ row, onOpen, inJourney }: { row: PassportRow; onOpen: (row: Passp
         {dates && <span className={styles.meta}>{dates}</span>}
         <span className={styles.marks}>
           <SourceTag verified={verified} />
+          {row.recordKind && <Tag>{kindLabel(row.recordKind)}</Tag>}
           {row.status === "revoked" && <Tag tone="danger">Revoked</Tag>}
           {row.hasAttachment && (
             <span className={styles.mark}>

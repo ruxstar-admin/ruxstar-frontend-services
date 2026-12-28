@@ -56,6 +56,11 @@ export function MyInstitutionsScreen() {
             ) : (
               <p className={social.subtitle}>You aren&apos;t linked to an institution. Find yours and ask to join.</p>
             )}
+            <div>
+              <ButtonLink href="/passport/institutions" variant="secondary">
+                Manage access and requests
+              </ButtonLink>
+            </div>
           </section>
 
           {data.requests.length > 0 && (

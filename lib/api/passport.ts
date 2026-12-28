@@ -1,5 +1,6 @@
 import { signedIn } from "./account";
-import { api, API_URL, ApiError, unwrap, withActionKey, type ApiErrorBody } from "./client";
+import { api, unwrap, withActionKey } from "./client";
+import { readPrivateFile, sendPrivateFile } from "./private-files";
 import type { paths } from "./schema";
 
 // Student Passport: your own entries and the certificates institutions issued you. Private until you share it.
@@ -42,51 +43,34 @@ export const deletePassportEntry = (id: string) => signedIn(() => unwrap(api.DEL
 export const setPassportPrivacy = async (visibility: PassportVisibility) =>
   (await signedIn(() => unwrap(api.PATCH("/v1/social/me/passport/privacy", { body: { visibility } })))).data;
 
-async function failure(response: Response): Promise<ApiError> {
-  const body = (await response.json().catch(() => null)) as { error?: ApiErrorBody } | null;
-  if (body?.error) return new ApiError(response.status, body.error.code, body.error.message, body.error.details);
-  return new ApiError(response.status, "INTERNAL", "Something went wrong on our side.");
-}
-
-/** The spec has no body for this route (it is the raw file), so it skips the typed client. */
-async function postFile(file: File, key: string): Promise<PassportFile> {
-  let response: Response;
-  try {
-    response = await fetch(`${API_URL}/v1/social/me/passport/files`, {
-      method: "POST",
-      credentials: "include",
-      headers: {
-        "X-Client": "web",
-        "Content-Type": file.type,
-        // The API keeps these characters as they are; headers can't carry others.
-        "X-File-Name": file.name.replace(/[^\w.\- ()]/g, "_"),
-        "Idempotency-Key": key,
-      },
-      body: file,
-    });
-  } catch {
-    throw new ApiError(0, "NETWORK", "The upload stopped. Check your connection and try again.");
-  }
-  if (!response.ok) throw await failure(response);
-  return ((await response.json()) as { data: PassportFile }).data;
-}
-
 /** Private: only you can open it. Attach it to an entry with its id. */
-export const uploadPassportFile = (file: File, key: string) => signedIn(() => postFile(file, key));
+export const uploadPassportFile = (file: File, key: string) => signedIn(() => sendPrivateFile<PassportFile>("/v1/social/me/passport/files", file, key));
 
 /** The answer is the file itself, served only to its owner. */
-async function readFile(entryId: string): Promise<Blob> {
-  try {
-    const response = await fetch(`${API_URL}/v1/social/me/passport/entries/${encodeURIComponent(entryId)}/file?download=1`, {
-      credentials: "include",
-      headers: { "X-Client": "web" },
-    });
-    if (!response.ok) throw await failure(response);
-    return await response.blob();
-  } catch (err) {
-    if (err instanceof ApiError) throw err;
-    throw new ApiError(0, "NETWORK", "The download stopped. Check your connection and try again.");
-  }
-}
+export const passportEntryFile = (entryId: string) =>
+  signedIn(() => readPrivateFile(`/v1/social/me/passport/entries/${encodeURIComponent(entryId)}/file`, { download: true }));
 
-export const passportEntryFile = (entryId: string) => signedIn(() => readFile(entryId));
+/** One record an institution issued you, revoked ones too. */
+export const passportRecord = async (id: string) => (await signedIn(() => unwrap(api.GET("/v1/social/me/passport/records/{id}", byId(id))))).data;
+
+/** The record's private PDF. */
+export const passportRecordFile = (id: string) => signedIn(() => readPrivateFile(`/v1/social/me/passport/records/${encodeURIComponent(id)}/file`));
+
+// Manage Institution Access: your college, what it may see, and leaving it.
+
+export type MyColleges = paths["/v1/social/me/passport/institutions"]["get"]["responses"][200]["content"]["application/json"]["data"];
+export type CollegeLink = NonNullable<MyColleges["current"]>;
+
+export const myColleges = async () => (await signedIn(() => unwrap(api.GET("/v1/social/me/passport/institutions")))).data;
+
+/** The college stops seeing what you agreed to. You stay its student. */
+export const withdrawCollegeAccess = (id: string) =>
+  withActionKey("college-withdraw", id, async (key) =>
+    (await signedIn(() => unwrap(api.POST("/v1/social/me/passport/institutions/{id}/withdraw-consent", { ...byId(id), body: {}, ...keyed(key) })))).data,
+  );
+
+/** Ends the link now, without asking the college. Doing it again changes nothing. */
+export const exitCollege = (id: string, graduated: boolean) =>
+  withActionKey("college-exit", { id, graduated }, async (key) =>
+    (await signedIn(() => unwrap(api.POST("/v1/social/me/passport/institutions/{id}/exit", { ...byId(id), body: { graduated }, ...keyed(key) })))).data,
+  );

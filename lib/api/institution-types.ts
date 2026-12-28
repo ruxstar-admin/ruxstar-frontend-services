@@ -137,27 +137,20 @@ export interface MyRep extends Rep {
   proofPhotos: InstitutionPhoto[];
 }
 
-export interface JoinInput {
-  rollNo?: string;
-  course?: string;
-  /** Year of study, 1 to 10. */
-  year?: number;
-}
-
-export interface StudentLink {
-  id: string;
-  user: Person;
-  rollNo: string | null;
-  course: string | null;
-  year: number | null;
-  status: StudentStatus;
-  requestedAt: string;
-  startAt: string | null;
-  endAt: string | null;
-  endReason: "left" | "removed" | "switched" | null;
-  reason: string | null;
-}
-
+export type JoinInput = Body<P["/v1/social/institutions/{id}/join"]["post"]>;
+/** What a student lets the college see while linked. */
+export type ConsentScope = NonNullable<JoinInput["consentScope"]>[number];
+export type RequestPatch = Body<P["/v1/social/institutions/{id}/requests/{requestId}"]["patch"]>;
+export type CorrectionInput = Body<P["/v1/social/institutions/{id}/requests/{requestId}/request-correction"]["post"]>;
+export type CorrectionField = NonNullable<CorrectionInput["fields"]>[number];
+export type StudentLink = Data<P["/v1/social/institutions/{id}/join"]["post"]>;
+export type RosterMatch = NonNullable<StudentLink["rosterMatch"]>;
+export type StudentAccess = Data<P["/v1/social/institutions/{id}/students/{userId}"]["get"]>;
+export type RosterEntry = Item<Data<P["/v1/social/institutions/{id}/roster"]["get"]>>;
+export type RosterStatus = RosterEntry["status"];
+export type RosterRow = Body<P["/v1/social/institutions/{id}/roster"]["post"]>["rows"][number];
+export type RosterUpload = Data<P["/v1/social/institutions/{id}/roster"]["post"]>;
+export type RosterPatch = Body<P["/v1/social/institutions/{id}/roster/{entryId}"]["patch"]>;
 export interface BankInput {
   holderName: string;
   accountNumber: string;
@@ -308,7 +301,6 @@ export type ContractChecks = [
   Assert<Same<RepPayout, Item<Data<P["/v1/social/institutions/{id}/payouts"]["get"]>>>>,
   Assert<Same<RepProofInput, Body<P["/v1/social/institutions/{id}/representatives/me"]["put"]>>>,
   Assert<Same<StudentLink, Data<P["/v1/social/institutions/{id}/join"]["post"]>>>,
-  Assert<Same<JoinInput, Body<P["/v1/social/institutions/{id}/join"]["post"]>>>,
   Assert<Same<{ done: true }, Data<P["/v1/social/institutions/{id}/leave"]["post"]>>>,
   Assert<Same<StudentLink, Item<Data<P["/v1/social/institutions/{id}/requests"]["get"]>>>>,
   Assert<Same<StudentLink, Item<Data<P["/v1/social/institutions/{id}/students"]["get"]>>>>,

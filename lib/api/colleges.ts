@@ -1,6 +1,7 @@
 import type { TagTone } from "@/components/ui";
 import { signedIn } from "./account";
 import { api, unwrap, withActionKey } from "./client";
+import { readPrivateFile, sendPrivateFile } from "./private-files";
 import type { paths } from "./schema";
 import type { Page } from "./social";
 
@@ -221,7 +222,7 @@ export const editIssuer = (institutionId: string, issuerId: string, body: { name
     ).data,
   );
 
-export const issuedCertificates = async (institutionId: string, filters: { userId?: string; status?: CertificateStatus }, cursor?: string) =>
+export const issuedCertificates = async (institutionId: string, filters: { userId?: string; kind?: RecordKind; status?: CertificateStatus }, cursor?: string) =>
   toPage(
     await signedIn(() =>
       unwrap(api.GET("/v1/social/institutions/{id}/certificates", { params: { path: { id: institutionId }, query: { ...filters, cursor } } })),
@@ -232,6 +233,66 @@ export const issuedCertificates = async (institutionId: string, filters: { userI
 export const issueCertificate = (institutionId: string, body: IssueInput) =>
   withActionKey("certificate-issue", { institutionId, ...body }, async (key) =>
     (await signedIn(() => unwrap(api.POST("/v1/social/institutions/{id}/certificates", { ...inst(institutionId), body, ...keyed(key) })))).data,
+  );
+
+// The records beyond a plain certificate: marksheets, achievements and academic reviews, with private PDFs.
+
+export type RecordKind = RepCertificate["kind"];
+export type RecordMarks = NonNullable<RepCertificate["marks"]>;
+export type RecordVersion = RepCertificate["versions"][number];
+export type RecordPdf = NonNullable<RepCertificate["pdf"]>;
+export type CorrectInput = NonNullable<
+  paths["/v1/social/institutions/{id}/certificates/{certificateId}"]["patch"]["requestBody"]
+>["content"]["application/json"];
+export type RecordPreview = Ok<"/v1/social/institutions/{id}/certificates/preview", "post">["data"];
+export type BulkInput = NonNullable<paths["/v1/social/institutions/{id}/certificates/bulk"]["post"]["requestBody"]>["content"]["application/json"];
+export type BulkRow = BulkInput["rows"][number];
+export type BulkPreview = Ok<"/v1/social/institutions/{id}/certificates/bulk-preview", "post">["data"];
+export type BulkResult = Ok<"/v1/social/institutions/{id}/certificates/bulk", "post">["data"];
+
+export const RECORD_PERIOD_MAX = 80;
+export const RECORD_COURSE_MAX = 120;
+export const RECORD_NOTE_MAX = 2000;
+export const RECORD_SUBJECTS_MAX = 30;
+export const BULK_ROWS_MAX = 200;
+export const RECORD_PDF_MAX_BYTES = 15 * 1024 * 1024;
+
+/** Private: only the student and the college's representatives can open it. */
+export const uploadRecordPdf = (institutionId: string, file: File, key: string) =>
+  signedIn(() =>
+    sendPrivateFile<RecordPdf & { id: string }>(`/v1/social/institutions/${encodeURIComponent(institutionId)}/certificates/files`, file, key),
+  );
+
+export const recordPdf = (institutionId: string, certificateId: string) =>
+  signedIn(() => readPrivateFile(`/v1/social/institutions/${encodeURIComponent(institutionId)}/certificates/${encodeURIComponent(certificateId)}/file`));
+
+/** What the student will get, checked but not issued. */
+export const previewRecord = async (institutionId: string, body: IssueInput) =>
+  (await signedIn(() => unwrap(api.POST("/v1/social/institutions/{id}/certificates/preview", { ...inst(institutionId), body })))).data;
+
+export const previewBulk = async (institutionId: string, body: BulkInput) =>
+  (await signedIn(() => unwrap(api.POST("/v1/social/institutions/{id}/certificates/bulk-preview", { ...inst(institutionId), body })))).data;
+
+/** Skips rows with problems and records already issued, so sending the same list again adds nothing. */
+export const issueBulk = (institutionId: string, body: BulkInput) =>
+  withActionKey("records-bulk", { institutionId, ...body }, async (key) =>
+    (await signedIn(() => unwrap(api.POST("/v1/social/institutions/{id}/certificates/bulk", { ...inst(institutionId), body, ...keyed(key) })))).data,
+  );
+
+/** Kept as a new version with its reason; the student is told. */
+export const correctRecord = (institutionId: string, certificateId: string, body: CorrectInput) =>
+  withActionKey("record-correct", { institutionId, certificateId, ...body }, async (key) =>
+    (
+      await signedIn(() =>
+        unwrap(
+          api.PATCH("/v1/social/institutions/{id}/certificates/{certificateId}", {
+            params: { path: { id: institutionId, certificateId } },
+            body,
+            ...keyed(key),
+          }),
+        ),
+      )
+    ).data,
   );
 
 /** Can't be undone. */

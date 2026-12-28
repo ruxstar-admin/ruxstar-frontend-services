@@ -7,6 +7,7 @@ import vendor from "@/components/vendor/vendor.module.css";
 import { Icon } from "@/components/ui";
 import { API_URL } from "@/lib/api/client";
 import { CREDENTIAL_ID, type CertificateCheck } from "@/lib/api/colleges";
+import { kindLabel } from "@/lib/records";
 import { exact } from "@/lib/time";
 import { VerifyForm } from "../form";
 
@@ -16,7 +17,8 @@ const loadCheck = cache(async (credentialId: string): Promise<CertificateCheck |
   if (!CREDENTIAL_ID.test(credentialId)) return null;
   const res = await fetch(`${API_URL}/v1/social/certificates/verify/${encodeURIComponent(credentialId)}`, {
     headers: { "X-Client": "web" },
-    next: { revalidate: 60 },
+    // A revoked record must never read as valid, so every check asks the API.
+    cache: "no-store",
   });
   if (res.status === 404 || res.status === 400) return null;
   if (!res.ok) throw new Error(`Certificate check failed with ${res.status}`);
@@ -56,7 +58,7 @@ export default async function CertificateCheckPage({ params }: Props) {
     <div className={styles.check}>
       <p className={styles.verdict} data-tone={valid ? "success" : "danger"}>
         <Icon name={valid ? "verified" : "alert"} size={24} />
-        {valid ? "This certificate is real" : "This certificate was revoked"}
+        {`This ${kindLabel(check.kind).toLowerCase()} ${valid ? "is real" : "was revoked"}`}
       </p>
       <p className={vendor.muted}>
         {valid
@@ -69,7 +71,7 @@ export default async function CertificateCheckPage({ params }: Props) {
           <dd>{check.student.username ? <Link href={`/u/${check.student.username}`}>{check.student.name}</Link> : check.student.name}</dd>
         </div>
         <div>
-          <dt>For</dt>
+          <dt>{kindLabel(check.kind)}</dt>
           <dd>{check.title}</dd>
         </div>
         {check.description && (
@@ -86,6 +88,12 @@ export default async function CertificateCheckPage({ params }: Props) {
           <dt>Issued on</dt>
           <dd>{issuedDate(check.issuedOn)}</dd>
         </div>
+        {check.version > 1 && (
+          <div>
+            <dt>Version</dt>
+            <dd>{`${check.version}, the latest`}</dd>
+          </div>
+        )}
         <div>
           <dt>Credential ID</dt>
           <dd>

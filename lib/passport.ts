@@ -1,4 +1,5 @@
 import type { IconName } from "@/components/ui";
+import type { RecordKind } from "./api/colleges";
 import type { Passport, PassportEntry, PassportSection, PassportTimelineItem, PublicPassport } from "./api/passport";
 
 export const TITLE_MIN = 2;
@@ -52,6 +53,8 @@ export type PassportRow = Pick<
 > & {
   /** Where it sits in My Journey. Null for a shared entry without dates. */
   date: string | null;
+  /** What an institution issued; null for your own entries. */
+  recordKind: RecordKind | null;
   /** On your profile now; null on someone else's Passport, where everything is. */
   onProfile: boolean | null;
 };
@@ -65,14 +68,15 @@ export const ownRows = (passport: Passport): PassportRow[] =>
 
 export function publicRows(passport: PublicPassport): PassportRow[] {
   const entries = passport.entries.map(
-    (e): PassportRow => ({ ...e, itemType: "entry", status: "active", hasAttachment: false, date: e.endDate ?? e.startDate, onProfile: null }),
+    (e): PassportRow => ({ ...e, itemType: "entry", recordKind: null, status: "active", hasAttachment: false, date: e.endDate ?? e.startDate, onProfile: null }),
   );
   const records = passport.certificates.map(
     (c): PassportRow => ({
       id: c.id,
       itemType: "record",
-      // The API files every certificate under education.
-      section: "education",
+      recordKind: c.kind,
+      // As the API files them in your own Passport.
+      section: c.kind === "achievement" ? "achievements" : "education",
       title: c.title,
       organization: c.college.name,
       subtitle: c.issuer.name,

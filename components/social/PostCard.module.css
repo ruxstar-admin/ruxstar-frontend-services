@@ -220,6 +220,7 @@ a.businessName:hover span {
   padding: 0 var(--space-3);
   font: 500 15px/20px var(--font);
   text-align: left;
+  text-decoration: none;
   color: var(--ink);
   background: none;
   border: 0;

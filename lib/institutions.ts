@@ -1,5 +1,5 @@
 import type { TagTone } from "@/components/ui";
-import type { InstitutionStatus, InstitutionType, RepStatus, StudentLink } from "@/lib/api/institutions";
+import type { ConsentScope, InstitutionStatus, InstitutionType, RepStatus, StudentLink } from "@/lib/api/institutions";
 import { money } from "@/lib/api/shops";
 
 export const NAME_MIN = 3;
@@ -74,6 +74,7 @@ export type ManagePage =
   | "representatives"
   | "requests"
   | "students"
+  | "roster"
   | "clubs"
   | "club-proposals"
   | "ambassadors"
@@ -105,11 +106,38 @@ export function windowText(days: number): string {
   return plural(days, "day");
 }
 
-/** "Roll 21CS104 · B.Tech CSE · Year 2", or null when they gave none. */
-export function studentDetails(s: Pick<StudentLink, "rollNo" | "course" | "year">): string | null {
-  const parts = [s.rollNo ? `Roll ${s.rollNo}` : null, s.course, s.year ? `Year ${s.year}` : null].filter(Boolean);
+/** "Roll 21CS104 · B.Tech CSE · 2023-27 · Year 2", or null when they gave none. */
+export function studentDetails(s: Pick<StudentLink, "rollNo" | "course" | "year"> & { batch?: string | null }): string | null {
+  const parts = [s.rollNo ? `Roll ${s.rollNo}` : null, s.course, s.batch, s.year ? `Year ${s.year}` : null].filter(Boolean);
   return parts.length ? parts.join(" · ") : null;
 }
+
+export const BATCH_MAX = 40;
+
+/** What a student can let their college see. The college sees who they are and how many records it issued, never the rest of their Passport. */
+export const SCOPES: { value: ConsentScope; label: string; line: string }[] = [
+  { value: "profile", label: "Student profile", line: "Name, username, photo, roll number, course, batch, year and dates." },
+  { value: "academic_records", label: "Academic records", line: "How many certificates and marksheets this college issued you." },
+  { value: "achievements", label: "Achievements", line: "How many achievements this college issued you." },
+  { value: "reviews", label: "Academic reviews", line: "How many reviews this college wrote for you." },
+];
+export const scopeText = (scope: readonly ConsentScope[]) => SCOPES.filter((s) => scope.includes(s.value)).map((s) => s.label).join(", ");
+
+const FIELDS: Record<string, string> = {
+  rollNo: "Roll number",
+  course: "Course",
+  batch: "Batch",
+  year: "Year",
+  enrollmentStart: "Start date",
+  enrollmentEnd: "End date",
+  consentScope: "What is shared",
+  studentName: "Name",
+};
+/** The API's field names, as the forms call them. */
+export const fieldNames = (fields: readonly string[]) => fields.map((f) => FIELDS[f] ?? f).join(", ");
+
+/** "current college", or "current institution" for a school or coaching institute. */
+export const placeWord = (type: InstitutionType) => (type === "college" || type === "university" ? "college" : "institution");
 
 /** An address on the web, or null when it doesn't look like one. Adds https:// when it was left out. */
 export function websiteOf(text: string): string | null {

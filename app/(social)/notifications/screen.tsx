@@ -71,6 +71,12 @@ const ICONS: Record<Notification["type"], IconName> = {
   "institution.welcome_kit_ready": "school",
   "institution.welcome_kit_changes": "edit",
   "institution.certificate_issued": "verified",
+  "institution.certificate_corrected": "edit",
+  "institution.certificate_revoked": "alert",
+  "institution.student_correction_requested": "edit",
+  "institution.student_graduated": "school",
+  "institution.course_end_extended": "calendar",
+  "institution.link_expired": "clock",
   "community.announcement": "bell",
   "community.club_proposal": "users",
   "community.club_approved": "verified",
@@ -83,8 +89,17 @@ const ICONS: Record<Notification["type"], IconName> = {
   "grocery.updated": "bag",
 };
 
+/** About your own place in a college, which you manage in your Passport. */
+const YOUR_COLLEGE: Notification["type"][] = [
+  "institution.student_correction_requested",
+  "institution.student_graduated",
+  "institution.course_end_extended",
+  "institution.link_expired",
+];
+
 /** Where a notification opens on the website, or null for screens that only exist in the app. */
 function hrefOf({ type, link }: Pick<Notification, "type" | "link">): string | null {
+  if (YOUR_COLLEGE.includes(type)) return "/passport/institutions";
   switch (link.screen as string) {
     case "post":
       return `/p/${link.id}`;
@@ -200,7 +215,7 @@ function hrefOf({ type, link }: Pick<Notification, "type" | "link">): string | n
     case "console_institution":
       return `/admin/institutions/${link.id}`;
     case "certificates":
-      return "/account#certificates";
+      return link.id ? `/passport/records/${link.id}` : "/account#certificates";
     case "community":
       return `/communities/${link.id}`;
     case "club_proposals":

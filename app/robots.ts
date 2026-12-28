@@ -19,6 +19,7 @@ const PRIVATE = [
   "/invoices",
   "/payments",
   "/messages",
+  "/passport",
   "/notifications",
   "/saved",
   "/blocked",

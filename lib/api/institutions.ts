@@ -4,6 +4,7 @@ import type { Community } from "./communities";
 import type {
   BankFull,
   BankInput,
+  CorrectionInput,
   ConsoleInstitution,
   ConsoleInstitutionFilters,
   ConsoleInstitutionRow,
@@ -23,6 +24,13 @@ import type {
   RepInput,
   RepPayout,
   RepProofInput,
+  RequestPatch,
+  RosterEntry,
+  RosterPatch,
+  RosterRow,
+  RosterStatus,
+  RosterUpload,
+  StudentAccess,
   RepStatus,
   SharePatch,
   SharesRun,
@@ -118,6 +126,10 @@ export const joinInstitution = (id: string, body: JoinInput, key: string) => one
 /** Ends your link, or takes back your request. */
 export const leaveInstitution = (id: string, key: string) => one<{ done: true }>("POST", `${at(id)}/leave`, { key });
 
+/** Your own request, waiting or sent back for a correction; it goes to the representatives again. */
+export const resendRequest = (id: string, requestId: string, body: RequestPatch, key: string) =>
+  one<StudentLink>("PATCH", `${at(id)}/requests/${enc(requestId)}`, { body, key });
+
 // Its verified representatives.
 
 export const startClub = (id: string, body: { name: string; about?: string }, key: string) => one<Community>("POST", `${at(id)}/clubs`, { body, key });
@@ -133,20 +145,48 @@ export const myRep = (id: string) => one<MyRep>("GET", `${at(id)}/representative
 /** Your own proof while Ruxstar hasn't verified you; after a rejection it asks Ruxstar again. */
 export const sendMyProof = (id: string, body: RepProofInput, key: string) => one<Rep>("PUT", `${at(id)}/representatives/me`, { body, key });
 
-/** `q` finds them by part of their name, username or roll number. */
-export const joinRequests = (id: string, cursor?: string, q?: string) => list<StudentLink>(`${at(id)}/requests`, { cursor, q });
+/** Waiting ones and those sent back for a correction. `q` finds them by part of their name, username or roll number. */
+export const joinRequests = (id: string, cursor?: string, q?: string) => list<StudentLink>(`${at(id)}/requests`, { cursor, q, status: "all" });
 
 /** Linked students by default; `ended` former ones, `all` both. `q` finds them by part of their name, username or roll number. */
 export const institutionStudents = (id: string, cursor?: string, filters: { q?: string; status?: StudentStatusFilter } = {}) =>
   list<StudentLink>(`${at(id)}/students`, { cursor, ...filters });
 
-export const approveRequest = (id: string, requestId: string, key: string) => one<StudentLink>("POST", `${at(id)}/requests/${enc(requestId)}/approve`, { key });
+/** Ends their link anywhere else in the same step. Without a date, a matching roster row's course end is used. */
+export const approveRequest = (id: string, requestId: string, courseEndDate: string | undefined, key: string) =>
+  one<StudentLink>("POST", `${at(id)}/requests/${enc(requestId)}/approve`, { body: courseEndDate ? { courseEndDate } : {}, key });
+
+export const askCorrection = (id: string, requestId: string, body: CorrectionInput, key: string) =>
+  one<StudentLink>("POST", `${at(id)}/requests/${enc(requestId)}/request-correction`, { body, key });
 
 export const rejectRequest = (id: string, requestId: string, reason: string | undefined, key: string) =>
   one<StudentLink>("POST", `${at(id)}/requests/${enc(requestId)}/reject`, { body: reason ? { reason } : {}, key });
 
 /** They leave its clubs too. */
 export const removeStudent = (id: string, userId: string, key: string) => one<{ done: true }>("DELETE", `${at(id)}/students/${enc(userId)}`, { key });
+
+/** Only what they agreed to share, checked on every read. Refused once their access ended. */
+export const studentAccess = (id: string, userId: string) => one<StudentAccess>("GET", `${at(id)}/students/${enc(userId)}`);
+
+/** Only later than the date it has. */
+export const setCourseEnd = (id: string, userId: string, body: { courseEndDate: string; reason: string }, key: string) =>
+  one<StudentLink>("PATCH", `${at(id)}/students/${enc(userId)}/course-end`, { body, key });
+
+/** Ends their link now, as alumni. */
+export const markGraduated = (id: string, userId: string, key: string) => one<StudentLink>("POST", `${at(id)}/students/${enc(userId)}/graduate`, { key });
+
+// The private roster requests are checked against. Only its verified representatives see it.
+
+export const ROSTER_ROWS_MAX = 500;
+export const roster = (id: string, filters: { q?: string; status?: RosterStatus }, cursor?: string) => list<RosterEntry>(`${at(id)}/roster`, { ...filters, cursor });
+
+/** A row with the same roll number, course and batch is updated rather than added again. */
+export const uploadRoster = (id: string, rows: RosterRow[], key: string) => one<RosterUpload>("POST", `${at(id)}/roster`, { body: { rows }, key });
+
+export const editRosterEntry = (id: string, entryId: string, body: RosterPatch, key: string) =>
+  one<RosterEntry>("PATCH", `${at(id)}/roster/${enc(entryId)}`, { body, key });
+
+export const deleteRosterEntry = (id: string, entryId: string, key: string) => one<{ done: true }>("DELETE", `${at(id)}/roster/${enc(entryId)}`, { key });
 
 export const institutionEarnings = (id: string) => one<Earnings>("GET", `${at(id)}/earnings`);
 
