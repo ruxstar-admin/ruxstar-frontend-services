@@ -25,6 +25,72 @@
   align-self: start;
 }
 
+/* The photo turns over to a QR code: the photo is round, the code square so its corners stay readable. */
+.photoStage {
+  position: relative;
+  width: var(--avatar);
+  height: var(--avatar);
+  perspective: 800px;
+}
+
+.photoTurn {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  font: inherit;
+  background: none;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transition: transform 500ms var(--ease-out);
+}
+
+.photo[data-flipped] .photoTurn {
+  border-radius: 12px;
+  transform: rotateY(180deg);
+}
+
+.photoFace {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+}
+
+.photoFace[data-back] {
+  overflow: hidden;
+  border-radius: 12px;
+  transform: rotateY(180deg);
+}
+
+.photoFace svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.photoEdit {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  color: var(--ink);
+  background: var(--raised);
+  border: 2px solid var(--bg);
+  border-radius: 50%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photoTurn {
+    transition: none;
+  }
+}
+
 .top {
   grid-area: top;
   display: flex;
@@ -254,6 +320,22 @@
 
   .photo {
     align-self: center;
+  }
+
+  .photoEdit {
+    right: -6px;
+    bottom: -6px;
+  }
+
+  /* A 77 px code is too small to scan, so it gets its own row while it shows. */
+  .header:has(.photo[data-flipped]) {
+    --avatar: 200px;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "photo"
+      "top"
+      "about"
+      "stats";
   }
 
   .top {

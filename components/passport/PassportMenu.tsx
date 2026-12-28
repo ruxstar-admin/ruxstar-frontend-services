@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { useMe } from "@/components/social/session";
+import { useMenu } from "@/components/social/use-menu";
 import { Button, ButtonLink, Icon, useToast, type IconName } from "@/components/ui";
 import { PassportDialog } from "./views";
 import menu from "@/components/social/PostCard.module.css";
@@ -60,35 +61,8 @@ function Share({ sharing, onClose }: { sharing: boolean; onClose: () => void }) 
 
 /** The Passport's three dots: temporary QR, privacy, sharing, who looked, and taking access back. */
 export function PassportMenu({ sharing }: { sharing: boolean }) {
-  const [open, setOpen] = useState(false);
+  const { open, setOpen, root, trigger, list } = useMenu();
   const [share, setShare] = useState(false);
-  const root = useRef<HTMLDivElement>(null);
-  const trigger = useRef<HTMLButtonElement>(null);
-  const list = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (!open) return;
-    list.current?.querySelector<HTMLElement>('[role="menuitem"]')?.focus();
-    const close = (event: Event) => {
-      if (event instanceof KeyboardEvent) {
-        if (event.key === "Escape") {
-          setOpen(false);
-          trigger.current?.focus();
-        }
-        const step = { ArrowDown: 1, ArrowUp: -1 }[event.key];
-        if (!step || !list.current) return;
-        event.preventDefault();
-        const items = [...list.current.querySelectorAll<HTMLElement>('[role="menuitem"]')];
-        items[(items.indexOf(document.activeElement as HTMLElement) + step + items.length) % items.length]?.focus();
-      } else if (!root.current?.contains(event.target as Node)) setOpen(false);
-    };
-    document.addEventListener("pointerdown", close);
-    document.addEventListener("keydown", close);
-    return () => {
-      document.removeEventListener("pointerdown", close);
-      document.removeEventListener("keydown", close);
-    };
-  }, [open]);
 
   const privacy = () => {
     setOpen(false);

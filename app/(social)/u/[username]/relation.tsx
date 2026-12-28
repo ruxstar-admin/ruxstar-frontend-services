@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { Button, ButtonLink, Icon, useToast } from "@/components/ui";
 import { useMe, useOnSignedOut } from "@/components/social/session";
+import { useMenu } from "@/components/social/use-menu";
 import { formError, type User } from "@/lib/api/account";
 import { ApiError } from "@/lib/api/client";
 import { relation as loadRelation, reportUser, setBlock, setFollow, USER_REPORT_REASONS, type Relation } from "@/lib/api/social";
@@ -288,7 +289,46 @@ export function ProfileChecklist() {
   );
 }
 
-/** Beside the username: Edit profile and Delivery partner on yours, Follow and More on someone else's, Join for signed-out visitors. */
+/** The three dots on your own profile. */
+function OwnMenu({ onShare }: { onShare: () => void }) {
+  const { open, setOpen, root, trigger, list } = useMenu();
+  return (
+    <div className={menu.menuRoot} ref={root}>
+      <button
+        ref={trigger}
+        type="button"
+        className={menu.iconButton}
+        aria-label="Profile options"
+        aria-haspopup="menu"
+        aria-expanded={open}
+        onClick={() => setOpen((o) => !o)}
+      >
+        <Icon name="more" size={20} />
+      </button>
+      {open && (
+        <div ref={list} className={menu.menu} role="menu" aria-label="Profile options">
+          <button
+            type="button"
+            role="menuitem"
+            className={menu.menuItem}
+            onClick={() => {
+              setOpen(false);
+              trigger.current?.focus();
+              onShare();
+            }}
+          >
+            <Icon name="share" size={18} /> Share profile
+          </button>
+          <Link href="/account#profile" role="menuitem" className={menu.menuItem}>
+            <Icon name="camera" size={18} /> Change photo
+          </Link>
+        </div>
+      )}
+    </div>
+  );
+}
+
+/** Beside the username: Edit profile, Delivery partner and More on yours, Follow and More on someone else's, Join for signed-out visitors. */
 export function ProfileActions({ delivery = false }: { delivery?: boolean }) {
   const me = useMe();
   const toast = useToast();
@@ -326,9 +366,7 @@ export function ProfileActions({ delivery = false }: { delivery?: boolean }) {
         >
           <Icon name="bicycle" size={22} />
         </ButtonLink>
-        <Button variant="secondary" icon={<Icon name="share" size={18} />} onClick={() => void share()}>
-          Share profile
-        </Button>
+        <OwnMenu onShare={() => void share()} />
       </div>
     );
   }

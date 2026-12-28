@@ -5,13 +5,13 @@ import { cache } from "react";
 import { CertificateCard } from "@/components/certificates/CertificateCard";
 import certificates from "@/components/certificates/certificates.module.css";
 import { VerifiedTick } from "@/components/kyc/VerifiedTick";
-import { Avatar } from "@/components/profile/Avatar";
 import { Icon, Tag } from "@/components/ui";
 import type { PublicProfile } from "@/lib/api/account";
 import { API_URL } from "@/lib/api/client";
 import { POSITION_LABEL } from "@/lib/api/colleges";
 import { fetchPublicPosts } from "@/lib/api/social";
 import styles from "../profile.module.css";
+import { ProfilePhoto } from "./photo";
 import { ProfilePosts } from "./posts";
 import { ProfileActions, ProfileChecklist, ProfileRelation, ProfileStats, UnlessBlocked } from "./relation";
 
@@ -85,9 +85,7 @@ export default async function ProfilePage({ params }: Props) {
     <article className={styles.page}>
       <ProfileRelation ownerId={profile.id} username={profile.username} name={profile.name} counts={{ followers, following }}>
         <header className={styles.header}>
-          <div className={styles.photo}>
-            <Avatar name={profile.name} url={profile.avatarUrl} size="var(--avatar)" />
-          </div>
+          <ProfilePhoto ownerId={profile.id} username={profile.username} name={profile.name} url={profile.avatarUrl} />
           <div className={styles.top}>
             <h1 className={styles.username}>{profile.username}</h1>
             <ProfileActions delivery={profile.badges.delivery} />
