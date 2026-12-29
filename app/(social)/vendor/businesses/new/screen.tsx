@@ -10,7 +10,7 @@ import { Back, Failed, Loading } from "@/components/vendor/parts";
 import { useLoad } from "@/components/vendor/use-load";
 import { formError } from "@/lib/api/account";
 import { ApiError, keepIdempotencyKey, newIdempotencyKey } from "@/lib/api/client";
-import { getPodTerms, vendorTerms } from "@/lib/api/terms";
+import { getPodTerms, vendorSummary, vendorTerms } from "@/lib/api/terms";
 import {
   checkProfile,
   createBusiness,
@@ -199,7 +199,18 @@ export function CreateBusinessScreen() {
               <h2 className={styles.section}>Payment terms</h2>
               {terms.data ? (
                 <>
-                  <PaymentTerms terms={vendorTerms(terms.data)} />
+                  <dl className={styles.summary}>
+                    {vendorSummary(terms.data).map((row) => (
+                      <div key={row.label}>
+                        <dt>{row.label}</dt>
+                        <dd>{row.value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                  <details className={styles.fullTerms}>
+                    <summary className={styles.link}>Read the full terms</summary>
+                    <PaymentTerms terms={vendorTerms(terms.data)} />
+                  </details>
                   <label className={styles.agree}>
                     <input type="checkbox" checked={agreed} onChange={(e) => setAgreed(e.target.checked)} />
                     <span>I agree to these payment terms</span>

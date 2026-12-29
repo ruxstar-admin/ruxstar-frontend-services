@@ -24,6 +24,18 @@ export const customerTerms = (t: PodTerms): Term[] => [
   { icon: "undo", text: `Refunds go back to how you paid. Banks take up to ${t.refundDays} days to show them.` },
 ];
 
+/** The vendor's terms at a glance, from the same live numbers as `vendorTerms`. */
+export const vendorSummary = (t: PodTerms): { label: string; value: string }[] => [
+  { label: "Ruxstar's commission", value: `${percentOf(t.commissionBps)} of the item price` },
+  { label: "Platform fee", value: t.platformFee ? `${money(t.platformFee)} an order, paid by the customer` : "None" },
+  { label: "Discounts", value: "Your coupons come out of your share" },
+  { label: "Accept an order within", value: `${t.acceptHours} hours` },
+  { label: "Refunds", value: "In full if you turn it down, miss the time, or they cancel before you accept" },
+  { label: "You're paid", value: `${t.reportHours} hours after delivery` },
+  { label: "Withdrawals", value: `From ${money(t.minPayout)}, ${money(t.payoutFee)} each` },
+  { label: "Print files", value: `Kept ${t.filesDays} days after delivery` },
+];
+
 /** What a vendor agrees to by opening a print shop. Same as the app. */
 export const vendorTerms = (t: PodTerms): Term[] => [
   { icon: "tag", text: `Ruxstar keeps ${percentOf(t.commissionBps)} of each order's item price, after any discount. The rest is your share.` },
