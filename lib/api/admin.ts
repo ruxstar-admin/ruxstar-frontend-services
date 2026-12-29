@@ -103,6 +103,19 @@ export const heldOrders = async (orderNo: number | undefined, cursor?: string) =
 export const releaseHeld = async (id: string, reason: string, key = newIdempotencyKey()) =>
   (await signedIn(() => unwrap(api.POST("/v1/ruxstar/held-orders/{id}/release", { params: { path: { id } }, body: { reason }, ...keyed(key) })))).data;
 
+// Refunds that haven't gone through, and payments no order has.
+
+export type StaffRefund = Json<"/v1/ruxstar/refunds", "get">["data"][number];
+
+export const listRefunds = async (status: "failed" | "pending") =>
+  toPage(await signedIn(() => unwrap(api.GET("/v1/ruxstar/refunds", { params: { query: { status } } }))));
+
+/** Cashfree is asked about the last attempt first, so the customer is never refunded twice. */
+export const retryRefund = async (refund: StaffRefund, key = newIdempotencyKey()) =>
+  (await signedIn(() => unwrap(api.POST("/v1/ruxstar/refunds/{id}/retry", { params: { path: { id: refund.id } }, body: { module: refund.module }, ...keyed(key) })))).data;
+
+export const unmatchedPayments = async () => toPage(await signedIn(() => unwrap(api.GET("/v1/ruxstar/unmatched-payments"))));
+
 // Coupons.
 
 export type ManagedCoupon = Json<"/v1/ruxstar/coupons", "get">["data"][number];

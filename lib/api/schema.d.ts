@@ -109441,6 +109441,277 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/ruxstar/refunds": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Refunds that haven't gone through, longest waiting first
+         * @description Across every module, up to 100 at a time. `failed` ones were turned down by Cashfree and wait to be sent again; `pending` ones are on their way.
+         */
+        get: {
+            parameters: {
+                query?: {
+                    status?: "failed" | "pending";
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description The refund's own ID. It stays the same however many times it is sent */
+                                id: string;
+                                /** @description pod is print on demand. turf is sports grounds and courts booked by the slot. shop is local shops that deliver in their city. grocery is grocery stores that deliver in slots or as soon as possible. gigs is a freelancer's profile, made with POST /v1/gigs/me rather than here. salon is salons and spas, clinic is clinics and hospitals; both are booked by appointment. halls is function halls and banquets, booked by the date and session. gym is gyms and fitness centres, sold as memberships */
+                                module: "pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "grocery" | "gigs" | "salon" | "clinic" | "halls" | "gym";
+                                order: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    orderNo: number;
+                                    label: string;
+                                };
+                                business: string;
+                                customer: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                /** @description Amount in paise */
+                                amount: number;
+                                reason: string | null;
+                                /** @description `failed`: Cashfree turned it down, so it waits to be sent again. `pending`: on its way, checked every 10 minutes */
+                                status: "failed" | "pending" | "done";
+                                /** @description Times it was sent to Cashfree */
+                                attempts: number;
+                                lastError: string | null;
+                                lastTriedAt: string | null;
+                                /** Format: date-time */
+                                at: string;
+                                /** Format: date-time */
+                                expectedBy: string;
+                                /** @description Later than the customer was told */
+                                overdue: boolean;
+                            }[];
+                            meta: {
+                                requestId: string;
+                                nextCursor: string | null;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/ruxstar/refunds/{id}/retry": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Send a refund again
+         * @description Cashfree is asked about the last attempt first. Only if it says that failed is a new one sent, and two people asking at once send one between them, so the customer is never refunded twice. Audited.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** @description pod is print on demand. turf is sports grounds and courts booked by the slot. shop is local shops that deliver in their city. grocery is grocery stores that deliver in slots or as soon as possible. gigs is a freelancer's profile, made with POST /v1/gigs/me rather than here. salon is salons and spas, clinic is clinics and hospitals; both are booked by appointment. halls is function halls and banquets, booked by the date and session. gym is gyms and fitness centres, sold as memberships */
+                        module: "pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "grocery" | "gigs" | "salon" | "clinic" | "halls" | "gym";
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description The refund's own ID. It stays the same however many times it is sent */
+                                id: string;
+                                /** @description pod is print on demand. turf is sports grounds and courts booked by the slot. shop is local shops that deliver in their city. grocery is grocery stores that deliver in slots or as soon as possible. gigs is a freelancer's profile, made with POST /v1/gigs/me rather than here. salon is salons and spas, clinic is clinics and hospitals; both are booked by appointment. halls is function halls and banquets, booked by the date and session. gym is gyms and fitness centres, sold as memberships */
+                                module: "pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "grocery" | "gigs" | "salon" | "clinic" | "halls" | "gym";
+                                order: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    orderNo: number;
+                                    label: string;
+                                };
+                                business: string;
+                                customer: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                /** @description Amount in paise */
+                                amount: number;
+                                reason: string | null;
+                                /** @description `failed`: Cashfree turned it down, so it waits to be sent again. `pending`: on its way, checked every 10 minutes */
+                                status: "failed" | "pending" | "done";
+                                /** @description Times it was sent to Cashfree */
+                                attempts: number;
+                                lastError: string | null;
+                                lastTriedAt: string | null;
+                                /** Format: date-time */
+                                at: string;
+                                /** Format: date-time */
+                                expectedBy: string;
+                                /** @description Later than the customer was told */
+                                overdue: boolean;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/ruxstar/unmatched-payments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Payment events from Cashfree that belong to no order, newest first */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                id: string;
+                                gatewayOrderId: string;
+                                type: string;
+                                amount: number | null;
+                                /** @description Times Cashfree sent it */
+                                count: number;
+                                /** Format: date-time */
+                                firstAt: string;
+                                /** Format: date-time */
+                                lastAt: string;
+                            }[];
+                            meta: {
+                                requestId: string;
+                                nextCursor: string | null;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/ruxstar/coupons": {
         parameters: {
             query?: never;
