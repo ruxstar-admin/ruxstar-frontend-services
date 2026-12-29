@@ -295,3 +295,26 @@
     width: 100%;
   }
 }
+
+.steps {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.steps li {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.steps li[data-state="todo"] {
+  opacity: 0.6;
+}
+
+.steps li[data-state="done"] svg {
+  color: var(--success);
+}

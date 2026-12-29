@@ -3160,6 +3160,82 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/kyc/delivery/area": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Whether Ruxstar partners deliver in a city or pincode, and asking to be told when they start there
+         * @description Works before identity is verified. Someone in an area that isn't covered can still apply, to deliver for a shop they work for.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        city: string;
+                        pincode: string;
+                        /** @description Tell me when partners start here. Ignored where they already deliver */
+                        updates?: boolean;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description Ruxstar partners deliver here */
+                                covered: boolean;
+                                /** @description You will be told when they start here */
+                                updates: boolean;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/kyc/delivery/": {
         parameters: {
             query?: never;
@@ -3239,6 +3315,8 @@ export interface paths {
                                     rejectionsLeft: number;
                                     submittedAt: string | null;
                                     decidedAt: string | null;
+                                    reference: string | null;
+                                    waitingFor: string | null;
                                     /** @description Identity verification comes first; this track opens once it is approved */
                                     identityVerified: boolean;
                                     licence: {
@@ -3347,6 +3425,8 @@ export interface paths {
                                     rejectionsLeft: number;
                                     submittedAt: string | null;
                                     decidedAt: string | null;
+                                    reference: string | null;
+                                    waitingFor: string | null;
                                     /** @description Identity verification comes first; this track opens once it is approved */
                                     identityVerified: boolean;
                                     licence: {
@@ -3458,6 +3538,8 @@ export interface paths {
                                     rejectionsLeft: number;
                                     submittedAt: string | null;
                                     decidedAt: string | null;
+                                    reference: string | null;
+                                    waitingFor: string | null;
                                     /** @description Identity verification comes first; this track opens once it is approved */
                                     identityVerified: boolean;
                                     licence: {
@@ -3563,6 +3645,8 @@ export interface paths {
                                     rejectionsLeft: number;
                                     submittedAt: string | null;
                                     decidedAt: string | null;
+                                    reference: string | null;
+                                    waitingFor: string | null;
                                     /** @description Identity verification comes first; this track opens once it is approved */
                                     identityVerified: boolean;
                                     licence: {
@@ -3740,6 +3824,8 @@ export interface paths {
                                     rejectionsLeft: number;
                                     submittedAt: string | null;
                                     decidedAt: string | null;
+                                    reference: string | null;
+                                    waitingFor: string | null;
                                     /** @description Identity verification comes first; this track opens once it is approved */
                                     identityVerified: boolean;
                                     licence: {
@@ -3857,6 +3943,8 @@ export interface paths {
                                     rejectionsLeft: number;
                                     submittedAt: string | null;
                                     decidedAt: string | null;
+                                    reference: string | null;
+                                    waitingFor: string | null;
                                     /** @description Identity verification comes first; this track opens once it is approved */
                                     identityVerified: boolean;
                                     licence: {
@@ -3967,6 +4055,8 @@ export interface paths {
                                     rejectionsLeft: number;
                                     submittedAt: string | null;
                                     decidedAt: string | null;
+                                    reference: string | null;
+                                    waitingFor: string | null;
                                     /** @description Identity verification comes first; this track opens once it is approved */
                                     identityVerified: boolean;
                                     licence: {
@@ -4077,6 +4167,8 @@ export interface paths {
                                     rejectionsLeft: number;
                                     submittedAt: string | null;
                                     decidedAt: string | null;
+                                    reference: string | null;
+                                    waitingFor: string | null;
                                     /** @description Identity verification comes first; this track opens once it is approved */
                                     identityVerified: boolean;
                                     licence: {
@@ -108261,6 +108353,7 @@ export interface paths {
                                 id: string;
                                 /** @description `base` is identity; `delivery` is a delivery partner's licence and vehicle */
                                 track: "base" | "delivery";
+                                reference: string | null;
                                 /** @description `locked` follows the third rejection; support reopens it. */
                                 status: "not_started" | "in_progress" | "submitted" | "approved" | "rejected" | "locked";
                                 rejections: number;
@@ -108365,6 +108458,7 @@ export interface paths {
                                 id: string;
                                 /** @description `base` is identity; `delivery` is a delivery partner's licence and vehicle */
                                 track: "base" | "delivery";
+                                reference: string | null;
                                 /** @description `locked` follows the third rejection; support reopens it. */
                                 status: "not_started" | "in_progress" | "submitted" | "approved" | "rejected" | "locked";
                                 rejections: number;
@@ -108473,6 +108567,7 @@ export interface paths {
                                 id: string;
                                 /** @description `base` is identity; `delivery` is a delivery partner's licence and vehicle */
                                 track: "base" | "delivery";
+                                reference: string | null;
                                 /** @description `locked` follows the third rejection; support reopens it. */
                                 status: "not_started" | "in_progress" | "submitted" | "approved" | "rejected" | "locked";
                                 rejections: number;
@@ -108586,6 +108681,7 @@ export interface paths {
                                 id: string;
                                 /** @description `base` is identity; `delivery` is a delivery partner's licence and vehicle */
                                 track: "base" | "delivery";
+                                reference: string | null;
                                 /** @description `locked` follows the third rejection; support reopens it. */
                                 status: "not_started" | "in_progress" | "submitted" | "approved" | "rejected" | "locked";
                                 rejections: number;
@@ -108692,6 +108788,7 @@ export interface paths {
                                 id: string;
                                 /** @description `base` is identity; `delivery` is a delivery partner's licence and vehicle */
                                 track: "base" | "delivery";
+                                reference: string | null;
                                 /** @description `locked` follows the third rejection; support reopens it. */
                                 status: "not_started" | "in_progress" | "submitted" | "approved" | "rejected" | "locked";
                                 rejections: number;

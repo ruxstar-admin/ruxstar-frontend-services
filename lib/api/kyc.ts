@@ -84,6 +84,10 @@ async function putDeliveryPhoto(kind: DeliveryPhotoKind, photo: Blob) {
 /** Replaces the photo before. Kept privately for the Ruxstar team. */
 export const sendDeliveryPhoto = async (kind: DeliveryPhotoKind, photo: Blob) => (await signedIn(() => unwrap(putDeliveryPhoto(kind, photo)))).data;
 
+/** Whether Ruxstar partners deliver there; `updates` asks to be told when they start. */
+export const checkArea = async (body: { city: string; pincode: string; updates?: boolean }) =>
+  (await signedIn(() => unwrap(api.POST("/v1/kyc/delivery/area", { body })))).data;
+
 export const submitDelivery = async () => (await signedIn(() => unwrap(api.POST("/v1/kyc/delivery/submit")))).data;
 
 // Review queue, for admins and staff with the kyc grants.

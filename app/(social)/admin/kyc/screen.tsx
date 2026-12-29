@@ -64,11 +64,12 @@ function Photo({ label, url }: { label: string; url: string | null }) {
   );
 }
 
-function DeliveryFacts({ d }: { d: NonNullable<ReviewCase["delivery"]> }) {
+function DeliveryFacts({ d, reference }: { d: NonNullable<ReviewCase["delivery"]>; reference: string | null }) {
   return (
     <>
       <h3 className={styles.section}>Licence and vehicle</h3>
       <dl className={styles.facts} data-bare>
+        {reference && <Fact label="Application" value={reference} />}
         <Fact label="Licence number" value={d.licenceNumber ?? "—"} />
         <Fact label="Vehicle" value={d.vehicleType ? `${d.vehicleType === "bike" ? "Bike" : "Scooter"} · ${d.vehicleNumber ?? "—"}` : "—"} />
       </dl>
@@ -107,7 +108,7 @@ function Detail({ c, onDecided }: { c: ReviewCase; onDecided: (c: ReviewCase, ve
 
   return (
     <div className={styles.detail}>
-      {c.delivery && <DeliveryFacts d={c.delivery} />}
+      {c.delivery && <DeliveryFacts d={c.delivery} reference={c.reference} />}
       <dl className={styles.facts} data-bare={c.delivery ? true : undefined}>
         <Fact label="Phone" value={c.user.phone} />
         <Fact label="Member since" value={new Date(c.user.memberSince).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })} />

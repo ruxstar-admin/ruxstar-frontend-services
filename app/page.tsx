@@ -90,10 +90,6 @@ const SOCIAL: { icon: IconName; line: string; more: string; field?: string; tint
   { icon: "camera", line: "Share posts of your own", more: "Photos from the match, the show or the trip, for the people who follow you.", tint: "var(--logo-yellow)" },
 ];
 
-const RIDER_MAIL = `mailto:${EMAIL}?subject=${encodeURIComponent("I want to deliver with Ruxstar")}&body=${encodeURIComponent(
-  "Hi Ruxstar team,\n\nI'd like to become a delivery partner.\n\nName:\nCity:\nPhone:\nVehicle:\n",
-)}`;
-
 const FOOT_LINKS: { title: string; links: { href: string; label: string }[] }[] = [
   {
     title: "Explore",
@@ -108,7 +104,7 @@ const FOOT_LINKS: { title: string; links: { href: string; label: string }[] }[] 
     title: "Work with us",
     links: [
       { href: "/signin", label: "List your business" },
-      { href: RIDER_MAIL, label: "Deliver with Ruxstar" },
+      { href: "/verify/delivery", label: "Deliver with Ruxstar" },
     ],
   },
   {
@@ -358,7 +354,7 @@ export default async function Home() {
                   See what each trip pays, with payouts to your bank
                 </li>
               </ul>
-              <ButtonLink href={RIDER_MAIL} size="lg" variant="secondary" className={styles.panelButton}>
+              <ButtonLink href="/verify/delivery" size="lg" variant="secondary" className={styles.panelButton}>
                 Become a delivery partner
               </ButtonLink>
             </div>

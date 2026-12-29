@@ -6,6 +6,7 @@ import { useMe, useOnSignedOut, useSetMe } from "@/components/social/session";
 import { Button, ButtonLink, Icon, Input, Segmented, Skeleton, Tag, type IconName } from "@/components/ui";
 import { formError, getMe } from "@/lib/api/account";
 import {
+  checkArea,
   getKyc,
   isValidDrivingLicence,
   isValidPlate,
@@ -19,6 +20,8 @@ import {
   type Overview,
   type VehicleType,
 } from "@/lib/api/kyc";
+import { applicationSteps, AREA_TITLE, areaNo, areaWaiting, areaYes, isPincode } from "@/lib/delivery-application";
+import { exact } from "@/lib/time";
 import { shrinkPhoto } from "@/lib/photo";
 import { contactSupport } from "@/lib/support";
 import styles from "../verify.module.css";
@@ -67,6 +70,87 @@ function StatusNote({ c }: { c: DeliveryCase }) {
     );
   }
   return null;
+}
+
+/** The application's number, when it was sent, and how far along it is. */
+function Progress({ c }: { c: DeliveryCase }) {
+  return (
+    <section className={styles.section} aria-label="Your application">
+      <div className={styles.sectionHead}>
+        <h2 className={styles.sectionTitle}>Your application</h2>
+        {c.reference && <Tag tone="neutral">{c.reference}</Tag>}
+      </div>
+      {c.submittedAt && <p className={styles.muted}>{`Sent ${exact(c.submittedAt)}`}</p>}
+      <ol className={styles.steps}>
+        {applicationSteps(c).map((s) => (
+          <li key={s.label} data-state={s.state}>
+            <Icon name={s.state === "done" ? "check" : "clock"} size={18} />
+            <span>{s.label}</span>
+            <span className={styles.muted}>{s.note}</span>
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
+
+function AreaCheck({ waitingFor }: { waitingFor: string | null }) {
+  const onSignedOut = useOnSignedOut();
+  const [city, setCity] = useState("");
+  const [pincode, setPincode] = useState("");
+  const [answer, setAnswer] = useState<{ city: string; pincode: string; covered: boolean } | null>(null);
+  const [waiting, setWaiting] = useState(waitingFor);
+  const [busy, setBusy] = useState(false);
+  const [failure, setFailure] = useState<string | null>(null);
+
+  const ask = async (place: { city: string; pincode: string }, updates: boolean) => {
+    setBusy(true);
+    setFailure(null);
+    try {
+      const res = await checkArea({ ...place, ...(updates ? { updates } : {}) });
+      setAnswer({ ...place, covered: res.covered });
+      if (res.updates) setWaiting(place.city);
+    } catch (err) {
+      if (!onSignedOut(err)) setFailure(formError(err).message);
+    } finally {
+      setBusy(false);
+    }
+  };
+  const ready = city.trim().length >= 2 && isPincode(pincode);
+
+  return (
+    <section className={styles.section} aria-label={AREA_TITLE}>
+      <h2 className={styles.sectionTitle}>{AREA_TITLE}</h2>
+      <form
+        className={styles.inline}
+        noValidate
+        onSubmit={(e) => {
+          e.preventDefault();
+          if (ready) void ask({ city: city.trim(), pincode }, false);
+        }}
+      >
+        <Input label="City" value={city} onChange={(e) => setCity(e.target.value.slice(0, 60))} autoComplete="address-level2" />
+        <Input label="PIN code" value={pincode} onChange={(e) => setPincode(e.target.value.replace(/\D/g, "").slice(0, 6))} inputMode="numeric" autoComplete="postal-code" />
+        <Button type="submit" variant="secondary" loading={busy} disabled={!ready}>
+          Check
+        </Button>
+      </form>
+      {answer && <p role="status">{answer.covered ? areaYes(answer.city) : areaNo(answer.city)}</p>}
+      {answer && !answer.covered && waiting !== answer.city && (
+        <div className={styles.actions}>
+          <Button variant="secondary" loading={busy} onClick={() => void ask({ city: answer.city, pincode: answer.pincode }, true)}>
+            Tell me when you start
+          </Button>
+        </div>
+      )}
+      {waiting && !(answer?.covered && answer.city === waiting) && <p className={styles.muted}>{areaWaiting(waiting)}</p>}
+      {failure && (
+        <p className={styles.error} role="alert">
+          {failure}
+        </p>
+      )}
+    </section>
+  );
 }
 
 function PhotoRow({ kind, label, added, editable, busy, onAdd }: { kind: DeliveryPhotoKind; label: string; added: boolean; editable: boolean; busy: boolean; onAdd: (kind: DeliveryPhotoKind, file: File) => void }) {
@@ -223,6 +307,8 @@ export function DeliveryVerifyScreen() {
     return (
       <div className={styles.page}>
         {head}
+        <AreaCheck waitingFor={c.waitingFor} />
+        <Progress c={c} />
         <section className={styles.section}>
           <Note icon="shield" tone="brand">
             Verify your identity first. It takes a few minutes with DigiLocker, your PAN and a selfie.
@@ -248,6 +334,7 @@ export function DeliveryVerifyScreen() {
           </div>
           <p className={styles.muted}>
             {c.vehicle.type === "scooter" ? "Scooter" : "Bike"} {c.vehicle.number}
+            {c.reference ? ` · Application ${c.reference}` : ""}
           </p>
           <Note icon="phone" tone="brand">
             Open the Ruxstar Delivery app and sign in with this same account. Go online there to get deliveries, and shops you work for can send you theirs.
@@ -261,6 +348,8 @@ export function DeliveryVerifyScreen() {
     <div className={styles.page}>
       {head}
       <StatusNote c={c} />
+      {editable && <AreaCheck waitingFor={c.waitingFor} />}
+      <Progress c={c} />
 
       <section className={styles.section} aria-labelledby="licence">
         <div className={styles.sectionHead}>
