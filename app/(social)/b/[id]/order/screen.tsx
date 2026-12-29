@@ -7,7 +7,7 @@ import { useBack } from "@/components/social/Shell";
 import { useMe, useOnSignedOut, useSignInFirst } from "@/components/social/session";
 import { keepTyped, numberError } from "@/lib/numbers";
 import { CheckoutCoupons } from "@/components/coupons/CheckoutCoupons";
-import { DropLocation } from "@/components/shop/DropLocation";
+import { DropLocation, PLACE_FIELDS } from "@/components/shop/DropLocation";
 import { FileItem, PriceList } from "@/components/shop/OrderParts";
 import { PaymentTerms } from "@/components/shop/PaymentTerms";
 import { customerTerms, getPodTerms, type PodTerms } from "@/lib/api/terms";
@@ -125,7 +125,9 @@ function OrderForm({ shop, initialProduct }: { shop: Shop; initialProduct?: stri
   const [files, setFiles] = useState<PrintFile[]>([]);
   const [ranges, setRanges] = useState<Record<string, string>>({});
   const [uploading, setUploading] = useState(false);
-  const [address, setAddress] = useState<OrderAddress>({ name: "", phone: "", line: "", city: shop.city, pincode: "", point: null });
+  const [address, setAddress] = useState<OrderAddress>({ name: "", phone: "", line: "", landmark: "", city: shop.city, pincode: "", point: null });
+  /** The pin was set here, not carried over from an earlier order. */
+  const [pinned, setPinned] = useState(false);
   const [method, setMethod] = useState<"delivery" | "pickup">("delivery");
   const pickup = method === "pickup" ? shop.pickup : null;
   const [note, setNote] = useState("");
@@ -174,7 +176,7 @@ function OrderForm({ shop, initialProduct }: { shop: Shop; initialProduct?: stri
       setAddress((now) =>
         now.name || now.phone || now.line
           ? now
-          : (last ?? { name: me?.name ?? "", phone: (me?.phone ?? "").replace(/\D/g, "").slice(-10), line: "", city: me?.city || shop.city, pincode: "", point: null }),
+          : (last ?? { name: me?.name ?? "", phone: (me?.phone ?? "").replace(/\D/g, "").slice(-10), line: "", landmark: "", city: me?.city || shop.city, pincode: "", point: null }),
       );
     });
     return () => {
@@ -185,7 +187,8 @@ function OrderForm({ shop, initialProduct }: { shop: Shop; initialProduct?: stri
   // Only a per-km fee depends on where it goes; then the address counts once it can be found on the map.
   const byDistance = !pickup && shop.deliveryFee.perKm > 0;
   const findable = !!address.point || (/^[1-9]\d{5}$/.test(address.pincode) && address.line.trim().length >= 5);
-  const drop = byDistance && findable ? { line: address.line.trim(), city: address.city.trim(), pincode: address.pincode, point: address.point ?? null } : undefined;
+  const gate = address.landmark?.trim();
+  const drop = byDistance && findable ? { line: address.line.trim(), city: address.city.trim(), pincode: address.pincode, ...(gate ? { landmark: gate } : {}), point: address.point ?? null } : undefined;
   const choiceKey = JSON.stringify([productId, options, customSize, colour, qty, fileIds, pageRanges, pages, couponCode, drop, method]);
   const priceable = !rangeError && !missing && !sizeMissing && !pagesError && qty >= 1 && !(perPage && !colour);
   const current = priceable && priced?.key === choiceKey ? priced : null;
@@ -254,7 +257,11 @@ function OrderForm({ shop, initialProduct }: { shop: Shop; initialProduct?: stri
   };
 
   const set = (field: keyof OrderAddress) => (text: string) =>
-    setAddress((now) => ({ ...now, [field]: field === "phone" ? digits(text, 10) : field === "pincode" ? digits(text, 6) : text }));
+    setAddress((now) => ({
+      ...now,
+      [field]: field === "phone" ? digits(text, 10) : field === "pincode" ? digits(text, 6) : text,
+      ...(!pinned && PLACE_FIELDS.includes(field) ? { point: null } : {}),
+    }));
   const cityOk = deliversTo(shop, address.city);
   const fieldErrors: Partial<Record<keyof OrderAddress, string>> = {
     ...(address.name.trim().length < 2 ? { name: pickup ? "Enter the name of who will collect it" : "Enter the name to deliver to" } : {}),
@@ -292,7 +299,7 @@ function OrderForm({ shop, initialProduct }: { shop: Shop; initialProduct?: stri
           pageRanges,
           ...(pickup
             ? { method, contact: { name: address.name.trim(), phone: address.phone } }
-            : { address: { ...address, name: address.name.trim(), line: address.line.trim(), city: address.city.trim() } }),
+            : { address: { ...address, name: address.name.trim(), line: address.line.trim(), city: address.city.trim(), landmark: address.landmark?.trim() || undefined } }),
           note: note.trim() || undefined,
           couponCode: quote?.coupon?.code,
           returnTo: `${window.location.origin}/orders`,
@@ -517,15 +524,23 @@ function OrderForm({ shop, initialProduct }: { shop: Shop; initialProduct?: stri
                 autoComplete="street-address"
                 error={show(fieldErrors.line)}
               />
+              <Input
+                label="Gate or landmark"
+                value={address.landmark ?? ""}
+                onChange={(e) => set("landmark")(e.target.value)}
+                maxLength={120}
+                placeholder="Optional: north gate, block C"
+              />
               <DropLocation
                 point={address.point ?? null}
-                onLocated={(point, found) =>
+                onLocated={(point, found) => {
+                  setPinned(true);
                   setAddress((now) => ({
                     ...now,
                     point,
                     city: found.city && !now.city.trim() ? found.city : now.city,
-                  }))
-                }
+                  }));
+                }}
                 onClear={() => setAddress((now) => ({ ...now, point: null }))}
               />
               <div className={styles.pair}>

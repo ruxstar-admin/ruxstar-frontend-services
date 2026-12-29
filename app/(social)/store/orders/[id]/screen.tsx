@@ -184,7 +184,7 @@ function OrderView({ o, module, onChanged }: { o: DeskOrder; module: StoreModule
         <div className={order.panel}>
           <span className={order.overline}>Deliver to</span>
           <p className={order.small}>{`${o.address.name} · ${o.address.phone}`}</p>
-          <p className={order.small}>{`${o.address.line}, ${o.address.city} ${o.address.pincode}`}</p>
+          <p className={order.small}>{[o.address.line, o.address.landmark, `${o.address.city} ${o.address.pincode}`].filter(Boolean).join(", ")}</p>
         </div>
       )}
       {o.note && (

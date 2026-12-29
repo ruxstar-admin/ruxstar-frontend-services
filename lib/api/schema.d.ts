@@ -24029,6 +24029,8 @@ export interface paths {
                                     phone: string;
                                     /** @description House, street and area */
                                     line: string;
+                                    /** @description A gate, block or landmark, so the rider can find the door. Null when there isn't one. */
+                                    landmark?: string | null;
                                     city: string;
                                     pincode: string;
                                     point: {
@@ -24291,6 +24293,8 @@ export interface paths {
                                     phone: string;
                                     /** @description House, street and area */
                                     line: string;
+                                    /** @description A gate, block or landmark, so the rider can find the door. Null when there isn't one. */
+                                    landmark?: string | null;
                                     city: string;
                                     pincode: string;
                                     point: {
@@ -24565,6 +24569,8 @@ export interface paths {
                                     phone: string;
                                     /** @description House, street and area */
                                     line: string;
+                                    /** @description A gate, block or landmark, so the rider can find the door. Null when there isn't one. */
+                                    landmark?: string | null;
                                     city: string;
                                     pincode: string;
                                     point: {
@@ -24838,6 +24844,8 @@ export interface paths {
                                     phone: string;
                                     /** @description House, street and area */
                                     line: string;
+                                    /** @description A gate, block or landmark, so the rider can find the door. Null when there isn't one. */
+                                    landmark?: string | null;
                                     city: string;
                                     pincode: string;
                                     point: {
@@ -25191,6 +25199,8 @@ export interface paths {
                                     phone: string;
                                     /** @description House, street and area */
                                     line: string;
+                                    /** @description A gate, block or landmark, so the rider can find the door. Null when there isn't one. */
+                                    landmark?: string | null;
                                     city: string;
                                     pincode: string;
                                     point: {
@@ -25437,6 +25447,8 @@ export interface paths {
                                     phone: string;
                                     /** @description House, street and area */
                                     line: string;
+                                    /** @description A gate, block or landmark, so the rider can find the door. Null when there isn't one. */
+                                    landmark?: string | null;
                                     city: string;
                                     pincode: string;
                                     point: {
@@ -49427,7 +49439,9 @@ export interface paths {
                             line?: string;
                             city?: string;
                             pincode?: string;
-                            /** @description From the phone's location. Without it the address is looked up on the map, which is less exact. */
+                            /** @description A gate, block or landmark, so the rider can find the door. Null when there isn't one. */
+                            landmark?: string | null;
+                            /** @description A pin from the phone. Without it the address is looked up on the map. */
                             point?: {
                                 lat: number;
                                 lng: number;
@@ -49595,6 +49609,8 @@ export interface paths {
                                     phone: string;
                                     /** @description House, street and area */
                                     line: string;
+                                    /** @description A gate, block or landmark, so the rider can find the door. Null when there isn't one. */
+                                    landmark?: string | null;
                                     city: string;
                                     pincode: string;
                                     point: {
@@ -49817,9 +49833,11 @@ export interface paths {
                             phone: string;
                             /** @description House, street and area */
                             line: string;
+                            /** @description A gate, block or landmark, so the rider can find the door. Null when there isn't one. */
+                            landmark?: string | null;
                             city: string;
                             pincode: string;
-                            /** @description From the phone's location. Without it the address is looked up on the map, which is less exact. */
+                            /** @description A pin from the phone. Without it the address is looked up on the map. */
                             point?: {
                                 lat: number;
                                 lng: number;
@@ -49886,6 +49904,8 @@ export interface paths {
                                         phone: string;
                                         /** @description House, street and area */
                                         line: string;
+                                        /** @description A gate, block or landmark, so the rider can find the door. Null when there isn't one. */
+                                        landmark?: string | null;
                                         city: string;
                                         pincode: string;
                                         point: {
@@ -50205,6 +50225,8 @@ export interface paths {
                                     phone: string;
                                     /** @description House, street and area */
                                     line: string;
+                                    /** @description A gate, block or landmark, so the rider can find the door. Null when there isn't one. */
+                                    landmark?: string | null;
                                     city: string;
                                     pincode: string;
                                     point: {
@@ -50454,6 +50476,8 @@ export interface paths {
                                     phone: string;
                                     /** @description House, street and area */
                                     line: string;
+                                    /** @description A gate, block or landmark, so the rider can find the door. Null when there isn't one. */
+                                    landmark?: string | null;
                                     city: string;
                                     pincode: string;
                                     point: {
@@ -50778,6 +50802,8 @@ export interface paths {
                                     phone: string;
                                     /** @description House, street and area */
                                     line: string;
+                                    /** @description A gate, block or landmark, so the rider can find the door. Null when there isn't one. */
+                                    landmark?: string | null;
                                     city: string;
                                     pincode: string;
                                     point: {
@@ -51025,6 +51051,8 @@ export interface paths {
                                     phone: string;
                                     /** @description House, street and area */
                                     line: string;
+                                    /** @description A gate, block or landmark, so the rider can find the door. Null when there isn't one. */
+                                    landmark?: string | null;
                                     city: string;
                                     pincode: string;
                                     point: {
@@ -68373,6 +68401,8 @@ export interface paths {
                                     phone: string;
                                     /** @description House, street and area */
                                     line: string;
+                                    /** @description A gate, block or landmark, so the rider can find the door. Null when there isn't one. */
+                                    landmark?: string | null;
                                     city: string;
                                     pincode: string;
                                     point: {
@@ -68666,6 +68696,8 @@ export interface paths {
                                     phone: string;
                                     /** @description House, street and area */
                                     line: string;
+                                    /** @description A gate, block or landmark, so the rider can find the door. Null when there isn't one. */
+                                    landmark?: string | null;
                                     city: string;
                                     pincode: string;
                                     point: {
@@ -68967,6 +68999,8 @@ export interface paths {
                                     phone: string;
                                     /** @description House, street and area */
                                     line: string;
+                                    /** @description A gate, block or landmark, so the rider can find the door. Null when there isn't one. */
+                                    landmark?: string | null;
                                     city: string;
                                     pincode: string;
                                     point: {
@@ -69266,6 +69300,8 @@ export interface paths {
                                     phone: string;
                                     /** @description House, street and area */
                                     line: string;
+                                    /** @description A gate, block or landmark, so the rider can find the door. Null when there isn't one. */
+                                    landmark?: string | null;
                                     city: string;
                                     pincode: string;
                                     point: {
@@ -69647,6 +69683,8 @@ export interface paths {
                                     phone: string;
                                     /** @description House, street and area */
                                     line: string;
+                                    /** @description A gate, block or landmark, so the rider can find the door. Null when there isn't one. */
+                                    landmark?: string | null;
                                     city: string;
                                     pincode: string;
                                     point: {
@@ -69924,6 +69962,8 @@ export interface paths {
                                     phone: string;
                                     /** @description House, street and area */
                                     line: string;
+                                    /** @description A gate, block or landmark, so the rider can find the door. Null when there isn't one. */
+                                    landmark?: string | null;
                                     city: string;
                                     pincode: string;
                                     point: {
@@ -70223,6 +70263,8 @@ export interface paths {
                                     phone: string;
                                     /** @description House, street and area */
                                     line: string;
+                                    /** @description A gate, block or landmark, so the rider can find the door. Null when there isn't one. */
+                                    landmark?: string | null;
                                     city: string;
                                     pincode: string;
                                     point: {
@@ -70521,6 +70563,8 @@ export interface paths {
                                     phone: string;
                                     /** @description House, street and area */
                                     line: string;
+                                    /** @description A gate, block or landmark, so the rider can find the door. Null when there isn't one. */
+                                    landmark?: string | null;
                                     city: string;
                                     pincode: string;
                                     point: {
@@ -71825,6 +71869,8 @@ export interface paths {
                                     phone: string;
                                     /** @description House, street and area */
                                     line: string;
+                                    /** @description A gate, block or landmark, so the rider can find the door. Null when there isn't one. */
+                                    landmark?: string | null;
                                     city: string;
                                     pincode: string;
                                     point: {
@@ -72112,6 +72158,8 @@ export interface paths {
                                     phone: string;
                                     /** @description House, street and area */
                                     line: string;
+                                    /** @description A gate, block or landmark, so the rider can find the door. Null when there isn't one. */
+                                    landmark?: string | null;
                                     city: string;
                                     pincode: string;
                                     point: {
@@ -72477,6 +72525,8 @@ export interface paths {
                                     phone: string;
                                     /** @description House, street and area */
                                     line: string;
+                                    /** @description A gate, block or landmark, so the rider can find the door. Null when there isn't one. */
+                                    landmark?: string | null;
                                     city: string;
                                     pincode: string;
                                     point: {
@@ -72777,6 +72827,8 @@ export interface paths {
                                     phone: string;
                                     /** @description House, street and area */
                                     line: string;
+                                    /** @description A gate, block or landmark, so the rider can find the door. Null when there isn't one. */
+                                    landmark?: string | null;
                                     city: string;
                                     pincode: string;
                                     point: {
@@ -73335,6 +73387,8 @@ export interface paths {
                             line?: string;
                             city?: string;
                             pincode?: string;
+                            /** @description A gate, block or landmark. Changing it prices delivery again. */
+                            landmark?: string;
                             point?: {
                                 lat: number;
                                 lng: number;
@@ -73477,9 +73531,11 @@ export interface paths {
                             phone: string;
                             /** @description House, street and area */
                             line: string;
+                            /** @description A gate, block or landmark, so the rider can find the door. Null when there isn't one. */
+                            landmark?: string | null;
                             city: string;
                             pincode: string;
-                            /** @description From the phone's location. Without it the address is looked up on the map, which is less exact. */
+                            /** @description A pin from the phone. Without it the address is looked up on the map. */
                             point?: {
                                 lat: number;
                                 lng: number;
@@ -73567,6 +73623,8 @@ export interface paths {
                                         phone: string;
                                         /** @description House, street and area */
                                         line: string;
+                                        /** @description A gate, block or landmark, so the rider can find the door. Null when there isn't one. */
+                                        landmark?: string | null;
                                         city: string;
                                         pincode: string;
                                         point: {
@@ -74334,6 +74392,8 @@ export interface paths {
                                     phone: string;
                                     /** @description House, street and area */
                                     line: string;
+                                    /** @description A gate, block or landmark, so the rider can find the door. Null when there isn't one. */
+                                    landmark?: string | null;
                                     city: string;
                                     pincode: string;
                                     point: {
@@ -74627,6 +74687,8 @@ export interface paths {
                                     phone: string;
                                     /** @description House, street and area */
                                     line: string;
+                                    /** @description A gate, block or landmark, so the rider can find the door. Null when there isn't one. */
+                                    landmark?: string | null;
                                     city: string;
                                     pincode: string;
                                     point: {
@@ -74928,6 +74990,8 @@ export interface paths {
                                     phone: string;
                                     /** @description House, street and area */
                                     line: string;
+                                    /** @description A gate, block or landmark, so the rider can find the door. Null when there isn't one. */
+                                    landmark?: string | null;
                                     city: string;
                                     pincode: string;
                                     point: {
@@ -75227,6 +75291,8 @@ export interface paths {
                                     phone: string;
                                     /** @description House, street and area */
                                     line: string;
+                                    /** @description A gate, block or landmark, so the rider can find the door. Null when there isn't one. */
+                                    landmark?: string | null;
                                     city: string;
                                     pincode: string;
                                     point: {
@@ -75528,6 +75594,8 @@ export interface paths {
                                     phone: string;
                                     /** @description House, street and area */
                                     line: string;
+                                    /** @description A gate, block or landmark, so the rider can find the door. Null when there isn't one. */
+                                    landmark?: string | null;
                                     city: string;
                                     pincode: string;
                                     point: {
@@ -75909,6 +75977,8 @@ export interface paths {
                                     phone: string;
                                     /** @description House, street and area */
                                     line: string;
+                                    /** @description A gate, block or landmark, so the rider can find the door. Null when there isn't one. */
+                                    landmark?: string | null;
                                     city: string;
                                     pincode: string;
                                     point: {
@@ -76186,6 +76256,8 @@ export interface paths {
                                     phone: string;
                                     /** @description House, street and area */
                                     line: string;
+                                    /** @description A gate, block or landmark, so the rider can find the door. Null when there isn't one. */
+                                    landmark?: string | null;
                                     city: string;
                                     pincode: string;
                                     point: {
@@ -76485,6 +76557,8 @@ export interface paths {
                                     phone: string;
                                     /** @description House, street and area */
                                     line: string;
+                                    /** @description A gate, block or landmark, so the rider can find the door. Null when there isn't one. */
+                                    landmark?: string | null;
                                     city: string;
                                     pincode: string;
                                     point: {
@@ -76783,6 +76857,8 @@ export interface paths {
                                     phone: string;
                                     /** @description House, street and area */
                                     line: string;
+                                    /** @description A gate, block or landmark, so the rider can find the door. Null when there isn't one. */
+                                    landmark?: string | null;
                                     city: string;
                                     pincode: string;
                                     point: {
@@ -78069,6 +78145,8 @@ export interface paths {
                                     phone: string;
                                     /** @description House, street and area */
                                     line: string;
+                                    /** @description A gate, block or landmark, so the rider can find the door. Null when there isn't one. */
+                                    landmark?: string | null;
                                     city: string;
                                     pincode: string;
                                     point: {
@@ -78356,6 +78434,8 @@ export interface paths {
                                     phone: string;
                                     /** @description House, street and area */
                                     line: string;
+                                    /** @description A gate, block or landmark, so the rider can find the door. Null when there isn't one. */
+                                    landmark?: string | null;
                                     city: string;
                                     pincode: string;
                                     point: {
@@ -78721,6 +78801,8 @@ export interface paths {
                                     phone: string;
                                     /** @description House, street and area */
                                     line: string;
+                                    /** @description A gate, block or landmark, so the rider can find the door. Null when there isn't one. */
+                                    landmark?: string | null;
                                     city: string;
                                     pincode: string;
                                     point: {
@@ -79021,6 +79103,8 @@ export interface paths {
                                     phone: string;
                                     /** @description House, street and area */
                                     line: string;
+                                    /** @description A gate, block or landmark, so the rider can find the door. Null when there isn't one. */
+                                    landmark?: string | null;
                                     city: string;
                                     pincode: string;
                                     point: {
@@ -79579,6 +79663,8 @@ export interface paths {
                             line?: string;
                             city?: string;
                             pincode?: string;
+                            /** @description A gate, block or landmark. Changing it prices delivery again. */
+                            landmark?: string;
                             point?: {
                                 lat: number;
                                 lng: number;
@@ -79721,9 +79807,11 @@ export interface paths {
                             phone: string;
                             /** @description House, street and area */
                             line: string;
+                            /** @description A gate, block or landmark, so the rider can find the door. Null when there isn't one. */
+                            landmark?: string | null;
                             city: string;
                             pincode: string;
-                            /** @description From the phone's location. Without it the address is looked up on the map, which is less exact. */
+                            /** @description A pin from the phone. Without it the address is looked up on the map. */
                             point?: {
                                 lat: number;
                                 lng: number;
@@ -79822,6 +79910,8 @@ export interface paths {
                                         phone: string;
                                         /** @description House, street and area */
                                         line: string;
+                                        /** @description A gate, block or landmark, so the rider can find the door. Null when there isn't one. */
+                                        landmark?: string | null;
                                         city: string;
                                         pincode: string;
                                         point: {
@@ -100964,6 +101054,8 @@ export interface paths {
                                     phone: string;
                                     /** @description House, street and area */
                                     line: string;
+                                    /** @description A gate, block or landmark, so the rider can find the door. Null when there isn't one. */
+                                    landmark?: string | null;
                                     city: string;
                                     pincode: string;
                                     point: {
@@ -101226,6 +101318,8 @@ export interface paths {
                                     phone: string;
                                     /** @description House, street and area */
                                     line: string;
+                                    /** @description A gate, block or landmark, so the rider can find the door. Null when there isn't one. */
+                                    landmark?: string | null;
                                     city: string;
                                     pincode: string;
                                     point: {
@@ -101500,6 +101594,8 @@ export interface paths {
                                     phone: string;
                                     /** @description House, street and area */
                                     line: string;
+                                    /** @description A gate, block or landmark, so the rider can find the door. Null when there isn't one. */
+                                    landmark?: string | null;
                                     city: string;
                                     pincode: string;
                                     point: {
@@ -101773,6 +101869,8 @@ export interface paths {
                                     phone: string;
                                     /** @description House, street and area */
                                     line: string;
+                                    /** @description A gate, block or landmark, so the rider can find the door. Null when there isn't one. */
+                                    landmark?: string | null;
                                     city: string;
                                     pincode: string;
                                     point: {
@@ -102126,6 +102224,8 @@ export interface paths {
                                     phone: string;
                                     /** @description House, street and area */
                                     line: string;
+                                    /** @description A gate, block or landmark, so the rider can find the door. Null when there isn't one. */
+                                    landmark?: string | null;
                                     city: string;
                                     pincode: string;
                                     point: {
@@ -102375,6 +102475,8 @@ export interface paths {
                                     phone: string;
                                     /** @description House, street and area */
                                     line: string;
+                                    /** @description A gate, block or landmark, so the rider can find the door. Null when there isn't one. */
+                                    landmark?: string | null;
                                     city: string;
                                     pincode: string;
                                     point: {
@@ -105016,6 +105118,7 @@ export interface paths {
                                         name: string;
                                         phone: string | null;
                                         line: string | null;
+                                        landmark: string | null;
                                         /** @description City, and the pincode for drops */
                                         area: string;
                                         point: {
@@ -105027,6 +105130,7 @@ export interface paths {
                                         name: string;
                                         phone: string | null;
                                         line: string | null;
+                                        landmark: string | null;
                                         /** @description City, and the pincode for drops */
                                         area: string;
                                         point: {
@@ -105178,6 +105282,7 @@ export interface paths {
                                         name: string;
                                         phone: string | null;
                                         line: string | null;
+                                        landmark: string | null;
                                         /** @description City, and the pincode for drops */
                                         area: string;
                                         point: {
@@ -105189,6 +105294,7 @@ export interface paths {
                                         name: string;
                                         phone: string | null;
                                         line: string | null;
+                                        landmark: string | null;
                                         /** @description City, and the pincode for drops */
                                         area: string;
                                         point: {
@@ -105311,6 +105417,7 @@ export interface paths {
                                     name: string;
                                     phone: string | null;
                                     line: string | null;
+                                    landmark: string | null;
                                     /** @description City, and the pincode for drops */
                                     area: string;
                                     point: {
@@ -105322,6 +105429,7 @@ export interface paths {
                                     name: string;
                                     phone: string | null;
                                     line: string | null;
+                                    landmark: string | null;
                                     /** @description City, and the pincode for drops */
                                     area: string;
                                     point: {
@@ -105437,6 +105545,7 @@ export interface paths {
                                     name: string;
                                     phone: string | null;
                                     line: string | null;
+                                    landmark: string | null;
                                     /** @description City, and the pincode for drops */
                                     area: string;
                                     point: {
@@ -105448,6 +105557,7 @@ export interface paths {
                                     name: string;
                                     phone: string | null;
                                     line: string | null;
+                                    landmark: string | null;
                                     /** @description City, and the pincode for drops */
                                     area: string;
                                     point: {
@@ -105561,6 +105671,7 @@ export interface paths {
                                     name: string;
                                     phone: string | null;
                                     line: string | null;
+                                    landmark: string | null;
                                     /** @description City, and the pincode for drops */
                                     area: string;
                                     point: {
@@ -105572,6 +105683,7 @@ export interface paths {
                                     name: string;
                                     phone: string | null;
                                     line: string | null;
+                                    landmark: string | null;
                                     /** @description City, and the pincode for drops */
                                     area: string;
                                     point: {
@@ -105773,6 +105885,7 @@ export interface paths {
                                     name: string;
                                     phone: string | null;
                                     line: string | null;
+                                    landmark: string | null;
                                     /** @description City, and the pincode for drops */
                                     area: string;
                                     point: {
@@ -105784,6 +105897,7 @@ export interface paths {
                                     name: string;
                                     phone: string | null;
                                     line: string | null;
+                                    landmark: string | null;
                                     /** @description City, and the pincode for drops */
                                     area: string;
                                     point: {
@@ -105899,6 +106013,7 @@ export interface paths {
                                     name: string;
                                     phone: string | null;
                                     line: string | null;
+                                    landmark: string | null;
                                     /** @description City, and the pincode for drops */
                                     area: string;
                                     point: {
@@ -105910,6 +106025,7 @@ export interface paths {
                                     name: string;
                                     phone: string | null;
                                     line: string | null;
+                                    landmark: string | null;
                                     /** @description City, and the pincode for drops */
                                     area: string;
                                     point: {
@@ -106025,6 +106141,7 @@ export interface paths {
                                     name: string;
                                     phone: string | null;
                                     line: string | null;
+                                    landmark: string | null;
                                     /** @description City, and the pincode for drops */
                                     area: string;
                                     point: {
@@ -106036,6 +106153,7 @@ export interface paths {
                                     name: string;
                                     phone: string | null;
                                     line: string | null;
+                                    landmark: string | null;
                                     /** @description City, and the pincode for drops */
                                     area: string;
                                     point: {
@@ -106150,6 +106268,7 @@ export interface paths {
                                     name: string;
                                     phone: string | null;
                                     line: string | null;
+                                    landmark: string | null;
                                     /** @description City, and the pincode for drops */
                                     area: string;
                                     point: {
@@ -106161,6 +106280,7 @@ export interface paths {
                                     name: string;
                                     phone: string | null;
                                     line: string | null;
+                                    landmark: string | null;
                                     /** @description City, and the pincode for drops */
                                     area: string;
                                     point: {
@@ -106284,6 +106404,7 @@ export interface paths {
                                     name: string;
                                     phone: string | null;
                                     line: string | null;
+                                    landmark: string | null;
                                     /** @description City, and the pincode for drops */
                                     area: string;
                                     point: {
@@ -106295,6 +106416,7 @@ export interface paths {
                                     name: string;
                                     phone: string | null;
                                     line: string | null;
+                                    landmark: string | null;
                                     /** @description City, and the pincode for drops */
                                     area: string;
                                     point: {
@@ -106417,6 +106539,7 @@ export interface paths {
                                     name: string;
                                     phone: string | null;
                                     line: string | null;
+                                    landmark: string | null;
                                     /** @description City, and the pincode for drops */
                                     area: string;
                                     point: {
@@ -106428,6 +106551,7 @@ export interface paths {
                                     name: string;
                                     phone: string | null;
                                     line: string | null;
+                                    landmark: string | null;
                                     /** @description City, and the pincode for drops */
                                     area: string;
                                     point: {
@@ -109436,6 +109560,8 @@ export interface paths {
                                     phone: string;
                                     /** @description House, street and area */
                                     line: string;
+                                    /** @description A gate, block or landmark, so the rider can find the door. Null when there isn't one. */
+                                    landmark?: string | null;
                                     city: string;
                                     pincode: string;
                                     point: {
@@ -109709,6 +109835,8 @@ export interface paths {
                                     phone: string;
                                     /** @description House, street and area */
                                     line: string;
+                                    /** @description A gate, block or landmark, so the rider can find the door. Null when there isn't one. */
+                                    landmark?: string | null;
                                     city: string;
                                     pincode: string;
                                     point: {
@@ -109997,6 +110125,8 @@ export interface paths {
                                     phone: string;
                                     /** @description House, street and area */
                                     line: string;
+                                    /** @description A gate, block or landmark, so the rider can find the door. Null when there isn't one. */
+                                    landmark?: string | null;
                                     city: string;
                                     pincode: string;
                                     point: {
@@ -117762,6 +117892,8 @@ export interface paths {
                                     phone: string;
                                     /** @description House, street and area */
                                     line: string;
+                                    /** @description A gate, block or landmark, so the rider can find the door. Null when there isn't one. */
+                                    landmark?: string | null;
                                     city: string;
                                     pincode: string;
                                     point: {
@@ -118057,6 +118189,8 @@ export interface paths {
                                     phone: string;
                                     /** @description House, street and area */
                                     line: string;
+                                    /** @description A gate, block or landmark, so the rider can find the door. Null when there isn't one. */
+                                    landmark?: string | null;
                                     city: string;
                                     pincode: string;
                                     point: {
@@ -118363,6 +118497,8 @@ export interface paths {
                                     phone: string;
                                     /** @description House, street and area */
                                     line: string;
+                                    /** @description A gate, block or landmark, so the rider can find the door. Null when there isn't one. */
+                                    landmark?: string | null;
                                     city: string;
                                     pincode: string;
                                     point: {
@@ -118669,6 +118805,8 @@ export interface paths {
                                     phone: string;
                                     /** @description House, street and area */
                                     line: string;
+                                    /** @description A gate, block or landmark, so the rider can find the door. Null when there isn't one. */
+                                    landmark?: string | null;
                                     city: string;
                                     pincode: string;
                                     point: {
@@ -119668,6 +119806,8 @@ export interface paths {
                                     phone: string;
                                     /** @description House, street and area */
                                     line: string;
+                                    /** @description A gate, block or landmark, so the rider can find the door. Null when there isn't one. */
+                                    landmark?: string | null;
                                     city: string;
                                     pincode: string;
                                     point: {
@@ -119963,6 +120103,8 @@ export interface paths {
                                     phone: string;
                                     /** @description House, street and area */
                                     line: string;
+                                    /** @description A gate, block or landmark, so the rider can find the door. Null when there isn't one. */
+                                    landmark?: string | null;
                                     city: string;
                                     pincode: string;
                                     point: {
@@ -120269,6 +120411,8 @@ export interface paths {
                                     phone: string;
                                     /** @description House, street and area */
                                     line: string;
+                                    /** @description A gate, block or landmark, so the rider can find the door. Null when there isn't one. */
+                                    landmark?: string | null;
                                     city: string;
                                     pincode: string;
                                     point: {
@@ -120575,6 +120719,8 @@ export interface paths {
                                     phone: string;
                                     /** @description House, street and area */
                                     line: string;
+                                    /** @description A gate, block or landmark, so the rider can find the door. Null when there isn't one. */
+                                    landmark?: string | null;
                                     city: string;
                                     pincode: string;
                                     point: {

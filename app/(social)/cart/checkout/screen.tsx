@@ -6,7 +6,7 @@ import { Button, ButtonLink, Icon, Input } from "@/components/ui";
 import { Empty } from "@/components/social/PostList";
 import { useMe, useOnSignedOut, useSignInFirst } from "@/components/social/session";
 import { CheckoutCoupons } from "@/components/coupons/CheckoutCoupons";
-import { DropLocation } from "@/components/shop/DropLocation";
+import { DropLocation, PLACE_FIELDS } from "@/components/shop/DropLocation";
 import { PriceLine } from "@/components/stays/pieces";
 import { CartLines } from "@/components/store/CartLines";
 import { CARTS, useCart, type Cart } from "@/components/store/cart";
@@ -65,7 +65,9 @@ function CheckoutForm({ cart, shop, module }: { cart: Cart; shop: StoreDetail; m
   const api = STORE_API[module];
   const grocery = module === "grocery";
   const [method, setMethod] = useState<Method>(shop.setup.delivery ? "delivery" : "pickup");
-  const [address, setAddress] = useState<DeliveryAddress>({ name: "", phone: "", line: "", city: shop.city, pincode: "", point: null });
+  const [address, setAddress] = useState<DeliveryAddress>({ name: "", phone: "", line: "", landmark: "", city: shop.city, pincode: "", point: null });
+  /** The pin was set here, not carried over from an earlier order. */
+  const [pinned, setPinned] = useState(false);
   const [note, setNote] = useState("");
   const [code, setCode] = useState<string | null>(null);
   const [slot, setSlot] = useState<SlotChoice | null>(null);
@@ -88,7 +90,7 @@ function CheckoutForm({ cart, shop, module }: { cart: Cart; shop: StoreDetail; m
         now.name || now.phone || now.line
           ? now
           : last
-            ? { name: last.name, phone: last.phone, line: last.line, city: last.city, pincode: last.pincode, point: last.point ?? null }
+            ? { name: last.name, phone: last.phone, line: last.line, landmark: last.landmark ?? "", city: last.city, pincode: last.pincode, point: last.point ?? null }
             : { name: me?.name ?? "", phone: (me?.phone ?? "").replace(/\D/g, "").slice(-10), line: "", city: me?.city || shop.city, pincode: "", point: null },
       );
     });
@@ -100,7 +102,8 @@ function CheckoutForm({ cart, shop, module }: { cart: Cart; shop: StoreDetail; m
   const lines = cart.items.map((i) => ({ productId: i.productId, variantId: i.variantId, quantity: i.quantity }));
   // The fee and the radius depend on where it goes; the address counts once it can be found on the map.
   const findable = !!address.point || (/^[1-9]\d{5}$/.test(address.pincode) && address.line.trim().length >= 5);
-  const drop = delivery && findable ? { line: address.line.trim(), city: address.city.trim(), pincode: address.pincode, point: address.point ?? null } : undefined;
+  const gate = address.landmark?.trim();
+  const drop = delivery && findable ? { line: address.line.trim(), city: address.city.trim(), pincode: address.pincode, ...(gate ? { landmark: gate } : {}), point: address.point ?? null } : undefined;
   const key = JSON.stringify([lines, method, drop, code]);
   const current = priced?.key === key ? priced : null;
   const quote = current?.quote ?? null;
@@ -129,7 +132,11 @@ function CheckoutForm({ cart, shop, module }: { cart: Cart; shop: StoreDetail; m
 
   const stock = new Map((quote ?? priced?.quote)?.lines.map((l) => [l.variantId, l.stock]) ?? []);
   const set = (field: keyof DeliveryAddress) => (text: string) =>
-    setAddress((now) => ({ ...now, [field]: field === "phone" ? digits(text, 10) : field === "pincode" ? digits(text, 6) : text }));
+    setAddress((now) => ({
+      ...now,
+      [field]: field === "phone" ? digits(text, 10) : field === "pincode" ? digits(text, 6) : text,
+      ...(!pinned && PLACE_FIELDS.includes(field) ? { point: null } : {}),
+    }));
   const fieldErrors: Partial<Record<keyof DeliveryAddress, string>> = delivery
     ? {
         ...(address.name.trim().length < 2 ? { name: "Enter the name to deliver to" } : {}),
@@ -158,7 +165,18 @@ function CheckoutForm({ cart, shop, module }: { cart: Cart; shop: StoreDetail; m
     const body = {
       lines,
       method,
-      ...(delivery ? { address: { ...address, name: address.name.trim(), line: address.line.trim(), city: address.city.trim(), point: address.point ?? null } } : {}),
+      ...(delivery
+        ? {
+            address: {
+              ...address,
+              name: address.name.trim(),
+              line: address.line.trim(),
+              city: address.city.trim(),
+              ...(address.landmark?.trim() ? { landmark: address.landmark.trim() } : { landmark: undefined }),
+              point: address.point ?? null,
+            },
+          }
+        : {}),
       ...(applied ? { coupon: applied.code } : {}),
       ...(note.trim() ? { note: note.trim() } : {}),
       ...(needsSlot && slot ? { slot } : {}),
@@ -228,9 +246,19 @@ function CheckoutForm({ cart, shop, module }: { cart: Cart; shop: StoreDetail; m
             autoComplete="street-address"
             error={show(fieldErrors.line)}
           />
+          <Input
+            label="Gate or landmark"
+            value={address.landmark ?? ""}
+            onChange={(e) => set("landmark")(e.target.value)}
+            maxLength={120}
+            placeholder="Optional: north gate, block C"
+          />
           <DropLocation
             point={address.point ?? null}
-            onLocated={(point, found) => setAddress((now) => ({ ...now, point, city: found.city && !now.city.trim() ? found.city : now.city }))}
+            onLocated={(point, found) => {
+              setPinned(true);
+              setAddress((now) => ({ ...now, point, city: found.city && !now.city.trim() ? found.city : now.city }));
+            }}
             onClear={() => setAddress((now) => ({ ...now, point: null }))}
           />
           <div className={styles.pair}>

@@ -107,7 +107,8 @@ export function byGroup<T extends { group?: string }>(products: readonly T[]) {
 }
 
 /** "4-1, Main Road, Madhapur, Hyderabad 500081" */
-export const pickupLine = (at: { line: string; city: string; pincode: string }) => `${at.line}, ${at.city} ${at.pincode}`;
+export const pickupLine = (at: { line: string; landmark?: string | null; city: string; pincode: string }) =>
+  [at.line, at.landmark, `${at.city} ${at.pincode}`].filter(Boolean).join(", ");
 
 export const readyLine = (days: number) => (days <= 1 ? "Ready in 1 day" : `Ready in ${days} days`);
 

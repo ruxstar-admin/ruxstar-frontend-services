@@ -225,6 +225,8 @@ export interface DeliveryAddress {
   name: string;
   phone: string;
   line: string;
+  /** Gate, block or landmark. Optional. */
+  landmark?: string | null;
   city: string;
   pincode: string;
   point?: Point | null;
@@ -312,6 +314,7 @@ export interface OrderAddressView {
   name: string;
   phone: string;
   line: string;
+  landmark?: string | null;
   city: string;
   pincode: string;
   point: Point | null;

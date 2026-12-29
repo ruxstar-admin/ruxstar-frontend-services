@@ -283,7 +283,7 @@ export function ShopOrderDetails<T extends ShopOrder | TeamOrder>({ order, desk,
         <h2 className={styles.overline}>{order.method === "pickup" ? "Customer collects" : "Deliver to"}</h2>
         <div className={styles.panel}>
           <strong>{address.name}</strong>
-          <p className={styles.small}>{order.method === "pickup" ? "Collecting from your shop. Check the order number before you hand it over." : `${address.line}, ${address.city} ${address.pincode}`}</p>
+          <p className={styles.small}>{order.method === "pickup" ? "Collecting from your shop. Check the order number before you hand it over." : [address.line, address.landmark, `${address.city} ${address.pincode}`].filter(Boolean).join(", ")}</p>
           <a href={`tel:+91${address.phone}`} className={styles.label}>
             {address.phone}
           </a>

@@ -145,7 +145,7 @@ function OrderCase({ o, module, onChanged }: { o: ConsoleOrder; module: StoreMod
 
       <dl className={styles.facts}>
         <Fact label="Customer" value={[o.customer.name, o.customer.phone].filter(Boolean).join(" · ")} />
-        {o.address && <Fact label="Deliver to" value={`${o.address.name} · ${o.address.phone} · ${o.address.line}, ${o.address.city} ${o.address.pincode}`} />}
+        {o.address && <Fact label="Deliver to" value={[o.address.name, o.address.phone, o.address.line, o.address.landmark, `${o.address.city} ${o.address.pincode}`].filter(Boolean).join(" · ")} />}
         {o.slot && <Fact label="Delivery time" value={slotText(o.slot)} />}
         {o.delivery && <Fact label="Rider trip" value={o.delivery.status.replace(/_/g, " ")} />}
         <Fact label="Commission" value={money(o.commission)} />

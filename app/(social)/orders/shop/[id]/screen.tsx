@@ -291,7 +291,7 @@ function OrderView({ o, fresh, onChanged, module }: { o: StoreOrder; fresh: bool
         <div className={order.panel}>
           <span className={order.overline}>Delivering to</span>
           <p className={order.small}>{`${o.address.name} · ${o.address.phone}`}</p>
-          <p className={order.small}>{`${o.address.line}, ${o.address.city} ${o.address.pincode}`}</p>
+          <p className={order.small}>{[o.address.line, o.address.landmark, `${o.address.city} ${o.address.pincode}`].filter(Boolean).join(", ")}</p>
         </div>
       )}
 

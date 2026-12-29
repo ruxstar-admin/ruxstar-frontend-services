@@ -8,6 +8,9 @@ import styles from "./order.module.css";
 
 const LOCATE_TIMEOUT_MS = 10_000;
 
+/** Editing one of these means a pin from an earlier order may be for another place, so it is dropped and looked up again. */
+export const PLACE_FIELDS: readonly string[] = ["line", "landmark", "city", "pincode"];
+
 const here = () =>
   new Promise<GeolocationPosition>((resolve, reject) =>
     navigator.geolocation.getCurrentPosition(resolve, reject, { enableHighAccuracy: true, timeout: LOCATE_TIMEOUT_MS, maximumAge: 0 }),
@@ -72,6 +75,7 @@ export function DropLocation({ point, onLocated, onClear }: DropLocationProps) {
         </div>
       )}
       {note && <p className={styles.locateNote}>{note}</p>}
+      {!point && <p className={styles.faint}>Pin your location, or we look the address up. Delivery needs one of those so a rider can reach you.</p>}
     </div>
   );
 }
