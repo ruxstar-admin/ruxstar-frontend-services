@@ -456,6 +456,9 @@ function OrderForm({ shop, initialProduct }: { shop: Shop; initialProduct?: stri
               />
             </label>
           )}
+          {terms && (
+            <p className={styles.faint}>{`Files are deleted ${terms.filesDays} days after delivery, or soon after an order is cancelled. A file you upload and don't order is deleted after 24 hours.`}</p>
+          )}
         </section>
       )}
 
