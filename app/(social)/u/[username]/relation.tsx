@@ -350,7 +350,44 @@ function OwnMenu({ onShare }: { onShare: () => void }) {
   );
 }
 
-/** Beside the username: Edit profile, the vendor portal and delivery (only for people approved for them) and More on yours, Follow and More on someone else's, Join for signed-out visitors. */
+/** One grid button for the vendor portal and delivery, listing only what the person is approved for. */
+function WorkMenu({ vendor, delivery }: { vendor: boolean; delivery: boolean }) {
+  const { open, setOpen, root, trigger, list } = useMenu();
+  return (
+    <div className={menu.menuRoot} ref={root}>
+      <button
+        ref={trigger}
+        type="button"
+        className={menu.iconButton}
+        aria-label="Shop and delivery"
+        title="Shop and delivery"
+        aria-haspopup="menu"
+        aria-expanded={open}
+        onClick={() => setOpen(!open)}
+      >
+        <Icon name="grid" size={22} />
+      </button>
+      {open && (
+        <div ref={list} className={menu.menu} role="menu" aria-label="Shop and delivery">
+          {vendor && (
+            <Link href="/vendor" role="menuitem" className={menu.menuItem}>
+              <Icon name="store" size={18} />
+              Shop
+            </Link>
+          )}
+          {delivery && (
+            <Link href="/verify/delivery" role="menuitem" className={menu.menuItem}>
+              <Icon name="bicycle" size={18} />
+              Delivery
+            </Link>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
+/** Beside the username: Edit profile, a grid button for the vendor portal and delivery (only for people approved for them) and More on yours, Follow and More on someone else's, Join for signed-out visitors. */
 export function ProfileActions({ vendor = false, delivery = false }: { vendor?: boolean; delivery?: boolean }) {
   const me = useMe();
   const toast = useToast();
@@ -373,27 +410,14 @@ export function ProfileActions({ vendor = false, delivery = false }: { vendor?: 
       );
     };
     // Approval happens on the server, so the profile's badge counts before the session's roles catch up.
+    const shop = me.roles.vendor || vendor;
     const partner = me.roles.delivery || delivery;
     return (
       <div className={styles.actions}>
         <ButtonLink href="/account" variant="secondary">
           Edit profile
         </ButtonLink>
-        {(me.roles.vendor || vendor) && (
-          <ButtonLink href="/vendor" className={styles.iconAction} aria-label="Open vendor portal" title="Open vendor portal">
-            <Icon name="store" size={22} />
-          </ButtonLink>
-        )}
-        {partner && (
-          <ButtonLink
-            href="/verify/delivery"
-            className={styles.iconAction}
-            aria-label="Delivery partner: use the Ruxstar Delivery app"
-            title="Delivery partner: use the Ruxstar Delivery app"
-          >
-            <Icon name="bicycle" size={22} />
-          </ButtonLink>
-        )}
+        {(shop || partner) && <WorkMenu vendor={!!shop} delivery={!!partner} />}
         <OwnMenu onShare={() => void share()} />
       </div>
     );
