@@ -278,6 +278,9 @@ export function statusOf(b: Business): { label: string; tone: "neutral" | "succe
 /** "a, b and c" */
 export const listOf = (items: string[]) => (items.length < 2 ? (items[0] ?? "") : `${items.slice(0, -1).join(", ")} and ${items.at(-1)}`);
 
+/** "Events and tournaments · Concerts & live shows"; a category and type with the same name show once. */
+export const kindLine = (category: string, type: string) => (category === type ? type : `${category} · ${type}`);
+
 export const titleCase = (text: string) => text.replace(/\b\p{L}/gu, (c) => c.toUpperCase());
 
 /** 12550 paise → "125.50"; whole rupees drop the decimals. */

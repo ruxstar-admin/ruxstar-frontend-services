@@ -17,7 +17,7 @@ import { contactSupport } from "@/lib/support";
 import { ratingLine } from "@/lib/api/reviews";
 import { MODULE_LABEL } from "@/lib/api/shops";
 import { getWork, type TeamPermission } from "@/lib/api/team";
-import { addressOf, areaLine, canOpen, deleteBusiness, listOf, MISSING_LABEL, publishBusiness, shopDesk, statusOf, vendorCatalog, type Business } from "@/lib/api/vendor";
+import { addressOf, areaLine, canOpen, deleteBusiness, kindLine, listOf, MISSING_LABEL, publishBusiness, shopDesk, statusOf, vendorCatalog, type Business } from "@/lib/api/vendor";
 import styles from "@/components/vendor/vendor.module.css";
 
 /** Matches the API's cap. */
@@ -90,7 +90,7 @@ function Details({
 
   const category = catalog.data?.categories.find((c) => c.module === b.module);
   const type = category?.types.find((t) => t.id === b.type);
-  const typeLabel = type ? `${category!.label} · ${type.label}` : MODULE_LABEL[b.module];
+  const typeLabel = type ? kindLine(category!.label, type.label) : MODULE_LABEL[b.module];
   const status = statusOf(b);
 
   /** `before` is put back when the action fails. */

@@ -160,10 +160,12 @@ export function CreateBusinessScreen() {
         >
           <div className={styles.chosen}>
             <span className={styles.identity}>
-              <span className={styles.faint}>
-                {category.label}
-                {category.beta && <BetaTag />}
-              </span>
+              {(category.label !== typeInfo.label || category.beta) && (
+                <span className={styles.faint}>
+                  {category.label !== typeInfo.label && category.label}
+                  {category.beta && <BetaTag />}
+                </span>
+              )}
               <strong>{typeInfo.label}</strong>
             </span>
             <button
