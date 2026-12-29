@@ -105,7 +105,7 @@ export function OwnerDues({ deposit, extras = [] }: { deposit: Deposit; extras?:
           <PriceLine key={x.name} label={x.name} amount={x.amount} />
         ))}
       </dl>
-      {deposit.amount > 0 && deposit.note && <span className={order.faint}>{deposit.note}</span>}
+      {deposit.amount > 0 && deposit.note && <span className={order.faint}>{`Deposit note: ${deposit.note}`}</span>}
     </>
   );
 }
