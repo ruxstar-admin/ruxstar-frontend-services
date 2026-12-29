@@ -100,6 +100,15 @@ export const money = (paise: number) =>
 export const fromLine = (shop: Pick<ShopCard, "fromPrice" | "fromUnit">) =>
   shop.fromPrice == null ? null : `From ${money(shop.fromPrice)}/${shop.fromUnit === "page" ? "page" : "unit"}`;
 
+/** Products under their headings, both in the order the shop has them. An API from before groups gives one list with no heading. */
+export function byGroup<T extends { group?: string }>(products: readonly T[]) {
+  const headings = [...new Set(products.map((p) => p.group ?? ""))];
+  return headings.map((heading) => ({ heading, products: products.filter((p) => (p.group ?? "") === heading) }));
+}
+
+/** "4-1, Main Road, Madhapur, Hyderabad 500081" */
+export const pickupLine = (at: { line: string; city: string; pincode: string }) => `${at.line}, ${at.city} ${at.pincode}`;
+
 export const readyLine = (days: number) => (days <= 1 ? "Ready in 1 day" : `Ready in ${days} days`);
 
 export const placeLine = (shop: Pick<ShopCard, "area" | "city">) => [shop.area, shop.city].filter(Boolean).join(", ");

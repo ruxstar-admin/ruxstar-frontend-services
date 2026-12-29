@@ -34,7 +34,7 @@ import {
   type Quote,
   type SizeText,
 } from "@/lib/api/orders";
-import { getShop, money, OPTION_LABELS, readyLine, type Shop, type ShopProduct } from "@/lib/api/shops";
+import { byGroup, getShop, money, OPTION_LABELS, pickupLine, readyLine, type Shop, type ShopProduct } from "@/lib/api/shops";
 import social from "@/components/social/social.module.css";
 import shopStyles from "@/components/shop/shop.module.css";
 import styles from "@/components/shop/order.module.css";
@@ -126,6 +126,8 @@ function OrderForm({ shop, initialProduct }: { shop: Shop; initialProduct?: stri
   const [ranges, setRanges] = useState<Record<string, string>>({});
   const [uploading, setUploading] = useState(false);
   const [address, setAddress] = useState<OrderAddress>({ name: "", phone: "", line: "", city: shop.city, pincode: "", point: null });
+  const [method, setMethod] = useState<"delivery" | "pickup">("delivery");
+  const pickup = method === "pickup" ? shop.pickup : null;
   const [note, setNote] = useState("");
   const [couponCode, setCouponCode] = useState<string | null>(null);
   const [priced, setPriced] = useState<{ key: string; quote: Quote | null; error: string | null } | null>(null);
@@ -168,7 +170,7 @@ function OrderForm({ shop, initialProduct }: { shop: Shop; initialProduct?: stri
     let live = true;
     Promise.all([myOrders().catch(() => null), getMe().catch(() => null)]).then(([orders, me]) => {
       if (!live) return;
-      const last = orders?.items[0]?.address;
+      const last = orders?.items.find((o) => o.method !== "pickup")?.address;
       setAddress((now) =>
         now.name || now.phone || now.line
           ? now
@@ -181,10 +183,10 @@ function OrderForm({ shop, initialProduct }: { shop: Shop; initialProduct?: stri
   }, [guest, shop.city]);
 
   // Only a per-km fee depends on where it goes; then the address counts once it can be found on the map.
-  const byDistance = shop.deliveryFee.perKm > 0;
+  const byDistance = !pickup && shop.deliveryFee.perKm > 0;
   const findable = !!address.point || (/^[1-9]\d{5}$/.test(address.pincode) && address.line.trim().length >= 5);
   const drop = byDistance && findable ? { line: address.line.trim(), city: address.city.trim(), pincode: address.pincode, point: address.point ?? null } : undefined;
-  const choiceKey = JSON.stringify([productId, options, customSize, colour, qty, fileIds, pageRanges, pages, couponCode, drop]);
+  const choiceKey = JSON.stringify([productId, options, customSize, colour, qty, fileIds, pageRanges, pages, couponCode, drop, method]);
   const priceable = !rangeError && !missing && !sizeMissing && !pagesError && qty >= 1 && !(perPage && !colour);
   const current = priceable && priced?.key === choiceKey ? priced : null;
   const quote = current?.quote ?? null;
@@ -197,7 +199,7 @@ function OrderForm({ shop, initialProduct }: { shop: Shop; initialProduct?: stri
     if (!priceable) return;
     let live = true;
     const timer = setTimeout(() => {
-      quoteOrder({ shopId: shop.id, product: productId, options, customSize, colour, quantity: qty, fileIds, pageRanges, pages, couponCode: couponCode ?? undefined, address: drop })
+      quoteOrder({ shopId: shop.id, product: productId, options, customSize, colour, quantity: qty, fileIds, pageRanges, pages, couponCode: couponCode ?? undefined, address: drop, method })
         .then((q) => live && setPriced({ key: choiceKey, quote: q, error: null }))
         .catch((err) => live && setPriced({ key: choiceKey, quote: null, error: formError(err).message }));
     }, QUOTE_DELAY_MS);
@@ -255,13 +257,13 @@ function OrderForm({ shop, initialProduct }: { shop: Shop; initialProduct?: stri
     setAddress((now) => ({ ...now, [field]: field === "phone" ? digits(text, 10) : field === "pincode" ? digits(text, 6) : text }));
   const cityOk = deliversTo(shop, address.city);
   const fieldErrors: Partial<Record<keyof OrderAddress, string>> = {
-    ...(address.name.trim().length < 2 ? { name: "Enter the name to deliver to" } : {}),
+    ...(address.name.trim().length < 2 ? { name: pickup ? "Enter the name of who will collect it" : "Enter the name to deliver to" } : {}),
     ...(!/^[6-9]\d{9}$/.test(address.phone) ? { phone: "Enter a 10-digit mobile number" } : {}),
-    ...(address.line.trim().length < 5 ? { line: "Enter the house, street and area" } : {}),
-    ...(address.city.trim().length < 2 ? { city: "Enter the city" } : {}),
-    ...(!/^[1-9]\d{5}$/.test(address.pincode) ? { pincode: "Enter the 6-digit pincode" } : {}),
+    ...(!pickup && address.line.trim().length < 5 ? { line: "Enter the house, street and area" } : {}),
+    ...(!pickup && address.city.trim().length < 2 ? { city: "Enter the city" } : {}),
+    ...(!pickup && !/^[1-9]\d{5}$/.test(address.pincode) ? { pincode: "Enter the 6-digit pincode" } : {}),
   };
-  const addressOk = Object.keys(fieldErrors).length === 0 && cityOk;
+  const addressOk = Object.keys(fieldErrors).length === 0 && (!!pickup || cityOk);
   const filled = files.length > 0 && !rangeError && !missing && !sizeMissing && qty >= 1 && !(perPage && !colour) && addressOk;
   const ready = !!quote && filled && shop.open && !uploading;
   const show = (message: string | undefined) => (checked ? message : undefined);
@@ -288,7 +290,9 @@ function OrderForm({ shop, initialProduct }: { shop: Shop; initialProduct?: stri
           quantity: qty,
           fileIds,
           pageRanges,
-          address: { ...address, name: address.name.trim(), line: address.line.trim(), city: address.city.trim() },
+          ...(pickup
+            ? { method, contact: { name: address.name.trim(), phone: address.phone } }
+            : { address: { ...address, name: address.name.trim(), line: address.line.trim(), city: address.city.trim() } }),
           note: note.trim() || undefined,
           couponCode: quote?.coupon?.code,
           returnTo: `${window.location.origin}/orders`,
@@ -305,7 +309,7 @@ function OrderForm({ shop, initialProduct }: { shop: Shop; initialProduct?: stri
     }
   };
 
-  const hint = guest ? (quote && !quote.deliveryKnown ? "Estimate, before delivery by distance" : null) : !files.length ? "Add the file to print" : rangeError ? "Check the pages to print" : missing ? `Choose a ${needs === "size" ? "size" : "paper size"}` : sizeMissing ? "Enter the width and height" : !addressOk ? "Fill in the delivery address" : null;
+  const hint = guest ? (quote && !quote.deliveryKnown ? "Estimate, before delivery by distance" : null) : !files.length ? "Add the file to print" : rangeError ? "Check the pages to print" : missing ? `Choose a ${needs === "size" ? "size" : "paper size"}` : sizeMissing ? "Enter the width and height" : !addressOk ? (pickup ? "Fill in who will collect it" : "Fill in the delivery address") : null;
 
   return (
     <div className={styles.page}>
@@ -319,7 +323,12 @@ function OrderForm({ shop, initialProduct }: { shop: Shop; initialProduct?: stri
 
       <section className={styles.section}>
         <h2 className={styles.overline}>What to print</h2>
-        <Chips options={shop.catalog.map((p) => ({ key: p.id, label: p.label }))} value={productId} onChange={pick} />
+        {byGroup(shop.catalog).map((group) => (
+          <div key={group.heading} className={styles.section} role="group" aria-label={group.heading}>
+            <span className={styles.label}>{group.heading}</span>
+            <Chips options={group.products.map((p) => ({ key: p.id as string, label: p.label }))} value={productId as string} onChange={pick} />
+          </div>
+        ))}
       </section>
 
       {product.options.map(({ option, values }) => (
@@ -462,9 +471,31 @@ function OrderForm({ shop, initialProduct }: { shop: Shop; initialProduct?: stri
         </section>
       )}
 
+      {shop.pickup && (
+        <section className={styles.section}>
+          <h2 className={styles.overline}>Delivery or pickup</h2>
+          <Chips
+            value={method}
+            onChange={setMethod}
+            options={[
+              { key: "delivery", label: "Delivery" },
+              { key: "pickup", label: "Pickup" },
+            ]}
+          />
+          {pickup && (
+            <div className={styles.panel}>
+              <strong>{`Collect from ${shop.name}`}</strong>
+              <p className={styles.small}>{pickupLine(pickup)}</p>
+              <p className={styles.small}>{`${readyLine(quote?.turnaroundDays ?? product.turnaroundDays)}. We'll tell you when to collect it.`}</p>
+              <p className={styles.faint}>No delivery charge.</p>
+            </div>
+          )}
+        </section>
+      )}
+
       {!guest && (
         <section className={styles.section}>
-          <h2 className={styles.overline}>Deliver to</h2>
+          <h2 className={styles.overline}>{pickup ? "Who will collect it" : "Deliver to"}</h2>
           <Input label="Name" value={address.name} onChange={(e) => set("name")(e.target.value)} maxLength={80} autoComplete="name" error={show(fieldErrors.name)} />
           <Input
             label="Phone"
@@ -476,44 +507,48 @@ function OrderForm({ shop, initialProduct }: { shop: Shop; initialProduct?: stri
             autoComplete="tel-national"
             error={show(fieldErrors.phone)}
           />
-          <Input
-            label="House, street and area"
-            value={address.line}
-            onChange={(e) => set("line")(e.target.value)}
-            maxLength={300}
-            autoComplete="street-address"
-            error={show(fieldErrors.line)}
-          />
-          <DropLocation
-            point={address.point ?? null}
-            onLocated={(point, found) =>
-              setAddress((now) => ({
-                ...now,
-                point,
-                city: found.city && !now.city.trim() ? found.city : now.city,
-              }))
-            }
-            onClear={() => setAddress((now) => ({ ...now, point: null }))}
-          />
-          <div className={styles.pair}>
-            <Input
-              label="City"
-              value={address.city}
-              onChange={(e) => set("city")(e.target.value)}
-              maxLength={60}
-              autoComplete="address-level2"
-              error={cityOk ? show(fieldErrors.city) : `${shop.name} delivers to ${shop.cities.map(titleCase).join(", ") || shop.city} only`}
-            />
-            <Input
-              label="Pincode"
-              value={address.pincode}
-              onChange={(e) => set("pincode")(e.target.value)}
-              inputMode="numeric"
-              maxLength={6}
-              autoComplete="postal-code"
-              error={show(fieldErrors.pincode)}
-            />
-          </div>
+          {!pickup && (
+            <>
+              <Input
+                label="House, street and area"
+                value={address.line}
+                onChange={(e) => set("line")(e.target.value)}
+                maxLength={300}
+                autoComplete="street-address"
+                error={show(fieldErrors.line)}
+              />
+              <DropLocation
+                point={address.point ?? null}
+                onLocated={(point, found) =>
+                  setAddress((now) => ({
+                    ...now,
+                    point,
+                    city: found.city && !now.city.trim() ? found.city : now.city,
+                  }))
+                }
+                onClear={() => setAddress((now) => ({ ...now, point: null }))}
+              />
+              <div className={styles.pair}>
+                <Input
+                  label="City"
+                  value={address.city}
+                  onChange={(e) => set("city")(e.target.value)}
+                  maxLength={60}
+                  autoComplete="address-level2"
+                  error={cityOk ? show(fieldErrors.city) : `${shop.name} delivers to ${shop.cities.map(titleCase).join(", ") || shop.city} only`}
+                />
+                <Input
+                  label="Pincode"
+                  value={address.pincode}
+                  onChange={(e) => set("pincode")(e.target.value)}
+                  inputMode="numeric"
+                  maxLength={6}
+                  autoComplete="postal-code"
+                  error={show(fieldErrors.pincode)}
+                />
+              </div>
+            </>
+          )}
           <label className={styles.label} htmlFor="order-note">
             Note for the shop
           </label>
@@ -546,7 +581,7 @@ function OrderForm({ shop, initialProduct }: { shop: Shop; initialProduct?: stri
         <h2 className={styles.overline}>Price</h2>
         <div className={styles.panel}>
           {quote ? (
-            <PriceList price={quote} pricing={product.pricing} />
+            <PriceList price={pickup ? { ...quote, deliveryKnown: undefined } : quote} pricing={product.pricing} />
           ) : (
             <p className={quoteError ? styles.error : styles.faint}>
               {quoteError ?? (missing ? `Choose a ${needs === "size" ? "size" : "paper size"} to see the price.` : rangeError ? "Check the pages to print to see the price." : pagesError ? "Enter the number of pages to see the price." : sizeMissing ? "Enter the width and height to see the price." : "Working out the price…")}

@@ -16,6 +16,7 @@ import {
   getShop,
   money,
   OPTION_LABELS,
+  pickupLine,
   placeLine,
   productPrice,
   readyLine,
@@ -129,6 +130,11 @@ function ShopView({ shop }: { shop: Shop }) {
         <span className={styles.fact}>
           <Icon name="truck" size={18} /> {deliveryLine(shop)}
         </span>
+        {shop.pickup && (
+          <span className={styles.fact}>
+            <Icon name="map-pin" size={18} /> {`Pickup from ${pickupLine(shop.pickup)}`}
+          </span>
+        )}
         {shop.minOrder > 0 && (
           <span className={styles.fact}>
             <Icon name="wallet" size={18} /> Minimum order {money(shop.minOrder)}

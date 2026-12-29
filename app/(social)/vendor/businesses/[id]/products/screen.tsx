@@ -10,6 +10,7 @@ import { useLoad } from "@/components/vendor/use-load";
 import { formError } from "@/lib/api/account";
 import { ApiError } from "@/lib/api/client";
 import { paiseOf, rupeeInput, rupeesText, shopDesk, titleCase, vendorCatalog, type Business, type BusinessCatalog, type PodProduct } from "@/lib/api/vendor";
+import { byGroup } from "@/lib/api/shops";
 import styles from "@/components/vendor/vendor.module.css";
 
 const OTHER_CITY = "Other city";
@@ -37,6 +38,7 @@ function Form({ id, team, business, catalog }: { id: string; team: boolean; busi
   const [feeBase, setFeeBase] = useState(pod.deliveryFee.base ? rupeesText(pod.deliveryFee.base) : "");
   const [feeKm, setFeeKm] = useState(pod.deliveryFee.includedKm);
   const [feePerKm, setFeePerKm] = useState(pod.deliveryFee.perKm ? rupeesText(pod.deliveryFee.perKm) : "");
+  const [pickup, setPickup] = useState(pod.pickup);
   const [problem, setProblem] = useState<string | null>(null);
   const [failure, setFailure] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
@@ -82,6 +84,7 @@ function Form({ id, team, business, catalog }: { id: string; team: boolean; busi
         products,
         serveAll,
         cities,
+        pickup,
         turnaroundDays: turnaround,
         minOrder: paiseOf(minOrder) ?? 0,
         deliveryFee: { base, includedKm: perKm ? feeKm : 0, perKm },
@@ -108,13 +111,18 @@ function Form({ id, team, business, catalog }: { id: string; team: boolean; busi
       }}
     >
       <h2 className={styles.overline}>What you print</h2>
-      <div className={styles.switches}>
-        {catalog.podProducts.map((info) => (
-          <Switch key={info.id} checked={products.includes(info.id)} onChange={(on) => toggle(info.id, on)} description={info.description}>
-            {info.label}
-          </Switch>
-        ))}
-      </div>
+      {byGroup(catalog.podProducts).map((group) => (
+        <div key={group.heading} role="group" aria-label={group.heading}>
+          <span className={styles.label}>{group.heading}</span>
+          <div className={styles.switches}>
+            {group.products.map((info) => (
+              <Switch key={info.id} checked={products.includes(info.id)} onChange={(on) => toggle(info.id, on)} description={info.description}>
+                {info.label}
+              </Switch>
+            ))}
+          </div>
+        </div>
+      ))}
       {dropped.length > 0 && <p className={styles.warn}>Prices you set for products you turn off are removed when you save.</p>}
 
       <h2 className={styles.overline}>Where you deliver</h2>
@@ -173,6 +181,13 @@ function Form({ id, team, business, catalog }: { id: string; team: boolean; busi
           )}
         </>
       )}
+
+      <h2 className={styles.overline}>Pickup</h2>
+      <div className={styles.switches}>
+        <Switch checked={pickup} onChange={setPickup} description="They pay no delivery charge, and everyone can see your shop's street address">
+          Customers can collect from your shop
+        </Switch>
+      </div>
 
       <h2 className={styles.overline}>Delivery charge</h2>
       <Input

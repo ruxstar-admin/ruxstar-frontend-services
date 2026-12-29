@@ -24021,6 +24021,8 @@ export interface paths {
                                     /** @description A password-protected PDF: pages can't be chosen, so all of them print */
                                     locked?: boolean;
                                 }[];
+                                method: "delivery" | "pickup";
+                                /** @description Where it goes. On a pickup, who collects it and where the shop is */
                                 address: {
                                     name: string;
                                     /** @description 10 digits */
@@ -24281,6 +24283,8 @@ export interface paths {
                                     /** @description A password-protected PDF: pages can't be chosen, so all of them print */
                                     locked?: boolean;
                                 }[];
+                                method: "delivery" | "pickup";
+                                /** @description Where it goes. On a pickup, who collects it and where the shop is */
                                 address: {
                                     name: string;
                                     /** @description 10 digits */
@@ -24553,6 +24557,8 @@ export interface paths {
                                     /** @description A password-protected PDF: pages can't be chosen, so all of them print */
                                     locked?: boolean;
                                 }[];
+                                method: "delivery" | "pickup";
+                                /** @description Where it goes. On a pickup, who collects it and where the shop is */
                                 address: {
                                     name: string;
                                     /** @description 10 digits */
@@ -24824,6 +24830,8 @@ export interface paths {
                                     /** @description A password-protected PDF: pages can't be chosen, so all of them print */
                                     locked?: boolean;
                                 }[];
+                                method: "delivery" | "pickup";
+                                /** @description Where it goes. On a pickup, who collects it and where the shop is */
                                 address: {
                                     name: string;
                                     /** @description 10 digits */
@@ -25175,6 +25183,8 @@ export interface paths {
                                     /** @description A password-protected PDF: pages can't be chosen, so all of them print */
                                     locked?: boolean;
                                 }[];
+                                method: "delivery" | "pickup";
+                                /** @description Where it goes. On a pickup, who collects it and where the shop is */
                                 address: {
                                     name: string;
                                     /** @description 10 digits */
@@ -25419,6 +25429,8 @@ export interface paths {
                                     /** @description A password-protected PDF: pages can't be chosen, so all of them print */
                                     locked?: boolean;
                                 }[];
+                                method: "delivery" | "pickup";
+                                /** @description Where it goes. On a pickup, who collects it and where the shop is */
                                 address: {
                                     name: string;
                                     /** @description 10 digits */
@@ -47153,6 +47165,8 @@ export interface paths {
                                 podProducts: {
                                     /** @enum {unknown} */
                                     id: "tshirts" | "hoodies" | "jerseys" | "business_cards" | "posters" | "flex_banners" | "stickers" | "invitations" | "photo_prints" | "documents";
+                                    /** @description The heading customers see it under: Documents & cards, Posters, banners & photos, or Merchandise */
+                                    group: string;
                                     label: string;
                                     description: string;
                                     pricing: "per_unit" | "per_page";
@@ -47325,6 +47339,8 @@ export interface paths {
                                         /** @description Amount in paise */
                                         perKm: number;
                                     };
+                                    /** @description Customers can collect from the shop, and see its street address */
+                                    pickup: boolean;
                                 } | null;
                                 status: "draft" | "live";
                                 /** @description A live business takes orders and bookings only while open */
@@ -47516,6 +47532,8 @@ export interface paths {
                                         /** @description Amount in paise */
                                         perKm: number;
                                     };
+                                    /** @description Customers can collect from the shop, and see its street address */
+                                    pickup: boolean;
                                 } | null;
                                 status: "draft" | "live";
                                 /** @description A live business takes orders and bookings only while open */
@@ -47687,6 +47705,8 @@ export interface paths {
                                         /** @description Amount in paise */
                                         perKm: number;
                                     };
+                                    /** @description Customers can collect from the shop, and see its street address */
+                                    pickup: boolean;
                                 } | null;
                                 status: "draft" | "live";
                                 /** @description A live business takes orders and bookings only while open */
@@ -47929,6 +47949,8 @@ export interface paths {
                                         /** @description Amount in paise */
                                         perKm: number;
                                     };
+                                    /** @description Customers can collect from the shop, and see its street address */
+                                    pickup: boolean;
                                 } | null;
                                 status: "draft" | "live";
                                 /** @description A live business takes orders and bookings only while open */
@@ -48014,6 +48036,8 @@ export interface paths {
                     "application/json": {
                         products?: ("tshirts" | "hoodies" | "jerseys" | "business_cards" | "posters" | "flex_banners" | "stickers" | "invitations" | "photo_prints" | "documents")[];
                         serveAll?: boolean;
+                        /** @description Let customers collect from the shop. Needs its street address and pincode, which they then see */
+                        pickup?: boolean;
                         cities?: string[];
                         turnaroundDays?: number;
                         /** @description Paise */
@@ -48154,6 +48178,8 @@ export interface paths {
                                         /** @description Amount in paise */
                                         perKm: number;
                                     };
+                                    /** @description Customers can collect from the shop, and see its street address */
+                                    pickup: boolean;
                                 } | null;
                                 status: "draft" | "live";
                                 /** @description A live business takes orders and bookings only while open */
@@ -48326,6 +48352,8 @@ export interface paths {
                                         /** @description Amount in paise */
                                         perKm: number;
                                     };
+                                    /** @description Customers can collect from the shop, and see its street address */
+                                    pickup: boolean;
                                 } | null;
                                 status: "draft" | "live";
                                 /** @description A live business takes orders and bookings only while open */
@@ -48504,6 +48532,8 @@ export interface paths {
                                         /** @description Amount in paise */
                                         perKm: number;
                                     };
+                                    /** @description Customers can collect from the shop, and see its street address */
+                                    pickup: boolean;
                                 } | null;
                                 status: "draft" | "live";
                                 /** @description A live business takes orders and bookings only while open */
@@ -48679,6 +48709,8 @@ export interface paths {
                                         /** @description Amount in paise */
                                         perKm: number;
                                     };
+                                    /** @description Customers can collect from the shop, and see its street address */
+                                    pickup: boolean;
                                 } | null;
                                 status: "draft" | "live";
                                 /** @description A live business takes orders and bookings only while open */
@@ -48855,6 +48887,8 @@ export interface paths {
                                         /** @description Amount in paise */
                                         perKm: number;
                                     };
+                                    /** @description Customers can collect from the shop, and see its street address */
+                                    pickup: boolean;
                                 } | null;
                                 status: "draft" | "live";
                                 /** @description A live business takes orders and bookings only while open */
@@ -49031,6 +49065,8 @@ export interface paths {
                                         /** @description Amount in paise */
                                         perKm: number;
                                     };
+                                    /** @description Customers can collect from the shop, and see its street address */
+                                    pickup: boolean;
                                 } | null;
                                 status: "draft" | "live";
                                 /** @description A live business takes orders and bookings only while open */
@@ -49263,6 +49299,8 @@ export interface paths {
                     "application/json": {
                         /** @description MongoDB ObjectId as hex */
                         shopId: string;
+                        /** @description `delivery` when left out. `pickup` has no delivery charge, and only works at shops with `pickup` */
+                        method?: "delivery" | "pickup";
                         /** @enum {unknown} */
                         product: "tshirts" | "hoodies" | "jerseys" | "business_cards" | "posters" | "flex_banners" | "stickers" | "invitations" | "photo_prints" | "documents";
                         /** @description Option to value, from the shop's catalog. `size` (or `paperSize` for documents) is required. */
@@ -49457,6 +49495,8 @@ export interface paths {
                                     /** @description A password-protected PDF: pages can't be chosen, so all of them print */
                                     locked?: boolean;
                                 }[];
+                                method: "delivery" | "pickup";
+                                /** @description Where it goes. On a pickup, who collects it and where the shop is */
                                 address: {
                                     name: string;
                                     /** @description 10 digits */
@@ -49651,6 +49691,8 @@ export interface paths {
                     "application/json": {
                         /** @description MongoDB ObjectId as hex */
                         shopId: string;
+                        /** @description `delivery` when left out. `pickup` has no delivery charge, and only works at shops with `pickup` */
+                        method?: "delivery" | "pickup";
                         /** @enum {unknown} */
                         product: "tshirts" | "hoodies" | "jerseys" | "business_cards" | "posters" | "flex_banners" | "stickers" | "invitations" | "photo_prints" | "documents";
                         /** @description Option to value, from the shop's catalog. `size` (or `paperSize` for documents) is required. */
@@ -49677,7 +49719,7 @@ export interface paths {
                             unit: "cm" | "in" | "ft";
                         };
                         fileIds: string[];
-                        address: {
+                        address?: {
                             name: string;
                             /** @description 10 digits */
                             phone: string;
@@ -49690,6 +49732,12 @@ export interface paths {
                                 lat: number;
                                 lng: number;
                             } | null;
+                        };
+                        /** @description Who collects it. Needed for pickup, instead of `address` */
+                        contact?: {
+                            name: string;
+                            /** @description 10 digits */
+                            phone: string;
                         };
                         /** @description For the shop */
                         note?: string;
@@ -49738,6 +49786,8 @@ export interface paths {
                                         /** @description A password-protected PDF: pages can't be chosen, so all of them print */
                                         locked?: boolean;
                                     }[];
+                                    method: "delivery" | "pickup";
+                                    /** @description Where it goes. On a pickup, who collects it and where the shop is */
                                     address: {
                                         name: string;
                                         /** @description 10 digits */
@@ -50055,6 +50105,8 @@ export interface paths {
                                     /** @description A password-protected PDF: pages can't be chosen, so all of them print */
                                     locked?: boolean;
                                 }[];
+                                method: "delivery" | "pickup";
+                                /** @description Where it goes. On a pickup, who collects it and where the shop is */
                                 address: {
                                     name: string;
                                     /** @description 10 digits */
@@ -50302,6 +50354,8 @@ export interface paths {
                                     /** @description A password-protected PDF: pages can't be chosen, so all of them print */
                                     locked?: boolean;
                                 }[];
+                                method: "delivery" | "pickup";
+                                /** @description Where it goes. On a pickup, who collects it and where the shop is */
                                 address: {
                                     name: string;
                                     /** @description 10 digits */
@@ -50624,6 +50678,8 @@ export interface paths {
                                     /** @description A password-protected PDF: pages can't be chosen, so all of them print */
                                     locked?: boolean;
                                 }[];
+                                method: "delivery" | "pickup";
+                                /** @description Where it goes. On a pickup, who collects it and where the shop is */
                                 address: {
                                     name: string;
                                     /** @description 10 digits */
@@ -50869,6 +50925,8 @@ export interface paths {
                                     /** @description A password-protected PDF: pages can't be chosen, so all of them print */
                                     locked?: boolean;
                                 }[];
+                                method: "delivery" | "pickup";
+                                /** @description Where it goes. On a pickup, who collects it and where the shop is */
                                 address: {
                                     name: string;
                                     /** @description 10 digits */
@@ -51674,6 +51732,8 @@ export interface paths {
                                 catalog: {
                                     /** @enum {unknown} */
                                     id: "tshirts" | "hoodies" | "jerseys" | "business_cards" | "posters" | "flex_banners" | "stickers" | "invitations" | "photo_prints" | "documents";
+                                    /** @description The heading customers see it under: Documents & cards, Posters, banners & photos, or Merchandise */
+                                    group: string;
                                     label: string;
                                     description: string;
                                     pricing: "per_unit" | "per_page";
@@ -51709,6 +51769,16 @@ export interface paths {
                                     /** @description Amount in paise */
                                     perKm: number;
                                 };
+                                /** @description Where customers can collect an order; null when the shop only delivers */
+                                pickup: {
+                                    line: string;
+                                    city: string;
+                                    pincode: string;
+                                    point: {
+                                        lat: number;
+                                        lng: number;
+                                    } | null;
+                                } | null;
                                 /** @description True when the signed-in person owns this shop. False when they are signed out or it is someone else's. */
                                 yours: boolean;
                             };
@@ -99856,6 +99926,8 @@ export interface paths {
                                     /** @description A password-protected PDF: pages can't be chosen, so all of them print */
                                     locked?: boolean;
                                 }[];
+                                method: "delivery" | "pickup";
+                                /** @description Where it goes. On a pickup, who collects it and where the shop is */
                                 address: {
                                     name: string;
                                     /** @description 10 digits */
@@ -100116,6 +100188,8 @@ export interface paths {
                                     /** @description A password-protected PDF: pages can't be chosen, so all of them print */
                                     locked?: boolean;
                                 }[];
+                                method: "delivery" | "pickup";
+                                /** @description Where it goes. On a pickup, who collects it and where the shop is */
                                 address: {
                                     name: string;
                                     /** @description 10 digits */
@@ -100388,6 +100462,8 @@ export interface paths {
                                     /** @description A password-protected PDF: pages can't be chosen, so all of them print */
                                     locked?: boolean;
                                 }[];
+                                method: "delivery" | "pickup";
+                                /** @description Where it goes. On a pickup, who collects it and where the shop is */
                                 address: {
                                     name: string;
                                     /** @description 10 digits */
@@ -100659,6 +100735,8 @@ export interface paths {
                                     /** @description A password-protected PDF: pages can't be chosen, so all of them print */
                                     locked?: boolean;
                                 }[];
+                                method: "delivery" | "pickup";
+                                /** @description Where it goes. On a pickup, who collects it and where the shop is */
                                 address: {
                                     name: string;
                                     /** @description 10 digits */
@@ -101010,6 +101088,8 @@ export interface paths {
                                     /** @description A password-protected PDF: pages can't be chosen, so all of them print */
                                     locked?: boolean;
                                 }[];
+                                method: "delivery" | "pickup";
+                                /** @description Where it goes. On a pickup, who collects it and where the shop is */
                                 address: {
                                     name: string;
                                     /** @description 10 digits */
@@ -101257,6 +101337,8 @@ export interface paths {
                                     /** @description A password-protected PDF: pages can't be chosen, so all of them print */
                                     locked?: boolean;
                                 }[];
+                                method: "delivery" | "pickup";
+                                /** @description Where it goes. On a pickup, who collects it and where the shop is */
                                 address: {
                                     name: string;
                                     /** @description 10 digits */
@@ -101641,6 +101723,8 @@ export interface paths {
                                         /** @description Amount in paise */
                                         perKm: number;
                                     };
+                                    /** @description Customers can collect from the shop, and see its street address */
+                                    pickup: boolean;
                                 } | null;
                                 status: "draft" | "live";
                                 /** @description A live business takes orders and bookings only while open */
@@ -101830,6 +101914,8 @@ export interface paths {
                                         /** @description Amount in paise */
                                         perKm: number;
                                     };
+                                    /** @description Customers can collect from the shop, and see its street address */
+                                    pickup: boolean;
                                 } | null;
                                 status: "draft" | "live";
                                 /** @description A live business takes orders and bookings only while open */
@@ -101915,6 +102001,8 @@ export interface paths {
                     "application/json": {
                         products?: ("tshirts" | "hoodies" | "jerseys" | "business_cards" | "posters" | "flex_banners" | "stickers" | "invitations" | "photo_prints" | "documents")[];
                         serveAll?: boolean;
+                        /** @description Let customers collect from the shop. Needs its street address and pincode, which they then see */
+                        pickup?: boolean;
                         cities?: string[];
                         turnaroundDays?: number;
                         /** @description Paise */
@@ -102055,6 +102143,8 @@ export interface paths {
                                         /** @description Amount in paise */
                                         perKm: number;
                                     };
+                                    /** @description Customers can collect from the shop, and see its street address */
+                                    pickup: boolean;
                                 } | null;
                                 status: "draft" | "live";
                                 /** @description A live business takes orders and bookings only while open */
@@ -102227,6 +102317,8 @@ export interface paths {
                                         /** @description Amount in paise */
                                         perKm: number;
                                     };
+                                    /** @description Customers can collect from the shop, and see its street address */
+                                    pickup: boolean;
                                 } | null;
                                 status: "draft" | "live";
                                 /** @description A live business takes orders and bookings only while open */
@@ -102405,6 +102497,8 @@ export interface paths {
                                         /** @description Amount in paise */
                                         perKm: number;
                                     };
+                                    /** @description Customers can collect from the shop, and see its street address */
+                                    pickup: boolean;
                                 } | null;
                                 status: "draft" | "live";
                                 /** @description A live business takes orders and bookings only while open */
@@ -102580,6 +102674,8 @@ export interface paths {
                                         /** @description Amount in paise */
                                         perKm: number;
                                     };
+                                    /** @description Customers can collect from the shop, and see its street address */
+                                    pickup: boolean;
                                 } | null;
                                 status: "draft" | "live";
                                 /** @description A live business takes orders and bookings only while open */
@@ -102756,6 +102852,8 @@ export interface paths {
                                         /** @description Amount in paise */
                                         perKm: number;
                                     };
+                                    /** @description Customers can collect from the shop, and see its street address */
+                                    pickup: boolean;
                                 } | null;
                                 status: "draft" | "live";
                                 /** @description A live business takes orders and bookings only while open */
@@ -108300,6 +108398,8 @@ export interface paths {
                                     /** @description A password-protected PDF: pages can't be chosen, so all of them print */
                                     locked?: boolean;
                                 }[];
+                                method: "delivery" | "pickup";
+                                /** @description Where it goes. On a pickup, who collects it and where the shop is */
                                 address: {
                                     name: string;
                                     /** @description 10 digits */
@@ -108571,6 +108671,8 @@ export interface paths {
                                     /** @description A password-protected PDF: pages can't be chosen, so all of them print */
                                     locked?: boolean;
                                 }[];
+                                method: "delivery" | "pickup";
+                                /** @description Where it goes. On a pickup, who collects it and where the shop is */
                                 address: {
                                     name: string;
                                     /** @description 10 digits */
@@ -108857,6 +108959,8 @@ export interface paths {
                                     /** @description A password-protected PDF: pages can't be chosen, so all of them print */
                                     locked?: boolean;
                                 }[];
+                                method: "delivery" | "pickup";
+                                /** @description Where it goes. On a pickup, who collects it and where the shop is */
                                 address: {
                                     name: string;
                                     /** @description 10 digits */
@@ -110953,6 +111057,8 @@ export interface paths {
                                             /** @description Amount in paise */
                                             perKm: number;
                                         };
+                                        /** @description Customers can collect from the shop, and see its street address */
+                                        pickup: boolean;
                                     } | null;
                                     status: "draft" | "live";
                                     /** @description A live business takes orders and bookings only while open */
@@ -111141,6 +111247,8 @@ export interface paths {
                                             /** @description Amount in paise */
                                             perKm: number;
                                         };
+                                        /** @description Customers can collect from the shop, and see its street address */
+                                        pickup: boolean;
                                     } | null;
                                     status: "draft" | "live";
                                     /** @description A live business takes orders and bookings only while open */
@@ -111351,6 +111459,8 @@ export interface paths {
                                             /** @description Amount in paise */
                                             perKm: number;
                                         };
+                                        /** @description Customers can collect from the shop, and see its street address */
+                                        pickup: boolean;
                                     } | null;
                                     status: "draft" | "live";
                                     /** @description A live business takes orders and bookings only while open */
@@ -111552,6 +111662,8 @@ export interface paths {
                                             /** @description Amount in paise */
                                             perKm: number;
                                         };
+                                        /** @description Customers can collect from the shop, and see its street address */
+                                        pickup: boolean;
                                     } | null;
                                     status: "draft" | "live";
                                     /** @description A live business takes orders and bookings only while open */

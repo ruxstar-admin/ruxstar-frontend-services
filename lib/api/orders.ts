@@ -267,15 +267,20 @@ export function resolutionLine(problem: OrderProblem, forShop: boolean): string 
   return `${money(r.amount)} refunded${forShop && r.outcome === "partial" ? " from your share" : ""}: ${r.note}`;
 }
 
+/** A pickup order's own words for being ready and handed over. */
+export const statusLabel = (order: Pick<Order, "status"> & { method?: Order["method"] }, labels: Record<OrderStatus, string> = STATUS_LABEL) =>
+  order.method === "pickup" && order.status === "ready" ? "Ready to collect" : order.method === "pickup" && order.status === "delivered" ? "Collected" : labels[order.status];
+
 const PATH: OrderStatus[] = ["placed", "accepted", "printing", "ready", "out_for_delivery", "delivered"];
 
 /** Every step on the way, with when it happened. Skipped steps count as done. */
-export function progressOf(order: Pick<Order, "status" | "timeline">) {
-  const reached = PATH.indexOf(order.status);
-  return PATH.map((status, i) => ({
+export function progressOf(order: Pick<Order, "status" | "timeline"> & { method?: Order["method"] }) {
+  const path = order.method === "pickup" ? PATH.filter((s) => s !== "out_for_delivery") : PATH;
+  const reached = path.indexOf(order.status);
+  return path.map((status, i) => ({
     status,
-    label: STATUS_LABEL[status],
-    at: i <= reached ? order.timeline.find((t) => PATH.indexOf(t.status) >= i)?.at : undefined,
+    label: statusLabel({ status, method: order.method }),
+    at: i <= reached ? order.timeline.find((t) => path.indexOf(t.status) >= i)?.at : undefined,
   }));
 }
 
@@ -375,7 +380,7 @@ export function pickedPages(range: string, total: number): { count: number; erro
 export const fileLine = (file: PrintFile) => `${file.pages} ${file.pages === 1 ? "page" : "pages"}${file.pageRange ? ` (${file.pageRange})` : ""} · ${fileSize(file.bytes)}`;
 
 /** What the shop can move a paid order to next. Turning down is only before accepting; a rider's trip is theirs to move. */
-export function nextSteps(order: Pick<ShopOrder, "status"> & { delivery?: Pick<OrderDelivery, "status"> | null }): ShopStatus[] {
+export function nextSteps(order: Pick<ShopOrder, "status"> & { method?: Order["method"]; delivery?: Pick<OrderDelivery, "status"> | null }): ShopStatus[] {
   if (tripActive(order.delivery)) return [];
   switch (order.status) {
     case "placed":
@@ -385,7 +390,7 @@ export function nextSteps(order: Pick<ShopOrder, "status"> & { delivery?: Pick<O
     case "printing":
       return ["ready"];
     case "ready":
-      return ["out_for_delivery", "delivered"];
+      return order.method === "pickup" ? ["delivered"] : ["out_for_delivery", "delivered"];
     case "out_for_delivery":
       return ["delivered"];
     default:
@@ -401,5 +406,6 @@ export const STEP_ACTION: Record<ShopStatus, string> = {
   out_for_delivery: "Out for delivery",
   delivered: "Mark delivered",
 };
+export const stepAction = (order: { method?: Order["method"] }, status: ShopStatus) => (order.method === "pickup" && status === "delivered" ? "Mark collected" : STEP_ACTION[status]);
 
 export const fileSize = (bytes: number) => (bytes < 1024 * 1024 ? `${Math.max(1, Math.round(bytes / 1024))} KB` : `${(bytes / 1024 / 1024).toFixed(1)} MB`);

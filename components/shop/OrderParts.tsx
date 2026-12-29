@@ -11,6 +11,7 @@ import {
   PROBLEM_PHOTOS_MAX,
   progressOf,
   resolutionLine,
+  statusLabel,
   STATUS_TONE,
   tripActive,
   vehicleLine,
@@ -217,7 +218,7 @@ export function OrderRow({
   labels,
 }: {
   href: string;
-  order: Pick<Order, "orderNo" | "productLabel" | "status" | "createdAt">;
+  order: Pick<Order, "orderNo" | "productLabel" | "status" | "createdAt"> & { method?: Order["method"] };
   subtitle: string;
   /** Left out when null, as for someone on a team who can't see the shop's earnings. */
   amount: number | null;
@@ -235,7 +236,7 @@ export function OrderRow({
         </span>
         <span className={styles.rowEnd}>
           {amount !== null && <strong>{money(amount)}</strong>}
-          <Tag tone={STATUS_TONE[order.status]}>{labels[order.status]}</Tag>
+          <Tag tone={STATUS_TONE[order.status]}>{statusLabel(order, labels)}</Tag>
         </span>
       </Link>
     </li>

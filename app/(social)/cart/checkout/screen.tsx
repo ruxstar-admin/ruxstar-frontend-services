@@ -83,7 +83,7 @@ function CheckoutForm({ cart, shop, module }: { cart: Cart; shop: StoreDetail; m
     let live = true;
     Promise.all([api.myStoreOrders("all").catch(() => null), myOrders().catch(() => null), getMe().catch(() => null)]).then(([mine, prints, me]) => {
       if (!live) return;
-      const last = mine?.items.find((o) => o.address)?.address ?? prints?.items[0]?.address ?? null;
+      const last = mine?.items.find((o) => o.address)?.address ?? prints?.items.find((o) => o.method !== "pickup")?.address ?? null;
       setAddress((now) =>
         now.name || now.phone || now.line
           ? now

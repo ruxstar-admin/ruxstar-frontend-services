@@ -26,13 +26,13 @@ import {
   quantityLine,
   refundLine,
   reportProblem,
-  STATUS_LABEL,
+  statusLabel,
   STATUS_TONE,
   type Order,
   type PrintFile,
   type ProblemKind,
 } from "@/lib/api/orders";
-import { money } from "@/lib/api/shops";
+import { money, pickupLine } from "@/lib/api/shops";
 import { shrinkPhoto } from "@/lib/photo";
 import { contactSupport } from "@/lib/support";
 import { exact } from "@/lib/time";
@@ -226,7 +226,7 @@ function OrderDetails({ order, onChanged }: { order: Order; onChanged: (order: O
           <h1 className={styles.title}>{`Order #${order.orderNo}`}</h1>
           <p className={styles.small}>{inHand && order.readyBy ? `Ready by ${dayLabel(order.readyBy)}` : order.productLabel}</p>
         </div>
-        <Tag tone={STATUS_TONE[order.status]}>{STATUS_LABEL[order.status]}</Tag>
+        <Tag tone={STATUS_TONE[order.status]}>{statusLabel(order)}</Tag>
       </div>
       <OrderBusiness label="From" name={order.shop.name} href={`/b/${order.shop.id}`} />
 
@@ -311,11 +311,11 @@ function OrderDetails({ order, onChanged }: { order: Order; onChanged: (order: O
       </section>
 
       <section className={styles.section}>
-        <h2 className={styles.overline}>Deliver to</h2>
+        <h2 className={styles.overline}>{order.method === "pickup" ? "Collect from" : "Deliver to"}</h2>
         <div className={styles.panel}>
-          <strong>{order.address.name}</strong>
-          <p className={styles.small}>{`${order.address.line}, ${order.address.city} ${order.address.pincode}`}</p>
-          <p className={styles.small}>{order.address.phone}</p>
+          <strong>{order.method === "pickup" ? order.shop.name : order.address.name}</strong>
+          <p className={styles.small}>{pickupLine(order.address)}</p>
+          <p className={styles.small}>{order.method === "pickup" ? `Collected by ${order.address.name}, ${order.address.phone}` : order.address.phone}</p>
         </div>
       </section>
 

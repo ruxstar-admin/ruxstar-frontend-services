@@ -23,10 +23,11 @@ import {
   quantityLine,
   refundShopOrder,
   SHOP_STATUS_LABEL,
+  statusLabel,
+  stepAction,
   shopDeliveryOptions,
   shopOrderFileLink,
   STATUS_TONE,
-  STEP_ACTION,
   type PrintFile,
   type ShopOrder,
   type ShopStatus,
@@ -176,7 +177,7 @@ export function ShopOrderDetails<T extends ShopOrder | TeamOrder>({ order, desk,
           <h1 className={styles.title}>{`Order #${order.orderNo}`}</h1>
           <p className={styles.small}>{order.paidAt ? `Paid ${ago(order.paidAt)}` : order.productLabel}</p>
         </div>
-        <Tag tone={STATUS_TONE[order.status]}>{SHOP_STATUS_LABEL[order.status]}</Tag>
+        <Tag tone={STATUS_TONE[order.status]}>{statusLabel(order, SHOP_STATUS_LABEL)}</Tag>
       </div>
       <OrderBusiness label="For your business" name={order.shop.name} href={team ? undefined : `/vendor/businesses/${order.shop.id}`} />
 
@@ -238,11 +239,11 @@ export function ShopOrderDetails<T extends ShopOrder | TeamOrder>({ order, desk,
             {steps.map((status) =>
               status === "rejected" ? (
                 <Button key={status} variant="secondary" size="lg" disabled={!!moving} onClick={() => setRejecting(true)}>
-                  {STEP_ACTION[status]}
+                  {stepAction(order, status)}
                 </Button>
               ) : (
                 <Button key={status} size="lg" loading={moving === status} disabled={!!moving && moving !== status} onClick={() => void move(status)}>
-                  {STEP_ACTION[status]}
+                  {stepAction(order, status)}
                 </Button>
               ),
             )}
@@ -250,7 +251,7 @@ export function ShopOrderDetails<T extends ShopOrder | TeamOrder>({ order, desk,
         )
       )}
 
-      <DeliverySection order={order} desk={desk} canManage={can("orders.move")} onChanged={onChanged} />
+      {order.method !== "pickup" && <DeliverySection order={order} desk={desk} canManage={can("orders.move")} onChanged={onChanged} />}
 
       {!closed && (
         <section className={styles.section}>
@@ -279,10 +280,10 @@ export function ShopOrderDetails<T extends ShopOrder | TeamOrder>({ order, desk,
       </section>
 
       <section className={styles.section}>
-        <h2 className={styles.overline}>Deliver to</h2>
+        <h2 className={styles.overline}>{order.method === "pickup" ? "Customer collects" : "Deliver to"}</h2>
         <div className={styles.panel}>
           <strong>{address.name}</strong>
-          <p className={styles.small}>{`${address.line}, ${address.city} ${address.pincode}`}</p>
+          <p className={styles.small}>{order.method === "pickup" ? "Collecting from your shop. Check the order number before you hand it over." : `${address.line}, ${address.city} ${address.pincode}`}</p>
           <a href={`tel:+91${address.phone}`} className={styles.label}>
             {address.phone}
           </a>

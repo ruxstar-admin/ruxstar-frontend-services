@@ -57,7 +57,7 @@ function SalesList({ view, business }: { view: ShopOrderView; business?: string 
   return (
     <ul className={styles.rows}>
       {items.map((o) => (
-        <OrderRow key={o.id} href={`/vendor/orders/${o.id}`} order={o} subtitle={`${o.shop.name} · ${titleCase(o.address.city)}`} amount={o.price.payout} labels={SHOP_STATUS_LABEL} />
+        <OrderRow key={o.id} href={`/vendor/orders/${o.id}`} order={o} subtitle={`${o.shop.name} · ${o.method === "pickup" ? "Pickup" : titleCase(o.address.city)}`} amount={o.price.payout} labels={SHOP_STATUS_LABEL} />
       ))}
       {hasMore && <li ref={sentinel} className={social.sentinel} aria-hidden />}
       {loadingMore && <SkeletonRows count={1} />}
