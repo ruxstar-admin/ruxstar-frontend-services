@@ -11,15 +11,15 @@ import { Timeline } from "@/components/stays/pieces";
 import { formError } from "@/lib/api/account";
 import { ApiError } from "@/lib/api/client";
 import { money } from "@/lib/api/shops";
-import { deskCancel, deskReservation, markMovedIn, markMoveOut, type DeskReservation } from "@/lib/api/stays";
+import { deskCancel, deskReservation, markMovedIn, markMoveOut, receiveRent, remindRent, setRentNote, type DeskReservation } from "@/lib/api/stays";
 import { offerWord } from "@/lib/coupons";
-import { bedsText, dayShort, depositLine, extrasLine, istToday, momentText, PAYOUT_LABEL, STAY_STATUS, stayText, stayTimeline } from "@/lib/stays";
+import { bedsText, dayShort, depositLine, extrasLine, istToday, momentText, PAYOUT_LABEL, rentText, STAY_STATUS, stayText, stayTimeline } from "@/lib/stays";
 import order from "@/components/shop/order.module.css";
 import events from "@/components/events/events.module.css";
 import styles from "@/components/stays/stays.module.css";
 
-type Busy = "in" | "out" | "cancel" | null;
-type Open = "out" | "cancel" | null;
+type Busy = "in" | "out" | "cancel" | "note" | "remind" | "rent" | null;
+type Open = "out" | "cancel" | "rent" | null;
 
 const CANCELLED_BY = { customer: "Cancelled by the tenant", property: "Cancelled by you", ruxstar: "Cancelled by Ruxstar", system: "Not paid in time" } as const;
 
@@ -31,6 +31,7 @@ function ReservationView({ item, onChanged }: { item: DeskReservation; onChanged
   const [outDay, setOutDay] = useState(() => istToday());
   const [outReason, setOutReason] = useState("");
   const [cancelReason, setCancelReason] = useState("");
+  const [note, setNote] = useState(item.rent?.note ?? "");
   const key = useActionKey();
   const status = STAY_STATUS[item.status];
   const cancelled = item.status === "cancelled";
@@ -56,6 +57,10 @@ function ReservationView({ item, onChanged }: { item: DeskReservation; onChanged
     const body = { ...(outDay !== today ? { on: outDay } : {}), ...(outReason.trim() ? { reason: outReason.trim() } : {}) };
     return run("out", `out:${item.id}:${JSON.stringify(body)}`, (k) => markMoveOut(item.id, body, k));
   };
+  const rent = item.rent;
+  const saveNote = () => run("note", `note:${item.id}:${note.trim()}`, (k) => setRentNote(item.id, note.trim() || null, k));
+  const remind = () => run("remind", `remind:${item.id}:${today}`, (k) => remindRent(item.id, k));
+  const received = (paidUntil: string) => run("rent", `rent:${item.id}:${paidUntil}`, (k) => receiveRent(item.id, paidUntil, k));
   const cancel = () => run("cancel", `cancel:${item.id}:${cancelReason.trim()}`, (k) => deskCancel(item.id, cancelReason.trim(), k));
 
   return (
@@ -126,6 +131,47 @@ function ReservationView({ item, onChanged }: { item: DeskReservation; onChanged
       )}
       {!item.canMoveIn && !item.movedInAt && item.status === "confirmed" && can("stays.movein") && item.moveIn > today && (
         <p className={order.faint}>{`You can mark them moved in from ${dayShort(item.moveIn)}.`}</p>
+      )}
+
+      {rent && (
+        <div className={order.panel}>
+          <strong>{rentText(rent)}</strong>
+          <p className={order.small}>The tenant is reminded at 9 am every day in the last 7 days. Later rent is paid to you directly, not on Ruxstar.</p>
+          {!can("stays.movein") && rent.note && <p className={order.small}>{`Your note: ${rent.note}`}</p>}
+          {can("stays.movein") && (
+            <>
+              <TextArea label="Note for the tenant (optional)" value={note} onChange={setNote} max={70} placeholder="Like “Please pay at the front desk”" />
+              <p className={order.faint}>It’s shown on their stay and added to every rent reminder.</p>
+              {open === "rent" ? (
+                <>
+                  <p className={order.small}>{`Rent received for the next month? It will be paid until ${dayShort(rent.next)} and the tenant is told. This only keeps track; no money moves on Ruxstar.`}</p>
+                  <div className={order.actions}>
+                    <Button loading={busy === "rent"} disabled={!!busy} onClick={() => void received(rent.paidUntil)}>
+                      Yes, rent received
+                    </Button>
+                    <Button variant="ghost" disabled={!!busy} onClick={() => setOpen(null)}>
+                      Not now
+                    </Button>
+                  </div>
+                </>
+              ) : (
+                <div className={order.actions}>
+                  {note.trim() !== (rent.note ?? "") && (
+                    <Button variant="secondary" loading={busy === "note"} disabled={!!busy} onClick={() => void saveNote()}>
+                      Save note
+                    </Button>
+                  )}
+                  <Button variant="secondary" loading={busy === "remind"} disabled={!!busy || rent.remindedOn === today} onClick={() => void remind()}>
+                    {rent.remindedOn === today ? "Reminder sent today" : "Send a reminder now"}
+                  </Button>
+                  <Button disabled={!!busy} onClick={() => setOpen("rent")}>
+                    Rent received
+                  </Button>
+                </div>
+              )}
+            </>
+          )}
+        </div>
       )}
 
       {item.canMoveOut &&

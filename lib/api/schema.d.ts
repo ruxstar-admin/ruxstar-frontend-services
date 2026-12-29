@@ -59110,6 +59110,15 @@ export interface paths {
                                 } | null;
                                 /** @description Moved in and not moved out yet */
                                 staying: boolean;
+                                /** @description Tenants living there by the month; later rent is paid to the owner directly. Null otherwise */
+                                rent: {
+                                    /** @description YYYY-MM-DD, the last day covered by the months paid here and the rent the owner marked received */
+                                    paidUntil: string;
+                                    /** @description YYYY-MM-DD, `paidUntil` once the next month's rent is received */
+                                    next: string;
+                                    note: string | null;
+                                    remindedOn: string | null;
+                                } | null;
                                 reason: string | null;
                                 /** @description Unpaid, the beds go back after this */
                                 payBy: string | null;
@@ -59329,6 +59338,15 @@ export interface paths {
                                 } | null;
                                 /** @description Moved in and not moved out yet */
                                 staying: boolean;
+                                /** @description Tenants living there by the month; later rent is paid to the owner directly. Null otherwise */
+                                rent: {
+                                    /** @description YYYY-MM-DD, the last day covered by the months paid here and the rent the owner marked received */
+                                    paidUntil: string;
+                                    /** @description YYYY-MM-DD, `paidUntil` once the next month's rent is received */
+                                    next: string;
+                                    note: string | null;
+                                    remindedOn: string | null;
+                                } | null;
                                 reason: string | null;
                                 /** @description Unpaid, the beds go back after this */
                                 payBy: string | null;
@@ -59548,6 +59566,15 @@ export interface paths {
                                 } | null;
                                 /** @description Moved in and not moved out yet */
                                 staying: boolean;
+                                /** @description Tenants living there by the month; later rent is paid to the owner directly. Null otherwise */
+                                rent: {
+                                    /** @description YYYY-MM-DD, the last day covered by the months paid here and the rent the owner marked received */
+                                    paidUntil: string;
+                                    /** @description YYYY-MM-DD, `paidUntil` once the next month's rent is received */
+                                    next: string;
+                                    note: string | null;
+                                    remindedOn: string | null;
+                                } | null;
                                 reason: string | null;
                                 /** @description Unpaid, the beds go back after this */
                                 payBy: string | null;
@@ -59768,6 +59795,15 @@ export interface paths {
                                 } | null;
                                 /** @description Moved in and not moved out yet */
                                 staying: boolean;
+                                /** @description Tenants living there by the month; later rent is paid to the owner directly. Null otherwise */
+                                rent: {
+                                    /** @description YYYY-MM-DD, the last day covered by the months paid here and the rent the owner marked received */
+                                    paidUntil: string;
+                                    /** @description YYYY-MM-DD, `paidUntil` once the next month's rent is received */
+                                    next: string;
+                                    note: string | null;
+                                    remindedOn: string | null;
+                                } | null;
                                 reason: string | null;
                                 /** @description Unpaid, the beds go back after this */
                                 payBy: string | null;
@@ -59997,6 +60033,713 @@ export interface paths {
                                 } | null;
                                 /** @description Moved in and not moved out yet */
                                 staying: boolean;
+                                /** @description Tenants living there by the month; later rent is paid to the owner directly. Null otherwise */
+                                rent: {
+                                    /** @description YYYY-MM-DD, the last day covered by the months paid here and the rent the owner marked received */
+                                    paidUntil: string;
+                                    /** @description YYYY-MM-DD, `paidUntil` once the next month's rent is received */
+                                    next: string;
+                                    note: string | null;
+                                    remindedOn: string | null;
+                                } | null;
+                                reason: string | null;
+                                /** @description Unpaid, the beds go back after this */
+                                payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
+                                /** Format: date-time */
+                                createdAt: string;
+                                tenant: {
+                                    name: string;
+                                    phone: string | null;
+                                    /** @description Base KYC approved */
+                                    verified: boolean;
+                                };
+                                /** @description Amount in paise */
+                                vendorShare: number;
+                                /** @description Your share. waiting: until "Moved in" and the objection window. objection: the tenant objected; Ruxstar decides */
+                                payout: "none" | "waiting" | "objection" | "released" | "refunded";
+                                releaseAt: string | null;
+                                canMoveIn: boolean;
+                                canMoveOut: boolean;
+                                /** @description Paid and the money not released yet; always a full refund */
+                                canCancel: boolean;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/stays/desk/orders/{id}/rent-note": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Your rent note for the tenant
+         * @description Shown on their stay and added to every rent reminder. Monthly tenants living there now. Team members need stays.movein.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** @description Up to 70 characters, so it fits in a notification. Null or empty removes it */
+                        note: string | null;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                orderNo: number;
+                                /** @description confirmed: paid, waiting for move-in. moved_in: the owner marked it; the stay may have an end date (`until`) */
+                                status: "awaiting_payment" | "confirmed" | "moved_in" | "moved_out" | "cancelled";
+                                property: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    /** @description pg and coliving rooms are usually priced per month, hostel beds per night; any room can offer both */
+                                    kind: "pg" | "hostel" | "coliving";
+                                    address: string;
+                                    city: string;
+                                    point: {
+                                        lat: number;
+                                        lng: number;
+                                    } | null;
+                                    photo: {
+                                        id: string;
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                    } | null;
+                                    /** @description Taken down by Ruxstar */
+                                    removed: boolean;
+                                };
+                                room: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    /** @description private: reserved whole, priced per room. shared: priced per bed; beds reserved one by one, or all together when `wholeRoom` */
+                                    kind: "private" | "shared";
+                                };
+                                beds: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    /** @description A, B, C… in the room */
+                                    label: string;
+                                }[];
+                                whole: boolean;
+                                business: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                stay: "month" | "night";
+                                /** @description Months or nights paid */
+                                units: number;
+                                /**
+                                 * Format: date
+                                 * @description YYYY-MM-DD, in India
+                                 */
+                                moveIn: string;
+                                /** Format: date-time */
+                                from: string;
+                                /** @description When the beds are free again; null while a monthly stay has no end date */
+                                until: string | null;
+                                price: {
+                                    /** @description Amount in paise */
+                                    unitPrice: number;
+                                    /** @description Beds charged */
+                                    quantity: number;
+                                    /** @description Amount in paise */
+                                    items: number;
+                                    /** @description Amount in paise */
+                                    discount: number;
+                                    /** @description Amount in paise */
+                                    platformFee: number;
+                                    /** @description Amount in paise */
+                                    total: number;
+                                };
+                                coupon: {
+                                    code: string;
+                                    /** @description Who pays for the discount: Ruxstar, or the vendor out of their share */
+                                    fundedBy: "ruxstar" | "vendor";
+                                    /** @description "Ruxstar offer" or "Shop offer" */
+                                    label: string;
+                                } | null;
+                                deposit: {
+                                    /** @description Amount in paise */
+                                    amount: number;
+                                    note: string | null;
+                                };
+                                /** @description Charges every tenant pays the owner once at move-in, besides the deposit; not paid on Ruxstar */
+                                extras: {
+                                    name: string;
+                                    /** @description Amount in paise */
+                                    amount: number;
+                                }[];
+                                noticeDays: number;
+                                refundRule: string;
+                                /** Format: date-time */
+                                refundUntil: string;
+                                refund: {
+                                    /** @description Amount in paise */
+                                    amount: number;
+                                    status: "pending" | "done";
+                                    reason: string | null;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
+                                cancellation: {
+                                    by: "customer" | "property" | "ruxstar" | "system";
+                                    reason: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
+                                movedInAt: string | null;
+                                /** @description After "Moved in": the tenant can object until then */
+                                objectionUntil: string | null;
+                                objection: {
+                                    reason: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                    /** @description released: Ruxstar paid the owner. refunded: Ruxstar refunded the tenant */
+                                    status: "open" | "withdrawn" | "released" | "refunded";
+                                    note: string | null;
+                                    resolvedAt: string | null;
+                                } | null;
+                                moveOut: {
+                                    /**
+                                     * Format: date
+                                     * @description YYYY-MM-DD, in India
+                                     */
+                                    on: string;
+                                    kind: "notice" | "move_out";
+                                    by: "tenant" | "property" | "ruxstar";
+                                } | null;
+                                /** @description Moved in and not moved out yet */
+                                staying: boolean;
+                                /** @description Tenants living there by the month; later rent is paid to the owner directly. Null otherwise */
+                                rent: {
+                                    /** @description YYYY-MM-DD, the last day covered by the months paid here and the rent the owner marked received */
+                                    paidUntil: string;
+                                    /** @description YYYY-MM-DD, `paidUntil` once the next month's rent is received */
+                                    next: string;
+                                    note: string | null;
+                                    remindedOn: string | null;
+                                } | null;
+                                reason: string | null;
+                                /** @description Unpaid, the beds go back after this */
+                                payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
+                                /** Format: date-time */
+                                createdAt: string;
+                                tenant: {
+                                    name: string;
+                                    phone: string | null;
+                                    /** @description Base KYC approved */
+                                    verified: boolean;
+                                };
+                                /** @description Amount in paise */
+                                vendorShare: number;
+                                /** @description Your share. waiting: until "Moved in" and the objection window. objection: the tenant objected; Ruxstar decides */
+                                payout: "none" | "waiting" | "objection" | "released" | "refunded";
+                                releaseAt: string | null;
+                                canMoveIn: boolean;
+                                canMoveOut: boolean;
+                                /** @description Paid and the money not released yet; always a full refund */
+                                canCancel: boolean;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/stays/desk/orders/{id}/rent-reminder": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Remind the tenant about rent now
+         * @description Once a day for each tenant. They are also reminded at 9 am on each of the last 7 days their rent covers. Team members need stays.movein.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                orderNo: number;
+                                /** @description confirmed: paid, waiting for move-in. moved_in: the owner marked it; the stay may have an end date (`until`) */
+                                status: "awaiting_payment" | "confirmed" | "moved_in" | "moved_out" | "cancelled";
+                                property: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    /** @description pg and coliving rooms are usually priced per month, hostel beds per night; any room can offer both */
+                                    kind: "pg" | "hostel" | "coliving";
+                                    address: string;
+                                    city: string;
+                                    point: {
+                                        lat: number;
+                                        lng: number;
+                                    } | null;
+                                    photo: {
+                                        id: string;
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                    } | null;
+                                    /** @description Taken down by Ruxstar */
+                                    removed: boolean;
+                                };
+                                room: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    /** @description private: reserved whole, priced per room. shared: priced per bed; beds reserved one by one, or all together when `wholeRoom` */
+                                    kind: "private" | "shared";
+                                };
+                                beds: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    /** @description A, B, C… in the room */
+                                    label: string;
+                                }[];
+                                whole: boolean;
+                                business: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                stay: "month" | "night";
+                                /** @description Months or nights paid */
+                                units: number;
+                                /**
+                                 * Format: date
+                                 * @description YYYY-MM-DD, in India
+                                 */
+                                moveIn: string;
+                                /** Format: date-time */
+                                from: string;
+                                /** @description When the beds are free again; null while a monthly stay has no end date */
+                                until: string | null;
+                                price: {
+                                    /** @description Amount in paise */
+                                    unitPrice: number;
+                                    /** @description Beds charged */
+                                    quantity: number;
+                                    /** @description Amount in paise */
+                                    items: number;
+                                    /** @description Amount in paise */
+                                    discount: number;
+                                    /** @description Amount in paise */
+                                    platformFee: number;
+                                    /** @description Amount in paise */
+                                    total: number;
+                                };
+                                coupon: {
+                                    code: string;
+                                    /** @description Who pays for the discount: Ruxstar, or the vendor out of their share */
+                                    fundedBy: "ruxstar" | "vendor";
+                                    /** @description "Ruxstar offer" or "Shop offer" */
+                                    label: string;
+                                } | null;
+                                deposit: {
+                                    /** @description Amount in paise */
+                                    amount: number;
+                                    note: string | null;
+                                };
+                                /** @description Charges every tenant pays the owner once at move-in, besides the deposit; not paid on Ruxstar */
+                                extras: {
+                                    name: string;
+                                    /** @description Amount in paise */
+                                    amount: number;
+                                }[];
+                                noticeDays: number;
+                                refundRule: string;
+                                /** Format: date-time */
+                                refundUntil: string;
+                                refund: {
+                                    /** @description Amount in paise */
+                                    amount: number;
+                                    status: "pending" | "done";
+                                    reason: string | null;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
+                                cancellation: {
+                                    by: "customer" | "property" | "ruxstar" | "system";
+                                    reason: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
+                                movedInAt: string | null;
+                                /** @description After "Moved in": the tenant can object until then */
+                                objectionUntil: string | null;
+                                objection: {
+                                    reason: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                    /** @description released: Ruxstar paid the owner. refunded: Ruxstar refunded the tenant */
+                                    status: "open" | "withdrawn" | "released" | "refunded";
+                                    note: string | null;
+                                    resolvedAt: string | null;
+                                } | null;
+                                moveOut: {
+                                    /**
+                                     * Format: date
+                                     * @description YYYY-MM-DD, in India
+                                     */
+                                    on: string;
+                                    kind: "notice" | "move_out";
+                                    by: "tenant" | "property" | "ruxstar";
+                                } | null;
+                                /** @description Moved in and not moved out yet */
+                                staying: boolean;
+                                /** @description Tenants living there by the month; later rent is paid to the owner directly. Null otherwise */
+                                rent: {
+                                    /** @description YYYY-MM-DD, the last day covered by the months paid here and the rent the owner marked received */
+                                    paidUntil: string;
+                                    /** @description YYYY-MM-DD, `paidUntil` once the next month's rent is received */
+                                    next: string;
+                                    note: string | null;
+                                    remindedOn: string | null;
+                                } | null;
+                                reason: string | null;
+                                /** @description Unpaid, the beds go back after this */
+                                payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
+                                /** Format: date-time */
+                                createdAt: string;
+                                tenant: {
+                                    name: string;
+                                    phone: string | null;
+                                    /** @description Base KYC approved */
+                                    verified: boolean;
+                                };
+                                /** @description Amount in paise */
+                                vendorShare: number;
+                                /** @description Your share. waiting: until "Moved in" and the objection window. objection: the tenant objected; Ruxstar decides */
+                                payout: "none" | "waiting" | "objection" | "released" | "refunded";
+                                releaseAt: string | null;
+                                canMoveIn: boolean;
+                                canMoveOut: boolean;
+                                /** @description Paid and the money not released yet; always a full refund */
+                                canCancel: boolean;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/stays/desk/orders/{id}/rent-received": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Mark the next month's rent received
+         * @description Moves `rent.paidUntil` on a month and tells the tenant. It only keeps track: that rent is paid to you directly and no money moves here. Team members need stays.movein.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /**
+                         * Format: date
+                         * @description The `rent.paidUntil` you're moving on, so it can't move twice
+                         */
+                        paidUntil: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                orderNo: number;
+                                /** @description confirmed: paid, waiting for move-in. moved_in: the owner marked it; the stay may have an end date (`until`) */
+                                status: "awaiting_payment" | "confirmed" | "moved_in" | "moved_out" | "cancelled";
+                                property: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    /** @description pg and coliving rooms are usually priced per month, hostel beds per night; any room can offer both */
+                                    kind: "pg" | "hostel" | "coliving";
+                                    address: string;
+                                    city: string;
+                                    point: {
+                                        lat: number;
+                                        lng: number;
+                                    } | null;
+                                    photo: {
+                                        id: string;
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                    } | null;
+                                    /** @description Taken down by Ruxstar */
+                                    removed: boolean;
+                                };
+                                room: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    /** @description private: reserved whole, priced per room. shared: priced per bed; beds reserved one by one, or all together when `wholeRoom` */
+                                    kind: "private" | "shared";
+                                };
+                                beds: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    /** @description A, B, C… in the room */
+                                    label: string;
+                                }[];
+                                whole: boolean;
+                                business: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                stay: "month" | "night";
+                                /** @description Months or nights paid */
+                                units: number;
+                                /**
+                                 * Format: date
+                                 * @description YYYY-MM-DD, in India
+                                 */
+                                moveIn: string;
+                                /** Format: date-time */
+                                from: string;
+                                /** @description When the beds are free again; null while a monthly stay has no end date */
+                                until: string | null;
+                                price: {
+                                    /** @description Amount in paise */
+                                    unitPrice: number;
+                                    /** @description Beds charged */
+                                    quantity: number;
+                                    /** @description Amount in paise */
+                                    items: number;
+                                    /** @description Amount in paise */
+                                    discount: number;
+                                    /** @description Amount in paise */
+                                    platformFee: number;
+                                    /** @description Amount in paise */
+                                    total: number;
+                                };
+                                coupon: {
+                                    code: string;
+                                    /** @description Who pays for the discount: Ruxstar, or the vendor out of their share */
+                                    fundedBy: "ruxstar" | "vendor";
+                                    /** @description "Ruxstar offer" or "Shop offer" */
+                                    label: string;
+                                } | null;
+                                deposit: {
+                                    /** @description Amount in paise */
+                                    amount: number;
+                                    note: string | null;
+                                };
+                                /** @description Charges every tenant pays the owner once at move-in, besides the deposit; not paid on Ruxstar */
+                                extras: {
+                                    name: string;
+                                    /** @description Amount in paise */
+                                    amount: number;
+                                }[];
+                                noticeDays: number;
+                                refundRule: string;
+                                /** Format: date-time */
+                                refundUntil: string;
+                                refund: {
+                                    /** @description Amount in paise */
+                                    amount: number;
+                                    status: "pending" | "done";
+                                    reason: string | null;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
+                                cancellation: {
+                                    by: "customer" | "property" | "ruxstar" | "system";
+                                    reason: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
+                                movedInAt: string | null;
+                                /** @description After "Moved in": the tenant can object until then */
+                                objectionUntil: string | null;
+                                objection: {
+                                    reason: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                    /** @description released: Ruxstar paid the owner. refunded: Ruxstar refunded the tenant */
+                                    status: "open" | "withdrawn" | "released" | "refunded";
+                                    note: string | null;
+                                    resolvedAt: string | null;
+                                } | null;
+                                moveOut: {
+                                    /**
+                                     * Format: date
+                                     * @description YYYY-MM-DD, in India
+                                     */
+                                    on: string;
+                                    kind: "notice" | "move_out";
+                                    by: "tenant" | "property" | "ruxstar";
+                                } | null;
+                                /** @description Moved in and not moved out yet */
+                                staying: boolean;
+                                /** @description Tenants living there by the month; later rent is paid to the owner directly. Null otherwise */
+                                rent: {
+                                    /** @description YYYY-MM-DD, the last day covered by the months paid here and the rent the owner marked received */
+                                    paidUntil: string;
+                                    /** @description YYYY-MM-DD, `paidUntil` once the next month's rent is received */
+                                    next: string;
+                                    note: string | null;
+                                    remindedOn: string | null;
+                                } | null;
                                 reason: string | null;
                                 /** @description Unpaid, the beds go back after this */
                                 payBy: string | null;
@@ -60222,6 +60965,15 @@ export interface paths {
                                 } | null;
                                 /** @description Moved in and not moved out yet */
                                 staying: boolean;
+                                /** @description Tenants living there by the month; later rent is paid to the owner directly. Null otherwise */
+                                rent: {
+                                    /** @description YYYY-MM-DD, the last day covered by the months paid here and the rent the owner marked received */
+                                    paidUntil: string;
+                                    /** @description YYYY-MM-DD, `paidUntil` once the next month's rent is received */
+                                    next: string;
+                                    note: string | null;
+                                    remindedOn: string | null;
+                                } | null;
                                 reason: string | null;
                                 /** @description Unpaid, the beds go back after this */
                                 payBy: string | null;
@@ -61988,6 +62740,15 @@ export interface paths {
                                 } | null;
                                 /** @description Moved in and not moved out yet */
                                 staying: boolean;
+                                /** @description Tenants living there by the month; later rent is paid to the owner directly. Null otherwise */
+                                rent: {
+                                    /** @description YYYY-MM-DD, the last day covered by the months paid here and the rent the owner marked received */
+                                    paidUntil: string;
+                                    /** @description YYYY-MM-DD, `paidUntil` once the next month's rent is received */
+                                    next: string;
+                                    note: string | null;
+                                    remindedOn: string | null;
+                                } | null;
                                 reason: string | null;
                                 /** @description Unpaid, the beds go back after this */
                                 payBy: string | null;
@@ -62224,6 +62985,15 @@ export interface paths {
                                 } | null;
                                 /** @description Moved in and not moved out yet */
                                 staying: boolean;
+                                /** @description Tenants living there by the month; later rent is paid to the owner directly. Null otherwise */
+                                rent: {
+                                    /** @description YYYY-MM-DD, the last day covered by the months paid here and the rent the owner marked received */
+                                    paidUntil: string;
+                                    /** @description YYYY-MM-DD, `paidUntil` once the next month's rent is received */
+                                    next: string;
+                                    note: string | null;
+                                    remindedOn: string | null;
+                                } | null;
                                 reason: string | null;
                                 /** @description Unpaid, the beds go back after this */
                                 payBy: string | null;
@@ -62538,6 +63308,15 @@ export interface paths {
                                 } | null;
                                 /** @description Moved in and not moved out yet */
                                 staying: boolean;
+                                /** @description Tenants living there by the month; later rent is paid to the owner directly. Null otherwise */
+                                rent: {
+                                    /** @description YYYY-MM-DD, the last day covered by the months paid here and the rent the owner marked received */
+                                    paidUntil: string;
+                                    /** @description YYYY-MM-DD, `paidUntil` once the next month's rent is received */
+                                    next: string;
+                                    note: string | null;
+                                    remindedOn: string | null;
+                                } | null;
                                 reason: string | null;
                                 /** @description Unpaid, the beds go back after this */
                                 payBy: string | null;
@@ -62780,6 +63559,15 @@ export interface paths {
                                 } | null;
                                 /** @description Moved in and not moved out yet */
                                 staying: boolean;
+                                /** @description Tenants living there by the month; later rent is paid to the owner directly. Null otherwise */
+                                rent: {
+                                    /** @description YYYY-MM-DD, the last day covered by the months paid here and the rent the owner marked received */
+                                    paidUntil: string;
+                                    /** @description YYYY-MM-DD, `paidUntil` once the next month's rent is received */
+                                    next: string;
+                                    note: string | null;
+                                    remindedOn: string | null;
+                                } | null;
                                 reason: string | null;
                                 /** @description Unpaid, the beds go back after this */
                                 payBy: string | null;
@@ -63000,6 +63788,15 @@ export interface paths {
                                 } | null;
                                 /** @description Moved in and not moved out yet */
                                 staying: boolean;
+                                /** @description Tenants living there by the month; later rent is paid to the owner directly. Null otherwise */
+                                rent: {
+                                    /** @description YYYY-MM-DD, the last day covered by the months paid here and the rent the owner marked received */
+                                    paidUntil: string;
+                                    /** @description YYYY-MM-DD, `paidUntil` once the next month's rent is received */
+                                    next: string;
+                                    note: string | null;
+                                    remindedOn: string | null;
+                                } | null;
                                 reason: string | null;
                                 /** @description Unpaid, the beds go back after this */
                                 payBy: string | null;
@@ -63244,6 +64041,15 @@ export interface paths {
                                 } | null;
                                 /** @description Moved in and not moved out yet */
                                 staying: boolean;
+                                /** @description Tenants living there by the month; later rent is paid to the owner directly. Null otherwise */
+                                rent: {
+                                    /** @description YYYY-MM-DD, the last day covered by the months paid here and the rent the owner marked received */
+                                    paidUntil: string;
+                                    /** @description YYYY-MM-DD, `paidUntil` once the next month's rent is received */
+                                    next: string;
+                                    note: string | null;
+                                    remindedOn: string | null;
+                                } | null;
                                 reason: string | null;
                                 /** @description Unpaid, the beds go back after this */
                                 payBy: string | null;
@@ -63718,6 +64524,15 @@ export interface paths {
                                     } | null;
                                     /** @description Moved in and not moved out yet */
                                     staying: boolean;
+                                    /** @description Tenants living there by the month; later rent is paid to the owner directly. Null otherwise */
+                                    rent: {
+                                        /** @description YYYY-MM-DD, the last day covered by the months paid here and the rent the owner marked received */
+                                        paidUntil: string;
+                                        /** @description YYYY-MM-DD, `paidUntil` once the next month's rent is received */
+                                        next: string;
+                                        note: string | null;
+                                        remindedOn: string | null;
+                                    } | null;
                                     reason: string | null;
                                     /** @description Unpaid, the beds go back after this */
                                     payBy: string | null;
@@ -115440,6 +116255,15 @@ export interface paths {
                                 } | null;
                                 /** @description Moved in and not moved out yet */
                                 staying: boolean;
+                                /** @description Tenants living there by the month; later rent is paid to the owner directly. Null otherwise */
+                                rent: {
+                                    /** @description YYYY-MM-DD, the last day covered by the months paid here and the rent the owner marked received */
+                                    paidUntil: string;
+                                    /** @description YYYY-MM-DD, `paidUntil` once the next month's rent is received */
+                                    next: string;
+                                    note: string | null;
+                                    remindedOn: string | null;
+                                } | null;
                                 reason: string | null;
                                 /** @description Unpaid, the beds go back after this */
                                 payBy: string | null;
@@ -115664,6 +116488,15 @@ export interface paths {
                                 } | null;
                                 /** @description Moved in and not moved out yet */
                                 staying: boolean;
+                                /** @description Tenants living there by the month; later rent is paid to the owner directly. Null otherwise */
+                                rent: {
+                                    /** @description YYYY-MM-DD, the last day covered by the months paid here and the rent the owner marked received */
+                                    paidUntil: string;
+                                    /** @description YYYY-MM-DD, `paidUntil` once the next month's rent is received */
+                                    next: string;
+                                    note: string | null;
+                                    remindedOn: string | null;
+                                } | null;
                                 reason: string | null;
                                 /** @description Unpaid, the beds go back after this */
                                 payBy: string | null;

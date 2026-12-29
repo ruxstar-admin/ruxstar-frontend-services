@@ -7,13 +7,14 @@ import { Back, Failed, Loading } from "@/components/vendor/parts";
 import { useLoad } from "@/components/vendor/use-load";
 import { useStaysDesk } from "@/components/stays/desk";
 import { deskTenants, type DeskReservation } from "@/lib/api/stays";
-import { dayShort, plural } from "@/lib/stays";
+import { dayShort, istToday, plural, RENT_LABEL, rentState, rentText } from "@/lib/stays";
 import order from "@/components/shop/order.module.css";
 
 function TenantRow({ item }: { item: DeskReservation }) {
   const bed = item.whole || item.room.kind === "private" ? "Whole room" : `Bed ${item.beds.map((b) => b.label).join(", ")}`;
   const since = item.movedInAt ? `Moved in ${dayShort(item.moveIn)}` : `Moving in ${dayShort(item.moveIn)}`;
   const leaving = item.moveOut ? `${item.moveOut.kind === "notice" ? "Gave notice, leaving" : "Moving out"} ${dayShort(item.moveOut.on)}` : null;
+  const rent = item.rent && rentState(item.rent, istToday());
   return (
     <div className={order.row}>
       <span className={order.rowIcon}>
@@ -23,13 +24,14 @@ function TenantRow({ item }: { item: DeskReservation }) {
         <Link className={order.rowTitle} href={`/beds/reservations/${item.id}`}>
           {item.tenant.name}
         </Link>
-        <span className={order.small}>{[bed, since, leaving].filter(Boolean).join(" · ")}</span>
+        <span className={order.small}>{[bed, since, item.rent && rentText(item.rent), leaving].filter(Boolean).join(" · ")}</span>
         {item.tenant.phone && (
           <a className={order.small} href={`tel:${item.tenant.phone}`}>
             <Icon name="phone" size={14} /> {item.tenant.phone}
           </a>
         )}
       </span>
+      {rent && <Tag tone="warning">{RENT_LABEL[rent]}</Tag>}
       {item.tenant.verified && <Tag tone="success">KYC verified</Tag>}
       {item.objection?.status === "open" && <Tag tone="danger">Problem raised</Tag>}
     </div>

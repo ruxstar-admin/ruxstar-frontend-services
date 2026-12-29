@@ -13,6 +13,7 @@ import type {
   Payout,
   PropertyCard,
   PropertyStatus,
+  Rent,
   RoomFeature,
   RoomKind,
   RoomPrices,
@@ -226,6 +227,18 @@ export const bedsText = (r: { whole: boolean; beds: { label: string }[]; room: {
 
 export const depositLine = (deposit: Deposit) =>
   deposit.amount > 0 ? `${money(deposit.amount)} deposit, paid to the owner, not on Ruxstar${deposit.note ? `. ${deposit.note}` : ""}` : "No deposit";
+
+/** The tenant is reminded on each of the last days their rent covers. */
+const RENT_SOON_DAYS = 7;
+
+/** Whether the paid rent has run out, or does within the week. */
+export function rentState(rent: Pick<Rent, "paidUntil">, today: string): "due" | "soon" | null {
+  if (rent.paidUntil < today) return "due";
+  return rent.paidUntil < addDays(today, RENT_SOON_DAYS) ? "soon" : null;
+}
+
+export const RENT_LABEL = { due: "Rent due", soon: "Rent due soon" } as const;
+export const rentText = (rent: Pick<Rent, "paidUntil">) => `Rent paid until ${dayShort(rent.paidUntil)}`;
 
 /** What the owner collects besides the deposit, or null for nothing. */
 export const extrasLine = (extras: Extra[] | undefined) =>

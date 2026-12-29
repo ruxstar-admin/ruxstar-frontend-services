@@ -181,6 +181,16 @@ export const markMovedIn = (id: string, key: string) => one<DeskReservation>("PO
 export const markMoveOut = (id: string, body: { on?: string; reason?: string }, key: string) =>
   one<DeskReservation>("POST", `/v1/stays/desk/orders/${enc(id)}/move-out`, { body, key });
 
+/** The owner's note for the tenant, added to every rent reminder. Null removes it. */
+export const setRentNote = (id: string, note: string | null, key: string) => one<DeskReservation>("POST", `/v1/stays/desk/orders/${enc(id)}/rent-note`, { body: { note }, key });
+
+/** Once a day for each tenant. */
+export const remindRent = (id: string, key: string) => one<DeskReservation>("POST", `/v1/stays/desk/orders/${enc(id)}/rent-reminder`, { key });
+
+/** Moves the rent date on a month. `paidUntil` is the date shown, so it can't move twice. */
+export const receiveRent = (id: string, paidUntil: string, key: string) =>
+  one<DeskReservation>("POST", `/v1/stays/desk/orders/${enc(id)}/rent-received`, { body: { paidUntil }, key });
+
 /** The tenant gets everything back, platform fee included. */
 export const deskCancel = (id: string, reason: string, key: string) => one<DeskReservation>("POST", `/v1/stays/desk/orders/${enc(id)}/cancel`, { body: { reason }, key });
 

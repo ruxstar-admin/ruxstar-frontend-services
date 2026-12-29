@@ -14,7 +14,7 @@ import { ApiError, keepIdempotencyKey, newIdempotencyKey } from "@/lib/api/clien
 import { money } from "@/lib/api/shops";
 import { cancelStay, getStay, giveNotice, objectStay, payStay, withdrawObjection, type StayReservation } from "@/lib/api/stays";
 import { offerWord } from "@/lib/coupons";
-import { bedsText, dayShort, depositLine, directionsUrl, extrasLine, momentText, plural, STAY_STATUS, stayText, stayTimeline, unitsText } from "@/lib/stays";
+import { bedsText, dayShort, depositLine, directionsUrl, extrasLine, momentText, plural, rentText, STAY_STATUS, stayText, stayTimeline, unitsText } from "@/lib/stays";
 import shop from "@/components/shop/shop.module.css";
 import order from "@/components/shop/order.module.css";
 import events from "@/components/events/events.module.css";
@@ -228,6 +228,14 @@ function StayView({ item, fresh, onChanged }: { item: StayReservation; fresh: bo
             placeholder: "The room, the food, cleanliness, the owner or warden",
           }}
         />
+      )}
+
+      {item.rent && (
+        <div className={order.panel}>
+          <strong>{rentText(item.rent)}</strong>
+          <span className={order.small}>Pay the next month to the owner directly. You’re reminded every day in the last 7 days.</span>
+          {item.rent.note && <span className={order.small}>{`Note from the owner: ${item.rent.note}`}</span>}
+        </div>
       )}
 
       <div className={order.panel}>
