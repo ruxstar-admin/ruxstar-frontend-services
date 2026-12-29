@@ -34330,6 +34330,8 @@ export interface paths {
                                 /** @description Takes returns within Ruxstar's return days; false is "No returns" */
                                 returns: boolean;
                                 notes: string | null;
+                                /** @description Its own people deliver, anywhere it says it does. Off: only Ruxstar partners, in Ruxstar's delivery areas */
+                                ownDelivery: boolean;
                                 /** @description Ruxstar's return days, when returns are on */
                                 returnDays: number;
                             };
@@ -34378,6 +34380,8 @@ export interface paths {
                 content: {
                     "application/json": {
                         delivery?: boolean;
+                        /** @description Its own people deliver, anywhere it says it does. Off: only Ruxstar partners, in Ruxstar's delivery areas */
+                        ownDelivery?: boolean;
                         pickup?: boolean;
                         radiusKm?: number | null;
                         /** @description Up to the most Ruxstar allows */
@@ -34422,6 +34426,8 @@ export interface paths {
                                 /** @description Takes returns within Ruxstar's return days; false is "No returns" */
                                 returns: boolean;
                                 notes: string | null;
+                                /** @description Its own people deliver, anywhere it says it does. Off: only Ruxstar partners, in Ruxstar's delivery areas */
+                                ownDelivery: boolean;
                                 /** @description Ruxstar's return days, when returns are on */
                                 returnDays: number;
                             };
@@ -35449,6 +35455,8 @@ export interface paths {
                                 /** @description Takes returns within Ruxstar's return days; false is "No returns" */
                                 returns: boolean;
                                 notes: string | null;
+                                /** @description Its own people deliver, anywhere it says it does. Off: only Ruxstar partners, in Ruxstar's delivery areas */
+                                ownDelivery: boolean;
                                 /** @description Ruxstar's return days for non-perishables, when returns are on */
                                 returnDays: number;
                                 /** @description The store's week of delivery windows */
@@ -35520,6 +35528,8 @@ export interface paths {
                 content: {
                     "application/json": {
                         delivery?: boolean;
+                        /** @description Its own people deliver, anywhere it says it does. Off: only Ruxstar partners, in Ruxstar's delivery areas */
+                        ownDelivery?: boolean;
                         pickup?: boolean;
                         radiusKm?: number | null;
                         /** @description Up to the most Ruxstar allows */
@@ -35586,6 +35596,8 @@ export interface paths {
                                 /** @description Takes returns within Ruxstar's return days; false is "No returns" */
                                 returns: boolean;
                                 notes: string | null;
+                                /** @description Its own people deliver, anywhere it says it does. Off: only Ruxstar partners, in Ruxstar's delivery areas */
+                                ownDelivery: boolean;
                                 /** @description Ruxstar's return days for non-perishables, when returns are on */
                                 returnDays: number;
                                 /** @description The store's week of delivery windows */
@@ -47445,6 +47457,8 @@ export interface paths {
                                     };
                                     /** @description Customers can collect from the shop, and see its street address */
                                     pickup: boolean;
+                                    /** @description Its own people deliver, anywhere it says it does. Off: only Ruxstar partners, in Ruxstar's delivery areas */
+                                    ownDelivery: boolean;
                                 } | null;
                                 status: "draft" | "live";
                                 /** @description A live business takes orders and bookings only while open */
@@ -47638,6 +47652,8 @@ export interface paths {
                                     };
                                     /** @description Customers can collect from the shop, and see its street address */
                                     pickup: boolean;
+                                    /** @description Its own people deliver, anywhere it says it does. Off: only Ruxstar partners, in Ruxstar's delivery areas */
+                                    ownDelivery: boolean;
                                 } | null;
                                 status: "draft" | "live";
                                 /** @description A live business takes orders and bookings only while open */
@@ -47811,6 +47827,8 @@ export interface paths {
                                     };
                                     /** @description Customers can collect from the shop, and see its street address */
                                     pickup: boolean;
+                                    /** @description Its own people deliver, anywhere it says it does. Off: only Ruxstar partners, in Ruxstar's delivery areas */
+                                    ownDelivery: boolean;
                                 } | null;
                                 status: "draft" | "live";
                                 /** @description A live business takes orders and bookings only while open */
@@ -48055,6 +48073,8 @@ export interface paths {
                                     };
                                     /** @description Customers can collect from the shop, and see its street address */
                                     pickup: boolean;
+                                    /** @description Its own people deliver, anywhere it says it does. Off: only Ruxstar partners, in Ruxstar's delivery areas */
+                                    ownDelivery: boolean;
                                 } | null;
                                 status: "draft" | "live";
                                 /** @description A live business takes orders and bookings only while open */
@@ -48140,6 +48160,8 @@ export interface paths {
                     "application/json": {
                         products?: ("tshirts" | "hoodies" | "jerseys" | "business_cards" | "posters" | "flex_banners" | "stickers" | "invitations" | "photo_prints" | "documents")[];
                         serveAll?: boolean;
+                        /** @description Its own people deliver, anywhere it says it does. Off: only Ruxstar partners, in Ruxstar's delivery areas */
+                        ownDelivery?: boolean;
                         /** @description Let customers collect from the shop. Needs its street address and pincode, which they then see */
                         pickup?: boolean;
                         cities?: string[];
@@ -48284,6 +48306,8 @@ export interface paths {
                                     };
                                     /** @description Customers can collect from the shop, and see its street address */
                                     pickup: boolean;
+                                    /** @description Its own people deliver, anywhere it says it does. Off: only Ruxstar partners, in Ruxstar's delivery areas */
+                                    ownDelivery: boolean;
                                 } | null;
                                 status: "draft" | "live";
                                 /** @description A live business takes orders and bookings only while open */
@@ -48458,6 +48482,8 @@ export interface paths {
                                     };
                                     /** @description Customers can collect from the shop, and see its street address */
                                     pickup: boolean;
+                                    /** @description Its own people deliver, anywhere it says it does. Off: only Ruxstar partners, in Ruxstar's delivery areas */
+                                    ownDelivery: boolean;
                                 } | null;
                                 status: "draft" | "live";
                                 /** @description A live business takes orders and bookings only while open */
@@ -48638,6 +48664,8 @@ export interface paths {
                                     };
                                     /** @description Customers can collect from the shop, and see its street address */
                                     pickup: boolean;
+                                    /** @description Its own people deliver, anywhere it says it does. Off: only Ruxstar partners, in Ruxstar's delivery areas */
+                                    ownDelivery: boolean;
                                 } | null;
                                 status: "draft" | "live";
                                 /** @description A live business takes orders and bookings only while open */
@@ -48815,6 +48843,8 @@ export interface paths {
                                     };
                                     /** @description Customers can collect from the shop, and see its street address */
                                     pickup: boolean;
+                                    /** @description Its own people deliver, anywhere it says it does. Off: only Ruxstar partners, in Ruxstar's delivery areas */
+                                    ownDelivery: boolean;
                                 } | null;
                                 status: "draft" | "live";
                                 /** @description A live business takes orders and bookings only while open */
@@ -48993,6 +49023,8 @@ export interface paths {
                                     };
                                     /** @description Customers can collect from the shop, and see its street address */
                                     pickup: boolean;
+                                    /** @description Its own people deliver, anywhere it says it does. Off: only Ruxstar partners, in Ruxstar's delivery areas */
+                                    ownDelivery: boolean;
                                 } | null;
                                 status: "draft" | "live";
                                 /** @description A live business takes orders and bookings only while open */
@@ -49171,6 +49203,8 @@ export interface paths {
                                     };
                                     /** @description Customers can collect from the shop, and see its street address */
                                     pickup: boolean;
+                                    /** @description Its own people deliver, anywhere it says it does. Off: only Ruxstar partners, in Ruxstar's delivery areas */
+                                    ownDelivery: boolean;
                                 } | null;
                                 status: "draft" | "live";
                                 /** @description A live business takes orders and bookings only while open */
@@ -102857,6 +102891,8 @@ export interface paths {
                                     };
                                     /** @description Customers can collect from the shop, and see its street address */
                                     pickup: boolean;
+                                    /** @description Its own people deliver, anywhere it says it does. Off: only Ruxstar partners, in Ruxstar's delivery areas */
+                                    ownDelivery: boolean;
                                 } | null;
                                 status: "draft" | "live";
                                 /** @description A live business takes orders and bookings only while open */
@@ -103048,6 +103084,8 @@ export interface paths {
                                     };
                                     /** @description Customers can collect from the shop, and see its street address */
                                     pickup: boolean;
+                                    /** @description Its own people deliver, anywhere it says it does. Off: only Ruxstar partners, in Ruxstar's delivery areas */
+                                    ownDelivery: boolean;
                                 } | null;
                                 status: "draft" | "live";
                                 /** @description A live business takes orders and bookings only while open */
@@ -103133,6 +103171,8 @@ export interface paths {
                     "application/json": {
                         products?: ("tshirts" | "hoodies" | "jerseys" | "business_cards" | "posters" | "flex_banners" | "stickers" | "invitations" | "photo_prints" | "documents")[];
                         serveAll?: boolean;
+                        /** @description Its own people deliver, anywhere it says it does. Off: only Ruxstar partners, in Ruxstar's delivery areas */
+                        ownDelivery?: boolean;
                         /** @description Let customers collect from the shop. Needs its street address and pincode, which they then see */
                         pickup?: boolean;
                         cities?: string[];
@@ -103277,6 +103317,8 @@ export interface paths {
                                     };
                                     /** @description Customers can collect from the shop, and see its street address */
                                     pickup: boolean;
+                                    /** @description Its own people deliver, anywhere it says it does. Off: only Ruxstar partners, in Ruxstar's delivery areas */
+                                    ownDelivery: boolean;
                                 } | null;
                                 status: "draft" | "live";
                                 /** @description A live business takes orders and bookings only while open */
@@ -103451,6 +103493,8 @@ export interface paths {
                                     };
                                     /** @description Customers can collect from the shop, and see its street address */
                                     pickup: boolean;
+                                    /** @description Its own people deliver, anywhere it says it does. Off: only Ruxstar partners, in Ruxstar's delivery areas */
+                                    ownDelivery: boolean;
                                 } | null;
                                 status: "draft" | "live";
                                 /** @description A live business takes orders and bookings only while open */
@@ -103631,6 +103675,8 @@ export interface paths {
                                     };
                                     /** @description Customers can collect from the shop, and see its street address */
                                     pickup: boolean;
+                                    /** @description Its own people deliver, anywhere it says it does. Off: only Ruxstar partners, in Ruxstar's delivery areas */
+                                    ownDelivery: boolean;
                                 } | null;
                                 status: "draft" | "live";
                                 /** @description A live business takes orders and bookings only while open */
@@ -103808,6 +103854,8 @@ export interface paths {
                                     };
                                     /** @description Customers can collect from the shop, and see its street address */
                                     pickup: boolean;
+                                    /** @description Its own people deliver, anywhere it says it does. Off: only Ruxstar partners, in Ruxstar's delivery areas */
+                                    ownDelivery: boolean;
                                 } | null;
                                 status: "draft" | "live";
                                 /** @description A live business takes orders and bookings only while open */
@@ -103986,6 +104034,8 @@ export interface paths {
                                     };
                                     /** @description Customers can collect from the shop, and see its street address */
                                     pickup: boolean;
+                                    /** @description Its own people deliver, anywhere it says it does. Off: only Ruxstar partners, in Ruxstar's delivery areas */
+                                    ownDelivery: boolean;
                                 } | null;
                                 status: "draft" | "live";
                                 /** @description A live business takes orders and bookings only while open */
@@ -112219,6 +112269,8 @@ export interface paths {
                                         };
                                         /** @description Customers can collect from the shop, and see its street address */
                                         pickup: boolean;
+                                        /** @description Its own people deliver, anywhere it says it does. Off: only Ruxstar partners, in Ruxstar's delivery areas */
+                                        ownDelivery: boolean;
                                     } | null;
                                     status: "draft" | "live";
                                     /** @description A live business takes orders and bookings only while open */
@@ -112409,6 +112461,8 @@ export interface paths {
                                         };
                                         /** @description Customers can collect from the shop, and see its street address */
                                         pickup: boolean;
+                                        /** @description Its own people deliver, anywhere it says it does. Off: only Ruxstar partners, in Ruxstar's delivery areas */
+                                        ownDelivery: boolean;
                                     } | null;
                                     status: "draft" | "live";
                                     /** @description A live business takes orders and bookings only while open */
@@ -112621,6 +112675,8 @@ export interface paths {
                                         };
                                         /** @description Customers can collect from the shop, and see its street address */
                                         pickup: boolean;
+                                        /** @description Its own people deliver, anywhere it says it does. Off: only Ruxstar partners, in Ruxstar's delivery areas */
+                                        ownDelivery: boolean;
                                     } | null;
                                     status: "draft" | "live";
                                     /** @description A live business takes orders and bookings only while open */
@@ -112824,6 +112880,8 @@ export interface paths {
                                         };
                                         /** @description Customers can collect from the shop, and see its street address */
                                         pickup: boolean;
+                                        /** @description Its own people deliver, anywhere it says it does. Off: only Ruxstar partners, in Ruxstar's delivery areas */
+                                        ownDelivery: boolean;
                                     } | null;
                                     status: "draft" | "live";
                                     /** @description A live business takes orders and bookings only while open */
@@ -129551,6 +129609,8 @@ export interface paths {
                                     };
                                     /** @description A Ruxstar partner offer nobody accepts is cancelled after this */
                                     offerMinutes: number;
+                                    /** @description Cities (lower case) and pincodes Ruxstar delivers in */
+                                    areas: string[];
                                 } | null;
                                 eventRules: {
                                     /** @description Customers can cancel for a full refund until this many hours before the start */
@@ -129914,6 +129974,8 @@ export interface paths {
                             perKm: number;
                         };
                         offerMinutes?: number;
+                        /** @description Delivery only. Replaces the list: cities or 6-digit pincodes. Empty stops Ruxstar delivery everywhere */
+                        areas?: string[];
                         /** @description Events only. Send only what changes. */
                         eventRules?: {
                             /** @description Customers can cancel for a full refund until this many hours before the start */
@@ -130240,6 +130302,8 @@ export interface paths {
                                     };
                                     /** @description A Ruxstar partner offer nobody accepts is cancelled after this */
                                     offerMinutes: number;
+                                    /** @description Cities (lower case) and pincodes Ruxstar delivers in */
+                                    areas: string[];
                                 } | null;
                                 eventRules: {
                                     /** @description Customers can cancel for a full refund until this many hours before the start */

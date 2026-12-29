@@ -62,6 +62,7 @@ function Form({ id, loaded, catalog, rules }: { id: string; loaded: Setup; catal
   const [times, setTimes] = useState<TimesDraft | null>(() => (loaded.module === "grocery" ? timesDraftOf(loaded.setup) : null));
   const onSignedOut = useOnSignedOut();
   const [delivery, setDelivery] = useState(setup.delivery);
+  const [own, setOwn] = useState(setup.ownDelivery);
   const [pickup, setPickup] = useState(setup.pickup);
   const [anywhere, setAnywhere] = useState(setup.radiusKm === null);
   const [radius, setRadius] = useState(setup.radiusKm ?? 5);
@@ -91,6 +92,7 @@ function Form({ id, loaded, catalog, rules }: { id: string; loaded: Setup; catal
     setSaving(true);
     const body: StoreSetupInput = {
       delivery,
+      ownDelivery: own,
       pickup,
       radiusKm: anywhere ? null : radius,
       deliveryFee: { base, includedKm: perKm ? feeKm : 0, perKm },
@@ -136,6 +138,9 @@ function Form({ id, loaded, catalog, rules }: { id: string; loaded: Setup; catal
           <div className={styles.switches}>
             <Switch checked={anywhere} onChange={setAnywhere} description="Anywhere in your city">
               The whole city
+            </Switch>
+            <Switch checked={own} onChange={setOwn} description="Your own people deliver. Turn off to use only Ruxstar partners, in the areas Ruxstar covers.">
+              We deliver ourselves
             </Switch>
           </div>
           {!anywhere && (

@@ -8,6 +8,7 @@ import { Button, Card, Input, Switch, useToast } from "@/components/ui";
 import { formError } from "@/lib/api/account";
 import { updateModule, type ModulePatch, type ModuleSettings } from "@/lib/api/admin";
 import type { GigCategory } from "@/lib/api/gigs";
+import { titleCase } from "@/lib/api/vendor";
 import { categoriesChanged, categoriesProblem, categoryKeyOf, FILE_TYPES, MAX_CATEGORIES } from "@/lib/gigs";
 import { MODULE_LABEL } from "./labels";
 
@@ -103,11 +104,13 @@ export function DeliveryRates({ m, delivery: d, onSaved }: { m: ModuleSettings; 
   const [shopBase, setShopBase] = useState(rupeesOf(d.shopFeeMax.base));
   const [shopPerKm, setShopPerKm] = useState(rupeesOf(d.shopFeeMax.perKm));
   const [minutes, setMinutes] = useState(String(d.offerMinutes));
+  const [areas, setAreas] = useState(d.areas.map(titleCase).join(", "));
   const [busy, setBusy] = useState(false);
 
   const riderRate = { base: paiseOf(riderBase), includedKm: wholeOf(riderKm), perKm: paiseOf(riderPerKm) };
   const shopFeeMax = { base: paiseOf(shopBase), perKm: paiseOf(shopPerKm) };
   const offerMinutes = wholeOf(minutes);
+  const areaList = [...new Set(areas.split(",").map((a) => a.trim().toLowerCase()).filter(Boolean))];
   const errors = {
     riderBase: rupeeError(riderRate.base),
     riderKm: riderRate.includedKm >= 0 && riderRate.includedKm <= 50 ? undefined : "Enter whole km from 0 to 50",
@@ -115,6 +118,7 @@ export function DeliveryRates({ m, delivery: d, onSaved }: { m: ModuleSettings; 
     shopBase: rupeeError(shopFeeMax.base),
     shopPerKm: rupeeError(shopFeeMax.perKm),
     minutes: offerMinutes >= 1 && offerMinutes <= 120 ? undefined : "Enter whole minutes from 1 to 120",
+    areas: areaList.some((a) => a.length < 2 || a.length > 60 || (/^\d/.test(a) && !/^[1-9]\d{5}$/.test(a))) ? "Enter cities or 6-digit pincodes" : undefined,
   };
   const invalid = Object.values(errors).some(Boolean);
   const changed =
@@ -123,12 +127,13 @@ export function DeliveryRates({ m, delivery: d, onSaved }: { m: ModuleSettings; 
     riderRate.perKm !== d.riderRate.perKm ||
     shopFeeMax.base !== d.shopFeeMax.base ||
     shopFeeMax.perKm !== d.shopFeeMax.perKm ||
-    offerMinutes !== d.offerMinutes;
+    offerMinutes !== d.offerMinutes ||
+    areaList.join() !== d.areas.join();
 
   async function save() {
     setBusy(true);
     try {
-      onSaved(await updateModule(m.module, { riderRate, shopFeeMax, offerMinutes }));
+      onSaved(await updateModule(m.module, { riderRate, shopFeeMax, offerMinutes, areas: areaList }));
       toast("Delivery rates saved.", "success");
     } catch (err) {
       if (!onSignedOut(err)) toast(formError(err).message, "danger");
@@ -139,6 +144,15 @@ export function DeliveryRates({ m, delivery: d, onSaved }: { m: ModuleSettings; 
 
   return (
     <>
+      <Input
+        label="Where Ruxstar delivers"
+        value={areas}
+        onChange={(e) => setAreas(e.target.value)}
+        disabled={!canManage}
+        placeholder="Hyderabad, 500081"
+        hint="Cities or 6-digit pincodes, separated by commas. Shops that deliver themselves aren’t limited to these."
+        error={errors.areas}
+      />
       <div className={styles.group}>
         <h3 className={styles.label}>Ruxstar partner pay, per trip</h3>
         <p className={styles.muted}>Paid to the partner out of the shop&apos;s share. The partner keeps all of it.</p>

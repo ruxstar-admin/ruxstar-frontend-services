@@ -424,6 +424,8 @@ export type AssignChoice = { carrier: "team"; placeId: string } | { carrier: "pa
 
 export interface StoreSetupInput {
   delivery?: boolean;
+  /** Its own people deliver. Off: only Ruxstar partners, in Ruxstar's delivery areas. */
+  ownDelivery?: boolean;
   pickup?: boolean;
   radiusKm?: number | null;
   deliveryFee?: DeliveryFee;
@@ -432,6 +434,7 @@ export interface StoreSetupInput {
   notes?: string | null;
 }
 export interface StoreSetupView extends StoreSetup {
+  ownDelivery: boolean;
   /** Ruxstar's return days, when returns are on. */
   returnDays: number;
 }
