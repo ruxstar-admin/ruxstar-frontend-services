@@ -7,6 +7,8 @@ import { useOnSignedOut } from "@/components/social/session";
 import { InvoiceLinks } from "@/components/invoices/InvoiceLinks";
 import { DeliverySection, type DeliveryDesk } from "@/components/shop/DeliverySection";
 import { OrderBusiness, OrderPayment } from "@/components/shop/OrderLinks";
+import { ParcelForm } from "@/components/shop/Sending";
+import type { Parcel } from "@/lib/sending";
 import { CourierCard, FileItem, PriceList, ProblemCard, Progress } from "@/components/shop/OrderParts";
 import { Back } from "@/components/vendor/parts";
 import { formError } from "@/lib/api/account";
@@ -43,7 +45,7 @@ import vendor from "@/components/vendor/vendor.module.css";
 
 /** The owner's order calls or the team's, and where Back goes. */
 export interface OrderDesk<T extends ShopOrder | TeamOrder> extends DeliveryDesk<T> {
-  move: (id: string, status: ShopStatus, reason: string | undefined, idempotencyKey: string) => Promise<T>;
+  move: (id: string, status: ShopStatus, reason: string | undefined, idempotencyKey: string, parcel?: Parcel) => Promise<T>;
   fileLink: (id: string, fileId: string) => Promise<{ url: string }>;
   refund: (id: string, amount: number, reason: string, idempotencyKey: string) => Promise<T>;
   back: { href: string; label: string };
@@ -68,6 +70,7 @@ export function ShopOrderDetails<T extends ShopOrder | TeamOrder>({ order, desk,
   const { price } = order;
   const [moving, setMoving] = useState<ShopStatus | null>(null);
   const [rejecting, setRejecting] = useState(false);
+  const [measuring, setMeasuring] = useState(false);
   const [reason, setReason] = useState("");
   const [refundOpen, setRefundOpen] = useState(false);
   const [refundAmount, setRefundAmount] = useState("");
@@ -78,14 +81,32 @@ export function ShopOrderDetails<T extends ShopOrder | TeamOrder>({ order, desk,
   const keys = useRef<Partial<Record<ShopStatus, string>>>({});
   const refundKey = useRef(newIdempotencyKey());
 
-  const move = async (status: ShopStatus) => {
+  /** Marking it ready asks for the parcel first when a courier may take it. */
+  const markReady = async () => {
+    if (order.method === "pickup") return move("ready");
+    setMoving("ready");
+    setError(null);
+    try {
+      if ((await desk.deliveryOptions(order.id)).askParcel) {
+        setMoving(null);
+        return setMeasuring(true);
+      }
+    } catch (err) {
+      setMoving(null);
+      return setError(formError(err).message);
+    }
+    return move("ready");
+  };
+
+  const move = async (status: ShopStatus, parcel?: Parcel) => {
     setMoving(status);
     setError(null);
     keys.current[status] ??= newIdempotencyKey();
     try {
-      const next = await desk.move(order.id, status, status === "rejected" ? reason.trim() : undefined, keys.current[status]);
+      const next = await desk.move(order.id, status, status === "rejected" ? reason.trim() : undefined, keys.current[status], parcel);
       keys.current = {};
       setRejecting(false);
+      setMeasuring(false);
       onChanged(next);
     } catch (err) {
       setError(formError(err).message);
@@ -233,6 +254,14 @@ export function ShopOrderDetails<T extends ShopOrder | TeamOrder>({ order, desk,
             </Button>
           </div>
         </div>
+      ) : measuring ? (
+        <ParcelForm
+          busy={moving === "ready"}
+          submit="Mark ready"
+          skip={{ label: "Mark ready without it", onSkip: () => void move("ready") }}
+          onSubmit={(parcel) => void move("ready", parcel)}
+          onCancel={() => setMeasuring(false)}
+        />
       ) : (
         steps.length > 0 && (
           <div className={styles.actions}>
@@ -242,7 +271,7 @@ export function ShopOrderDetails<T extends ShopOrder | TeamOrder>({ order, desk,
                   {stepAction(order, status)}
                 </Button>
               ) : (
-                <Button key={status} size="lg" loading={moving === status} disabled={!!moving && moving !== status} onClick={() => void move(status)}>
+                <Button key={status} size="lg" loading={moving === status} disabled={!!moving && moving !== status} onClick={() => void (status === "ready" ? markReady() : move(status))}>
                   {stepAction(order, status)}
                 </Button>
               ),

@@ -20,6 +20,7 @@ export type ShopOrder = Json<"/v1/vendor/orders/{id}", "get">;
 /** The shop's money is null without `earnings.view`, and `refundable` is 0 without `orders.refund`. */
 export type TeamOrder = Json<"/v1/employment/orders/{id}", "get">;
 export type ShopOrderView = NonNullable<NonNullable<paths["/v1/vendor/orders"]["get"]["parameters"]["query"]>["view"]>;
+export type Parcel = NonNullable<paths["/v1/vendor/orders/{id}/status"]["post"]["requestBody"]["content"]["application/json"]["parcel"]>;
 export type ShopStatus = paths["/v1/vendor/orders/{id}/status"]["post"]["requestBody"]["content"]["application/json"]["status"];
 export type OrderRefund = Order["refunds"][number];
 export type OrderProblem = NonNullable<Order["problem"]>;
@@ -121,14 +122,14 @@ export const shopOrders = async (view: ShopOrderView, cursor?: string, business?
 export const getShopOrder = async (id: string) =>
   (await signedIn(() => unwrap(api.GET("/v1/vendor/orders/{id}", { params: { path: { id } } })))).data;
 
-export const moveShopOrder = async (id: string, status: ShopStatus, reason: string | undefined, idempotencyKey: string) =>
+export const moveShopOrder = async (id: string, status: ShopStatus, reason: string | undefined, idempotencyKey: string, parcel?: Parcel) =>
   (
     await signedIn(() =>
       unwrap(
         api.POST("/v1/vendor/orders/{id}/status", {
           params: { path: { id } },
           headers: { "Idempotency-Key": idempotencyKey },
-          body: reason ? { status, reason } : { status },
+          body: { status, ...(reason ? { reason } : {}), ...(parcel ? { parcel } : {}) },
         }),
       ),
     )
@@ -170,14 +171,14 @@ export const getTeamOrder = async (id: string) =>
   (await signedIn(() => unwrap(api.GET("/v1/employment/orders/{id}", { params: { path: { id } } })))).data;
 
 /** `orders.move`, or `orders.reject` to turn it down. */
-export const moveTeamOrder = async (id: string, status: ShopStatus, reason: string | undefined, idempotencyKey: string) =>
+export const moveTeamOrder = async (id: string, status: ShopStatus, reason: string | undefined, idempotencyKey: string, parcel?: Parcel) =>
   (
     await signedIn(() =>
       unwrap(
         api.POST("/v1/employment/orders/{id}/status", {
           params: { path: { id } },
           headers: { "Idempotency-Key": idempotencyKey },
-          body: reason ? { status, reason } : { status },
+          body: { status, ...(reason ? { reason } : {}), ...(parcel ? { parcel } : {}) },
         }),
       ),
     )
@@ -383,8 +384,8 @@ export function pickedPages(range: string, total: number): { count: number; erro
 export const fileLine = (file: PrintFile) => `${file.pages} ${file.pages === 1 ? "page" : "pages"}${file.pageRange ? ` (${file.pageRange})` : ""} · ${fileSize(file.bytes)}`;
 
 /** What the shop can move a paid order to next. Turning down is only before accepting; a rider's trip is theirs to move. */
-export function nextSteps(order: Pick<ShopOrder, "status"> & { method?: Order["method"]; delivery?: Pick<OrderDelivery, "status"> | null }): ShopStatus[] {
-  if (tripActive(order.delivery)) return [];
+export function nextSteps(order: Pick<ShopOrder, "status"> & { method?: Order["method"]; delivery?: Pick<OrderDelivery, "status"> | null; sending?: ShopOrder["sending"] }): ShopStatus[] {
+  if (tripActive(order.delivery) || (order.sending && order.sending.state !== "stuck")) return [];
   switch (order.status) {
     case "placed":
       return ["accepted", "rejected"];

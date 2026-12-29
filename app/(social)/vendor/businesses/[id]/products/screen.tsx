@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { WhoDelivers } from "@/components/shop/Sending";
 import { Button, Icon, Input, Switch } from "@/components/ui";
 import { Empty } from "@/components/social/PostList";
 import { useOnSignedOut } from "@/components/social/session";
@@ -128,10 +129,8 @@ function Form({ id, team, business, catalog }: { id: string; team: boolean; busi
       {dropped.length > 0 && <p className={styles.warn}>Prices you set for products you turn off are removed when you save.</p>}
 
       <h2 className={styles.overline}>Where you deliver</h2>
+      <WhoDelivers own={own} onChange={setOwn} />
       <div className={styles.switches}>
-        <Switch checked={own} onChange={setOwn} description="Your own people deliver. Turn off to use only Ruxstar partners, in the areas Ruxstar covers.">
-          We deliver ourselves
-        </Switch>
         <Switch checked={serveAll} onChange={setServeAll} description="Ship anywhere in India">
           Every city
         </Switch>

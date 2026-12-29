@@ -10,6 +10,7 @@ import { tripActive, vehicleLine, type AssignChoice, type DeliveryOptions, type 
 import { money } from "@/lib/api/shops";
 import { exact } from "@/lib/time";
 import { RiderCard } from "./OrderParts";
+import { SendingCard } from "./Sending";
 import styles from "./order.module.css";
 
 /** The delivery calls of the owner's orders or the team's. */
@@ -98,7 +99,7 @@ export function DeliverySection<T extends ShopOrder | TeamOrder>({ order, desk, 
     }
   };
 
-  if (!live && order.status !== "ready") return null;
+  if (!live && order.status !== "ready" && !order.sending) return null;
 
   const note = !delivery
     ? undefined
@@ -113,6 +114,7 @@ export function DeliverySection<T extends ShopOrder | TeamOrder>({ order, desk, 
   return (
     <section className={styles.section}>
       <h2 className={styles.overline}>Delivery</h2>
+      {order.sending && !live && <SendingCard sending={order.sending} />}
       {live && delivery ? (
         <>
           <RiderCard delivery={delivery} note={note} />
@@ -174,7 +176,7 @@ export function DeliverySection<T extends ShopOrder | TeamOrder>({ order, desk, 
             </Button>
           </div>
         </div>
-      ) : (
+      ) : (order.sending && order.sending.state !== "stuck") || order.status !== "ready" ? null : (
         <div className={`${styles.panel} ${styles.picker}`}>
           <strong>Who delivers?</strong>
           <p className={styles.small}>

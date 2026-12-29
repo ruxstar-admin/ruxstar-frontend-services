@@ -24292,6 +24292,25 @@ export interface paths {
                                     /** @description A partner offer nobody accepts is cancelled then */
                                     offerUntil: string | null;
                                 } | null;
+                                /** @description Automatic delivery, while it is at work */
+                                sending?: {
+                                    /** @description finding: being offered to the next one who can take it. courier: a courier company is booked. returning: it couldn't deliver. stuck: nobody could take it */
+                                    state: "finding" | "courier" | "returning" | "stuck";
+                                    /** @description Who was asked last */
+                                    turn: ("team" | "partner" | "courier") | null;
+                                    why: string | null;
+                                    /** @description The parcel's weight and size are known */
+                                    hasParcel: boolean;
+                                    courier: {
+                                        name: string;
+                                        /** @description Amount in paise. Out of the shop's share */
+                                        charge: number;
+                                        status: string | null;
+                                        labelUrl: string | null;
+                                        /** @description The Ruxstar team can still cancel it: the courier hasn't collected it */
+                                        canCancel: boolean;
+                                    } | null;
+                                } | null;
                             }[];
                             meta: {
                                 requestId: string;
@@ -24636,6 +24655,25 @@ export interface paths {
                                     /** @description A partner offer nobody accepts is cancelled then */
                                     offerUntil: string | null;
                                 } | null;
+                                /** @description Automatic delivery, while it is at work */
+                                sending?: {
+                                    /** @description finding: being offered to the next one who can take it. courier: a courier company is booked. returning: it couldn't deliver. stuck: nobody could take it */
+                                    state: "finding" | "courier" | "returning" | "stuck";
+                                    /** @description Who was asked last */
+                                    turn: ("team" | "partner" | "courier") | null;
+                                    why: string | null;
+                                    /** @description The parcel's weight and size are known */
+                                    hasParcel: boolean;
+                                    courier: {
+                                        name: string;
+                                        /** @description Amount in paise. Out of the shop's share */
+                                        charge: number;
+                                        status: string | null;
+                                        labelUrl: string | null;
+                                        /** @description The Ruxstar team can still cancel it: the courier hasn't collected it */
+                                        canCancel: boolean;
+                                    } | null;
+                                } | null;
                             };
                             meta: {
                                 requestId: string;
@@ -24698,6 +24736,14 @@ export interface paths {
                 content: {
                     "application/json": {
                         status: "accepted" | "printing" | "ready" | "out_for_delivery" | "delivered" | "rejected";
+                        /** @description The packed parcel, for a courier's price. Shops on Automatic send it when the order is ready; without it no courier can be booked */
+                        parcel?: {
+                            grams: number;
+                            /** @description Centimetres, as the rest */
+                            length: number;
+                            breadth: number;
+                            height: number;
+                        };
                         /** @description Required to turn an order down; the customer sees it */
                         reason?: string;
                     };
@@ -24920,6 +24966,25 @@ export interface paths {
                                     pay: number;
                                     /** @description A partner offer nobody accepts is cancelled then */
                                     offerUntil: string | null;
+                                } | null;
+                                /** @description Automatic delivery, while it is at work */
+                                sending?: {
+                                    /** @description finding: being offered to the next one who can take it. courier: a courier company is booked. returning: it couldn't deliver. stuck: nobody could take it */
+                                    state: "finding" | "courier" | "returning" | "stuck";
+                                    /** @description Who was asked last */
+                                    turn: ("team" | "partner" | "courier") | null;
+                                    why: string | null;
+                                    /** @description The parcel's weight and size are known */
+                                    hasParcel: boolean;
+                                    courier: {
+                                        name: string;
+                                        /** @description Amount in paise. Out of the shop's share */
+                                        charge: number;
+                                        status: string | null;
+                                        labelUrl: string | null;
+                                        /** @description The Ruxstar team can still cancel it: the courier hasn't collected it */
+                                        canCancel: boolean;
+                                    } | null;
                                 } | null;
                             };
                             meta: {
@@ -25205,6 +25270,25 @@ export interface paths {
                                     /** @description A partner offer nobody accepts is cancelled then */
                                     offerUntil: string | null;
                                 } | null;
+                                /** @description Automatic delivery, while it is at work */
+                                sending?: {
+                                    /** @description finding: being offered to the next one who can take it. courier: a courier company is booked. returning: it couldn't deliver. stuck: nobody could take it */
+                                    state: "finding" | "courier" | "returning" | "stuck";
+                                    /** @description Who was asked last */
+                                    turn: ("team" | "partner" | "courier") | null;
+                                    why: string | null;
+                                    /** @description The parcel's weight and size are known */
+                                    hasParcel: boolean;
+                                    courier: {
+                                        name: string;
+                                        /** @description Amount in paise. Out of the shop's share */
+                                        charge: number;
+                                        status: string | null;
+                                        labelUrl: string | null;
+                                        /** @description The Ruxstar team can still cancel it: the courier hasn't collected it */
+                                        canCancel: boolean;
+                                    } | null;
+                                } | null;
                             };
                             meta: {
                                 requestId: string;
@@ -25273,6 +25357,8 @@ export interface paths {
                                 /** @description The order is ready and nobody has it, so a rider can be picked now */
                                 canAssign: boolean;
                                 reason: string | null;
+                                /** @description The shop is on Automatic and a courier may take this order, so ask for the parcel's weight and size when it is marked ready */
+                                askParcel?: boolean;
                                 /** @description People on the team with "Deliver orders" */
                                 team: {
                                     /** @description MongoDB ObjectId as hex */
@@ -25569,6 +25655,25 @@ export interface paths {
                                     /** @description A partner offer nobody accepts is cancelled then */
                                     offerUntil: string | null;
                                 } | null;
+                                /** @description Automatic delivery, while it is at work */
+                                sending?: {
+                                    /** @description finding: being offered to the next one who can take it. courier: a courier company is booked. returning: it couldn't deliver. stuck: nobody could take it */
+                                    state: "finding" | "courier" | "returning" | "stuck";
+                                    /** @description Who was asked last */
+                                    turn: ("team" | "partner" | "courier") | null;
+                                    why: string | null;
+                                    /** @description The parcel's weight and size are known */
+                                    hasParcel: boolean;
+                                    courier: {
+                                        name: string;
+                                        /** @description Amount in paise. Out of the shop's share */
+                                        charge: number;
+                                        status: string | null;
+                                        labelUrl: string | null;
+                                        /** @description The Ruxstar team can still cancel it: the courier hasn't collected it */
+                                        canCancel: boolean;
+                                    } | null;
+                                } | null;
                             };
                             meta: {
                                 requestId: string;
@@ -25825,6 +25930,25 @@ export interface paths {
                                     pay: number;
                                     /** @description A partner offer nobody accepts is cancelled then */
                                     offerUntil: string | null;
+                                } | null;
+                                /** @description Automatic delivery, while it is at work */
+                                sending?: {
+                                    /** @description finding: being offered to the next one who can take it. courier: a courier company is booked. returning: it couldn't deliver. stuck: nobody could take it */
+                                    state: "finding" | "courier" | "returning" | "stuck";
+                                    /** @description Who was asked last */
+                                    turn: ("team" | "partner" | "courier") | null;
+                                    why: string | null;
+                                    /** @description The parcel's weight and size are known */
+                                    hasParcel: boolean;
+                                    courier: {
+                                        name: string;
+                                        /** @description Amount in paise. Out of the shop's share */
+                                        charge: number;
+                                        status: string | null;
+                                        labelUrl: string | null;
+                                        /** @description The Ruxstar team can still cancel it: the courier hasn't collected it */
+                                        canCancel: boolean;
+                                    } | null;
                                 } | null;
                             };
                             meta: {
@@ -34547,7 +34671,7 @@ export interface paths {
                                 /** @description Takes returns within Ruxstar's return days; false is "No returns" */
                                 returns: boolean;
                                 notes: string | null;
-                                /** @description Its own people deliver, anywhere it says it does. Off: only Ruxstar partners, in Ruxstar's delivery areas */
+                                /** @description Its own people deliver, anywhere it says it does. Off is Automatic: a ready order goes to its own free delivery person, else to Ruxstar partners in their areas, else (not groceries) by a courier company; what a partner or courier costs comes out of the shop's share */
                                 ownDelivery: boolean;
                                 /** @description Ruxstar's return days, when returns are on */
                                 returnDays: number;
@@ -34597,7 +34721,7 @@ export interface paths {
                 content: {
                     "application/json": {
                         delivery?: boolean;
-                        /** @description Its own people deliver, anywhere it says it does. Off: only Ruxstar partners, in Ruxstar's delivery areas */
+                        /** @description Its own people deliver, anywhere it says it does. Off is Automatic: a ready order goes to its own free delivery person, else to Ruxstar partners in their areas, else (not groceries) by a courier company; what a partner or courier costs comes out of the shop's share */
                         ownDelivery?: boolean;
                         pickup?: boolean;
                         radiusKm?: number | null;
@@ -34643,7 +34767,7 @@ export interface paths {
                                 /** @description Takes returns within Ruxstar's return days; false is "No returns" */
                                 returns: boolean;
                                 notes: string | null;
-                                /** @description Its own people deliver, anywhere it says it does. Off: only Ruxstar partners, in Ruxstar's delivery areas */
+                                /** @description Its own people deliver, anywhere it says it does. Off is Automatic: a ready order goes to its own free delivery person, else to Ruxstar partners in their areas, else (not groceries) by a courier company; what a partner or courier costs comes out of the shop's share */
                                 ownDelivery: boolean;
                                 /** @description Ruxstar's return days, when returns are on */
                                 returnDays: number;
@@ -35672,7 +35796,7 @@ export interface paths {
                                 /** @description Takes returns within Ruxstar's return days; false is "No returns" */
                                 returns: boolean;
                                 notes: string | null;
-                                /** @description Its own people deliver, anywhere it says it does. Off: only Ruxstar partners, in Ruxstar's delivery areas */
+                                /** @description Its own people deliver, anywhere it says it does. Off is Automatic: a ready order goes to its own free delivery person, else to Ruxstar partners in their areas, else (not groceries) by a courier company; what a partner or courier costs comes out of the shop's share */
                                 ownDelivery: boolean;
                                 /** @description Ruxstar's return days for non-perishables, when returns are on */
                                 returnDays: number;
@@ -35745,7 +35869,7 @@ export interface paths {
                 content: {
                     "application/json": {
                         delivery?: boolean;
-                        /** @description Its own people deliver, anywhere it says it does. Off: only Ruxstar partners, in Ruxstar's delivery areas */
+                        /** @description Its own people deliver, anywhere it says it does. Off is Automatic: a ready order goes to its own free delivery person, else to Ruxstar partners in their areas, else (not groceries) by a courier company; what a partner or courier costs comes out of the shop's share */
                         ownDelivery?: boolean;
                         pickup?: boolean;
                         radiusKm?: number | null;
@@ -35813,7 +35937,7 @@ export interface paths {
                                 /** @description Takes returns within Ruxstar's return days; false is "No returns" */
                                 returns: boolean;
                                 notes: string | null;
-                                /** @description Its own people deliver, anywhere it says it does. Off: only Ruxstar partners, in Ruxstar's delivery areas */
+                                /** @description Its own people deliver, anywhere it says it does. Off is Automatic: a ready order goes to its own free delivery person, else to Ruxstar partners in their areas, else (not groceries) by a courier company; what a partner or courier costs comes out of the shop's share */
                                 ownDelivery: boolean;
                                 /** @description Ruxstar's return days for non-perishables, when returns are on */
                                 returnDays: number;
@@ -47674,7 +47798,7 @@ export interface paths {
                                     };
                                     /** @description Customers can collect from the shop, and see its street address */
                                     pickup: boolean;
-                                    /** @description Its own people deliver, anywhere it says it does. Off: only Ruxstar partners, in Ruxstar's delivery areas */
+                                    /** @description Its own people deliver, anywhere it says it does. Off is Automatic: a ready order goes to its own free delivery person, else to Ruxstar partners in their areas, else (not groceries) by a courier company; what a partner or courier costs comes out of the shop's share */
                                     ownDelivery: boolean;
                                 } | null;
                                 status: "draft" | "live";
@@ -47869,7 +47993,7 @@ export interface paths {
                                     };
                                     /** @description Customers can collect from the shop, and see its street address */
                                     pickup: boolean;
-                                    /** @description Its own people deliver, anywhere it says it does. Off: only Ruxstar partners, in Ruxstar's delivery areas */
+                                    /** @description Its own people deliver, anywhere it says it does. Off is Automatic: a ready order goes to its own free delivery person, else to Ruxstar partners in their areas, else (not groceries) by a courier company; what a partner or courier costs comes out of the shop's share */
                                     ownDelivery: boolean;
                                 } | null;
                                 status: "draft" | "live";
@@ -48044,7 +48168,7 @@ export interface paths {
                                     };
                                     /** @description Customers can collect from the shop, and see its street address */
                                     pickup: boolean;
-                                    /** @description Its own people deliver, anywhere it says it does. Off: only Ruxstar partners, in Ruxstar's delivery areas */
+                                    /** @description Its own people deliver, anywhere it says it does. Off is Automatic: a ready order goes to its own free delivery person, else to Ruxstar partners in their areas, else (not groceries) by a courier company; what a partner or courier costs comes out of the shop's share */
                                     ownDelivery: boolean;
                                 } | null;
                                 status: "draft" | "live";
@@ -48290,7 +48414,7 @@ export interface paths {
                                     };
                                     /** @description Customers can collect from the shop, and see its street address */
                                     pickup: boolean;
-                                    /** @description Its own people deliver, anywhere it says it does. Off: only Ruxstar partners, in Ruxstar's delivery areas */
+                                    /** @description Its own people deliver, anywhere it says it does. Off is Automatic: a ready order goes to its own free delivery person, else to Ruxstar partners in their areas, else (not groceries) by a courier company; what a partner or courier costs comes out of the shop's share */
                                     ownDelivery: boolean;
                                 } | null;
                                 status: "draft" | "live";
@@ -48377,7 +48501,7 @@ export interface paths {
                     "application/json": {
                         products?: ("tshirts" | "hoodies" | "jerseys" | "business_cards" | "posters" | "flex_banners" | "stickers" | "invitations" | "photo_prints" | "documents")[];
                         serveAll?: boolean;
-                        /** @description Its own people deliver, anywhere it says it does. Off: only Ruxstar partners, in Ruxstar's delivery areas */
+                        /** @description Its own people deliver, anywhere it says it does. Off is Automatic: a ready order goes to its own free delivery person, else to Ruxstar partners in their areas, else (not groceries) by a courier company; what a partner or courier costs comes out of the shop's share */
                         ownDelivery?: boolean;
                         /** @description Let customers collect from the shop. Needs its street address and pincode, which they then see */
                         pickup?: boolean;
@@ -48523,7 +48647,7 @@ export interface paths {
                                     };
                                     /** @description Customers can collect from the shop, and see its street address */
                                     pickup: boolean;
-                                    /** @description Its own people deliver, anywhere it says it does. Off: only Ruxstar partners, in Ruxstar's delivery areas */
+                                    /** @description Its own people deliver, anywhere it says it does. Off is Automatic: a ready order goes to its own free delivery person, else to Ruxstar partners in their areas, else (not groceries) by a courier company; what a partner or courier costs comes out of the shop's share */
                                     ownDelivery: boolean;
                                 } | null;
                                 status: "draft" | "live";
@@ -48699,7 +48823,7 @@ export interface paths {
                                     };
                                     /** @description Customers can collect from the shop, and see its street address */
                                     pickup: boolean;
-                                    /** @description Its own people deliver, anywhere it says it does. Off: only Ruxstar partners, in Ruxstar's delivery areas */
+                                    /** @description Its own people deliver, anywhere it says it does. Off is Automatic: a ready order goes to its own free delivery person, else to Ruxstar partners in their areas, else (not groceries) by a courier company; what a partner or courier costs comes out of the shop's share */
                                     ownDelivery: boolean;
                                 } | null;
                                 status: "draft" | "live";
@@ -48881,7 +49005,7 @@ export interface paths {
                                     };
                                     /** @description Customers can collect from the shop, and see its street address */
                                     pickup: boolean;
-                                    /** @description Its own people deliver, anywhere it says it does. Off: only Ruxstar partners, in Ruxstar's delivery areas */
+                                    /** @description Its own people deliver, anywhere it says it does. Off is Automatic: a ready order goes to its own free delivery person, else to Ruxstar partners in their areas, else (not groceries) by a courier company; what a partner or courier costs comes out of the shop's share */
                                     ownDelivery: boolean;
                                 } | null;
                                 status: "draft" | "live";
@@ -49060,7 +49184,7 @@ export interface paths {
                                     };
                                     /** @description Customers can collect from the shop, and see its street address */
                                     pickup: boolean;
-                                    /** @description Its own people deliver, anywhere it says it does. Off: only Ruxstar partners, in Ruxstar's delivery areas */
+                                    /** @description Its own people deliver, anywhere it says it does. Off is Automatic: a ready order goes to its own free delivery person, else to Ruxstar partners in their areas, else (not groceries) by a courier company; what a partner or courier costs comes out of the shop's share */
                                     ownDelivery: boolean;
                                 } | null;
                                 status: "draft" | "live";
@@ -49240,7 +49364,7 @@ export interface paths {
                                     };
                                     /** @description Customers can collect from the shop, and see its street address */
                                     pickup: boolean;
-                                    /** @description Its own people deliver, anywhere it says it does. Off: only Ruxstar partners, in Ruxstar's delivery areas */
+                                    /** @description Its own people deliver, anywhere it says it does. Off is Automatic: a ready order goes to its own free delivery person, else to Ruxstar partners in their areas, else (not groceries) by a courier company; what a partner or courier costs comes out of the shop's share */
                                     ownDelivery: boolean;
                                 } | null;
                                 status: "draft" | "live";
@@ -49420,7 +49544,7 @@ export interface paths {
                                     };
                                     /** @description Customers can collect from the shop, and see its street address */
                                     pickup: boolean;
-                                    /** @description Its own people deliver, anywhere it says it does. Off: only Ruxstar partners, in Ruxstar's delivery areas */
+                                    /** @description Its own people deliver, anywhere it says it does. Off is Automatic: a ready order goes to its own free delivery person, else to Ruxstar partners in their areas, else (not groceries) by a courier company; what a partner or courier costs comes out of the shop's share */
                                     ownDelivery: boolean;
                                 } | null;
                                 status: "draft" | "live";
@@ -68868,6 +68992,25 @@ export interface paths {
                                 } | null;
                                 /** @description Amount in paise */
                                 commission: number;
+                                /** @description Automatic delivery, while it is at work */
+                                sending?: {
+                                    /** @description finding: being offered to the next one who can take it. courier: a courier company is booked. returning: it couldn't deliver. stuck: nobody could take it */
+                                    state: "finding" | "courier" | "returning" | "stuck";
+                                    /** @description Who was asked last */
+                                    turn: ("team" | "partner" | "courier") | null;
+                                    why: string | null;
+                                    /** @description The parcel's weight and size are known */
+                                    hasParcel: boolean;
+                                    courier: {
+                                        name: string;
+                                        /** @description Amount in paise. Out of the shop's share */
+                                        charge: number;
+                                        status: string | null;
+                                        labelUrl: string | null;
+                                        /** @description The Ruxstar team can still cancel it: the courier hasn't collected it */
+                                        canCancel: boolean;
+                                    } | null;
+                                } | null;
                                 /** @description Paise. Items and delivery, less your coupon, Ruxstar's commission, a partner's pay and returns */
                                 vendorShare: number;
                                 /** @description Your share. waiting: until the return window and the hold are over. return: a return is open */
@@ -69172,6 +69315,25 @@ export interface paths {
                                 } | null;
                                 /** @description Amount in paise */
                                 commission: number;
+                                /** @description Automatic delivery, while it is at work */
+                                sending?: {
+                                    /** @description finding: being offered to the next one who can take it. courier: a courier company is booked. returning: it couldn't deliver. stuck: nobody could take it */
+                                    state: "finding" | "courier" | "returning" | "stuck";
+                                    /** @description Who was asked last */
+                                    turn: ("team" | "partner" | "courier") | null;
+                                    why: string | null;
+                                    /** @description The parcel's weight and size are known */
+                                    hasParcel: boolean;
+                                    courier: {
+                                        name: string;
+                                        /** @description Amount in paise. Out of the shop's share */
+                                        charge: number;
+                                        status: string | null;
+                                        labelUrl: string | null;
+                                        /** @description The Ruxstar team can still cancel it: the courier hasn't collected it */
+                                        canCancel: boolean;
+                                    } | null;
+                                } | null;
                                 /** @description Paise. Items and delivery, less your coupon, Ruxstar's commission, a partner's pay and returns */
                                 vendorShare: number;
                                 /** @description Your share. waiting: until the return window and the hold are over. return: a return is open */
@@ -69246,6 +69408,14 @@ export interface paths {
                     "application/json": {
                         /** @description One step at a time. out_for_delivery and delivered are for your own delivery; a rider's trip moves it by itself */
                         status: "accepted" | "packed" | "out_for_delivery" | "ready_for_pickup" | "delivered";
+                        /** @description The packed parcel, for a courier's price. Shops on Automatic send it when the order is ready; without it no courier can be booked */
+                        parcel?: {
+                            grams: number;
+                            /** @description Centimetres, as the rest */
+                            length: number;
+                            breadth: number;
+                            height: number;
+                        };
                     };
                 };
             };
@@ -69484,6 +69654,25 @@ export interface paths {
                                 } | null;
                                 /** @description Amount in paise */
                                 commission: number;
+                                /** @description Automatic delivery, while it is at work */
+                                sending?: {
+                                    /** @description finding: being offered to the next one who can take it. courier: a courier company is booked. returning: it couldn't deliver. stuck: nobody could take it */
+                                    state: "finding" | "courier" | "returning" | "stuck";
+                                    /** @description Who was asked last */
+                                    turn: ("team" | "partner" | "courier") | null;
+                                    why: string | null;
+                                    /** @description The parcel's weight and size are known */
+                                    hasParcel: boolean;
+                                    courier: {
+                                        name: string;
+                                        /** @description Amount in paise. Out of the shop's share */
+                                        charge: number;
+                                        status: string | null;
+                                        labelUrl: string | null;
+                                        /** @description The Ruxstar team can still cancel it: the courier hasn't collected it */
+                                        canCancel: boolean;
+                                    } | null;
+                                } | null;
                                 /** @description Paise. Items and delivery, less your coupon, Ruxstar's commission, a partner's pay and returns */
                                 vendorShare: number;
                                 /** @description Your share. waiting: until the return window and the hold are over. return: a return is open */
@@ -69794,6 +69983,25 @@ export interface paths {
                                 } | null;
                                 /** @description Amount in paise */
                                 commission: number;
+                                /** @description Automatic delivery, while it is at work */
+                                sending?: {
+                                    /** @description finding: being offered to the next one who can take it. courier: a courier company is booked. returning: it couldn't deliver. stuck: nobody could take it */
+                                    state: "finding" | "courier" | "returning" | "stuck";
+                                    /** @description Who was asked last */
+                                    turn: ("team" | "partner" | "courier") | null;
+                                    why: string | null;
+                                    /** @description The parcel's weight and size are known */
+                                    hasParcel: boolean;
+                                    courier: {
+                                        name: string;
+                                        /** @description Amount in paise. Out of the shop's share */
+                                        charge: number;
+                                        status: string | null;
+                                        labelUrl: string | null;
+                                        /** @description The Ruxstar team can still cancel it: the courier hasn't collected it */
+                                        canCancel: boolean;
+                                    } | null;
+                                } | null;
                                 /** @description Paise. Items and delivery, less your coupon, Ruxstar's commission, a partner's pay and returns */
                                 vendorShare: number;
                                 /** @description Your share. waiting: until the return window and the hold are over. return: a return is open */
@@ -69873,6 +70081,8 @@ export interface paths {
                                 /** @description The order is ready and nobody has it, so a rider can be picked now */
                                 canAssign: boolean;
                                 reason: string | null;
+                                /** @description The shop is on Automatic and a courier may take this order, so ask for the parcel's weight and size when it is marked ready */
+                                askParcel?: boolean;
                                 /** @description People on the team with "Deliver orders" */
                                 team: {
                                     /** @description MongoDB ObjectId as hex */
@@ -70186,6 +70396,25 @@ export interface paths {
                                 } | null;
                                 /** @description Amount in paise */
                                 commission: number;
+                                /** @description Automatic delivery, while it is at work */
+                                sending?: {
+                                    /** @description finding: being offered to the next one who can take it. courier: a courier company is booked. returning: it couldn't deliver. stuck: nobody could take it */
+                                    state: "finding" | "courier" | "returning" | "stuck";
+                                    /** @description Who was asked last */
+                                    turn: ("team" | "partner" | "courier") | null;
+                                    why: string | null;
+                                    /** @description The parcel's weight and size are known */
+                                    hasParcel: boolean;
+                                    courier: {
+                                        name: string;
+                                        /** @description Amount in paise. Out of the shop's share */
+                                        charge: number;
+                                        status: string | null;
+                                        labelUrl: string | null;
+                                        /** @description The Ruxstar team can still cancel it: the courier hasn't collected it */
+                                        canCancel: boolean;
+                                    } | null;
+                                } | null;
                                 /** @description Paise. Items and delivery, less your coupon, Ruxstar's commission, a partner's pay and returns */
                                 vendorShare: number;
                                 /** @description Your share. waiting: until the return window and the hold are over. return: a return is open */
@@ -70474,6 +70703,25 @@ export interface paths {
                                 } | null;
                                 /** @description Amount in paise */
                                 commission: number;
+                                /** @description Automatic delivery, while it is at work */
+                                sending?: {
+                                    /** @description finding: being offered to the next one who can take it. courier: a courier company is booked. returning: it couldn't deliver. stuck: nobody could take it */
+                                    state: "finding" | "courier" | "returning" | "stuck";
+                                    /** @description Who was asked last */
+                                    turn: ("team" | "partner" | "courier") | null;
+                                    why: string | null;
+                                    /** @description The parcel's weight and size are known */
+                                    hasParcel: boolean;
+                                    courier: {
+                                        name: string;
+                                        /** @description Amount in paise. Out of the shop's share */
+                                        charge: number;
+                                        status: string | null;
+                                        labelUrl: string | null;
+                                        /** @description The Ruxstar team can still cancel it: the courier hasn't collected it */
+                                        canCancel: boolean;
+                                    } | null;
+                                } | null;
                                 /** @description Paise. Items and delivery, less your coupon, Ruxstar's commission, a partner's pay and returns */
                                 vendorShare: number;
                                 /** @description Your share. waiting: until the return window and the hold are over. return: a return is open */
@@ -70784,6 +71032,25 @@ export interface paths {
                                 } | null;
                                 /** @description Amount in paise */
                                 commission: number;
+                                /** @description Automatic delivery, while it is at work */
+                                sending?: {
+                                    /** @description finding: being offered to the next one who can take it. courier: a courier company is booked. returning: it couldn't deliver. stuck: nobody could take it */
+                                    state: "finding" | "courier" | "returning" | "stuck";
+                                    /** @description Who was asked last */
+                                    turn: ("team" | "partner" | "courier") | null;
+                                    why: string | null;
+                                    /** @description The parcel's weight and size are known */
+                                    hasParcel: boolean;
+                                    courier: {
+                                        name: string;
+                                        /** @description Amount in paise. Out of the shop's share */
+                                        charge: number;
+                                        status: string | null;
+                                        labelUrl: string | null;
+                                        /** @description The Ruxstar team can still cancel it: the courier hasn't collected it */
+                                        canCancel: boolean;
+                                    } | null;
+                                } | null;
                                 /** @description Paise. Items and delivery, less your coupon, Ruxstar's commission, a partner's pay and returns */
                                 vendorShare: number;
                                 /** @description Your share. waiting: until the return window and the hold are over. return: a return is open */
@@ -71164,6 +71431,25 @@ export interface paths {
                                 } | null;
                                 /** @description Amount in paise */
                                 commission: number;
+                                /** @description Automatic delivery, while it is at work */
+                                sending?: {
+                                    /** @description finding: being offered to the next one who can take it. courier: a courier company is booked. returning: it couldn't deliver. stuck: nobody could take it */
+                                    state: "finding" | "courier" | "returning" | "stuck";
+                                    /** @description Who was asked last */
+                                    turn: ("team" | "partner" | "courier") | null;
+                                    why: string | null;
+                                    /** @description The parcel's weight and size are known */
+                                    hasParcel: boolean;
+                                    courier: {
+                                        name: string;
+                                        /** @description Amount in paise. Out of the shop's share */
+                                        charge: number;
+                                        status: string | null;
+                                        labelUrl: string | null;
+                                        /** @description The Ruxstar team can still cancel it: the courier hasn't collected it */
+                                        canCancel: boolean;
+                                    } | null;
+                                } | null;
                                 /** @description Paise. Items and delivery, less your coupon, Ruxstar's commission, a partner's pay and returns */
                                 vendorShare: number;
                                 /** @description Your share. waiting: until the return window and the hold are over. return: a return is open */
@@ -75176,6 +75462,25 @@ export interface paths {
                                 } | null;
                                 /** @description Amount in paise */
                                 commission: number;
+                                /** @description Automatic delivery, while it is at work */
+                                sending?: {
+                                    /** @description finding: being offered to the next one who can take it. courier: a courier company is booked. returning: it couldn't deliver. stuck: nobody could take it */
+                                    state: "finding" | "courier" | "returning" | "stuck";
+                                    /** @description Who was asked last */
+                                    turn: ("team" | "partner" | "courier") | null;
+                                    why: string | null;
+                                    /** @description The parcel's weight and size are known */
+                                    hasParcel: boolean;
+                                    courier: {
+                                        name: string;
+                                        /** @description Amount in paise. Out of the shop's share */
+                                        charge: number;
+                                        status: string | null;
+                                        labelUrl: string | null;
+                                        /** @description The Ruxstar team can still cancel it: the courier hasn't collected it */
+                                        canCancel: boolean;
+                                    } | null;
+                                } | null;
                                 /** @description Paise. Items and delivery, less your coupon, Ruxstar's commission, a partner's pay and returns */
                                 vendorShare: number;
                                 /** @description Your share. waiting: until the return window and the hold are over. return: a return is open */
@@ -75480,6 +75785,25 @@ export interface paths {
                                 } | null;
                                 /** @description Amount in paise */
                                 commission: number;
+                                /** @description Automatic delivery, while it is at work */
+                                sending?: {
+                                    /** @description finding: being offered to the next one who can take it. courier: a courier company is booked. returning: it couldn't deliver. stuck: nobody could take it */
+                                    state: "finding" | "courier" | "returning" | "stuck";
+                                    /** @description Who was asked last */
+                                    turn: ("team" | "partner" | "courier") | null;
+                                    why: string | null;
+                                    /** @description The parcel's weight and size are known */
+                                    hasParcel: boolean;
+                                    courier: {
+                                        name: string;
+                                        /** @description Amount in paise. Out of the shop's share */
+                                        charge: number;
+                                        status: string | null;
+                                        labelUrl: string | null;
+                                        /** @description The Ruxstar team can still cancel it: the courier hasn't collected it */
+                                        canCancel: boolean;
+                                    } | null;
+                                } | null;
                                 /** @description Paise. Items and delivery, less your coupon, Ruxstar's commission, a partner's pay and returns */
                                 vendorShare: number;
                                 /** @description Your share. waiting: until the return window and the hold are over. return: a return is open */
@@ -75554,6 +75878,14 @@ export interface paths {
                     "application/json": {
                         /** @description One step at a time. out_for_delivery and delivered are for your own delivery; a rider's trip moves it by itself */
                         status: "accepted" | "packed" | "out_for_delivery" | "ready_for_pickup" | "delivered";
+                        /** @description The packed parcel, for a courier's price. Shops on Automatic send it when the order is ready; without it no courier can be booked */
+                        parcel?: {
+                            grams: number;
+                            /** @description Centimetres, as the rest */
+                            length: number;
+                            breadth: number;
+                            height: number;
+                        };
                     };
                 };
             };
@@ -75792,6 +76124,25 @@ export interface paths {
                                 } | null;
                                 /** @description Amount in paise */
                                 commission: number;
+                                /** @description Automatic delivery, while it is at work */
+                                sending?: {
+                                    /** @description finding: being offered to the next one who can take it. courier: a courier company is booked. returning: it couldn't deliver. stuck: nobody could take it */
+                                    state: "finding" | "courier" | "returning" | "stuck";
+                                    /** @description Who was asked last */
+                                    turn: ("team" | "partner" | "courier") | null;
+                                    why: string | null;
+                                    /** @description The parcel's weight and size are known */
+                                    hasParcel: boolean;
+                                    courier: {
+                                        name: string;
+                                        /** @description Amount in paise. Out of the shop's share */
+                                        charge: number;
+                                        status: string | null;
+                                        labelUrl: string | null;
+                                        /** @description The Ruxstar team can still cancel it: the courier hasn't collected it */
+                                        canCancel: boolean;
+                                    } | null;
+                                } | null;
                                 /** @description Paise. Items and delivery, less your coupon, Ruxstar's commission, a partner's pay and returns */
                                 vendorShare: number;
                                 /** @description Your share. waiting: until the return window and the hold are over. return: a return is open */
@@ -76102,6 +76453,25 @@ export interface paths {
                                 } | null;
                                 /** @description Amount in paise */
                                 commission: number;
+                                /** @description Automatic delivery, while it is at work */
+                                sending?: {
+                                    /** @description finding: being offered to the next one who can take it. courier: a courier company is booked. returning: it couldn't deliver. stuck: nobody could take it */
+                                    state: "finding" | "courier" | "returning" | "stuck";
+                                    /** @description Who was asked last */
+                                    turn: ("team" | "partner" | "courier") | null;
+                                    why: string | null;
+                                    /** @description The parcel's weight and size are known */
+                                    hasParcel: boolean;
+                                    courier: {
+                                        name: string;
+                                        /** @description Amount in paise. Out of the shop's share */
+                                        charge: number;
+                                        status: string | null;
+                                        labelUrl: string | null;
+                                        /** @description The Ruxstar team can still cancel it: the courier hasn't collected it */
+                                        canCancel: boolean;
+                                    } | null;
+                                } | null;
                                 /** @description Paise. Items and delivery, less your coupon, Ruxstar's commission, a partner's pay and returns */
                                 vendorShare: number;
                                 /** @description Your share. waiting: until the return window and the hold are over. return: a return is open */
@@ -76414,6 +76784,25 @@ export interface paths {
                                 } | null;
                                 /** @description Amount in paise */
                                 commission: number;
+                                /** @description Automatic delivery, while it is at work */
+                                sending?: {
+                                    /** @description finding: being offered to the next one who can take it. courier: a courier company is booked. returning: it couldn't deliver. stuck: nobody could take it */
+                                    state: "finding" | "courier" | "returning" | "stuck";
+                                    /** @description Who was asked last */
+                                    turn: ("team" | "partner" | "courier") | null;
+                                    why: string | null;
+                                    /** @description The parcel's weight and size are known */
+                                    hasParcel: boolean;
+                                    courier: {
+                                        name: string;
+                                        /** @description Amount in paise. Out of the shop's share */
+                                        charge: number;
+                                        status: string | null;
+                                        labelUrl: string | null;
+                                        /** @description The Ruxstar team can still cancel it: the courier hasn't collected it */
+                                        canCancel: boolean;
+                                    } | null;
+                                } | null;
                                 /** @description Paise. Items and delivery, less your coupon, Ruxstar's commission, a partner's pay and returns */
                                 vendorShare: number;
                                 /** @description Your share. waiting: until the return window and the hold are over. return: a return is open */
@@ -76493,6 +76882,8 @@ export interface paths {
                                 /** @description The order is ready and nobody has it, so a rider can be picked now */
                                 canAssign: boolean;
                                 reason: string | null;
+                                /** @description The shop is on Automatic and a courier may take this order, so ask for the parcel's weight and size when it is marked ready */
+                                askParcel?: boolean;
                                 /** @description People on the team with "Deliver orders" */
                                 team: {
                                     /** @description MongoDB ObjectId as hex */
@@ -76806,6 +77197,25 @@ export interface paths {
                                 } | null;
                                 /** @description Amount in paise */
                                 commission: number;
+                                /** @description Automatic delivery, while it is at work */
+                                sending?: {
+                                    /** @description finding: being offered to the next one who can take it. courier: a courier company is booked. returning: it couldn't deliver. stuck: nobody could take it */
+                                    state: "finding" | "courier" | "returning" | "stuck";
+                                    /** @description Who was asked last */
+                                    turn: ("team" | "partner" | "courier") | null;
+                                    why: string | null;
+                                    /** @description The parcel's weight and size are known */
+                                    hasParcel: boolean;
+                                    courier: {
+                                        name: string;
+                                        /** @description Amount in paise. Out of the shop's share */
+                                        charge: number;
+                                        status: string | null;
+                                        labelUrl: string | null;
+                                        /** @description The Ruxstar team can still cancel it: the courier hasn't collected it */
+                                        canCancel: boolean;
+                                    } | null;
+                                } | null;
                                 /** @description Paise. Items and delivery, less your coupon, Ruxstar's commission, a partner's pay and returns */
                                 vendorShare: number;
                                 /** @description Your share. waiting: until the return window and the hold are over. return: a return is open */
@@ -77094,6 +77504,25 @@ export interface paths {
                                 } | null;
                                 /** @description Amount in paise */
                                 commission: number;
+                                /** @description Automatic delivery, while it is at work */
+                                sending?: {
+                                    /** @description finding: being offered to the next one who can take it. courier: a courier company is booked. returning: it couldn't deliver. stuck: nobody could take it */
+                                    state: "finding" | "courier" | "returning" | "stuck";
+                                    /** @description Who was asked last */
+                                    turn: ("team" | "partner" | "courier") | null;
+                                    why: string | null;
+                                    /** @description The parcel's weight and size are known */
+                                    hasParcel: boolean;
+                                    courier: {
+                                        name: string;
+                                        /** @description Amount in paise. Out of the shop's share */
+                                        charge: number;
+                                        status: string | null;
+                                        labelUrl: string | null;
+                                        /** @description The Ruxstar team can still cancel it: the courier hasn't collected it */
+                                        canCancel: boolean;
+                                    } | null;
+                                } | null;
                                 /** @description Paise. Items and delivery, less your coupon, Ruxstar's commission, a partner's pay and returns */
                                 vendorShare: number;
                                 /** @description Your share. waiting: until the return window and the hold are over. return: a return is open */
@@ -77404,6 +77833,25 @@ export interface paths {
                                 } | null;
                                 /** @description Amount in paise */
                                 commission: number;
+                                /** @description Automatic delivery, while it is at work */
+                                sending?: {
+                                    /** @description finding: being offered to the next one who can take it. courier: a courier company is booked. returning: it couldn't deliver. stuck: nobody could take it */
+                                    state: "finding" | "courier" | "returning" | "stuck";
+                                    /** @description Who was asked last */
+                                    turn: ("team" | "partner" | "courier") | null;
+                                    why: string | null;
+                                    /** @description The parcel's weight and size are known */
+                                    hasParcel: boolean;
+                                    courier: {
+                                        name: string;
+                                        /** @description Amount in paise. Out of the shop's share */
+                                        charge: number;
+                                        status: string | null;
+                                        labelUrl: string | null;
+                                        /** @description The Ruxstar team can still cancel it: the courier hasn't collected it */
+                                        canCancel: boolean;
+                                    } | null;
+                                } | null;
                                 /** @description Paise. Items and delivery, less your coupon, Ruxstar's commission, a partner's pay and returns */
                                 vendorShare: number;
                                 /** @description Your share. waiting: until the return window and the hold are over. return: a return is open */
@@ -77784,6 +78232,25 @@ export interface paths {
                                 } | null;
                                 /** @description Amount in paise */
                                 commission: number;
+                                /** @description Automatic delivery, while it is at work */
+                                sending?: {
+                                    /** @description finding: being offered to the next one who can take it. courier: a courier company is booked. returning: it couldn't deliver. stuck: nobody could take it */
+                                    state: "finding" | "courier" | "returning" | "stuck";
+                                    /** @description Who was asked last */
+                                    turn: ("team" | "partner" | "courier") | null;
+                                    why: string | null;
+                                    /** @description The parcel's weight and size are known */
+                                    hasParcel: boolean;
+                                    courier: {
+                                        name: string;
+                                        /** @description Amount in paise. Out of the shop's share */
+                                        charge: number;
+                                        status: string | null;
+                                        labelUrl: string | null;
+                                        /** @description The Ruxstar team can still cancel it: the courier hasn't collected it */
+                                        canCancel: boolean;
+                                    } | null;
+                                } | null;
                                 /** @description Paise. Items and delivery, less your coupon, Ruxstar's commission, a partner's pay and returns */
                                 vendorShare: number;
                                 /** @description Your share. waiting: until the return window and the hold are over. return: a return is open */
@@ -102169,6 +102636,24 @@ export interface paths {
                                     /** @description A partner offer nobody accepts is cancelled then */
                                     offerUntil: string | null;
                                 } | null;
+                                sending?: {
+                                    /** @description finding: being offered to the next one who can take it. courier: a courier company is booked. returning: it couldn't deliver. stuck: nobody could take it */
+                                    state: "finding" | "courier" | "returning" | "stuck";
+                                    /** @description Who was asked last */
+                                    turn: ("team" | "partner" | "courier") | null;
+                                    why: string | null;
+                                    /** @description The parcel's weight and size are known */
+                                    hasParcel: boolean;
+                                    courier: {
+                                        name: string;
+                                        /** @description Amount in paise. Out of the shop's share */
+                                        charge: number;
+                                        status: string | null;
+                                        labelUrl: string | null;
+                                        /** @description The Ruxstar team can still cancel it: the courier hasn't collected it */
+                                        canCancel: boolean;
+                                    } | null;
+                                } | null;
                                 /** @description MongoDB ObjectId as hex */
                                 placeId: string;
                                 /** @description What you may do at this shop */
@@ -102442,6 +102927,24 @@ export interface paths {
                                     /** @description A partner offer nobody accepts is cancelled then */
                                     offerUntil: string | null;
                                 } | null;
+                                sending?: {
+                                    /** @description finding: being offered to the next one who can take it. courier: a courier company is booked. returning: it couldn't deliver. stuck: nobody could take it */
+                                    state: "finding" | "courier" | "returning" | "stuck";
+                                    /** @description Who was asked last */
+                                    turn: ("team" | "partner" | "courier") | null;
+                                    why: string | null;
+                                    /** @description The parcel's weight and size are known */
+                                    hasParcel: boolean;
+                                    courier: {
+                                        name: string;
+                                        /** @description Amount in paise. Out of the shop's share */
+                                        charge: number;
+                                        status: string | null;
+                                        labelUrl: string | null;
+                                        /** @description The Ruxstar team can still cancel it: the courier hasn't collected it */
+                                        canCancel: boolean;
+                                    } | null;
+                                } | null;
                                 /** @description MongoDB ObjectId as hex */
                                 placeId: string;
                                 /** @description What you may do at this shop */
@@ -102508,6 +103011,14 @@ export interface paths {
                 content: {
                     "application/json": {
                         status: "accepted" | "printing" | "ready" | "out_for_delivery" | "delivered" | "rejected";
+                        /** @description The packed parcel, for a courier's price. Shops on Automatic send it when the order is ready; without it no courier can be booked */
+                        parcel?: {
+                            grams: number;
+                            /** @description Centimetres, as the rest */
+                            length: number;
+                            breadth: number;
+                            height: number;
+                        };
                         /** @description Required to turn an order down; the customer sees it */
                         reason?: string;
                     };
@@ -102726,6 +103237,24 @@ export interface paths {
                                     pay: number;
                                     /** @description A partner offer nobody accepts is cancelled then */
                                     offerUntil: string | null;
+                                } | null;
+                                sending?: {
+                                    /** @description finding: being offered to the next one who can take it. courier: a courier company is booked. returning: it couldn't deliver. stuck: nobody could take it */
+                                    state: "finding" | "courier" | "returning" | "stuck";
+                                    /** @description Who was asked last */
+                                    turn: ("team" | "partner" | "courier") | null;
+                                    why: string | null;
+                                    /** @description The parcel's weight and size are known */
+                                    hasParcel: boolean;
+                                    courier: {
+                                        name: string;
+                                        /** @description Amount in paise. Out of the shop's share */
+                                        charge: number;
+                                        status: string | null;
+                                        labelUrl: string | null;
+                                        /** @description The Ruxstar team can still cancel it: the courier hasn't collected it */
+                                        canCancel: boolean;
+                                    } | null;
                                 } | null;
                                 /** @description MongoDB ObjectId as hex */
                                 placeId: string;
@@ -103011,6 +103540,24 @@ export interface paths {
                                     /** @description A partner offer nobody accepts is cancelled then */
                                     offerUntil: string | null;
                                 } | null;
+                                sending?: {
+                                    /** @description finding: being offered to the next one who can take it. courier: a courier company is booked. returning: it couldn't deliver. stuck: nobody could take it */
+                                    state: "finding" | "courier" | "returning" | "stuck";
+                                    /** @description Who was asked last */
+                                    turn: ("team" | "partner" | "courier") | null;
+                                    why: string | null;
+                                    /** @description The parcel's weight and size are known */
+                                    hasParcel: boolean;
+                                    courier: {
+                                        name: string;
+                                        /** @description Amount in paise. Out of the shop's share */
+                                        charge: number;
+                                        status: string | null;
+                                        labelUrl: string | null;
+                                        /** @description The Ruxstar team can still cancel it: the courier hasn't collected it */
+                                        canCancel: boolean;
+                                    } | null;
+                                } | null;
                                 /** @description MongoDB ObjectId as hex */
                                 placeId: string;
                                 /** @description What you may do at this shop */
@@ -103083,6 +103630,8 @@ export interface paths {
                                 /** @description The order is ready and nobody has it, so a rider can be picked now */
                                 canAssign: boolean;
                                 reason: string | null;
+                                /** @description The shop is on Automatic and a courier may take this order, so ask for the parcel's weight and size when it is marked ready */
+                                askParcel?: boolean;
                                 /** @description People on the team with "Deliver orders" */
                                 team: {
                                     /** @description MongoDB ObjectId as hex */
@@ -103375,6 +103924,24 @@ export interface paths {
                                     /** @description A partner offer nobody accepts is cancelled then */
                                     offerUntil: string | null;
                                 } | null;
+                                sending?: {
+                                    /** @description finding: being offered to the next one who can take it. courier: a courier company is booked. returning: it couldn't deliver. stuck: nobody could take it */
+                                    state: "finding" | "courier" | "returning" | "stuck";
+                                    /** @description Who was asked last */
+                                    turn: ("team" | "partner" | "courier") | null;
+                                    why: string | null;
+                                    /** @description The parcel's weight and size are known */
+                                    hasParcel: boolean;
+                                    courier: {
+                                        name: string;
+                                        /** @description Amount in paise. Out of the shop's share */
+                                        charge: number;
+                                        status: string | null;
+                                        labelUrl: string | null;
+                                        /** @description The Ruxstar team can still cancel it: the courier hasn't collected it */
+                                        canCancel: boolean;
+                                    } | null;
+                                } | null;
                                 /** @description MongoDB ObjectId as hex */
                                 placeId: string;
                                 /** @description What you may do at this shop */
@@ -103635,6 +104202,24 @@ export interface paths {
                                     /** @description A partner offer nobody accepts is cancelled then */
                                     offerUntil: string | null;
                                 } | null;
+                                sending?: {
+                                    /** @description finding: being offered to the next one who can take it. courier: a courier company is booked. returning: it couldn't deliver. stuck: nobody could take it */
+                                    state: "finding" | "courier" | "returning" | "stuck";
+                                    /** @description Who was asked last */
+                                    turn: ("team" | "partner" | "courier") | null;
+                                    why: string | null;
+                                    /** @description The parcel's weight and size are known */
+                                    hasParcel: boolean;
+                                    courier: {
+                                        name: string;
+                                        /** @description Amount in paise. Out of the shop's share */
+                                        charge: number;
+                                        status: string | null;
+                                        labelUrl: string | null;
+                                        /** @description The Ruxstar team can still cancel it: the courier hasn't collected it */
+                                        canCancel: boolean;
+                                    } | null;
+                                } | null;
                                 /** @description MongoDB ObjectId as hex */
                                 placeId: string;
                                 /** @description What you may do at this shop */
@@ -103859,7 +104444,7 @@ export interface paths {
                                     };
                                     /** @description Customers can collect from the shop, and see its street address */
                                     pickup: boolean;
-                                    /** @description Its own people deliver, anywhere it says it does. Off: only Ruxstar partners, in Ruxstar's delivery areas */
+                                    /** @description Its own people deliver, anywhere it says it does. Off is Automatic: a ready order goes to its own free delivery person, else to Ruxstar partners in their areas, else (not groceries) by a courier company; what a partner or courier costs comes out of the shop's share */
                                     ownDelivery: boolean;
                                 } | null;
                                 status: "draft" | "live";
@@ -104052,7 +104637,7 @@ export interface paths {
                                     };
                                     /** @description Customers can collect from the shop, and see its street address */
                                     pickup: boolean;
-                                    /** @description Its own people deliver, anywhere it says it does. Off: only Ruxstar partners, in Ruxstar's delivery areas */
+                                    /** @description Its own people deliver, anywhere it says it does. Off is Automatic: a ready order goes to its own free delivery person, else to Ruxstar partners in their areas, else (not groceries) by a courier company; what a partner or courier costs comes out of the shop's share */
                                     ownDelivery: boolean;
                                 } | null;
                                 status: "draft" | "live";
@@ -104139,7 +104724,7 @@ export interface paths {
                     "application/json": {
                         products?: ("tshirts" | "hoodies" | "jerseys" | "business_cards" | "posters" | "flex_banners" | "stickers" | "invitations" | "photo_prints" | "documents")[];
                         serveAll?: boolean;
-                        /** @description Its own people deliver, anywhere it says it does. Off: only Ruxstar partners, in Ruxstar's delivery areas */
+                        /** @description Its own people deliver, anywhere it says it does. Off is Automatic: a ready order goes to its own free delivery person, else to Ruxstar partners in their areas, else (not groceries) by a courier company; what a partner or courier costs comes out of the shop's share */
                         ownDelivery?: boolean;
                         /** @description Let customers collect from the shop. Needs its street address and pincode, which they then see */
                         pickup?: boolean;
@@ -104285,7 +104870,7 @@ export interface paths {
                                     };
                                     /** @description Customers can collect from the shop, and see its street address */
                                     pickup: boolean;
-                                    /** @description Its own people deliver, anywhere it says it does. Off: only Ruxstar partners, in Ruxstar's delivery areas */
+                                    /** @description Its own people deliver, anywhere it says it does. Off is Automatic: a ready order goes to its own free delivery person, else to Ruxstar partners in their areas, else (not groceries) by a courier company; what a partner or courier costs comes out of the shop's share */
                                     ownDelivery: boolean;
                                 } | null;
                                 status: "draft" | "live";
@@ -104461,7 +105046,7 @@ export interface paths {
                                     };
                                     /** @description Customers can collect from the shop, and see its street address */
                                     pickup: boolean;
-                                    /** @description Its own people deliver, anywhere it says it does. Off: only Ruxstar partners, in Ruxstar's delivery areas */
+                                    /** @description Its own people deliver, anywhere it says it does. Off is Automatic: a ready order goes to its own free delivery person, else to Ruxstar partners in their areas, else (not groceries) by a courier company; what a partner or courier costs comes out of the shop's share */
                                     ownDelivery: boolean;
                                 } | null;
                                 status: "draft" | "live";
@@ -104643,7 +105228,7 @@ export interface paths {
                                     };
                                     /** @description Customers can collect from the shop, and see its street address */
                                     pickup: boolean;
-                                    /** @description Its own people deliver, anywhere it says it does. Off: only Ruxstar partners, in Ruxstar's delivery areas */
+                                    /** @description Its own people deliver, anywhere it says it does. Off is Automatic: a ready order goes to its own free delivery person, else to Ruxstar partners in their areas, else (not groceries) by a courier company; what a partner or courier costs comes out of the shop's share */
                                     ownDelivery: boolean;
                                 } | null;
                                 status: "draft" | "live";
@@ -104822,7 +105407,7 @@ export interface paths {
                                     };
                                     /** @description Customers can collect from the shop, and see its street address */
                                     pickup: boolean;
-                                    /** @description Its own people deliver, anywhere it says it does. Off: only Ruxstar partners, in Ruxstar's delivery areas */
+                                    /** @description Its own people deliver, anywhere it says it does. Off is Automatic: a ready order goes to its own free delivery person, else to Ruxstar partners in their areas, else (not groceries) by a courier company; what a partner or courier costs comes out of the shop's share */
                                     ownDelivery: boolean;
                                 } | null;
                                 status: "draft" | "live";
@@ -105002,7 +105587,7 @@ export interface paths {
                                     };
                                     /** @description Customers can collect from the shop, and see its street address */
                                     pickup: boolean;
-                                    /** @description Its own people deliver, anywhere it says it does. Off: only Ruxstar partners, in Ruxstar's delivery areas */
+                                    /** @description Its own people deliver, anywhere it says it does. Off is Automatic: a ready order goes to its own free delivery person, else to Ruxstar partners in their areas, else (not groceries) by a courier company; what a partner or courier costs comes out of the shop's share */
                                     ownDelivery: boolean;
                                 } | null;
                                 status: "draft" | "live";
@@ -111015,6 +111600,25 @@ export interface paths {
                                     /** @description A partner offer nobody accepts is cancelled then */
                                     offerUntil: string | null;
                                 } | null;
+                                /** @description Automatic delivery, while it is at work */
+                                sending?: {
+                                    /** @description finding: being offered to the next one who can take it. courier: a courier company is booked. returning: it couldn't deliver. stuck: nobody could take it */
+                                    state: "finding" | "courier" | "returning" | "stuck";
+                                    /** @description Who was asked last */
+                                    turn: ("team" | "partner" | "courier") | null;
+                                    why: string | null;
+                                    /** @description The parcel's weight and size are known */
+                                    hasParcel: boolean;
+                                    courier: {
+                                        name: string;
+                                        /** @description Amount in paise. Out of the shop's share */
+                                        charge: number;
+                                        status: string | null;
+                                        labelUrl: string | null;
+                                        /** @description The Ruxstar team can still cancel it: the courier hasn't collected it */
+                                        canCancel: boolean;
+                                    } | null;
+                                } | null;
                                 customer: {
                                     /** @description MongoDB ObjectId as hex */
                                     id: string;
@@ -111298,6 +111902,25 @@ export interface paths {
                                     pay: number;
                                     /** @description A partner offer nobody accepts is cancelled then */
                                     offerUntil: string | null;
+                                } | null;
+                                /** @description Automatic delivery, while it is at work */
+                                sending?: {
+                                    /** @description finding: being offered to the next one who can take it. courier: a courier company is booked. returning: it couldn't deliver. stuck: nobody could take it */
+                                    state: "finding" | "courier" | "returning" | "stuck";
+                                    /** @description Who was asked last */
+                                    turn: ("team" | "partner" | "courier") | null;
+                                    why: string | null;
+                                    /** @description The parcel's weight and size are known */
+                                    hasParcel: boolean;
+                                    courier: {
+                                        name: string;
+                                        /** @description Amount in paise. Out of the shop's share */
+                                        charge: number;
+                                        status: string | null;
+                                        labelUrl: string | null;
+                                        /** @description The Ruxstar team can still cancel it: the courier hasn't collected it */
+                                        canCancel: boolean;
+                                    } | null;
                                 } | null;
                                 customer: {
                                     /** @description MongoDB ObjectId as hex */
@@ -111597,6 +112220,25 @@ export interface paths {
                                     pay: number;
                                     /** @description A partner offer nobody accepts is cancelled then */
                                     offerUntil: string | null;
+                                } | null;
+                                /** @description Automatic delivery, while it is at work */
+                                sending?: {
+                                    /** @description finding: being offered to the next one who can take it. courier: a courier company is booked. returning: it couldn't deliver. stuck: nobody could take it */
+                                    state: "finding" | "courier" | "returning" | "stuck";
+                                    /** @description Who was asked last */
+                                    turn: ("team" | "partner" | "courier") | null;
+                                    why: string | null;
+                                    /** @description The parcel's weight and size are known */
+                                    hasParcel: boolean;
+                                    courier: {
+                                        name: string;
+                                        /** @description Amount in paise. Out of the shop's share */
+                                        charge: number;
+                                        status: string | null;
+                                        labelUrl: string | null;
+                                        /** @description The Ruxstar team can still cancel it: the courier hasn't collected it */
+                                        canCancel: boolean;
+                                    } | null;
                                 } | null;
                                 customer: {
                                     /** @description MongoDB ObjectId as hex */
@@ -112359,7 +113001,7 @@ export interface paths {
                                 since: string;
                                 /** @description Waiting over an hour to be accepted or sent */
                                 late: boolean;
-                                /** @description The courier company that has it, when one was booked by hand */
+                                /** @description The courier company that has it */
                                 courier: {
                                     name: string;
                                     /** @description The tracking (AWB) number */
@@ -112368,6 +113010,27 @@ export interface paths {
                                     /** Format: date-time */
                                     at: string;
                                 } | null;
+                                /** @description Automatic delivery, while it is at work */
+                                sending?: {
+                                    /** @description finding: being offered to the next one who can take it. courier: a courier company is booked. returning: it couldn't deliver. stuck: nobody could take it */
+                                    state: "finding" | "courier" | "returning" | "stuck";
+                                    /** @description Who was asked last */
+                                    turn: ("team" | "partner" | "courier") | null;
+                                    why: string | null;
+                                    /** @description The parcel's weight and size are known */
+                                    hasParcel: boolean;
+                                    courier: {
+                                        name: string;
+                                        /** @description Amount in paise. Out of the shop's share */
+                                        charge: number;
+                                        status: string | null;
+                                        labelUrl: string | null;
+                                        /** @description The Ruxstar team can still cancel it: the courier hasn't collected it */
+                                        canCancel: boolean;
+                                    } | null;
+                                } | null;
+                                /** @description The parcel's weight and size are known */
+                                hasParcel?: boolean;
                                 /** @description Who on the Ruxstar team is looking after it */
                                 handler: {
                                     /** @description MongoDB ObjectId as hex */
@@ -112480,7 +113143,7 @@ export interface paths {
                                 since: string;
                                 /** @description Waiting over an hour to be accepted or sent */
                                 late: boolean;
-                                /** @description The courier company that has it, when one was booked by hand */
+                                /** @description The courier company that has it */
                                 courier: {
                                     name: string;
                                     /** @description The tracking (AWB) number */
@@ -112489,6 +113152,27 @@ export interface paths {
                                     /** Format: date-time */
                                     at: string;
                                 } | null;
+                                /** @description Automatic delivery, while it is at work */
+                                sending?: {
+                                    /** @description finding: being offered to the next one who can take it. courier: a courier company is booked. returning: it couldn't deliver. stuck: nobody could take it */
+                                    state: "finding" | "courier" | "returning" | "stuck";
+                                    /** @description Who was asked last */
+                                    turn: ("team" | "partner" | "courier") | null;
+                                    why: string | null;
+                                    /** @description The parcel's weight and size are known */
+                                    hasParcel: boolean;
+                                    courier: {
+                                        name: string;
+                                        /** @description Amount in paise. Out of the shop's share */
+                                        charge: number;
+                                        status: string | null;
+                                        labelUrl: string | null;
+                                        /** @description The Ruxstar team can still cancel it: the courier hasn't collected it */
+                                        canCancel: boolean;
+                                    } | null;
+                                } | null;
+                                /** @description The parcel's weight and size are known */
+                                hasParcel?: boolean;
                                 /** @description Who on the Ruxstar team is looking after it */
                                 handler: {
                                     /** @description MongoDB ObjectId as hex */
@@ -112526,6 +113210,8 @@ export interface paths {
                                     /** @description The order is ready and nobody has it, so a rider can be picked now */
                                     canAssign: boolean;
                                     reason: string | null;
+                                    /** @description The shop is on Automatic and a courier may take this order, so ask for the parcel's weight and size when it is marked ready */
+                                    askParcel?: boolean;
                                     /** @description People on the team with "Deliver orders" */
                                     team: {
                                         /** @description MongoDB ObjectId as hex */
@@ -112670,7 +113356,7 @@ export interface paths {
                                 since: string;
                                 /** @description Waiting over an hour to be accepted or sent */
                                 late: boolean;
-                                /** @description The courier company that has it, when one was booked by hand */
+                                /** @description The courier company that has it */
                                 courier: {
                                     name: string;
                                     /** @description The tracking (AWB) number */
@@ -112679,6 +113365,27 @@ export interface paths {
                                     /** Format: date-time */
                                     at: string;
                                 } | null;
+                                /** @description Automatic delivery, while it is at work */
+                                sending?: {
+                                    /** @description finding: being offered to the next one who can take it. courier: a courier company is booked. returning: it couldn't deliver. stuck: nobody could take it */
+                                    state: "finding" | "courier" | "returning" | "stuck";
+                                    /** @description Who was asked last */
+                                    turn: ("team" | "partner" | "courier") | null;
+                                    why: string | null;
+                                    /** @description The parcel's weight and size are known */
+                                    hasParcel: boolean;
+                                    courier: {
+                                        name: string;
+                                        /** @description Amount in paise. Out of the shop's share */
+                                        charge: number;
+                                        status: string | null;
+                                        labelUrl: string | null;
+                                        /** @description The Ruxstar team can still cancel it: the courier hasn't collected it */
+                                        canCancel: boolean;
+                                    } | null;
+                                } | null;
+                                /** @description The parcel's weight and size are known */
+                                hasParcel?: boolean;
                                 /** @description Who on the Ruxstar team is looking after it */
                                 handler: {
                                     /** @description MongoDB ObjectId as hex */
@@ -112716,6 +113423,8 @@ export interface paths {
                                     /** @description The order is ready and nobody has it, so a rider can be picked now */
                                     canAssign: boolean;
                                     reason: string | null;
+                                    /** @description The shop is on Automatic and a courier may take this order, so ask for the parcel's weight and size when it is marked ready */
+                                    askParcel?: boolean;
                                     /** @description People on the team with "Deliver orders" */
                                     team: {
                                         /** @description MongoDB ObjectId as hex */
@@ -112852,7 +113561,7 @@ export interface paths {
                                 since: string;
                                 /** @description Waiting over an hour to be accepted or sent */
                                 late: boolean;
-                                /** @description The courier company that has it, when one was booked by hand */
+                                /** @description The courier company that has it */
                                 courier: {
                                     name: string;
                                     /** @description The tracking (AWB) number */
@@ -112861,6 +113570,27 @@ export interface paths {
                                     /** Format: date-time */
                                     at: string;
                                 } | null;
+                                /** @description Automatic delivery, while it is at work */
+                                sending?: {
+                                    /** @description finding: being offered to the next one who can take it. courier: a courier company is booked. returning: it couldn't deliver. stuck: nobody could take it */
+                                    state: "finding" | "courier" | "returning" | "stuck";
+                                    /** @description Who was asked last */
+                                    turn: ("team" | "partner" | "courier") | null;
+                                    why: string | null;
+                                    /** @description The parcel's weight and size are known */
+                                    hasParcel: boolean;
+                                    courier: {
+                                        name: string;
+                                        /** @description Amount in paise. Out of the shop's share */
+                                        charge: number;
+                                        status: string | null;
+                                        labelUrl: string | null;
+                                        /** @description The Ruxstar team can still cancel it: the courier hasn't collected it */
+                                        canCancel: boolean;
+                                    } | null;
+                                } | null;
+                                /** @description The parcel's weight and size are known */
+                                hasParcel?: boolean;
                                 /** @description Who on the Ruxstar team is looking after it */
                                 handler: {
                                     /** @description MongoDB ObjectId as hex */
@@ -112898,6 +113628,8 @@ export interface paths {
                                     /** @description The order is ready and nobody has it, so a rider can be picked now */
                                     canAssign: boolean;
                                     reason: string | null;
+                                    /** @description The shop is on Automatic and a courier may take this order, so ask for the parcel's weight and size when it is marked ready */
+                                    askParcel?: boolean;
                                     /** @description People on the team with "Deliver orders" */
                                     team: {
                                         /** @description MongoDB ObjectId as hex */
@@ -113028,7 +113760,7 @@ export interface paths {
                                 since: string;
                                 /** @description Waiting over an hour to be accepted or sent */
                                 late: boolean;
-                                /** @description The courier company that has it, when one was booked by hand */
+                                /** @description The courier company that has it */
                                 courier: {
                                     name: string;
                                     /** @description The tracking (AWB) number */
@@ -113037,6 +113769,27 @@ export interface paths {
                                     /** Format: date-time */
                                     at: string;
                                 } | null;
+                                /** @description Automatic delivery, while it is at work */
+                                sending?: {
+                                    /** @description finding: being offered to the next one who can take it. courier: a courier company is booked. returning: it couldn't deliver. stuck: nobody could take it */
+                                    state: "finding" | "courier" | "returning" | "stuck";
+                                    /** @description Who was asked last */
+                                    turn: ("team" | "partner" | "courier") | null;
+                                    why: string | null;
+                                    /** @description The parcel's weight and size are known */
+                                    hasParcel: boolean;
+                                    courier: {
+                                        name: string;
+                                        /** @description Amount in paise. Out of the shop's share */
+                                        charge: number;
+                                        status: string | null;
+                                        labelUrl: string | null;
+                                        /** @description The Ruxstar team can still cancel it: the courier hasn't collected it */
+                                        canCancel: boolean;
+                                    } | null;
+                                } | null;
+                                /** @description The parcel's weight and size are known */
+                                hasParcel?: boolean;
                                 /** @description Who on the Ruxstar team is looking after it */
                                 handler: {
                                     /** @description MongoDB ObjectId as hex */
@@ -113074,6 +113827,8 @@ export interface paths {
                                     /** @description The order is ready and nobody has it, so a rider can be picked now */
                                     canAssign: boolean;
                                     reason: string | null;
+                                    /** @description The shop is on Automatic and a courier may take this order, so ask for the parcel's weight and size when it is marked ready */
+                                    askParcel?: boolean;
                                     /** @description People on the team with "Deliver orders" */
                                     team: {
                                         /** @description MongoDB ObjectId as hex */
@@ -113213,7 +113968,7 @@ export interface paths {
                                 since: string;
                                 /** @description Waiting over an hour to be accepted or sent */
                                 late: boolean;
-                                /** @description The courier company that has it, when one was booked by hand */
+                                /** @description The courier company that has it */
                                 courier: {
                                     name: string;
                                     /** @description The tracking (AWB) number */
@@ -113222,6 +113977,27 @@ export interface paths {
                                     /** Format: date-time */
                                     at: string;
                                 } | null;
+                                /** @description Automatic delivery, while it is at work */
+                                sending?: {
+                                    /** @description finding: being offered to the next one who can take it. courier: a courier company is booked. returning: it couldn't deliver. stuck: nobody could take it */
+                                    state: "finding" | "courier" | "returning" | "stuck";
+                                    /** @description Who was asked last */
+                                    turn: ("team" | "partner" | "courier") | null;
+                                    why: string | null;
+                                    /** @description The parcel's weight and size are known */
+                                    hasParcel: boolean;
+                                    courier: {
+                                        name: string;
+                                        /** @description Amount in paise. Out of the shop's share */
+                                        charge: number;
+                                        status: string | null;
+                                        labelUrl: string | null;
+                                        /** @description The Ruxstar team can still cancel it: the courier hasn't collected it */
+                                        canCancel: boolean;
+                                    } | null;
+                                } | null;
+                                /** @description The parcel's weight and size are known */
+                                hasParcel?: boolean;
                                 /** @description Who on the Ruxstar team is looking after it */
                                 handler: {
                                     /** @description MongoDB ObjectId as hex */
@@ -113259,6 +114035,425 @@ export interface paths {
                                     /** @description The order is ready and nobody has it, so a rider can be picked now */
                                     canAssign: boolean;
                                     reason: string | null;
+                                    /** @description The shop is on Automatic and a courier may take this order, so ask for the parcel's weight and size when it is marked ready */
+                                    askParcel?: boolean;
+                                    /** @description People on the team with "Deliver orders" */
+                                    team: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        placeId: string;
+                                        name: string;
+                                        avatarUrl: string | null;
+                                        vehicle: {
+                                            type: "bike" | "scooter";
+                                            /** @description The number plate */
+                                            number: string;
+                                        } | null;
+                                        /** @description Delivery verified, so they can take it in the Ruxstar Delivery app */
+                                        ready: boolean;
+                                    }[];
+                                    partner: {
+                                        available: boolean;
+                                        reason: string | null;
+                                        /** @description Amount in paise */
+                                        pay: number;
+                                        distanceKm: number | null;
+                                        /** @description Partners online in the shop's city now */
+                                        online: number;
+                                    };
+                                };
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/ruxstar/deliveries/{kind}/{id}/automatic": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Send a ready order automatically, or try again after nobody could take it
+         * @description The shop's own person, then Ruxstar partners, then a courier company, whoever can take it first. What a rider or courier costs comes out of the shop's share. Audited.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    kind: "print" | "shop" | "grocery";
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** @description The packed parcel, for a courier's price. Shops on Automatic send it when the order is ready; without it no courier can be booked */
+                        parcel?: {
+                            grams: number;
+                            /** @description Centimetres, as the rest */
+                            length: number;
+                            breadth: number;
+                            height: number;
+                        };
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                kind: "print" | "shop" | "grocery";
+                                orderNo: number;
+                                item: string;
+                                /** @description The order's own status; the trip's is separate */
+                                orderStatus: string;
+                                business: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                customer: string;
+                                /** @description City and pincode */
+                                to: string;
+                                /** @description The latest trip, or null when nobody has been sent yet */
+                                trip: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    /** @description `team`: the shop's own people. `partner`: a Ruxstar partner */
+                                    carrier: "team" | "partner";
+                                    status: "offered" | "accepted" | "picked_up" | "delivered" | "cancelled";
+                                    rider: string | null;
+                                    cancel: {
+                                        by: "rider" | "shop" | "system" | "staff";
+                                        reason: string;
+                                        /** Format: date-time */
+                                        at: string;
+                                    } | null;
+                                    timeline: {
+                                        status: "offered" | "accepted" | "picked_up" | "delivered" | "cancelled";
+                                        /** Format: date-time */
+                                        at: string;
+                                    }[];
+                                } | null;
+                                /** Format: date-time */
+                                since: string;
+                                /** @description Waiting over an hour to be accepted or sent */
+                                late: boolean;
+                                /** @description The courier company that has it */
+                                courier: {
+                                    name: string;
+                                    /** @description The tracking (AWB) number */
+                                    reference: string;
+                                    trackingUrl: string | null;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
+                                /** @description Automatic delivery, while it is at work */
+                                sending?: {
+                                    /** @description finding: being offered to the next one who can take it. courier: a courier company is booked. returning: it couldn't deliver. stuck: nobody could take it */
+                                    state: "finding" | "courier" | "returning" | "stuck";
+                                    /** @description Who was asked last */
+                                    turn: ("team" | "partner" | "courier") | null;
+                                    why: string | null;
+                                    /** @description The parcel's weight and size are known */
+                                    hasParcel: boolean;
+                                    courier: {
+                                        name: string;
+                                        /** @description Amount in paise. Out of the shop's share */
+                                        charge: number;
+                                        status: string | null;
+                                        labelUrl: string | null;
+                                        /** @description The Ruxstar team can still cancel it: the courier hasn't collected it */
+                                        canCancel: boolean;
+                                    } | null;
+                                } | null;
+                                /** @description The parcel's weight and size are known */
+                                hasParcel?: boolean;
+                                /** @description Who on the Ruxstar team is looking after it */
+                                handler: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
+                                /** @description Every trip, newest first */
+                                trips: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    /** @description `team`: the shop's own people. `partner`: a Ruxstar partner */
+                                    carrier: "team" | "partner";
+                                    status: "offered" | "accepted" | "picked_up" | "delivered" | "cancelled";
+                                    rider: string | null;
+                                    cancel: {
+                                        by: "rider" | "shop" | "system" | "staff";
+                                        reason: string;
+                                        /** Format: date-time */
+                                        at: string;
+                                    } | null;
+                                    timeline: {
+                                        status: "offered" | "accepted" | "picked_up" | "delivered" | "cancelled";
+                                        /** Format: date-time */
+                                        at: string;
+                                    }[];
+                                }[];
+                                /** @description Ruxstar partners the team can still send for this order */
+                                partnerTriesLeft: number;
+                                /** @description What to do next, in one sentence */
+                                next: string;
+                                options: {
+                                    orderStatus: string;
+                                    /** @description The order is ready and nobody has it, so a rider can be picked now */
+                                    canAssign: boolean;
+                                    reason: string | null;
+                                    /** @description The shop is on Automatic and a courier may take this order, so ask for the parcel's weight and size when it is marked ready */
+                                    askParcel?: boolean;
+                                    /** @description People on the team with "Deliver orders" */
+                                    team: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        placeId: string;
+                                        name: string;
+                                        avatarUrl: string | null;
+                                        vehicle: {
+                                            type: "bike" | "scooter";
+                                            /** @description The number plate */
+                                            number: string;
+                                        } | null;
+                                        /** @description Delivery verified, so they can take it in the Ruxstar Delivery app */
+                                        ready: boolean;
+                                    }[];
+                                    partner: {
+                                        available: boolean;
+                                        reason: string | null;
+                                        /** @description Amount in paise */
+                                        pay: number;
+                                        distanceKm: number | null;
+                                        /** @description Partners online in the shop's city now */
+                                        online: number;
+                                    };
+                                };
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/ruxstar/deliveries/{kind}/{id}/courier-cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Cancel an automatic courier booking before it is collected
+         * @description Cancelled at Shiprocket first; then the shop gets the charge back. Audited.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    kind: "print" | "shop" | "grocery";
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        reason: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                kind: "print" | "shop" | "grocery";
+                                orderNo: number;
+                                item: string;
+                                /** @description The order's own status; the trip's is separate */
+                                orderStatus: string;
+                                business: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                customer: string;
+                                /** @description City and pincode */
+                                to: string;
+                                /** @description The latest trip, or null when nobody has been sent yet */
+                                trip: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    /** @description `team`: the shop's own people. `partner`: a Ruxstar partner */
+                                    carrier: "team" | "partner";
+                                    status: "offered" | "accepted" | "picked_up" | "delivered" | "cancelled";
+                                    rider: string | null;
+                                    cancel: {
+                                        by: "rider" | "shop" | "system" | "staff";
+                                        reason: string;
+                                        /** Format: date-time */
+                                        at: string;
+                                    } | null;
+                                    timeline: {
+                                        status: "offered" | "accepted" | "picked_up" | "delivered" | "cancelled";
+                                        /** Format: date-time */
+                                        at: string;
+                                    }[];
+                                } | null;
+                                /** Format: date-time */
+                                since: string;
+                                /** @description Waiting over an hour to be accepted or sent */
+                                late: boolean;
+                                /** @description The courier company that has it */
+                                courier: {
+                                    name: string;
+                                    /** @description The tracking (AWB) number */
+                                    reference: string;
+                                    trackingUrl: string | null;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
+                                /** @description Automatic delivery, while it is at work */
+                                sending?: {
+                                    /** @description finding: being offered to the next one who can take it. courier: a courier company is booked. returning: it couldn't deliver. stuck: nobody could take it */
+                                    state: "finding" | "courier" | "returning" | "stuck";
+                                    /** @description Who was asked last */
+                                    turn: ("team" | "partner" | "courier") | null;
+                                    why: string | null;
+                                    /** @description The parcel's weight and size are known */
+                                    hasParcel: boolean;
+                                    courier: {
+                                        name: string;
+                                        /** @description Amount in paise. Out of the shop's share */
+                                        charge: number;
+                                        status: string | null;
+                                        labelUrl: string | null;
+                                        /** @description The Ruxstar team can still cancel it: the courier hasn't collected it */
+                                        canCancel: boolean;
+                                    } | null;
+                                } | null;
+                                /** @description The parcel's weight and size are known */
+                                hasParcel?: boolean;
+                                /** @description Who on the Ruxstar team is looking after it */
+                                handler: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
+                                /** @description Every trip, newest first */
+                                trips: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    /** @description `team`: the shop's own people. `partner`: a Ruxstar partner */
+                                    carrier: "team" | "partner";
+                                    status: "offered" | "accepted" | "picked_up" | "delivered" | "cancelled";
+                                    rider: string | null;
+                                    cancel: {
+                                        by: "rider" | "shop" | "system" | "staff";
+                                        reason: string;
+                                        /** Format: date-time */
+                                        at: string;
+                                    } | null;
+                                    timeline: {
+                                        status: "offered" | "accepted" | "picked_up" | "delivered" | "cancelled";
+                                        /** Format: date-time */
+                                        at: string;
+                                    }[];
+                                }[];
+                                /** @description Ruxstar partners the team can still send for this order */
+                                partnerTriesLeft: number;
+                                /** @description What to do next, in one sentence */
+                                next: string;
+                                options: {
+                                    orderStatus: string;
+                                    /** @description The order is ready and nobody has it, so a rider can be picked now */
+                                    canAssign: boolean;
+                                    reason: string | null;
+                                    /** @description The shop is on Automatic and a courier may take this order, so ask for the parcel's weight and size when it is marked ready */
+                                    askParcel?: boolean;
                                     /** @description People on the team with "Deliver orders" */
                                     team: {
                                         /** @description MongoDB ObjectId as hex */
@@ -113389,7 +114584,7 @@ export interface paths {
                                 since: string;
                                 /** @description Waiting over an hour to be accepted or sent */
                                 late: boolean;
-                                /** @description The courier company that has it, when one was booked by hand */
+                                /** @description The courier company that has it */
                                 courier: {
                                     name: string;
                                     /** @description The tracking (AWB) number */
@@ -113398,6 +114593,27 @@ export interface paths {
                                     /** Format: date-time */
                                     at: string;
                                 } | null;
+                                /** @description Automatic delivery, while it is at work */
+                                sending?: {
+                                    /** @description finding: being offered to the next one who can take it. courier: a courier company is booked. returning: it couldn't deliver. stuck: nobody could take it */
+                                    state: "finding" | "courier" | "returning" | "stuck";
+                                    /** @description Who was asked last */
+                                    turn: ("team" | "partner" | "courier") | null;
+                                    why: string | null;
+                                    /** @description The parcel's weight and size are known */
+                                    hasParcel: boolean;
+                                    courier: {
+                                        name: string;
+                                        /** @description Amount in paise. Out of the shop's share */
+                                        charge: number;
+                                        status: string | null;
+                                        labelUrl: string | null;
+                                        /** @description The Ruxstar team can still cancel it: the courier hasn't collected it */
+                                        canCancel: boolean;
+                                    } | null;
+                                } | null;
+                                /** @description The parcel's weight and size are known */
+                                hasParcel?: boolean;
                                 /** @description Who on the Ruxstar team is looking after it */
                                 handler: {
                                     /** @description MongoDB ObjectId as hex */
@@ -113435,6 +114651,8 @@ export interface paths {
                                     /** @description The order is ready and nobody has it, so a rider can be picked now */
                                     canAssign: boolean;
                                     reason: string | null;
+                                    /** @description The shop is on Automatic and a courier may take this order, so ask for the parcel's weight and size when it is marked ready */
+                                    askParcel?: boolean;
                                     /** @description People on the team with "Deliver orders" */
                                     team: {
                                         /** @description MongoDB ObjectId as hex */
@@ -113571,7 +114789,7 @@ export interface paths {
                                 since: string;
                                 /** @description Waiting over an hour to be accepted or sent */
                                 late: boolean;
-                                /** @description The courier company that has it, when one was booked by hand */
+                                /** @description The courier company that has it */
                                 courier: {
                                     name: string;
                                     /** @description The tracking (AWB) number */
@@ -113580,6 +114798,27 @@ export interface paths {
                                     /** Format: date-time */
                                     at: string;
                                 } | null;
+                                /** @description Automatic delivery, while it is at work */
+                                sending?: {
+                                    /** @description finding: being offered to the next one who can take it. courier: a courier company is booked. returning: it couldn't deliver. stuck: nobody could take it */
+                                    state: "finding" | "courier" | "returning" | "stuck";
+                                    /** @description Who was asked last */
+                                    turn: ("team" | "partner" | "courier") | null;
+                                    why: string | null;
+                                    /** @description The parcel's weight and size are known */
+                                    hasParcel: boolean;
+                                    courier: {
+                                        name: string;
+                                        /** @description Amount in paise. Out of the shop's share */
+                                        charge: number;
+                                        status: string | null;
+                                        labelUrl: string | null;
+                                        /** @description The Ruxstar team can still cancel it: the courier hasn't collected it */
+                                        canCancel: boolean;
+                                    } | null;
+                                } | null;
+                                /** @description The parcel's weight and size are known */
+                                hasParcel?: boolean;
                                 /** @description Who on the Ruxstar team is looking after it */
                                 handler: {
                                     /** @description MongoDB ObjectId as hex */
@@ -113617,6 +114856,8 @@ export interface paths {
                                     /** @description The order is ready and nobody has it, so a rider can be picked now */
                                     canAssign: boolean;
                                     reason: string | null;
+                                    /** @description The shop is on Automatic and a courier may take this order, so ask for the parcel's weight and size when it is marked ready */
+                                    askParcel?: boolean;
                                     /** @description People on the team with "Deliver orders" */
                                     team: {
                                         /** @description MongoDB ObjectId as hex */
@@ -113753,7 +114994,7 @@ export interface paths {
                                 since: string;
                                 /** @description Waiting over an hour to be accepted or sent */
                                 late: boolean;
-                                /** @description The courier company that has it, when one was booked by hand */
+                                /** @description The courier company that has it */
                                 courier: {
                                     name: string;
                                     /** @description The tracking (AWB) number */
@@ -113762,6 +115003,27 @@ export interface paths {
                                     /** Format: date-time */
                                     at: string;
                                 } | null;
+                                /** @description Automatic delivery, while it is at work */
+                                sending?: {
+                                    /** @description finding: being offered to the next one who can take it. courier: a courier company is booked. returning: it couldn't deliver. stuck: nobody could take it */
+                                    state: "finding" | "courier" | "returning" | "stuck";
+                                    /** @description Who was asked last */
+                                    turn: ("team" | "partner" | "courier") | null;
+                                    why: string | null;
+                                    /** @description The parcel's weight and size are known */
+                                    hasParcel: boolean;
+                                    courier: {
+                                        name: string;
+                                        /** @description Amount in paise. Out of the shop's share */
+                                        charge: number;
+                                        status: string | null;
+                                        labelUrl: string | null;
+                                        /** @description The Ruxstar team can still cancel it: the courier hasn't collected it */
+                                        canCancel: boolean;
+                                    } | null;
+                                } | null;
+                                /** @description The parcel's weight and size are known */
+                                hasParcel?: boolean;
                                 /** @description Who on the Ruxstar team is looking after it */
                                 handler: {
                                     /** @description MongoDB ObjectId as hex */
@@ -113799,6 +115061,8 @@ export interface paths {
                                     /** @description The order is ready and nobody has it, so a rider can be picked now */
                                     canAssign: boolean;
                                     reason: string | null;
+                                    /** @description The shop is on Automatic and a courier may take this order, so ask for the parcel's weight and size when it is marked ready */
+                                    askParcel?: boolean;
                                     /** @description People on the team with "Deliver orders" */
                                     team: {
                                         /** @description MongoDB ObjectId as hex */
@@ -115099,7 +116363,7 @@ export interface paths {
                                         };
                                         /** @description Customers can collect from the shop, and see its street address */
                                         pickup: boolean;
-                                        /** @description Its own people deliver, anywhere it says it does. Off: only Ruxstar partners, in Ruxstar's delivery areas */
+                                        /** @description Its own people deliver, anywhere it says it does. Off is Automatic: a ready order goes to its own free delivery person, else to Ruxstar partners in their areas, else (not groceries) by a courier company; what a partner or courier costs comes out of the shop's share */
                                         ownDelivery: boolean;
                                     } | null;
                                     status: "draft" | "live";
@@ -115291,7 +116555,7 @@ export interface paths {
                                         };
                                         /** @description Customers can collect from the shop, and see its street address */
                                         pickup: boolean;
-                                        /** @description Its own people deliver, anywhere it says it does. Off: only Ruxstar partners, in Ruxstar's delivery areas */
+                                        /** @description Its own people deliver, anywhere it says it does. Off is Automatic: a ready order goes to its own free delivery person, else to Ruxstar partners in their areas, else (not groceries) by a courier company; what a partner or courier costs comes out of the shop's share */
                                         ownDelivery: boolean;
                                     } | null;
                                     status: "draft" | "live";
@@ -115505,7 +116769,7 @@ export interface paths {
                                         };
                                         /** @description Customers can collect from the shop, and see its street address */
                                         pickup: boolean;
-                                        /** @description Its own people deliver, anywhere it says it does. Off: only Ruxstar partners, in Ruxstar's delivery areas */
+                                        /** @description Its own people deliver, anywhere it says it does. Off is Automatic: a ready order goes to its own free delivery person, else to Ruxstar partners in their areas, else (not groceries) by a courier company; what a partner or courier costs comes out of the shop's share */
                                         ownDelivery: boolean;
                                     } | null;
                                     status: "draft" | "live";
@@ -115710,7 +116974,7 @@ export interface paths {
                                         };
                                         /** @description Customers can collect from the shop, and see its street address */
                                         pickup: boolean;
-                                        /** @description Its own people deliver, anywhere it says it does. Off: only Ruxstar partners, in Ruxstar's delivery areas */
+                                        /** @description Its own people deliver, anywhere it says it does. Off is Automatic: a ready order goes to its own free delivery person, else to Ruxstar partners in their areas, else (not groceries) by a courier company; what a partner or courier costs comes out of the shop's share */
                                         ownDelivery: boolean;
                                     } | null;
                                     status: "draft" | "live";
@@ -120942,6 +122206,25 @@ export interface paths {
                                 } | null;
                                 /** @description Amount in paise */
                                 commission: number;
+                                /** @description Automatic delivery, while it is at work */
+                                sending?: {
+                                    /** @description finding: being offered to the next one who can take it. courier: a courier company is booked. returning: it couldn't deliver. stuck: nobody could take it */
+                                    state: "finding" | "courier" | "returning" | "stuck";
+                                    /** @description Who was asked last */
+                                    turn: ("team" | "partner" | "courier") | null;
+                                    why: string | null;
+                                    /** @description The parcel's weight and size are known */
+                                    hasParcel: boolean;
+                                    courier: {
+                                        name: string;
+                                        /** @description Amount in paise. Out of the shop's share */
+                                        charge: number;
+                                        status: string | null;
+                                        labelUrl: string | null;
+                                        /** @description The Ruxstar team can still cancel it: the courier hasn't collected it */
+                                        canCancel: boolean;
+                                    } | null;
+                                } | null;
                                 /** @description Paise. Items and delivery, less your coupon, Ruxstar's commission, a partner's pay and returns */
                                 vendorShare: number;
                                 /** @description Your share. waiting: until the return window and the hold are over. return: a return is open */
@@ -121248,6 +122531,25 @@ export interface paths {
                                 } | null;
                                 /** @description Amount in paise */
                                 commission: number;
+                                /** @description Automatic delivery, while it is at work */
+                                sending?: {
+                                    /** @description finding: being offered to the next one who can take it. courier: a courier company is booked. returning: it couldn't deliver. stuck: nobody could take it */
+                                    state: "finding" | "courier" | "returning" | "stuck";
+                                    /** @description Who was asked last */
+                                    turn: ("team" | "partner" | "courier") | null;
+                                    why: string | null;
+                                    /** @description The parcel's weight and size are known */
+                                    hasParcel: boolean;
+                                    courier: {
+                                        name: string;
+                                        /** @description Amount in paise. Out of the shop's share */
+                                        charge: number;
+                                        status: string | null;
+                                        labelUrl: string | null;
+                                        /** @description The Ruxstar team can still cancel it: the courier hasn't collected it */
+                                        canCancel: boolean;
+                                    } | null;
+                                } | null;
                                 /** @description Paise. Items and delivery, less your coupon, Ruxstar's commission, a partner's pay and returns */
                                 vendorShare: number;
                                 /** @description Your share. waiting: until the return window and the hold are over. return: a return is open */
@@ -121565,6 +122867,25 @@ export interface paths {
                                 } | null;
                                 /** @description Amount in paise */
                                 commission: number;
+                                /** @description Automatic delivery, while it is at work */
+                                sending?: {
+                                    /** @description finding: being offered to the next one who can take it. courier: a courier company is booked. returning: it couldn't deliver. stuck: nobody could take it */
+                                    state: "finding" | "courier" | "returning" | "stuck";
+                                    /** @description Who was asked last */
+                                    turn: ("team" | "partner" | "courier") | null;
+                                    why: string | null;
+                                    /** @description The parcel's weight and size are known */
+                                    hasParcel: boolean;
+                                    courier: {
+                                        name: string;
+                                        /** @description Amount in paise. Out of the shop's share */
+                                        charge: number;
+                                        status: string | null;
+                                        labelUrl: string | null;
+                                        /** @description The Ruxstar team can still cancel it: the courier hasn't collected it */
+                                        canCancel: boolean;
+                                    } | null;
+                                } | null;
                                 /** @description Paise. Items and delivery, less your coupon, Ruxstar's commission, a partner's pay and returns */
                                 vendorShare: number;
                                 /** @description Your share. waiting: until the return window and the hold are over. return: a return is open */
@@ -121953,6 +123274,25 @@ export interface paths {
                                 } | null;
                                 /** @description Amount in paise */
                                 commission: number;
+                                /** @description Automatic delivery, while it is at work */
+                                sending?: {
+                                    /** @description finding: being offered to the next one who can take it. courier: a courier company is booked. returning: it couldn't deliver. stuck: nobody could take it */
+                                    state: "finding" | "courier" | "returning" | "stuck";
+                                    /** @description Who was asked last */
+                                    turn: ("team" | "partner" | "courier") | null;
+                                    why: string | null;
+                                    /** @description The parcel's weight and size are known */
+                                    hasParcel: boolean;
+                                    courier: {
+                                        name: string;
+                                        /** @description Amount in paise. Out of the shop's share */
+                                        charge: number;
+                                        status: string | null;
+                                        labelUrl: string | null;
+                                        /** @description The Ruxstar team can still cancel it: the courier hasn't collected it */
+                                        canCancel: boolean;
+                                    } | null;
+                                } | null;
                                 /** @description Paise. Items and delivery, less your coupon, Ruxstar's commission, a partner's pay and returns */
                                 vendorShare: number;
                                 /** @description Your share. waiting: until the return window and the hold are over. return: a return is open */
@@ -122963,6 +124303,25 @@ export interface paths {
                                 } | null;
                                 /** @description Amount in paise */
                                 commission: number;
+                                /** @description Automatic delivery, while it is at work */
+                                sending?: {
+                                    /** @description finding: being offered to the next one who can take it. courier: a courier company is booked. returning: it couldn't deliver. stuck: nobody could take it */
+                                    state: "finding" | "courier" | "returning" | "stuck";
+                                    /** @description Who was asked last */
+                                    turn: ("team" | "partner" | "courier") | null;
+                                    why: string | null;
+                                    /** @description The parcel's weight and size are known */
+                                    hasParcel: boolean;
+                                    courier: {
+                                        name: string;
+                                        /** @description Amount in paise. Out of the shop's share */
+                                        charge: number;
+                                        status: string | null;
+                                        labelUrl: string | null;
+                                        /** @description The Ruxstar team can still cancel it: the courier hasn't collected it */
+                                        canCancel: boolean;
+                                    } | null;
+                                } | null;
                                 /** @description Paise. Items and delivery, less your coupon, Ruxstar's commission, a partner's pay and returns */
                                 vendorShare: number;
                                 /** @description Your share. waiting: until the return window and the hold are over. return: a return is open */
@@ -123269,6 +124628,25 @@ export interface paths {
                                 } | null;
                                 /** @description Amount in paise */
                                 commission: number;
+                                /** @description Automatic delivery, while it is at work */
+                                sending?: {
+                                    /** @description finding: being offered to the next one who can take it. courier: a courier company is booked. returning: it couldn't deliver. stuck: nobody could take it */
+                                    state: "finding" | "courier" | "returning" | "stuck";
+                                    /** @description Who was asked last */
+                                    turn: ("team" | "partner" | "courier") | null;
+                                    why: string | null;
+                                    /** @description The parcel's weight and size are known */
+                                    hasParcel: boolean;
+                                    courier: {
+                                        name: string;
+                                        /** @description Amount in paise. Out of the shop's share */
+                                        charge: number;
+                                        status: string | null;
+                                        labelUrl: string | null;
+                                        /** @description The Ruxstar team can still cancel it: the courier hasn't collected it */
+                                        canCancel: boolean;
+                                    } | null;
+                                } | null;
                                 /** @description Paise. Items and delivery, less your coupon, Ruxstar's commission, a partner's pay and returns */
                                 vendorShare: number;
                                 /** @description Your share. waiting: until the return window and the hold are over. return: a return is open */
@@ -123586,6 +124964,25 @@ export interface paths {
                                 } | null;
                                 /** @description Amount in paise */
                                 commission: number;
+                                /** @description Automatic delivery, while it is at work */
+                                sending?: {
+                                    /** @description finding: being offered to the next one who can take it. courier: a courier company is booked. returning: it couldn't deliver. stuck: nobody could take it */
+                                    state: "finding" | "courier" | "returning" | "stuck";
+                                    /** @description Who was asked last */
+                                    turn: ("team" | "partner" | "courier") | null;
+                                    why: string | null;
+                                    /** @description The parcel's weight and size are known */
+                                    hasParcel: boolean;
+                                    courier: {
+                                        name: string;
+                                        /** @description Amount in paise. Out of the shop's share */
+                                        charge: number;
+                                        status: string | null;
+                                        labelUrl: string | null;
+                                        /** @description The Ruxstar team can still cancel it: the courier hasn't collected it */
+                                        canCancel: boolean;
+                                    } | null;
+                                } | null;
                                 /** @description Paise. Items and delivery, less your coupon, Ruxstar's commission, a partner's pay and returns */
                                 vendorShare: number;
                                 /** @description Your share. waiting: until the return window and the hold are over. return: a return is open */
@@ -123974,6 +125371,25 @@ export interface paths {
                                 } | null;
                                 /** @description Amount in paise */
                                 commission: number;
+                                /** @description Automatic delivery, while it is at work */
+                                sending?: {
+                                    /** @description finding: being offered to the next one who can take it. courier: a courier company is booked. returning: it couldn't deliver. stuck: nobody could take it */
+                                    state: "finding" | "courier" | "returning" | "stuck";
+                                    /** @description Who was asked last */
+                                    turn: ("team" | "partner" | "courier") | null;
+                                    why: string | null;
+                                    /** @description The parcel's weight and size are known */
+                                    hasParcel: boolean;
+                                    courier: {
+                                        name: string;
+                                        /** @description Amount in paise. Out of the shop's share */
+                                        charge: number;
+                                        status: string | null;
+                                        labelUrl: string | null;
+                                        /** @description The Ruxstar team can still cancel it: the courier hasn't collected it */
+                                        canCancel: boolean;
+                                    } | null;
+                                } | null;
                                 /** @description Paise. Items and delivery, less your coupon, Ruxstar's commission, a partner's pay and returns */
                                 vendorShare: number;
                                 /** @description Your share. waiting: until the return window and the hold are over. return: a return is open */
@@ -132655,6 +134071,10 @@ export interface paths {
                                     offerMinutes: number;
                                     /** @description Cities (lower case) and pincodes Ruxstar delivers in */
                                     areas: string[];
+                                    /** @description Shops on Automatic may be sent couriers, paid from Ruxstar's Shiprocket wallet and taken from the shop's share */
+                                    couriers: boolean;
+                                    /** @description The server has a Shiprocket login, so couriers can be switched on */
+                                    couriersReady: boolean;
                                 } | null;
                                 eventRules: {
                                     /** @description Customers can cancel for a full refund until this many hours before the start */
@@ -133018,6 +134438,8 @@ export interface paths {
                             perKm: number;
                         };
                         offerMinutes?: number;
+                        /** @description Delivery only. Off stops new courier bookings; those made go on */
+                        couriers?: boolean;
                         /** @description Delivery only. Replaces the list: cities or 6-digit pincodes. Empty stops Ruxstar delivery everywhere */
                         areas?: string[];
                         /** @description Events only. Send only what changes. */
@@ -133348,6 +134770,10 @@ export interface paths {
                                     offerMinutes: number;
                                     /** @description Cities (lower case) and pincodes Ruxstar delivers in */
                                     areas: string[];
+                                    /** @description Shops on Automatic may be sent couriers, paid from Ruxstar's Shiprocket wallet and taken from the shop's share */
+                                    couriers: boolean;
+                                    /** @description The server has a Shiprocket login, so couriers can be switched on */
+                                    couriersReady: boolean;
                                 } | null;
                                 eventRules: {
                                     /** @description Customers can cancel for a full refund until this many hours before the start */

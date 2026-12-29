@@ -12,6 +12,8 @@ import { useStoreDesk } from "@/components/store/desk";
 import { OrderLines, OrderPrice, ReturnCard } from "@/components/store/OrderPieces";
 import { ReturnPhotos } from "@/components/store/ReturnPhotos";
 import { CourierCard } from "@/components/shop/OrderParts";
+import { ParcelForm } from "@/components/shop/Sending";
+import type { Parcel } from "@/lib/sending";
 import { StoreDelivery } from "@/components/store/StoreDelivery";
 import { formError } from "@/lib/api/account";
 import { ApiError } from "@/lib/api/client";
@@ -24,7 +26,7 @@ import order from "@/components/shop/order.module.css";
 const POLL_MS = 15_000;
 
 type Busy = MoveTo | "cancel" | "approve" | "reject" | "received" | "unavailable" | null;
-type Open = "cancel" | "reject" | "unavailable" | null;
+type Open = "cancel" | "reject" | "unavailable" | "parcel" | null;
 
 function OrderView({ o, module, onChanged }: { o: DeskOrder; module: StoreModule; onChanged: (next: DeskOrder) => void }) {
   const { store, can } = useStoreDesk(o.business.id, module);
@@ -61,7 +63,21 @@ function OrderView({ o, module, onChanged }: { o: DeskOrder; module: StoreModule
       setBusy(null);
     }
   };
-  const move = (to: MoveTo) => run(to, `move:${o.id}:${to}`, (k) => api.moveDeskOrder(o.id, to, k));
+  const move = (to: MoveTo, parcel?: Parcel) => run(to, `move:${o.id}:${to}:${JSON.stringify(parcel ?? null)}`, (k) => api.moveDeskOrder(o.id, to, k, parcel));
+  /** Packing it asks for the parcel first when a courier may take it. */
+  const pack = async () => {
+    if (o.method === "pickup" || module === "grocery") return move("packed");
+    setBusy("packed");
+    setFailure(null);
+    try {
+      if ((await api.deskDeliveryOptions(o.id)).askParcel) return setOpen("parcel");
+    } catch (err) {
+      return setFailure(formError(err).message);
+    } finally {
+      setBusy(null);
+    }
+    return move("packed");
+  };
   const cancel = () => run("cancel", `cancel:${o.id}:${text.trim()}`, (k) => api.cancelDeskOrder(o.id, text.trim(), k));
   const approve = () => run("approve", `approve:${o.id}`, (k) => api.decideDeskReturn(o.id, { decision: "approve" }, k));
   const reject = () => run("reject", `reject:${o.id}:${text.trim()}`, (k) => api.decideDeskReturn(o.id, { decision: "reject", note: text.trim() }, k));
@@ -117,10 +133,19 @@ function OrderView({ o, module, onChanged }: { o: DeskOrder; module: StoreModule
         </p>
       )}
 
-      {moves.length > 0 && can("store.move") && (
+      {open === "parcel" && (
+        <ParcelForm
+          busy={busy === "packed"}
+          submit={moveAction("packed", o.method)}
+          skip={{ label: `${moveAction("packed", o.method)} without it`, onSkip: () => void move("packed") }}
+          onSubmit={(parcel) => void move("packed", parcel)}
+          onCancel={() => setOpen(null)}
+        />
+      )}
+      {open !== "parcel" && moves.length > 0 && can("store.move") && (
         <div className={order.actions}>
           {moves.map((to, i) => (
-            <Button key={to} size="lg" variant={i === 0 ? "primary" : "secondary"} loading={busy === to} disabled={!!busy} onClick={() => void move(to)}>
+            <Button key={to} size="lg" variant={i === 0 ? "primary" : "secondary"} loading={busy === to} disabled={!!busy} onClick={() => void (to === "packed" ? pack() : move(to))}>
               {moveAction(to, o.method)}
             </Button>
           ))}

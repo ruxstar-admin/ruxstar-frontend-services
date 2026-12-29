@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { WhoDelivers } from "@/components/shop/Sending";
 import { Button, Icon, Input, Switch } from "@/components/ui";
 import { useOnSignedOut } from "@/components/social/session";
 import { Back, Failed, Loading, TextArea } from "@/components/vendor/parts";
@@ -139,10 +140,8 @@ function Form({ id, loaded, catalog, rules }: { id: string; loaded: Setup; catal
             <Switch checked={anywhere} onChange={setAnywhere} description="Anywhere in your city">
               The whole city
             </Switch>
-            <Switch checked={own} onChange={setOwn} description="Your own people deliver. Turn off to use only Ruxstar partners, in the areas Ruxstar covers.">
-              We deliver ourselves
-            </Switch>
           </div>
+          <WhoDelivers own={own} onChange={setOwn} grocery={grocery} />
           {!anywhere && (
             <KmStepper
               label="Up to (km by road)"

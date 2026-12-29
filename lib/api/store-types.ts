@@ -6,7 +6,7 @@
  */
 
 import type { InvoiceRef } from "./invoices";
-import type { Order } from "./orders";
+import type { Order, ShopOrder } from "./orders";
 import type { paths } from "./schema";
 
 export interface Point {
@@ -396,6 +396,8 @@ export interface DeskOrder extends OrderFields {
   customer: { name: string; phone: string | null };
   /** Null while you deliver it yourself. */
   delivery: (DeliveryCore & { jobId: string; pay: number; offerUntil: string | null }) | null;
+  /** Automatic delivery, while it is at work. */
+  sending?: ShopOrder["sending"];
   commission: number;
   vendorShare: number;
   payout: Payout;
@@ -424,6 +426,8 @@ export interface DeliveryOptions {
   orderStatus: string;
   canAssign: boolean;
   reason: string | null;
+  /** A courier may take it, so ask for the parcel's weight and size when it is packed. */
+  askParcel?: boolean;
   team: { placeId: string; name: string; avatarUrl: string | null; vehicle: { type: "bike" | "scooter"; number: string } | null; ready: boolean }[];
   partner: { available: boolean; reason: string | null; pay: number; distanceKm: number | null; online: number };
 }

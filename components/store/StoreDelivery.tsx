@@ -5,6 +5,7 @@ import { Avatar } from "@/components/profile/Avatar";
 import { useOnSignedOut } from "@/components/social/session";
 import { Button, Icon } from "@/components/ui";
 import { RiderCard } from "@/components/shop/OrderParts";
+import { SendingCard } from "@/components/shop/Sending";
 import { formError } from "@/lib/api/account";
 import { newIdempotencyKey } from "@/lib/api/client";
 import { tripActive, vehicleLine } from "@/lib/api/orders";
@@ -87,7 +88,7 @@ export function StoreDelivery({ order, canManage, onChanged, module = "shop" }: 
     }
   };
 
-  if (order.method !== "delivery" || (!live && order.status !== "packed")) return null;
+  if (order.method !== "delivery" || (!live && order.status !== "packed" && !order.sending)) return null;
 
   const note = !delivery
     ? undefined
@@ -102,6 +103,7 @@ export function StoreDelivery({ order, canManage, onChanged, module = "shop" }: 
   return (
     <section className={styles.section}>
       <h2 className={styles.overline}>Delivery</h2>
+      {order.sending && !live && <SendingCard sending={order.sending} />}
       {live && delivery ? (
         <>
           <RiderCard delivery={delivery} note={note} />
@@ -163,7 +165,7 @@ export function StoreDelivery({ order, canManage, onChanged, module = "shop" }: 
             </Button>
           </div>
         </div>
-      ) : (
+      ) : (order.sending && order.sending.state !== "stuck") || order.status !== "packed" ? null : (
         <div className={`${styles.panel} ${styles.picker}`}>
           <strong>Who delivers?</strong>
           <p className={styles.small}>

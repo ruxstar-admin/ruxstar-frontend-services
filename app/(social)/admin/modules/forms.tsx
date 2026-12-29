@@ -105,6 +105,7 @@ export function DeliveryRates({ m, delivery: d, onSaved }: { m: ModuleSettings; 
   const [shopPerKm, setShopPerKm] = useState(rupeesOf(d.shopFeeMax.perKm));
   const [minutes, setMinutes] = useState(String(d.offerMinutes));
   const [areas, setAreas] = useState(d.areas.map(titleCase).join(", "));
+  const [couriers, setCouriers] = useState(d.couriers);
   const [busy, setBusy] = useState(false);
 
   const riderRate = { base: paiseOf(riderBase), includedKm: wholeOf(riderKm), perKm: paiseOf(riderPerKm) };
@@ -128,12 +129,13 @@ export function DeliveryRates({ m, delivery: d, onSaved }: { m: ModuleSettings; 
     shopFeeMax.base !== d.shopFeeMax.base ||
     shopFeeMax.perKm !== d.shopFeeMax.perKm ||
     offerMinutes !== d.offerMinutes ||
+    couriers !== d.couriers ||
     areaList.join() !== d.areas.join();
 
   async function save() {
     setBusy(true);
     try {
-      onSaved(await updateModule(m.module, { riderRate, shopFeeMax, offerMinutes, areas: areaList }));
+      onSaved(await updateModule(m.module, { riderRate, shopFeeMax, offerMinutes, areas: areaList, couriers }));
       toast("Delivery rates saved.", "success");
     } catch (err) {
       if (!onSignedOut(err)) toast(formError(err).message, "danger");
@@ -153,6 +155,9 @@ export function DeliveryRates({ m, delivery: d, onSaved }: { m: ModuleSettings; 
         hint="Cities or 6-digit pincodes, separated by commas. Shops that deliver themselves aren’t limited to these."
         error={errors.areas}
       />
+      <Switch checked={couriers} onChange={setCouriers} disabled={!canManage || (!d.couriersReady && !couriers)} description={d.couriersReady ? "Shops on Automatic get a courier when nobody else can take a print or local shop order. Ruxstar's Shiprocket wallet pays, and the shop's share gives it back." : "Add the Shiprocket login on the server first."}>
+        Send parcels by courier
+      </Switch>
       <div className={styles.group}>
         <h3 className={styles.label}>Ruxstar partner pay, per trip</h3>
         <p className={styles.muted}>Paid to the partner out of the shop&apos;s share. The partner keeps all of it.</p>

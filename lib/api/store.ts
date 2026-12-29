@@ -11,6 +11,7 @@ import type {
   SlotsView,
   UnavailableInput,
 } from "./grocery-types";
+import type { Parcel } from "./orders";
 import type { MyReview, Review } from "./reviews";
 import type { Page } from "./social";
 import type {
@@ -243,7 +244,7 @@ function storeApi(module: StoreModule) {
 
     deskOrder: (id: string) => one<DeskOrder>("GET", `${at}/desk/orders/${enc(id)}`),
 
-    moveDeskOrder: (id: string, status: MoveTo, key: string) => one<DeskOrder>("POST", `${at}/desk/orders/${enc(id)}/move`, { body: { status }, key }),
+    moveDeskOrder: (id: string, status: MoveTo, key: string, parcel?: Parcel) => one<DeskOrder>("POST", `${at}/desk/orders/${enc(id)}/move`, { body: { status, ...(parcel ? { parcel } : {}) }, key }),
 
     /** The customer gets everything back and the stock goes back. */
     cancelDeskOrder: (id: string, reason: string, key: string) => one<DeskOrder>("POST", `${at}/desk/orders/${enc(id)}/cancel`, { body: { reason }, key }),

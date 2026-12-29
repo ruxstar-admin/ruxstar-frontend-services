@@ -1,5 +1,6 @@
 import { signedIn } from "./account";
 import { api, newIdempotencyKey, unwrap } from "./client";
+import type { Parcel } from "./orders";
 import type { paths } from "./schema";
 import type { Page } from "./social";
 
@@ -120,7 +121,7 @@ export type StaffDelivery = Json<"/v1/ruxstar/deliveries", "get">["data"][number
 export type StaffDeliveryDetail = Json<"/v1/ruxstar/deliveries/{kind}/{id}", "get">["data"];
 export type DeliveryKind = StaffDelivery["kind"];
 export type StaffTrip = NonNullable<StaffDelivery["trip"]>;
-export type DeliveryAct = { do: "assign"; body: { carrier: "partner" } | { carrier: "team"; placeId: string } } | { do: "stop"; reason: string } | { do: "ask-shop" } | { do: "courier"; body: CourierSlip } | { do: "courier-delivered" } | { do: "courier-back"; reason: string } | { do: "handle"; on: boolean };
+export type DeliveryAct = { do: "automatic"; parcel?: Parcel } | { do: "courier-cancel"; reason: string } | { do: "assign"; body: { carrier: "partner" } | { carrier: "team"; placeId: string } } | { do: "stop"; reason: string } | { do: "ask-shop" } | { do: "courier"; body: CourierSlip } | { do: "courier-delivered" } | { do: "courier-back"; reason: string } | { do: "handle"; on: boolean };
 export interface CourierSlip {
   name: string;
   reference: string;
@@ -147,6 +148,10 @@ export const actOnDelivery = async (kind: DeliveryKind, id: string, act: Deliver
       ? unwrap(api.POST("/v1/ruxstar/deliveries/{kind}/{id}/assign", { params, body: act.body, ...keyed(key) }))
       : act.do === "stop"
         ? unwrap(api.POST("/v1/ruxstar/deliveries/{kind}/{id}/stop", { params, body: { reason: act.reason }, ...keyed(key) }))
+        : act.do === "automatic"
+          ? unwrap(api.POST("/v1/ruxstar/deliveries/{kind}/{id}/automatic", { params, body: act.parcel ? { parcel: act.parcel } : {}, ...keyed(key) }))
+        : act.do === "courier-cancel"
+          ? unwrap(api.POST("/v1/ruxstar/deliveries/{kind}/{id}/courier-cancel", { params, body: { reason: act.reason }, ...keyed(key) }))
         : act.do === "courier"
           ? unwrap(api.POST("/v1/ruxstar/deliveries/{kind}/{id}/courier", { params, body: act.body, ...keyed(key) }))
           : act.do === "courier-back"
