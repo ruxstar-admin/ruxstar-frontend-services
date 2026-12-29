@@ -6,6 +6,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { useMe, useSetMe } from "@/components/social/session";
 import { getMe, signOut } from "@/lib/api/account";
 import { ButtonLink, Icon, Skeleton, type IconName } from "@/components/ui";
+import { NewOrders } from "./NewOrders";
 import styles from "@/components/admin/console.module.css";
 
 /** `fills` for icons that still read when solid. `under`: other paths that belong to the section. */
@@ -118,7 +119,10 @@ export function VendorFrame({ children }: { children: ReactNode }) {
           </button>
         </nav>
       </aside>
-      <div className={styles.body}>{children}</div>
+      <div className={styles.body}>
+        <NewOrders />
+        {children}
+      </div>
     </div>
   );
 }
