@@ -287,22 +287,25 @@ export const quantityLine = (order: Pick<Order, "pricing" | "quantity" | "produc
 /** "Paper size A4"; a double-sided choice already says what it is. */
 const optionLine = (option: string, value: string) => (option === "doubleSided" ? value : `${OPTION_LABELS[option] ?? option} ${value}`);
 
-type Price = Pick<Quote, "units" | "unitPrice" | "extrasPerUnit" | "extras" | "platformFee" | "discount" | "coupon" | "delivery" | "deliveryKm">;
+type Price = Pick<Quote, "units" | "unitPrice" | "extrasPerUnit" | "extras" | "platformFee" | "discount" | "coupon" | "delivery" | "deliveryKm"> & { deliveryKnown?: boolean };
 export type CouponOffer = Quote["offers"][number];
 export type AppliedCoupon = NonNullable<Quote["coupon"]>;
 
 /** Itemised lines in paise. A coupon's line is `negative`: it comes off the items. */
 export function priceLines(price: Price, pricing: "per_unit" | "per_page") {
   const unit = pricing === "per_page" ? (price.units === 1 ? "page" : "pages") : price.units === 1 ? "piece" : "pieces";
-  const lines: { label: string; amount: number; negative?: boolean }[] = [
+  const per = pricing === "per_page" ? "page" : "piece";
+  const lines: { label: string; amount: number; negative?: boolean; text?: string }[] = [
     { label: `${price.units} ${unit} × ${money(price.unitPrice)}`, amount: price.units * price.unitPrice },
   ];
   if (price.extras?.length) {
-    for (const e of price.extras) lines.push({ label: `${optionLine(e.option, e.value)}, ${money(e.price)} each`, amount: price.units * e.price });
+    for (const e of price.extras) lines.push({ label: `${optionLine(e.option, e.value)}, ${money(e.price)} a ${per}`, amount: price.units * e.price });
   } else if (price.extrasPerUnit) lines.push({ label: `Extras, ${money(price.extrasPerUnit)} each`, amount: price.units * price.extrasPerUnit });
   if (price.discount && price.coupon) lines.push({ label: `Coupon ${price.coupon.code} · ${price.coupon.label}`, amount: price.discount, negative: true });
   if (price.platformFee) lines.push({ label: "Platform fee", amount: price.platformFee });
-  if (price.delivery) lines.push({ label: price.deliveryKm ? `Delivery · ${price.deliveryKm} km` : "Delivery", amount: price.delivery });
+  if (price.deliveryKnown === false) lines.push({ label: "Delivery", amount: price.delivery, text: price.delivery ? `From ${money(price.delivery)}, by distance` : "Depends on your address" });
+  else if (price.deliveryKnown && !price.delivery) lines.push({ label: "Delivery", amount: 0, text: "Free" });
+  else if (price.delivery) lines.push({ label: price.deliveryKm ? `Delivery · ${price.deliveryKm} km` : "Delivery", amount: price.delivery });
   return lines;
 }
 
@@ -344,6 +347,10 @@ export const customSizeOf = (size: SizeText) =>
 
 /** The same limits as the API. */
 export const customSizeHint = (product: string) => (product === "flex_banners" ? "Up to 10 × 20 ft (about 3 × 6 m)" : "Up to A0 (84.1 × 118.9 cm)");
+
+/** "10 pages × 2 copies = 20 pages" */
+export const pagesLine = (pages: number, copies: number) =>
+  `${pages} ${pages === 1 ? "page" : "pages"} × ${copies} ${copies === 1 ? "copy" : "copies"} = ${pages * copies} ${pages * copies === 1 ? "page" : "pages"}`;
 
 /** What the shop can move a paid order to next. Turning down is only before accepting; a rider's trip is theirs to move. */
 export function nextSteps(order: Pick<ShopOrder, "status"> & { delivery?: Pick<OrderDelivery, "status"> | null }): ShopStatus[] {

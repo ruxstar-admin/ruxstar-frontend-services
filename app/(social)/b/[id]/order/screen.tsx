@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { Button, ButtonLink, Icon, Input } from "@/components/ui";
 import { Empty } from "@/components/social/PostList";
 import { useBack } from "@/components/social/Shell";
-import { useMe, useOnSignedOut } from "@/components/social/session";
+import { useMe, useOnSignedOut, useSignInFirst } from "@/components/social/session";
 import { keepTyped, numberError } from "@/lib/numbers";
 import { CheckoutCoupons } from "@/components/coupons/CheckoutCoupons";
 import { DropLocation } from "@/components/shop/DropLocation";
@@ -18,6 +18,7 @@ import {
   customSizeOf,
   isCustomSize,
   myOrders,
+  pagesLine,
   placeOrder,
   PRINT_FILE_MAX_BYTES,
   PRINT_FILE_TYPES,
@@ -38,6 +39,7 @@ import styles from "@/components/shop/order.module.css";
 
 const MAX_FILES = 10;
 const MAX_QUANTITY = 10_000;
+const MAX_PAGES = 5_000;
 const QUOTE_DELAY_MS = 350;
 
 const digits = (text: string, max: number) => text.replace(/\D/g, "").slice(0, max);
@@ -92,7 +94,7 @@ function OptionPicker({
   const extra = (v: string) => product.extras.find((x) => x.option === option && x.value === v)?.price;
   const choices = [
     ...(required || values.includes("None") ? [] : [{ key: "", label: option === "doubleSided" ? "Single-sided" : "Any" }]),
-    ...values.map((v) => ({ key: v, label: extra(v) ? `${v} +${money(extra(v)!)}` : v })),
+    ...values.map((v) => ({ key: v, label: extra(v) ? `${v} +${money(extra(v)!)} a ${product.pricing === "per_page" ? "page" : "piece"}` : v })),
   ];
   return (
     <div className={styles.section}>
@@ -107,12 +109,16 @@ function OptionPicker({
 
 function OrderForm({ shop, initialProduct }: { shop: Shop; initialProduct?: string }) {
   const back = useBack();
+  // Signed out, this is an estimate: no file, address or coupon.
+  const guest = useMe() === null;
+  const signIn = useSignInFirst();
   const [productId, setProductId] = useState(() => (shop.catalog.find((p) => p.id === initialProduct) ?? shop.catalog[0]).id);
   const product = shop.catalog.find((p) => p.id === productId)!;
   const perPage = product.pricing === "per_page";
   const [options, setOptions] = useState(() => defaultsFor(product));
   const [colour, setColour] = useState(() => colourFor(product));
   const [quantity, setQuantity] = useState(() => String(perPage ? 1 : product.minQuantity));
+  const [pageText, setPageText] = useState("1");
   const [sizeText, setSizeText] = useState<SizeText>({ width: "", height: "", unit: "cm" });
   const [files, setFiles] = useState<PrintFile[]>([]);
   const [uploading, setUploading] = useState(false);
@@ -140,6 +146,9 @@ function OrderForm({ shop, initialProduct }: { shop: Shop; initialProduct?: stri
   const quantityError = numberError(quantity, "whole", { min: 1, max: MAX_QUANTITY });
   const qty = quantityError ? 0 : Number(quantity);
   const fileIds = files.map((f) => f.id);
+  const askPages = perPage && !files.length;
+  const pagesError = askPages ? numberError(pageText, "whole", { min: 1, max: MAX_PAGES }) : undefined;
+  const pages = askPages && !pagesError ? Number(pageText) : undefined;
   const needs = requiredOption(product);
   const missing = product.options.some((o) => o.option === needs) && !options[needs];
   const custom = isCustomSize(options[needs]);
@@ -148,6 +157,7 @@ function OrderForm({ shop, initialProduct }: { shop: Shop; initialProduct?: stri
 
   // The last order's address, or the account's name, phone and city.
   useEffect(() => {
+    if (guest) return;
     let live = true;
     Promise.all([myOrders().catch(() => null), getMe().catch(() => null)]).then(([orders, me]) => {
       if (!live) return;
@@ -161,14 +171,14 @@ function OrderForm({ shop, initialProduct }: { shop: Shop; initialProduct?: stri
     return () => {
       live = false;
     };
-  }, [shop.city]);
+  }, [guest, shop.city]);
 
   // Only a per-km fee depends on where it goes; then the address counts once it can be found on the map.
   const byDistance = shop.deliveryFee.perKm > 0;
   const findable = !!address.point || (/^[1-9]\d{5}$/.test(address.pincode) && address.line.trim().length >= 5);
   const drop = byDistance && findable ? { line: address.line.trim(), city: address.city.trim(), pincode: address.pincode, point: address.point ?? null } : undefined;
-  const choiceKey = JSON.stringify([productId, options, customSize, colour, qty, fileIds, couponCode, drop]);
-  const priceable = !missing && !sizeMissing && qty >= 1 && !(perPage && !colour);
+  const choiceKey = JSON.stringify([productId, options, customSize, colour, qty, fileIds, pages, couponCode, drop]);
+  const priceable = !missing && !sizeMissing && !pagesError && qty >= 1 && !(perPage && !colour);
   const current = priceable && priced?.key === choiceKey ? priced : null;
   const quote = current?.quote ?? null;
   const quoteError = current?.error ?? null;
@@ -180,7 +190,7 @@ function OrderForm({ shop, initialProduct }: { shop: Shop; initialProduct?: stri
     if (!priceable) return;
     let live = true;
     const timer = setTimeout(() => {
-      quoteOrder({ shopId: shop.id, product: productId, options, customSize, colour, quantity: qty, fileIds, couponCode: couponCode ?? undefined, address: drop })
+      quoteOrder({ shopId: shop.id, product: productId, options, customSize, colour, quantity: qty, fileIds, pages, couponCode: couponCode ?? undefined, address: drop })
         .then((q) => live && setPriced({ key: choiceKey, quote: q, error: null }))
         .catch((err) => live && setPriced({ key: choiceKey, quote: null, error: formError(err).message }));
     }, QUOTE_DELAY_MS);
@@ -274,7 +284,7 @@ function OrderForm({ shop, initialProduct }: { shop: Shop; initialProduct?: stri
     }
   };
 
-  const hint = !files.length ? "Add the file to print" : missing ? `Choose a ${needs === "size" ? "size" : "paper size"}` : sizeMissing ? "Enter the width and height" : !addressOk ? "Fill in the delivery address" : null;
+  const hint = guest ? (quote && !quote.deliveryKnown ? "Estimate, before delivery by distance" : null) : !files.length ? "Add the file to print" : missing ? `Choose a ${needs === "size" ? "size" : "paper size"}` : sizeMissing ? "Enter the width and height" : !addressOk ? "Fill in the delivery address" : null;
 
   return (
     <div className={styles.page}>
@@ -348,117 +358,132 @@ function OrderForm({ shop, initialProduct }: { shop: Shop; initialProduct?: stri
         </div>
       )}
 
+      {askPages && (
+        <Input
+          label="Pages in your file"
+          inputMode="numeric"
+          value={pageText}
+          onChange={(e) => setPageText(keepTyped(e.target.value, 8))}
+          error={pagesError}
+          hint={guest ? "For the estimate" : "For the estimate. We count the pages when you add your file."}
+        />
+      )}
+
       <Input
         label={perPage ? "Copies" : "Quantity"}
         inputMode="decimal"
         value={quantity}
         onChange={(e) => setQuantity(keepTyped(e.target.value, 8))}
         error={quantityError === "Enter at least 1" ? `Enter at least 1` : quantityError}
-        hint={product.minQuantity > 1 ? `Minimum ${product.minQuantity}${perPage ? " pages" : ""}` : perPage ? "Every page of your files, this many times" : undefined}
+        hint={perPage && quote ? pagesLine(quote.pages, qty) : product.minQuantity > 1 ? `Minimum ${product.minQuantity}${perPage ? " pages" : ""}` : perPage ? "Every page of your files, this many times" : undefined}
       />
 
-      <section className={styles.section}>
-        <h2 className={styles.overline}>Your files</h2>
-        {files.map((file) => (
-          <FileItem
-            key={file.id}
-            file={file}
-            action={
-              <button type="button" className={styles.remove} aria-label={`Remove ${file.name}`} onClick={() => setFiles((now) => now.filter((f) => f.id !== file.id))}>
-                <Icon name="close" size={18} />
-              </button>
-            }
-          />
-        ))}
-        {files.length < MAX_FILES && (
-          <label className={styles.drop} data-busy={uploading || undefined} data-invalid={(checked && !files.length) || undefined}>
-            <Icon name="plus" size={20} />
-            <span className={styles.fileText}>
-              <span className={styles.fileName}>{uploading ? "Uploading…" : files.length ? "Add another file" : "Add a file"}</span>
-              {checked && !files.length ? (
-                <span className={styles.invalidNote}>Add the file you want printed.</span>
-              ) : (
-                <span className={styles.faint}>PDF, JPG or PNG, up to 25 MB. Only this shop can open it.</span>
-              )}
-            </span>
-            <input
-              type="file"
-              accept={PRINT_FILE_TYPES.join(",")}
-              disabled={uploading}
-              onChange={(e) => {
-                void addFile(e.target.files?.[0]);
-                e.target.value = "";
-              }}
+      {!guest && (
+        <section className={styles.section}>
+          <h2 className={styles.overline}>Your files</h2>
+          {files.map((file) => (
+            <FileItem
+              key={file.id}
+              file={file}
+              action={
+                <button type="button" className={styles.remove} aria-label={`Remove ${file.name}`} onClick={() => setFiles((now) => now.filter((f) => f.id !== file.id))}>
+                  <Icon name="close" size={18} />
+                </button>
+              }
             />
+          ))}
+          {files.length < MAX_FILES && (
+            <label className={styles.drop} data-busy={uploading || undefined} data-invalid={(checked && !files.length) || undefined}>
+              <Icon name="plus" size={20} />
+              <span className={styles.fileText}>
+                <span className={styles.fileName}>{uploading ? "Uploading…" : files.length ? "Add another file" : "Add a file"}</span>
+                {checked && !files.length ? (
+                  <span className={styles.invalidNote}>Add the file you want printed.</span>
+                ) : (
+                  <span className={styles.faint}>PDF, JPG or PNG, up to 25 MB. Only this shop can open it.</span>
+                )}
+              </span>
+              <input
+                type="file"
+                accept={PRINT_FILE_TYPES.join(",")}
+                disabled={uploading}
+                onChange={(e) => {
+                  void addFile(e.target.files?.[0]);
+                  e.target.value = "";
+                }}
+              />
+            </label>
+          )}
+        </section>
+      )}
+
+      {!guest && (
+        <section className={styles.section}>
+          <h2 className={styles.overline}>Deliver to</h2>
+          <Input label="Name" value={address.name} onChange={(e) => set("name")(e.target.value)} maxLength={80} autoComplete="name" error={show(fieldErrors.name)} />
+          <Input
+            label="Phone"
+            prefix="+91"
+            value={address.phone}
+            onChange={(e) => set("phone")(e.target.value)}
+            inputMode="tel"
+            maxLength={10}
+            autoComplete="tel-national"
+            error={show(fieldErrors.phone)}
+          />
+          <Input
+            label="House, street and area"
+            value={address.line}
+            onChange={(e) => set("line")(e.target.value)}
+            maxLength={300}
+            autoComplete="street-address"
+            error={show(fieldErrors.line)}
+          />
+          <DropLocation
+            point={address.point ?? null}
+            onLocated={(point, found) =>
+              setAddress((now) => ({
+                ...now,
+                point,
+                city: found.city && !now.city.trim() ? found.city : now.city,
+              }))
+            }
+            onClear={() => setAddress((now) => ({ ...now, point: null }))}
+          />
+          <div className={styles.pair}>
+            <Input
+              label="City"
+              value={address.city}
+              onChange={(e) => set("city")(e.target.value)}
+              maxLength={60}
+              autoComplete="address-level2"
+              error={cityOk ? show(fieldErrors.city) : `${shop.name} delivers to ${shop.cities.map(titleCase).join(", ") || shop.city} only`}
+            />
+            <Input
+              label="Pincode"
+              value={address.pincode}
+              onChange={(e) => set("pincode")(e.target.value)}
+              inputMode="numeric"
+              maxLength={6}
+              autoComplete="postal-code"
+              error={show(fieldErrors.pincode)}
+            />
+          </div>
+          <label className={styles.label} htmlFor="order-note">
+            Note for the shop
           </label>
-        )}
-      </section>
-
-      <section className={styles.section}>
-        <h2 className={styles.overline}>Deliver to</h2>
-        <Input label="Name" value={address.name} onChange={(e) => set("name")(e.target.value)} maxLength={80} autoComplete="name" error={show(fieldErrors.name)} />
-        <Input
-          label="Phone"
-          prefix="+91"
-          value={address.phone}
-          onChange={(e) => set("phone")(e.target.value)}
-          inputMode="tel"
-          maxLength={10}
-          autoComplete="tel-national"
-          error={show(fieldErrors.phone)}
-        />
-        <Input
-          label="House, street and area"
-          value={address.line}
-          onChange={(e) => set("line")(e.target.value)}
-          maxLength={300}
-          autoComplete="street-address"
-          error={show(fieldErrors.line)}
-        />
-        <DropLocation
-          point={address.point ?? null}
-          onLocated={(point, found) =>
-            setAddress((now) => ({
-              ...now,
-              point,
-              city: found.city && !now.city.trim() ? found.city : now.city,
-            }))
-          }
-          onClear={() => setAddress((now) => ({ ...now, point: null }))}
-        />
-        <div className={styles.pair}>
-          <Input
-            label="City"
-            value={address.city}
-            onChange={(e) => set("city")(e.target.value)}
-            maxLength={60}
-            autoComplete="address-level2"
-            error={cityOk ? show(fieldErrors.city) : `${shop.name} delivers to ${shop.cities.map(titleCase).join(", ") || shop.city} only`}
+          <textarea
+            id="order-note"
+            className={styles.textarea}
+            value={note}
+            onChange={(e) => setNote(e.target.value)}
+            maxLength={500}
+            placeholder="Optional: colours, placement, deadline…"
           />
-          <Input
-            label="Pincode"
-            value={address.pincode}
-            onChange={(e) => set("pincode")(e.target.value)}
-            inputMode="numeric"
-            maxLength={6}
-            autoComplete="postal-code"
-            error={show(fieldErrors.pincode)}
-          />
-        </div>
-        <label className={styles.label} htmlFor="order-note">
-          Note for the shop
-        </label>
-        <textarea
-          id="order-note"
-          className={styles.textarea}
-          value={note}
-          onChange={(e) => setNote(e.target.value)}
-          maxLength={500}
-          placeholder="Optional: colours, placement, deadline…"
-        />
-      </section>
+        </section>
+      )}
 
-      {priceable && (
+      {!guest && priceable && (
         <section className={styles.section}>
           <h2 className={styles.overline}>Offers</h2>
           <CheckoutCoupons
@@ -479,7 +504,7 @@ function OrderForm({ shop, initialProduct }: { shop: Shop; initialProduct?: stri
             <PriceList price={quote} pricing={product.pricing} />
           ) : (
             <p className={quoteError ? styles.error : styles.faint}>
-              {quoteError ?? (missing ? `Choose a ${needs === "size" ? "size" : "paper size"} to see the price.` : sizeMissing ? "Enter the width and height to see the price." : "Working out the price…")}
+              {quoteError ?? (missing ? `Choose a ${needs === "size" ? "size" : "paper size"} to see the price.` : pagesError ? "Enter the number of pages to see the price." : sizeMissing ? "Enter the width and height to see the price." : "Working out the price…")}
             </p>
           )}
         </div>
@@ -509,9 +534,15 @@ function OrderForm({ shop, initialProduct }: { shop: Shop; initialProduct?: stri
           )}
           <span className={styles.faint}>{!shop.open ? "This shop is closed right now" : (hint ?? readyLine(quote?.turnaroundDays ?? product.turnaroundDays))}</span>
         </span>
-        <Button size="lg" onClick={place} loading={placing} disabled={!shop.open || uploading || pricing}>
-          {pricing ? "Working out the price…" : "Pay"}
-        </Button>
+        {guest ? (
+          <Button size="lg" onClick={signIn}>
+            Sign in to order
+          </Button>
+        ) : (
+          <Button size="lg" onClick={place} loading={placing} disabled={!shop.open || uploading || pricing}>
+            {pricing ? "Working out the price…" : "Pay"}
+          </Button>
+        )}
       </div>
     </div>
   );

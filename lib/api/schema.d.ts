@@ -49101,7 +49101,7 @@ export interface paths {
         put?: never;
         /**
          * What an order would cost, and the coupons that work on it
-         * @description The same checks and prices as placing it, so a quote that passes can be ordered. With `couponCode` the price has it taken off, or `couponProblem` says why it can't be used.
+         * @description The same checks and prices as placing it, so a quote that passes can be ordered. With `couponCode` the price has it taken off, or `couponProblem` says why it can't be used. Without signing in it is an estimate: no files, coupons or address.
          */
         post: {
             parameters: {
@@ -49133,8 +49133,10 @@ export interface paths {
                             height: number;
                             unit: "cm" | "in" | "ft";
                         };
-                        /** @description Documents are priced by their pages; none counts as 1 page */
+                        /** @description Documents are priced by their pages; none counts as 1 page, or `pages` */
                         fileIds: string[];
+                        /** @description Documents: pages to estimate with before a file is added. Ignored once there are files */
+                        pages?: number;
                         /** @description Where it goes, as far as the customer has filled it in, to price delivery by distance */
                         address?: {
                             line?: string;
@@ -49190,8 +49192,10 @@ export interface paths {
                                 deliveryKm: number | null;
                                 /** @description Amount in paise. The items less the discount, plus delivery and the platform fee. */
                                 total: number;
-                                /** @description Pages in the files, for documents */
+                                /** @description Pages in the files, or the `pages` asked about, for documents */
                                 pages: number;
+                                /** @description False while the shop charges by distance and there is no address yet: `delivery` is then only its starting fee */
+                                deliveryKnown: boolean;
                                 /** @description Amount in paise */
                                 minOrder: number;
                                 turnaroundDays: number;

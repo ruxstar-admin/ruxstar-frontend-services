@@ -24,7 +24,7 @@ import {
 import { money } from "@/lib/api/shops";
 import styles from "./order.module.css";
 
-type Line = { label: string; amount: number; negative?: boolean };
+type Line = { label: string; amount: number; negative?: boolean; text?: string };
 
 /** The itemised price and total, then any lines after it, like the shop's commission. */
 export function PriceList({
@@ -32,7 +32,7 @@ export function PriceList({
   pricing,
   after = [],
 }: {
-  price: Pick<Quote, "units" | "unitPrice" | "extrasPerUnit" | "extras" | "platformFee" | "discount" | "coupon" | "delivery" | "deliveryKm" | "total">;
+  price: Pick<Quote, "units" | "unitPrice" | "extrasPerUnit" | "extras" | "platformFee" | "discount" | "coupon" | "delivery" | "deliveryKm" | "total"> & { deliveryKnown?: boolean };
   pricing: "per_unit" | "per_page";
   after?: Line[];
 }) {
@@ -41,11 +41,11 @@ export function PriceList({
       {priceLines(price, pricing).map((l) => (
         <div key={l.label} className={styles.priceRow}>
           <dt>{l.label}</dt>
-          <dd>{`${l.negative ? "−" : ""}${money(l.amount)}`}</dd>
+          <dd>{l.text ?? `${l.negative ? "−" : ""}${money(l.amount)}`}</dd>
         </div>
       ))}
       <div className={`${styles.priceRow} ${styles.total}`}>
-        <dt>Total</dt>
+        <dt>{price.deliveryKnown === false ? "Estimated total" : "Total"}</dt>
         <dd>{money(price.total)}</dd>
       </div>
       {after.map((l) => (
