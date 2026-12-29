@@ -202,7 +202,7 @@ export function AccountScreen() {
           </Setting>
 
           {user && (
-            <Setting id="verification" title="Verification" description="Your Ruxstar Card, the Verified tick, and the vendor portal.">
+            <Setting id="verification" title="Verification" description="Your Ruxstar Card, the Verified tick, the vendor portal and delivering.">
               <div className={`${styles.panel} ${styles.devices}`}>
                 <div className={styles.device}>
                   <div>
@@ -229,6 +229,19 @@ export function AccountScreen() {
                       Open
                     </ButtonLink>
                   )}
+                </div>
+                <div className={styles.device}>
+                  <div>
+                    <p className={styles.deviceName}>
+                      Delivery partner {user.roles.delivery && <Tag tone="success">Verified</Tag>}
+                    </p>
+                    <p className={styles.muted}>
+                      {user.roles.delivery ? "Deliver from the Ruxstar Delivery app" : "Deliver orders on your bike or scooter"}
+                    </p>
+                  </div>
+                  <ButtonLink href="/verify/delivery" variant="secondary">
+                    {user.roles.delivery ? "Open" : "Get started"}
+                  </ButtonLink>
                 </div>
                 {(user.roles.admin || user.roles.ruxstarStaff) && (
                   <div className={styles.device}>

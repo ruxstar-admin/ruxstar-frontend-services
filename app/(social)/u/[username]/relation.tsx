@@ -350,8 +350,8 @@ function OwnMenu({ onShare }: { onShare: () => void }) {
   );
 }
 
-/** Beside the username: Edit profile, Delivery partner and More on yours, Follow and More on someone else's, Join for signed-out visitors. */
-export function ProfileActions({ delivery = false }: { delivery?: boolean }) {
+/** Beside the username: Edit profile, the vendor portal and delivery (only for people approved for them) and More on yours, Follow and More on someone else's, Join for signed-out visitors. */
+export function ProfileActions({ vendor = false, delivery = false }: { vendor?: boolean; delivery?: boolean }) {
   const me = useMe();
   const toast = useToast();
   const onSignedOut = useOnSignedOut();
@@ -379,15 +379,21 @@ export function ProfileActions({ delivery = false }: { delivery?: boolean }) {
         <ButtonLink href="/account" variant="secondary">
           Edit profile
         </ButtonLink>
-        <ButtonLink
-          href="/verify/delivery"
-          variant={partner ? "primary" : "secondary"}
-          className={styles.iconAction}
-          aria-label={partner ? "Delivery partner: use the Ruxstar Delivery app" : "Become a delivery partner"}
-          title={partner ? "Delivery partner: use the Ruxstar Delivery app" : "Become a delivery partner"}
-        >
-          <Icon name="bicycle" size={22} />
-        </ButtonLink>
+        {(me.roles.vendor || vendor) && (
+          <ButtonLink href="/vendor" className={styles.iconAction} aria-label="Open vendor portal" title="Open vendor portal">
+            <Icon name="store" size={22} />
+          </ButtonLink>
+        )}
+        {partner && (
+          <ButtonLink
+            href="/verify/delivery"
+            className={styles.iconAction}
+            aria-label="Delivery partner: use the Ruxstar Delivery app"
+            title="Delivery partner: use the Ruxstar Delivery app"
+          >
+            <Icon name="bicycle" size={22} />
+          </ButtonLink>
+        )}
         <OwnMenu onShare={() => void share()} />
       </div>
     );

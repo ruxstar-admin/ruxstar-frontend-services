@@ -88,7 +88,7 @@ export default async function ProfilePage({ params }: Props) {
           <ProfilePhoto ownerId={profile.id} username={profile.username} name={profile.name} url={profile.avatarUrl} />
           <div className={styles.top}>
             <h1 className={styles.username}>{profile.username}</h1>
-            <ProfileActions delivery={profile.badges.delivery} />
+            <ProfileActions vendor={profile.badges.vendor} delivery={profile.badges.delivery} />
           </div>
           <ProfileStats posts={postCount} />
           <div className={styles.about}>

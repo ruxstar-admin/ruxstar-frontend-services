@@ -128,7 +128,7 @@ export function StoreDelivery({ order, canManage, onChanged, module = "shop" }: 
                       key={person.placeId}
                       icon={<Avatar name={person.name} url={person.avatarUrl} size={40} />}
                       title={person.name}
-                      line={person.vehicle ? vehicleLine(person.vehicle) : "Needs delivery verification, from the delivery icon on their profile"}
+                      line={person.vehicle ? vehicleLine(person.vehicle) : "Needs delivery verification, from their account settings"}
                       disabled={!options.canAssign || !person.ready || !!sending}
                       busy={sending === person.placeId}
                       onClick={() => void assign({ carrier: "team", placeId: person.placeId })}
