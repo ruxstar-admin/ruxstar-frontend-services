@@ -6,6 +6,7 @@ import { Empty } from "@/components/social/PostList";
 import { useOnSignedOut } from "@/components/social/session";
 import { InvoiceLinks } from "@/components/invoices/InvoiceLinks";
 import { RateOrder } from "@/components/reviews/Reviews";
+import { ReadyMoved } from "@/components/shop/ReadyDate";
 import { OrderBusiness, OrderPayment } from "@/components/shop/OrderLinks";
 import { CourierCard, FileItem, PriceList, ProblemCard, Progress, RiderCard } from "@/components/shop/OrderParts";
 import { formError } from "@/lib/api/account";
@@ -225,6 +226,7 @@ function OrderDetails({ order, onChanged }: { order: Order; onChanged: (order: O
         <div>
           <h1 className={styles.title}>{`Order #${order.orderNo}`}</h1>
           <p className={styles.small}>{inHand && order.readyBy ? `Ready by ${dayLabel(order.readyBy)}` : order.productLabel}</p>
+          {inHand && <ReadyMoved order={order} />}
         </div>
         <Tag tone={STATUS_TONE[order.status]}>{statusLabel(order)}</Tag>
       </div>

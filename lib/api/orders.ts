@@ -146,6 +146,14 @@ export const refundShopOrder = async (id: string, amount: number, reason: string
     )
   ).data;
 
+/** While it is being made: the ready date moves on by `days`, and the customer sees why. */
+export const delayShopOrder = async (id: string, days: number, reason: string, idempotencyKey: string) =>
+  (
+    await signedIn(() =>
+      unwrap(api.POST("/v1/vendor/orders/{id}/ready-date", { params: { path: { id } }, body: { days, reason }, headers: { "Idempotency-Key": idempotencyKey } })),
+    )
+  ).data;
+
 export const shopDeliveryOptions = async (id: string) =>
   (await signedIn(() => unwrap(api.GET("/v1/vendor/orders/{id}/delivery", { params: { path: { id } } })))).data;
 
@@ -191,6 +199,14 @@ export const refundTeamOrder = async (id: string, amount: number, reason: string
   (
     await signedIn(() =>
       unwrap(api.POST("/v1/employment/orders/{id}/refund", { params: { path: { id } }, body: { amount, reason }, headers: { "Idempotency-Key": idempotencyKey } })),
+    )
+  ).data;
+
+/** `orders.move`, like the owner's. */
+export const delayTeamOrder = async (id: string, days: number, reason: string, idempotencyKey: string) =>
+  (
+    await signedIn(() =>
+      unwrap(api.POST("/v1/employment/orders/{id}/ready-date", { params: { path: { id } }, body: { days, reason }, headers: { "Idempotency-Key": idempotencyKey } })),
     )
   ).data;
 

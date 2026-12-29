@@ -7,6 +7,7 @@ import { useOnSignedOut } from "@/components/social/session";
 import { InvoiceLinks } from "@/components/invoices/InvoiceLinks";
 import { DeliverySection, type DeliveryDesk } from "@/components/shop/DeliverySection";
 import { OrderBusiness, OrderPayment } from "@/components/shop/OrderLinks";
+import { ReadyDate } from "@/components/shop/ReadyDate";
 import { ParcelForm } from "@/components/shop/Sending";
 import type { Parcel } from "@/lib/sending";
 import { CourierCard, FileItem, PriceList, ProblemCard, Progress } from "@/components/shop/OrderParts";
@@ -17,6 +18,7 @@ import {
   assignShopDelivery,
   cancelShopDelivery,
   choiceLine,
+  delayShopOrder,
   filesKept,
   getShopOrder,
   isClosed,
@@ -48,6 +50,7 @@ export interface OrderDesk<T extends ShopOrder | TeamOrder> extends DeliveryDesk
   move: (id: string, status: ShopStatus, reason: string | undefined, idempotencyKey: string, parcel?: Parcel) => Promise<T>;
   fileLink: (id: string, fileId: string) => Promise<{ url: string }>;
   refund: (id: string, amount: number, reason: string, idempotencyKey: string) => Promise<T>;
+  delay: (id: string, days: number, reason: string, idempotencyKey: string) => Promise<T>;
   back: { href: string; label: string };
 }
 
@@ -55,6 +58,7 @@ const SHOP_DESK: OrderDesk<ShopOrder> = {
   move: moveShopOrder,
   fileLink: shopOrderFileLink,
   refund: refundShopOrder,
+  delay: delayShopOrder,
   deliveryOptions: shopDeliveryOptions,
   assign: assignShopDelivery,
   cancelDelivery: cancelShopDelivery,
@@ -280,6 +284,7 @@ export function ShopOrderDetails<T extends ShopOrder | TeamOrder>({ order, desk,
         )
       )}
 
+      <ReadyDate order={order} delay={desk.delay} canManage={can("orders.move")} onChanged={onChanged} />
       {order.courier && (order.status === "out_for_delivery" || order.status === "delivered") && <CourierCard courier={order.courier} delivered={order.status === "delivered"} />}
       {order.method !== "pickup" && <DeliverySection order={order} desk={desk} canManage={can("orders.move")} onChanged={onChanged} />}
 
