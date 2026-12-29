@@ -105392,6 +105392,14 @@ export interface paths {
                                     placeId: string;
                                     business: string;
                                 }[];
+                                /** @description The Ruxstar support team's number for riders, for the emergency button */
+                                supportPhone: string;
+                                /** @description Who you chose to call in an emergency. Only you see it */
+                                emergencyContact: {
+                                    name: string;
+                                    /** @description 10 digits */
+                                    phone: string;
+                                } | null;
                             };
                             meta: {
                                 requestId: string;
@@ -105556,6 +105564,14 @@ export interface paths {
                                     placeId: string;
                                     business: string;
                                 }[];
+                                /** @description The Ruxstar support team's number for riders, for the emergency button */
+                                supportPhone: string;
+                                /** @description Who you chose to call in an emergency. Only you see it */
+                                emergencyContact: {
+                                    name: string;
+                                    /** @description 10 digits */
+                                    phone: string;
+                                } | null;
                             };
                             meta: {
                                 requestId: string;
@@ -105583,6 +105599,172 @@ export interface paths {
                 };
             };
         };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/delivery/emergency-contact": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Save or remove who you call in an emergency */
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** @description null removes it */
+                        contact: {
+                            name: string;
+                            /** @description 10 digits */
+                            phone: string;
+                        } | null;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                name: string;
+                                avatarUrl: string | null;
+                                vehicle: {
+                                    type: "bike" | "scooter";
+                                    /** @description The number plate */
+                                    number: string;
+                                } | null;
+                                online: boolean;
+                                city: string | null;
+                                /** @description Ruxstar partner offers are on. Offers from shops you deliver for come either way */
+                                partnerOffers: boolean;
+                                /** @description The job under way; one at a time */
+                                active: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    orderNo: number;
+                                    /** @description `print` is a print order; `shop` is a local shop's order */
+                                    kind?: "print" | "shop";
+                                    /** @description `team` is someone on the shop's team; `partner` is a Ruxstar delivery partner, paid out of the shop's share */
+                                    carrier: "team" | "partner";
+                                    /** @description `offered` waits for a rider to accept; `cancelled` sent it back to the shop */
+                                    status: "offered" | "accepted" | "picked_up" | "delivered" | "cancelled";
+                                    shop: {
+                                        name: string;
+                                        phone: string | null;
+                                        line: string | null;
+                                        landmark: string | null;
+                                        /** @description City, and the pincode for drops */
+                                        area: string;
+                                        point: {
+                                            lat: number;
+                                            lng: number;
+                                        } | null;
+                                    };
+                                    drop: {
+                                        name: string;
+                                        phone: string | null;
+                                        line: string | null;
+                                        landmark: string | null;
+                                        /** @description City, and the pincode for drops */
+                                        area: string;
+                                        point: {
+                                            lat: number;
+                                            lng: number;
+                                        } | null;
+                                    };
+                                    /** @description What is being carried, for example Business cards × 200 */
+                                    item: string;
+                                    /** @description Pieces to carry: a print order's quantity, or every unit across a shop order's lines. Missing when not known */
+                                    itemCount?: number;
+                                    distanceKm: number | null;
+                                    /** @description Roughly where the drop is, to about 1 km, for the map before the job is yours */
+                                    dropNear: {
+                                        lat: number;
+                                        lng: number;
+                                    } | null;
+                                    /** @description Amount in paise */
+                                    pay: number;
+                                    offerUntil: string | null;
+                                    /** @description A photo at the door was added */
+                                    proof: boolean;
+                                    cancel: {
+                                        by: string;
+                                        reason: string;
+                                        /** Format: date-time */
+                                        at: string;
+                                    } | null;
+                                    timeline: {
+                                        /** @description `offered` waits for a rider to accept; `cancelled` sent it back to the shop */
+                                        status: "offered" | "accepted" | "picked_up" | "delivered" | "cancelled";
+                                        /** Format: date-time */
+                                        at: string;
+                                    }[];
+                                    /** Format: date-time */
+                                    createdAt: string;
+                                } | null;
+                                today: {
+                                    trips: number;
+                                    /** @description Amount in paise */
+                                    earned: number;
+                                };
+                                /** @description Shops where you have "Deliver orders" */
+                                teams: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    placeId: string;
+                                    business: string;
+                                }[];
+                                /** @description The Ruxstar support team's number for riders, for the emergency button */
+                                supportPhone: string;
+                                /** @description Who you chose to call in an emergency. Only you see it */
+                                emergencyContact: {
+                                    name: string;
+                                    /** @description 10 digits */
+                                    phone: string;
+                                } | null;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -105802,6 +105984,8 @@ export interface paths {
                 query?: {
                     cursor?: string;
                     limit?: number;
+                    /** @description Past deliveries only: just the delivered or the cancelled ones */
+                    status?: "delivered" | "cancelled";
                     /** @description `active` (the default) is under way */
                     view?: "active" | "past";
                 };
@@ -106397,7 +106581,10 @@ export interface paths {
          */
         post: {
             parameters: {
-                query?: never;
+                query?: {
+                    /** @description The last 4 digits of the order number on the package. Refused when they don't match */
+                    package?: string;
+                };
                 header?: never;
                 path: {
                     /** @description MongoDB ObjectId as hex */
