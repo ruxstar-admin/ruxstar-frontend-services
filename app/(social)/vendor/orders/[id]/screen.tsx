@@ -156,8 +156,8 @@ export function ShopOrderDetails<T extends ShopOrder | TeamOrder>({ order, desk,
           : order.problem?.status === "open"
             ? "Held while Ruxstar looks into the customer’s problem."
             : order.releaseAt
-              ? `Moves to ${balance} on ${exact(order.releaseAt)}, 48 hours after delivery.`
-              : `Moves to ${balance} 48 hours after it is marked delivered.`;
+              ? `Moves to ${balance} on ${exact(order.releaseAt)}, 48 hours after ${order.method === "pickup" ? "pickup" : "delivery"}.`
+              : `Moves to ${balance} 48 hours after it is marked ${order.method === "pickup" ? "collected" : "delivered"}.`;
   const shopMoney =
     price.payoutLeft === null || price.commission === null || price.commissionBps === null
       ? []

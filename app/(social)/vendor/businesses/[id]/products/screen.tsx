@@ -112,7 +112,7 @@ function Form({ id, team, business, catalog }: { id: string; team: boolean; busi
     >
       <h2 className={styles.overline}>What you print</h2>
       {byGroup(catalog.podProducts).map((group) => (
-        <div key={group.heading} role="group" aria-label={group.heading}>
+        <div key={group.heading} className={styles.group} role="group" aria-label={group.heading}>
           <span className={styles.label}>{group.heading}</span>
           <div className={styles.switches}>
             {group.products.map((info) => (

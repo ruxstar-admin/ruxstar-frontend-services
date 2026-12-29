@@ -18,7 +18,7 @@ type Tab = "failed" | "pending" | "unmatched";
 const TABS: { value: Tab; label: string }[] = [
   { value: "failed", label: "Failed" },
   { value: "pending", label: "On the way" },
-  { value: "unmatched", label: "Unmatched payments" },
+  { value: "unmatched", label: "Unmatched" },
 ];
 
 function RefundDetail({ refund, onSent }: { refund: StaffRefund; onSent: (after: StaffRefund) => void }) {
