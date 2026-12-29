@@ -5,6 +5,7 @@ import { Button, ButtonLink, Icon, Tag } from "@/components/ui";
 import { Empty } from "@/components/social/PostList";
 import { useOnSignedOut } from "@/components/social/session";
 import { InvoiceLinks } from "@/components/invoices/InvoiceLinks";
+import { RateDelivery } from "@/components/reviews/RateDelivery";
 import { RateOrder } from "@/components/reviews/Reviews";
 import { ReadyMoved } from "@/components/shop/ReadyDate";
 import { OrderBusiness, OrderPayment } from "@/components/shop/OrderLinks";
@@ -20,7 +21,7 @@ import {
   getOrder,
   isClosed,
   isFinished,
-  orderFileLink,
+  orderFileLink, rateDelivery,
   payOrder,
   PROBLEM_KINDS,
   PROBLEM_LABEL,
@@ -277,6 +278,7 @@ function OrderDetails({ order, onChanged }: { order: Order; onChanged: (order: O
         )
       )}
 
+      <RateDelivery order={order} save={(body) => rateDelivery(order.id, body)} onSaved={onChanged} />
       {order.deliveredAt && <RateOrder order={order} />}
 
       {partials.length > 0 && (

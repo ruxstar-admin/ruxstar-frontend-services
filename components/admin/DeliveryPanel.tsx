@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useCan } from "@/components/admin/AdminFrame";
+import { CourierClaims } from "@/components/admin/CourierClaims";
 import { CourierPrices } from "@/components/admin/CourierPrices";
 import { Failed, Fact, ReasonForm, styles } from "@/components/admin/parts";
 import { ParcelForm } from "@/components/shop/Sending";
@@ -12,11 +13,13 @@ import { formError } from "@/lib/api/account";
 import { actOnDelivery, getDelivery, type CourierSlip, type DeliveryAct, type DeliveryKind, type StaffDeliveryDetail } from "@/lib/api/admin";
 import type { Parcel } from "@/lib/api/orders";
 import { money } from "@/lib/api/shops";
-import { cancelText, canStop, courierHasIt, LATE_TEXT, orderStatusText, proofText, slipProblem, triesText, tripStatusText, tripWho } from "@/lib/deliveries";
+import { cancelText, canStop, courierHasIt, LATE_TEXT, orderStatusText, proofText, ratingText, slipProblem, triesText, tripStatusText, tripWho } from "@/lib/deliveries";
 import { dueText, failedText, sendingText } from "@/lib/sending";
 import { exact } from "@/lib/time";
 
 const DONE: Record<DeliveryAct["do"], string> = {
+  claim: "Claim saved.",
+  "claim-close": "Claim closed.",
   "courier-attempt": "Done. The courier and the shop have been told.",
   assign: "Sent. The shop and the customer have been told.",
   stop: "Trip stopped. The rider and the shop have been told.",
@@ -136,6 +139,7 @@ export function DeliveryPanel({ kind, id, onChanged }: { kind: DeliveryKind; id:
         {d.courier?.due && <Fact label="Arrival" value={dueText(d.courier.due)!} />}
         {d.courier?.failed && <Fact label="Problem" value={failedText(d.courier.failed)!} warn />}
         {d.proof && <Fact label="Proof of delivery" value={proofText(d.proof.how)} warn={d.proof.how === "none"} />}
+        {d.rating && <Fact label="Customer’s delivery rating" value={ratingText(d.rating)} warn={d.rating.stars < 3} />}
         <Fact label="Tries" value={triesText(d.partnerTriesLeft)} warn={d.partnerTriesLeft === 0} />
         <Fact label="Looked after by" value={d.handler ? d.handler.name : "Nobody yet"} />
         {d.late && <Fact label="Late" value={LATE_TEXT} warn />}
@@ -310,6 +314,7 @@ export function DeliveryPanel({ kind, id, onChanged }: { kind: DeliveryKind; id:
           )}
         </div>
       )}
+      <CourierClaims d={d} canManage={canManage} busy={busy !== null} act={(what) => act("claim", what)} />
       {canManage && d.options.canAssign && (
         <p className={styles.muted}>
           {partner.available

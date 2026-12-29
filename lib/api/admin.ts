@@ -121,7 +121,7 @@ export type StaffDelivery = Json<"/v1/ruxstar/deliveries", "get">["data"][number
 export type StaffDeliveryDetail = Json<"/v1/ruxstar/deliveries/{kind}/{id}", "get">["data"];
 export type DeliveryKind = StaffDelivery["kind"];
 export type StaffTrip = NonNullable<StaffDelivery["trip"]>;
-export type DeliveryAct = { do: "courier-attempt"; answer: "retry" | "return"; reason: string } | { do: "automatic"; parcel?: Parcel } | { do: "courier-book"; courierId: number; charge: number; parcel?: Parcel } | { do: "courier-cancel"; reason: string } | { do: "assign"; body: { carrier: "partner" } | { carrier: "team"; placeId: string } } | { do: "stop"; reason: string } | { do: "ask-shop" } | { do: "courier"; body: CourierSlip } | { do: "courier-delivered" } | { do: "courier-back"; reason: string } | { do: "handle"; on: boolean };
+export type DeliveryAct = { do: "claim"; kind: "lost" | "damaged"; note: string } | { do: "claim-close"; claimId: string; result: "paid" | "refused"; amount?: number; note: string } | { do: "courier-attempt"; answer: "retry" | "return"; reason: string } | { do: "automatic"; parcel?: Parcel } | { do: "courier-book"; courierId: number; charge: number; parcel?: Parcel } | { do: "courier-cancel"; reason: string } | { do: "assign"; body: { carrier: "partner" } | { carrier: "team"; placeId: string } } | { do: "stop"; reason: string } | { do: "ask-shop" } | { do: "courier"; body: CourierSlip } | { do: "courier-delivered" } | { do: "courier-back"; reason: string } | { do: "handle"; on: boolean };
 export interface CourierSlip {
   name: string;
   reference: string;
@@ -147,6 +147,11 @@ export type CourierCharge = Json<"/v1/ruxstar/courier-charges", "get">["data"][n
 /** A report only: nothing is taken or given back. */
 export const listCourierCharges = async () => toPage(await signedIn(() => unwrap(api.GET("/v1/ruxstar/courier-charges"))));
 
+export type DeliveryReport = Json<"/v1/ruxstar/delivery-report", "get">["data"];
+export type ReportLine = DeliveryReport["lines"][number];
+export const getDeliveryReport = async (days: number, city?: string) =>
+  (await signedIn(() => unwrap(api.GET("/v1/ruxstar/delivery-report", { params: { query: { days, ...(city ? { city } : {}) } } })))).data;
+
 export const getDelivery = async (kind: DeliveryKind, id: string) =>
   (await signedIn(() => unwrap(api.GET("/v1/ruxstar/deliveries/{kind}/{id}", { params: { path: { kind, id } } })))).data;
 
@@ -162,6 +167,10 @@ export const actOnDelivery = async (kind: DeliveryKind, id: string, act: Deliver
           ? unwrap(api.POST("/v1/ruxstar/deliveries/{kind}/{id}/automatic", { params, body: act.parcel ? { parcel: act.parcel } : {}, ...keyed(key) }))
         : act.do === "courier-book"
           ? unwrap(api.POST("/v1/ruxstar/deliveries/{kind}/{id}/courier-book", { params, body: { courierId: act.courierId, charge: act.charge, ...(act.parcel ? { parcel: act.parcel } : {}) }, ...keyed(key) }))
+        : act.do === "claim"
+          ? unwrap(api.POST("/v1/ruxstar/deliveries/{kind}/{id}/claims", { params, body: { kind: act.kind, note: act.note }, ...keyed(key) }))
+        : act.do === "claim-close"
+          ? unwrap(api.POST("/v1/ruxstar/deliveries/{kind}/{id}/claims/{claimId}/close", { params: { path: { kind, id, claimId: act.claimId } }, body: { result: act.result, note: act.note, ...(act.amount ? { amount: act.amount } : {}) }, ...keyed(key) }))
         : act.do === "courier-attempt"
           ? unwrap(api.POST("/v1/ruxstar/deliveries/{kind}/{id}/courier-attempt", { params, body: { do: act.answer, reason: act.reason }, ...keyed(key) }))
         : act.do === "courier-cancel"
@@ -307,3 +316,5 @@ export const getBusinessCatalog = () =>
 
 export const auditLog = async (filter: AuditFilter, cursor?: string) =>
   toPage(await signedIn(() => unwrap(api.GET("/v1/ruxstar/audit", { params: { query: { ...filter, cursor } } }))));
+
+export type CourierClaim = NonNullable<StaffDeliveryDetail["claims"]>[number];

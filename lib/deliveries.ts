@@ -1,4 +1,4 @@
-import type { CourierCharge, CourierOffer, DeliveryKind, StaffDelivery, StaffTrip } from "./api/admin";
+import type { CourierCharge, CourierClaim, CourierOffer, DeliveryKind, ReportLine, StaffDelivery, StaffTrip } from "./api/admin";
 import { money } from "./api/shops";
 
 export const DELIVERY_TABS = [
@@ -79,3 +79,56 @@ export function offerLine(o: Pick<CourierOffer, "hours" | "returnCharge" | "hist
   ].filter(Boolean).join(" · ");
 }
 export const bookText = (o: Pick<CourierOffer, "name" | "charge">) => `Book ${o.name} for ${money(o.charge)}`;
+
+/** Couriers that get no new parcels, as one line to type: "Delhivery, Blue Dart in Pune". */
+type Paused = { courier: string; area: string | null };
+export const PAUSED_LABEL = "Paused couriers";
+export const PAUSED_HINT = "Courier names, separated by commas. They get no new parcels; the ones they have go on. Add “in” and a city or pincode to pause one only there: Delhivery, Blue Dart in Pune.";
+export const pausedLine = (list: Paused[]) => list.map((p) => (p.area ? `${p.courier} in ${p.area.replace(/(^|\s)\S/g, (c) => c.toUpperCase())}` : p.courier)).join(", ");
+export const readPaused = (line: string): Paused[] =>
+  line
+    .split(",")
+    .map((part) => part.trim())
+    .filter(Boolean)
+    .map((part) => {
+      const cut = part.toLowerCase().lastIndexOf(" in ");
+      return cut < 0 ? { courier: part, area: null } : { courier: part.slice(0, cut).trim(), area: part.slice(cut + 4).trim().toLowerCase() };
+    });
+/** The same rules as the server's. */
+export const pausedProblem = (list: Paused[]) =>
+  list.some((p) => p.courier.length < 3 || p.courier.length > 60 || (p.area !== null && (p.area.length < 2 || p.area.length > 60 || (/^\d/.test(p.area) && !/^[1-9]\d{5}$/.test(p.area)))))
+    ? "Enter courier names, with a city or 6-digit pincode after “in”"
+    : undefined;
+
+/** Claims against a courier company. Ruxstar's record only. */
+export const CLAIM_KIND: Record<CourierClaim["kind"], string> = { lost: "Lost parcel", damaged: "Damaged parcel" };
+export const CLAIM_NOTE = "A record of what Ruxstar asked the courier to pay. The customer’s own refund never waits for it.";
+export const claimTitle = (c: CourierClaim) => `${CLAIM_KIND[c.kind]} · ${c.status === "open" ? "Open" : c.status === "paid" ? `Paid ${money(c.amount ?? 0)}` : "Refused"}`;
+export const claimLine = (c: CourierClaim) => [`${c.courier} · ${c.reference}`, `${c.by}: ${c.note}`, c.closed && `${c.closed.by}: ${c.closed.note}`].filter(Boolean).join("\n");
+export const ratingText = (r: { stars: number; text: string | null }) => [`${r.stars} of 5`, r.text].filter(Boolean).join(" · ");
+
+/** How riders, couriers and shops did. */
+export const REPORT_TAB = { value: "report", label: "Report" } as const;
+export const REPORT_DAYS = [7, 30, 90] as const;
+export const NO_REPORT = "No deliveries in these days.";
+export const REPORT_NOTE = "Each order counts once, under whoever had it last. Trips cancelled before that count as failed tries.";
+export const CAPPED_NOTE = "There are too many orders to read, so only the newest are counted.";
+const WAY: Record<Exclude<ReportLine["way"], "courier">, string> = { shop: "Shop, by itself", team: "Shop’s own delivery person", partner: "Ruxstar partners" };
+export const reportTitle = (l: Pick<ReportLine, "way" | "courier" | "automatic">) => `${l.way === "courier" ? (l.courier ?? "Courier") : WAY[l.way]} · ${l.automatic ? "Automatic" : "Manual"}`;
+export const minutesText = (minutes: number | null) =>
+  minutes === null ? "Not known" : minutes < 60 ? `${minutes} min` : minutes < 1440 ? `${Math.round(minutes / 6) / 10} hours` : `${Math.round(minutes / 144) / 10} days`;
+/** Of the orders that are over: delivered against cancelled or back at the shop. */
+export const successText = (l: Pick<ReportLine, "delivered" | "other">) => (l.delivered + l.other ? `${Math.round((l.delivered / (l.delivered + l.other)) * 100)}%` : "Not known");
+export const reportFacts = (l: ReportLine): [string, string][] => [
+  ["Orders", String(l.orders)],
+  ["Delivered", String(l.delivered)],
+  ["On the way", String(l.moving)],
+  ["Not delivered", String(l.other)],
+  ["Success rate", successText(l)],
+  ["Failed tries", String(l.failures)],
+  ["Came back to the shop", String(l.returns)],
+  ["Time to find someone", l.way === "shop" ? "Not needed" : minutesText(l.assignMinutes)],
+  ["Time to deliver", minutesText(l.deliveryMinutes)],
+  ["Cost", money(l.cost)],
+  ["Customer rating", l.stars === null ? "None yet" : `${l.stars} of 5 (${l.ratings})`],
+];

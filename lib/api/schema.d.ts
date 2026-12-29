@@ -50555,6 +50555,13 @@ export interface paths {
                                     } | null;
                                     dropCode: string | null;
                                 } | null;
+                                /** @description The customer's own rating of the delivery */
+                                deliveryRating?: {
+                                    stars: number;
+                                    text: string | null;
+                                } | null;
+                                /** @description The delivery can be rated, or the rating changed, until then. Null: not now */
+                                rateDeliveryUntil?: string | null;
                             }[];
                             meta: {
                                 requestId: string;
@@ -50873,6 +50880,13 @@ export interface paths {
                                         } | null;
                                         dropCode: string | null;
                                     } | null;
+                                    /** @description The customer's own rating of the delivery */
+                                    deliveryRating?: {
+                                        stars: number;
+                                        text: string | null;
+                                    } | null;
+                                    /** @description The delivery can be rated, or the rating changed, until then. Null: not now */
+                                    rateDeliveryUntil?: string | null;
                                 };
                                 /** @description Open it to pay */
                                 checkoutUrl: string;
@@ -51217,6 +51231,13 @@ export interface paths {
                                     } | null;
                                     dropCode: string | null;
                                 } | null;
+                                /** @description The customer's own rating of the delivery */
+                                deliveryRating?: {
+                                    stars: number;
+                                    text: string | null;
+                                } | null;
+                                /** @description The delivery can be rated, or the rating changed, until then. Null: not now */
+                                rateDeliveryUntil?: string | null;
                             };
                             meta: {
                                 requestId: string;
@@ -51245,6 +51266,292 @@ export interface paths {
             };
         };
         put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/pod/orders/{id}/delivery-rating": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Rate how an order was delivered, or change it
+         * @description Apart from the shop's review: for 30 days after delivery. Only you and the Ruxstar team see it.
+         */
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        stars: number;
+                        text?: string | null;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                orderNo: number;
+                                shop: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                /** @enum {unknown} */
+                                product: "tshirts" | "hoodies" | "jerseys" | "business_cards" | "posters" | "flex_banners" | "stickers" | "invitations" | "photo_prints" | "documents";
+                                productLabel: string;
+                                pricing: "per_unit" | "per_page";
+                                options: {
+                                    [key: string]: string;
+                                };
+                                colour: ("bw" | "color") | null;
+                                quantity: number;
+                                files: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    contentType: "application/pdf" | "image/jpeg" | "image/png";
+                                    bytes: number;
+                                    /** @description PDF pages to print; 1 for a photo */
+                                    pages: number;
+                                    /** @description On an order, when only some of the PDF's pages were chosen, like `1-3, 5`. The file then opens with just those pages */
+                                    pageRange?: string;
+                                    /** @description A password-protected PDF: pages can't be chosen, so all of them print */
+                                    locked?: boolean;
+                                }[];
+                                method: "delivery" | "pickup";
+                                /** @description Where it goes. On a pickup, who collects it and where the shop is */
+                                address: {
+                                    name: string;
+                                    /** @description 10 digits */
+                                    phone: string;
+                                    /** @description House, street and area */
+                                    line: string;
+                                    /** @description A gate, block or landmark, so the rider can find the door. Null when there isn't one. */
+                                    landmark?: string | null;
+                                    city: string;
+                                    pincode: string;
+                                    point: {
+                                        lat: number;
+                                        lng: number;
+                                    } | null;
+                                };
+                                note: string | null;
+                                /** @description `placed` is paid and waiting for the shop; `rejected` and `cancelled` after payment are refunded. `refunded` is an accepted order Ruxstar refunded in full. */
+                                status: "awaiting_payment" | "placed" | "accepted" | "printing" | "ready" | "out_for_delivery" | "delivered" | "rejected" | "cancelled" | "refunded";
+                                timeline: {
+                                    /** @description `placed` is paid and waiting for the shop; `rejected` and `cancelled` after payment are refunded. `refunded` is an accepted order Ruxstar refunded in full. */
+                                    status: "awaiting_payment" | "placed" | "accepted" | "printing" | "ready" | "out_for_delivery" | "delivered" | "rejected" | "cancelled" | "refunded";
+                                    /** Format: date-time */
+                                    at: string;
+                                }[];
+                                paidAt: string | null;
+                                paymentId: string | null;
+                                /** @description Oldest first */
+                                refunds: {
+                                    /** @description Amount in paise */
+                                    amount: number;
+                                    /** @description Partial refunds come out of the shop's share */
+                                    kind: "full" | "partial";
+                                    reason: string | null;
+                                    status: "pending" | "done";
+                                    /** Format: date-time */
+                                    at: string;
+                                }[];
+                                /** @description Amount in paise */
+                                refunded: number;
+                                reason: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
+                                /** @description While placed: cancelled and refunded if the shop hasn't accepted by then */
+                                acceptBy: string | null;
+                                /** @description When the shop says it will be ready: accepted plus the ready-in days, or the later date it moved to */
+                                readyBy: string | null;
+                                /** @description Set when the shop needed longer: the date it first promised, and why */
+                                readyMoved?: {
+                                    /** Format: date-time */
+                                    from: string;
+                                    reason: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
+                                deliveredAt: string | null;
+                                /** @description Set when a courier company has it, booked by the Ruxstar team */
+                                courier?: {
+                                    name: string;
+                                    /** @description The tracking (AWB) number */
+                                    reference: string;
+                                    trackingUrl: string | null;
+                                    /** Format: date-time */
+                                    at: string;
+                                    due?: string | null;
+                                    /** @description The courier tried to deliver and couldn't. Null once the parcel moves again */
+                                    failed?: {
+                                        attempt: number;
+                                        reason: string | null;
+                                    } | null;
+                                } | null;
+                                /** @description The customer can report a problem now */
+                                canReport: boolean;
+                                /** @description The last moment to report a problem after delivery */
+                                reportUntil: string | null;
+                                /** @description The last moment the customer can write or change a review: 30 days after delivery. Null when it can't be reviewed now */
+                                reviewUntil: string | null;
+                                problem: {
+                                    kind: "not_received" | "wrong_item" | "poor_quality" | "damaged" | "other";
+                                    note: string;
+                                    photos: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        /** @description Opens the photo without signing in; works for 10 minutes */
+                                        url: string;
+                                    }[];
+                                    status: "open" | "resolved";
+                                    /** Format: date-time */
+                                    reportedAt: string;
+                                    resolution: {
+                                        outcome: "refunded" | "partial" | "dismissed";
+                                        /** @description Amount in paise */
+                                        amount: number;
+                                        /** @description Ruxstar's answer, shown to the customer and the shop */
+                                        note: string;
+                                        /** Format: date-time */
+                                        at: string;
+                                    } | null;
+                                } | null;
+                                /** @description GST invoices and credit notes for it, oldest first. Open one with its invoice routes. */
+                                invoices?: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    /** @description tax_invoice: a sale with GST. bill_of_supply: a sale without GST, when the seller has no GSTIN. credit_note: money refunded against an invoice. */
+                                    kind: "tax_invoice" | "bill_of_supply" | "credit_note";
+                                    number: string;
+                                    /** @description Whose document it is: the business's, or Ruxstar's */
+                                    issuer: "vendor" | "ruxstar";
+                                    /** @description supply: what was bought. fee: Ruxstar's platform fee. */
+                                    role: "supply" | "fee";
+                                    /** @description Amount in paise */
+                                    total: number;
+                                    /** @description Credit notes: the refund behind it */
+                                    refundId: string | null;
+                                    /** Format: date-time */
+                                    issuedAt: string;
+                                }[];
+                                /** Format: date-time */
+                                createdAt: string;
+                                /** Format: date-time */
+                                updatedAt: string;
+                                price: {
+                                    /** @description Pieces, or pages times copies for documents */
+                                    units: number;
+                                    /** @description Amount in paise */
+                                    unitPrice: number;
+                                    /** @description Amount in paise */
+                                    extrasPerUnit: number;
+                                    /** @description The chosen options that `extrasPerUnit` adds up, each priced per unit. Missing on older orders */
+                                    extras?: {
+                                        option: string;
+                                        value: string;
+                                        /** @description Amount in paise */
+                                        price: number;
+                                    }[];
+                                    /** @description Amount in paise */
+                                    items: number;
+                                    /** @description Amount in paise. Taken off the items by the coupon. */
+                                    discount: number;
+                                    coupon: {
+                                        code: string;
+                                        /** @description Who pays for the discount: Ruxstar, or the vendor out of their share */
+                                        fundedBy: "ruxstar" | "vendor";
+                                        /** @description "Ruxstar offer" or "Shop offer" */
+                                        label: string;
+                                    } | null;
+                                    /** @description Amount in paise */
+                                    platformFee: number;
+                                    /** @description Amount in paise. The shop's delivery fee. */
+                                    delivery: number;
+                                    /** @description Road km the delivery fee was worked out on; null when not known */
+                                    deliveryKm: number | null;
+                                    /** @description Amount in paise. The items less the discount, plus delivery and the platform fee. */
+                                    total: number;
+                                };
+                                /** @description Null while the shop delivers it itself */
+                                delivery: {
+                                    /** @description Someone on the shop's team, or a Ruxstar delivery partner */
+                                    carrier: "team" | "partner";
+                                    /** @description `offered` waits for a rider to accept; `cancelled` sent it back to the shop */
+                                    status: "offered" | "accepted" | "picked_up" | "delivered" | "cancelled";
+                                    /** @description Once someone accepted it */
+                                    rider: {
+                                        name: string;
+                                        avatarUrl: string | null;
+                                        /** @description To call them about the delivery */
+                                        phone: string;
+                                        vehicle: {
+                                            type: "bike" | "scooter";
+                                            /** @description The number plate */
+                                            number: string;
+                                        };
+                                    } | null;
+                                    dropCode: string | null;
+                                } | null;
+                                /** @description The customer's own rating of the delivery */
+                                deliveryRating?: {
+                                    stars: number;
+                                    text: string | null;
+                                } | null;
+                                /** @description The delivery can be rated, or the rating changed, until then. Null: not now */
+                                rateDeliveryUntil?: string | null;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
         post?: never;
         delete?: never;
         options?: never;
@@ -51491,6 +51798,13 @@ export interface paths {
                                     } | null;
                                     dropCode: string | null;
                                 } | null;
+                                /** @description The customer's own rating of the delivery */
+                                deliveryRating?: {
+                                    stars: number;
+                                    text: string | null;
+                                } | null;
+                                /** @description The delivery can be rated, or the rating changed, until then. Null: not now */
+                                rateDeliveryUntil?: string | null;
                             };
                             meta: {
                                 requestId: string;
@@ -51840,6 +52154,13 @@ export interface paths {
                                     } | null;
                                     dropCode: string | null;
                                 } | null;
+                                /** @description The customer's own rating of the delivery */
+                                deliveryRating?: {
+                                    stars: number;
+                                    text: string | null;
+                                } | null;
+                                /** @description The delivery can be rated, or the rating changed, until then. Null: not now */
+                                rateDeliveryUntil?: string | null;
                             };
                             meta: {
                                 requestId: string;
@@ -52112,6 +52433,13 @@ export interface paths {
                                     } | null;
                                     dropCode: string | null;
                                 } | null;
+                                /** @description The customer's own rating of the delivery */
+                                deliveryRating?: {
+                                    stars: number;
+                                    text: string | null;
+                                } | null;
+                                /** @description The delivery can be rated, or the rating changed, until then. Null: not now */
+                                rateDeliveryUntil?: string | null;
                             };
                             meta: {
                                 requestId: string;
@@ -73404,6 +73732,13 @@ export interface paths {
                                     } | null;
                                     dropCode: string | null;
                                 } | null;
+                                /** @description The customer's own rating of the delivery */
+                                deliveryRating?: {
+                                    stars: number;
+                                    text: string | null;
+                                } | null;
+                                /** @description The delivery can be rated, or the rating changed, until then. Null: not now */
+                                rateDeliveryUntil?: string | null;
                                 /** @description Unpaid, or paid and not packed yet: a full refund */
                                 canCancel: boolean;
                                 /** @description Delivered, the shop takes returns and the window is open */
@@ -73708,6 +74043,13 @@ export interface paths {
                                     } | null;
                                     dropCode: string | null;
                                 } | null;
+                                /** @description The customer's own rating of the delivery */
+                                deliveryRating?: {
+                                    stars: number;
+                                    text: string | null;
+                                } | null;
+                                /** @description The delivery can be rated, or the rating changed, until then. Null: not now */
+                                rateDeliveryUntil?: string | null;
                                 /** @description Unpaid, or paid and not packed yet: a full refund */
                                 canCancel: boolean;
                                 /** @description Delivered, the shop takes returns and the window is open */
@@ -73824,6 +74166,323 @@ export interface paths {
                 };
             };
         };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/shop/orders/{id}/delivery-rating": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Rate how an order was delivered, or change it
+         * @description Apart from product reviews: for 30 days after delivery. Only you and the Ruxstar team see it.
+         */
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        stars: number;
+                        text?: string | null;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                orderNo: number;
+                                /** @description paid: waiting for the shop to accept. delivered also covers picked up from the shop */
+                                status: "awaiting_payment" | "paid" | "accepted" | "packed" | "out_for_delivery" | "ready_for_pickup" | "delivered" | "cancelled";
+                                business: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                lines: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    /** @description MongoDB ObjectId as hex */
+                                    productId: string;
+                                    /** @description MongoDB ObjectId as hex */
+                                    variantId: string;
+                                    title: string;
+                                    /** @description As it was when ordered */
+                                    options: {
+                                        name: string;
+                                        value: string;
+                                    }[];
+                                    photoUrl: string | null;
+                                    sku: string | null;
+                                    /** @description Amount in paise */
+                                    unitPrice: number;
+                                    mrp: number | null;
+                                    quantity: number;
+                                    /** @description Amount in paise */
+                                    total: number;
+                                    /** @description Grocery only: the product's category */
+                                    category?: string;
+                                    /** @description Grocery only: fresh or perishable, so it can't be returned */
+                                    perishable?: boolean;
+                                    /** @description Grocery only: the store didn't have it when packing, and it was refunded */
+                                    unavailable?: boolean;
+                                }[];
+                                method: "delivery" | "pickup";
+                                slot?: ({
+                                    /** @enum {string} */
+                                    kind: "slot";
+                                    slotId: string;
+                                    /** @description YYYY-MM-DD, India time */
+                                    date: string;
+                                    /** @description HH:MM */
+                                    start: string;
+                                    /** @description HH:MM */
+                                    end: string;
+                                    /** Format: date-time */
+                                    startAt: string;
+                                    /** Format: date-time */
+                                    endAt: string;
+                                } | {
+                                    /** @enum {string} */
+                                    kind: "asap";
+                                }) | null;
+                                /** @description Null for pickup */
+                                address: {
+                                    name: string;
+                                    /** @description 10 digits */
+                                    phone: string;
+                                    /** @description House, street and area */
+                                    line: string;
+                                    /** @description A gate, block or landmark, so the rider can find the door. Null when there isn't one. */
+                                    landmark?: string | null;
+                                    city: string;
+                                    pincode: string;
+                                    point: {
+                                        lat: number;
+                                        lng: number;
+                                    } | null;
+                                } | null;
+                                /** @description Pickup: where to collect it */
+                                pickupAt: {
+                                    address: string;
+                                    point: {
+                                        lat: number;
+                                        lng: number;
+                                    } | null;
+                                    phone: string | null;
+                                } | null;
+                                price: {
+                                    /** @description Amount in paise */
+                                    items: number;
+                                    /** @description Amount in paise */
+                                    delivery: number;
+                                    deliveryKm: number | null;
+                                    /** @description Amount in paise */
+                                    platformFee: number;
+                                    /** @description Amount in paise */
+                                    discount: number;
+                                    /** @description Amount in paise */
+                                    total: number;
+                                };
+                                coupon: {
+                                    code: string;
+                                    /** @description Who pays for the discount: Ruxstar, or the vendor out of their share */
+                                    fundedBy: "ruxstar" | "vendor";
+                                    /** @description "Ruxstar offer" or "Shop offer" */
+                                    label: string;
+                                } | null;
+                                note: string | null;
+                                timeline: {
+                                    /** @description paid: waiting for the shop to accept. delivered also covers picked up from the shop */
+                                    status: "awaiting_payment" | "paid" | "accepted" | "packed" | "out_for_delivery" | "ready_for_pickup" | "delivered" | "cancelled";
+                                    /** Format: date-time */
+                                    at: string;
+                                    by: "customer" | "vendor" | "staff" | "system" | "rider";
+                                }[];
+                                /** @description Unpaid: the checkout closes then */
+                                payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
+                                paidAt: string | null;
+                                /** @description Paid: refunded if the shop hasn't accepted by then */
+                                acceptBy: string | null;
+                                /** @description Set when a courier company has it, booked by the Ruxstar team */
+                                courier?: {
+                                    name: string;
+                                    /** @description The tracking (AWB) number */
+                                    reference: string;
+                                    trackingUrl: string | null;
+                                    /** Format: date-time */
+                                    at: string;
+                                    due?: string | null;
+                                    /** @description The courier tried to deliver and couldn't. Null once the parcel moves again */
+                                    failed?: {
+                                        attempt: number;
+                                        reason: string | null;
+                                    } | null;
+                                } | null;
+                                deliveredAt: string | null;
+                                returnRule: string;
+                                /** @description The last moment to ask for a return */
+                                returnUntil: string | null;
+                                return: {
+                                    /** @description wrong_item and damaged: the shop pays the trip back. Otherwise one delivery fee comes off the refund */
+                                    reason: "wrong_item" | "damaged" | "not_as_described" | "changed_mind" | "other";
+                                    note: string | null;
+                                    lines: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        lineId: string;
+                                        quantity: number;
+                                    }[];
+                                    /** @description requested and approved hold the shop's money until refunded or rejected */
+                                    status: "requested" | "approved" | "rejected" | "refunded";
+                                    tripPaidBy: "shop" | "customer";
+                                    /** @description Paise. Taken off the refund when the customer pays the trip back */
+                                    tripFee: number;
+                                    /** @description Paise. What the customer gets back */
+                                    amount: number;
+                                    /** Format: date-time */
+                                    requestedAt: string;
+                                    decision: {
+                                        by: "customer" | "vendor" | "staff" | "system" | "rider";
+                                        note: string | null;
+                                        /** Format: date-time */
+                                        at: string;
+                                    } | null;
+                                    receivedAt: string | null;
+                                } | null;
+                                refunds: {
+                                    /** @description full: the order was cancelled. return: returned items. line: grocery lines the store didn't have */
+                                    kind: "full" | "return" | "line";
+                                    /** @description line refunds: the lines */
+                                    lineIds?: string[];
+                                    /** @description Amount in paise */
+                                    amount: number;
+                                    reason: string | null;
+                                    status: "pending" | "done";
+                                    /** Format: date-time */
+                                    at: string;
+                                }[];
+                                /** @description Amount in paise */
+                                refunded: number;
+                                cancellation: {
+                                    by: "customer" | "vendor" | "staff" | "system" | "rider";
+                                    reason: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
+                                /** @description GST invoices and credit notes for it, oldest first. Open one with its invoice routes. */
+                                invoices?: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    /** @description tax_invoice: a sale with GST. bill_of_supply: a sale without GST, when the seller has no GSTIN. credit_note: money refunded against an invoice. */
+                                    kind: "tax_invoice" | "bill_of_supply" | "credit_note";
+                                    number: string;
+                                    /** @description Whose document it is: the business's, or Ruxstar's */
+                                    issuer: "vendor" | "ruxstar";
+                                    /** @description supply: what was bought. fee: Ruxstar's platform fee. */
+                                    role: "supply" | "fee";
+                                    /** @description Amount in paise */
+                                    total: number;
+                                    /** @description Credit notes: the refund behind it */
+                                    refundId: string | null;
+                                    /** Format: date-time */
+                                    issuedAt: string;
+                                }[];
+                                /** Format: date-time */
+                                createdAt: string;
+                                /** @description Null while the shop delivers it itself */
+                                delivery: {
+                                    /** @description Someone on the shop's team, or a Ruxstar delivery partner */
+                                    carrier: "team" | "partner";
+                                    /** @description `offered` waits for a rider to accept; `cancelled` sent it back to the shop */
+                                    status: "offered" | "accepted" | "picked_up" | "delivered" | "cancelled";
+                                    /** @description Once someone accepted it */
+                                    rider: {
+                                        name: string;
+                                        avatarUrl: string | null;
+                                        phone: string;
+                                        vehicle: {
+                                            type: "bike" | "scooter";
+                                            /** @description The number plate */
+                                            number: string;
+                                        };
+                                    } | null;
+                                    dropCode: string | null;
+                                } | null;
+                                /** @description The customer's own rating of the delivery */
+                                deliveryRating?: {
+                                    stars: number;
+                                    text: string | null;
+                                } | null;
+                                /** @description The delivery can be rated, or the rating changed, until then. Null: not now */
+                                rateDeliveryUntil?: string | null;
+                                /** @description Unpaid, or paid and not packed yet: a full refund */
+                                canCancel: boolean;
+                                /** @description Delivered, the shop takes returns and the window is open */
+                                canReturn: boolean;
+                                /** @description Each product in the order, reviewed on its own once delivered */
+                                reviewable: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    productId: string;
+                                    title: string;
+                                    canReview: boolean;
+                                    reviewUntil: string | null;
+                                }[];
+                                /** @description The order is open for a review now (write or change it), and Ruxstar hasn't removed one */
+                                canReview?: boolean;
+                                /** @description The last moment to write or change the review; null when it can't be reviewed now */
+                                reviewUntil?: string | null;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -74090,6 +74749,13 @@ export interface paths {
                                     } | null;
                                     dropCode: string | null;
                                 } | null;
+                                /** @description The customer's own rating of the delivery */
+                                deliveryRating?: {
+                                    stars: number;
+                                    text: string | null;
+                                } | null;
+                                /** @description The delivery can be rated, or the rating changed, until then. Null: not now */
+                                rateDeliveryUntil?: string | null;
                                 /** @description Unpaid, or paid and not packed yet: a full refund */
                                 canCancel: boolean;
                                 /** @description Delivered, the shop takes returns and the window is open */
@@ -74407,6 +75073,13 @@ export interface paths {
                                     } | null;
                                     dropCode: string | null;
                                 } | null;
+                                /** @description The customer's own rating of the delivery */
+                                deliveryRating?: {
+                                    stars: number;
+                                    text: string | null;
+                                } | null;
+                                /** @description The delivery can be rated, or the rating changed, until then. Null: not now */
+                                rateDeliveryUntil?: string | null;
                                 /** @description Unpaid, or paid and not packed yet: a full refund */
                                 canCancel: boolean;
                                 /** @description Delivered, the shop takes returns and the window is open */
@@ -75347,6 +76020,13 @@ export interface paths {
                                         } | null;
                                         dropCode: string | null;
                                     } | null;
+                                    /** @description The customer's own rating of the delivery */
+                                    deliveryRating?: {
+                                        stars: number;
+                                        text: string | null;
+                                    } | null;
+                                    /** @description The delivery can be rated, or the rating changed, until then. Null: not now */
+                                    rateDeliveryUntil?: string | null;
                                     /** @description Unpaid, or paid and not packed yet: a full refund */
                                     canCancel: boolean;
                                     /** @description Delivered, the shop takes returns and the window is open */
@@ -80271,6 +80951,13 @@ export interface paths {
                                     } | null;
                                     dropCode: string | null;
                                 } | null;
+                                /** @description The customer's own rating of the delivery */
+                                deliveryRating?: {
+                                    stars: number;
+                                    text: string | null;
+                                } | null;
+                                /** @description The delivery can be rated, or the rating changed, until then. Null: not now */
+                                rateDeliveryUntil?: string | null;
                                 /** @description Unpaid, or paid and not packed yet: a full refund */
                                 canCancel: boolean;
                                 /** @description Delivered, the shop takes returns and the window is open */
@@ -80575,6 +81262,13 @@ export interface paths {
                                     } | null;
                                     dropCode: string | null;
                                 } | null;
+                                /** @description The customer's own rating of the delivery */
+                                deliveryRating?: {
+                                    stars: number;
+                                    text: string | null;
+                                } | null;
+                                /** @description The delivery can be rated, or the rating changed, until then. Null: not now */
+                                rateDeliveryUntil?: string | null;
                                 /** @description Unpaid, or paid and not packed yet: a full refund */
                                 canCancel: boolean;
                                 /** @description Delivered, the shop takes returns and the window is open */
@@ -80691,6 +81385,323 @@ export interface paths {
                 };
             };
         };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/grocery/orders/{id}/delivery-rating": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Rate how an order was delivered, or change it
+         * @description Apart from product reviews: for 30 days after delivery. Only you and the Ruxstar team see it.
+         */
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        stars: number;
+                        text?: string | null;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                orderNo: number;
+                                /** @description paid: waiting for the shop to accept. delivered also covers picked up from the shop */
+                                status: "awaiting_payment" | "paid" | "accepted" | "packed" | "out_for_delivery" | "ready_for_pickup" | "delivered" | "cancelled";
+                                business: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                lines: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    /** @description MongoDB ObjectId as hex */
+                                    productId: string;
+                                    /** @description MongoDB ObjectId as hex */
+                                    variantId: string;
+                                    title: string;
+                                    /** @description As it was when ordered */
+                                    options: {
+                                        name: string;
+                                        value: string;
+                                    }[];
+                                    photoUrl: string | null;
+                                    sku: string | null;
+                                    /** @description Amount in paise */
+                                    unitPrice: number;
+                                    mrp: number | null;
+                                    quantity: number;
+                                    /** @description Amount in paise */
+                                    total: number;
+                                    /** @description Grocery only: the product's category */
+                                    category?: string;
+                                    /** @description Grocery only: fresh or perishable, so it can't be returned */
+                                    perishable?: boolean;
+                                    /** @description Grocery only: the store didn't have it when packing, and it was refunded */
+                                    unavailable?: boolean;
+                                }[];
+                                method: "delivery" | "pickup";
+                                slot?: ({
+                                    /** @enum {string} */
+                                    kind: "slot";
+                                    slotId: string;
+                                    /** @description YYYY-MM-DD, India time */
+                                    date: string;
+                                    /** @description HH:MM */
+                                    start: string;
+                                    /** @description HH:MM */
+                                    end: string;
+                                    /** Format: date-time */
+                                    startAt: string;
+                                    /** Format: date-time */
+                                    endAt: string;
+                                } | {
+                                    /** @enum {string} */
+                                    kind: "asap";
+                                }) | null;
+                                /** @description Null for pickup */
+                                address: {
+                                    name: string;
+                                    /** @description 10 digits */
+                                    phone: string;
+                                    /** @description House, street and area */
+                                    line: string;
+                                    /** @description A gate, block or landmark, so the rider can find the door. Null when there isn't one. */
+                                    landmark?: string | null;
+                                    city: string;
+                                    pincode: string;
+                                    point: {
+                                        lat: number;
+                                        lng: number;
+                                    } | null;
+                                } | null;
+                                /** @description Pickup: where to collect it */
+                                pickupAt: {
+                                    address: string;
+                                    point: {
+                                        lat: number;
+                                        lng: number;
+                                    } | null;
+                                    phone: string | null;
+                                } | null;
+                                price: {
+                                    /** @description Amount in paise */
+                                    items: number;
+                                    /** @description Amount in paise */
+                                    delivery: number;
+                                    deliveryKm: number | null;
+                                    /** @description Amount in paise */
+                                    platformFee: number;
+                                    /** @description Amount in paise */
+                                    discount: number;
+                                    /** @description Amount in paise */
+                                    total: number;
+                                };
+                                coupon: {
+                                    code: string;
+                                    /** @description Who pays for the discount: Ruxstar, or the vendor out of their share */
+                                    fundedBy: "ruxstar" | "vendor";
+                                    /** @description "Ruxstar offer" or "Shop offer" */
+                                    label: string;
+                                } | null;
+                                note: string | null;
+                                timeline: {
+                                    /** @description paid: waiting for the shop to accept. delivered also covers picked up from the shop */
+                                    status: "awaiting_payment" | "paid" | "accepted" | "packed" | "out_for_delivery" | "ready_for_pickup" | "delivered" | "cancelled";
+                                    /** Format: date-time */
+                                    at: string;
+                                    by: "customer" | "vendor" | "staff" | "system" | "rider";
+                                }[];
+                                /** @description Unpaid: the checkout closes then */
+                                payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
+                                paidAt: string | null;
+                                /** @description Paid: refunded if the shop hasn't accepted by then */
+                                acceptBy: string | null;
+                                /** @description Set when a courier company has it, booked by the Ruxstar team */
+                                courier?: {
+                                    name: string;
+                                    /** @description The tracking (AWB) number */
+                                    reference: string;
+                                    trackingUrl: string | null;
+                                    /** Format: date-time */
+                                    at: string;
+                                    due?: string | null;
+                                    /** @description The courier tried to deliver and couldn't. Null once the parcel moves again */
+                                    failed?: {
+                                        attempt: number;
+                                        reason: string | null;
+                                    } | null;
+                                } | null;
+                                deliveredAt: string | null;
+                                returnRule: string;
+                                /** @description The last moment to ask for a return */
+                                returnUntil: string | null;
+                                return: {
+                                    /** @description wrong_item and damaged: the shop pays the trip back. Otherwise one delivery fee comes off the refund */
+                                    reason: "wrong_item" | "damaged" | "not_as_described" | "changed_mind" | "other";
+                                    note: string | null;
+                                    lines: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        lineId: string;
+                                        quantity: number;
+                                    }[];
+                                    /** @description requested and approved hold the shop's money until refunded or rejected */
+                                    status: "requested" | "approved" | "rejected" | "refunded";
+                                    tripPaidBy: "shop" | "customer";
+                                    /** @description Paise. Taken off the refund when the customer pays the trip back */
+                                    tripFee: number;
+                                    /** @description Paise. What the customer gets back */
+                                    amount: number;
+                                    /** Format: date-time */
+                                    requestedAt: string;
+                                    decision: {
+                                        by: "customer" | "vendor" | "staff" | "system" | "rider";
+                                        note: string | null;
+                                        /** Format: date-time */
+                                        at: string;
+                                    } | null;
+                                    receivedAt: string | null;
+                                } | null;
+                                refunds: {
+                                    /** @description full: the order was cancelled. return: returned items. line: grocery lines the store didn't have */
+                                    kind: "full" | "return" | "line";
+                                    /** @description line refunds: the lines */
+                                    lineIds?: string[];
+                                    /** @description Amount in paise */
+                                    amount: number;
+                                    reason: string | null;
+                                    status: "pending" | "done";
+                                    /** Format: date-time */
+                                    at: string;
+                                }[];
+                                /** @description Amount in paise */
+                                refunded: number;
+                                cancellation: {
+                                    by: "customer" | "vendor" | "staff" | "system" | "rider";
+                                    reason: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
+                                /** @description GST invoices and credit notes for it, oldest first. Open one with its invoice routes. */
+                                invoices?: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    /** @description tax_invoice: a sale with GST. bill_of_supply: a sale without GST, when the seller has no GSTIN. credit_note: money refunded against an invoice. */
+                                    kind: "tax_invoice" | "bill_of_supply" | "credit_note";
+                                    number: string;
+                                    /** @description Whose document it is: the business's, or Ruxstar's */
+                                    issuer: "vendor" | "ruxstar";
+                                    /** @description supply: what was bought. fee: Ruxstar's platform fee. */
+                                    role: "supply" | "fee";
+                                    /** @description Amount in paise */
+                                    total: number;
+                                    /** @description Credit notes: the refund behind it */
+                                    refundId: string | null;
+                                    /** Format: date-time */
+                                    issuedAt: string;
+                                }[];
+                                /** Format: date-time */
+                                createdAt: string;
+                                /** @description Null while the shop delivers it itself */
+                                delivery: {
+                                    /** @description Someone on the shop's team, or a Ruxstar delivery partner */
+                                    carrier: "team" | "partner";
+                                    /** @description `offered` waits for a rider to accept; `cancelled` sent it back to the shop */
+                                    status: "offered" | "accepted" | "picked_up" | "delivered" | "cancelled";
+                                    /** @description Once someone accepted it */
+                                    rider: {
+                                        name: string;
+                                        avatarUrl: string | null;
+                                        phone: string;
+                                        vehicle: {
+                                            type: "bike" | "scooter";
+                                            /** @description The number plate */
+                                            number: string;
+                                        };
+                                    } | null;
+                                    dropCode: string | null;
+                                } | null;
+                                /** @description The customer's own rating of the delivery */
+                                deliveryRating?: {
+                                    stars: number;
+                                    text: string | null;
+                                } | null;
+                                /** @description The delivery can be rated, or the rating changed, until then. Null: not now */
+                                rateDeliveryUntil?: string | null;
+                                /** @description Unpaid, or paid and not packed yet: a full refund */
+                                canCancel: boolean;
+                                /** @description Delivered, the shop takes returns and the window is open */
+                                canReturn: boolean;
+                                /** @description Each product in the order, reviewed on its own once delivered */
+                                reviewable: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    productId: string;
+                                    title: string;
+                                    canReview: boolean;
+                                    reviewUntil: string | null;
+                                }[];
+                                /** @description The order is open for a review now (write or change it), and Ruxstar hasn't removed one */
+                                canReview?: boolean;
+                                /** @description The last moment to write or change the review; null when it can't be reviewed now */
+                                reviewUntil?: string | null;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -80957,6 +81968,13 @@ export interface paths {
                                     } | null;
                                     dropCode: string | null;
                                 } | null;
+                                /** @description The customer's own rating of the delivery */
+                                deliveryRating?: {
+                                    stars: number;
+                                    text: string | null;
+                                } | null;
+                                /** @description The delivery can be rated, or the rating changed, until then. Null: not now */
+                                rateDeliveryUntil?: string | null;
                                 /** @description Unpaid, or paid and not packed yet: a full refund */
                                 canCancel: boolean;
                                 /** @description Delivered, the shop takes returns and the window is open */
@@ -81274,6 +82292,13 @@ export interface paths {
                                     } | null;
                                     dropCode: string | null;
                                 } | null;
+                                /** @description The customer's own rating of the delivery */
+                                deliveryRating?: {
+                                    stars: number;
+                                    text: string | null;
+                                } | null;
+                                /** @description The delivery can be rated, or the rating changed, until then. Null: not now */
+                                rateDeliveryUntil?: string | null;
                                 /** @description Unpaid, or paid and not packed yet: a full refund */
                                 canCancel: boolean;
                                 /** @description Delivered, the shop takes returns and the window is open */
@@ -82225,6 +83250,13 @@ export interface paths {
                                         } | null;
                                         dropCode: string | null;
                                     } | null;
+                                    /** @description The customer's own rating of the delivery */
+                                    deliveryRating?: {
+                                        stars: number;
+                                        text: string | null;
+                                    } | null;
+                                    /** @description The delivery can be rated, or the rating changed, until then. Null: not now */
+                                    rateDeliveryUntil?: string | null;
                                     /** @description Unpaid, or paid and not packed yet: a full refund */
                                     canCancel: boolean;
                                     /** @description Delivered, the shop takes returns and the window is open */
@@ -114539,6 +115571,34 @@ export interface paths {
                                         online: number;
                                     };
                                 };
+                                /** @description The customer's rating of the delivery */
+                                rating?: {
+                                    stars: number;
+                                    text: string | null;
+                                } | null;
+                                /** @description What the courier was asked to pay for, newest first */
+                                claims?: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    kind: "lost" | "damaged";
+                                    courier: string;
+                                    /** @description The tracking (AWB) number */
+                                    reference: string;
+                                    note: string;
+                                    status: "open" | "paid" | "refused";
+                                    /** Format: date-time */
+                                    at: string;
+                                    by: string;
+                                    amount: number | null;
+                                    closed: {
+                                        /** Format: date-time */
+                                        at: string;
+                                        by: string;
+                                        note: string;
+                                    } | null;
+                                }[];
+                                /** @description A courier had this parcel */
+                                canClaim?: boolean;
                             };
                             meta: {
                                 requestId: string;
@@ -114768,6 +115828,34 @@ export interface paths {
                                         online: number;
                                     };
                                 };
+                                /** @description The customer's rating of the delivery */
+                                rating?: {
+                                    stars: number;
+                                    text: string | null;
+                                } | null;
+                                /** @description What the courier was asked to pay for, newest first */
+                                claims?: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    kind: "lost" | "damaged";
+                                    courier: string;
+                                    /** @description The tracking (AWB) number */
+                                    reference: string;
+                                    note: string;
+                                    status: "open" | "paid" | "refused";
+                                    /** Format: date-time */
+                                    at: string;
+                                    by: string;
+                                    amount: number | null;
+                                    closed: {
+                                        /** Format: date-time */
+                                        at: string;
+                                        by: string;
+                                        note: string;
+                                    } | null;
+                                }[];
+                                /** @description A courier had this parcel */
+                                canClaim?: boolean;
                             };
                             meta: {
                                 requestId: string;
@@ -114989,6 +116077,34 @@ export interface paths {
                                         online: number;
                                     };
                                 };
+                                /** @description The customer's rating of the delivery */
+                                rating?: {
+                                    stars: number;
+                                    text: string | null;
+                                } | null;
+                                /** @description What the courier was asked to pay for, newest first */
+                                claims?: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    kind: "lost" | "damaged";
+                                    courier: string;
+                                    /** @description The tracking (AWB) number */
+                                    reference: string;
+                                    note: string;
+                                    status: "open" | "paid" | "refused";
+                                    /** Format: date-time */
+                                    at: string;
+                                    by: string;
+                                    amount: number | null;
+                                    closed: {
+                                        /** Format: date-time */
+                                        at: string;
+                                        by: string;
+                                        note: string;
+                                    } | null;
+                                }[];
+                                /** @description A courier had this parcel */
+                                canClaim?: boolean;
                             };
                             meta: {
                                 requestId: string;
@@ -115204,6 +116320,34 @@ export interface paths {
                                         online: number;
                                     };
                                 };
+                                /** @description The customer's rating of the delivery */
+                                rating?: {
+                                    stars: number;
+                                    text: string | null;
+                                } | null;
+                                /** @description What the courier was asked to pay for, newest first */
+                                claims?: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    kind: "lost" | "damaged";
+                                    courier: string;
+                                    /** @description The tracking (AWB) number */
+                                    reference: string;
+                                    note: string;
+                                    status: "open" | "paid" | "refused";
+                                    /** Format: date-time */
+                                    at: string;
+                                    by: string;
+                                    amount: number | null;
+                                    closed: {
+                                        /** Format: date-time */
+                                        at: string;
+                                        by: string;
+                                        note: string;
+                                    } | null;
+                                }[];
+                                /** @description A courier had this parcel */
+                                canClaim?: boolean;
                             };
                             meta: {
                                 requestId: string;
@@ -115428,6 +116572,34 @@ export interface paths {
                                         online: number;
                                     };
                                 };
+                                /** @description The customer's rating of the delivery */
+                                rating?: {
+                                    stars: number;
+                                    text: string | null;
+                                } | null;
+                                /** @description What the courier was asked to pay for, newest first */
+                                claims?: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    kind: "lost" | "damaged";
+                                    courier: string;
+                                    /** @description The tracking (AWB) number */
+                                    reference: string;
+                                    note: string;
+                                    status: "open" | "paid" | "refused";
+                                    /** Format: date-time */
+                                    at: string;
+                                    by: string;
+                                    amount: number | null;
+                                    closed: {
+                                        /** Format: date-time */
+                                        at: string;
+                                        by: string;
+                                        note: string;
+                                    } | null;
+                                }[];
+                                /** @description A courier had this parcel */
+                                canClaim?: boolean;
                             };
                             meta: {
                                 requestId: string;
@@ -115760,6 +116932,34 @@ export interface paths {
                                         online: number;
                                     };
                                 };
+                                /** @description The customer's rating of the delivery */
+                                rating?: {
+                                    stars: number;
+                                    text: string | null;
+                                } | null;
+                                /** @description What the courier was asked to pay for, newest first */
+                                claims?: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    kind: "lost" | "damaged";
+                                    courier: string;
+                                    /** @description The tracking (AWB) number */
+                                    reference: string;
+                                    note: string;
+                                    status: "open" | "paid" | "refused";
+                                    /** Format: date-time */
+                                    at: string;
+                                    by: string;
+                                    amount: number | null;
+                                    closed: {
+                                        /** Format: date-time */
+                                        at: string;
+                                        by: string;
+                                        note: string;
+                                    } | null;
+                                }[];
+                                /** @description A courier had this parcel */
+                                canClaim?: boolean;
                             };
                             meta: {
                                 requestId: string;
@@ -115988,6 +117188,34 @@ export interface paths {
                                         online: number;
                                     };
                                 };
+                                /** @description The customer's rating of the delivery */
+                                rating?: {
+                                    stars: number;
+                                    text: string | null;
+                                } | null;
+                                /** @description What the courier was asked to pay for, newest first */
+                                claims?: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    kind: "lost" | "damaged";
+                                    courier: string;
+                                    /** @description The tracking (AWB) number */
+                                    reference: string;
+                                    note: string;
+                                    status: "open" | "paid" | "refused";
+                                    /** Format: date-time */
+                                    at: string;
+                                    by: string;
+                                    amount: number | null;
+                                    closed: {
+                                        /** Format: date-time */
+                                        at: string;
+                                        by: string;
+                                        note: string;
+                                    } | null;
+                                }[];
+                                /** @description A courier had this parcel */
+                                canClaim?: boolean;
                             };
                             meta: {
                                 requestId: string;
@@ -116209,6 +117437,34 @@ export interface paths {
                                         online: number;
                                     };
                                 };
+                                /** @description The customer's rating of the delivery */
+                                rating?: {
+                                    stars: number;
+                                    text: string | null;
+                                } | null;
+                                /** @description What the courier was asked to pay for, newest first */
+                                claims?: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    kind: "lost" | "damaged";
+                                    courier: string;
+                                    /** @description The tracking (AWB) number */
+                                    reference: string;
+                                    note: string;
+                                    status: "open" | "paid" | "refused";
+                                    /** Format: date-time */
+                                    at: string;
+                                    by: string;
+                                    amount: number | null;
+                                    closed: {
+                                        /** Format: date-time */
+                                        at: string;
+                                        by: string;
+                                        note: string;
+                                    } | null;
+                                }[];
+                                /** @description A courier had this parcel */
+                                canClaim?: boolean;
                             };
                             meta: {
                                 requestId: string;
@@ -116432,6 +117688,34 @@ export interface paths {
                                         online: number;
                                     };
                                 };
+                                /** @description The customer's rating of the delivery */
+                                rating?: {
+                                    stars: number;
+                                    text: string | null;
+                                } | null;
+                                /** @description What the courier was asked to pay for, newest first */
+                                claims?: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    kind: "lost" | "damaged";
+                                    courier: string;
+                                    /** @description The tracking (AWB) number */
+                                    reference: string;
+                                    note: string;
+                                    status: "open" | "paid" | "refused";
+                                    /** Format: date-time */
+                                    at: string;
+                                    by: string;
+                                    amount: number | null;
+                                    closed: {
+                                        /** Format: date-time */
+                                        at: string;
+                                        by: string;
+                                        note: string;
+                                    } | null;
+                                }[];
+                                /** @description A courier had this parcel */
+                                canClaim?: boolean;
                             };
                             meta: {
                                 requestId: string;
@@ -116647,6 +117931,34 @@ export interface paths {
                                         online: number;
                                     };
                                 };
+                                /** @description The customer's rating of the delivery */
+                                rating?: {
+                                    stars: number;
+                                    text: string | null;
+                                } | null;
+                                /** @description What the courier was asked to pay for, newest first */
+                                claims?: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    kind: "lost" | "damaged";
+                                    courier: string;
+                                    /** @description The tracking (AWB) number */
+                                    reference: string;
+                                    note: string;
+                                    status: "open" | "paid" | "refused";
+                                    /** Format: date-time */
+                                    at: string;
+                                    by: string;
+                                    amount: number | null;
+                                    closed: {
+                                        /** Format: date-time */
+                                        at: string;
+                                        by: string;
+                                        note: string;
+                                    } | null;
+                                }[];
+                                /** @description A courier had this parcel */
+                                canClaim?: boolean;
                             };
                             meta: {
                                 requestId: string;
@@ -116868,6 +118180,539 @@ export interface paths {
                                         online: number;
                                     };
                                 };
+                                /** @description The customer's rating of the delivery */
+                                rating?: {
+                                    stars: number;
+                                    text: string | null;
+                                } | null;
+                                /** @description What the courier was asked to pay for, newest first */
+                                claims?: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    kind: "lost" | "damaged";
+                                    courier: string;
+                                    /** @description The tracking (AWB) number */
+                                    reference: string;
+                                    note: string;
+                                    status: "open" | "paid" | "refused";
+                                    /** Format: date-time */
+                                    at: string;
+                                    by: string;
+                                    amount: number | null;
+                                    closed: {
+                                        /** Format: date-time */
+                                        at: string;
+                                        by: string;
+                                        note: string;
+                                    } | null;
+                                }[];
+                                /** @description A courier had this parcel */
+                                canClaim?: boolean;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/ruxstar/deliveries/{kind}/{id}/claims": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Record a claim against the courier for a lost or damaged parcel
+         * @description A record only: nothing is sent to the courier or paid, and the customer's own report and refund never wait for it. One open claim of each kind. Audited.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    kind: "print" | "shop" | "grocery";
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        kind: "lost" | "damaged";
+                        /** @description What happened, and the evidence */
+                        note: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                kind: "print" | "shop" | "grocery";
+                                orderNo: number;
+                                item: string;
+                                /** @description The order's own status; the trip's is separate */
+                                orderStatus: string;
+                                business: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                customer: string;
+                                /** @description City and pincode */
+                                to: string;
+                                /** @description The latest trip, or null when nobody has been sent yet */
+                                trip: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    /** @description `team`: the shop's own people. `partner`: a Ruxstar partner */
+                                    carrier: "team" | "partner";
+                                    status: "offered" | "accepted" | "picked_up" | "delivered" | "cancelled";
+                                    rider: string | null;
+                                    cancel: {
+                                        by: "rider" | "shop" | "system" | "staff";
+                                        reason: string;
+                                        /** Format: date-time */
+                                        at: string;
+                                    } | null;
+                                    timeline: {
+                                        status: "offered" | "accepted" | "picked_up" | "delivered" | "cancelled";
+                                        /** Format: date-time */
+                                        at: string;
+                                    }[];
+                                } | null;
+                                /** Format: date-time */
+                                since: string;
+                                /** @description Waiting over an hour to be accepted or sent */
+                                late: boolean;
+                                /** @description The courier company that has it */
+                                courier: {
+                                    name: string;
+                                    /** @description The tracking (AWB) number */
+                                    reference: string;
+                                    trackingUrl: string | null;
+                                    /** Format: date-time */
+                                    at: string;
+                                    due?: string | null;
+                                    /** @description The courier tried to deliver and couldn't. Null once the parcel moves again */
+                                    failed?: {
+                                        attempt: number;
+                                        reason: string | null;
+                                    } | null;
+                                } | null;
+                                /** @description Automatic delivery, while it is at work */
+                                sending?: {
+                                    /** @description finding: being offered to the next one who can take it. courier: a courier company is booked. returning: it couldn't deliver. stuck: nobody could take it */
+                                    state: "finding" | "courier" | "returning" | "stuck";
+                                    /** @description Who was asked last */
+                                    turn: ("team" | "partner" | "courier") | null;
+                                    why: string | null;
+                                    /** @description The parcel's weight and size are known */
+                                    hasParcel: boolean;
+                                    courier: {
+                                        name: string;
+                                        /** @description Amount in paise. Out of the shop's share */
+                                        charge: number;
+                                        status: string | null;
+                                        labelUrl: string | null;
+                                        /** @description The Ruxstar team can still cancel it: the courier hasn't collected it */
+                                        canCancel: boolean;
+                                    } | null;
+                                } | null;
+                                /** @description The parcel's weight and size are known */
+                                hasParcel?: boolean;
+                                /** @description Who on the Ruxstar team is looking after it */
+                                handler: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
+                                /** @description Every trip, newest first */
+                                trips: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    /** @description `team`: the shop's own people. `partner`: a Ruxstar partner */
+                                    carrier: "team" | "partner";
+                                    status: "offered" | "accepted" | "picked_up" | "delivered" | "cancelled";
+                                    rider: string | null;
+                                    cancel: {
+                                        by: "rider" | "shop" | "system" | "staff";
+                                        reason: string;
+                                        /** Format: date-time */
+                                        at: string;
+                                    } | null;
+                                    timeline: {
+                                        status: "offered" | "accepted" | "picked_up" | "delivered" | "cancelled";
+                                        /** Format: date-time */
+                                        at: string;
+                                    }[];
+                                }[];
+                                /** @description Ruxstar partners the team can still send for this order */
+                                partnerTriesLeft: number;
+                                /** @description What to do next, in one sentence */
+                                next: string;
+                                /** @description The courier couldn't deliver it, and nobody has told it what to do yet */
+                                attempt?: {
+                                    /** @description False after 3 tries */
+                                    canRetry: boolean;
+                                } | null;
+                                /** @description How the courier shows it was handed over, once delivered. none: it has shown nothing yet */
+                                proof?: {
+                                    how: "photo" | "code" | "none";
+                                    url: string | null;
+                                } | null;
+                                options: {
+                                    orderStatus: string;
+                                    /** @description The order is ready and nobody has it, so a rider can be picked now */
+                                    canAssign: boolean;
+                                    reason: string | null;
+                                    /** @description The shop is on Automatic and a courier may take this order, so ask for the parcel's weight and size when it is marked ready */
+                                    askParcel?: boolean;
+                                    /** @description People on the team with "Deliver orders" */
+                                    team: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        placeId: string;
+                                        name: string;
+                                        avatarUrl: string | null;
+                                        vehicle: {
+                                            type: "bike" | "scooter";
+                                            /** @description The number plate */
+                                            number: string;
+                                        } | null;
+                                        /** @description Delivery verified, so they can take it in the Ruxstar Delivery app */
+                                        ready: boolean;
+                                    }[];
+                                    partner: {
+                                        available: boolean;
+                                        reason: string | null;
+                                        /** @description Amount in paise */
+                                        pay: number;
+                                        distanceKm: number | null;
+                                        /** @description Partners online in the shop's city now */
+                                        online: number;
+                                    };
+                                };
+                                /** @description The customer's rating of the delivery */
+                                rating?: {
+                                    stars: number;
+                                    text: string | null;
+                                } | null;
+                                /** @description What the courier was asked to pay for, newest first */
+                                claims?: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    kind: "lost" | "damaged";
+                                    courier: string;
+                                    /** @description The tracking (AWB) number */
+                                    reference: string;
+                                    note: string;
+                                    status: "open" | "paid" | "refused";
+                                    /** Format: date-time */
+                                    at: string;
+                                    by: string;
+                                    amount: number | null;
+                                    closed: {
+                                        /** Format: date-time */
+                                        at: string;
+                                        by: string;
+                                        note: string;
+                                    } | null;
+                                }[];
+                                /** @description A courier had this parcel */
+                                canClaim?: boolean;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/ruxstar/deliveries/{kind}/{id}/claims/{claimId}/close": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Close a courier claim with what the courier answered
+         * @description `paid` needs the amount. A record only. Audited.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    kind: "print" | "shop" | "grocery";
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                    /** @description MongoDB ObjectId as hex */
+                    claimId: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        result: "paid" | "refused";
+                        /** @description Paise */
+                        amount?: number;
+                        note: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                kind: "print" | "shop" | "grocery";
+                                orderNo: number;
+                                item: string;
+                                /** @description The order's own status; the trip's is separate */
+                                orderStatus: string;
+                                business: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                customer: string;
+                                /** @description City and pincode */
+                                to: string;
+                                /** @description The latest trip, or null when nobody has been sent yet */
+                                trip: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    /** @description `team`: the shop's own people. `partner`: a Ruxstar partner */
+                                    carrier: "team" | "partner";
+                                    status: "offered" | "accepted" | "picked_up" | "delivered" | "cancelled";
+                                    rider: string | null;
+                                    cancel: {
+                                        by: "rider" | "shop" | "system" | "staff";
+                                        reason: string;
+                                        /** Format: date-time */
+                                        at: string;
+                                    } | null;
+                                    timeline: {
+                                        status: "offered" | "accepted" | "picked_up" | "delivered" | "cancelled";
+                                        /** Format: date-time */
+                                        at: string;
+                                    }[];
+                                } | null;
+                                /** Format: date-time */
+                                since: string;
+                                /** @description Waiting over an hour to be accepted or sent */
+                                late: boolean;
+                                /** @description The courier company that has it */
+                                courier: {
+                                    name: string;
+                                    /** @description The tracking (AWB) number */
+                                    reference: string;
+                                    trackingUrl: string | null;
+                                    /** Format: date-time */
+                                    at: string;
+                                    due?: string | null;
+                                    /** @description The courier tried to deliver and couldn't. Null once the parcel moves again */
+                                    failed?: {
+                                        attempt: number;
+                                        reason: string | null;
+                                    } | null;
+                                } | null;
+                                /** @description Automatic delivery, while it is at work */
+                                sending?: {
+                                    /** @description finding: being offered to the next one who can take it. courier: a courier company is booked. returning: it couldn't deliver. stuck: nobody could take it */
+                                    state: "finding" | "courier" | "returning" | "stuck";
+                                    /** @description Who was asked last */
+                                    turn: ("team" | "partner" | "courier") | null;
+                                    why: string | null;
+                                    /** @description The parcel's weight and size are known */
+                                    hasParcel: boolean;
+                                    courier: {
+                                        name: string;
+                                        /** @description Amount in paise. Out of the shop's share */
+                                        charge: number;
+                                        status: string | null;
+                                        labelUrl: string | null;
+                                        /** @description The Ruxstar team can still cancel it: the courier hasn't collected it */
+                                        canCancel: boolean;
+                                    } | null;
+                                } | null;
+                                /** @description The parcel's weight and size are known */
+                                hasParcel?: boolean;
+                                /** @description Who on the Ruxstar team is looking after it */
+                                handler: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
+                                /** @description Every trip, newest first */
+                                trips: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    /** @description `team`: the shop's own people. `partner`: a Ruxstar partner */
+                                    carrier: "team" | "partner";
+                                    status: "offered" | "accepted" | "picked_up" | "delivered" | "cancelled";
+                                    rider: string | null;
+                                    cancel: {
+                                        by: "rider" | "shop" | "system" | "staff";
+                                        reason: string;
+                                        /** Format: date-time */
+                                        at: string;
+                                    } | null;
+                                    timeline: {
+                                        status: "offered" | "accepted" | "picked_up" | "delivered" | "cancelled";
+                                        /** Format: date-time */
+                                        at: string;
+                                    }[];
+                                }[];
+                                /** @description Ruxstar partners the team can still send for this order */
+                                partnerTriesLeft: number;
+                                /** @description What to do next, in one sentence */
+                                next: string;
+                                /** @description The courier couldn't deliver it, and nobody has told it what to do yet */
+                                attempt?: {
+                                    /** @description False after 3 tries */
+                                    canRetry: boolean;
+                                } | null;
+                                /** @description How the courier shows it was handed over, once delivered. none: it has shown nothing yet */
+                                proof?: {
+                                    how: "photo" | "code" | "none";
+                                    url: string | null;
+                                } | null;
+                                options: {
+                                    orderStatus: string;
+                                    /** @description The order is ready and nobody has it, so a rider can be picked now */
+                                    canAssign: boolean;
+                                    reason: string | null;
+                                    /** @description The shop is on Automatic and a courier may take this order, so ask for the parcel's weight and size when it is marked ready */
+                                    askParcel?: boolean;
+                                    /** @description People on the team with "Deliver orders" */
+                                    team: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        placeId: string;
+                                        name: string;
+                                        avatarUrl: string | null;
+                                        vehicle: {
+                                            type: "bike" | "scooter";
+                                            /** @description The number plate */
+                                            number: string;
+                                        } | null;
+                                        /** @description Delivery verified, so they can take it in the Ruxstar Delivery app */
+                                        ready: boolean;
+                                    }[];
+                                    partner: {
+                                        available: boolean;
+                                        reason: string | null;
+                                        /** @description Amount in paise */
+                                        pay: number;
+                                        distanceKm: number | null;
+                                        /** @description Partners online in the shop's city now */
+                                        online: number;
+                                    };
+                                };
+                                /** @description The customer's rating of the delivery */
+                                rating?: {
+                                    stars: number;
+                                    text: string | null;
+                                } | null;
+                                /** @description What the courier was asked to pay for, newest first */
+                                claims?: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    kind: "lost" | "damaged";
+                                    courier: string;
+                                    /** @description The tracking (AWB) number */
+                                    reference: string;
+                                    note: string;
+                                    status: "open" | "paid" | "refused";
+                                    /** Format: date-time */
+                                    at: string;
+                                    by: string;
+                                    amount: number | null;
+                                    closed: {
+                                        /** Format: date-time */
+                                        at: string;
+                                        by: string;
+                                        note: string;
+                                    } | null;
+                                }[];
+                                /** @description A courier had this parcel */
+                                canClaim?: boolean;
                             };
                             meta: {
                                 requestId: string;
@@ -117089,6 +118934,34 @@ export interface paths {
                                         online: number;
                                     };
                                 };
+                                /** @description The customer's rating of the delivery */
+                                rating?: {
+                                    stars: number;
+                                    text: string | null;
+                                } | null;
+                                /** @description What the courier was asked to pay for, newest first */
+                                claims?: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    kind: "lost" | "damaged";
+                                    courier: string;
+                                    /** @description The tracking (AWB) number */
+                                    reference: string;
+                                    note: string;
+                                    status: "open" | "paid" | "refused";
+                                    /** Format: date-time */
+                                    at: string;
+                                    by: string;
+                                    amount: number | null;
+                                    closed: {
+                                        /** Format: date-time */
+                                        at: string;
+                                        by: string;
+                                        note: string;
+                                    } | null;
+                                }[];
+                                /** @description A courier had this parcel */
+                                canClaim?: boolean;
                             };
                             meta: {
                                 requestId: string;
@@ -117116,6 +118989,106 @@ export interface paths {
                 };
             };
         };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/ruxstar/delivery-report": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * How riders, couriers and shops did: time, success, failures, cost and returns
+         * @description Print, shop and grocery orders placed in the last `days` days that somebody was sent for. Each counts once, under whoever had it last. A report only.
+         */
+        get: {
+            parameters: {
+                query?: {
+                    days?: number;
+                    /** @description The customer's city */
+                    city?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                days: number;
+                                /** @description Every city in these days, for the filter */
+                                cities: string[];
+                                /** @description The lines' orders added up */
+                                orders: number;
+                                lines: {
+                                    /** @description `shop`: delivered without a trip. `team`: the shop's own person. `partner`: a Ruxstar partner. `courier`: a courier company */
+                                    way: "shop" | "team" | "partner" | "courier";
+                                    courier: string | null;
+                                    /** @description Automatic delivery chose it; false when a person did */
+                                    automatic: boolean;
+                                    orders: number;
+                                    delivered: number;
+                                    /** @description Sent, not delivered yet */
+                                    moving: number;
+                                    /** @description Cancelled after it was sent, or back at the shop */
+                                    other: number;
+                                    /** @description Trips cancelled and courier attempts that failed */
+                                    failures: number;
+                                    /** @description Times a parcel came back to the shop */
+                                    returns: number;
+                                    /** @description On average, from ready to a rider accepting it or a courier being booked */
+                                    assignMinutes: number | null;
+                                    /** @description On average, from leaving the shop to delivered */
+                                    deliveryMinutes: number | null;
+                                    /** @description Paise paid to partners and couriers */
+                                    cost: number;
+                                    /** @description Average of the customers' delivery ratings */
+                                    stars: number | null;
+                                    ratings: number;
+                                }[];
+                                /** @description Too many orders to read; only the newest are counted */
+                                capped: boolean;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -136123,6 +138096,12 @@ export interface paths {
                                     areas: string[];
                                     /** @description Shops on Automatic may be sent couriers, paid from Ruxstar's Shiprocket wallet and taken from the shop's share */
                                     couriers: boolean;
+                                    /** @description Delivery only. Replaces the list: couriers that get no new parcels. Parcels they have go on */
+                                    pausedCouriers?: {
+                                        courier: string;
+                                        /** @description A city or 6-digit pincode; null for everywhere */
+                                        area: string | null;
+                                    }[];
                                     /** @description The server has a Shiprocket login, so couriers can be switched on */
                                     couriersReady: boolean;
                                 } | null;
@@ -136490,6 +138469,12 @@ export interface paths {
                         offerMinutes?: number;
                         /** @description Delivery only. Off stops new courier bookings; those made go on */
                         couriers?: boolean;
+                        /** @description Delivery only. Replaces the list: couriers that get no new parcels. Parcels they have go on */
+                        pausedCouriers?: {
+                            courier: string;
+                            /** @description A city or 6-digit pincode; null for everywhere */
+                            area: string | null;
+                        }[];
                         /** @description Delivery only. Replaces the list: cities or 6-digit pincodes. Empty stops Ruxstar delivery everywhere */
                         areas?: string[];
                         /** @description Events only. Send only what changes. */
@@ -136822,6 +138807,12 @@ export interface paths {
                                     areas: string[];
                                     /** @description Shops on Automatic may be sent couriers, paid from Ruxstar's Shiprocket wallet and taken from the shop's share */
                                     couriers: boolean;
+                                    /** @description Delivery only. Replaces the list: couriers that get no new parcels. Parcels they have go on */
+                                    pausedCouriers?: {
+                                        courier: string;
+                                        /** @description A city or 6-digit pincode; null for everywhere */
+                                        area: string | null;
+                                    }[];
                                     /** @description The server has a Shiprocket login, so couriers can be switched on */
                                     couriersReady: boolean;
                                 } | null;

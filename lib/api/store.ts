@@ -200,6 +200,9 @@ function storeApi(module: StoreModule) {
     cancelStoreOrder: (id: string, reason: string | undefined, key: string) =>
       one<StoreOrder>("POST", `${at}/orders/${enc(id)}/cancel`, { body: reason ? { reason } : {}, key }),
 
+    /** How the delivery itself went, apart from product reviews. */
+    rateStoreDelivery: (id: string, body: { stars: number; text: string | null }) => one<StoreOrder>("PUT", `${at}/orders/${enc(id)}/delivery-rating`, { body }),
+
     returnStoreOrder: (id: string, body: ReturnInput, key: string) => one<StoreOrder>("POST", `${at}/orders/${enc(id)}/return`, { body, key }),
 
     /** What arrived, on a return. The links open for 10 minutes. */

@@ -379,6 +379,9 @@ export interface StoreOrder extends OrderFields {
   /** Delivered, the shop takes returns and the window is open. */
   canReturn: boolean;
   reviewable: ReviewableProduct[];
+  /** How the delivery itself went. */
+  deliveryRating?: { stars: number; text: string | null } | null;
+  rateDeliveryUntil?: string | null;
   canReview?: boolean;
   reviewUntil?: string | null;
 }

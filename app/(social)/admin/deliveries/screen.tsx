@@ -3,12 +3,12 @@
 import { useCallback, useEffect, useState } from "react";
 import { Needs } from "@/components/admin/AdminFrame";
 import { DeliveryPanel } from "@/components/admin/DeliveryPanel";
-import { Failed, Rows, styles } from "@/components/admin/parts";
+import { Fact, Failed, Rows, styles } from "@/components/admin/parts";
 import { useOnSignedOut } from "@/components/social/session";
 import { usePages } from "@/components/social/use-pages";
 import { Icon, Input, Segmented, Tag } from "@/components/ui";
-import { listCourierCharges, listDeliveries, type DeliveryKind } from "@/lib/api/admin";
-import { CHARGES_TAB, chargeLine, chargeText, DELIVERY_TABS, deliveryLine, KIND_LABEL, LATE_TEXT, NO_CHARGES, NO_DELIVERIES, orderStatusText, wayText, type DeliveryTab } from "@/lib/deliveries";
+import { getDeliveryReport, listCourierCharges, listDeliveries, type DeliveryKind, type DeliveryReport } from "@/lib/api/admin";
+import { CAPPED_NOTE, CHARGES_TAB, chargeLine, chargeText, DELIVERY_TABS, deliveryLine, KIND_LABEL, LATE_TEXT, NO_CHARGES, NO_DELIVERIES, NO_REPORT, orderStatusText, REPORT_DAYS, REPORT_NOTE, REPORT_TAB, reportFacts, reportTitle, wayText, type DeliveryTab } from "@/lib/deliveries";
 import { ago, exact } from "@/lib/time";
 
 function Deliveries({ status, kind, q }: { status: DeliveryTab; kind: DeliveryKind | ""; q: string }) {
@@ -91,9 +91,74 @@ function Charges() {
   );
 }
 
+/** How each way of delivering did, by city. A report only. */
+function Report() {
+  const onSignedOut = useOnSignedOut();
+  const [days, setDays] = useState(30);
+  const [city, setCity] = useState("");
+  const [tries, setTries] = useState(0);
+  const [got, setGot] = useState<{ key: string; report?: DeliveryReport; error?: unknown } | null>(null);
+  const key = `${days}|${city}|${tries}`;
+
+  useEffect(() => {
+    let live = true;
+    getDeliveryReport(days, city || undefined).then(
+      (report) => live && setGot({ key, report }),
+      (error) => live && !onSignedOut(error) && setGot({ key, error }),
+    );
+    return () => {
+      live = false;
+    };
+  }, [days, city, key, onSignedOut]);
+
+  const report = got?.report;
+  return (
+    <>
+      <div className={styles.toolbar}>
+        <select className={styles.select} aria-label="Days" value={days} onChange={(e) => setDays(Number(e.target.value))}>
+          {REPORT_DAYS.map((n) => (
+            <option key={n} value={n}>{`Last ${n} days`}</option>
+          ))}
+        </select>
+        <select className={styles.select} aria-label="City" value={city} onChange={(e) => setCity(e.target.value)}>
+          <option value="">Every city</option>
+          {[...new Set([...(report?.cities ?? []), ...(city ? [city] : [])])].map((c) => (
+            <option key={c} value={c}>{c.replace(/(^|\s)\S/g, (x) => x.toUpperCase())}</option>
+          ))}
+        </select>
+      </div>
+      {got?.key !== key ? (
+        <Rows />
+      ) : !report ? (
+        <Failed error={got.error} onRetry={() => setTries((n) => n + 1)} />
+      ) : report.lines.length === 0 ? (
+        <p className={styles.empty}>{NO_REPORT}</p>
+      ) : (
+        <>
+          <p className={styles.muted}>{`${report.orders} ${report.orders === 1 ? "order" : "orders"}. ${REPORT_NOTE}${report.capped ? ` ${CAPPED_NOTE}` : ""}`}</p>
+          <ul className={styles.list}>
+            {report.lines.map((l) => (
+              <li key={reportTitle(l)} className={styles.item}>
+                <div className={styles.panel}>
+                  <h2 className={styles.name}>{reportTitle(l)}</h2>
+                  <dl className={styles.facts}>
+                    {reportFacts(l).map(([label, value]) => (
+                      <Fact key={label} label={label} value={value} />
+                    ))}
+                  </dl>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+    </>
+  );
+}
+
 /** Print, shop and grocery orders to deliver: not accepted yet, nobody sent, trip cancelled, and on the way. */
 export function DeliveriesScreen() {
-  const [tab, setTab] = useState<DeliveryTab | typeof CHARGES_TAB.value>("stopped");
+  const [tab, setTab] = useState<DeliveryTab | typeof CHARGES_TAB.value | typeof REPORT_TAB.value>("stopped");
   const [text, setText] = useState("");
   const [q, setQ] = useState("");
   const [kind, setKind] = useState<DeliveryKind | "">("");
@@ -108,10 +173,12 @@ export function DeliveriesScreen() {
       <div className={styles.page}>
         <div className={styles.head}>
           <h1 className={styles.title}>Deliveries</h1>
-          <Segmented label="Show" options={[...DELIVERY_TABS, CHARGES_TAB]} value={tab} onChange={setTab} />
+          <Segmented label="Show" options={[...DELIVERY_TABS, CHARGES_TAB, REPORT_TAB]} value={tab} onChange={setTab} />
         </div>
         {tab === "charges" ? (
           <Charges />
+        ) : tab === "report" ? (
+          <Report />
         ) : (
         <>
         <div className={styles.toolbar}>

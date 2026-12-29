@@ -32,6 +32,7 @@ import {
   STORE_KIND,
   type StoreModule,
 } from "@/lib/store";
+import { RateDelivery } from "@/components/reviews/RateDelivery";
 import shop from "@/components/shop/shop.module.css";
 import order from "@/components/shop/order.module.css";
 import events from "@/components/events/events.module.css";
@@ -316,6 +317,8 @@ function OrderView({ o, fresh, onChanged, module }: { o: StoreOrder; fresh: bool
         <h2 className={order.overline}>Items</h2>
         <OrderLines lines={o.lines} />
       </section>
+
+      <RateDelivery order={o} save={(body) => api.rateStoreDelivery(o.id, body)} onSaved={onChanged} />
 
       {reviewable.length > 0 && (
         <section className={order.section}>

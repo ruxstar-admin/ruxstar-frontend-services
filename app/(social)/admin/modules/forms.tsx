@@ -5,6 +5,7 @@ import { useCan } from "@/components/admin/AdminFrame";
 import { Fact, styles } from "@/components/admin/parts";
 import { useOnSignedOut } from "@/components/social/session";
 import { Button, Card, Input, Switch, useToast } from "@/components/ui";
+import { PAUSED_HINT, PAUSED_LABEL, pausedLine, pausedProblem, readPaused } from "@/lib/deliveries";
 import { formError } from "@/lib/api/account";
 import { updateModule, type ModulePatch, type ModuleSettings } from "@/lib/api/admin";
 import type { GigCategory } from "@/lib/api/gigs";
@@ -106,13 +107,16 @@ export function DeliveryRates({ m, delivery: d, onSaved }: { m: ModuleSettings; 
   const [minutes, setMinutes] = useState(String(d.offerMinutes));
   const [areas, setAreas] = useState(d.areas.map(titleCase).join(", "));
   const [couriers, setCouriers] = useState(d.couriers);
+  const [paused, setPaused] = useState(pausedLine(d.pausedCouriers ?? []));
   const [busy, setBusy] = useState(false);
 
   const riderRate = { base: paiseOf(riderBase), includedKm: wholeOf(riderKm), perKm: paiseOf(riderPerKm) };
   const shopFeeMax = { base: paiseOf(shopBase), perKm: paiseOf(shopPerKm) };
   const offerMinutes = wholeOf(minutes);
   const areaList = [...new Set(areas.split(",").map((a) => a.trim().toLowerCase()).filter(Boolean))];
+  const pausedCouriers = readPaused(paused);
   const errors = {
+    paused: pausedProblem(pausedCouriers),
     riderBase: rupeeError(riderRate.base),
     riderKm: riderRate.includedKm >= 0 && riderRate.includedKm <= 50 ? undefined : "Enter whole km from 0 to 50",
     riderPerKm: rupeeError(riderRate.perKm),
@@ -130,12 +134,13 @@ export function DeliveryRates({ m, delivery: d, onSaved }: { m: ModuleSettings; 
     shopFeeMax.perKm !== d.shopFeeMax.perKm ||
     offerMinutes !== d.offerMinutes ||
     couriers !== d.couriers ||
+    pausedLine(pausedCouriers) !== pausedLine(d.pausedCouriers ?? []) ||
     areaList.join() !== d.areas.join();
 
   async function save() {
     setBusy(true);
     try {
-      onSaved(await updateModule(m.module, { riderRate, shopFeeMax, offerMinutes, areas: areaList, couriers }));
+      onSaved(await updateModule(m.module, { riderRate, shopFeeMax, offerMinutes, areas: areaList, couriers, pausedCouriers }));
       toast("Delivery rates saved.", "success");
     } catch (err) {
       if (!onSignedOut(err)) toast(formError(err).message, "danger");
@@ -158,6 +163,7 @@ export function DeliveryRates({ m, delivery: d, onSaved }: { m: ModuleSettings; 
       <Switch checked={couriers} onChange={setCouriers} disabled={!canManage || (!d.couriersReady && !couriers)} description={d.couriersReady ? "Shops on Automatic get a courier when nobody else can take a print or local shop order. Ruxstar's Shiprocket wallet pays, and the shop's share gives it back." : "Add the Shiprocket login on the server first."}>
         Send parcels by courier
       </Switch>
+      <Input label={PAUSED_LABEL} value={paused} onChange={(e) => setPaused(e.target.value)} disabled={!canManage} placeholder="None" hint={PAUSED_HINT} error={errors.paused} />
       <div className={styles.group}>
         <h3 className={styles.label}>Ruxstar partner pay, per trip</h3>
         <p className={styles.muted}>Paid to the partner out of the shop&apos;s share. The partner keeps all of it.</p>
