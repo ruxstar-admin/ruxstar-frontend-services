@@ -24119,6 +24119,13 @@ export interface paths {
                                     unitPrice: number;
                                     /** @description Amount in paise */
                                     extrasPerUnit: number;
+                                    /** @description The chosen options that `extrasPerUnit` adds up, each priced per unit. Missing on older orders */
+                                    extras?: {
+                                        option: string;
+                                        value: string;
+                                        /** @description Amount in paise */
+                                        price: number;
+                                    }[];
                                     /** @description Amount in paise */
                                     items: number;
                                     /** @description Amount in paise. Taken off the items by the coupon. */
@@ -24368,6 +24375,13 @@ export interface paths {
                                     unitPrice: number;
                                     /** @description Amount in paise */
                                     extrasPerUnit: number;
+                                    /** @description The chosen options that `extrasPerUnit` adds up, each priced per unit. Missing on older orders */
+                                    extras?: {
+                                        option: string;
+                                        value: string;
+                                        /** @description Amount in paise */
+                                        price: number;
+                                    }[];
                                     /** @description Amount in paise */
                                     items: number;
                                     /** @description Amount in paise. Taken off the items by the coupon. */
@@ -24629,6 +24643,13 @@ export interface paths {
                                     unitPrice: number;
                                     /** @description Amount in paise */
                                     extrasPerUnit: number;
+                                    /** @description The chosen options that `extrasPerUnit` adds up, each priced per unit. Missing on older orders */
+                                    extras?: {
+                                        option: string;
+                                        value: string;
+                                        /** @description Amount in paise */
+                                        price: number;
+                                    }[];
                                     /** @description Amount in paise */
                                     items: number;
                                     /** @description Amount in paise. Taken off the items by the coupon. */
@@ -24889,6 +24910,13 @@ export interface paths {
                                     unitPrice: number;
                                     /** @description Amount in paise */
                                     extrasPerUnit: number;
+                                    /** @description The chosen options that `extrasPerUnit` adds up, each priced per unit. Missing on older orders */
+                                    extras?: {
+                                        option: string;
+                                        value: string;
+                                        /** @description Amount in paise */
+                                        price: number;
+                                    }[];
                                     /** @description Amount in paise */
                                     items: number;
                                     /** @description Amount in paise. Taken off the items by the coupon. */
@@ -25229,6 +25257,13 @@ export interface paths {
                                     unitPrice: number;
                                     /** @description Amount in paise */
                                     extrasPerUnit: number;
+                                    /** @description The chosen options that `extrasPerUnit` adds up, each priced per unit. Missing on older orders */
+                                    extras?: {
+                                        option: string;
+                                        value: string;
+                                        /** @description Amount in paise */
+                                        price: number;
+                                    }[];
                                     /** @description Amount in paise */
                                     items: number;
                                     /** @description Amount in paise. Taken off the items by the coupon. */
@@ -25462,6 +25497,13 @@ export interface paths {
                                     unitPrice: number;
                                     /** @description Amount in paise */
                                     extrasPerUnit: number;
+                                    /** @description The chosen options that `extrasPerUnit` adds up, each priced per unit. Missing on older orders */
+                                    extras?: {
+                                        option: string;
+                                        value: string;
+                                        /** @description Amount in paise */
+                                        price: number;
+                                    }[];
                                     /** @description Amount in paise */
                                     items: number;
                                     /** @description Amount in paise. Taken off the items by the coupon. */
@@ -49116,6 +49158,13 @@ export interface paths {
                                 unitPrice: number;
                                 /** @description Amount in paise */
                                 extrasPerUnit: number;
+                                /** @description The chosen options that `extrasPerUnit` adds up, each priced per unit. Missing on older orders */
+                                extras?: {
+                                    option: string;
+                                    value: string;
+                                    /** @description Amount in paise */
+                                    price: number;
+                                }[];
                                 /** @description Amount in paise */
                                 items: number;
                                 /** @description Amount in paise. Taken off the items by the coupon. */
@@ -49341,6 +49390,13 @@ export interface paths {
                                     unitPrice: number;
                                     /** @description Amount in paise */
                                     extrasPerUnit: number;
+                                    /** @description The chosen options that `extrasPerUnit` adds up, each priced per unit. Missing on older orders */
+                                    extras?: {
+                                        option: string;
+                                        value: string;
+                                        /** @description Amount in paise */
+                                        price: number;
+                                    }[];
                                     /** @description Amount in paise */
                                     items: number;
                                     /** @description Amount in paise. Taken off the items by the coupon. */
@@ -49598,6 +49654,13 @@ export interface paths {
                                         unitPrice: number;
                                         /** @description Amount in paise */
                                         extrasPerUnit: number;
+                                        /** @description The chosen options that `extrasPerUnit` adds up, each priced per unit. Missing on older orders */
+                                        extras?: {
+                                            option: string;
+                                            value: string;
+                                            /** @description Amount in paise */
+                                            price: number;
+                                        }[];
                                         /** @description Amount in paise */
                                         items: number;
                                         /** @description Amount in paise. Taken off the items by the coupon. */
@@ -49904,6 +49967,13 @@ export interface paths {
                                     unitPrice: number;
                                     /** @description Amount in paise */
                                     extrasPerUnit: number;
+                                    /** @description The chosen options that `extrasPerUnit` adds up, each priced per unit. Missing on older orders */
+                                    extras?: {
+                                        option: string;
+                                        value: string;
+                                        /** @description Amount in paise */
+                                        price: number;
+                                    }[];
                                     /** @description Amount in paise */
                                     items: number;
                                     /** @description Amount in paise. Taken off the items by the coupon. */
@@ -50140,6 +50210,13 @@ export interface paths {
                                     unitPrice: number;
                                     /** @description Amount in paise */
                                     extrasPerUnit: number;
+                                    /** @description The chosen options that `extrasPerUnit` adds up, each priced per unit. Missing on older orders */
+                                    extras?: {
+                                        option: string;
+                                        value: string;
+                                        /** @description Amount in paise */
+                                        price: number;
+                                    }[];
                                     /** @description Amount in paise */
                                     items: number;
                                     /** @description Amount in paise. Taken off the items by the coupon. */
@@ -50451,6 +50528,13 @@ export interface paths {
                                     unitPrice: number;
                                     /** @description Amount in paise */
                                     extrasPerUnit: number;
+                                    /** @description The chosen options that `extrasPerUnit` adds up, each priced per unit. Missing on older orders */
+                                    extras?: {
+                                        option: string;
+                                        value: string;
+                                        /** @description Amount in paise */
+                                        price: number;
+                                    }[];
                                     /** @description Amount in paise */
                                     items: number;
                                     /** @description Amount in paise. Taken off the items by the coupon. */
@@ -50685,6 +50769,13 @@ export interface paths {
                                     unitPrice: number;
                                     /** @description Amount in paise */
                                     extrasPerUnit: number;
+                                    /** @description The chosen options that `extrasPerUnit` adds up, each priced per unit. Missing on older orders */
+                                    extras?: {
+                                        option: string;
+                                        value: string;
+                                        /** @description Amount in paise */
+                                        price: number;
+                                    }[];
                                     /** @description Amount in paise */
                                     items: number;
                                     /** @description Amount in paise. Taken off the items by the coupon. */
@@ -99661,6 +99752,13 @@ export interface paths {
                                     unitPrice: number;
                                     /** @description Amount in paise */
                                     extrasPerUnit: number;
+                                    /** @description The chosen options that `extrasPerUnit` adds up, each priced per unit. Missing on older orders */
+                                    extras?: {
+                                        option: string;
+                                        value: string;
+                                        /** @description Amount in paise */
+                                        price: number;
+                                    }[];
                                     /** @description Amount in paise */
                                     items: number;
                                     /** @description Amount in paise. Taken off the items by the coupon. */
@@ -99910,6 +100008,13 @@ export interface paths {
                                     unitPrice: number;
                                     /** @description Amount in paise */
                                     extrasPerUnit: number;
+                                    /** @description The chosen options that `extrasPerUnit` adds up, each priced per unit. Missing on older orders */
+                                    extras?: {
+                                        option: string;
+                                        value: string;
+                                        /** @description Amount in paise */
+                                        price: number;
+                                    }[];
                                     /** @description Amount in paise */
                                     items: number;
                                     /** @description Amount in paise. Taken off the items by the coupon. */
@@ -100171,6 +100276,13 @@ export interface paths {
                                     unitPrice: number;
                                     /** @description Amount in paise */
                                     extrasPerUnit: number;
+                                    /** @description The chosen options that `extrasPerUnit` adds up, each priced per unit. Missing on older orders */
+                                    extras?: {
+                                        option: string;
+                                        value: string;
+                                        /** @description Amount in paise */
+                                        price: number;
+                                    }[];
                                     /** @description Amount in paise */
                                     items: number;
                                     /** @description Amount in paise. Taken off the items by the coupon. */
@@ -100431,6 +100543,13 @@ export interface paths {
                                     unitPrice: number;
                                     /** @description Amount in paise */
                                     extrasPerUnit: number;
+                                    /** @description The chosen options that `extrasPerUnit` adds up, each priced per unit. Missing on older orders */
+                                    extras?: {
+                                        option: string;
+                                        value: string;
+                                        /** @description Amount in paise */
+                                        price: number;
+                                    }[];
                                     /** @description Amount in paise */
                                     items: number;
                                     /** @description Amount in paise. Taken off the items by the coupon. */
@@ -100771,6 +100890,13 @@ export interface paths {
                                     unitPrice: number;
                                     /** @description Amount in paise */
                                     extrasPerUnit: number;
+                                    /** @description The chosen options that `extrasPerUnit` adds up, each priced per unit. Missing on older orders */
+                                    extras?: {
+                                        option: string;
+                                        value: string;
+                                        /** @description Amount in paise */
+                                        price: number;
+                                    }[];
                                     /** @description Amount in paise */
                                     items: number;
                                     /** @description Amount in paise. Taken off the items by the coupon. */
@@ -101007,6 +101133,13 @@ export interface paths {
                                     unitPrice: number;
                                     /** @description Amount in paise */
                                     extrasPerUnit: number;
+                                    /** @description The chosen options that `extrasPerUnit` adds up, each priced per unit. Missing on older orders */
+                                    extras?: {
+                                        option: string;
+                                        value: string;
+                                        /** @description Amount in paise */
+                                        price: number;
+                                    }[];
                                     /** @description Amount in paise */
                                     items: number;
                                     /** @description Amount in paise. Taken off the items by the coupon. */
@@ -108006,6 +108139,13 @@ export interface paths {
                                     unitPrice: number;
                                     /** @description Amount in paise */
                                     extrasPerUnit: number;
+                                    /** @description The chosen options that `extrasPerUnit` adds up, each priced per unit. Missing on older orders */
+                                    extras?: {
+                                        option: string;
+                                        value: string;
+                                        /** @description Amount in paise */
+                                        price: number;
+                                    }[];
                                     /** @description Amount in paise */
                                     items: number;
                                     /** @description Amount in paise. Taken off the items by the coupon. */
@@ -108266,6 +108406,13 @@ export interface paths {
                                     unitPrice: number;
                                     /** @description Amount in paise */
                                     extrasPerUnit: number;
+                                    /** @description The chosen options that `extrasPerUnit` adds up, each priced per unit. Missing on older orders */
+                                    extras?: {
+                                        option: string;
+                                        value: string;
+                                        /** @description Amount in paise */
+                                        price: number;
+                                    }[];
                                     /** @description Amount in paise */
                                     items: number;
                                     /** @description Amount in paise. Taken off the items by the coupon. */
@@ -108541,6 +108688,13 @@ export interface paths {
                                     unitPrice: number;
                                     /** @description Amount in paise */
                                     extrasPerUnit: number;
+                                    /** @description The chosen options that `extrasPerUnit` adds up, each priced per unit. Missing on older orders */
+                                    extras?: {
+                                        option: string;
+                                        value: string;
+                                        /** @description Amount in paise */
+                                        price: number;
+                                    }[];
                                     /** @description Amount in paise */
                                     items: number;
                                     /** @description Amount in paise. Taken off the items by the coupon. */

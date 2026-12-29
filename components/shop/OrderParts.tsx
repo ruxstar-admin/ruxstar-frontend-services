@@ -32,7 +32,7 @@ export function PriceList({
   pricing,
   after = [],
 }: {
-  price: Pick<Quote, "units" | "unitPrice" | "extrasPerUnit" | "platformFee" | "discount" | "coupon" | "delivery" | "deliveryKm" | "total">;
+  price: Pick<Quote, "units" | "unitPrice" | "extrasPerUnit" | "extras" | "platformFee" | "discount" | "coupon" | "delivery" | "deliveryKm" | "total">;
   pricing: "per_unit" | "per_page";
   after?: Line[];
 }) {
