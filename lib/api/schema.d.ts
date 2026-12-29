@@ -3113,6 +3113,8 @@ export interface paths {
                 content: {
                     "application/json": {
                         pushToken: string;
+                        /** @description Ruxstar Delivery on Android: this build shows new offers over the whole screen itself */
+                        fullScreenOffers?: boolean;
                     };
                 };
             };
@@ -107172,7 +107174,7 @@ export interface paths {
         put?: never;
         /**
          * Where you are now, so the nearest offers reach you first
-         * @description Sent by the app while it is open and you are online, about once a minute. Ignored while you are offline.
+         * @description Sent by the app while it is open and you are online, about once a minute. Moves you to the city you are in now. Ignored while you are offline.
          */
         post: {
             parameters: {
