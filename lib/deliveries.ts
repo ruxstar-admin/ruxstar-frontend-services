@@ -6,6 +6,7 @@ export const DELIVERY_TABS = [
   { value: "waiting", label: "Waiting" },
   { value: "stopped", label: "Stopped" },
   { value: "moving", label: "On the way" },
+  { value: "delivered", label: "Delivered" },
 ] as const;
 export type DeliveryTab = (typeof DELIVERY_TABS)[number]["value"];
 
@@ -14,6 +15,7 @@ export const NO_DELIVERIES: Record<DeliveryTab, string> = {
   stopped: "No stopped deliveries.",
   waiting: "No orders waiting for a rider.",
   moving: "No deliveries on the way.",
+  delivered: "Nothing delivered in the last 90 days.",
 };
 
 export const KIND_LABEL: Record<DeliveryKind, string> = { print: "Print", shop: "Shop", grocery: "Grocery" };

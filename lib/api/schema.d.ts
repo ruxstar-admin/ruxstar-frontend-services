@@ -115251,12 +115251,12 @@ export interface paths {
         };
         /**
          * Orders to deliver across print, shops and groceries, longest waiting first
-         * @description Up to 100 at a time. `stopped`: ready, but the last trip was cancelled. `waiting`: ready and nobody sent yet. `moving`: a rider was asked, or a rider or courier has it. `new`: paid, and the shop hasn't accepted it yet. Pickup and cancelled orders are never here.
+         * @description Up to 100 at a time. `stopped`: ready, but the last trip was cancelled. `waiting`: ready and nobody sent yet. `moving`: a rider was asked, or a rider or courier has it. `new`: paid, and the shop hasn't accepted it yet. `delivered`: in the last 90 days, newest first. Pickup and cancelled orders are never here.
          */
         get: {
             parameters: {
                 query?: {
-                    status?: "stopped" | "waiting" | "moving" | "new";
+                    status?: "stopped" | "waiting" | "moving" | "new" | "delivered";
                     kind?: "print" | "shop" | "grocery";
                     /** @description A shop's name, the customer's city, or an order number */
                     q?: string;

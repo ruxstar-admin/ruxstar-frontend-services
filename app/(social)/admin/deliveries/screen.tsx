@@ -139,7 +139,7 @@ function Report() {
           <ul className={styles.list}>
             {report.lines.map((l) => (
               <li key={reportTitle(l)} className={styles.item}>
-                <div className={styles.panel}>
+                <div className={styles.detail} style={{ paddingTop: "var(--space-4)" }}>
                   <h2 className={styles.name}>{reportTitle(l)}</h2>
                   <dl className={styles.facts}>
                     {reportFacts(l).map(([label, value]) => (
