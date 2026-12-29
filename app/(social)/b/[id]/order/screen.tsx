@@ -19,7 +19,9 @@ import {
   isCustomSize,
   myOrders,
   pagesLine,
+  pickedPages,
   placeOrder,
+  previewFileLink,
   PRINT_FILE_MAX_BYTES,
   PRINT_FILE_TYPES,
   quoteOrder,
@@ -121,6 +123,7 @@ function OrderForm({ shop, initialProduct }: { shop: Shop; initialProduct?: stri
   const [pageText, setPageText] = useState("1");
   const [sizeText, setSizeText] = useState<SizeText>({ width: "", height: "", unit: "cm" });
   const [files, setFiles] = useState<PrintFile[]>([]);
+  const [ranges, setRanges] = useState<Record<string, string>>({});
   const [uploading, setUploading] = useState(false);
   const [address, setAddress] = useState<OrderAddress>({ name: "", phone: "", line: "", city: shop.city, pincode: "", point: null });
   const [note, setNote] = useState("");
@@ -146,6 +149,10 @@ function OrderForm({ shop, initialProduct }: { shop: Shop; initialProduct?: stri
   const quantityError = numberError(quantity, "whole", { min: 1, max: MAX_QUANTITY });
   const qty = quantityError ? 0 : Number(quantity);
   const fileIds = files.map((f) => f.id);
+  // The pages typed for each PDF stay as typed, so fixing one file never clears another.
+  const canPick = (f: PrintFile) => perPage && f.pages > 1 && !f.locked;
+  const rangeError = files.some((f) => canPick(f) && pickedPages(ranges[f.id] ?? "", f.pages).error);
+  const pageRanges = files.filter((f) => canPick(f) && ranges[f.id]?.trim()).map((f) => ({ fileId: f.id, pages: ranges[f.id].trim() }));
   const askPages = perPage && !files.length;
   const pagesError = askPages ? numberError(pageText, "whole", { min: 1, max: MAX_PAGES }) : undefined;
   const pages = askPages && !pagesError ? Number(pageText) : undefined;
@@ -177,8 +184,8 @@ function OrderForm({ shop, initialProduct }: { shop: Shop; initialProduct?: stri
   const byDistance = shop.deliveryFee.perKm > 0;
   const findable = !!address.point || (/^[1-9]\d{5}$/.test(address.pincode) && address.line.trim().length >= 5);
   const drop = byDistance && findable ? { line: address.line.trim(), city: address.city.trim(), pincode: address.pincode, point: address.point ?? null } : undefined;
-  const choiceKey = JSON.stringify([productId, options, customSize, colour, qty, fileIds, pages, couponCode, drop]);
-  const priceable = !missing && !sizeMissing && !pagesError && qty >= 1 && !(perPage && !colour);
+  const choiceKey = JSON.stringify([productId, options, customSize, colour, qty, fileIds, pageRanges, pages, couponCode, drop]);
+  const priceable = !rangeError && !missing && !sizeMissing && !pagesError && qty >= 1 && !(perPage && !colour);
   const current = priceable && priced?.key === choiceKey ? priced : null;
   const quote = current?.quote ?? null;
   const quoteError = current?.error ?? null;
@@ -190,7 +197,7 @@ function OrderForm({ shop, initialProduct }: { shop: Shop; initialProduct?: stri
     if (!priceable) return;
     let live = true;
     const timer = setTimeout(() => {
-      quoteOrder({ shopId: shop.id, product: productId, options, customSize, colour, quantity: qty, fileIds, pages, couponCode: couponCode ?? undefined, address: drop })
+      quoteOrder({ shopId: shop.id, product: productId, options, customSize, colour, quantity: qty, fileIds, pageRanges, pages, couponCode: couponCode ?? undefined, address: drop })
         .then((q) => live && setPriced({ key: choiceKey, quote: q, error: null }))
         .catch((err) => live && setPriced({ key: choiceKey, quote: null, error: formError(err).message }));
     }, QUOTE_DELAY_MS);
@@ -231,6 +238,19 @@ function OrderForm({ shop, initialProduct }: { shop: Shop; initialProduct?: stri
     }
   };
 
+  const preview = async (file: PrintFile) => {
+    // Opened before the request so the browser does not block it as a pop-up.
+    const tab = window.open("", "_blank");
+    try {
+      const { url } = await previewFileLink(file.id, pageRanges.find((r) => r.fileId === file.id)?.pages);
+      if (tab) tab.location.href = url;
+      else window.location.assign(url);
+    } catch (err) {
+      tab?.close();
+      setError(formError(err).message);
+    }
+  };
+
   const set = (field: keyof OrderAddress) => (text: string) =>
     setAddress((now) => ({ ...now, [field]: field === "phone" ? digits(text, 10) : field === "pincode" ? digits(text, 6) : text }));
   const cityOk = deliversTo(shop, address.city);
@@ -242,7 +262,7 @@ function OrderForm({ shop, initialProduct }: { shop: Shop; initialProduct?: stri
     ...(!/^[1-9]\d{5}$/.test(address.pincode) ? { pincode: "Enter the 6-digit pincode" } : {}),
   };
   const addressOk = Object.keys(fieldErrors).length === 0 && cityOk;
-  const filled = files.length > 0 && !missing && !sizeMissing && qty >= 1 && !(perPage && !colour) && addressOk;
+  const filled = files.length > 0 && !rangeError && !missing && !sizeMissing && qty >= 1 && !(perPage && !colour) && addressOk;
   const ready = !!quote && filled && shop.open && !uploading;
   const show = (message: string | undefined) => (checked ? message : undefined);
 
@@ -267,6 +287,7 @@ function OrderForm({ shop, initialProduct }: { shop: Shop; initialProduct?: stri
           colour,
           quantity: qty,
           fileIds,
+          pageRanges,
           address: { ...address, name: address.name.trim(), line: address.line.trim(), city: address.city.trim() },
           note: note.trim() || undefined,
           couponCode: quote?.coupon?.code,
@@ -284,7 +305,7 @@ function OrderForm({ shop, initialProduct }: { shop: Shop; initialProduct?: stri
     }
   };
 
-  const hint = guest ? (quote && !quote.deliveryKnown ? "Estimate, before delivery by distance" : null) : !files.length ? "Add the file to print" : missing ? `Choose a ${needs === "size" ? "size" : "paper size"}` : sizeMissing ? "Enter the width and height" : !addressOk ? "Fill in the delivery address" : null;
+  const hint = guest ? (quote && !quote.deliveryKnown ? "Estimate, before delivery by distance" : null) : !files.length ? "Add the file to print" : rangeError ? "Check the pages to print" : missing ? `Choose a ${needs === "size" ? "size" : "paper size"}` : sizeMissing ? "Enter the width and height" : !addressOk ? "Fill in the delivery address" : null;
 
   return (
     <div className={styles.page}>
@@ -381,17 +402,38 @@ function OrderForm({ shop, initialProduct }: { shop: Shop; initialProduct?: stri
       {!guest && (
         <section className={styles.section}>
           <h2 className={styles.overline}>Your files</h2>
-          {files.map((file) => (
-            <FileItem
-              key={file.id}
-              file={file}
-              action={
-                <button type="button" className={styles.remove} aria-label={`Remove ${file.name}`} onClick={() => setFiles((now) => now.filter((f) => f.id !== file.id))}>
-                  <Icon name="close" size={18} />
-                </button>
-              }
-            />
-          ))}
+          {files.map((file) => {
+            const range = ranges[file.id] ?? "";
+            const picked = pickedPages(range, file.pages);
+            return (
+              <div key={file.id} className={styles.section}>
+                <FileItem
+                  file={file}
+                  action={
+                    <>
+                      <button type="button" className={styles.fileDownload} disabled={canPick(file) && !!picked.error} onClick={() => void preview(file)}>
+                        Preview
+                      </button>
+                      <button type="button" className={styles.remove} aria-label={`Remove ${file.name}`} onClick={() => setFiles((now) => now.filter((f) => f.id !== file.id))}>
+                        <Icon name="close" size={18} />
+                      </button>
+                    </>
+                  }
+                />
+                {canPick(file) && (
+                  <Input
+                    label={`Pages to print from ${file.name}`}
+                    value={range}
+                    onChange={(e) => setRanges((now) => ({ ...now, [file.id]: keepTyped(e.target.value, 200) }))}
+                    placeholder={`All ${file.pages} pages, or type 1-3, 5`}
+                    error={picked.error}
+                    hint={range.trim() ? `${picked.count} of ${file.pages} pages` : "Leave it empty to print every page"}
+                  />
+                )}
+                {perPage && file.locked && <span className={styles.faint}>This PDF is locked with a password, so every page will be printed.</span>}
+              </div>
+            );
+          })}
           {files.length < MAX_FILES && (
             <label className={styles.drop} data-busy={uploading || undefined} data-invalid={(checked && !files.length) || undefined}>
               <Icon name="plus" size={20} />
@@ -504,7 +546,7 @@ function OrderForm({ shop, initialProduct }: { shop: Shop; initialProduct?: stri
             <PriceList price={quote} pricing={product.pricing} />
           ) : (
             <p className={quoteError ? styles.error : styles.faint}>
-              {quoteError ?? (missing ? `Choose a ${needs === "size" ? "size" : "paper size"} to see the price.` : pagesError ? "Enter the number of pages to see the price." : sizeMissing ? "Enter the width and height to see the price." : "Working out the price…")}
+              {quoteError ?? (missing ? `Choose a ${needs === "size" ? "size" : "paper size"} to see the price.` : rangeError ? "Check the pages to print to see the price." : pagesError ? "Enter the number of pages to see the price." : sizeMissing ? "Enter the width and height to see the price." : "Working out the price…")}
             </p>
           )}
         </div>

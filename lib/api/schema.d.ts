@@ -24014,8 +24014,12 @@ export interface paths {
                                     name: string;
                                     contentType: "application/pdf" | "image/jpeg" | "image/png";
                                     bytes: number;
-                                    /** @description PDF pages; 1 for a photo */
+                                    /** @description PDF pages to print; 1 for a photo */
                                     pages: number;
+                                    /** @description On an order, when only some of the PDF's pages were chosen, like `1-3, 5`. The file then opens with just those pages */
+                                    pageRange?: string;
+                                    /** @description A password-protected PDF: pages can't be chosen, so all of them print */
+                                    locked?: boolean;
                                 }[];
                                 address: {
                                     name: string;
@@ -24270,8 +24274,12 @@ export interface paths {
                                     name: string;
                                     contentType: "application/pdf" | "image/jpeg" | "image/png";
                                     bytes: number;
-                                    /** @description PDF pages; 1 for a photo */
+                                    /** @description PDF pages to print; 1 for a photo */
                                     pages: number;
+                                    /** @description On an order, when only some of the PDF's pages were chosen, like `1-3, 5`. The file then opens with just those pages */
+                                    pageRange?: string;
+                                    /** @description A password-protected PDF: pages can't be chosen, so all of them print */
+                                    locked?: boolean;
                                 }[];
                                 address: {
                                     name: string;
@@ -24538,8 +24546,12 @@ export interface paths {
                                     name: string;
                                     contentType: "application/pdf" | "image/jpeg" | "image/png";
                                     bytes: number;
-                                    /** @description PDF pages; 1 for a photo */
+                                    /** @description PDF pages to print; 1 for a photo */
                                     pages: number;
+                                    /** @description On an order, when only some of the PDF's pages were chosen, like `1-3, 5`. The file then opens with just those pages */
+                                    pageRange?: string;
+                                    /** @description A password-protected PDF: pages can't be chosen, so all of them print */
+                                    locked?: boolean;
                                 }[];
                                 address: {
                                     name: string;
@@ -24805,8 +24817,12 @@ export interface paths {
                                     name: string;
                                     contentType: "application/pdf" | "image/jpeg" | "image/png";
                                     bytes: number;
-                                    /** @description PDF pages; 1 for a photo */
+                                    /** @description PDF pages to print; 1 for a photo */
                                     pages: number;
+                                    /** @description On an order, when only some of the PDF's pages were chosen, like `1-3, 5`. The file then opens with just those pages */
+                                    pageRange?: string;
+                                    /** @description A password-protected PDF: pages can't be chosen, so all of them print */
+                                    locked?: boolean;
                                 }[];
                                 address: {
                                     name: string;
@@ -25152,8 +25168,12 @@ export interface paths {
                                     name: string;
                                     contentType: "application/pdf" | "image/jpeg" | "image/png";
                                     bytes: number;
-                                    /** @description PDF pages; 1 for a photo */
+                                    /** @description PDF pages to print; 1 for a photo */
                                     pages: number;
+                                    /** @description On an order, when only some of the PDF's pages were chosen, like `1-3, 5`. The file then opens with just those pages */
+                                    pageRange?: string;
+                                    /** @description A password-protected PDF: pages can't be chosen, so all of them print */
+                                    locked?: boolean;
                                 }[];
                                 address: {
                                     name: string;
@@ -25392,8 +25412,12 @@ export interface paths {
                                     name: string;
                                     contentType: "application/pdf" | "image/jpeg" | "image/png";
                                     bytes: number;
-                                    /** @description PDF pages; 1 for a photo */
+                                    /** @description PDF pages to print; 1 for a photo */
                                     pages: number;
+                                    /** @description On an order, when only some of the PDF's pages were chosen, like `1-3, 5`. The file then opens with just those pages */
+                                    pageRange?: string;
+                                    /** @description A password-protected PDF: pages can't be chosen, so all of them print */
+                                    locked?: boolean;
                                 }[];
                                 address: {
                                     name: string;
@@ -49055,8 +49079,12 @@ export interface paths {
                                 name: string;
                                 contentType: "application/pdf" | "image/jpeg" | "image/png";
                                 bytes: number;
-                                /** @description PDF pages; 1 for a photo */
+                                /** @description PDF pages to print; 1 for a photo */
                                 pages: number;
+                                /** @description On an order, when only some of the PDF's pages were chosen, like `1-3, 5`. The file then opens with just those pages */
+                                pageRange?: string;
+                                /** @description A password-protected PDF: pages can't be chosen, so all of them print */
+                                locked?: boolean;
                             };
                             meta: {
                                 requestId: string;
@@ -49084,6 +49112,79 @@ export interface paths {
                 };
             };
         };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/pod/files/{fileId}/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A link to a file you uploaded and haven't ordered yet
+         * @description Opens exactly what the shop would get: with `pages`, a PDF of only those pages.
+         */
+        get: {
+            parameters: {
+                query?: {
+                    /** @description Like `1-3, 5`; every page without it */
+                    pages?: string;
+                };
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    fileId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description Opens the file without signing in; works for 10 minutes. Add `download=1` to save it instead */
+                                url: string;
+                                /** Format: date-time */
+                                expiresAt: string;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -49125,6 +49226,13 @@ export interface paths {
                         colour?: "bw" | "color";
                         /** @description Pieces, or copies of the files for documents */
                         quantity: number;
+                        /** @description Documents only: the pages to print from a PDF. A file left out prints every page */
+                        pageRanges?: {
+                            /** @description MongoDB ObjectId as hex */
+                            fileId: string;
+                            /** @description Like `1-3, 5` */
+                            pages: string;
+                        }[];
                         /** @description A coupon to take off the items; any case */
                         couponCode?: string;
                         /** @description Required when the size (or paper size) is Custom. The order keeps it in that option, like `Custom (30 × 40 cm)` */
@@ -49295,8 +49403,12 @@ export interface paths {
                                     name: string;
                                     contentType: "application/pdf" | "image/jpeg" | "image/png";
                                     bytes: number;
-                                    /** @description PDF pages; 1 for a photo */
+                                    /** @description PDF pages to print; 1 for a photo */
                                     pages: number;
+                                    /** @description On an order, when only some of the PDF's pages were chosen, like `1-3, 5`. The file then opens with just those pages */
+                                    pageRange?: string;
+                                    /** @description A password-protected PDF: pages can't be chosen, so all of them print */
+                                    locked?: boolean;
                                 }[];
                                 address: {
                                     name: string;
@@ -49502,6 +49614,13 @@ export interface paths {
                         colour?: "bw" | "color";
                         /** @description Pieces, or copies of the files for documents */
                         quantity: number;
+                        /** @description Documents only: the pages to print from a PDF. A file left out prints every page */
+                        pageRanges?: {
+                            /** @description MongoDB ObjectId as hex */
+                            fileId: string;
+                            /** @description Like `1-3, 5` */
+                            pages: string;
+                        }[];
                         /** @description A coupon to take off the items; any case */
                         couponCode?: string;
                         /** @description Required when the size (or paper size) is Custom. The order keeps it in that option, like `Custom (30 × 40 cm)` */
@@ -49565,8 +49684,12 @@ export interface paths {
                                         name: string;
                                         contentType: "application/pdf" | "image/jpeg" | "image/png";
                                         bytes: number;
-                                        /** @description PDF pages; 1 for a photo */
+                                        /** @description PDF pages to print; 1 for a photo */
                                         pages: number;
+                                        /** @description On an order, when only some of the PDF's pages were chosen, like `1-3, 5`. The file then opens with just those pages */
+                                        pageRange?: string;
+                                        /** @description A password-protected PDF: pages can't be chosen, so all of them print */
+                                        locked?: boolean;
                                     }[];
                                     address: {
                                         name: string;
@@ -49878,8 +50001,12 @@ export interface paths {
                                     name: string;
                                     contentType: "application/pdf" | "image/jpeg" | "image/png";
                                     bytes: number;
-                                    /** @description PDF pages; 1 for a photo */
+                                    /** @description PDF pages to print; 1 for a photo */
                                     pages: number;
+                                    /** @description On an order, when only some of the PDF's pages were chosen, like `1-3, 5`. The file then opens with just those pages */
+                                    pageRange?: string;
+                                    /** @description A password-protected PDF: pages can't be chosen, so all of them print */
+                                    locked?: boolean;
                                 }[];
                                 address: {
                                     name: string;
@@ -50121,8 +50248,12 @@ export interface paths {
                                     name: string;
                                     contentType: "application/pdf" | "image/jpeg" | "image/png";
                                     bytes: number;
-                                    /** @description PDF pages; 1 for a photo */
+                                    /** @description PDF pages to print; 1 for a photo */
                                     pages: number;
+                                    /** @description On an order, when only some of the PDF's pages were chosen, like `1-3, 5`. The file then opens with just those pages */
+                                    pageRange?: string;
+                                    /** @description A password-protected PDF: pages can't be chosen, so all of them print */
+                                    locked?: boolean;
                                 }[];
                                 address: {
                                     name: string;
@@ -50439,8 +50570,12 @@ export interface paths {
                                     name: string;
                                     contentType: "application/pdf" | "image/jpeg" | "image/png";
                                     bytes: number;
-                                    /** @description PDF pages; 1 for a photo */
+                                    /** @description PDF pages to print; 1 for a photo */
                                     pages: number;
+                                    /** @description On an order, when only some of the PDF's pages were chosen, like `1-3, 5`. The file then opens with just those pages */
+                                    pageRange?: string;
+                                    /** @description A password-protected PDF: pages can't be chosen, so all of them print */
+                                    locked?: boolean;
                                 }[];
                                 address: {
                                     name: string;
@@ -50680,8 +50815,12 @@ export interface paths {
                                     name: string;
                                     contentType: "application/pdf" | "image/jpeg" | "image/png";
                                     bytes: number;
-                                    /** @description PDF pages; 1 for a photo */
+                                    /** @description PDF pages to print; 1 for a photo */
                                     pages: number;
+                                    /** @description On an order, when only some of the PDF's pages were chosen, like `1-3, 5`. The file then opens with just those pages */
+                                    pageRange?: string;
+                                    /** @description A password-protected PDF: pages can't be chosen, so all of them print */
+                                    locked?: boolean;
                                 }[];
                                 address: {
                                     name: string;
@@ -99663,8 +99802,12 @@ export interface paths {
                                     name: string;
                                     contentType: "application/pdf" | "image/jpeg" | "image/png";
                                     bytes: number;
-                                    /** @description PDF pages; 1 for a photo */
+                                    /** @description PDF pages to print; 1 for a photo */
                                     pages: number;
+                                    /** @description On an order, when only some of the PDF's pages were chosen, like `1-3, 5`. The file then opens with just those pages */
+                                    pageRange?: string;
+                                    /** @description A password-protected PDF: pages can't be chosen, so all of them print */
+                                    locked?: boolean;
                                 }[];
                                 address: {
                                     name: string;
@@ -99919,8 +100062,12 @@ export interface paths {
                                     name: string;
                                     contentType: "application/pdf" | "image/jpeg" | "image/png";
                                     bytes: number;
-                                    /** @description PDF pages; 1 for a photo */
+                                    /** @description PDF pages to print; 1 for a photo */
                                     pages: number;
+                                    /** @description On an order, when only some of the PDF's pages were chosen, like `1-3, 5`. The file then opens with just those pages */
+                                    pageRange?: string;
+                                    /** @description A password-protected PDF: pages can't be chosen, so all of them print */
+                                    locked?: boolean;
                                 }[];
                                 address: {
                                     name: string;
@@ -100187,8 +100334,12 @@ export interface paths {
                                     name: string;
                                     contentType: "application/pdf" | "image/jpeg" | "image/png";
                                     bytes: number;
-                                    /** @description PDF pages; 1 for a photo */
+                                    /** @description PDF pages to print; 1 for a photo */
                                     pages: number;
+                                    /** @description On an order, when only some of the PDF's pages were chosen, like `1-3, 5`. The file then opens with just those pages */
+                                    pageRange?: string;
+                                    /** @description A password-protected PDF: pages can't be chosen, so all of them print */
+                                    locked?: boolean;
                                 }[];
                                 address: {
                                     name: string;
@@ -100454,8 +100605,12 @@ export interface paths {
                                     name: string;
                                     contentType: "application/pdf" | "image/jpeg" | "image/png";
                                     bytes: number;
-                                    /** @description PDF pages; 1 for a photo */
+                                    /** @description PDF pages to print; 1 for a photo */
                                     pages: number;
+                                    /** @description On an order, when only some of the PDF's pages were chosen, like `1-3, 5`. The file then opens with just those pages */
+                                    pageRange?: string;
+                                    /** @description A password-protected PDF: pages can't be chosen, so all of them print */
+                                    locked?: boolean;
                                 }[];
                                 address: {
                                     name: string;
@@ -100801,8 +100956,12 @@ export interface paths {
                                     name: string;
                                     contentType: "application/pdf" | "image/jpeg" | "image/png";
                                     bytes: number;
-                                    /** @description PDF pages; 1 for a photo */
+                                    /** @description PDF pages to print; 1 for a photo */
                                     pages: number;
+                                    /** @description On an order, when only some of the PDF's pages were chosen, like `1-3, 5`. The file then opens with just those pages */
+                                    pageRange?: string;
+                                    /** @description A password-protected PDF: pages can't be chosen, so all of them print */
+                                    locked?: boolean;
                                 }[];
                                 address: {
                                     name: string;
@@ -101044,8 +101203,12 @@ export interface paths {
                                     name: string;
                                     contentType: "application/pdf" | "image/jpeg" | "image/png";
                                     bytes: number;
-                                    /** @description PDF pages; 1 for a photo */
+                                    /** @description PDF pages to print; 1 for a photo */
                                     pages: number;
+                                    /** @description On an order, when only some of the PDF's pages were chosen, like `1-3, 5`. The file then opens with just those pages */
+                                    pageRange?: string;
+                                    /** @description A password-protected PDF: pages can't be chosen, so all of them print */
+                                    locked?: boolean;
                                 }[];
                                 address: {
                                     name: string;
@@ -108050,8 +108213,12 @@ export interface paths {
                                     name: string;
                                     contentType: "application/pdf" | "image/jpeg" | "image/png";
                                     bytes: number;
-                                    /** @description PDF pages; 1 for a photo */
+                                    /** @description PDF pages to print; 1 for a photo */
                                     pages: number;
+                                    /** @description On an order, when only some of the PDF's pages were chosen, like `1-3, 5`. The file then opens with just those pages */
+                                    pageRange?: string;
+                                    /** @description A password-protected PDF: pages can't be chosen, so all of them print */
+                                    locked?: boolean;
                                 }[];
                                 address: {
                                     name: string;
@@ -108317,8 +108484,12 @@ export interface paths {
                                     name: string;
                                     contentType: "application/pdf" | "image/jpeg" | "image/png";
                                     bytes: number;
-                                    /** @description PDF pages; 1 for a photo */
+                                    /** @description PDF pages to print; 1 for a photo */
                                     pages: number;
+                                    /** @description On an order, when only some of the PDF's pages were chosen, like `1-3, 5`. The file then opens with just those pages */
+                                    pageRange?: string;
+                                    /** @description A password-protected PDF: pages can't be chosen, so all of them print */
+                                    locked?: boolean;
                                 }[];
                                 address: {
                                     name: string;
@@ -108599,8 +108770,12 @@ export interface paths {
                                     name: string;
                                     contentType: "application/pdf" | "image/jpeg" | "image/png";
                                     bytes: number;
-                                    /** @description PDF pages; 1 for a photo */
+                                    /** @description PDF pages to print; 1 for a photo */
                                     pages: number;
+                                    /** @description On an order, when only some of the PDF's pages were chosen, like `1-3, 5`. The file then opens with just those pages */
+                                    pageRange?: string;
+                                    /** @description A password-protected PDF: pages can't be chosen, so all of them print */
+                                    locked?: boolean;
                                 }[];
                                 address: {
                                     name: string;

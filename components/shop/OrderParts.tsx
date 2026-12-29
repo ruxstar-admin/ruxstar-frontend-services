@@ -5,7 +5,7 @@ import { Icon, Tag } from "@/components/ui";
 import { ago, exact } from "@/lib/time";
 import {
   DELIVERY_STATUS_LABEL,
-  fileSize,
+  fileLine,
   priceLines,
   PROBLEM_LABEL,
   PROBLEM_PHOTOS_MAX,
@@ -76,7 +76,7 @@ export function FileItem({
       <Icon name={file.contentType === "application/pdf" ? "book" : "image"} size={20} />
       <span className={styles.fileText}>
         <span className={styles.fileName}>{file.name}</span>
-        <span className={styles.faint}>{`${file.pages} ${file.pages === 1 ? "page" : "pages"} · ${fileSize(file.bytes)}`}</span>
+        <span className={styles.faint}>{fileLine(file)}</span>
       </span>
     </>
   );

@@ -63,6 +63,10 @@ export const uploadPrintFile = (file: File) => signedIn(() => postFile(file));
 
 export const quoteOrder = async (body: QuoteBody) => (await signedIn(() => unwrap(api.POST("/v1/pod/quote", { body })))).data;
 
+/** Opens a file that isn't ordered yet with only these pages, as the shop would get it. */
+export const previewFileLink = async (fileId: string, pages: string | undefined) =>
+  (await signedIn(() => unwrap(api.GET("/v1/pod/files/{fileId}/preview", { params: { path: { fileId }, query: { pages } } })))).data;
+
 export const placeOrder = async (body: CreateBody, idempotencyKey: string) =>
   (await signedIn(() => unwrap(api.POST("/v1/pod/orders", { body, headers: { "Idempotency-Key": idempotencyKey } })))).data;
 
@@ -351,6 +355,24 @@ export const customSizeHint = (product: string) => (product === "flex_banners" ?
 /** "10 pages × 2 copies = 20 pages" */
 export const pagesLine = (pages: number, copies: number) =>
   `${pages} ${pages === 1 ? "page" : "pages"} × ${copies} ${copies === 1 ? "copy" : "copies"} = ${pages * copies} ${pages * copies === 1 ? "page" : "pages"}`;
+
+/** The pages typed for a PDF, like "1-3, 5": how many, or what to fix. Blank is every page. The same rules as the API. */
+export function pickedPages(range: string, total: number): { count: number; error?: string } {
+  if (!range.trim()) return { count: total };
+  const picked = new Set<number>();
+  for (const part of range.split(",")) {
+    const match = /^\s*(\d{1,5})(?:\s*[-–]\s*(\d{1,5}))?\s*$/.exec(part);
+    const from = Number(match?.[1]);
+    const to = Number(match?.[2] ?? match?.[1]);
+    if (!match || from < 1 || to < from) return { count: 0, error: "Type the pages like 1-3, 5." };
+    if (to > total) return { count: 0, error: `There is no page ${Math.max(from, total + 1)}. This file has ${total} ${total === 1 ? "page" : "pages"}.` };
+    for (let n = from; n <= to; n++) picked.add(n);
+  }
+  return { count: picked.size };
+}
+
+/** "4 pages (1-3, 5) · 2.1 MB" */
+export const fileLine = (file: PrintFile) => `${file.pages} ${file.pages === 1 ? "page" : "pages"}${file.pageRange ? ` (${file.pageRange})` : ""} · ${fileSize(file.bytes)}`;
 
 /** What the shop can move a paid order to next. Turning down is only before accepting; a rider's trip is theirs to move. */
 export function nextSteps(order: Pick<ShopOrder, "status"> & { delivery?: Pick<OrderDelivery, "status"> | null }): ShopStatus[] {
