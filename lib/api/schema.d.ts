@@ -114137,7 +114137,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Parcels Shiprocket charged differently from what the shop paid, newest first
+         * Courier parcels to check: charged differently from what the shop paid, or delivered without proof. Newest first
          * @description Up to 100. Couriers weigh parcels again, so the final charge can differ. Looked up daily for 30 days after booking. A report only: nothing is taken or given back.
          */
         get: {
@@ -114168,8 +114168,10 @@ export interface paths {
                                 reference: string;
                                 /** @description Paise taken from the shop's share */
                                 taken: number;
-                                /** @description Paise Shiprocket charged in the end */
+                                /** @description Paise Shiprocket charged in the end; the same as `taken` until it says */
                                 charged: number;
+                                /** @description Delivered, but the courier has shown no photo or code for it */
+                                noProof?: boolean;
                                 /** Format: date-time */
                                 at: string;
                             }[];
@@ -114496,6 +114498,16 @@ export interface paths {
                                 partnerTriesLeft: number;
                                 /** @description What to do next, in one sentence */
                                 next: string;
+                                /** @description The courier couldn't deliver it, and nobody has told it what to do yet */
+                                attempt?: {
+                                    /** @description False after 3 tries */
+                                    canRetry: boolean;
+                                } | null;
+                                /** @description How the courier shows it was handed over, once delivered. none: it has shown nothing yet */
+                                proof?: {
+                                    how: "photo" | "code" | "none";
+                                    url: string | null;
+                                } | null;
                                 options: {
                                     orderStatus: string;
                                     /** @description The order is ready and nobody has it, so a rider can be picked now */
@@ -114715,6 +114727,16 @@ export interface paths {
                                 partnerTriesLeft: number;
                                 /** @description What to do next, in one sentence */
                                 next: string;
+                                /** @description The courier couldn't deliver it, and nobody has told it what to do yet */
+                                attempt?: {
+                                    /** @description False after 3 tries */
+                                    canRetry: boolean;
+                                } | null;
+                                /** @description How the courier shows it was handed over, once delivered. none: it has shown nothing yet */
+                                proof?: {
+                                    how: "photo" | "code" | "none";
+                                    url: string | null;
+                                } | null;
                                 options: {
                                     orderStatus: string;
                                     /** @description The order is ready and nobody has it, so a rider can be picked now */
@@ -114926,6 +114948,16 @@ export interface paths {
                                 partnerTriesLeft: number;
                                 /** @description What to do next, in one sentence */
                                 next: string;
+                                /** @description The courier couldn't deliver it, and nobody has told it what to do yet */
+                                attempt?: {
+                                    /** @description False after 3 tries */
+                                    canRetry: boolean;
+                                } | null;
+                                /** @description How the courier shows it was handed over, once delivered. none: it has shown nothing yet */
+                                proof?: {
+                                    how: "photo" | "code" | "none";
+                                    url: string | null;
+                                } | null;
                                 options: {
                                     orderStatus: string;
                                     /** @description The order is ready and nobody has it, so a rider can be picked now */
@@ -115131,6 +115163,16 @@ export interface paths {
                                 partnerTriesLeft: number;
                                 /** @description What to do next, in one sentence */
                                 next: string;
+                                /** @description The courier couldn't deliver it, and nobody has told it what to do yet */
+                                attempt?: {
+                                    /** @description False after 3 tries */
+                                    canRetry: boolean;
+                                } | null;
+                                /** @description How the courier shows it was handed over, once delivered. none: it has shown nothing yet */
+                                proof?: {
+                                    how: "photo" | "code" | "none";
+                                    url: string | null;
+                                } | null;
                                 options: {
                                     orderStatus: string;
                                     /** @description The order is ready and nobody has it, so a rider can be picked now */
@@ -115345,6 +115387,16 @@ export interface paths {
                                 partnerTriesLeft: number;
                                 /** @description What to do next, in one sentence */
                                 next: string;
+                                /** @description The courier couldn't deliver it, and nobody has told it what to do yet */
+                                attempt?: {
+                                    /** @description False after 3 tries */
+                                    canRetry: boolean;
+                                } | null;
+                                /** @description How the courier shows it was handed over, once delivered. none: it has shown nothing yet */
+                                proof?: {
+                                    how: "photo" | "code" | "none";
+                                    url: string | null;
+                                } | null;
                                 options: {
                                     orderStatus: string;
                                     /** @description The order is ready and nobody has it, so a rider can be picked now */
@@ -115667,6 +115719,16 @@ export interface paths {
                                 partnerTriesLeft: number;
                                 /** @description What to do next, in one sentence */
                                 next: string;
+                                /** @description The courier couldn't deliver it, and nobody has told it what to do yet */
+                                attempt?: {
+                                    /** @description False after 3 tries */
+                                    canRetry: boolean;
+                                } | null;
+                                /** @description How the courier shows it was handed over, once delivered. none: it has shown nothing yet */
+                                proof?: {
+                                    how: "photo" | "code" | "none";
+                                    url: string | null;
+                                } | null;
                                 options: {
                                     orderStatus: string;
                                     /** @description The order is ready and nobody has it, so a rider can be picked now */
@@ -115885,6 +115947,16 @@ export interface paths {
                                 partnerTriesLeft: number;
                                 /** @description What to do next, in one sentence */
                                 next: string;
+                                /** @description The courier couldn't deliver it, and nobody has told it what to do yet */
+                                attempt?: {
+                                    /** @description False after 3 tries */
+                                    canRetry: boolean;
+                                } | null;
+                                /** @description How the courier shows it was handed over, once delivered. none: it has shown nothing yet */
+                                proof?: {
+                                    how: "photo" | "code" | "none";
+                                    url: string | null;
+                                } | null;
                                 options: {
                                     orderStatus: string;
                                     /** @description The order is ready and nobody has it, so a rider can be picked now */
@@ -116096,6 +116168,239 @@ export interface paths {
                                 partnerTriesLeft: number;
                                 /** @description What to do next, in one sentence */
                                 next: string;
+                                /** @description The courier couldn't deliver it, and nobody has told it what to do yet */
+                                attempt?: {
+                                    /** @description False after 3 tries */
+                                    canRetry: boolean;
+                                } | null;
+                                /** @description How the courier shows it was handed over, once delivered. none: it has shown nothing yet */
+                                proof?: {
+                                    how: "photo" | "code" | "none";
+                                    url: string | null;
+                                } | null;
+                                options: {
+                                    orderStatus: string;
+                                    /** @description The order is ready and nobody has it, so a rider can be picked now */
+                                    canAssign: boolean;
+                                    reason: string | null;
+                                    /** @description The shop is on Automatic and a courier may take this order, so ask for the parcel's weight and size when it is marked ready */
+                                    askParcel?: boolean;
+                                    /** @description People on the team with "Deliver orders" */
+                                    team: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        placeId: string;
+                                        name: string;
+                                        avatarUrl: string | null;
+                                        vehicle: {
+                                            type: "bike" | "scooter";
+                                            /** @description The number plate */
+                                            number: string;
+                                        } | null;
+                                        /** @description Delivery verified, so they can take it in the Ruxstar Delivery app */
+                                        ready: boolean;
+                                    }[];
+                                    partner: {
+                                        available: boolean;
+                                        reason: string | null;
+                                        /** @description Amount in paise */
+                                        pay: number;
+                                        distanceKm: number | null;
+                                        /** @description Partners online in the shop's city now */
+                                        online: number;
+                                    };
+                                };
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/ruxstar/deliveries/{kind}/{id}/courier-attempt": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Tell the courier what to do after a failed delivery attempt
+         * @description `retry`: again on the next day that isn't a Sunday, up to 3 tries in all. `return`: back to the shop, which pays the return charge once it arrives. Once for each attempt. Audited.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    kind: "print" | "shop" | "grocery";
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        do: "retry" | "return";
+                        /** @description The courier and the shop read it */
+                        reason: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                kind: "print" | "shop" | "grocery";
+                                orderNo: number;
+                                item: string;
+                                /** @description The order's own status; the trip's is separate */
+                                orderStatus: string;
+                                business: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                customer: string;
+                                /** @description City and pincode */
+                                to: string;
+                                /** @description The latest trip, or null when nobody has been sent yet */
+                                trip: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    /** @description `team`: the shop's own people. `partner`: a Ruxstar partner */
+                                    carrier: "team" | "partner";
+                                    status: "offered" | "accepted" | "picked_up" | "delivered" | "cancelled";
+                                    rider: string | null;
+                                    cancel: {
+                                        by: "rider" | "shop" | "system" | "staff";
+                                        reason: string;
+                                        /** Format: date-time */
+                                        at: string;
+                                    } | null;
+                                    timeline: {
+                                        status: "offered" | "accepted" | "picked_up" | "delivered" | "cancelled";
+                                        /** Format: date-time */
+                                        at: string;
+                                    }[];
+                                } | null;
+                                /** Format: date-time */
+                                since: string;
+                                /** @description Waiting over an hour to be accepted or sent */
+                                late: boolean;
+                                /** @description The courier company that has it */
+                                courier: {
+                                    name: string;
+                                    /** @description The tracking (AWB) number */
+                                    reference: string;
+                                    trackingUrl: string | null;
+                                    /** Format: date-time */
+                                    at: string;
+                                    due?: string | null;
+                                    /** @description The courier tried to deliver and couldn't. Null once the parcel moves again */
+                                    failed?: {
+                                        attempt: number;
+                                        reason: string | null;
+                                    } | null;
+                                } | null;
+                                /** @description Automatic delivery, while it is at work */
+                                sending?: {
+                                    /** @description finding: being offered to the next one who can take it. courier: a courier company is booked. returning: it couldn't deliver. stuck: nobody could take it */
+                                    state: "finding" | "courier" | "returning" | "stuck";
+                                    /** @description Who was asked last */
+                                    turn: ("team" | "partner" | "courier") | null;
+                                    why: string | null;
+                                    /** @description The parcel's weight and size are known */
+                                    hasParcel: boolean;
+                                    courier: {
+                                        name: string;
+                                        /** @description Amount in paise. Out of the shop's share */
+                                        charge: number;
+                                        status: string | null;
+                                        labelUrl: string | null;
+                                        /** @description The Ruxstar team can still cancel it: the courier hasn't collected it */
+                                        canCancel: boolean;
+                                    } | null;
+                                } | null;
+                                /** @description The parcel's weight and size are known */
+                                hasParcel?: boolean;
+                                /** @description Who on the Ruxstar team is looking after it */
+                                handler: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
+                                /** @description Every trip, newest first */
+                                trips: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    /** @description `team`: the shop's own people. `partner`: a Ruxstar partner */
+                                    carrier: "team" | "partner";
+                                    status: "offered" | "accepted" | "picked_up" | "delivered" | "cancelled";
+                                    rider: string | null;
+                                    cancel: {
+                                        by: "rider" | "shop" | "system" | "staff";
+                                        reason: string;
+                                        /** Format: date-time */
+                                        at: string;
+                                    } | null;
+                                    timeline: {
+                                        status: "offered" | "accepted" | "picked_up" | "delivered" | "cancelled";
+                                        /** Format: date-time */
+                                        at: string;
+                                    }[];
+                                }[];
+                                /** @description Ruxstar partners the team can still send for this order */
+                                partnerTriesLeft: number;
+                                /** @description What to do next, in one sentence */
+                                next: string;
+                                /** @description The courier couldn't deliver it, and nobody has told it what to do yet */
+                                attempt?: {
+                                    /** @description False after 3 tries */
+                                    canRetry: boolean;
+                                } | null;
+                                /** @description How the courier shows it was handed over, once delivered. none: it has shown nothing yet */
+                                proof?: {
+                                    how: "photo" | "code" | "none";
+                                    url: string | null;
+                                } | null;
                                 options: {
                                     orderStatus: string;
                                     /** @description The order is ready and nobody has it, so a rider can be picked now */
@@ -116301,6 +116606,16 @@ export interface paths {
                                 partnerTriesLeft: number;
                                 /** @description What to do next, in one sentence */
                                 next: string;
+                                /** @description The courier couldn't deliver it, and nobody has told it what to do yet */
+                                attempt?: {
+                                    /** @description False after 3 tries */
+                                    canRetry: boolean;
+                                } | null;
+                                /** @description How the courier shows it was handed over, once delivered. none: it has shown nothing yet */
+                                proof?: {
+                                    how: "photo" | "code" | "none";
+                                    url: string | null;
+                                } | null;
                                 options: {
                                     orderStatus: string;
                                     /** @description The order is ready and nobody has it, so a rider can be picked now */
@@ -116512,6 +116827,16 @@ export interface paths {
                                 partnerTriesLeft: number;
                                 /** @description What to do next, in one sentence */
                                 next: string;
+                                /** @description The courier couldn't deliver it, and nobody has told it what to do yet */
+                                attempt?: {
+                                    /** @description False after 3 tries */
+                                    canRetry: boolean;
+                                } | null;
+                                /** @description How the courier shows it was handed over, once delivered. none: it has shown nothing yet */
+                                proof?: {
+                                    how: "photo" | "code" | "none";
+                                    url: string | null;
+                                } | null;
                                 options: {
                                     orderStatus: string;
                                     /** @description The order is ready and nobody has it, so a rider can be picked now */
@@ -116723,6 +117048,16 @@ export interface paths {
                                 partnerTriesLeft: number;
                                 /** @description What to do next, in one sentence */
                                 next: string;
+                                /** @description The courier couldn't deliver it, and nobody has told it what to do yet */
+                                attempt?: {
+                                    /** @description False after 3 tries */
+                                    canRetry: boolean;
+                                } | null;
+                                /** @description How the courier shows it was handed over, once delivered. none: it has shown nothing yet */
+                                proof?: {
+                                    how: "photo" | "code" | "none";
+                                    url: string | null;
+                                } | null;
                                 options: {
                                     orderStatus: string;
                                     /** @description The order is ready and nobody has it, so a rider can be picked now */

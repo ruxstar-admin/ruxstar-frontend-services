@@ -7,16 +7,17 @@ import { Failed, Fact, ReasonForm, styles } from "@/components/admin/parts";
 import { ParcelForm } from "@/components/shop/Sending";
 import { useMe, useOnSignedOut } from "@/components/social/session";
 import { useActionKey } from "@/components/stays/desk";
-import { Button, Input, Skeleton, useToast } from "@/components/ui";
+import { Button, ButtonLink, Input, Skeleton, useToast } from "@/components/ui";
 import { formError } from "@/lib/api/account";
 import { actOnDelivery, getDelivery, type CourierSlip, type DeliveryAct, type DeliveryKind, type StaffDeliveryDetail } from "@/lib/api/admin";
 import type { Parcel } from "@/lib/api/orders";
 import { money } from "@/lib/api/shops";
-import { cancelText, canStop, courierHasIt, LATE_TEXT, orderStatusText, slipProblem, triesText, tripStatusText, tripWho } from "@/lib/deliveries";
+import { cancelText, canStop, courierHasIt, LATE_TEXT, orderStatusText, proofText, slipProblem, triesText, tripStatusText, tripWho } from "@/lib/deliveries";
 import { dueText, failedText, sendingText } from "@/lib/sending";
 import { exact } from "@/lib/time";
 
 const DONE: Record<DeliveryAct["do"], string> = {
+  "courier-attempt": "Done. The courier and the shop have been told.",
   assign: "Sent. The shop and the customer have been told.",
   stop: "Trip stopped. The rider and the shop have been told.",
   "ask-shop": "The shop has been asked to deliver it.",
@@ -79,7 +80,7 @@ export function DeliveryPanel({ kind, id, onChanged }: { kind: DeliveryKind; id:
   const [attempt, setAttempt] = useState(0);
   const [busy, setBusy] = useState<string | null>(null);
   const [stopping, setStopping] = useState(false);
-  const [form, setForm] = useState<"courier" | "back" | "parcel" | "cancel" | "weigh" | "prices" | null>(null);
+  const [form, setForm] = useState<"courier" | "back" | "retry" | "return" | "parcel" | "cancel" | "weigh" | "prices" | null>(null);
   const [parcel, setParcel] = useState<Parcel>();
   const me = useMe()?.id;
 
@@ -134,6 +135,7 @@ export function DeliveryPanel({ kind, id, onChanged }: { kind: DeliveryKind; id:
         {d.courier ? <Fact label="Courier" value={`${d.courier.name} · ${d.courier.reference}`} /> : <Fact label="Rider trip" value={tripStatusText(d.trip)} warn={d.trip?.status === "cancelled"} />}
         {d.courier?.due && <Fact label="Arrival" value={dueText(d.courier.due)!} />}
         {d.courier?.failed && <Fact label="Problem" value={failedText(d.courier.failed)!} warn />}
+        {d.proof && <Fact label="Proof of delivery" value={proofText(d.proof.how)} warn={d.proof.how === "none"} />}
         <Fact label="Tries" value={triesText(d.partnerTriesLeft)} warn={d.partnerTriesLeft === 0} />
         <Fact label="Looked after by" value={d.handler ? d.handler.name : "Nobody yet"} />
         {d.late && <Fact label="Late" value={LATE_TEXT} warn />}
@@ -145,6 +147,13 @@ export function DeliveryPanel({ kind, id, onChanged }: { kind: DeliveryKind; id:
       ))}
       {sending && <p className={styles.note}>{`${sending.title}. ${sending.line}`}</p>}
       <p className={styles.muted}>{`Next: ${d.next}`}</p>
+      {d.proof?.url && (
+        <div className={styles.actions}>
+          <ButtonLink variant="secondary" href={d.proof.url} target="_blank" rel="noopener noreferrer">
+            See the photo
+          </ButtonLink>
+        </div>
+      )}
       {!canManage && <p className={styles.note}>This needs the “Refund and settle orders” permission.</p>}
       {canManage && stopping && (
         <ReasonForm
@@ -191,6 +200,26 @@ export function DeliveryPanel({ kind, id, onChanged }: { kind: DeliveryKind; id:
           onCancel={() => setForm(null)}
         />
       )}
+      {canManage && form === "retry" && (
+        <ReasonForm
+          prompt="Ask the courier to try again? It goes out on the next working day. The courier and the shop read your note."
+          placeholder="For example: the customer is home after 5 pm."
+          confirm="Ask for another try"
+          busy={busy === "attempt"}
+          onSubmit={(reason) => void act("attempt", { do: "courier-attempt", answer: "retry", reason })}
+          onCancel={() => setForm(null)}
+        />
+      )}
+      {canManage && form === "return" && (
+        <ReasonForm
+          prompt="Send it back to the shop? The shop reads your reason and pays the return charge when it arrives."
+          placeholder="For example: the customer doesn’t want it any more."
+          confirm="Send it back"
+          busy={busy === "attempt"}
+          onSubmit={(reason) => void act("attempt", { do: "courier-attempt", answer: "return", reason })}
+          onCancel={() => setForm(null)}
+        />
+      )}
       {canManage && form === "back" && (
         <ReasonForm
           prompt="Take it back from the courier? The shop reads your reason. Cancel the booking with the courier too."
@@ -228,6 +257,18 @@ export function DeliveryPanel({ kind, id, onChanged }: { kind: DeliveryKind; id:
               </Button>
               <Button variant="secondary" disabled={busy !== null} onClick={() => setForm("courier")}>
                 Send by courier
+              </Button>
+            </>
+          )}
+          {d.attempt && (
+            <>
+              {d.attempt.canRetry && (
+                <Button disabled={busy !== null} onClick={() => setForm("retry")}>
+                  Ask for another try
+                </Button>
+              )}
+              <Button variant="secondary" disabled={busy !== null} onClick={() => setForm("return")}>
+                Send it back
               </Button>
             </>
           )}

@@ -52,10 +52,18 @@ export const deliveryLine = (d: Pick<StaffDelivery, "kind" | "business" | "to">)
 
 /** Parcels Shiprocket charged differently from what the shop paid. */
 export const CHARGES_TAB = { value: "charges", label: "Charges" } as const;
-export const NO_CHARGES = "No differences. A parcel shows here when Shiprocket charges more or less than the shop paid.";
+export const NO_CHARGES = "Nothing to check. A parcel shows here when Shiprocket charges more or less than the shop paid, or a courier shows no proof of delivery.";
 export const chargeLine = (c: Pick<CourierCharge, "courier" | "reference" | "business">) => [c.business, c.courier, c.reference].join(" · ");
-export const chargeText = (c: Pick<CourierCharge, "taken" | "charged">) =>
-  `The shop paid ${money(c.taken)}. Shiprocket charged ${money(c.charged)}, ${money(Math.abs(c.charged - c.taken))} ${c.charged > c.taken ? "more" : "less"}.`;
+export const NO_PROOF = "Delivered, but the courier has shown no photo or code yet.";
+export const chargeText = (c: Pick<CourierCharge, "taken" | "charged" | "noProof">) =>
+  [
+    c.charged !== c.taken && `The shop paid ${money(c.taken)}. Shiprocket charged ${money(c.charged)}, ${money(Math.abs(c.charged - c.taken))} ${c.charged > c.taken ? "more" : "less"}.`,
+    c.noProof && `${NO_PROOF} Ask the customer if it arrived.`,
+  ]
+    .filter(Boolean)
+    .join(" ");
+/** How the courier shows it was handed over. */
+export const proofText = (how: "photo" | "code" | "none") => (how === "photo" ? "The courier’s photo" : how === "code" ? "The customer gave their code" : NO_PROOF);
 
 /** Comparing couriers. The same words in the website and the app. */
 export const PRICES_NOTE = "Prices are from Shiprocket right now. Nothing is booked until you press Book.";
