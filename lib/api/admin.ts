@@ -121,7 +121,7 @@ export type StaffDelivery = Json<"/v1/ruxstar/deliveries", "get">["data"][number
 export type StaffDeliveryDetail = Json<"/v1/ruxstar/deliveries/{kind}/{id}", "get">["data"];
 export type DeliveryKind = StaffDelivery["kind"];
 export type StaffTrip = NonNullable<StaffDelivery["trip"]>;
-export type DeliveryAct = { do: "automatic"; parcel?: Parcel } | { do: "courier-cancel"; reason: string } | { do: "assign"; body: { carrier: "partner" } | { carrier: "team"; placeId: string } } | { do: "stop"; reason: string } | { do: "ask-shop" } | { do: "courier"; body: CourierSlip } | { do: "courier-delivered" } | { do: "courier-back"; reason: string } | { do: "handle"; on: boolean };
+export type DeliveryAct = { do: "automatic"; parcel?: Parcel } | { do: "courier-book"; courierId: number; charge: number; parcel?: Parcel } | { do: "courier-cancel"; reason: string } | { do: "assign"; body: { carrier: "partner" } | { carrier: "team"; placeId: string } } | { do: "stop"; reason: string } | { do: "ask-shop" } | { do: "courier"; body: CourierSlip } | { do: "courier-delivered" } | { do: "courier-back"; reason: string } | { do: "handle"; on: boolean };
 export interface CourierSlip {
   name: string;
   reference: string;
@@ -137,6 +137,16 @@ export interface DeliveryFilter {
 export const listDeliveries = async (filter: DeliveryFilter) =>
   toPage(await signedIn(() => unwrap(api.GET("/v1/ruxstar/deliveries", { params: { query: filter } }))));
 
+export type CourierPrices = Json<"/v1/ruxstar/deliveries/{kind}/{id}/courier-prices", "post">["data"];
+export type CourierOffer = CourierPrices["offers"][number];
+/** Asked from Shiprocket each time; nothing is booked. */
+export const courierPrices = async (kind: DeliveryKind, id: string, parcel?: Parcel) =>
+  (await signedIn(() => unwrap(api.POST("/v1/ruxstar/deliveries/{kind}/{id}/courier-prices", { params: { path: { kind, id } }, body: parcel ? { parcel } : {} })))).data;
+
+export type CourierCharge = Json<"/v1/ruxstar/courier-charges", "get">["data"][number];
+/** A report only: nothing is taken or given back. */
+export const listCourierCharges = async () => toPage(await signedIn(() => unwrap(api.GET("/v1/ruxstar/courier-charges"))));
+
 export const getDelivery = async (kind: DeliveryKind, id: string) =>
   (await signedIn(() => unwrap(api.GET("/v1/ruxstar/deliveries/{kind}/{id}", { params: { path: { kind, id } } })))).data;
 
@@ -150,6 +160,8 @@ export const actOnDelivery = async (kind: DeliveryKind, id: string, act: Deliver
         ? unwrap(api.POST("/v1/ruxstar/deliveries/{kind}/{id}/stop", { params, body: { reason: act.reason }, ...keyed(key) }))
         : act.do === "automatic"
           ? unwrap(api.POST("/v1/ruxstar/deliveries/{kind}/{id}/automatic", { params, body: act.parcel ? { parcel: act.parcel } : {}, ...keyed(key) }))
+        : act.do === "courier-book"
+          ? unwrap(api.POST("/v1/ruxstar/deliveries/{kind}/{id}/courier-book", { params, body: { courierId: act.courierId, charge: act.charge, ...(act.parcel ? { parcel: act.parcel } : {}) }, ...keyed(key) }))
         : act.do === "courier-cancel"
           ? unwrap(api.POST("/v1/ruxstar/deliveries/{kind}/{id}/courier-cancel", { params, body: { reason: act.reason }, ...keyed(key) }))
         : act.do === "courier"

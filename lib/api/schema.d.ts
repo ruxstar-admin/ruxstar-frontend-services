@@ -24172,6 +24172,12 @@ export interface paths {
                                     trackingUrl: string | null;
                                     /** Format: date-time */
                                     at: string;
+                                    due?: string | null;
+                                    /** @description The courier tried to deliver and couldn't. Null once the parcel moves again */
+                                    failed?: {
+                                        attempt: number;
+                                        reason: string | null;
+                                    } | null;
                                 } | null;
                                 /** @description The customer can report a problem now */
                                 canReport: boolean;
@@ -24535,6 +24541,12 @@ export interface paths {
                                     trackingUrl: string | null;
                                     /** Format: date-time */
                                     at: string;
+                                    due?: string | null;
+                                    /** @description The courier tried to deliver and couldn't. Null once the parcel moves again */
+                                    failed?: {
+                                        attempt: number;
+                                        reason: string | null;
+                                    } | null;
                                 } | null;
                                 /** @description The customer can report a problem now */
                                 canReport: boolean;
@@ -24847,6 +24859,12 @@ export interface paths {
                                     trackingUrl: string | null;
                                     /** Format: date-time */
                                     at: string;
+                                    due?: string | null;
+                                    /** @description The courier tried to deliver and couldn't. Null once the parcel moves again */
+                                    failed?: {
+                                        attempt: number;
+                                        reason: string | null;
+                                    } | null;
                                 } | null;
                                 /** @description The customer can report a problem now */
                                 canReport: boolean;
@@ -25150,6 +25168,12 @@ export interface paths {
                                     trackingUrl: string | null;
                                     /** Format: date-time */
                                     at: string;
+                                    due?: string | null;
+                                    /** @description The courier tried to deliver and couldn't. Null once the parcel moves again */
+                                    failed?: {
+                                        attempt: number;
+                                        reason: string | null;
+                                    } | null;
                                 } | null;
                                 /** @description The customer can report a problem now */
                                 canReport: boolean;
@@ -25535,6 +25559,12 @@ export interface paths {
                                     trackingUrl: string | null;
                                     /** Format: date-time */
                                     at: string;
+                                    due?: string | null;
+                                    /** @description The courier tried to deliver and couldn't. Null once the parcel moves again */
+                                    failed?: {
+                                        attempt: number;
+                                        reason: string | null;
+                                    } | null;
                                 } | null;
                                 /** @description The customer can report a problem now */
                                 canReport: boolean;
@@ -25811,6 +25841,12 @@ export interface paths {
                                     trackingUrl: string | null;
                                     /** Format: date-time */
                                     at: string;
+                                    due?: string | null;
+                                    /** @description The courier tried to deliver and couldn't. Null once the parcel moves again */
+                                    failed?: {
+                                        attempt: number;
+                                        reason: string | null;
+                                    } | null;
                                 } | null;
                                 /** @description The customer can report a problem now */
                                 canReport: boolean;
@@ -50035,6 +50071,12 @@ export interface paths {
                                     trackingUrl: string | null;
                                     /** Format: date-time */
                                     at: string;
+                                    due?: string | null;
+                                    /** @description The courier tried to deliver and couldn't. Null once the parcel moves again */
+                                    failed?: {
+                                        attempt: number;
+                                        reason: string | null;
+                                    } | null;
                                 } | null;
                                 /** @description The customer can report a problem now */
                                 canReport: boolean;
@@ -50339,6 +50381,12 @@ export interface paths {
                                         trackingUrl: string | null;
                                         /** Format: date-time */
                                         at: string;
+                                        due?: string | null;
+                                        /** @description The courier tried to deliver and couldn't. Null once the parcel moves again */
+                                        failed?: {
+                                            attempt: number;
+                                            reason: string | null;
+                                        } | null;
                                     } | null;
                                     /** @description The customer can report a problem now */
                                     canReport: boolean;
@@ -50669,6 +50717,12 @@ export interface paths {
                                     trackingUrl: string | null;
                                     /** Format: date-time */
                                     at: string;
+                                    due?: string | null;
+                                    /** @description The courier tried to deliver and couldn't. Null once the parcel moves again */
+                                    failed?: {
+                                        attempt: number;
+                                        reason: string | null;
+                                    } | null;
                                 } | null;
                                 /** @description The customer can report a problem now */
                                 canReport: boolean;
@@ -50929,6 +50983,12 @@ export interface paths {
                                     trackingUrl: string | null;
                                     /** Format: date-time */
                                     at: string;
+                                    due?: string | null;
+                                    /** @description The courier tried to deliver and couldn't. Null once the parcel moves again */
+                                    failed?: {
+                                        attempt: number;
+                                        reason: string | null;
+                                    } | null;
                                 } | null;
                                 /** @description The customer can report a problem now */
                                 canReport: boolean;
@@ -51264,6 +51324,12 @@ export interface paths {
                                     trackingUrl: string | null;
                                     /** Format: date-time */
                                     at: string;
+                                    due?: string | null;
+                                    /** @description The courier tried to deliver and couldn't. Null once the parcel moves again */
+                                    failed?: {
+                                        attempt: number;
+                                        reason: string | null;
+                                    } | null;
                                 } | null;
                                 /** @description The customer can report a problem now */
                                 canReport: boolean;
@@ -51522,6 +51588,12 @@ export interface paths {
                                     trackingUrl: string | null;
                                     /** Format: date-time */
                                     at: string;
+                                    due?: string | null;
+                                    /** @description The courier tried to deliver and couldn't. Null once the parcel moves again */
+                                    failed?: {
+                                        attempt: number;
+                                        reason: string | null;
+                                    } | null;
                                 } | null;
                                 /** @description The customer can report a problem now */
                                 canReport: boolean;
@@ -68893,6 +68965,12 @@ export interface paths {
                                     trackingUrl: string | null;
                                     /** Format: date-time */
                                     at: string;
+                                    due?: string | null;
+                                    /** @description The courier tried to deliver and couldn't. Null once the parcel moves again */
+                                    failed?: {
+                                        attempt: number;
+                                        reason: string | null;
+                                    } | null;
                                 } | null;
                                 deliveredAt: string | null;
                                 returnRule: string;
@@ -69216,6 +69294,12 @@ export interface paths {
                                     trackingUrl: string | null;
                                     /** Format: date-time */
                                     at: string;
+                                    due?: string | null;
+                                    /** @description The courier tried to deliver and couldn't. Null once the parcel moves again */
+                                    failed?: {
+                                        attempt: number;
+                                        reason: string | null;
+                                    } | null;
                                 } | null;
                                 deliveredAt: string | null;
                                 returnRule: string;
@@ -69555,6 +69639,12 @@ export interface paths {
                                     trackingUrl: string | null;
                                     /** Format: date-time */
                                     at: string;
+                                    due?: string | null;
+                                    /** @description The courier tried to deliver and couldn't. Null once the parcel moves again */
+                                    failed?: {
+                                        attempt: number;
+                                        reason: string | null;
+                                    } | null;
                                 } | null;
                                 deliveredAt: string | null;
                                 returnRule: string;
@@ -69884,6 +69974,12 @@ export interface paths {
                                     trackingUrl: string | null;
                                     /** Format: date-time */
                                     at: string;
+                                    due?: string | null;
+                                    /** @description The courier tried to deliver and couldn't. Null once the parcel moves again */
+                                    failed?: {
+                                        attempt: number;
+                                        reason: string | null;
+                                    } | null;
                                 } | null;
                                 deliveredAt: string | null;
                                 returnRule: string;
@@ -70297,6 +70393,12 @@ export interface paths {
                                     trackingUrl: string | null;
                                     /** Format: date-time */
                                     at: string;
+                                    due?: string | null;
+                                    /** @description The courier tried to deliver and couldn't. Null once the parcel moves again */
+                                    failed?: {
+                                        attempt: number;
+                                        reason: string | null;
+                                    } | null;
                                 } | null;
                                 deliveredAt: string | null;
                                 returnRule: string;
@@ -70604,6 +70706,12 @@ export interface paths {
                                     trackingUrl: string | null;
                                     /** Format: date-time */
                                     at: string;
+                                    due?: string | null;
+                                    /** @description The courier tried to deliver and couldn't. Null once the parcel moves again */
+                                    failed?: {
+                                        attempt: number;
+                                        reason: string | null;
+                                    } | null;
                                 } | null;
                                 deliveredAt: string | null;
                                 returnRule: string;
@@ -70933,6 +71041,12 @@ export interface paths {
                                     trackingUrl: string | null;
                                     /** Format: date-time */
                                     at: string;
+                                    due?: string | null;
+                                    /** @description The courier tried to deliver and couldn't. Null once the parcel moves again */
+                                    failed?: {
+                                        attempt: number;
+                                        reason: string | null;
+                                    } | null;
                                 } | null;
                                 deliveredAt: string | null;
                                 returnRule: string;
@@ -71332,6 +71446,12 @@ export interface paths {
                                     trackingUrl: string | null;
                                     /** Format: date-time */
                                     at: string;
+                                    due?: string | null;
+                                    /** @description The courier tried to deliver and couldn't. Null once the parcel moves again */
+                                    failed?: {
+                                        attempt: number;
+                                        reason: string | null;
+                                    } | null;
                                 } | null;
                                 deliveredAt: string | null;
                                 returnRule: string;
@@ -72666,6 +72786,12 @@ export interface paths {
                                     trackingUrl: string | null;
                                     /** Format: date-time */
                                     at: string;
+                                    due?: string | null;
+                                    /** @description The courier tried to deliver and couldn't. Null once the parcel moves again */
+                                    failed?: {
+                                        attempt: number;
+                                        reason: string | null;
+                                    } | null;
                                 } | null;
                                 deliveredAt: string | null;
                                 returnRule: string;
@@ -72964,6 +73090,12 @@ export interface paths {
                                     trackingUrl: string | null;
                                     /** Format: date-time */
                                     at: string;
+                                    due?: string | null;
+                                    /** @description The courier tried to deliver and couldn't. Null once the parcel moves again */
+                                    failed?: {
+                                        attempt: number;
+                                        reason: string | null;
+                                    } | null;
                                 } | null;
                                 deliveredAt: string | null;
                                 returnRule: string;
@@ -73340,6 +73472,12 @@ export interface paths {
                                     trackingUrl: string | null;
                                     /** Format: date-time */
                                     at: string;
+                                    due?: string | null;
+                                    /** @description The courier tried to deliver and couldn't. Null once the parcel moves again */
+                                    failed?: {
+                                        attempt: number;
+                                        reason: string | null;
+                                    } | null;
                                 } | null;
                                 deliveredAt: string | null;
                                 returnRule: string;
@@ -73651,6 +73789,12 @@ export interface paths {
                                     trackingUrl: string | null;
                                     /** Format: date-time */
                                     at: string;
+                                    due?: string | null;
+                                    /** @description The courier tried to deliver and couldn't. Null once the parcel moves again */
+                                    failed?: {
+                                        attempt: number;
+                                        reason: string | null;
+                                    } | null;
                                 } | null;
                                 deliveredAt: string | null;
                                 returnRule: string;
@@ -74585,6 +74729,12 @@ export interface paths {
                                         trackingUrl: string | null;
                                         /** Format: date-time */
                                         at: string;
+                                        due?: string | null;
+                                        /** @description The courier tried to deliver and couldn't. Null once the parcel moves again */
+                                        failed?: {
+                                            attempt: number;
+                                            reason: string | null;
+                                        } | null;
                                     } | null;
                                     deliveredAt: string | null;
                                     returnRule: string;
@@ -75363,6 +75513,12 @@ export interface paths {
                                     trackingUrl: string | null;
                                     /** Format: date-time */
                                     at: string;
+                                    due?: string | null;
+                                    /** @description The courier tried to deliver and couldn't. Null once the parcel moves again */
+                                    failed?: {
+                                        attempt: number;
+                                        reason: string | null;
+                                    } | null;
                                 } | null;
                                 deliveredAt: string | null;
                                 returnRule: string;
@@ -75686,6 +75842,12 @@ export interface paths {
                                     trackingUrl: string | null;
                                     /** Format: date-time */
                                     at: string;
+                                    due?: string | null;
+                                    /** @description The courier tried to deliver and couldn't. Null once the parcel moves again */
+                                    failed?: {
+                                        attempt: number;
+                                        reason: string | null;
+                                    } | null;
                                 } | null;
                                 deliveredAt: string | null;
                                 returnRule: string;
@@ -76025,6 +76187,12 @@ export interface paths {
                                     trackingUrl: string | null;
                                     /** Format: date-time */
                                     at: string;
+                                    due?: string | null;
+                                    /** @description The courier tried to deliver and couldn't. Null once the parcel moves again */
+                                    failed?: {
+                                        attempt: number;
+                                        reason: string | null;
+                                    } | null;
                                 } | null;
                                 deliveredAt: string | null;
                                 returnRule: string;
@@ -76354,6 +76522,12 @@ export interface paths {
                                     trackingUrl: string | null;
                                     /** Format: date-time */
                                     at: string;
+                                    due?: string | null;
+                                    /** @description The courier tried to deliver and couldn't. Null once the parcel moves again */
+                                    failed?: {
+                                        attempt: number;
+                                        reason: string | null;
+                                    } | null;
                                 } | null;
                                 deliveredAt: string | null;
                                 returnRule: string;
@@ -76685,6 +76859,12 @@ export interface paths {
                                     trackingUrl: string | null;
                                     /** Format: date-time */
                                     at: string;
+                                    due?: string | null;
+                                    /** @description The courier tried to deliver and couldn't. Null once the parcel moves again */
+                                    failed?: {
+                                        attempt: number;
+                                        reason: string | null;
+                                    } | null;
                                 } | null;
                                 deliveredAt: string | null;
                                 returnRule: string;
@@ -77098,6 +77278,12 @@ export interface paths {
                                     trackingUrl: string | null;
                                     /** Format: date-time */
                                     at: string;
+                                    due?: string | null;
+                                    /** @description The courier tried to deliver and couldn't. Null once the parcel moves again */
+                                    failed?: {
+                                        attempt: number;
+                                        reason: string | null;
+                                    } | null;
                                 } | null;
                                 deliveredAt: string | null;
                                 returnRule: string;
@@ -77405,6 +77591,12 @@ export interface paths {
                                     trackingUrl: string | null;
                                     /** Format: date-time */
                                     at: string;
+                                    due?: string | null;
+                                    /** @description The courier tried to deliver and couldn't. Null once the parcel moves again */
+                                    failed?: {
+                                        attempt: number;
+                                        reason: string | null;
+                                    } | null;
                                 } | null;
                                 deliveredAt: string | null;
                                 returnRule: string;
@@ -77734,6 +77926,12 @@ export interface paths {
                                     trackingUrl: string | null;
                                     /** Format: date-time */
                                     at: string;
+                                    due?: string | null;
+                                    /** @description The courier tried to deliver and couldn't. Null once the parcel moves again */
+                                    failed?: {
+                                        attempt: number;
+                                        reason: string | null;
+                                    } | null;
                                 } | null;
                                 deliveredAt: string | null;
                                 returnRule: string;
@@ -78133,6 +78331,12 @@ export interface paths {
                                     trackingUrl: string | null;
                                     /** Format: date-time */
                                     at: string;
+                                    due?: string | null;
+                                    /** @description The courier tried to deliver and couldn't. Null once the parcel moves again */
+                                    failed?: {
+                                        attempt: number;
+                                        reason: string | null;
+                                    } | null;
                                 } | null;
                                 deliveredAt: string | null;
                                 returnRule: string;
@@ -79449,6 +79653,12 @@ export interface paths {
                                     trackingUrl: string | null;
                                     /** Format: date-time */
                                     at: string;
+                                    due?: string | null;
+                                    /** @description The courier tried to deliver and couldn't. Null once the parcel moves again */
+                                    failed?: {
+                                        attempt: number;
+                                        reason: string | null;
+                                    } | null;
                                 } | null;
                                 deliveredAt: string | null;
                                 returnRule: string;
@@ -79747,6 +79957,12 @@ export interface paths {
                                     trackingUrl: string | null;
                                     /** Format: date-time */
                                     at: string;
+                                    due?: string | null;
+                                    /** @description The courier tried to deliver and couldn't. Null once the parcel moves again */
+                                    failed?: {
+                                        attempt: number;
+                                        reason: string | null;
+                                    } | null;
                                 } | null;
                                 deliveredAt: string | null;
                                 returnRule: string;
@@ -80123,6 +80339,12 @@ export interface paths {
                                     trackingUrl: string | null;
                                     /** Format: date-time */
                                     at: string;
+                                    due?: string | null;
+                                    /** @description The courier tried to deliver and couldn't. Null once the parcel moves again */
+                                    failed?: {
+                                        attempt: number;
+                                        reason: string | null;
+                                    } | null;
                                 } | null;
                                 deliveredAt: string | null;
                                 returnRule: string;
@@ -80434,6 +80656,12 @@ export interface paths {
                                     trackingUrl: string | null;
                                     /** Format: date-time */
                                     at: string;
+                                    due?: string | null;
+                                    /** @description The courier tried to deliver and couldn't. Null once the parcel moves again */
+                                    failed?: {
+                                        attempt: number;
+                                        reason: string | null;
+                                    } | null;
                                 } | null;
                                 deliveredAt: string | null;
                                 returnRule: string;
@@ -81379,6 +81607,12 @@ export interface paths {
                                         trackingUrl: string | null;
                                         /** Format: date-time */
                                         at: string;
+                                        due?: string | null;
+                                        /** @description The courier tried to deliver and couldn't. Null once the parcel moves again */
+                                        failed?: {
+                                            attempt: number;
+                                            reason: string | null;
+                                        } | null;
                                     } | null;
                                     deliveredAt: string | null;
                                     returnRule: string;
@@ -102520,6 +102754,12 @@ export interface paths {
                                     trackingUrl: string | null;
                                     /** Format: date-time */
                                     at: string;
+                                    due?: string | null;
+                                    /** @description The courier tried to deliver and couldn't. Null once the parcel moves again */
+                                    failed?: {
+                                        attempt: number;
+                                        reason: string | null;
+                                    } | null;
                                 } | null;
                                 /** @description The customer can report a problem now */
                                 canReport: boolean;
@@ -102811,6 +103051,12 @@ export interface paths {
                                     trackingUrl: string | null;
                                     /** Format: date-time */
                                     at: string;
+                                    due?: string | null;
+                                    /** @description The courier tried to deliver and couldn't. Null once the parcel moves again */
+                                    failed?: {
+                                        attempt: number;
+                                        reason: string | null;
+                                    } | null;
                                 } | null;
                                 /** @description The customer can report a problem now */
                                 canReport: boolean;
@@ -103122,6 +103368,12 @@ export interface paths {
                                     trackingUrl: string | null;
                                     /** Format: date-time */
                                     at: string;
+                                    due?: string | null;
+                                    /** @description The courier tried to deliver and couldn't. Null once the parcel moves again */
+                                    failed?: {
+                                        attempt: number;
+                                        reason: string | null;
+                                    } | null;
                                 } | null;
                                 /** @description The customer can report a problem now */
                                 canReport: boolean;
@@ -103424,6 +103676,12 @@ export interface paths {
                                     trackingUrl: string | null;
                                     /** Format: date-time */
                                     at: string;
+                                    due?: string | null;
+                                    /** @description The courier tried to deliver and couldn't. Null once the parcel moves again */
+                                    failed?: {
+                                        attempt: number;
+                                        reason: string | null;
+                                    } | null;
                                 } | null;
                                 /** @description The customer can report a problem now */
                                 canReport: boolean;
@@ -103808,6 +104066,12 @@ export interface paths {
                                     trackingUrl: string | null;
                                     /** Format: date-time */
                                     at: string;
+                                    due?: string | null;
+                                    /** @description The courier tried to deliver and couldn't. Null once the parcel moves again */
+                                    failed?: {
+                                        attempt: number;
+                                        reason: string | null;
+                                    } | null;
                                 } | null;
                                 /** @description The customer can report a problem now */
                                 canReport: boolean;
@@ -104086,6 +104350,12 @@ export interface paths {
                                     trackingUrl: string | null;
                                     /** Format: date-time */
                                     at: string;
+                                    due?: string | null;
+                                    /** @description The courier tried to deliver and couldn't. Null once the parcel moves again */
+                                    failed?: {
+                                        attempt: number;
+                                        reason: string | null;
+                                    } | null;
                                 } | null;
                                 /** @description The customer can report a problem now */
                                 canReport: boolean;
@@ -111480,6 +111750,12 @@ export interface paths {
                                     trackingUrl: string | null;
                                     /** Format: date-time */
                                     at: string;
+                                    due?: string | null;
+                                    /** @description The courier tried to deliver and couldn't. Null once the parcel moves again */
+                                    failed?: {
+                                        attempt: number;
+                                        reason: string | null;
+                                    } | null;
                                 } | null;
                                 /** @description The customer can report a problem now */
                                 canReport: boolean;
@@ -111783,6 +112059,12 @@ export interface paths {
                                     trackingUrl: string | null;
                                     /** Format: date-time */
                                     at: string;
+                                    due?: string | null;
+                                    /** @description The courier tried to deliver and couldn't. Null once the parcel moves again */
+                                    failed?: {
+                                        attempt: number;
+                                        reason: string | null;
+                                    } | null;
                                 } | null;
                                 /** @description The customer can report a problem now */
                                 canReport: boolean;
@@ -112101,6 +112383,12 @@ export interface paths {
                                     trackingUrl: string | null;
                                     /** Format: date-time */
                                     at: string;
+                                    due?: string | null;
+                                    /** @description The courier tried to deliver and couldn't. Null once the parcel moves again */
+                                    failed?: {
+                                        attempt: number;
+                                        reason: string | null;
+                                    } | null;
                                 } | null;
                                 /** @description The customer can report a problem now */
                                 canReport: boolean;
@@ -112931,6 +113219,85 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/ruxstar/courier-charges": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Parcels Shiprocket charged differently from what the shop paid, newest first
+         * @description Up to 100. Couriers weigh parcels again, so the final charge can differ. Looked up daily for 30 days after booking. A report only: nothing is taken or given back.
+         */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                id: string;
+                                kind: "print" | "shop" | "grocery";
+                                /** @description MongoDB ObjectId as hex */
+                                orderId: string;
+                                orderNo: number;
+                                business: string;
+                                courier: string;
+                                /** @description The tracking (AWB) number */
+                                reference: string;
+                                /** @description Paise taken from the shop's share */
+                                taken: number;
+                                /** @description Paise Shiprocket charged in the end */
+                                charged: number;
+                                /** Format: date-time */
+                                at: string;
+                            }[];
+                            meta: {
+                                requestId: string;
+                                nextCursor: string | null;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/ruxstar/deliveries": {
         parameters: {
             query?: never;
@@ -113011,6 +113378,12 @@ export interface paths {
                                     trackingUrl: string | null;
                                     /** Format: date-time */
                                     at: string;
+                                    due?: string | null;
+                                    /** @description The courier tried to deliver and couldn't. Null once the parcel moves again */
+                                    failed?: {
+                                        attempt: number;
+                                        reason: string | null;
+                                    } | null;
                                 } | null;
                                 /** @description Automatic delivery, while it is at work */
                                 sending?: {
@@ -113153,6 +113526,12 @@ export interface paths {
                                     trackingUrl: string | null;
                                     /** Format: date-time */
                                     at: string;
+                                    due?: string | null;
+                                    /** @description The courier tried to deliver and couldn't. Null once the parcel moves again */
+                                    failed?: {
+                                        attempt: number;
+                                        reason: string | null;
+                                    } | null;
                                 } | null;
                                 /** @description Automatic delivery, while it is at work */
                                 sending?: {
@@ -113366,6 +113745,12 @@ export interface paths {
                                     trackingUrl: string | null;
                                     /** Format: date-time */
                                     at: string;
+                                    due?: string | null;
+                                    /** @description The courier tried to deliver and couldn't. Null once the parcel moves again */
+                                    failed?: {
+                                        attempt: number;
+                                        reason: string | null;
+                                    } | null;
                                 } | null;
                                 /** @description Automatic delivery, while it is at work */
                                 sending?: {
@@ -113571,6 +113956,12 @@ export interface paths {
                                     trackingUrl: string | null;
                                     /** Format: date-time */
                                     at: string;
+                                    due?: string | null;
+                                    /** @description The courier tried to deliver and couldn't. Null once the parcel moves again */
+                                    failed?: {
+                                        attempt: number;
+                                        reason: string | null;
+                                    } | null;
                                 } | null;
                                 /** @description Automatic delivery, while it is at work */
                                 sending?: {
@@ -113770,6 +114161,12 @@ export interface paths {
                                     trackingUrl: string | null;
                                     /** Format: date-time */
                                     at: string;
+                                    due?: string | null;
+                                    /** @description The courier tried to deliver and couldn't. Null once the parcel moves again */
+                                    failed?: {
+                                        attempt: number;
+                                        reason: string | null;
+                                    } | null;
                                 } | null;
                                 /** @description Automatic delivery, while it is at work */
                                 sending?: {
@@ -113978,6 +114375,334 @@ export interface paths {
                                     trackingUrl: string | null;
                                     /** Format: date-time */
                                     at: string;
+                                    due?: string | null;
+                                    /** @description The courier tried to deliver and couldn't. Null once the parcel moves again */
+                                    failed?: {
+                                        attempt: number;
+                                        reason: string | null;
+                                    } | null;
+                                } | null;
+                                /** @description Automatic delivery, while it is at work */
+                                sending?: {
+                                    /** @description finding: being offered to the next one who can take it. courier: a courier company is booked. returning: it couldn't deliver. stuck: nobody could take it */
+                                    state: "finding" | "courier" | "returning" | "stuck";
+                                    /** @description Who was asked last */
+                                    turn: ("team" | "partner" | "courier") | null;
+                                    why: string | null;
+                                    /** @description The parcel's weight and size are known */
+                                    hasParcel: boolean;
+                                    courier: {
+                                        name: string;
+                                        /** @description Amount in paise. Out of the shop's share */
+                                        charge: number;
+                                        status: string | null;
+                                        labelUrl: string | null;
+                                        /** @description The Ruxstar team can still cancel it: the courier hasn't collected it */
+                                        canCancel: boolean;
+                                    } | null;
+                                } | null;
+                                /** @description The parcel's weight and size are known */
+                                hasParcel?: boolean;
+                                /** @description Who on the Ruxstar team is looking after it */
+                                handler: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
+                                /** @description Every trip, newest first */
+                                trips: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    /** @description `team`: the shop's own people. `partner`: a Ruxstar partner */
+                                    carrier: "team" | "partner";
+                                    status: "offered" | "accepted" | "picked_up" | "delivered" | "cancelled";
+                                    rider: string | null;
+                                    cancel: {
+                                        by: "rider" | "shop" | "system" | "staff";
+                                        reason: string;
+                                        /** Format: date-time */
+                                        at: string;
+                                    } | null;
+                                    timeline: {
+                                        status: "offered" | "accepted" | "picked_up" | "delivered" | "cancelled";
+                                        /** Format: date-time */
+                                        at: string;
+                                    }[];
+                                }[];
+                                /** @description Ruxstar partners the team can still send for this order */
+                                partnerTriesLeft: number;
+                                /** @description What to do next, in one sentence */
+                                next: string;
+                                options: {
+                                    orderStatus: string;
+                                    /** @description The order is ready and nobody has it, so a rider can be picked now */
+                                    canAssign: boolean;
+                                    reason: string | null;
+                                    /** @description The shop is on Automatic and a courier may take this order, so ask for the parcel's weight and size when it is marked ready */
+                                    askParcel?: boolean;
+                                    /** @description People on the team with "Deliver orders" */
+                                    team: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        placeId: string;
+                                        name: string;
+                                        avatarUrl: string | null;
+                                        vehicle: {
+                                            type: "bike" | "scooter";
+                                            /** @description The number plate */
+                                            number: string;
+                                        } | null;
+                                        /** @description Delivery verified, so they can take it in the Ruxstar Delivery app */
+                                        ready: boolean;
+                                    }[];
+                                    partner: {
+                                        available: boolean;
+                                        reason: string | null;
+                                        /** @description Amount in paise */
+                                        pay: number;
+                                        distanceKm: number | null;
+                                        /** @description Partners online in the shop's city now */
+                                        online: number;
+                                    };
+                                };
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/ruxstar/deliveries/{kind}/{id}/courier-prices": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * What each courier asks for a ready order's parcel now, best first
+         * @description Asked from Shiprocket each time; nothing is booked. Give `parcel` when the order has no weight and size yet.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    kind: "print" | "shop" | "grocery";
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** @description The packed parcel, for a courier's price. Shops on Automatic send it when the order is ready; without it no courier can be booked */
+                        parcel?: {
+                            grams: number;
+                            /** @description Centimetres, as the rest */
+                            length: number;
+                            breadth: number;
+                            height: number;
+                        };
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description Paise of the shop's share a courier can cost */
+                                left: number;
+                                /** @description Best first */
+                                offers: {
+                                    id: number;
+                                    name: string;
+                                    /** @description Paise, out of the shop's share */
+                                    charge: number;
+                                    /** @description Paise, charged as well if the parcel comes back */
+                                    returnCharge: number;
+                                    hours: number | null;
+                                    /** @description Out of 100, by price, time, and how it picks up and delivers */
+                                    score: number;
+                                    best: boolean;
+                                    cheapest: boolean;
+                                    fastest: boolean;
+                                    /** @description False when Shiprocket has little history of it, so the score is partly a guess */
+                                    history: boolean;
+                                    /** @description The shop's share covers it */
+                                    affordable: boolean;
+                                }[];
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/ruxstar/deliveries/{kind}/{id}/courier-book": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Book one of the couriers for a ready order, at the price shown
+         * @description Takes the charge from Ruxstar's Shiprocket wallet and from the shop's share. Refused with CONFLICT when the price changed meanwhile. Audited.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    kind: "print" | "shop" | "grocery";
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        courierId: number;
+                        /** @description Paise, as shown */
+                        charge: number;
+                        /** @description The packed parcel, for a courier's price. Shops on Automatic send it when the order is ready; without it no courier can be booked */
+                        parcel?: {
+                            grams: number;
+                            /** @description Centimetres, as the rest */
+                            length: number;
+                            breadth: number;
+                            height: number;
+                        };
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                kind: "print" | "shop" | "grocery";
+                                orderNo: number;
+                                item: string;
+                                /** @description The order's own status; the trip's is separate */
+                                orderStatus: string;
+                                business: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                customer: string;
+                                /** @description City and pincode */
+                                to: string;
+                                /** @description The latest trip, or null when nobody has been sent yet */
+                                trip: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    /** @description `team`: the shop's own people. `partner`: a Ruxstar partner */
+                                    carrier: "team" | "partner";
+                                    status: "offered" | "accepted" | "picked_up" | "delivered" | "cancelled";
+                                    rider: string | null;
+                                    cancel: {
+                                        by: "rider" | "shop" | "system" | "staff";
+                                        reason: string;
+                                        /** Format: date-time */
+                                        at: string;
+                                    } | null;
+                                    timeline: {
+                                        status: "offered" | "accepted" | "picked_up" | "delivered" | "cancelled";
+                                        /** Format: date-time */
+                                        at: string;
+                                    }[];
+                                } | null;
+                                /** Format: date-time */
+                                since: string;
+                                /** @description Waiting over an hour to be accepted or sent */
+                                late: boolean;
+                                /** @description The courier company that has it */
+                                courier: {
+                                    name: string;
+                                    /** @description The tracking (AWB) number */
+                                    reference: string;
+                                    trackingUrl: string | null;
+                                    /** Format: date-time */
+                                    at: string;
+                                    due?: string | null;
+                                    /** @description The courier tried to deliver and couldn't. Null once the parcel moves again */
+                                    failed?: {
+                                        attempt: number;
+                                        reason: string | null;
+                                    } | null;
                                 } | null;
                                 /** @description Automatic delivery, while it is at work */
                                 sending?: {
@@ -114190,6 +114915,12 @@ export interface paths {
                                     trackingUrl: string | null;
                                     /** Format: date-time */
                                     at: string;
+                                    due?: string | null;
+                                    /** @description The courier tried to deliver and couldn't. Null once the parcel moves again */
+                                    failed?: {
+                                        attempt: number;
+                                        reason: string | null;
+                                    } | null;
                                 } | null;
                                 /** @description Automatic delivery, while it is at work */
                                 sending?: {
@@ -114395,6 +115126,12 @@ export interface paths {
                                     trackingUrl: string | null;
                                     /** Format: date-time */
                                     at: string;
+                                    due?: string | null;
+                                    /** @description The courier tried to deliver and couldn't. Null once the parcel moves again */
+                                    failed?: {
+                                        attempt: number;
+                                        reason: string | null;
+                                    } | null;
                                 } | null;
                                 /** @description Automatic delivery, while it is at work */
                                 sending?: {
@@ -114594,6 +115331,12 @@ export interface paths {
                                     trackingUrl: string | null;
                                     /** Format: date-time */
                                     at: string;
+                                    due?: string | null;
+                                    /** @description The courier tried to deliver and couldn't. Null once the parcel moves again */
+                                    failed?: {
+                                        attempt: number;
+                                        reason: string | null;
+                                    } | null;
                                 } | null;
                                 /** @description Automatic delivery, while it is at work */
                                 sending?: {
@@ -114799,6 +115542,12 @@ export interface paths {
                                     trackingUrl: string | null;
                                     /** Format: date-time */
                                     at: string;
+                                    due?: string | null;
+                                    /** @description The courier tried to deliver and couldn't. Null once the parcel moves again */
+                                    failed?: {
+                                        attempt: number;
+                                        reason: string | null;
+                                    } | null;
                                 } | null;
                                 /** @description Automatic delivery, while it is at work */
                                 sending?: {
@@ -115004,6 +115753,12 @@ export interface paths {
                                     trackingUrl: string | null;
                                     /** Format: date-time */
                                     at: string;
+                                    due?: string | null;
+                                    /** @description The courier tried to deliver and couldn't. Null once the parcel moves again */
+                                    failed?: {
+                                        attempt: number;
+                                        reason: string | null;
+                                    } | null;
                                 } | null;
                                 /** @description Automatic delivery, while it is at work */
                                 sending?: {
@@ -122107,6 +122862,12 @@ export interface paths {
                                     trackingUrl: string | null;
                                     /** Format: date-time */
                                     at: string;
+                                    due?: string | null;
+                                    /** @description The courier tried to deliver and couldn't. Null once the parcel moves again */
+                                    failed?: {
+                                        attempt: number;
+                                        reason: string | null;
+                                    } | null;
                                 } | null;
                                 deliveredAt: string | null;
                                 returnRule: string;
@@ -122432,6 +123193,12 @@ export interface paths {
                                     trackingUrl: string | null;
                                     /** Format: date-time */
                                     at: string;
+                                    due?: string | null;
+                                    /** @description The courier tried to deliver and couldn't. Null once the parcel moves again */
+                                    failed?: {
+                                        attempt: number;
+                                        reason: string | null;
+                                    } | null;
                                 } | null;
                                 deliveredAt: string | null;
                                 returnRule: string;
@@ -122768,6 +123535,12 @@ export interface paths {
                                     trackingUrl: string | null;
                                     /** Format: date-time */
                                     at: string;
+                                    due?: string | null;
+                                    /** @description The courier tried to deliver and couldn't. Null once the parcel moves again */
+                                    failed?: {
+                                        attempt: number;
+                                        reason: string | null;
+                                    } | null;
                                 } | null;
                                 deliveredAt: string | null;
                                 returnRule: string;
@@ -123175,6 +123948,12 @@ export interface paths {
                                     trackingUrl: string | null;
                                     /** Format: date-time */
                                     at: string;
+                                    due?: string | null;
+                                    /** @description The courier tried to deliver and couldn't. Null once the parcel moves again */
+                                    failed?: {
+                                        attempt: number;
+                                        reason: string | null;
+                                    } | null;
                                 } | null;
                                 deliveredAt: string | null;
                                 returnRule: string;
@@ -124204,6 +124983,12 @@ export interface paths {
                                     trackingUrl: string | null;
                                     /** Format: date-time */
                                     at: string;
+                                    due?: string | null;
+                                    /** @description The courier tried to deliver and couldn't. Null once the parcel moves again */
+                                    failed?: {
+                                        attempt: number;
+                                        reason: string | null;
+                                    } | null;
                                 } | null;
                                 deliveredAt: string | null;
                                 returnRule: string;
@@ -124529,6 +125314,12 @@ export interface paths {
                                     trackingUrl: string | null;
                                     /** Format: date-time */
                                     at: string;
+                                    due?: string | null;
+                                    /** @description The courier tried to deliver and couldn't. Null once the parcel moves again */
+                                    failed?: {
+                                        attempt: number;
+                                        reason: string | null;
+                                    } | null;
                                 } | null;
                                 deliveredAt: string | null;
                                 returnRule: string;
@@ -124865,6 +125656,12 @@ export interface paths {
                                     trackingUrl: string | null;
                                     /** Format: date-time */
                                     at: string;
+                                    due?: string | null;
+                                    /** @description The courier tried to deliver and couldn't. Null once the parcel moves again */
+                                    failed?: {
+                                        attempt: number;
+                                        reason: string | null;
+                                    } | null;
                                 } | null;
                                 deliveredAt: string | null;
                                 returnRule: string;
@@ -125272,6 +126069,12 @@ export interface paths {
                                     trackingUrl: string | null;
                                     /** Format: date-time */
                                     at: string;
+                                    due?: string | null;
+                                    /** @description The courier tried to deliver and couldn't. Null once the parcel moves again */
+                                    failed?: {
+                                        attempt: number;
+                                        reason: string | null;
+                                    } | null;
                                 } | null;
                                 deliveredAt: string | null;
                                 returnRule: string;

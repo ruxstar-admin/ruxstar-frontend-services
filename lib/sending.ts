@@ -40,3 +40,9 @@ export function sendingText(s: Sending): { title: string; line: string } {
   }
   return { title: "Finding someone to deliver it", line: s.turn ? ASKING[s.turn] : "This takes a few minutes." };
 }
+
+/** The courier"s own news: the day it expects to come, and a delivery attempt that failed. Null when it gives none. The same words in the website and the app. */
+export const dueText = (due: string | null | undefined) =>
+  due ? `Expected by ${new Date(`${due}T00:00:00+05:30`).toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short", timeZone: "Asia/Kolkata" })}` : null;
+export const failedText = (failed: { attempt: number; reason: string | null } | null | undefined) =>
+  failed ? `Delivery attempt ${failed.attempt} failed${failed.reason ? `: ${failed.reason}` : ""}` : null;

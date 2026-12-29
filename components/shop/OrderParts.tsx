@@ -24,6 +24,7 @@ import {
 } from "@/lib/api/orders";
 import { money } from "@/lib/api/shops";
 import events from "@/components/events/events.module.css";
+import { dueText, failedText } from "@/lib/sending";
 import styles from "./order.module.css";
 
 type Line = { label: string; amount: number; negative?: boolean; text?: string };
@@ -220,6 +221,8 @@ export function CourierCard({ courier, delivered }: { courier: NonNullable<Order
         <strong className={styles.riderStatus}>{delivered ? "Delivered by courier" : "On the way by courier"}</strong>
         <span className={styles.faint}>{courier.name}</span>
       </div>
+      {!delivered && failedText(courier.failed) && <p className={styles.small}>{failedText(courier.failed)}</p>}
+      {!delivered && dueText(courier.due) && <p className={styles.small}>{dueText(courier.due)}</p>}
       <p className={styles.small}>{`Tracking number: ${courier.reference}`}</p>
       {courier.trackingUrl && !delivered && (
         <a href={courier.trackingUrl} target="_blank" rel="noopener noreferrer" className={events.textLink}>
