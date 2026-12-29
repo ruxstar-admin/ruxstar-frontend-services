@@ -10,6 +10,7 @@ import { useActionKey } from "@/components/stays/desk";
 import { Timeline } from "@/components/stays/pieces";
 import { useStoreDesk } from "@/components/store/desk";
 import { OrderLines, OrderPrice, ReturnCard } from "@/components/store/OrderPieces";
+import { CourierCard } from "@/components/shop/OrderParts";
 import { StoreDelivery } from "@/components/store/StoreDelivery";
 import { formError } from "@/lib/api/account";
 import { ApiError } from "@/lib/api/client";
@@ -133,6 +134,7 @@ function OrderView({ o, module, onChanged }: { o: DeskOrder; module: StoreModule
         </div>
       )}
 
+      {o.courier && (o.status === "out_for_delivery" || o.status === "delivered") && <CourierCard courier={o.courier} delivered={o.status === "delivered"} />}
       <StoreDelivery order={o} canManage={can("store.move")} onChanged={onChanged} module={module} />
 
       {ret && <ReturnCard ret={ret} lines={o.lines} forShop word={kind.word} />}

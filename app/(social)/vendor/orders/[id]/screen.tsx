@@ -7,7 +7,7 @@ import { useOnSignedOut } from "@/components/social/session";
 import { InvoiceLinks } from "@/components/invoices/InvoiceLinks";
 import { DeliverySection, type DeliveryDesk } from "@/components/shop/DeliverySection";
 import { OrderBusiness, OrderPayment } from "@/components/shop/OrderLinks";
-import { FileItem, PriceList, ProblemCard, Progress } from "@/components/shop/OrderParts";
+import { CourierCard, FileItem, PriceList, ProblemCard, Progress } from "@/components/shop/OrderParts";
 import { Back } from "@/components/vendor/parts";
 import { formError } from "@/lib/api/account";
 import { ApiError, newIdempotencyKey } from "@/lib/api/client";
@@ -251,6 +251,7 @@ export function ShopOrderDetails<T extends ShopOrder | TeamOrder>({ order, desk,
         )
       )}
 
+      {order.courier && (order.status === "out_for_delivery" || order.status === "delivered") && <CourierCard courier={order.courier} delivered={order.status === "delivered"} />}
       {order.method !== "pickup" && <DeliverySection order={order} desk={desk} canManage={can("orders.move")} onChanged={onChanged} />}
 
       {!closed && (

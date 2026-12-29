@@ -6,15 +6,15 @@ import { DeliveryPanel } from "@/components/admin/DeliveryPanel";
 import { Failed, Rows, styles } from "@/components/admin/parts";
 import { useOnSignedOut } from "@/components/social/session";
 import { usePages } from "@/components/social/use-pages";
-import { Icon, Segmented, Tag } from "@/components/ui";
-import { listDeliveries } from "@/lib/api/admin";
-import { DELIVERY_TABS, deliveryLine, NO_DELIVERIES, orderStatusText, tripStatusText, type DeliveryTab } from "@/lib/deliveries";
+import { Icon, Input, Segmented, Tag } from "@/components/ui";
+import { listDeliveries, type DeliveryKind } from "@/lib/api/admin";
+import { DELIVERY_TABS, deliveryLine, KIND_LABEL, LATE_TEXT, NO_DELIVERIES, orderStatusText, wayText, type DeliveryTab } from "@/lib/deliveries";
 import { ago, exact } from "@/lib/time";
 
-function Deliveries({ status }: { status: DeliveryTab }) {
+function Deliveries({ status, kind, q }: { status: DeliveryTab; kind: DeliveryKind | ""; q: string }) {
   const onSignedOut = useOnSignedOut();
   const [open, setOpen] = useState<string | null>(null);
-  const load = useCallback(() => listDeliveries(status), [status]);
+  const load = useCallback(() => listDeliveries({ status, ...(kind ? { kind } : {}), ...(q ? { q } : {}) }), [status, kind, q]);
   const { items, setItems, loading, error, reload } = usePages(load);
 
   useEffect(() => {
@@ -23,7 +23,7 @@ function Deliveries({ status }: { status: DeliveryTab }) {
 
   if (loading) return <Rows />;
   if (error && items.length === 0) return <Failed error={error} onRetry={reload} />;
-  if (items.length === 0) return <p className={styles.empty}>{NO_DELIVERIES[status]}</p>;
+  if (items.length === 0) return <p className={styles.empty}>{q || kind ? "Nothing matches. Try another search." : NO_DELIVERIES[status]}</p>;
 
   return (
     <ul className={styles.list}>
@@ -35,8 +35,9 @@ function Deliveries({ status }: { status: DeliveryTab }) {
               <span className={styles.whoRow}>
                 <span className={styles.name}>{`#${d.orderNo} · ${d.item}`}</span>
                 <span className={`${styles.muted} ${styles.line}`}>{deliveryLine(d)}</span>
-                <span className={`${styles.muted} ${styles.line}`}>{`Trip: ${tripStatusText(d.trip)}`}</span>
+                <span className={`${styles.muted} ${styles.line}`}>{[`Trip: ${wayText(d)}`, d.handler && `With ${d.handler.name}`].filter(Boolean).join(" · ")}</span>
               </span>
+              {d.late && <Tag tone="danger">{LATE_TEXT}</Tag>}
               <Tag tone="neutral">{orderStatusText(d.orderStatus)}</Tag>
               <time className={styles.time} dateTime={d.since} title={exact(d.since)}>
                 {ago(d.since)}
@@ -47,7 +48,7 @@ function Deliveries({ status }: { status: DeliveryTab }) {
               <DeliveryPanel
                 kind={d.kind}
                 id={d.id}
-                onChanged={(after) => setItems((list) => list.map((x) => (x.id === after.id ? { ...x, trip: after.trip, orderStatus: after.orderStatus, since: after.since } : x)))}
+                onChanged={(after) => setItems((list) => list.map((x) => (x.id === after.id ? { ...x, trip: after.trip, orderStatus: after.orderStatus, since: after.since, late: after.late, courier: after.courier, handler: after.handler } : x)))}
               />
             )}
           </li>
@@ -57,9 +58,18 @@ function Deliveries({ status }: { status: DeliveryTab }) {
   );
 }
 
-/** Print, shop and grocery orders to deliver: those whose trip was cancelled, those nobody was sent for, and those on the way. */
+/** Print, shop and grocery orders to deliver: not accepted yet, nobody sent, trip cancelled, and on the way. */
 export function DeliveriesScreen() {
   const [tab, setTab] = useState<DeliveryTab>("stopped");
+  const [text, setText] = useState("");
+  const [q, setQ] = useState("");
+  const [kind, setKind] = useState<DeliveryKind | "">("");
+
+  useEffect(() => {
+    const t = setTimeout(() => setQ(text.trim()), 300);
+    return () => clearTimeout(t);
+  }, [text]);
+
   return (
     <Needs need="orders.view">
       <div className={styles.page}>
@@ -67,7 +77,18 @@ export function DeliveriesScreen() {
           <h1 className={styles.title}>Deliveries</h1>
           <Segmented label="Show" options={[...DELIVERY_TABS]} value={tab} onChange={setTab} />
         </div>
-        <Deliveries key={tab} status={tab} />
+        <div className={styles.toolbar}>
+          <Input label="Find an order" placeholder="Shop, city or order number" type="search" value={text} onChange={(e) => setText(e.target.value)} maxLength={60} autoComplete="off" />
+          <select className={styles.select} aria-label="Kind of order" value={kind} onChange={(e) => setKind(e.target.value as DeliveryKind | "")}>
+            <option value="">Every kind</option>
+            {(Object.keys(KIND_LABEL) as DeliveryKind[]).map((k) => (
+              <option key={k} value={k}>
+                {KIND_LABEL[k]}
+              </option>
+            ))}
+          </select>
+        </div>
+        <Deliveries key={`${tab}:${kind}:${q}`} status={tab} kind={kind} q={q} />
       </div>
     </Needs>
   );

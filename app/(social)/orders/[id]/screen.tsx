@@ -7,7 +7,7 @@ import { useOnSignedOut } from "@/components/social/session";
 import { InvoiceLinks } from "@/components/invoices/InvoiceLinks";
 import { RateOrder } from "@/components/reviews/Reviews";
 import { OrderBusiness, OrderPayment } from "@/components/shop/OrderLinks";
-import { FileItem, PriceList, ProblemCard, Progress, RiderCard } from "@/components/shop/OrderParts";
+import { CourierCard, FileItem, PriceList, ProblemCard, Progress, RiderCard } from "@/components/shop/OrderParts";
 import { formError } from "@/lib/api/account";
 import { ApiError, newIdempotencyKey } from "@/lib/api/client";
 import {
@@ -231,6 +231,7 @@ function OrderDetails({ order, onChanged }: { order: Order; onChanged: (order: O
       <OrderBusiness label="From" name={order.shop.name} href={`/b/${order.shop.id}`} />
 
       <News order={order} />
+      {order.courier && (order.status === "out_for_delivery" || order.status === "delivered") && <CourierCard courier={order.courier} delivered={order.status === "delivered"} />}
       {order.delivery?.rider && order.delivery.status !== "cancelled" && !isClosed(order.status) && (
         <RiderCard delivery={order.delivery} code={order.delivery.dropCode} />
       )}

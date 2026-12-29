@@ -6,6 +6,7 @@
  */
 
 import type { InvoiceRef } from "./invoices";
+import type { Order } from "./orders";
 import type { paths } from "./schema";
 
 export interface Point {
@@ -347,6 +348,8 @@ interface OrderFields {
   /** Paid: refunded if the shop hasn't accepted by then. */
   acceptBy: string | null;
   deliveredAt: string | null;
+  /** Set when a courier company has it. */
+  courier?: Order["courier"];
   returnRule: string;
   returnUntil: string | null;
   return: OrderReturn | null;

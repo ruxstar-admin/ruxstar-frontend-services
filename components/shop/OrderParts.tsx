@@ -23,6 +23,7 @@ import {
   type Quote,
 } from "@/lib/api/orders";
 import { money } from "@/lib/api/shops";
+import events from "@/components/events/events.module.css";
 import styles from "./order.module.css";
 
 type Line = { label: string; amount: number; negative?: boolean; text?: string };
@@ -205,6 +206,25 @@ export function RiderCard({ delivery, code, note }: { delivery: OrderDelivery; c
             {code}
           </span>
         </div>
+      )}
+    </div>
+  );
+}
+
+/** The courier company bringing the order, with its tracking number and link. Same as the app. */
+export function CourierCard({ courier, delivered }: { courier: NonNullable<Order["courier"]>; delivered: boolean }) {
+  return (
+    <div className={styles.rider}>
+      <div className={styles.riderHead} data-live={!delivered || undefined}>
+        <Icon name="bicycle" size={20} />
+        <strong className={styles.riderStatus}>{delivered ? "Delivered by courier" : "On the way by courier"}</strong>
+        <span className={styles.faint}>{courier.name}</span>
+      </div>
+      <p className={styles.small}>{`Tracking number: ${courier.reference}`}</p>
+      {courier.trackingUrl && !delivered && (
+        <a href={courier.trackingUrl} target="_blank" rel="noopener noreferrer" className={events.textLink}>
+          Track the parcel
+        </a>
       )}
     </div>
   );

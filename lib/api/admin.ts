@@ -120,15 +120,26 @@ export type StaffDelivery = Json<"/v1/ruxstar/deliveries", "get">["data"][number
 export type StaffDeliveryDetail = Json<"/v1/ruxstar/deliveries/{kind}/{id}", "get">["data"];
 export type DeliveryKind = StaffDelivery["kind"];
 export type StaffTrip = NonNullable<StaffDelivery["trip"]>;
-export type DeliveryAct = { do: "assign"; body: { carrier: "partner" } | { carrier: "team"; placeId: string } } | { do: "stop"; reason: string } | { do: "ask-shop" };
+export type DeliveryAct = { do: "assign"; body: { carrier: "partner" } | { carrier: "team"; placeId: string } } | { do: "stop"; reason: string } | { do: "ask-shop" } | { do: "courier"; body: CourierSlip } | { do: "courier-delivered" } | { do: "courier-back"; reason: string } | { do: "handle"; on: boolean };
+export interface CourierSlip {
+  name: string;
+  reference: string;
+  trackingUrl: string | null;
+}
+export interface DeliveryFilter {
+  status: "new" | "waiting" | "stopped" | "moving";
+  kind?: DeliveryKind;
+  /** A shop, a city or an order number. */
+  q?: string;
+}
 
-export const listDeliveries = async (status: "stopped" | "waiting" | "moving") =>
-  toPage(await signedIn(() => unwrap(api.GET("/v1/ruxstar/deliveries", { params: { query: { status } } }))));
+export const listDeliveries = async (filter: DeliveryFilter) =>
+  toPage(await signedIn(() => unwrap(api.GET("/v1/ruxstar/deliveries", { params: { query: filter } }))));
 
 export const getDelivery = async (kind: DeliveryKind, id: string) =>
   (await signedIn(() => unwrap(api.GET("/v1/ruxstar/deliveries/{kind}/{id}", { params: { path: { kind, id } } })))).data;
 
-/** Sends the order again, stops its trip before pickup, or asks the shop to deliver it. An order never has two riders. */
+/** Sends the order again, by a rider, the shop or a courier, or stops the way it is going. An order never goes two ways at once. */
 export const actOnDelivery = async (kind: DeliveryKind, id: string, act: DeliveryAct, key = newIdempotencyKey()) => {
   const params = { path: { kind, id } };
   const send = () =>
@@ -136,7 +147,15 @@ export const actOnDelivery = async (kind: DeliveryKind, id: string, act: Deliver
       ? unwrap(api.POST("/v1/ruxstar/deliveries/{kind}/{id}/assign", { params, body: act.body, ...keyed(key) }))
       : act.do === "stop"
         ? unwrap(api.POST("/v1/ruxstar/deliveries/{kind}/{id}/stop", { params, body: { reason: act.reason }, ...keyed(key) }))
-        : unwrap(api.POST("/v1/ruxstar/deliveries/{kind}/{id}/ask-shop", { params, ...keyed(key) }));
+        : act.do === "courier"
+          ? unwrap(api.POST("/v1/ruxstar/deliveries/{kind}/{id}/courier", { params, body: act.body, ...keyed(key) }))
+          : act.do === "courier-back"
+            ? unwrap(api.POST("/v1/ruxstar/deliveries/{kind}/{id}/courier-back", { params, body: { reason: act.reason }, ...keyed(key) }))
+            : act.do === "courier-delivered"
+              ? unwrap(api.POST("/v1/ruxstar/deliveries/{kind}/{id}/courier-delivered", { params, ...keyed(key) }))
+              : act.do === "handle"
+                ? unwrap(api.POST("/v1/ruxstar/deliveries/{kind}/{id}/handle", { params, body: { on: act.on }, ...keyed(key) }))
+                : unwrap(api.POST("/v1/ruxstar/deliveries/{kind}/{id}/ask-shop", { params, ...keyed(key) }));
   return (await signedIn(send)).data;
 };
 

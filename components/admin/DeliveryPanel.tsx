@@ -3,20 +3,63 @@
 import { useEffect, useState } from "react";
 import { useCan } from "@/components/admin/AdminFrame";
 import { Failed, Fact, ReasonForm, styles } from "@/components/admin/parts";
-import { useOnSignedOut } from "@/components/social/session";
+import { useMe, useOnSignedOut } from "@/components/social/session";
 import { useActionKey } from "@/components/stays/desk";
-import { Button, Skeleton, useToast } from "@/components/ui";
+import { Button, Input, Skeleton, useToast } from "@/components/ui";
 import { formError } from "@/lib/api/account";
-import { actOnDelivery, getDelivery, type DeliveryAct, type DeliveryKind, type StaffDeliveryDetail } from "@/lib/api/admin";
+import { actOnDelivery, getDelivery, type CourierSlip, type DeliveryAct, type DeliveryKind, type StaffDeliveryDetail } from "@/lib/api/admin";
 import { money } from "@/lib/api/shops";
-import { cancelText, canStop, orderStatusText, triesText, tripStatusText, tripWho } from "@/lib/deliveries";
+import { cancelText, canStop, courierHasIt, LATE_TEXT, orderStatusText, slipProblem, triesText, tripStatusText, tripWho } from "@/lib/deliveries";
 import { exact } from "@/lib/time";
 
 const DONE: Record<DeliveryAct["do"], string> = {
   assign: "Sent. The shop and the customer have been told.",
   stop: "Trip stopped. The rider and the shop have been told.",
   "ask-shop": "The shop has been asked to deliver it.",
+  courier: "Saved. The shop and the customer can see the tracking number.",
+  "courier-delivered": "Marked delivered. The shop and the customer have been told.",
+  "courier-back": "Taken back. Send it another way now.",
+  handle: "Saved. The rest of the team can see it.",
 };
+
+/** The courier company, tracking number and link, for a parcel the team booked itself. */
+function CourierForm({ start, busy, onSubmit, onCancel }: { start: StaffDeliveryDetail["courier"]; busy: boolean; onSubmit: (slip: CourierSlip) => void; onCancel: () => void }) {
+  const [slip, setSlip] = useState({ name: start?.name ?? "", reference: start?.reference ?? "", trackingUrl: start?.trackingUrl ?? "" });
+  const [problem, setProblem] = useState<string | null>(null);
+  const set = (part: Partial<typeof slip>) => {
+    setSlip((s) => ({ ...s, ...part }));
+    setProblem(null);
+  };
+  return (
+    <form
+      className={styles.reason}
+      onSubmit={(e) => {
+        e.preventDefault();
+        const wrong = slipProblem(slip);
+        if (wrong) setProblem(wrong);
+        else onSubmit({ name: slip.name.trim(), reference: slip.reference.trim(), trackingUrl: slip.trackingUrl.trim() || null });
+      }}
+    >
+      <p className={styles.muted}>Book the parcel with the courier first. This only records it here: nothing is booked or paid.</p>
+      <Input label="Courier company" value={slip.name} onChange={(e) => set({ name: e.target.value })} maxLength={60} placeholder="For example: Shiprocket, Blue Dart" autoComplete="off" />
+      <Input label="Tracking number" value={slip.reference} onChange={(e) => set({ reference: e.target.value })} maxLength={40} autoComplete="off" />
+      <Input label="Tracking link (optional)" value={slip.trackingUrl} onChange={(e) => set({ trackingUrl: e.target.value })} maxLength={500} placeholder="https://" inputMode="url" autoComplete="off" />
+      {problem && (
+        <p className={styles.muted} role="alert">
+          {problem}
+        </p>
+      )}
+      <div className={styles.actions}>
+        <Button variant="ghost" onClick={onCancel} disabled={busy}>
+          Cancel
+        </Button>
+        <Button type="submit" loading={busy}>
+          {start ? "Save tracking" : "Send by courier"}
+        </Button>
+      </div>
+    </form>
+  );
+}
 
 /** One order's trips for the Ruxstar team: who had it, why a trip stopped, and sending it again. */
 export function DeliveryPanel({ kind, id, onChanged }: { kind: DeliveryKind; id: string; onChanged?: (after: StaffDeliveryDetail) => void }) {
@@ -29,6 +72,8 @@ export function DeliveryPanel({ kind, id, onChanged }: { kind: DeliveryKind; id:
   const [attempt, setAttempt] = useState(0);
   const [busy, setBusy] = useState<string | null>(null);
   const [stopping, setStopping] = useState(false);
+  const [form, setForm] = useState<"courier" | "back" | null>(null);
+  const me = useMe()?.id;
 
   useEffect(() => {
     let live = true;
@@ -60,6 +105,7 @@ export function DeliveryPanel({ kind, id, onChanged }: { kind: DeliveryKind; id:
       key.settle();
       setD(after);
       setStopping(false);
+      setForm(null);
       toast(DONE[what.do], "success");
       onChanged?.(after);
     } catch (err) {
@@ -71,12 +117,15 @@ export function DeliveryPanel({ kind, id, onChanged }: { kind: DeliveryKind; id:
   };
 
   const { partner, team } = d.options;
+  const byCourier = courierHasIt(d);
   return (
     <div className={styles.detail}>
       <dl className={styles.facts}>
         <Fact label="Order" value={orderStatusText(d.orderStatus)} />
-        <Fact label="Rider trip" value={tripStatusText(d.trip)} warn={d.trip?.status === "cancelled"} />
+        {d.courier ? <Fact label="Courier" value={`${d.courier.name} · ${d.courier.reference}`} /> : <Fact label="Rider trip" value={tripStatusText(d.trip)} warn={d.trip?.status === "cancelled"} />}
         <Fact label="Tries" value={triesText(d.partnerTriesLeft)} warn={d.partnerTriesLeft === 0} />
+        <Fact label="Looked after by" value={d.handler ? d.handler.name : "Nobody yet"} />
+        {d.late && <Fact label="Late" value={LATE_TEXT} warn />}
       </dl>
       {d.trips.map((t) => (
         <p key={t.id} className={styles.note}>
@@ -95,7 +144,20 @@ export function DeliveryPanel({ kind, id, onChanged }: { kind: DeliveryKind; id:
           onCancel={() => setStopping(false)}
         />
       )}
-      {canManage && !stopping && (
+      {canManage && form === "courier" && (
+        <CourierForm start={byCourier ? d.courier : null} busy={busy === "courier"} onSubmit={(body) => void act("courier", { do: "courier", body })} onCancel={() => setForm(null)} />
+      )}
+      {canManage && form === "back" && (
+        <ReasonForm
+          prompt="Take it back from the courier? The shop reads your reason. Cancel the booking with the courier too."
+          placeholder="For example: the courier couldn’t find the address."
+          confirm="Take it back"
+          busy={busy === "back"}
+          onSubmit={(reason) => void act("back", { do: "courier-back", reason })}
+          onCancel={() => setForm(null)}
+        />
+      )}
+      {canManage && !stopping && !form && (
         <div className={styles.actions}>
           {d.options.canAssign && (
             <>
@@ -112,7 +174,32 @@ export function DeliveryPanel({ kind, id, onChanged }: { kind: DeliveryKind; id:
               <Button variant="secondary" loading={busy === "shop"} disabled={busy !== null} onClick={() => void act("shop", { do: "ask-shop" })}>
                 Ask the shop to deliver
               </Button>
+              <Button variant="secondary" disabled={busy !== null} onClick={() => setForm("courier")}>
+                Send by courier
+              </Button>
             </>
+          )}
+          {byCourier && (
+            <>
+              <Button loading={busy === "delivered"} disabled={busy !== null} onClick={() => void act("delivered", { do: "courier-delivered" })}>
+                Mark delivered
+              </Button>
+              <Button variant="secondary" disabled={busy !== null} onClick={() => setForm("courier")}>
+                Change tracking
+              </Button>
+              <Button variant="danger" disabled={busy !== null} onClick={() => setForm("back")}>
+                Take it back
+              </Button>
+            </>
+          )}
+          {d.handler && d.handler.id === me ? (
+            <Button variant="ghost" loading={busy === "handle"} disabled={busy !== null} onClick={() => void act("handle", { do: "handle", on: false })}>
+              Stop looking after it
+            </Button>
+          ) : (
+            <Button variant="ghost" loading={busy === "handle"} disabled={busy !== null} onClick={() => void act("handle", { do: "handle", on: true })}>
+              I’m looking after this
+            </Button>
           )}
           {canStop(d.trip) && (
             <Button variant="danger" onClick={() => setStopping(true)}>

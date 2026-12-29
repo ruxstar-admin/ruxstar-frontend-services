@@ -7,7 +7,7 @@ import { Button, ButtonLink, Icon, Tag } from "@/components/ui";
 import { Empty } from "@/components/social/PostList";
 import { useOnSignedOut } from "@/components/social/session";
 import { InvoiceLinks } from "@/components/invoices/InvoiceLinks";
-import { RiderCard } from "@/components/shop/OrderParts";
+import { CourierCard, RiderCard } from "@/components/shop/OrderParts";
 import { Stepper, Timeline } from "@/components/stays/pieces";
 import { TextArea } from "@/components/vendor/parts";
 import { OrderLines, OrderPrice, RefundLines, ReturnCard } from "@/components/store/OrderPieces";
@@ -258,7 +258,8 @@ function OrderView({ o, fresh, onChanged, module }: { o: StoreOrder; fresh: bool
         </div>
       )}
 
-      {o.delivery && !cancelled && (
+      {o.courier && (o.status === "out_for_delivery" || o.status === "delivered") && <CourierCard courier={o.courier} delivered={o.status === "delivered"} />}
+      {o.delivery && !cancelled && !o.courier && (
         <RiderCard delivery={o.delivery} code={o.delivery.dropCode} note={o.delivery.carrier === "team" ? `Someone from the ${word} is bringing it.` : undefined} />
       )}
 

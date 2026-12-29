@@ -24162,6 +24162,15 @@ export interface paths {
                                 /** @description When the shop promised it ready: accepted plus the ready-in days */
                                 readyBy: string | null;
                                 deliveredAt: string | null;
+                                /** @description Set when a courier company has it, booked by the Ruxstar team */
+                                courier?: {
+                                    name: string;
+                                    /** @description The tracking (AWB) number */
+                                    reference: string;
+                                    trackingUrl: string | null;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
                                 /** @description The customer can report a problem now */
                                 canReport: boolean;
                                 /** @description The last moment to report a problem after delivery */
@@ -24497,6 +24506,15 @@ export interface paths {
                                 /** @description When the shop promised it ready: accepted plus the ready-in days */
                                 readyBy: string | null;
                                 deliveredAt: string | null;
+                                /** @description Set when a courier company has it, booked by the Ruxstar team */
+                                courier?: {
+                                    name: string;
+                                    /** @description The tracking (AWB) number */
+                                    reference: string;
+                                    trackingUrl: string | null;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
                                 /** @description The customer can report a problem now */
                                 canReport: boolean;
                                 /** @description The last moment to report a problem after delivery */
@@ -24773,6 +24791,15 @@ export interface paths {
                                 /** @description When the shop promised it ready: accepted plus the ready-in days */
                                 readyBy: string | null;
                                 deliveredAt: string | null;
+                                /** @description Set when a courier company has it, booked by the Ruxstar team */
+                                courier?: {
+                                    name: string;
+                                    /** @description The tracking (AWB) number */
+                                    reference: string;
+                                    trackingUrl: string | null;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
                                 /** @description The customer can report a problem now */
                                 canReport: boolean;
                                 /** @description The last moment to report a problem after delivery */
@@ -25048,6 +25075,15 @@ export interface paths {
                                 /** @description When the shop promised it ready: accepted plus the ready-in days */
                                 readyBy: string | null;
                                 deliveredAt: string | null;
+                                /** @description Set when a courier company has it, booked by the Ruxstar team */
+                                courier?: {
+                                    name: string;
+                                    /** @description The tracking (AWB) number */
+                                    reference: string;
+                                    trackingUrl: string | null;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
                                 /** @description The customer can report a problem now */
                                 canReport: boolean;
                                 /** @description The last moment to report a problem after delivery */
@@ -25403,6 +25439,15 @@ export interface paths {
                                 /** @description When the shop promised it ready: accepted plus the ready-in days */
                                 readyBy: string | null;
                                 deliveredAt: string | null;
+                                /** @description Set when a courier company has it, booked by the Ruxstar team */
+                                courier?: {
+                                    name: string;
+                                    /** @description The tracking (AWB) number */
+                                    reference: string;
+                                    trackingUrl: string | null;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
                                 /** @description The customer can report a problem now */
                                 canReport: boolean;
                                 /** @description The last moment to report a problem after delivery */
@@ -25651,6 +25696,15 @@ export interface paths {
                                 /** @description When the shop promised it ready: accepted plus the ready-in days */
                                 readyBy: string | null;
                                 deliveredAt: string | null;
+                                /** @description Set when a courier company has it, booked by the Ruxstar team */
+                                courier?: {
+                                    name: string;
+                                    /** @description The tracking (AWB) number */
+                                    reference: string;
+                                    trackingUrl: string | null;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
                                 /** @description The customer can report a problem now */
                                 canReport: boolean;
                                 /** @description The last moment to report a problem after delivery */
@@ -49847,6 +49901,15 @@ export interface paths {
                                 /** @description When the shop promised it ready: accepted plus the ready-in days */
                                 readyBy: string | null;
                                 deliveredAt: string | null;
+                                /** @description Set when a courier company has it, booked by the Ruxstar team */
+                                courier?: {
+                                    name: string;
+                                    /** @description The tracking (AWB) number */
+                                    reference: string;
+                                    trackingUrl: string | null;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
                                 /** @description The customer can report a problem now */
                                 canReport: boolean;
                                 /** @description The last moment to report a problem after delivery */
@@ -50142,6 +50205,15 @@ export interface paths {
                                     /** @description When the shop promised it ready: accepted plus the ready-in days */
                                     readyBy: string | null;
                                     deliveredAt: string | null;
+                                    /** @description Set when a courier company has it, booked by the Ruxstar team */
+                                    courier?: {
+                                        name: string;
+                                        /** @description The tracking (AWB) number */
+                                        reference: string;
+                                        trackingUrl: string | null;
+                                        /** Format: date-time */
+                                        at: string;
+                                    } | null;
                                     /** @description The customer can report a problem now */
                                     canReport: boolean;
                                     /** @description The last moment to report a problem after delivery */
@@ -50463,6 +50535,15 @@ export interface paths {
                                 /** @description When the shop promised it ready: accepted plus the ready-in days */
                                 readyBy: string | null;
                                 deliveredAt: string | null;
+                                /** @description Set when a courier company has it, booked by the Ruxstar team */
+                                courier?: {
+                                    name: string;
+                                    /** @description The tracking (AWB) number */
+                                    reference: string;
+                                    trackingUrl: string | null;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
                                 /** @description The customer can report a problem now */
                                 canReport: boolean;
                                 /** @description The last moment to report a problem after delivery */
@@ -50714,6 +50795,15 @@ export interface paths {
                                 /** @description When the shop promised it ready: accepted plus the ready-in days */
                                 readyBy: string | null;
                                 deliveredAt: string | null;
+                                /** @description Set when a courier company has it, booked by the Ruxstar team */
+                                courier?: {
+                                    name: string;
+                                    /** @description The tracking (AWB) number */
+                                    reference: string;
+                                    trackingUrl: string | null;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
                                 /** @description The customer can report a problem now */
                                 canReport: boolean;
                                 /** @description The last moment to report a problem after delivery */
@@ -51040,6 +51130,15 @@ export interface paths {
                                 /** @description When the shop promised it ready: accepted plus the ready-in days */
                                 readyBy: string | null;
                                 deliveredAt: string | null;
+                                /** @description Set when a courier company has it, booked by the Ruxstar team */
+                                courier?: {
+                                    name: string;
+                                    /** @description The tracking (AWB) number */
+                                    reference: string;
+                                    trackingUrl: string | null;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
                                 /** @description The customer can report a problem now */
                                 canReport: boolean;
                                 /** @description The last moment to report a problem after delivery */
@@ -51289,6 +51388,15 @@ export interface paths {
                                 /** @description When the shop promised it ready: accepted plus the ready-in days */
                                 readyBy: string | null;
                                 deliveredAt: string | null;
+                                /** @description Set when a courier company has it, booked by the Ruxstar team */
+                                courier?: {
+                                    name: string;
+                                    /** @description The tracking (AWB) number */
+                                    reference: string;
+                                    trackingUrl: string | null;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
                                 /** @description The customer can report a problem now */
                                 canReport: boolean;
                                 /** @description The last moment to report a problem after delivery */
@@ -68651,6 +68759,15 @@ export interface paths {
                                 paidAt: string | null;
                                 /** @description Paid: refunded if the shop hasn't accepted by then */
                                 acceptBy: string | null;
+                                /** @description Set when a courier company has it, booked by the Ruxstar team */
+                                courier?: {
+                                    name: string;
+                                    /** @description The tracking (AWB) number */
+                                    reference: string;
+                                    trackingUrl: string | null;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
                                 deliveredAt: string | null;
                                 returnRule: string;
                                 /** @description The last moment to ask for a return */
@@ -68946,6 +69063,15 @@ export interface paths {
                                 paidAt: string | null;
                                 /** @description Paid: refunded if the shop hasn't accepted by then */
                                 acceptBy: string | null;
+                                /** @description Set when a courier company has it, booked by the Ruxstar team */
+                                courier?: {
+                                    name: string;
+                                    /** @description The tracking (AWB) number */
+                                    reference: string;
+                                    trackingUrl: string | null;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
                                 deliveredAt: string | null;
                                 returnRule: string;
                                 /** @description The last moment to ask for a return */
@@ -69249,6 +69375,15 @@ export interface paths {
                                 paidAt: string | null;
                                 /** @description Paid: refunded if the shop hasn't accepted by then */
                                 acceptBy: string | null;
+                                /** @description Set when a courier company has it, booked by the Ruxstar team */
+                                courier?: {
+                                    name: string;
+                                    /** @description The tracking (AWB) number */
+                                    reference: string;
+                                    trackingUrl: string | null;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
                                 deliveredAt: string | null;
                                 returnRule: string;
                                 /** @description The last moment to ask for a return */
@@ -69550,6 +69685,15 @@ export interface paths {
                                 paidAt: string | null;
                                 /** @description Paid: refunded if the shop hasn't accepted by then */
                                 acceptBy: string | null;
+                                /** @description Set when a courier company has it, booked by the Ruxstar team */
+                                courier?: {
+                                    name: string;
+                                    /** @description The tracking (AWB) number */
+                                    reference: string;
+                                    trackingUrl: string | null;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
                                 deliveredAt: string | null;
                                 returnRule: string;
                                 /** @description The last moment to ask for a return */
@@ -69933,6 +70077,15 @@ export interface paths {
                                 paidAt: string | null;
                                 /** @description Paid: refunded if the shop hasn't accepted by then */
                                 acceptBy: string | null;
+                                /** @description Set when a courier company has it, booked by the Ruxstar team */
+                                courier?: {
+                                    name: string;
+                                    /** @description The tracking (AWB) number */
+                                    reference: string;
+                                    trackingUrl: string | null;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
                                 deliveredAt: string | null;
                                 returnRule: string;
                                 /** @description The last moment to ask for a return */
@@ -70212,6 +70365,15 @@ export interface paths {
                                 paidAt: string | null;
                                 /** @description Paid: refunded if the shop hasn't accepted by then */
                                 acceptBy: string | null;
+                                /** @description Set when a courier company has it, booked by the Ruxstar team */
+                                courier?: {
+                                    name: string;
+                                    /** @description The tracking (AWB) number */
+                                    reference: string;
+                                    trackingUrl: string | null;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
                                 deliveredAt: string | null;
                                 returnRule: string;
                                 /** @description The last moment to ask for a return */
@@ -70513,6 +70675,15 @@ export interface paths {
                                 paidAt: string | null;
                                 /** @description Paid: refunded if the shop hasn't accepted by then */
                                 acceptBy: string | null;
+                                /** @description Set when a courier company has it, booked by the Ruxstar team */
+                                courier?: {
+                                    name: string;
+                                    /** @description The tracking (AWB) number */
+                                    reference: string;
+                                    trackingUrl: string | null;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
                                 deliveredAt: string | null;
                                 returnRule: string;
                                 /** @description The last moment to ask for a return */
@@ -70813,6 +70984,15 @@ export interface paths {
                                 paidAt: string | null;
                                 /** @description Paid: refunded if the shop hasn't accepted by then */
                                 acceptBy: string | null;
+                                /** @description Set when a courier company has it, booked by the Ruxstar team */
+                                courier?: {
+                                    name: string;
+                                    /** @description The tracking (AWB) number */
+                                    reference: string;
+                                    trackingUrl: string | null;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
                                 deliveredAt: string | null;
                                 returnRule: string;
                                 /** @description The last moment to ask for a return */
@@ -72119,6 +72299,15 @@ export interface paths {
                                 paidAt: string | null;
                                 /** @description Paid: refunded if the shop hasn't accepted by then */
                                 acceptBy: string | null;
+                                /** @description Set when a courier company has it, booked by the Ruxstar team */
+                                courier?: {
+                                    name: string;
+                                    /** @description The tracking (AWB) number */
+                                    reference: string;
+                                    trackingUrl: string | null;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
                                 deliveredAt: string | null;
                                 returnRule: string;
                                 /** @description The last moment to ask for a return */
@@ -72408,6 +72597,15 @@ export interface paths {
                                 paidAt: string | null;
                                 /** @description Paid: refunded if the shop hasn't accepted by then */
                                 acceptBy: string | null;
+                                /** @description Set when a courier company has it, booked by the Ruxstar team */
+                                courier?: {
+                                    name: string;
+                                    /** @description The tracking (AWB) number */
+                                    reference: string;
+                                    trackingUrl: string | null;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
                                 deliveredAt: string | null;
                                 returnRule: string;
                                 /** @description The last moment to ask for a return */
@@ -72775,6 +72973,15 @@ export interface paths {
                                 paidAt: string | null;
                                 /** @description Paid: refunded if the shop hasn't accepted by then */
                                 acceptBy: string | null;
+                                /** @description Set when a courier company has it, booked by the Ruxstar team */
+                                courier?: {
+                                    name: string;
+                                    /** @description The tracking (AWB) number */
+                                    reference: string;
+                                    trackingUrl: string | null;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
                                 deliveredAt: string | null;
                                 returnRule: string;
                                 /** @description The last moment to ask for a return */
@@ -73077,6 +73284,15 @@ export interface paths {
                                 paidAt: string | null;
                                 /** @description Paid: refunded if the shop hasn't accepted by then */
                                 acceptBy: string | null;
+                                /** @description Set when a courier company has it, booked by the Ruxstar team */
+                                courier?: {
+                                    name: string;
+                                    /** @description The tracking (AWB) number */
+                                    reference: string;
+                                    trackingUrl: string | null;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
                                 deliveredAt: string | null;
                                 returnRule: string;
                                 /** @description The last moment to ask for a return */
@@ -73873,6 +74089,15 @@ export interface paths {
                                     paidAt: string | null;
                                     /** @description Paid: refunded if the shop hasn't accepted by then */
                                     acceptBy: string | null;
+                                    /** @description Set when a courier company has it, booked by the Ruxstar team */
+                                    courier?: {
+                                        name: string;
+                                        /** @description The tracking (AWB) number */
+                                        reference: string;
+                                        trackingUrl: string | null;
+                                        /** Format: date-time */
+                                        at: string;
+                                    } | null;
                                     deliveredAt: string | null;
                                     returnRule: string;
                                     /** @description The last moment to ask for a return */
@@ -74642,6 +74867,15 @@ export interface paths {
                                 paidAt: string | null;
                                 /** @description Paid: refunded if the shop hasn't accepted by then */
                                 acceptBy: string | null;
+                                /** @description Set when a courier company has it, booked by the Ruxstar team */
+                                courier?: {
+                                    name: string;
+                                    /** @description The tracking (AWB) number */
+                                    reference: string;
+                                    trackingUrl: string | null;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
                                 deliveredAt: string | null;
                                 returnRule: string;
                                 /** @description The last moment to ask for a return */
@@ -74937,6 +75171,15 @@ export interface paths {
                                 paidAt: string | null;
                                 /** @description Paid: refunded if the shop hasn't accepted by then */
                                 acceptBy: string | null;
+                                /** @description Set when a courier company has it, booked by the Ruxstar team */
+                                courier?: {
+                                    name: string;
+                                    /** @description The tracking (AWB) number */
+                                    reference: string;
+                                    trackingUrl: string | null;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
                                 deliveredAt: string | null;
                                 returnRule: string;
                                 /** @description The last moment to ask for a return */
@@ -75240,6 +75483,15 @@ export interface paths {
                                 paidAt: string | null;
                                 /** @description Paid: refunded if the shop hasn't accepted by then */
                                 acceptBy: string | null;
+                                /** @description Set when a courier company has it, booked by the Ruxstar team */
+                                courier?: {
+                                    name: string;
+                                    /** @description The tracking (AWB) number */
+                                    reference: string;
+                                    trackingUrl: string | null;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
                                 deliveredAt: string | null;
                                 returnRule: string;
                                 /** @description The last moment to ask for a return */
@@ -75541,6 +75793,15 @@ export interface paths {
                                 paidAt: string | null;
                                 /** @description Paid: refunded if the shop hasn't accepted by then */
                                 acceptBy: string | null;
+                                /** @description Set when a courier company has it, booked by the Ruxstar team */
+                                courier?: {
+                                    name: string;
+                                    /** @description The tracking (AWB) number */
+                                    reference: string;
+                                    trackingUrl: string | null;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
                                 deliveredAt: string | null;
                                 returnRule: string;
                                 /** @description The last moment to ask for a return */
@@ -75844,6 +76105,15 @@ export interface paths {
                                 paidAt: string | null;
                                 /** @description Paid: refunded if the shop hasn't accepted by then */
                                 acceptBy: string | null;
+                                /** @description Set when a courier company has it, booked by the Ruxstar team */
+                                courier?: {
+                                    name: string;
+                                    /** @description The tracking (AWB) number */
+                                    reference: string;
+                                    trackingUrl: string | null;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
                                 deliveredAt: string | null;
                                 returnRule: string;
                                 /** @description The last moment to ask for a return */
@@ -76227,6 +76497,15 @@ export interface paths {
                                 paidAt: string | null;
                                 /** @description Paid: refunded if the shop hasn't accepted by then */
                                 acceptBy: string | null;
+                                /** @description Set when a courier company has it, booked by the Ruxstar team */
+                                courier?: {
+                                    name: string;
+                                    /** @description The tracking (AWB) number */
+                                    reference: string;
+                                    trackingUrl: string | null;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
                                 deliveredAt: string | null;
                                 returnRule: string;
                                 /** @description The last moment to ask for a return */
@@ -76506,6 +76785,15 @@ export interface paths {
                                 paidAt: string | null;
                                 /** @description Paid: refunded if the shop hasn't accepted by then */
                                 acceptBy: string | null;
+                                /** @description Set when a courier company has it, booked by the Ruxstar team */
+                                courier?: {
+                                    name: string;
+                                    /** @description The tracking (AWB) number */
+                                    reference: string;
+                                    trackingUrl: string | null;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
                                 deliveredAt: string | null;
                                 returnRule: string;
                                 /** @description The last moment to ask for a return */
@@ -76807,6 +77095,15 @@ export interface paths {
                                 paidAt: string | null;
                                 /** @description Paid: refunded if the shop hasn't accepted by then */
                                 acceptBy: string | null;
+                                /** @description Set when a courier company has it, booked by the Ruxstar team */
+                                courier?: {
+                                    name: string;
+                                    /** @description The tracking (AWB) number */
+                                    reference: string;
+                                    trackingUrl: string | null;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
                                 deliveredAt: string | null;
                                 returnRule: string;
                                 /** @description The last moment to ask for a return */
@@ -77107,6 +77404,15 @@ export interface paths {
                                 paidAt: string | null;
                                 /** @description Paid: refunded if the shop hasn't accepted by then */
                                 acceptBy: string | null;
+                                /** @description Set when a courier company has it, booked by the Ruxstar team */
+                                courier?: {
+                                    name: string;
+                                    /** @description The tracking (AWB) number */
+                                    reference: string;
+                                    trackingUrl: string | null;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
                                 deliveredAt: string | null;
                                 returnRule: string;
                                 /** @description The last moment to ask for a return */
@@ -78395,6 +78701,15 @@ export interface paths {
                                 paidAt: string | null;
                                 /** @description Paid: refunded if the shop hasn't accepted by then */
                                 acceptBy: string | null;
+                                /** @description Set when a courier company has it, booked by the Ruxstar team */
+                                courier?: {
+                                    name: string;
+                                    /** @description The tracking (AWB) number */
+                                    reference: string;
+                                    trackingUrl: string | null;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
                                 deliveredAt: string | null;
                                 returnRule: string;
                                 /** @description The last moment to ask for a return */
@@ -78684,6 +78999,15 @@ export interface paths {
                                 paidAt: string | null;
                                 /** @description Paid: refunded if the shop hasn't accepted by then */
                                 acceptBy: string | null;
+                                /** @description Set when a courier company has it, booked by the Ruxstar team */
+                                courier?: {
+                                    name: string;
+                                    /** @description The tracking (AWB) number */
+                                    reference: string;
+                                    trackingUrl: string | null;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
                                 deliveredAt: string | null;
                                 returnRule: string;
                                 /** @description The last moment to ask for a return */
@@ -79051,6 +79375,15 @@ export interface paths {
                                 paidAt: string | null;
                                 /** @description Paid: refunded if the shop hasn't accepted by then */
                                 acceptBy: string | null;
+                                /** @description Set when a courier company has it, booked by the Ruxstar team */
+                                courier?: {
+                                    name: string;
+                                    /** @description The tracking (AWB) number */
+                                    reference: string;
+                                    trackingUrl: string | null;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
                                 deliveredAt: string | null;
                                 returnRule: string;
                                 /** @description The last moment to ask for a return */
@@ -79353,6 +79686,15 @@ export interface paths {
                                 paidAt: string | null;
                                 /** @description Paid: refunded if the shop hasn't accepted by then */
                                 acceptBy: string | null;
+                                /** @description Set when a courier company has it, booked by the Ruxstar team */
+                                courier?: {
+                                    name: string;
+                                    /** @description The tracking (AWB) number */
+                                    reference: string;
+                                    trackingUrl: string | null;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
                                 deliveredAt: string | null;
                                 returnRule: string;
                                 /** @description The last moment to ask for a return */
@@ -80160,6 +80502,15 @@ export interface paths {
                                     paidAt: string | null;
                                     /** @description Paid: refunded if the shop hasn't accepted by then */
                                     acceptBy: string | null;
+                                    /** @description Set when a courier company has it, booked by the Ruxstar team */
+                                    courier?: {
+                                        name: string;
+                                        /** @description The tracking (AWB) number */
+                                        reference: string;
+                                        trackingUrl: string | null;
+                                        /** Format: date-time */
+                                        at: string;
+                                    } | null;
                                     deliveredAt: string | null;
                                     returnRule: string;
                                     /** @description The last moment to ask for a return */
@@ -101292,6 +101643,15 @@ export interface paths {
                                 /** @description When the shop promised it ready: accepted plus the ready-in days */
                                 readyBy: string | null;
                                 deliveredAt: string | null;
+                                /** @description Set when a courier company has it, booked by the Ruxstar team */
+                                courier?: {
+                                    name: string;
+                                    /** @description The tracking (AWB) number */
+                                    reference: string;
+                                    trackingUrl: string | null;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
                                 /** @description The customer can report a problem now */
                                 canReport: boolean;
                                 /** @description The last moment to report a problem after delivery */
@@ -101556,6 +101916,15 @@ export interface paths {
                                 /** @description When the shop promised it ready: accepted plus the ready-in days */
                                 readyBy: string | null;
                                 deliveredAt: string | null;
+                                /** @description Set when a courier company has it, booked by the Ruxstar team */
+                                courier?: {
+                                    name: string;
+                                    /** @description The tracking (AWB) number */
+                                    reference: string;
+                                    trackingUrl: string | null;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
                                 /** @description The customer can report a problem now */
                                 canReport: boolean;
                                 /** @description The last moment to report a problem after delivery */
@@ -101832,6 +102201,15 @@ export interface paths {
                                 /** @description When the shop promised it ready: accepted plus the ready-in days */
                                 readyBy: string | null;
                                 deliveredAt: string | null;
+                                /** @description Set when a courier company has it, booked by the Ruxstar team */
+                                courier?: {
+                                    name: string;
+                                    /** @description The tracking (AWB) number */
+                                    reference: string;
+                                    trackingUrl: string | null;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
                                 /** @description The customer can report a problem now */
                                 canReport: boolean;
                                 /** @description The last moment to report a problem after delivery */
@@ -102107,6 +102485,15 @@ export interface paths {
                                 /** @description When the shop promised it ready: accepted plus the ready-in days */
                                 readyBy: string | null;
                                 deliveredAt: string | null;
+                                /** @description Set when a courier company has it, booked by the Ruxstar team */
+                                courier?: {
+                                    name: string;
+                                    /** @description The tracking (AWB) number */
+                                    reference: string;
+                                    trackingUrl: string | null;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
                                 /** @description The customer can report a problem now */
                                 canReport: boolean;
                                 /** @description The last moment to report a problem after delivery */
@@ -102462,6 +102849,15 @@ export interface paths {
                                 /** @description When the shop promised it ready: accepted plus the ready-in days */
                                 readyBy: string | null;
                                 deliveredAt: string | null;
+                                /** @description Set when a courier company has it, booked by the Ruxstar team */
+                                courier?: {
+                                    name: string;
+                                    /** @description The tracking (AWB) number */
+                                    reference: string;
+                                    trackingUrl: string | null;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
                                 /** @description The customer can report a problem now */
                                 canReport: boolean;
                                 /** @description The last moment to report a problem after delivery */
@@ -102713,6 +103109,15 @@ export interface paths {
                                 /** @description When the shop promised it ready: accepted plus the ready-in days */
                                 readyBy: string | null;
                                 deliveredAt: string | null;
+                                /** @description Set when a courier company has it, booked by the Ruxstar team */
+                                courier?: {
+                                    name: string;
+                                    /** @description The tracking (AWB) number */
+                                    reference: string;
+                                    trackingUrl: string | null;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
                                 /** @description The customer can report a problem now */
                                 canReport: boolean;
                                 /** @description The last moment to report a problem after delivery */
@@ -110080,6 +110485,15 @@ export interface paths {
                                 /** @description When the shop promised it ready: accepted plus the ready-in days */
                                 readyBy: string | null;
                                 deliveredAt: string | null;
+                                /** @description Set when a courier company has it, booked by the Ruxstar team */
+                                courier?: {
+                                    name: string;
+                                    /** @description The tracking (AWB) number */
+                                    reference: string;
+                                    trackingUrl: string | null;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
                                 /** @description The customer can report a problem now */
                                 canReport: boolean;
                                 /** @description The last moment to report a problem after delivery */
@@ -110355,6 +110769,15 @@ export interface paths {
                                 /** @description When the shop promised it ready: accepted plus the ready-in days */
                                 readyBy: string | null;
                                 deliveredAt: string | null;
+                                /** @description Set when a courier company has it, booked by the Ruxstar team */
+                                courier?: {
+                                    name: string;
+                                    /** @description The tracking (AWB) number */
+                                    reference: string;
+                                    trackingUrl: string | null;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
                                 /** @description The customer can report a problem now */
                                 canReport: boolean;
                                 /** @description The last moment to report a problem after delivery */
@@ -110645,6 +111068,15 @@ export interface paths {
                                 /** @description When the shop promised it ready: accepted plus the ready-in days */
                                 readyBy: string | null;
                                 deliveredAt: string | null;
+                                /** @description Set when a courier company has it, booked by the Ruxstar team */
+                                courier?: {
+                                    name: string;
+                                    /** @description The tracking (AWB) number */
+                                    reference: string;
+                                    trackingUrl: string | null;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
                                 /** @description The customer can report a problem now */
                                 canReport: boolean;
                                 /** @description The last moment to report a problem after delivery */
@@ -111464,12 +111896,15 @@ export interface paths {
         };
         /**
          * Orders to deliver across print, shops and groceries, longest waiting first
-         * @description Up to 100 at a time. `stopped`: ready, but the last trip was cancelled. `waiting`: ready and nobody sent yet. `moving`: a rider was asked, or has it. Pickup and cancelled orders are never here.
+         * @description Up to 100 at a time. `stopped`: ready, but the last trip was cancelled. `waiting`: ready and nobody sent yet. `moving`: a rider was asked, or a rider or courier has it. `new`: paid, and the shop hasn't accepted it yet. Pickup and cancelled orders are never here.
          */
         get: {
             parameters: {
                 query?: {
-                    status?: "stopped" | "waiting" | "moving";
+                    status?: "stopped" | "waiting" | "moving" | "new";
+                    kind?: "print" | "shop" | "grocery";
+                    /** @description A shop's name, the customer's city, or an order number */
+                    q?: string;
                 };
                 header?: never;
                 path?: never;
@@ -111522,6 +111957,25 @@ export interface paths {
                                 } | null;
                                 /** Format: date-time */
                                 since: string;
+                                /** @description Waiting over an hour to be accepted or sent */
+                                late: boolean;
+                                /** @description The courier company that has it, when one was booked by hand */
+                                courier: {
+                                    name: string;
+                                    /** @description The tracking (AWB) number */
+                                    reference: string;
+                                    trackingUrl: string | null;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
+                                /** @description Who on the Ruxstar team is looking after it */
+                                handler: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
                             }[];
                             meta: {
                                 requestId: string;
@@ -111624,6 +112078,25 @@ export interface paths {
                                 } | null;
                                 /** Format: date-time */
                                 since: string;
+                                /** @description Waiting over an hour to be accepted or sent */
+                                late: boolean;
+                                /** @description The courier company that has it, when one was booked by hand */
+                                courier: {
+                                    name: string;
+                                    /** @description The tracking (AWB) number */
+                                    reference: string;
+                                    trackingUrl: string | null;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
+                                /** @description Who on the Ruxstar team is looking after it */
+                                handler: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
                                 /** @description Every trip, newest first */
                                 trips: {
                                     /** @description MongoDB ObjectId as hex */
@@ -111795,6 +112268,25 @@ export interface paths {
                                 } | null;
                                 /** Format: date-time */
                                 since: string;
+                                /** @description Waiting over an hour to be accepted or sent */
+                                late: boolean;
+                                /** @description The courier company that has it, when one was booked by hand */
+                                courier: {
+                                    name: string;
+                                    /** @description The tracking (AWB) number */
+                                    reference: string;
+                                    trackingUrl: string | null;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
+                                /** @description Who on the Ruxstar team is looking after it */
+                                handler: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
                                 /** @description Every trip, newest first */
                                 trips: {
                                     /** @description MongoDB ObjectId as hex */
@@ -111958,6 +112450,25 @@ export interface paths {
                                 } | null;
                                 /** Format: date-time */
                                 since: string;
+                                /** @description Waiting over an hour to be accepted or sent */
+                                late: boolean;
+                                /** @description The courier company that has it, when one was booked by hand */
+                                courier: {
+                                    name: string;
+                                    /** @description The tracking (AWB) number */
+                                    reference: string;
+                                    trackingUrl: string | null;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
+                                /** @description Who on the Ruxstar team is looking after it */
+                                handler: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
                                 /** @description Every trip, newest first */
                                 trips: {
                                     /** @description MongoDB ObjectId as hex */
@@ -112115,6 +112626,750 @@ export interface paths {
                                 } | null;
                                 /** Format: date-time */
                                 since: string;
+                                /** @description Waiting over an hour to be accepted or sent */
+                                late: boolean;
+                                /** @description The courier company that has it, when one was booked by hand */
+                                courier: {
+                                    name: string;
+                                    /** @description The tracking (AWB) number */
+                                    reference: string;
+                                    trackingUrl: string | null;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
+                                /** @description Who on the Ruxstar team is looking after it */
+                                handler: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
+                                /** @description Every trip, newest first */
+                                trips: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    /** @description `team`: the shop's own people. `partner`: a Ruxstar partner */
+                                    carrier: "team" | "partner";
+                                    status: "offered" | "accepted" | "picked_up" | "delivered" | "cancelled";
+                                    rider: string | null;
+                                    cancel: {
+                                        by: "rider" | "shop" | "system" | "staff";
+                                        reason: string;
+                                        /** Format: date-time */
+                                        at: string;
+                                    } | null;
+                                    timeline: {
+                                        status: "offered" | "accepted" | "picked_up" | "delivered" | "cancelled";
+                                        /** Format: date-time */
+                                        at: string;
+                                    }[];
+                                }[];
+                                /** @description Ruxstar partners the team can still send for this order */
+                                partnerTriesLeft: number;
+                                /** @description What to do next, in one sentence */
+                                next: string;
+                                options: {
+                                    orderStatus: string;
+                                    /** @description The order is ready and nobody has it, so a rider can be picked now */
+                                    canAssign: boolean;
+                                    reason: string | null;
+                                    /** @description People on the team with "Deliver orders" */
+                                    team: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        placeId: string;
+                                        name: string;
+                                        avatarUrl: string | null;
+                                        vehicle: {
+                                            type: "bike" | "scooter";
+                                            /** @description The number plate */
+                                            number: string;
+                                        } | null;
+                                        /** @description Delivery verified, so they can take it in the Ruxstar Delivery app */
+                                        ready: boolean;
+                                    }[];
+                                    partner: {
+                                        available: boolean;
+                                        reason: string | null;
+                                        /** @description Amount in paise */
+                                        pay: number;
+                                        distanceKm: number | null;
+                                        /** @description Partners online in the shop's city now */
+                                        online: number;
+                                    };
+                                };
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/ruxstar/deliveries/{kind}/{id}/courier": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Record the courier company taking a ready order, or correct its details
+         * @description For a courier the team booked itself: nothing is booked or paid from here. The order goes out for delivery, and the customer and the shop see the tracking number. Refused while a rider has it. Audited.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    kind: "print" | "shop" | "grocery";
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        name: string;
+                        /** @description The tracking (AWB) number */
+                        reference: string;
+                        trackingUrl?: string | null;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                kind: "print" | "shop" | "grocery";
+                                orderNo: number;
+                                item: string;
+                                /** @description The order's own status; the trip's is separate */
+                                orderStatus: string;
+                                business: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                customer: string;
+                                /** @description City and pincode */
+                                to: string;
+                                /** @description The latest trip, or null when nobody has been sent yet */
+                                trip: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    /** @description `team`: the shop's own people. `partner`: a Ruxstar partner */
+                                    carrier: "team" | "partner";
+                                    status: "offered" | "accepted" | "picked_up" | "delivered" | "cancelled";
+                                    rider: string | null;
+                                    cancel: {
+                                        by: "rider" | "shop" | "system" | "staff";
+                                        reason: string;
+                                        /** Format: date-time */
+                                        at: string;
+                                    } | null;
+                                    timeline: {
+                                        status: "offered" | "accepted" | "picked_up" | "delivered" | "cancelled";
+                                        /** Format: date-time */
+                                        at: string;
+                                    }[];
+                                } | null;
+                                /** Format: date-time */
+                                since: string;
+                                /** @description Waiting over an hour to be accepted or sent */
+                                late: boolean;
+                                /** @description The courier company that has it, when one was booked by hand */
+                                courier: {
+                                    name: string;
+                                    /** @description The tracking (AWB) number */
+                                    reference: string;
+                                    trackingUrl: string | null;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
+                                /** @description Who on the Ruxstar team is looking after it */
+                                handler: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
+                                /** @description Every trip, newest first */
+                                trips: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    /** @description `team`: the shop's own people. `partner`: a Ruxstar partner */
+                                    carrier: "team" | "partner";
+                                    status: "offered" | "accepted" | "picked_up" | "delivered" | "cancelled";
+                                    rider: string | null;
+                                    cancel: {
+                                        by: "rider" | "shop" | "system" | "staff";
+                                        reason: string;
+                                        /** Format: date-time */
+                                        at: string;
+                                    } | null;
+                                    timeline: {
+                                        status: "offered" | "accepted" | "picked_up" | "delivered" | "cancelled";
+                                        /** Format: date-time */
+                                        at: string;
+                                    }[];
+                                }[];
+                                /** @description Ruxstar partners the team can still send for this order */
+                                partnerTriesLeft: number;
+                                /** @description What to do next, in one sentence */
+                                next: string;
+                                options: {
+                                    orderStatus: string;
+                                    /** @description The order is ready and nobody has it, so a rider can be picked now */
+                                    canAssign: boolean;
+                                    reason: string | null;
+                                    /** @description People on the team with "Deliver orders" */
+                                    team: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        placeId: string;
+                                        name: string;
+                                        avatarUrl: string | null;
+                                        vehicle: {
+                                            type: "bike" | "scooter";
+                                            /** @description The number plate */
+                                            number: string;
+                                        } | null;
+                                        /** @description Delivery verified, so they can take it in the Ruxstar Delivery app */
+                                        ready: boolean;
+                                    }[];
+                                    partner: {
+                                        available: boolean;
+                                        reason: string | null;
+                                        /** @description Amount in paise */
+                                        pay: number;
+                                        distanceKm: number | null;
+                                        /** @description Partners online in the shop's city now */
+                                        online: number;
+                                    };
+                                };
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/ruxstar/deliveries/{kind}/{id}/courier-delivered": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Mark a courier's parcel delivered
+         * @description The customer's report or return time and the shop's hold start now, as with any delivery. Audited.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    kind: "print" | "shop" | "grocery";
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                kind: "print" | "shop" | "grocery";
+                                orderNo: number;
+                                item: string;
+                                /** @description The order's own status; the trip's is separate */
+                                orderStatus: string;
+                                business: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                customer: string;
+                                /** @description City and pincode */
+                                to: string;
+                                /** @description The latest trip, or null when nobody has been sent yet */
+                                trip: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    /** @description `team`: the shop's own people. `partner`: a Ruxstar partner */
+                                    carrier: "team" | "partner";
+                                    status: "offered" | "accepted" | "picked_up" | "delivered" | "cancelled";
+                                    rider: string | null;
+                                    cancel: {
+                                        by: "rider" | "shop" | "system" | "staff";
+                                        reason: string;
+                                        /** Format: date-time */
+                                        at: string;
+                                    } | null;
+                                    timeline: {
+                                        status: "offered" | "accepted" | "picked_up" | "delivered" | "cancelled";
+                                        /** Format: date-time */
+                                        at: string;
+                                    }[];
+                                } | null;
+                                /** Format: date-time */
+                                since: string;
+                                /** @description Waiting over an hour to be accepted or sent */
+                                late: boolean;
+                                /** @description The courier company that has it, when one was booked by hand */
+                                courier: {
+                                    name: string;
+                                    /** @description The tracking (AWB) number */
+                                    reference: string;
+                                    trackingUrl: string | null;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
+                                /** @description Who on the Ruxstar team is looking after it */
+                                handler: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
+                                /** @description Every trip, newest first */
+                                trips: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    /** @description `team`: the shop's own people. `partner`: a Ruxstar partner */
+                                    carrier: "team" | "partner";
+                                    status: "offered" | "accepted" | "picked_up" | "delivered" | "cancelled";
+                                    rider: string | null;
+                                    cancel: {
+                                        by: "rider" | "shop" | "system" | "staff";
+                                        reason: string;
+                                        /** Format: date-time */
+                                        at: string;
+                                    } | null;
+                                    timeline: {
+                                        status: "offered" | "accepted" | "picked_up" | "delivered" | "cancelled";
+                                        /** Format: date-time */
+                                        at: string;
+                                    }[];
+                                }[];
+                                /** @description Ruxstar partners the team can still send for this order */
+                                partnerTriesLeft: number;
+                                /** @description What to do next, in one sentence */
+                                next: string;
+                                options: {
+                                    orderStatus: string;
+                                    /** @description The order is ready and nobody has it, so a rider can be picked now */
+                                    canAssign: boolean;
+                                    reason: string | null;
+                                    /** @description People on the team with "Deliver orders" */
+                                    team: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        placeId: string;
+                                        name: string;
+                                        avatarUrl: string | null;
+                                        vehicle: {
+                                            type: "bike" | "scooter";
+                                            /** @description The number plate */
+                                            number: string;
+                                        } | null;
+                                        /** @description Delivery verified, so they can take it in the Ruxstar Delivery app */
+                                        ready: boolean;
+                                    }[];
+                                    partner: {
+                                        available: boolean;
+                                        reason: string | null;
+                                        /** @description Amount in paise */
+                                        pay: number;
+                                        distanceKm: number | null;
+                                        /** @description Partners online in the shop's city now */
+                                        online: number;
+                                    };
+                                };
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/ruxstar/deliveries/{kind}/{id}/courier-back": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Take an order back from its courier, so it can be sent another way
+         * @description When the courier didn't collect it or brought it back. The booking itself is cancelled with the courier. Audited.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    kind: "print" | "shop" | "grocery";
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        reason: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                kind: "print" | "shop" | "grocery";
+                                orderNo: number;
+                                item: string;
+                                /** @description The order's own status; the trip's is separate */
+                                orderStatus: string;
+                                business: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                customer: string;
+                                /** @description City and pincode */
+                                to: string;
+                                /** @description The latest trip, or null when nobody has been sent yet */
+                                trip: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    /** @description `team`: the shop's own people. `partner`: a Ruxstar partner */
+                                    carrier: "team" | "partner";
+                                    status: "offered" | "accepted" | "picked_up" | "delivered" | "cancelled";
+                                    rider: string | null;
+                                    cancel: {
+                                        by: "rider" | "shop" | "system" | "staff";
+                                        reason: string;
+                                        /** Format: date-time */
+                                        at: string;
+                                    } | null;
+                                    timeline: {
+                                        status: "offered" | "accepted" | "picked_up" | "delivered" | "cancelled";
+                                        /** Format: date-time */
+                                        at: string;
+                                    }[];
+                                } | null;
+                                /** Format: date-time */
+                                since: string;
+                                /** @description Waiting over an hour to be accepted or sent */
+                                late: boolean;
+                                /** @description The courier company that has it, when one was booked by hand */
+                                courier: {
+                                    name: string;
+                                    /** @description The tracking (AWB) number */
+                                    reference: string;
+                                    trackingUrl: string | null;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
+                                /** @description Who on the Ruxstar team is looking after it */
+                                handler: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
+                                /** @description Every trip, newest first */
+                                trips: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    /** @description `team`: the shop's own people. `partner`: a Ruxstar partner */
+                                    carrier: "team" | "partner";
+                                    status: "offered" | "accepted" | "picked_up" | "delivered" | "cancelled";
+                                    rider: string | null;
+                                    cancel: {
+                                        by: "rider" | "shop" | "system" | "staff";
+                                        reason: string;
+                                        /** Format: date-time */
+                                        at: string;
+                                    } | null;
+                                    timeline: {
+                                        status: "offered" | "accepted" | "picked_up" | "delivered" | "cancelled";
+                                        /** Format: date-time */
+                                        at: string;
+                                    }[];
+                                }[];
+                                /** @description Ruxstar partners the team can still send for this order */
+                                partnerTriesLeft: number;
+                                /** @description What to do next, in one sentence */
+                                next: string;
+                                options: {
+                                    orderStatus: string;
+                                    /** @description The order is ready and nobody has it, so a rider can be picked now */
+                                    canAssign: boolean;
+                                    reason: string | null;
+                                    /** @description People on the team with "Deliver orders" */
+                                    team: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        placeId: string;
+                                        name: string;
+                                        avatarUrl: string | null;
+                                        vehicle: {
+                                            type: "bike" | "scooter";
+                                            /** @description The number plate */
+                                            number: string;
+                                        } | null;
+                                        /** @description Delivery verified, so they can take it in the Ruxstar Delivery app */
+                                        ready: boolean;
+                                    }[];
+                                    partner: {
+                                        available: boolean;
+                                        reason: string | null;
+                                        /** @description Amount in paise */
+                                        pay: number;
+                                        distanceKm: number | null;
+                                        /** @description Partners online in the shop's city now */
+                                        online: number;
+                                    };
+                                };
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/ruxstar/deliveries/{kind}/{id}/handle": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Take an order's delivery on yourself, or let it go
+         * @description Shown to the rest of the team, so two people don't work on one order. It stops nobody else from acting.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    kind: "print" | "shop" | "grocery";
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        on: boolean;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                kind: "print" | "shop" | "grocery";
+                                orderNo: number;
+                                item: string;
+                                /** @description The order's own status; the trip's is separate */
+                                orderStatus: string;
+                                business: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                customer: string;
+                                /** @description City and pincode */
+                                to: string;
+                                /** @description The latest trip, or null when nobody has been sent yet */
+                                trip: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    /** @description `team`: the shop's own people. `partner`: a Ruxstar partner */
+                                    carrier: "team" | "partner";
+                                    status: "offered" | "accepted" | "picked_up" | "delivered" | "cancelled";
+                                    rider: string | null;
+                                    cancel: {
+                                        by: "rider" | "shop" | "system" | "staff";
+                                        reason: string;
+                                        /** Format: date-time */
+                                        at: string;
+                                    } | null;
+                                    timeline: {
+                                        status: "offered" | "accepted" | "picked_up" | "delivered" | "cancelled";
+                                        /** Format: date-time */
+                                        at: string;
+                                    }[];
+                                } | null;
+                                /** Format: date-time */
+                                since: string;
+                                /** @description Waiting over an hour to be accepted or sent */
+                                late: boolean;
+                                /** @description The courier company that has it, when one was booked by hand */
+                                courier: {
+                                    name: string;
+                                    /** @description The tracking (AWB) number */
+                                    reference: string;
+                                    trackingUrl: string | null;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
+                                /** @description Who on the Ruxstar team is looking after it */
+                                handler: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
                                 /** @description Every trip, newest first */
                                 trips: {
                                     /** @description MongoDB ObjectId as hex */
@@ -119178,6 +120433,15 @@ export interface paths {
                                 paidAt: string | null;
                                 /** @description Paid: refunded if the shop hasn't accepted by then */
                                 acceptBy: string | null;
+                                /** @description Set when a courier company has it, booked by the Ruxstar team */
+                                courier?: {
+                                    name: string;
+                                    /** @description The tracking (AWB) number */
+                                    reference: string;
+                                    trackingUrl: string | null;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
                                 deliveredAt: string | null;
                                 returnRule: string;
                                 /** @description The last moment to ask for a return */
@@ -119475,6 +120739,15 @@ export interface paths {
                                 paidAt: string | null;
                                 /** @description Paid: refunded if the shop hasn't accepted by then */
                                 acceptBy: string | null;
+                                /** @description Set when a courier company has it, booked by the Ruxstar team */
+                                courier?: {
+                                    name: string;
+                                    /** @description The tracking (AWB) number */
+                                    reference: string;
+                                    trackingUrl: string | null;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
                                 deliveredAt: string | null;
                                 returnRule: string;
                                 /** @description The last moment to ask for a return */
@@ -119783,6 +121056,15 @@ export interface paths {
                                 paidAt: string | null;
                                 /** @description Paid: refunded if the shop hasn't accepted by then */
                                 acceptBy: string | null;
+                                /** @description Set when a courier company has it, booked by the Ruxstar team */
+                                courier?: {
+                                    name: string;
+                                    /** @description The tracking (AWB) number */
+                                    reference: string;
+                                    trackingUrl: string | null;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
                                 deliveredAt: string | null;
                                 returnRule: string;
                                 /** @description The last moment to ask for a return */
@@ -120091,6 +121373,15 @@ export interface paths {
                                 paidAt: string | null;
                                 /** @description Paid: refunded if the shop hasn't accepted by then */
                                 acceptBy: string | null;
+                                /** @description Set when a courier company has it, booked by the Ruxstar team */
+                                courier?: {
+                                    name: string;
+                                    /** @description The tracking (AWB) number */
+                                    reference: string;
+                                    trackingUrl: string | null;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
                                 deliveredAt: string | null;
                                 returnRule: string;
                                 /** @description The last moment to ask for a return */
@@ -121092,6 +122383,15 @@ export interface paths {
                                 paidAt: string | null;
                                 /** @description Paid: refunded if the shop hasn't accepted by then */
                                 acceptBy: string | null;
+                                /** @description Set when a courier company has it, booked by the Ruxstar team */
+                                courier?: {
+                                    name: string;
+                                    /** @description The tracking (AWB) number */
+                                    reference: string;
+                                    trackingUrl: string | null;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
                                 deliveredAt: string | null;
                                 returnRule: string;
                                 /** @description The last moment to ask for a return */
@@ -121389,6 +122689,15 @@ export interface paths {
                                 paidAt: string | null;
                                 /** @description Paid: refunded if the shop hasn't accepted by then */
                                 acceptBy: string | null;
+                                /** @description Set when a courier company has it, booked by the Ruxstar team */
+                                courier?: {
+                                    name: string;
+                                    /** @description The tracking (AWB) number */
+                                    reference: string;
+                                    trackingUrl: string | null;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
                                 deliveredAt: string | null;
                                 returnRule: string;
                                 /** @description The last moment to ask for a return */
@@ -121697,6 +123006,15 @@ export interface paths {
                                 paidAt: string | null;
                                 /** @description Paid: refunded if the shop hasn't accepted by then */
                                 acceptBy: string | null;
+                                /** @description Set when a courier company has it, booked by the Ruxstar team */
+                                courier?: {
+                                    name: string;
+                                    /** @description The tracking (AWB) number */
+                                    reference: string;
+                                    trackingUrl: string | null;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
                                 deliveredAt: string | null;
                                 returnRule: string;
                                 /** @description The last moment to ask for a return */
@@ -122005,6 +123323,15 @@ export interface paths {
                                 paidAt: string | null;
                                 /** @description Paid: refunded if the shop hasn't accepted by then */
                                 acceptBy: string | null;
+                                /** @description Set when a courier company has it, booked by the Ruxstar team */
+                                courier?: {
+                                    name: string;
+                                    /** @description The tracking (AWB) number */
+                                    reference: string;
+                                    trackingUrl: string | null;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
                                 deliveredAt: string | null;
                                 returnRule: string;
                                 /** @description The last moment to ask for a return */
