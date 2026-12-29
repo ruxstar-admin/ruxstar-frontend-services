@@ -24161,8 +24161,16 @@ export interface paths {
                                 paymentPending: boolean;
                                 /** @description While placed: cancelled and refunded if the shop hasn't accepted by then */
                                 acceptBy: string | null;
-                                /** @description When the shop promised it ready: accepted plus the ready-in days */
+                                /** @description When the shop says it will be ready: accepted plus the ready-in days, or the later date it moved to */
                                 readyBy: string | null;
+                                /** @description Set when the shop needed longer: the date it first promised, and why */
+                                readyMoved?: {
+                                    /** Format: date-time */
+                                    from: string;
+                                    reason: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
                                 deliveredAt: string | null;
                                 /** @description Set when a courier company has it, booked by the Ruxstar team */
                                 courier?: {
@@ -24530,8 +24538,16 @@ export interface paths {
                                 paymentPending: boolean;
                                 /** @description While placed: cancelled and refunded if the shop hasn't accepted by then */
                                 acceptBy: string | null;
-                                /** @description When the shop promised it ready: accepted plus the ready-in days */
+                                /** @description When the shop says it will be ready: accepted plus the ready-in days, or the later date it moved to */
                                 readyBy: string | null;
+                                /** @description Set when the shop needed longer: the date it first promised, and why */
+                                readyMoved?: {
+                                    /** Format: date-time */
+                                    from: string;
+                                    reason: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
                                 deliveredAt: string | null;
                                 /** @description Set when a courier company has it, booked by the Ruxstar team */
                                 courier?: {
@@ -24848,8 +24864,333 @@ export interface paths {
                                 paymentPending: boolean;
                                 /** @description While placed: cancelled and refunded if the shop hasn't accepted by then */
                                 acceptBy: string | null;
-                                /** @description When the shop promised it ready: accepted plus the ready-in days */
+                                /** @description When the shop says it will be ready: accepted plus the ready-in days, or the later date it moved to */
                                 readyBy: string | null;
+                                /** @description Set when the shop needed longer: the date it first promised, and why */
+                                readyMoved?: {
+                                    /** Format: date-time */
+                                    from: string;
+                                    reason: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
+                                deliveredAt: string | null;
+                                /** @description Set when a courier company has it, booked by the Ruxstar team */
+                                courier?: {
+                                    name: string;
+                                    /** @description The tracking (AWB) number */
+                                    reference: string;
+                                    trackingUrl: string | null;
+                                    /** Format: date-time */
+                                    at: string;
+                                    due?: string | null;
+                                    /** @description The courier tried to deliver and couldn't. Null once the parcel moves again */
+                                    failed?: {
+                                        attempt: number;
+                                        reason: string | null;
+                                    } | null;
+                                } | null;
+                                /** @description The customer can report a problem now */
+                                canReport: boolean;
+                                /** @description The last moment to report a problem after delivery */
+                                reportUntil: string | null;
+                                /** @description The last moment the customer can write or change a review: 30 days after delivery. Null when it can't be reviewed now */
+                                reviewUntil: string | null;
+                                problem: {
+                                    kind: "not_received" | "wrong_item" | "poor_quality" | "damaged" | "other";
+                                    note: string;
+                                    photos: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        /** @description Opens the photo without signing in; works for 10 minutes */
+                                        url: string;
+                                    }[];
+                                    status: "open" | "resolved";
+                                    /** Format: date-time */
+                                    reportedAt: string;
+                                    resolution: {
+                                        outcome: "refunded" | "partial" | "dismissed";
+                                        /** @description Amount in paise */
+                                        amount: number;
+                                        /** @description Ruxstar's answer, shown to the customer and the shop */
+                                        note: string;
+                                        /** Format: date-time */
+                                        at: string;
+                                    } | null;
+                                } | null;
+                                /** @description GST invoices and credit notes for it, oldest first. Open one with its invoice routes. */
+                                invoices?: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    /** @description tax_invoice: a sale with GST. bill_of_supply: a sale without GST, when the seller has no GSTIN. credit_note: money refunded against an invoice. */
+                                    kind: "tax_invoice" | "bill_of_supply" | "credit_note";
+                                    number: string;
+                                    /** @description Whose document it is: the business's, or Ruxstar's */
+                                    issuer: "vendor" | "ruxstar";
+                                    /** @description supply: what was bought. fee: Ruxstar's platform fee. */
+                                    role: "supply" | "fee";
+                                    /** @description Amount in paise */
+                                    total: number;
+                                    /** @description Credit notes: the refund behind it */
+                                    refundId: string | null;
+                                    /** Format: date-time */
+                                    issuedAt: string;
+                                }[];
+                                /** Format: date-time */
+                                createdAt: string;
+                                /** Format: date-time */
+                                updatedAt: string;
+                                price: {
+                                    /** @description Pieces, or pages times copies for documents */
+                                    units: number;
+                                    /** @description Amount in paise */
+                                    unitPrice: number;
+                                    /** @description Amount in paise */
+                                    extrasPerUnit: number;
+                                    /** @description The chosen options that `extrasPerUnit` adds up, each priced per unit. Missing on older orders */
+                                    extras?: {
+                                        option: string;
+                                        value: string;
+                                        /** @description Amount in paise */
+                                        price: number;
+                                    }[];
+                                    /** @description Amount in paise */
+                                    items: number;
+                                    /** @description Amount in paise. Taken off the items by the coupon. */
+                                    discount: number;
+                                    coupon: {
+                                        code: string;
+                                        /** @description Who pays for the discount: Ruxstar, or the vendor out of their share */
+                                        fundedBy: "ruxstar" | "vendor";
+                                        /** @description "Ruxstar offer" or "Shop offer" */
+                                        label: string;
+                                    } | null;
+                                    /** @description Amount in paise */
+                                    platformFee: number;
+                                    /** @description Amount in paise. The shop's delivery fee. */
+                                    delivery: number;
+                                    /** @description Road km the delivery fee was worked out on; null when not known */
+                                    deliveryKm: number | null;
+                                    /** @description Amount in paise. The items less the discount, plus delivery and the platform fee. */
+                                    total: number;
+                                    commissionBps: number;
+                                    /** @description Amount in paise. On the items, or on the items less the discount when the coupon is yours. */
+                                    commission: number;
+                                    /** @description Amount in paise. Items and delivery less commission, and less the discount when the coupon is yours. */
+                                    payout: number;
+                                    /** @description Amount in paise. The payout less partial refunds and a Ruxstar partner's pay; 0 once the order is refunded, turned down or cancelled. */
+                                    payoutLeft: number;
+                                };
+                                /** @description When your share becomes available: 48 hours after delivery, later while a problem is open */
+                                releaseAt: string | null;
+                                releasedAt: string | null;
+                                /** @description Amount in paise. The most you can refund now; 0 once your share is released. */
+                                refundable: number;
+                                /** @description Null while the shop delivers it itself. The last job stays here after it is cancelled */
+                                delivery: {
+                                    /** @description Someone on the shop's team, or a Ruxstar delivery partner */
+                                    carrier: "team" | "partner";
+                                    /** @description `offered` waits for a rider to accept; `cancelled` sent it back to the shop */
+                                    status: "offered" | "accepted" | "picked_up" | "delivered" | "cancelled";
+                                    /** @description Once someone accepted it */
+                                    rider: {
+                                        name: string;
+                                        avatarUrl: string | null;
+                                        /** @description To call them about the delivery */
+                                        phone: string;
+                                        vehicle: {
+                                            type: "bike" | "scooter";
+                                            /** @description The number plate */
+                                            number: string;
+                                        };
+                                    } | null;
+                                    /** @description MongoDB ObjectId as hex */
+                                    jobId: string;
+                                    /** @description Amount in paise. To the Ruxstar partner, out of your share at delivery; 0 for your team */
+                                    pay: number;
+                                    /** @description A partner offer nobody accepts is cancelled then */
+                                    offerUntil: string | null;
+                                } | null;
+                                /** @description Automatic delivery, while it is at work */
+                                sending?: {
+                                    /** @description finding: being offered to the next one who can take it. courier: a courier company is booked. returning: it couldn't deliver. stuck: nobody could take it */
+                                    state: "finding" | "courier" | "returning" | "stuck";
+                                    /** @description Who was asked last */
+                                    turn: ("team" | "partner" | "courier") | null;
+                                    why: string | null;
+                                    /** @description The parcel's weight and size are known */
+                                    hasParcel: boolean;
+                                    courier: {
+                                        name: string;
+                                        /** @description Amount in paise. Out of the shop's share */
+                                        charge: number;
+                                        status: string | null;
+                                        labelUrl: string | null;
+                                        /** @description The Ruxstar team can still cancel it: the courier hasn't collected it */
+                                        canCancel: boolean;
+                                    } | null;
+                                } | null;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/vendor/orders/{id}/ready-date": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Tell the customer an order needs longer
+         * @description While it is accepted or printing. It moves on from the date shown now, to at most 30 days after the first one you promised. The customer is told, and can still report the order late from that first date.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** @description Days after the ready date shown now, or after today once that has passed */
+                        days: number;
+                        /** @description The customer sees it */
+                        reason: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                orderNo: number;
+                                shop: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                /** @enum {unknown} */
+                                product: "tshirts" | "hoodies" | "jerseys" | "business_cards" | "posters" | "flex_banners" | "stickers" | "invitations" | "photo_prints" | "documents";
+                                productLabel: string;
+                                pricing: "per_unit" | "per_page";
+                                options: {
+                                    [key: string]: string;
+                                };
+                                colour: ("bw" | "color") | null;
+                                quantity: number;
+                                files: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    contentType: "application/pdf" | "image/jpeg" | "image/png";
+                                    bytes: number;
+                                    /** @description PDF pages to print; 1 for a photo */
+                                    pages: number;
+                                    /** @description On an order, when only some of the PDF's pages were chosen, like `1-3, 5`. The file then opens with just those pages */
+                                    pageRange?: string;
+                                    /** @description A password-protected PDF: pages can't be chosen, so all of them print */
+                                    locked?: boolean;
+                                }[];
+                                method: "delivery" | "pickup";
+                                /** @description Where it goes. On a pickup, who collects it and where the shop is */
+                                address: {
+                                    name: string;
+                                    /** @description 10 digits */
+                                    phone: string;
+                                    /** @description House, street and area */
+                                    line: string;
+                                    /** @description A gate, block or landmark, so the rider can find the door. Null when there isn't one. */
+                                    landmark?: string | null;
+                                    city: string;
+                                    pincode: string;
+                                    point: {
+                                        lat: number;
+                                        lng: number;
+                                    } | null;
+                                };
+                                note: string | null;
+                                /** @description `placed` is paid and waiting for the shop; `rejected` and `cancelled` after payment are refunded. `refunded` is an accepted order Ruxstar refunded in full. */
+                                status: "awaiting_payment" | "placed" | "accepted" | "printing" | "ready" | "out_for_delivery" | "delivered" | "rejected" | "cancelled" | "refunded";
+                                timeline: {
+                                    /** @description `placed` is paid and waiting for the shop; `rejected` and `cancelled` after payment are refunded. `refunded` is an accepted order Ruxstar refunded in full. */
+                                    status: "awaiting_payment" | "placed" | "accepted" | "printing" | "ready" | "out_for_delivery" | "delivered" | "rejected" | "cancelled" | "refunded";
+                                    /** Format: date-time */
+                                    at: string;
+                                }[];
+                                paidAt: string | null;
+                                paymentId: string | null;
+                                /** @description Oldest first */
+                                refunds: {
+                                    /** @description Amount in paise */
+                                    amount: number;
+                                    /** @description Partial refunds come out of the shop's share */
+                                    kind: "full" | "partial";
+                                    reason: string | null;
+                                    status: "pending" | "done";
+                                    /** Format: date-time */
+                                    at: string;
+                                }[];
+                                /** @description Amount in paise */
+                                refunded: number;
+                                reason: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
+                                /** @description While placed: cancelled and refunded if the shop hasn't accepted by then */
+                                acceptBy: string | null;
+                                /** @description When the shop says it will be ready: accepted plus the ready-in days, or the later date it moved to */
+                                readyBy: string | null;
+                                /** @description Set when the shop needed longer: the date it first promised, and why */
+                                readyMoved?: {
+                                    /** Format: date-time */
+                                    from: string;
+                                    reason: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
                                 deliveredAt: string | null;
                                 /** @description Set when a courier company has it, booked by the Ruxstar team */
                                 courier?: {
@@ -25157,8 +25498,16 @@ export interface paths {
                                 paymentPending: boolean;
                                 /** @description While placed: cancelled and refunded if the shop hasn't accepted by then */
                                 acceptBy: string | null;
-                                /** @description When the shop promised it ready: accepted plus the ready-in days */
+                                /** @description When the shop says it will be ready: accepted plus the ready-in days, or the later date it moved to */
                                 readyBy: string | null;
+                                /** @description Set when the shop needed longer: the date it first promised, and why */
+                                readyMoved?: {
+                                    /** Format: date-time */
+                                    from: string;
+                                    reason: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
                                 deliveredAt: string | null;
                                 /** @description Set when a courier company has it, booked by the Ruxstar team */
                                 courier?: {
@@ -25548,8 +25897,16 @@ export interface paths {
                                 paymentPending: boolean;
                                 /** @description While placed: cancelled and refunded if the shop hasn't accepted by then */
                                 acceptBy: string | null;
-                                /** @description When the shop promised it ready: accepted plus the ready-in days */
+                                /** @description When the shop says it will be ready: accepted plus the ready-in days, or the later date it moved to */
                                 readyBy: string | null;
+                                /** @description Set when the shop needed longer: the date it first promised, and why */
+                                readyMoved?: {
+                                    /** Format: date-time */
+                                    from: string;
+                                    reason: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
                                 deliveredAt: string | null;
                                 /** @description Set when a courier company has it, booked by the Ruxstar team */
                                 courier?: {
@@ -25830,8 +26187,16 @@ export interface paths {
                                 paymentPending: boolean;
                                 /** @description While placed: cancelled and refunded if the shop hasn't accepted by then */
                                 acceptBy: string | null;
-                                /** @description When the shop promised it ready: accepted plus the ready-in days */
+                                /** @description When the shop says it will be ready: accepted plus the ready-in days, or the later date it moved to */
                                 readyBy: string | null;
+                                /** @description Set when the shop needed longer: the date it first promised, and why */
+                                readyMoved?: {
+                                    /** Format: date-time */
+                                    from: string;
+                                    reason: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
                                 deliveredAt: string | null;
                                 /** @description Set when a courier company has it, booked by the Ruxstar team */
                                 courier?: {
@@ -50060,8 +50425,16 @@ export interface paths {
                                 paymentPending: boolean;
                                 /** @description While placed: cancelled and refunded if the shop hasn't accepted by then */
                                 acceptBy: string | null;
-                                /** @description When the shop promised it ready: accepted plus the ready-in days */
+                                /** @description When the shop says it will be ready: accepted plus the ready-in days, or the later date it moved to */
                                 readyBy: string | null;
+                                /** @description Set when the shop needed longer: the date it first promised, and why */
+                                readyMoved?: {
+                                    /** Format: date-time */
+                                    from: string;
+                                    reason: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
                                 deliveredAt: string | null;
                                 /** @description Set when a courier company has it, booked by the Ruxstar team */
                                 courier?: {
@@ -50370,8 +50743,16 @@ export interface paths {
                                     paymentPending: boolean;
                                     /** @description While placed: cancelled and refunded if the shop hasn't accepted by then */
                                     acceptBy: string | null;
-                                    /** @description When the shop promised it ready: accepted plus the ready-in days */
+                                    /** @description When the shop says it will be ready: accepted plus the ready-in days, or the later date it moved to */
                                     readyBy: string | null;
+                                    /** @description Set when the shop needed longer: the date it first promised, and why */
+                                    readyMoved?: {
+                                        /** Format: date-time */
+                                        from: string;
+                                        reason: string;
+                                        /** Format: date-time */
+                                        at: string;
+                                    } | null;
                                     deliveredAt: string | null;
                                     /** @description Set when a courier company has it, booked by the Ruxstar team */
                                     courier?: {
@@ -50706,8 +51087,16 @@ export interface paths {
                                 paymentPending: boolean;
                                 /** @description While placed: cancelled and refunded if the shop hasn't accepted by then */
                                 acceptBy: string | null;
-                                /** @description When the shop promised it ready: accepted plus the ready-in days */
+                                /** @description When the shop says it will be ready: accepted plus the ready-in days, or the later date it moved to */
                                 readyBy: string | null;
+                                /** @description Set when the shop needed longer: the date it first promised, and why */
+                                readyMoved?: {
+                                    /** Format: date-time */
+                                    from: string;
+                                    reason: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
                                 deliveredAt: string | null;
                                 /** @description Set when a courier company has it, booked by the Ruxstar team */
                                 courier?: {
@@ -50972,8 +51361,16 @@ export interface paths {
                                 paymentPending: boolean;
                                 /** @description While placed: cancelled and refunded if the shop hasn't accepted by then */
                                 acceptBy: string | null;
-                                /** @description When the shop promised it ready: accepted plus the ready-in days */
+                                /** @description When the shop says it will be ready: accepted plus the ready-in days, or the later date it moved to */
                                 readyBy: string | null;
+                                /** @description Set when the shop needed longer: the date it first promised, and why */
+                                readyMoved?: {
+                                    /** Format: date-time */
+                                    from: string;
+                                    reason: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
                                 deliveredAt: string | null;
                                 /** @description Set when a courier company has it, booked by the Ruxstar team */
                                 courier?: {
@@ -51313,8 +51710,16 @@ export interface paths {
                                 paymentPending: boolean;
                                 /** @description While placed: cancelled and refunded if the shop hasn't accepted by then */
                                 acceptBy: string | null;
-                                /** @description When the shop promised it ready: accepted plus the ready-in days */
+                                /** @description When the shop says it will be ready: accepted plus the ready-in days, or the later date it moved to */
                                 readyBy: string | null;
+                                /** @description Set when the shop needed longer: the date it first promised, and why */
+                                readyMoved?: {
+                                    /** Format: date-time */
+                                    from: string;
+                                    reason: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
                                 deliveredAt: string | null;
                                 /** @description Set when a courier company has it, booked by the Ruxstar team */
                                 courier?: {
@@ -51577,8 +51982,16 @@ export interface paths {
                                 paymentPending: boolean;
                                 /** @description While placed: cancelled and refunded if the shop hasn't accepted by then */
                                 acceptBy: string | null;
-                                /** @description When the shop promised it ready: accepted plus the ready-in days */
+                                /** @description When the shop says it will be ready: accepted plus the ready-in days, or the later date it moved to */
                                 readyBy: string | null;
+                                /** @description Set when the shop needed longer: the date it first promised, and why */
+                                readyMoved?: {
+                                    /** Format: date-time */
+                                    from: string;
+                                    reason: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
                                 deliveredAt: string | null;
                                 /** @description Set when a courier company has it, booked by the Ruxstar team */
                                 courier?: {
@@ -52232,6 +52645,115 @@ export interface paths {
                             meta: {
                                 requestId: string;
                                 nextCursor: string | null;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/pod/shops/nearest": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The nearest open print shop that makes a product
+         * @description For a customer who lets Ruxstar pick. No sign-in needed. Open shops within 30 km that can deliver now or offer pickup; at the same distance the better rated one. Never your own shop. Whether it reaches an address is still checked when ordering.
+         */
+        get: {
+            parameters: {
+                query: {
+                    product: "tshirts" | "hoodies" | "jerseys" | "business_cards" | "posters" | "flex_banners" | "stickers" | "invitations" | "photo_prints" | "documents";
+                    lat: number;
+                    lng: number;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @description Null when no open shop nearby prints it */
+                            data: {
+                                shop: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    /**
+                                     * @description Belongs to one module; GET /v1/vendor/catalog lists them
+                                     * @enum {unknown}
+                                     */
+                                    type: "print_shop" | "concert" | "sports_event" | "meetup" | "coaching" | "pg" | "hostel" | "coliving" | "turf" | "sports_complex" | "court" | "clothing" | "electronics" | "grocery" | "gifts" | "bakery" | "general_store" | "supermarket" | "kirana" | "fruits_vegetables" | "dairy" | "freelancer" | "salon" | "spa" | "barber" | "beauty_parlour" | "clinic" | "dental" | "hospital" | "diagnostic" | "function_hall" | "banquet_hall" | "convention_centre" | "party_hall" | "gym" | "fitness_studio";
+                                    typeLabel: string;
+                                    cover: {
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                        /** @description Narrower copies of the same photo, narrowest first, for grids and small screens. Empty for photos posted before they existed. */
+                                        smaller: {
+                                            url: string;
+                                            width: number;
+                                            height: number;
+                                        }[];
+                                    } | null;
+                                    area: string | null;
+                                    city: string;
+                                    state: string;
+                                    /** @description Taking orders now */
+                                    open: boolean;
+                                    deliversEverywhere: boolean;
+                                    fromPrice: number | null;
+                                    fromUnit: ("unit" | "page") | null;
+                                    /** @description Usual days to get an order ready; 0 is the same day */
+                                    turnaroundDays: number;
+                                    products: ("tshirts" | "hoodies" | "jerseys" | "business_cards" | "posters" | "flex_banners" | "stickers" | "invitations" | "photo_prints" | "documents")[];
+                                    /** @description Live reviews */
+                                    rating: {
+                                        /** @description To one decimal; null until there are 3 reviews */
+                                        average: number | null;
+                                        count: number;
+                                    };
+                                };
+                                /** @description About how far by road, in whole km */
+                                km: number;
+                            } | null;
+                            meta: {
+                                requestId: string;
                             };
                         };
                     };
@@ -102743,8 +103265,16 @@ export interface paths {
                                 paymentPending: boolean;
                                 /** @description While placed: cancelled and refunded if the shop hasn't accepted by then */
                                 acceptBy: string | null;
-                                /** @description When the shop promised it ready: accepted plus the ready-in days */
+                                /** @description When the shop says it will be ready: accepted plus the ready-in days, or the later date it moved to */
                                 readyBy: string | null;
+                                /** @description Set when the shop needed longer: the date it first promised, and why */
+                                readyMoved?: {
+                                    /** Format: date-time */
+                                    from: string;
+                                    reason: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
                                 deliveredAt: string | null;
                                 /** @description Set when a courier company has it, booked by the Ruxstar team */
                                 courier?: {
@@ -103040,8 +103570,16 @@ export interface paths {
                                 paymentPending: boolean;
                                 /** @description While placed: cancelled and refunded if the shop hasn't accepted by then */
                                 acceptBy: string | null;
-                                /** @description When the shop promised it ready: accepted plus the ready-in days */
+                                /** @description When the shop says it will be ready: accepted plus the ready-in days, or the later date it moved to */
                                 readyBy: string | null;
+                                /** @description Set when the shop needed longer: the date it first promised, and why */
+                                readyMoved?: {
+                                    /** Format: date-time */
+                                    from: string;
+                                    reason: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
                                 deliveredAt: string | null;
                                 /** @description Set when a courier company has it, booked by the Ruxstar team */
                                 courier?: {
@@ -103357,8 +103895,332 @@ export interface paths {
                                 paymentPending: boolean;
                                 /** @description While placed: cancelled and refunded if the shop hasn't accepted by then */
                                 acceptBy: string | null;
-                                /** @description When the shop promised it ready: accepted plus the ready-in days */
+                                /** @description When the shop says it will be ready: accepted plus the ready-in days, or the later date it moved to */
                                 readyBy: string | null;
+                                /** @description Set when the shop needed longer: the date it first promised, and why */
+                                readyMoved?: {
+                                    /** Format: date-time */
+                                    from: string;
+                                    reason: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
+                                deliveredAt: string | null;
+                                /** @description Set when a courier company has it, booked by the Ruxstar team */
+                                courier?: {
+                                    name: string;
+                                    /** @description The tracking (AWB) number */
+                                    reference: string;
+                                    trackingUrl: string | null;
+                                    /** Format: date-time */
+                                    at: string;
+                                    due?: string | null;
+                                    /** @description The courier tried to deliver and couldn't. Null once the parcel moves again */
+                                    failed?: {
+                                        attempt: number;
+                                        reason: string | null;
+                                    } | null;
+                                } | null;
+                                /** @description The customer can report a problem now */
+                                canReport: boolean;
+                                /** @description The last moment to report a problem after delivery */
+                                reportUntil: string | null;
+                                /** @description The last moment the customer can write or change a review: 30 days after delivery. Null when it can't be reviewed now */
+                                reviewUntil: string | null;
+                                problem: {
+                                    kind: "not_received" | "wrong_item" | "poor_quality" | "damaged" | "other";
+                                    note: string;
+                                    photos: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        /** @description Opens the photo without signing in; works for 10 minutes */
+                                        url: string;
+                                    }[];
+                                    status: "open" | "resolved";
+                                    /** Format: date-time */
+                                    reportedAt: string;
+                                    resolution: {
+                                        outcome: "refunded" | "partial" | "dismissed";
+                                        /** @description Amount in paise */
+                                        amount: number;
+                                        /** @description Ruxstar's answer, shown to the customer and the shop */
+                                        note: string;
+                                        /** Format: date-time */
+                                        at: string;
+                                    } | null;
+                                } | null;
+                                /** @description GST invoices and credit notes for it, oldest first. Open one with its invoice routes. */
+                                invoices?: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    /** @description tax_invoice: a sale with GST. bill_of_supply: a sale without GST, when the seller has no GSTIN. credit_note: money refunded against an invoice. */
+                                    kind: "tax_invoice" | "bill_of_supply" | "credit_note";
+                                    number: string;
+                                    /** @description Whose document it is: the business's, or Ruxstar's */
+                                    issuer: "vendor" | "ruxstar";
+                                    /** @description supply: what was bought. fee: Ruxstar's platform fee. */
+                                    role: "supply" | "fee";
+                                    /** @description Amount in paise */
+                                    total: number;
+                                    /** @description Credit notes: the refund behind it */
+                                    refundId: string | null;
+                                    /** Format: date-time */
+                                    issuedAt: string;
+                                }[];
+                                /** Format: date-time */
+                                createdAt: string;
+                                /** Format: date-time */
+                                updatedAt: string;
+                                price: {
+                                    /** @description Pieces, or pages times copies for documents */
+                                    units: number;
+                                    /** @description Amount in paise */
+                                    unitPrice: number;
+                                    /** @description Amount in paise */
+                                    extrasPerUnit: number;
+                                    /** @description The chosen options that `extrasPerUnit` adds up, each priced per unit. Missing on older orders */
+                                    extras?: {
+                                        option: string;
+                                        value: string;
+                                        /** @description Amount in paise */
+                                        price: number;
+                                    }[];
+                                    /** @description Amount in paise */
+                                    items: number;
+                                    /** @description Amount in paise. Taken off the items by the coupon. */
+                                    discount: number;
+                                    coupon: {
+                                        code: string;
+                                        /** @description Who pays for the discount: Ruxstar, or the vendor out of their share */
+                                        fundedBy: "ruxstar" | "vendor";
+                                        /** @description "Ruxstar offer" or "Shop offer" */
+                                        label: string;
+                                    } | null;
+                                    /** @description Amount in paise */
+                                    platformFee: number;
+                                    /** @description Amount in paise. The shop's delivery fee. */
+                                    delivery: number;
+                                    /** @description Road km the delivery fee was worked out on; null when not known */
+                                    deliveryKm: number | null;
+                                    /** @description Amount in paise. The items less the discount, plus delivery and the platform fee. */
+                                    total: number;
+                                    commissionBps: number | null;
+                                    commission: number | null;
+                                    payout: number | null;
+                                    payoutLeft: number | null;
+                                };
+                                releaseAt: string | null;
+                                releasedAt: string | null;
+                                /** @description Amount in paise. The most you can refund now; 0 without permission to refund, or once the shop's share is released. */
+                                refundable: number;
+                                /** @description Null while the shop delivers it itself. The last job stays here after it is cancelled */
+                                delivery: {
+                                    /** @description Someone on the shop's team, or a Ruxstar delivery partner */
+                                    carrier: "team" | "partner";
+                                    /** @description `offered` waits for a rider to accept; `cancelled` sent it back to the shop */
+                                    status: "offered" | "accepted" | "picked_up" | "delivered" | "cancelled";
+                                    /** @description Once someone accepted it */
+                                    rider: {
+                                        name: string;
+                                        avatarUrl: string | null;
+                                        /** @description To call them about the delivery */
+                                        phone: string;
+                                        vehicle: {
+                                            type: "bike" | "scooter";
+                                            /** @description The number plate */
+                                            number: string;
+                                        };
+                                    } | null;
+                                    /** @description MongoDB ObjectId as hex */
+                                    jobId: string;
+                                    /** @description Amount in paise. To the Ruxstar partner, out of your share at delivery; 0 for your team */
+                                    pay: number;
+                                    /** @description A partner offer nobody accepts is cancelled then */
+                                    offerUntil: string | null;
+                                } | null;
+                                sending?: {
+                                    /** @description finding: being offered to the next one who can take it. courier: a courier company is booked. returning: it couldn't deliver. stuck: nobody could take it */
+                                    state: "finding" | "courier" | "returning" | "stuck";
+                                    /** @description Who was asked last */
+                                    turn: ("team" | "partner" | "courier") | null;
+                                    why: string | null;
+                                    /** @description The parcel's weight and size are known */
+                                    hasParcel: boolean;
+                                    courier: {
+                                        name: string;
+                                        /** @description Amount in paise. Out of the shop's share */
+                                        charge: number;
+                                        status: string | null;
+                                        labelUrl: string | null;
+                                        /** @description The Ruxstar team can still cancel it: the courier hasn't collected it */
+                                        canCancel: boolean;
+                                    } | null;
+                                } | null;
+                                /** @description MongoDB ObjectId as hex */
+                                placeId: string;
+                                /** @description What you may do at this shop */
+                                permissions: ("orders.view" | "orders.move" | "orders.reject" | "orders.refund" | "earnings.view" | "shop.open" | "shop.catalog" | "shop.details" | "coupons.manage" | "posts.create" | "reviews.reply" | "orders.deliver" | "tickets.scan" | "tickets.guests" | "classes.view" | "classes.attendance" | "classes.message" | "classes.materials" | "classes.reschedule" | "turf.bookings" | "turf.block" | "turf.cancel" | "turf.prices" | "turf.arrivals" | "stays.reservations" | "stays.movein" | "stays.beds" | "stays.cancel" | "stays.listing" | "store.orders" | "store.move" | "store.cancel" | "store.returns" | "store.products" | "store.stock" | "grocery.orders" | "grocery.move" | "grocery.cancel" | "grocery.returns" | "grocery.products" | "grocery.stock" | "salon.bookings" | "salon.block" | "salon.cancel" | "salon.arrivals" | "clinic.bookings" | "clinic.block" | "clinic.cancel" | "clinic.arrivals" | "halls.bookings" | "halls.block" | "halls.cancel" | "halls.visits" | "gym.members" | "gym.checkin" | "gym.cancel")[];
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/employment/orders/{id}/ready-date": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Tell the customer an order needs longer
+         * @description Needs "Accept and move orders". The same as the owner.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** @description Days after the ready date shown now, or after today once that has passed */
+                        days: number;
+                        /** @description The customer sees it */
+                        reason: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                orderNo: number;
+                                shop: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                /** @enum {unknown} */
+                                product: "tshirts" | "hoodies" | "jerseys" | "business_cards" | "posters" | "flex_banners" | "stickers" | "invitations" | "photo_prints" | "documents";
+                                productLabel: string;
+                                pricing: "per_unit" | "per_page";
+                                options: {
+                                    [key: string]: string;
+                                };
+                                colour: ("bw" | "color") | null;
+                                quantity: number;
+                                files: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    contentType: "application/pdf" | "image/jpeg" | "image/png";
+                                    bytes: number;
+                                    /** @description PDF pages to print; 1 for a photo */
+                                    pages: number;
+                                    /** @description On an order, when only some of the PDF's pages were chosen, like `1-3, 5`. The file then opens with just those pages */
+                                    pageRange?: string;
+                                    /** @description A password-protected PDF: pages can't be chosen, so all of them print */
+                                    locked?: boolean;
+                                }[];
+                                method: "delivery" | "pickup";
+                                /** @description Where it goes. On a pickup, who collects it and where the shop is */
+                                address: {
+                                    name: string;
+                                    /** @description 10 digits */
+                                    phone: string;
+                                    /** @description House, street and area */
+                                    line: string;
+                                    /** @description A gate, block or landmark, so the rider can find the door. Null when there isn't one. */
+                                    landmark?: string | null;
+                                    city: string;
+                                    pincode: string;
+                                    point: {
+                                        lat: number;
+                                        lng: number;
+                                    } | null;
+                                };
+                                note: string | null;
+                                /** @description `placed` is paid and waiting for the shop; `rejected` and `cancelled` after payment are refunded. `refunded` is an accepted order Ruxstar refunded in full. */
+                                status: "awaiting_payment" | "placed" | "accepted" | "printing" | "ready" | "out_for_delivery" | "delivered" | "rejected" | "cancelled" | "refunded";
+                                timeline: {
+                                    /** @description `placed` is paid and waiting for the shop; `rejected` and `cancelled` after payment are refunded. `refunded` is an accepted order Ruxstar refunded in full. */
+                                    status: "awaiting_payment" | "placed" | "accepted" | "printing" | "ready" | "out_for_delivery" | "delivered" | "rejected" | "cancelled" | "refunded";
+                                    /** Format: date-time */
+                                    at: string;
+                                }[];
+                                paidAt: string | null;
+                                paymentId: string | null;
+                                /** @description Oldest first */
+                                refunds: {
+                                    /** @description Amount in paise */
+                                    amount: number;
+                                    /** @description Partial refunds come out of the shop's share */
+                                    kind: "full" | "partial";
+                                    reason: string | null;
+                                    status: "pending" | "done";
+                                    /** Format: date-time */
+                                    at: string;
+                                }[];
+                                /** @description Amount in paise */
+                                refunded: number;
+                                reason: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
+                                /** @description While placed: cancelled and refunded if the shop hasn't accepted by then */
+                                acceptBy: string | null;
+                                /** @description When the shop says it will be ready: accepted plus the ready-in days, or the later date it moved to */
+                                readyBy: string | null;
+                                /** @description Set when the shop needed longer: the date it first promised, and why */
+                                readyMoved?: {
+                                    /** Format: date-time */
+                                    from: string;
+                                    reason: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
                                 deliveredAt: string | null;
                                 /** @description Set when a courier company has it, booked by the Ruxstar team */
                                 courier?: {
@@ -103665,8 +104527,16 @@ export interface paths {
                                 paymentPending: boolean;
                                 /** @description While placed: cancelled and refunded if the shop hasn't accepted by then */
                                 acceptBy: string | null;
-                                /** @description When the shop promised it ready: accepted plus the ready-in days */
+                                /** @description When the shop says it will be ready: accepted plus the ready-in days, or the later date it moved to */
                                 readyBy: string | null;
+                                /** @description Set when the shop needed longer: the date it first promised, and why */
+                                readyMoved?: {
+                                    /** Format: date-time */
+                                    from: string;
+                                    reason: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
                                 deliveredAt: string | null;
                                 /** @description Set when a courier company has it, booked by the Ruxstar team */
                                 courier?: {
@@ -104055,8 +104925,16 @@ export interface paths {
                                 paymentPending: boolean;
                                 /** @description While placed: cancelled and refunded if the shop hasn't accepted by then */
                                 acceptBy: string | null;
-                                /** @description When the shop promised it ready: accepted plus the ready-in days */
+                                /** @description When the shop says it will be ready: accepted plus the ready-in days, or the later date it moved to */
                                 readyBy: string | null;
+                                /** @description Set when the shop needed longer: the date it first promised, and why */
+                                readyMoved?: {
+                                    /** Format: date-time */
+                                    from: string;
+                                    reason: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
                                 deliveredAt: string | null;
                                 /** @description Set when a courier company has it, booked by the Ruxstar team */
                                 courier?: {
@@ -104339,8 +105217,16 @@ export interface paths {
                                 paymentPending: boolean;
                                 /** @description While placed: cancelled and refunded if the shop hasn't accepted by then */
                                 acceptBy: string | null;
-                                /** @description When the shop promised it ready: accepted plus the ready-in days */
+                                /** @description When the shop says it will be ready: accepted plus the ready-in days, or the later date it moved to */
                                 readyBy: string | null;
+                                /** @description Set when the shop needed longer: the date it first promised, and why */
+                                readyMoved?: {
+                                    /** Format: date-time */
+                                    from: string;
+                                    reason: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
                                 deliveredAt: string | null;
                                 /** @description Set when a courier company has it, booked by the Ruxstar team */
                                 courier?: {
@@ -111739,8 +112625,16 @@ export interface paths {
                                 paymentPending: boolean;
                                 /** @description While placed: cancelled and refunded if the shop hasn't accepted by then */
                                 acceptBy: string | null;
-                                /** @description When the shop promised it ready: accepted plus the ready-in days */
+                                /** @description When the shop says it will be ready: accepted plus the ready-in days, or the later date it moved to */
                                 readyBy: string | null;
+                                /** @description Set when the shop needed longer: the date it first promised, and why */
+                                readyMoved?: {
+                                    /** Format: date-time */
+                                    from: string;
+                                    reason: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
                                 deliveredAt: string | null;
                                 /** @description Set when a courier company has it, booked by the Ruxstar team */
                                 courier?: {
@@ -112048,8 +112942,16 @@ export interface paths {
                                 paymentPending: boolean;
                                 /** @description While placed: cancelled and refunded if the shop hasn't accepted by then */
                                 acceptBy: string | null;
-                                /** @description When the shop promised it ready: accepted plus the ready-in days */
+                                /** @description When the shop says it will be ready: accepted plus the ready-in days, or the later date it moved to */
                                 readyBy: string | null;
+                                /** @description Set when the shop needed longer: the date it first promised, and why */
+                                readyMoved?: {
+                                    /** Format: date-time */
+                                    from: string;
+                                    reason: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
                                 deliveredAt: string | null;
                                 /** @description Set when a courier company has it, booked by the Ruxstar team */
                                 courier?: {
@@ -112372,8 +113274,16 @@ export interface paths {
                                 paymentPending: boolean;
                                 /** @description While placed: cancelled and refunded if the shop hasn't accepted by then */
                                 acceptBy: string | null;
-                                /** @description When the shop promised it ready: accepted plus the ready-in days */
+                                /** @description When the shop says it will be ready: accepted plus the ready-in days, or the later date it moved to */
                                 readyBy: string | null;
+                                /** @description Set when the shop needed longer: the date it first promised, and why */
+                                readyMoved?: {
+                                    /** Format: date-time */
+                                    from: string;
+                                    reason: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
                                 deliveredAt: string | null;
                                 /** @description Set when a courier company has it, booked by the Ruxstar team */
                                 courier?: {

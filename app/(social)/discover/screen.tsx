@@ -8,6 +8,7 @@ import { Empty } from "@/components/social/PostList";
 import { useMe, useOnSignedOut } from "@/components/social/session";
 import { useNearEnd, usePages } from "@/components/social/use-pages";
 import { FilterRow, FilterSelect } from "@/components/shop/FilterSelect";
+import { NearestShop } from "@/components/shop/NearestShop";
 import { ShopCard, ShopCardSkeleton } from "@/components/shop/ShopCard";
 import { formError } from "@/lib/api/account";
 import {
@@ -357,7 +358,10 @@ export function DiscoverScreen({ initialCategory = null }: { initialCategory?: B
           <ButtonLink href={`/signin?next=${encodeURIComponent("/discover?category=pod")}`}>Sign in</ButtonLink>
         </Empty>
       ) : shown === "pod" ? (
-        <Results key={`${q}|${product}`} filters={filters} />
+        <>
+          <NearestShop key={product} product={product} />
+          <Results key={`${q}|${product}`} filters={filters} />
+        </>
       ) : categories ? (
         <AllBusinesses key={q} modules={browsable} beta={beta} q={q} onPick={pickCategory} />
       ) : catalogError ? (

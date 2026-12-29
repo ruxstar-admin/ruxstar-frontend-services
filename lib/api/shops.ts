@@ -20,6 +20,10 @@ export const shops = async (filters: ShopFilters, cursor?: string): Promise<Page
 
 export const getShop = async (id: string) => (await signedIn(() => unwrap(api.GET("/v1/pod/shops/{id}", { params: { path: { id } } })))).data;
 
+/** The nearest open shop that prints it, and about how far it is by road; null when none is near. */
+export const nearestShop = async (product: PodProduct, at: { lat: number; lng: number }) =>
+  (await signedIn(() => unwrap(api.GET("/v1/pod/shops/nearest", { params: { query: { product, ...at } } })))).data;
+
 export type Category = Catalog["categories"][number];
 export type BusinessModule = Category["module"];
 
