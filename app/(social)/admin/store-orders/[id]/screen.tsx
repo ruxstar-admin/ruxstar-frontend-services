@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Needs, useCan } from "@/components/admin/AdminFrame";
+import { DeliveryPanel } from "@/components/admin/DeliveryPanel";
 import { Failed, Fact, styles } from "@/components/admin/parts";
 import { useOnSignedOut } from "@/components/social/session";
 import { useActionKey } from "@/components/stays/desk";
@@ -147,13 +148,19 @@ function OrderCase({ o, module, onChanged }: { o: ConsoleOrder; module: StoreMod
         <Fact label="Customer" value={[o.customer.name, o.customer.phone].filter(Boolean).join(" · ")} />
         {o.address && <Fact label="Deliver to" value={[o.address.name, o.address.phone, o.address.line, o.address.landmark, `${o.address.city} ${o.address.pincode}`].filter(Boolean).join(" · ")} />}
         {o.slot && <Fact label="Delivery time" value={slotText(o.slot)} />}
-        {o.delivery && <Fact label="Rider trip" value={o.delivery.status.replace(/_/g, " ")} />}
         <Fact label="Commission" value={money(o.commission)} />
         <Fact label={module === "grocery" ? "Store’s share" : "Shop’s share"} value={money(o.vendorShare)} />
         <Fact label="Payout" value={o.releasedAt ? `Paid out ${momentText(o.releasedAt)}` : PAYOUT_LABEL[o.payout]} />
         {o.note && <Fact label="Customer’s note" value={o.note} />}
         <Fact label="Order id" value={o.id} />
       </dl>
+
+      {o.method === "delivery" && (o.delivery || o.status === "packed") && (
+        <section className={styles.group}>
+          <h2 className={styles.subtitle}>Delivery</h2>
+          <DeliveryPanel key={o.status} kind={module} id={o.id} />
+        </section>
+      )}
 
       <section className={styles.group}>
         <h2 className={styles.subtitle}>Items</h2>

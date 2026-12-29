@@ -111026,6 +111026,752 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/ruxstar/deliveries": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Orders to deliver across print, shops and groceries, longest waiting first
+         * @description Up to 100 at a time. `stopped`: ready, but the last trip was cancelled. `waiting`: ready and nobody sent yet. `moving`: a rider was asked, or has it. Pickup and cancelled orders are never here.
+         */
+        get: {
+            parameters: {
+                query?: {
+                    status?: "stopped" | "waiting" | "moving";
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                kind: "print" | "shop" | "grocery";
+                                orderNo: number;
+                                item: string;
+                                /** @description The order's own status; the trip's is separate */
+                                orderStatus: string;
+                                business: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                customer: string;
+                                /** @description City and pincode */
+                                to: string;
+                                /** @description The latest trip, or null when nobody has been sent yet */
+                                trip: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    /** @description `team`: the shop's own people. `partner`: a Ruxstar partner */
+                                    carrier: "team" | "partner";
+                                    status: "offered" | "accepted" | "picked_up" | "delivered" | "cancelled";
+                                    rider: string | null;
+                                    cancel: {
+                                        by: "rider" | "shop" | "system" | "staff";
+                                        reason: string;
+                                        /** Format: date-time */
+                                        at: string;
+                                    } | null;
+                                    timeline: {
+                                        status: "offered" | "accepted" | "picked_up" | "delivered" | "cancelled";
+                                        /** Format: date-time */
+                                        at: string;
+                                    }[];
+                                } | null;
+                                /** Format: date-time */
+                                since: string;
+                            }[];
+                            meta: {
+                                requestId: string;
+                                nextCursor: string | null;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/ruxstar/deliveries/{kind}/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** One order's trips: who, when, why one was cancelled, and what can be done next */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    kind: "print" | "shop" | "grocery";
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                kind: "print" | "shop" | "grocery";
+                                orderNo: number;
+                                item: string;
+                                /** @description The order's own status; the trip's is separate */
+                                orderStatus: string;
+                                business: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                customer: string;
+                                /** @description City and pincode */
+                                to: string;
+                                /** @description The latest trip, or null when nobody has been sent yet */
+                                trip: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    /** @description `team`: the shop's own people. `partner`: a Ruxstar partner */
+                                    carrier: "team" | "partner";
+                                    status: "offered" | "accepted" | "picked_up" | "delivered" | "cancelled";
+                                    rider: string | null;
+                                    cancel: {
+                                        by: "rider" | "shop" | "system" | "staff";
+                                        reason: string;
+                                        /** Format: date-time */
+                                        at: string;
+                                    } | null;
+                                    timeline: {
+                                        status: "offered" | "accepted" | "picked_up" | "delivered" | "cancelled";
+                                        /** Format: date-time */
+                                        at: string;
+                                    }[];
+                                } | null;
+                                /** Format: date-time */
+                                since: string;
+                                /** @description Every trip, newest first */
+                                trips: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    /** @description `team`: the shop's own people. `partner`: a Ruxstar partner */
+                                    carrier: "team" | "partner";
+                                    status: "offered" | "accepted" | "picked_up" | "delivered" | "cancelled";
+                                    rider: string | null;
+                                    cancel: {
+                                        by: "rider" | "shop" | "system" | "staff";
+                                        reason: string;
+                                        /** Format: date-time */
+                                        at: string;
+                                    } | null;
+                                    timeline: {
+                                        status: "offered" | "accepted" | "picked_up" | "delivered" | "cancelled";
+                                        /** Format: date-time */
+                                        at: string;
+                                    }[];
+                                }[];
+                                /** @description Ruxstar partners the team can still send for this order */
+                                partnerTriesLeft: number;
+                                /** @description What to do next, in one sentence */
+                                next: string;
+                                options: {
+                                    orderStatus: string;
+                                    /** @description The order is ready and nobody has it, so a rider can be picked now */
+                                    canAssign: boolean;
+                                    reason: string | null;
+                                    /** @description People on the team with "Deliver orders" */
+                                    team: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        placeId: string;
+                                        name: string;
+                                        avatarUrl: string | null;
+                                        vehicle: {
+                                            type: "bike" | "scooter";
+                                            /** @description The number plate */
+                                            number: string;
+                                        } | null;
+                                        /** @description Delivery verified, so they can take it in the Ruxstar Delivery app */
+                                        ready: boolean;
+                                    }[];
+                                    partner: {
+                                        available: boolean;
+                                        reason: string | null;
+                                        /** @description Amount in paise */
+                                        pay: number;
+                                        distanceKm: number | null;
+                                        /** @description Partners online in the shop's city now */
+                                        online: number;
+                                    };
+                                };
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/ruxstar/deliveries/{kind}/{id}/assign": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Send a ready order again, with a Ruxstar partner or someone on the shop's team
+         * @description The same checks as the shop's own choice, so an order never has two riders. Partners up to 3 times an order. The customer pays nothing more. Audited.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    kind: "print" | "shop" | "grocery";
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** @enum {string} */
+                        carrier: "team";
+                        /** @description MongoDB ObjectId as hex */
+                        placeId: string;
+                    } | {
+                        /** @enum {string} */
+                        carrier: "partner";
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                kind: "print" | "shop" | "grocery";
+                                orderNo: number;
+                                item: string;
+                                /** @description The order's own status; the trip's is separate */
+                                orderStatus: string;
+                                business: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                customer: string;
+                                /** @description City and pincode */
+                                to: string;
+                                /** @description The latest trip, or null when nobody has been sent yet */
+                                trip: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    /** @description `team`: the shop's own people. `partner`: a Ruxstar partner */
+                                    carrier: "team" | "partner";
+                                    status: "offered" | "accepted" | "picked_up" | "delivered" | "cancelled";
+                                    rider: string | null;
+                                    cancel: {
+                                        by: "rider" | "shop" | "system" | "staff";
+                                        reason: string;
+                                        /** Format: date-time */
+                                        at: string;
+                                    } | null;
+                                    timeline: {
+                                        status: "offered" | "accepted" | "picked_up" | "delivered" | "cancelled";
+                                        /** Format: date-time */
+                                        at: string;
+                                    }[];
+                                } | null;
+                                /** Format: date-time */
+                                since: string;
+                                /** @description Every trip, newest first */
+                                trips: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    /** @description `team`: the shop's own people. `partner`: a Ruxstar partner */
+                                    carrier: "team" | "partner";
+                                    status: "offered" | "accepted" | "picked_up" | "delivered" | "cancelled";
+                                    rider: string | null;
+                                    cancel: {
+                                        by: "rider" | "shop" | "system" | "staff";
+                                        reason: string;
+                                        /** Format: date-time */
+                                        at: string;
+                                    } | null;
+                                    timeline: {
+                                        status: "offered" | "accepted" | "picked_up" | "delivered" | "cancelled";
+                                        /** Format: date-time */
+                                        at: string;
+                                    }[];
+                                }[];
+                                /** @description Ruxstar partners the team can still send for this order */
+                                partnerTriesLeft: number;
+                                /** @description What to do next, in one sentence */
+                                next: string;
+                                options: {
+                                    orderStatus: string;
+                                    /** @description The order is ready and nobody has it, so a rider can be picked now */
+                                    canAssign: boolean;
+                                    reason: string | null;
+                                    /** @description People on the team with "Deliver orders" */
+                                    team: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        placeId: string;
+                                        name: string;
+                                        avatarUrl: string | null;
+                                        vehicle: {
+                                            type: "bike" | "scooter";
+                                            /** @description The number plate */
+                                            number: string;
+                                        } | null;
+                                        /** @description Delivery verified, so they can take it in the Ruxstar Delivery app */
+                                        ready: boolean;
+                                    }[];
+                                    partner: {
+                                        available: boolean;
+                                        reason: string | null;
+                                        /** @description Amount in paise */
+                                        pay: number;
+                                        distanceKm: number | null;
+                                        /** @description Partners online in the shop's city now */
+                                        online: number;
+                                    };
+                                };
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/ruxstar/deliveries/{kind}/{id}/stop": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Cancel a trip before the rider picks the order up, so it can be sent another way
+         * @description Not once the rider has the parcel. The rider and the shop are told. Audited.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    kind: "print" | "shop" | "grocery";
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        reason: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                kind: "print" | "shop" | "grocery";
+                                orderNo: number;
+                                item: string;
+                                /** @description The order's own status; the trip's is separate */
+                                orderStatus: string;
+                                business: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                customer: string;
+                                /** @description City and pincode */
+                                to: string;
+                                /** @description The latest trip, or null when nobody has been sent yet */
+                                trip: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    /** @description `team`: the shop's own people. `partner`: a Ruxstar partner */
+                                    carrier: "team" | "partner";
+                                    status: "offered" | "accepted" | "picked_up" | "delivered" | "cancelled";
+                                    rider: string | null;
+                                    cancel: {
+                                        by: "rider" | "shop" | "system" | "staff";
+                                        reason: string;
+                                        /** Format: date-time */
+                                        at: string;
+                                    } | null;
+                                    timeline: {
+                                        status: "offered" | "accepted" | "picked_up" | "delivered" | "cancelled";
+                                        /** Format: date-time */
+                                        at: string;
+                                    }[];
+                                } | null;
+                                /** Format: date-time */
+                                since: string;
+                                /** @description Every trip, newest first */
+                                trips: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    /** @description `team`: the shop's own people. `partner`: a Ruxstar partner */
+                                    carrier: "team" | "partner";
+                                    status: "offered" | "accepted" | "picked_up" | "delivered" | "cancelled";
+                                    rider: string | null;
+                                    cancel: {
+                                        by: "rider" | "shop" | "system" | "staff";
+                                        reason: string;
+                                        /** Format: date-time */
+                                        at: string;
+                                    } | null;
+                                    timeline: {
+                                        status: "offered" | "accepted" | "picked_up" | "delivered" | "cancelled";
+                                        /** Format: date-time */
+                                        at: string;
+                                    }[];
+                                }[];
+                                /** @description Ruxstar partners the team can still send for this order */
+                                partnerTriesLeft: number;
+                                /** @description What to do next, in one sentence */
+                                next: string;
+                                options: {
+                                    orderStatus: string;
+                                    /** @description The order is ready and nobody has it, so a rider can be picked now */
+                                    canAssign: boolean;
+                                    reason: string | null;
+                                    /** @description People on the team with "Deliver orders" */
+                                    team: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        placeId: string;
+                                        name: string;
+                                        avatarUrl: string | null;
+                                        vehicle: {
+                                            type: "bike" | "scooter";
+                                            /** @description The number plate */
+                                            number: string;
+                                        } | null;
+                                        /** @description Delivery verified, so they can take it in the Ruxstar Delivery app */
+                                        ready: boolean;
+                                    }[];
+                                    partner: {
+                                        available: boolean;
+                                        reason: string | null;
+                                        /** @description Amount in paise */
+                                        pay: number;
+                                        distanceKm: number | null;
+                                        /** @description Partners online in the shop's city now */
+                                        online: number;
+                                    };
+                                };
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/ruxstar/deliveries/{kind}/{id}/ask-shop": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Ask the shop to deliver a ready order itself
+         * @description Only while nobody has it. The shop marks it out for delivery and delivered as usual. Audited.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    kind: "print" | "shop" | "grocery";
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                kind: "print" | "shop" | "grocery";
+                                orderNo: number;
+                                item: string;
+                                /** @description The order's own status; the trip's is separate */
+                                orderStatus: string;
+                                business: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                customer: string;
+                                /** @description City and pincode */
+                                to: string;
+                                /** @description The latest trip, or null when nobody has been sent yet */
+                                trip: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    /** @description `team`: the shop's own people. `partner`: a Ruxstar partner */
+                                    carrier: "team" | "partner";
+                                    status: "offered" | "accepted" | "picked_up" | "delivered" | "cancelled";
+                                    rider: string | null;
+                                    cancel: {
+                                        by: "rider" | "shop" | "system" | "staff";
+                                        reason: string;
+                                        /** Format: date-time */
+                                        at: string;
+                                    } | null;
+                                    timeline: {
+                                        status: "offered" | "accepted" | "picked_up" | "delivered" | "cancelled";
+                                        /** Format: date-time */
+                                        at: string;
+                                    }[];
+                                } | null;
+                                /** Format: date-time */
+                                since: string;
+                                /** @description Every trip, newest first */
+                                trips: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    /** @description `team`: the shop's own people. `partner`: a Ruxstar partner */
+                                    carrier: "team" | "partner";
+                                    status: "offered" | "accepted" | "picked_up" | "delivered" | "cancelled";
+                                    rider: string | null;
+                                    cancel: {
+                                        by: "rider" | "shop" | "system" | "staff";
+                                        reason: string;
+                                        /** Format: date-time */
+                                        at: string;
+                                    } | null;
+                                    timeline: {
+                                        status: "offered" | "accepted" | "picked_up" | "delivered" | "cancelled";
+                                        /** Format: date-time */
+                                        at: string;
+                                    }[];
+                                }[];
+                                /** @description Ruxstar partners the team can still send for this order */
+                                partnerTriesLeft: number;
+                                /** @description What to do next, in one sentence */
+                                next: string;
+                                options: {
+                                    orderStatus: string;
+                                    /** @description The order is ready and nobody has it, so a rider can be picked now */
+                                    canAssign: boolean;
+                                    reason: string | null;
+                                    /** @description People on the team with "Deliver orders" */
+                                    team: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        placeId: string;
+                                        name: string;
+                                        avatarUrl: string | null;
+                                        vehicle: {
+                                            type: "bike" | "scooter";
+                                            /** @description The number plate */
+                                            number: string;
+                                        } | null;
+                                        /** @description Delivery verified, so they can take it in the Ruxstar Delivery app */
+                                        ready: boolean;
+                                    }[];
+                                    partner: {
+                                        available: boolean;
+                                        reason: string | null;
+                                        /** @description Amount in paise */
+                                        pay: number;
+                                        distanceKm: number | null;
+                                        /** @description Partners online in the shop's city now */
+                                        online: number;
+                                    };
+                                };
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/ruxstar/coupons": {
         parameters: {
             query?: never;

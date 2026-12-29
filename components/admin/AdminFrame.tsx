@@ -51,6 +51,7 @@ const GROUPS: { title: string | null; sections: Section[] }[] = [
       { href: "/admin/grocery-stores", label: "Grocery stores", icon: "bag", need: "businesses.view" },
       { href: "/admin/grocery-products", label: "Grocery products", icon: "tag", need: "businesses.view" },
       { href: "/admin/grocery-orders", label: "Grocery orders", icon: "receipt", need: "orders.view" },
+      { href: "/admin/deliveries", label: "Deliveries", icon: "truck", need: "orders.view" },
       { href: "/admin/freelancers", label: "Freelancers", icon: "briefcase", need: "businesses.view" },
       { href: "/admin/gigs", label: "Gigs", icon: "stack", need: "businesses.view" },
       { href: "/admin/gig-orders", label: "Freelance orders", icon: "receipt", need: "orders.view" },

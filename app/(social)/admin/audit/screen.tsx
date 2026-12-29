@@ -45,6 +45,7 @@ const ACTIONS: Record<string, string> = {
   "pod_order.release": "Released a shop's share early",
   "delivery.assign": "Sent an order for delivery",
   "delivery.cancel": "Cancelled a delivery",
+  "delivery.ask_shop": "Asked a shop to deliver an order itself",
   "payout.request": "Asked for a withdrawal",
   "payout.check": "Checked a withdrawal with Cashfree",
   "coupon.create": "Created a coupon",

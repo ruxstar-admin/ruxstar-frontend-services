@@ -114,6 +114,32 @@ export const listRefunds = async (status: "failed" | "pending") =>
 export const retryRefund = async (refund: StaffRefund, key = newIdempotencyKey()) =>
   (await signedIn(() => unwrap(api.POST("/v1/ruxstar/refunds/{id}/retry", { params: { path: { id: refund.id } }, body: { module: refund.module }, ...keyed(key) })))).data;
 
+// Orders to deliver, and sending them again.
+
+export type StaffDelivery = Json<"/v1/ruxstar/deliveries", "get">["data"][number];
+export type StaffDeliveryDetail = Json<"/v1/ruxstar/deliveries/{kind}/{id}", "get">["data"];
+export type DeliveryKind = StaffDelivery["kind"];
+export type StaffTrip = NonNullable<StaffDelivery["trip"]>;
+export type DeliveryAct = { do: "assign"; body: { carrier: "partner" } | { carrier: "team"; placeId: string } } | { do: "stop"; reason: string } | { do: "ask-shop" };
+
+export const listDeliveries = async (status: "stopped" | "waiting" | "moving") =>
+  toPage(await signedIn(() => unwrap(api.GET("/v1/ruxstar/deliveries", { params: { query: { status } } }))));
+
+export const getDelivery = async (kind: DeliveryKind, id: string) =>
+  (await signedIn(() => unwrap(api.GET("/v1/ruxstar/deliveries/{kind}/{id}", { params: { path: { kind, id } } })))).data;
+
+/** Sends the order again, stops its trip before pickup, or asks the shop to deliver it. An order never has two riders. */
+export const actOnDelivery = async (kind: DeliveryKind, id: string, act: DeliveryAct, key = newIdempotencyKey()) => {
+  const params = { path: { kind, id } };
+  const send = () =>
+    act.do === "assign"
+      ? unwrap(api.POST("/v1/ruxstar/deliveries/{kind}/{id}/assign", { params, body: act.body, ...keyed(key) }))
+      : act.do === "stop"
+        ? unwrap(api.POST("/v1/ruxstar/deliveries/{kind}/{id}/stop", { params, body: { reason: act.reason }, ...keyed(key) }))
+        : unwrap(api.POST("/v1/ruxstar/deliveries/{kind}/{id}/ask-shop", { params, ...keyed(key) }));
+  return (await signedIn(send)).data;
+};
+
 export const unmatchedPayments = async () => toPage(await signedIn(() => unwrap(api.GET("/v1/ruxstar/unmatched-payments"))));
 
 // Coupons.
