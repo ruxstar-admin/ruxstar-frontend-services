@@ -278,6 +278,10 @@ export function statusOf(b: Business): { label: string; tone: "neutral" | "succe
 /** "a, b and c" */
 export const listOf = (items: string[]) => (items.length < 2 ? (items[0] ?? "") : `${items.slice(0, -1).join(", ")} and ${items.at(-1)}`);
 
+/** What a shop offers for one option: its own choice, or the catalog's usual values. */
+export const offeredValues = (o: PodProductInfo["options"][number], price: Pick<PodPrice, "offered"> | undefined) =>
+  price?.offered?.find((x) => x.option === o.option)?.values ?? o.values.filter((v) => !o.optIn?.includes(v));
+
 /** "Events and tournaments · Concerts & live shows"; a category and type with the same name show once. */
 export const kindLine = (category: string, type: string) => (category === type ? type : `${category} · ${type}`);
 

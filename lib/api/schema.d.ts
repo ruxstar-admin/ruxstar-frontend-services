@@ -47160,6 +47160,8 @@ export interface paths {
                                     options: {
                                         option: string;
                                         values: string[];
+                                        /** @description Values customers see only once the shop offers them */
+                                        optIn?: string[];
                                     }[];
                                 }[];
                                 limits: {
@@ -47300,6 +47302,10 @@ export interface paths {
                                             value: string;
                                             /** @description Extra paise per unit, or per page for documents */
                                             price: number;
+                                        }[];
+                                        offered?: {
+                                            option: string;
+                                            values: string[];
                                         }[];
                                         tiers: {
                                             /** @description Units, or pages for documents */
@@ -47488,6 +47494,10 @@ export interface paths {
                                             /** @description Extra paise per unit, or per page for documents */
                                             price: number;
                                         }[];
+                                        offered?: {
+                                            option: string;
+                                            values: string[];
+                                        }[];
                                         tiers: {
                                             /** @description Units, or pages for documents */
                                             from: number;
@@ -47654,6 +47664,10 @@ export interface paths {
                                             value: string;
                                             /** @description Extra paise per unit, or per page for documents */
                                             price: number;
+                                        }[];
+                                        offered?: {
+                                            option: string;
+                                            values: string[];
                                         }[];
                                         tiers: {
                                             /** @description Units, or pages for documents */
@@ -47893,6 +47907,10 @@ export interface paths {
                                             /** @description Extra paise per unit, or per page for documents */
                                             price: number;
                                         }[];
+                                        offered?: {
+                                            option: string;
+                                            values: string[];
+                                        }[];
                                         tiers: {
                                             /** @description Units, or pages for documents */
                                             from: number;
@@ -48018,6 +48036,11 @@ export interface paths {
                                 /** @description Extra paise per unit, or per page for documents */
                                 price: number;
                             }[];
+                            /** @description What customers can choose, for each option named. Left out, the shop's earlier choice stays */
+                            offered?: {
+                                option: string;
+                                values: string[];
+                            }[];
                             tiers?: {
                                 /** @description Units, or pages for documents */
                                 from: number;
@@ -48108,6 +48131,10 @@ export interface paths {
                                             value: string;
                                             /** @description Extra paise per unit, or per page for documents */
                                             price: number;
+                                        }[];
+                                        offered?: {
+                                            option: string;
+                                            values: string[];
                                         }[];
                                         tiers: {
                                             /** @description Units, or pages for documents */
@@ -48276,6 +48303,10 @@ export interface paths {
                                             value: string;
                                             /** @description Extra paise per unit, or per page for documents */
                                             price: number;
+                                        }[];
+                                        offered?: {
+                                            option: string;
+                                            values: string[];
                                         }[];
                                         tiers: {
                                             /** @description Units, or pages for documents */
@@ -48451,6 +48482,10 @@ export interface paths {
                                             /** @description Extra paise per unit, or per page for documents */
                                             price: number;
                                         }[];
+                                        offered?: {
+                                            option: string;
+                                            values: string[];
+                                        }[];
                                         tiers: {
                                             /** @description Units, or pages for documents */
                                             from: number;
@@ -48621,6 +48656,10 @@ export interface paths {
                                             value: string;
                                             /** @description Extra paise per unit, or per page for documents */
                                             price: number;
+                                        }[];
+                                        offered?: {
+                                            option: string;
+                                            values: string[];
                                         }[];
                                         tiers: {
                                             /** @description Units, or pages for documents */
@@ -48794,6 +48833,10 @@ export interface paths {
                                             /** @description Extra paise per unit, or per page for documents */
                                             price: number;
                                         }[];
+                                        offered?: {
+                                            option: string;
+                                            values: string[];
+                                        }[];
                                         tiers: {
                                             /** @description Units, or pages for documents */
                                             from: number;
@@ -48965,6 +49008,10 @@ export interface paths {
                                             value: string;
                                             /** @description Extra paise per unit, or per page for documents */
                                             price: number;
+                                        }[];
+                                        offered?: {
+                                            option: string;
+                                            values: string[];
                                         }[];
                                         tiers: {
                                             /** @description Units, or pages for documents */
@@ -101572,6 +101619,10 @@ export interface paths {
                                             /** @description Extra paise per unit, or per page for documents */
                                             price: number;
                                         }[];
+                                        offered?: {
+                                            option: string;
+                                            values: string[];
+                                        }[];
                                         tiers: {
                                             /** @description Units, or pages for documents */
                                             from: number;
@@ -101757,6 +101808,10 @@ export interface paths {
                                             /** @description Extra paise per unit, or per page for documents */
                                             price: number;
                                         }[];
+                                        offered?: {
+                                            option: string;
+                                            values: string[];
+                                        }[];
                                         tiers: {
                                             /** @description Units, or pages for documents */
                                             from: number;
@@ -101882,6 +101937,11 @@ export interface paths {
                                 /** @description Extra paise per unit, or per page for documents */
                                 price: number;
                             }[];
+                            /** @description What customers can choose, for each option named. Left out, the shop's earlier choice stays */
+                            offered?: {
+                                option: string;
+                                values: string[];
+                            }[];
                             tiers?: {
                                 /** @description Units, or pages for documents */
                                 from: number;
@@ -101972,6 +102032,10 @@ export interface paths {
                                             value: string;
                                             /** @description Extra paise per unit, or per page for documents */
                                             price: number;
+                                        }[];
+                                        offered?: {
+                                            option: string;
+                                            values: string[];
                                         }[];
                                         tiers: {
                                             /** @description Units, or pages for documents */
@@ -102140,6 +102204,10 @@ export interface paths {
                                             value: string;
                                             /** @description Extra paise per unit, or per page for documents */
                                             price: number;
+                                        }[];
+                                        offered?: {
+                                            option: string;
+                                            values: string[];
                                         }[];
                                         tiers: {
                                             /** @description Units, or pages for documents */
@@ -102315,6 +102383,10 @@ export interface paths {
                                             /** @description Extra paise per unit, or per page for documents */
                                             price: number;
                                         }[];
+                                        offered?: {
+                                            option: string;
+                                            values: string[];
+                                        }[];
                                         tiers: {
                                             /** @description Units, or pages for documents */
                                             from: number;
@@ -102485,6 +102557,10 @@ export interface paths {
                                             value: string;
                                             /** @description Extra paise per unit, or per page for documents */
                                             price: number;
+                                        }[];
+                                        offered?: {
+                                            option: string;
+                                            values: string[];
                                         }[];
                                         tiers: {
                                             /** @description Units, or pages for documents */
@@ -102657,6 +102733,10 @@ export interface paths {
                                             value: string;
                                             /** @description Extra paise per unit, or per page for documents */
                                             price: number;
+                                        }[];
+                                        offered?: {
+                                            option: string;
+                                            values: string[];
                                         }[];
                                         tiers: {
                                             /** @description Units, or pages for documents */
@@ -110580,6 +110660,10 @@ export interface paths {
                                                 /** @description Extra paise per unit, or per page for documents */
                                                 price: number;
                                             }[];
+                                            offered?: {
+                                                option: string;
+                                                values: string[];
+                                            }[];
                                             tiers: {
                                                 /** @description Units, or pages for documents */
                                                 from: number;
@@ -110763,6 +110847,10 @@ export interface paths {
                                                 value: string;
                                                 /** @description Extra paise per unit, or per page for documents */
                                                 price: number;
+                                            }[];
+                                            offered?: {
+                                                option: string;
+                                                values: string[];
                                             }[];
                                             tiers: {
                                                 /** @description Units, or pages for documents */
@@ -110970,6 +111058,10 @@ export interface paths {
                                                 /** @description Extra paise per unit, or per page for documents */
                                                 price: number;
                                             }[];
+                                            offered?: {
+                                                option: string;
+                                                values: string[];
+                                            }[];
                                             tiers: {
                                                 /** @description Units, or pages for documents */
                                                 from: number;
@@ -111166,6 +111258,10 @@ export interface paths {
                                                 value: string;
                                                 /** @description Extra paise per unit, or per page for documents */
                                                 price: number;
+                                            }[];
+                                            offered?: {
+                                                option: string;
+                                                values: string[];
                                             }[];
                                             tiers: {
                                                 /** @description Units, or pages for documents */

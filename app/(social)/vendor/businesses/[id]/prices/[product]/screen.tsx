@@ -9,7 +9,7 @@ import { Back, Failed, Loading } from "@/components/vendor/parts";
 import { useLoad } from "@/components/vendor/use-load";
 import { formError } from "@/lib/api/account";
 import { OPTION_LABELS } from "@/lib/api/shops";
-import { paiseOf, rupeesText, shopDesk, vendorCatalog, type Business, type PodProductInfo } from "@/lib/api/vendor";
+import { offeredValues, paiseOf, rupeesText, shopDesk, vendorCatalog, type Business, type PodProductInfo } from "@/lib/api/vendor";
 import { keepTyped, numberError } from "@/lib/numbers";
 import styles from "@/components/vendor/vendor.module.css";
 
@@ -54,6 +54,8 @@ function Form({
   const [extras, setExtras] = useState<Record<string, string>>(() =>
     Object.fromEntries((current?.extras ?? []).map((e) => [extraKey(e.option, e.value), rupeesText(e.price)])),
   );
+  const [offered, setOffered] = useState<Record<string, string[]>>(() => Object.fromEntries(info.options.map((o) => [o.option, offeredValues(o, current)])));
+  const offer = (option: string, values: string[]) => setOffered((now) => ({ ...now, [option]: values }));
   const [tiers, setTiers] = useState<TierRow[]>(() => (current?.tiers ?? []).map((t) => ({ key: nextTierKey++, from: String(t.from), price: rupeesText(t.unitPrice) })));
   const [errors, setErrors] = useState<Errors>({});
   const [failure, setFailure] = useState<string | null>(null);
@@ -104,6 +106,11 @@ function Form({
     setErrors(found);
     setFailure(null);
     if (Object.keys(found).length) return;
+    const needs = perPage ? "paperSize" : "size";
+    if (offered[needs] && !offered[needs].length) {
+      setFailure("Offer at least one size.");
+      return;
+    }
     const extraList = Object.entries(extras).flatMap(([key, text]) => {
       const price = paiseOf(text);
       if (!price || price < 0) return [];
@@ -121,6 +128,7 @@ function Form({
             turnaroundDays: turnaround ? Number(turnaround) : null,
             ...(perPage ? { bw: paiseOf(bw), color: paiseOf(color) } : { basePrice: paiseOf(base) }),
             extras: extraList,
+            offered: info.options.map(({ option }) => ({ option, values: offered[option] })),
             tiers: tiers.map((t) => ({ from: Number(t.from), unitPrice: paiseOf(t.price)! })),
           },
         ],
@@ -193,19 +201,31 @@ function Form({
       {info.options.map(({ option, values }) => (
         <section key={option} className={styles.form}>
           <div>
-            <h2 className={styles.overline}>{`${OPTION_LABELS[option] ?? option} extras`}</h2>
-            <p className={styles.faint}>{`Added to each ${unit}. Leave empty for no extra charge.`}</p>
+            <h2 className={styles.overline}>{OPTION_LABELS[option] ?? option}</h2>
+            <p className={styles.faint}>{`Tick what you offer. An extra is added to each ${unit}; leave it empty for no extra charge.`}</p>
+            <button type="button" className={styles.link} onClick={() => offer(option, offered[option].length === values.length ? values.filter((v) => v === "None") : values)}>
+              {offered[option].length === values.length ? "Clear all" : "Offer all"}
+            </button>
           </div>
           <div className={styles.extras}>
             {values.map((value) => (
               <div key={value} className={styles.extra}>
-                <span>{value}</span>
+                <label className={styles.agree}>
+                  <input
+                    type="checkbox"
+                    checked={offered[option].includes(value) || value === "None"}
+                    disabled={value === "None"}
+                    onChange={(e) => offer(option, e.target.checked ? values.filter((v) => v === value || offered[option].includes(v)) : offered[option].filter((v) => v !== value))}
+                  />
+                  <span>{value}</span>
+                </label>
                 <Input
                   label={`Extra for ${value}`}
                   className={styles.bare}
                   value={extras[extraKey(option, value)] ?? ""}
                   onChange={(e) => setExtras((x) => ({ ...x, [extraKey(option, value)]: keepTyped(e.target.value) }))}
                   error={extras[extraKey(option, value)]?.trim() ? numberError(extras[extraKey(option, value)] ?? "", "rupees", { min: 0 }) : undefined}
+                  disabled={!offered[option].includes(value) && value !== "None"}
                   prefix="+₹"
                   inputMode="decimal"
                   placeholder="0"
