@@ -49127,6 +49127,12 @@ export interface paths {
                         quantity: number;
                         /** @description A coupon to take off the items; any case */
                         couponCode?: string;
+                        /** @description Required when the size (or paper size) is Custom. The order keeps it in that option, like `Custom (30 × 40 cm)` */
+                        customSize?: {
+                            width: number;
+                            height: number;
+                            unit: "cm" | "in" | "ft";
+                        };
                         /** @description Documents are priced by their pages; none counts as 1 page */
                         fileIds: string[];
                         /** @description Where it goes, as far as the customer has filled it in, to price delivery by distance */
@@ -49494,6 +49500,12 @@ export interface paths {
                         quantity: number;
                         /** @description A coupon to take off the items; any case */
                         couponCode?: string;
+                        /** @description Required when the size (or paper size) is Custom. The order keeps it in that option, like `Custom (30 × 40 cm)` */
+                        customSize?: {
+                            width: number;
+                            height: number;
+                            unit: "cm" | "in" | "ft";
+                        };
                         fileIds: string[];
                         address: {
                             name: string;

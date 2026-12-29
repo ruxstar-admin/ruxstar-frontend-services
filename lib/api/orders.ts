@@ -324,6 +324,27 @@ export const vehicleLine = (vehicle: { type: VehicleType; number: string }) => `
 /** Size, or paper size for documents: an order can't be priced without it. */
 export const requiredOption = (product: ShopProduct) => (product.pricing === "per_page" ? "paperSize" : "size");
 
+export type SizeUnit = "cm" | "in" | "ft";
+export const SIZE_UNITS: SizeUnit[] = ["cm", "in", "ft"];
+/** A custom size as typed. */
+export interface SizeText {
+  width: string;
+  height: string;
+  unit: SizeUnit;
+}
+
+/** "Custom" and "Custom shape" need a width and height. */
+export const isCustomSize = (value: string | undefined) => !!value?.startsWith("Custom");
+
+export const sizeError = (text: string) => (/^\d{1,4}(\.\d{1,2})?$/.test(text.trim()) && Number(text) > 0 ? undefined : "Enter a number, such as 30 or 29.7");
+
+/** What the API takes, or undefined until both sides are filled in. It checks the largest size and answers with the limit. */
+export const customSizeOf = (size: SizeText) =>
+  sizeError(size.width) || sizeError(size.height) ? undefined : { width: Number(size.width), height: Number(size.height), unit: size.unit };
+
+/** The same limits as the API. */
+export const customSizeHint = (product: string) => (product === "flex_banners" ? "Up to 10 × 20 ft (about 3 × 6 m)" : "Up to A0 (84.1 × 118.9 cm)");
+
 /** What the shop can move a paid order to next. Turning down is only before accepting; a rider's trip is theirs to move. */
 export function nextSteps(order: Pick<ShopOrder, "status"> & { delivery?: Pick<OrderDelivery, "status"> | null }): ShopStatus[] {
   if (tripActive(order.delivery)) return [];
