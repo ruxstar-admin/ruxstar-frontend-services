@@ -1,6 +1,6 @@
 import { Icon, type IconName } from "@/components/ui";
 import { money } from "@/lib/api/shops";
-import type { BedState } from "@/lib/api/stays";
+import type { BedState, Deposit, Extra } from "@/lib/api/stays";
 import type { StepState, TimelineStep } from "@/lib/stays";
 import order from "@/components/shop/order.module.css";
 import events from "@/components/events/events.module.css";
@@ -90,6 +90,23 @@ export function PriceLine({ label, amount, strong, minus }: { label: string; amo
       <dt>{label}</dt>
       <dd>{`${minus ? "− " : ""}${money(amount)}`}</dd>
     </div>
+  );
+}
+
+/** What the owner collects at move-in, apart from what's paid on Ruxstar today: the deposit and any other charges. */
+export function OwnerDues({ deposit, extras = [] }: { deposit: Deposit; extras?: Extra[] }) {
+  if (!deposit.amount && !extras.length) return <span className={order.faint}>No deposit</span>;
+  return (
+    <>
+      <strong className={order.small}>Paid to the owner at move-in, not on Ruxstar</strong>
+      <dl className={order.prices}>
+        {deposit.amount > 0 && <PriceLine label="Deposit" amount={deposit.amount} />}
+        {extras.map((x) => (
+          <PriceLine key={x.name} label={x.name} amount={x.amount} />
+        ))}
+      </dl>
+      {deposit.amount > 0 && deposit.note && <span className={order.faint}>{deposit.note}</span>}
+    </>
   );
 }
 

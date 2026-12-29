@@ -6,7 +6,8 @@ import { Empty } from "@/components/social/PostList";
 import { useMe } from "@/components/social/session";
 import { ListingReviews } from "@/components/reviews/ListingReviews";
 import { PropertyPhoto } from "@/components/stays/PropertyCard";
-import { BedDots, DotLegend, Fact } from "@/components/stays/pieces";
+import { CampusDistance } from "@/components/stays/CampusPicker";
+import { BedDots, DotLegend, Fact, OwnerDues, PriceLine } from "@/components/stays/pieces";
 import { formError } from "@/lib/api/account";
 import { ApiError } from "@/lib/api/client";
 import { ratingLine, type Review } from "@/lib/api/reviews";
@@ -17,6 +18,7 @@ import {
   depositText,
   directionsUrl,
   FEATURE_LABEL,
+  firstCost,
   foodText,
   forText,
   istToday,
@@ -30,6 +32,7 @@ import {
   pricesText,
   ROOM_KIND_LABEL,
   rulesList,
+  unitsText,
 } from "@/lib/stays";
 import shop from "@/components/shop/shop.module.css";
 import order from "@/components/shop/order.module.css";
@@ -103,6 +106,7 @@ function PropertyView({ property, reviews }: { property: PropertyDetail; reviews
   })();
   const address = property.addressDetail;
   const rules = rulesList(property.rules);
+  const cost = firstCost(property);
 
   return (
     <div className={order.page}>
@@ -159,6 +163,25 @@ function PropertyView({ property, reviews }: { property: PropertyDetail; reviews
           Open in Google Maps
         </a>
       </div>
+
+      <section className={order.section}>
+        <h2 className={order.overline}>Move-in cost</h2>
+        <div className={order.panel}>
+          {cost && (
+            <>
+              <dl className={order.prices}>
+                <PriceLine label={`Rent, ${unitsText(cost.unit, 1)}`} amount={cost.rent} />
+                {cost.fee > 0 && <PriceLine label="Platform fee" amount={cost.fee} />}
+                <PriceLine label="Total due today" amount={cost.total} strong />
+              </dl>
+              <span className={order.faint}>For the lowest-priced room, if you reserve now.</span>
+            </>
+          )}
+          <OwnerDues deposit={property.depositDetail} extras={property.extras} />
+        </div>
+      </section>
+
+      {live && <CampusDistance propertyId={property.id} />}
 
       <section className={order.section}>
         <h2 className={order.overline}>Rooms and prices</h2>

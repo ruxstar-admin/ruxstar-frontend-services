@@ -55,6 +55,11 @@ export interface Deposit {
   amount: number;
   note: string | null;
 }
+/** Paid to the owner once at move-in, besides the deposit; not on Ruxstar. */
+export interface Extra {
+  name: string;
+  amount: number;
+}
 export interface Nearby {
   kind: NearbyKind;
   name: string;
@@ -124,6 +129,8 @@ export interface PropertyCard {
   noticeDays: number;
   deposit: number;
   nearby: Nearby[];
+  /** With `campus`: straight-line km from it; null when either place isn't on the map. */
+  distanceKm?: number | null;
 }
 export interface PropertyFilters {
   city?: string;
@@ -144,6 +151,8 @@ export interface PropertyFilters {
   noticeMax?: number;
   /** Comma-separated: guests, smoking, alcohol, pets, late_entry. */
   allows?: string;
+  /** An institution's id: adds `distanceKm`. */
+  campus?: string;
 }
 
 export interface PropertyDetail extends PropertyCard {
@@ -152,6 +161,7 @@ export interface PropertyDetail extends PropertyCard {
   photos: StayPhoto[];
   rules: HouseRules;
   depositDetail: Deposit;
+  extras: Extra[];
   /** Reservable and full rooms, in the property's order. */
   rooms: RoomView[];
   refundDays: number;
@@ -255,6 +265,7 @@ interface ReservationFields {
   price: { unitPrice: number; quantity: number; items: number; discount: number; platformFee: number; total: number };
   coupon: AppliedCoupon | null;
   deposit: Deposit;
+  extras: Extra[];
   noticeDays: number;
   refundRule: string;
   refundUntil: string;
@@ -300,6 +311,7 @@ export interface PropertyInput {
   rules?: HouseRules;
   noticeDays?: number;
   deposit?: { amount: number; note?: string | null };
+  extras?: Extra[];
   nearby?: Nearby[];
   refundDays?: number;
 }

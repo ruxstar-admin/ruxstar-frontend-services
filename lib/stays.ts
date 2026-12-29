@@ -3,6 +3,7 @@ import { money } from "@/lib/api/shops";
 import type {
   BoardBedState,
   Deposit,
+  Extra,
   Food,
   FoodType,
   HouseRules,
@@ -225,6 +226,20 @@ export const bedsText = (r: { whole: boolean; beds: { label: string }[]; room: {
 
 export const depositLine = (deposit: Deposit) =>
   deposit.amount > 0 ? `${money(deposit.amount)} deposit, paid to the owner, not on Ruxstar${deposit.note ? `. ${deposit.note}` : ""}` : "No deposit";
+
+/** What the owner collects besides the deposit, or null for nothing. */
+export const extrasLine = (extras: Extra[] | undefined) =>
+  extras?.length ? `Also paid to the owner at move-in: ${listText(extras.map((x) => `${x.name} ${money(x.amount)}`))}` : null;
+
+/** What reserving the lowest-priced room costs today: the first month or night and the platform fee. Null when it's full. */
+export function firstCost(p: { priceFrom: PropertyCard["priceFrom"]; platformFee: number }): { unit: StayUnit; rent: number; fee: number; total: number } | null {
+  const unit = p.priceFrom.month !== null ? "month" : "night";
+  const rent = p.priceFrom[unit];
+  return rent === null ? null : { unit, rent, fee: p.platformFee, total: rent + p.platformFee };
+}
+
+/** "About 2.3 km from JNTU Hyderabad", in a straight line. */
+export const distanceText = (km: number | null, campus: string) => (km === null ? "Distance unavailable" : `About ${kmText(Math.max(km, 0.1))} from ${campus}`);
 
 /** Room prices are at least ₹1 and at most ₹5,00,000 a month or a night. */
 const MIN_PRICE = 100;

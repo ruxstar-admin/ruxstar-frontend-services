@@ -8,7 +8,7 @@ import { useMe } from "@/components/social/session";
 import { CheckoutCoupons } from "@/components/coupons/CheckoutCoupons";
 import { useOffers } from "@/components/coupons/use-offers";
 import { useLoad } from "@/components/vendor/use-load";
-import { BedDots, DotLegend, PriceLine, Stepper } from "@/components/stays/pieces";
+import { BedDots, DotLegend, OwnerDues, PriceLine, Stepper } from "@/components/stays/pieces";
 import { formError } from "@/lib/api/account";
 import { ApiError, keepIdempotencyKey, newIdempotencyKey } from "@/lib/api/client";
 import { getKyc } from "@/lib/api/kyc";
@@ -25,7 +25,7 @@ import {
   type StaysRulesView,
   type StayUnit,
 } from "@/lib/api/stays";
-import { addDays, dayShort, depositLine, FEATURE_LABEL, istToday, perText, plural, pricesText, ROOM_KIND_LABEL, unitsText } from "@/lib/stays";
+import { addDays, dayShort, FEATURE_LABEL, istToday, perText, plural, pricesText, ROOM_KIND_LABEL, unitsText } from "@/lib/stays";
 import shop from "@/components/shop/shop.module.css";
 import order from "@/components/shop/order.module.css";
 import events from "@/components/events/events.module.css";
@@ -392,9 +392,9 @@ function Reserve({ property, rules, pick }: { property: PropertyDetail; rules: S
               <PriceLine label={`Rent, ${unitsText(unit, n)}`} amount={items} />
               {discount > 0 && coupon.applied && <PriceLine label={`Coupon ${coupon.applied.code}`} amount={discount} minus />}
               {property.platformFee > 0 && <PriceLine label="Platform fee" amount={property.platformFee} />}
-              <PriceLine label="Total" amount={total} strong />
+              <PriceLine label="Total due today" amount={total} strong />
             </dl>
-            <span className={order.faint}>{depositLine(property.depositDetail)}</span>
+            <OwnerDues deposit={property.depositDetail} extras={property.extras} />
           </div>
 
           {!verified ? (

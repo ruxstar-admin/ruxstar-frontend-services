@@ -13,7 +13,7 @@ import { ApiError } from "@/lib/api/client";
 import { money } from "@/lib/api/shops";
 import { deskCancel, deskReservation, markMovedIn, markMoveOut, type DeskReservation } from "@/lib/api/stays";
 import { offerWord } from "@/lib/coupons";
-import { bedsText, dayShort, depositLine, istToday, momentText, PAYOUT_LABEL, STAY_STATUS, stayText, stayTimeline } from "@/lib/stays";
+import { bedsText, dayShort, depositLine, extrasLine, istToday, momentText, PAYOUT_LABEL, STAY_STATUS, stayText, stayTimeline } from "@/lib/stays";
 import order from "@/components/shop/order.module.css";
 import events from "@/components/events/events.module.css";
 import styles from "@/components/stays/stays.module.css";
@@ -169,7 +169,7 @@ function ReservationView({ item, onChanged }: { item: DeskReservation; onChanged
       </div>
       <div className={events.factRow}>
         <Icon name="wallet" size={18} />
-        <span>{depositLine(item.deposit)}</span>
+        <span>{[depositLine(item.deposit), extrasLine(item.extras)].filter(Boolean).join(". ")}</span>
       </div>
       <div className={events.factRow}>
         <Icon name="shield" size={18} />

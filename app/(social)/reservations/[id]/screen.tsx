@@ -14,7 +14,7 @@ import { ApiError, keepIdempotencyKey, newIdempotencyKey } from "@/lib/api/clien
 import { money } from "@/lib/api/shops";
 import { cancelStay, getStay, giveNotice, objectStay, payStay, withdrawObjection, type StayReservation } from "@/lib/api/stays";
 import { offerWord } from "@/lib/coupons";
-import { bedsText, dayShort, depositLine, directionsUrl, momentText, plural, STAY_STATUS, stayText, stayTimeline, unitsText } from "@/lib/stays";
+import { bedsText, dayShort, depositLine, directionsUrl, extrasLine, momentText, plural, STAY_STATUS, stayText, stayTimeline, unitsText } from "@/lib/stays";
 import shop from "@/components/shop/shop.module.css";
 import order from "@/components/shop/order.module.css";
 import events from "@/components/events/events.module.css";
@@ -241,6 +241,7 @@ function StayView({ item, fresh, onChanged }: { item: StayReservation; fresh: bo
           <PriceLine label={unpaid ? "To pay" : "Paid"} amount={item.price.total} strong />
         </dl>
         <span className={order.small}>{depositLine(item.deposit)}</span>
+        {extrasLine(item.extras) && <span className={order.small}>{extrasLine(item.extras)}</span>}
         {item.stay === "month" && <span className={order.faint}>Rent after the months paid here goes to the owner directly.</span>}
         <span className={order.faint}>{`By ${item.business.name}`}</span>
       </div>

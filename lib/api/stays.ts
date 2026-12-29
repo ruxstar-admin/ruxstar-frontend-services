@@ -88,7 +88,8 @@ export const listFacilities = async () => (await list<Facility>("/v1/stays/facil
 
 export const listProperties = (filters: PropertyFilters, cursor?: string) => list<PropertyCard>("/v1/stays/", { ...filters, cursor });
 
-export const getProperty = (id: string) => one<PropertyDetail>("GET", `/v1/stays/${enc(id)}`);
+/** With `campus`, an institution's id, it says how far the property is from it. */
+export const getProperty = (id: string, campus?: string) => one<PropertyDetail>("GET", `/v1/stays/${enc(id)}`, { query: { campus } });
 
 /** For the server: a live property, cached for a minute. Null when it isn't there; the page then loads it in the browser. */
 export async function fetchPublicProperty(id: string): Promise<PropertyDetail | null> {

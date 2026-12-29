@@ -10,6 +10,8 @@ import { ShopCardSkeleton } from "@/components/shop/ShopCard";
 import { formError } from "@/lib/api/account";
 import { listFacilities, listProperties, type Facility, type Occupant, type PropertyFilters, type RoomKind, type StayKind } from "@/lib/api/stays";
 import { KIND_LABEL, KINDS, OCCUPANT_LABEL } from "@/lib/stays";
+import { useCampus, type Campus } from "./campus";
+import { CampusPicker } from "./CampusPicker";
 import { PropertyCard } from "./PropertyCard";
 import social from "@/components/social/social.module.css";
 import styles from "@/components/shop/shop.module.css";
@@ -29,9 +31,9 @@ const ALLOWS = [
 ];
 type FoodPick = "any" | "veg" | null;
 
-function Cards({ filters }: { filters: PropertyFilters }) {
+function Cards({ filters, campus }: { filters: PropertyFilters; campus: Campus | null }) {
   const onSignedOut = useOnSignedOut();
-  const { items, loading, loadingMore, hasMore, error, more, reload } = usePages((cursor) => listProperties(filters, cursor));
+  const { items, loading, loadingMore, hasMore, error, more, reload } = usePages((cursor) => listProperties({ ...filters, ...(campus ? { campus: campus.id } : {}) }, cursor));
   const sentinel = useNearEnd(more, hasMore && !error);
 
   useEffect(() => {
@@ -70,7 +72,7 @@ function Cards({ filters }: { filters: PropertyFilters }) {
       <ul className={styles.grid}>
         {items.map((property, i) => (
           <li key={property.id}>
-            <PropertyCard property={property} index={i} eager={i < 3} />
+            <PropertyCard property={property} index={i} eager={i < 3} campus={campus?.name} />
           </li>
         ))}
       </ul>
@@ -124,6 +126,7 @@ export default function PropertyResults({ q }: { q: string }) {
   const [city, setCity] = useState("");
   const [area, setArea] = useState("");
   const [near, setNear] = useState("");
+  const campus = useCampus();
 
   useEffect(() => {
     listFacilities().then(setFacilities, () => undefined);
@@ -179,6 +182,7 @@ export default function PropertyResults({ q }: { q: string }) {
           maxLength={60}
         />
       </label>
+      <CampusPicker />
       <details className={stays.more}>
         <summary>
           <Icon name="grid" size={18} />
@@ -275,7 +279,7 @@ export default function PropertyResults({ q }: { q: string }) {
           </label>
         </div>
       </details>
-      <Cards key={JSON.stringify(filters)} filters={filters} />
+      <Cards key={`${campus?.id ?? ""}|${JSON.stringify(filters)}`} filters={filters} campus={campus} />
     </>
   );
 }

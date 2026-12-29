@@ -31963,6 +31963,8 @@ export interface paths {
                                     /** @description Distance in kilometres */
                                     km: number;
                                 }[];
+                                /** @description With `campus`: how far it is from there in a straight line; null when either place isn't on the map */
+                                distanceKm?: number | null;
                                 description: string | null;
                                 addressDetail: {
                                     line: string;
@@ -31995,6 +31997,12 @@ export interface paths {
                                     amount: number;
                                     note: string | null;
                                 };
+                                /** @description Charges every tenant pays the owner once at move-in, besides the deposit; not paid on Ruxstar */
+                                extras: {
+                                    name: string;
+                                    /** @description Amount in paise */
+                                    amount: number;
+                                }[];
                                 /** @description Reservable and full rooms, in the property's order */
                                 rooms: {
                                     /** @description MongoDB ObjectId as hex */
@@ -32148,6 +32156,12 @@ export interface paths {
                             amount: number;
                             note?: string | null;
                         };
+                        /** @description Charges every tenant pays you once at move-in, besides the deposit; Ruxstar only shows them */
+                        extras?: {
+                            name: string;
+                            /** @description Paise */
+                            amount: number;
+                        }[];
                         nearby?: {
                             kind: "college" | "office" | "metro" | "other";
                             name: string;
@@ -32219,6 +32233,8 @@ export interface paths {
                                     /** @description Distance in kilometres */
                                     km: number;
                                 }[];
+                                /** @description With `campus`: how far it is from there in a straight line; null when either place isn't on the map */
+                                distanceKm?: number | null;
                                 description: string | null;
                                 addressDetail: {
                                     line: string;
@@ -32251,6 +32267,12 @@ export interface paths {
                                     amount: number;
                                     note: string | null;
                                 };
+                                /** @description Charges every tenant pays the owner once at move-in, besides the deposit; not paid on Ruxstar */
+                                extras: {
+                                    name: string;
+                                    /** @description Amount in paise */
+                                    amount: number;
+                                }[];
                                 /** @description Reservable and full rooms, in the property's order */
                                 rooms: {
                                     /** @description MongoDB ObjectId as hex */
@@ -32428,6 +32450,8 @@ export interface paths {
                                     /** @description Distance in kilometres */
                                     km: number;
                                 }[];
+                                /** @description With `campus`: how far it is from there in a straight line; null when either place isn't on the map */
+                                distanceKm?: number | null;
                                 description: string | null;
                                 addressDetail: {
                                     line: string;
@@ -32460,6 +32484,12 @@ export interface paths {
                                     amount: number;
                                     note: string | null;
                                 };
+                                /** @description Charges every tenant pays the owner once at move-in, besides the deposit; not paid on Ruxstar */
+                                extras: {
+                                    name: string;
+                                    /** @description Amount in paise */
+                                    amount: number;
+                                }[];
                                 /** @description Reservable and full rooms, in the property's order */
                                 rooms: {
                                     /** @description MongoDB ObjectId as hex */
@@ -32668,6 +32698,12 @@ export interface paths {
                             amount: number;
                             note?: string | null;
                         };
+                        /** @description Charges every tenant pays you once at move-in, besides the deposit; Ruxstar only shows them */
+                        extras?: {
+                            name: string;
+                            /** @description Paise */
+                            amount: number;
+                        }[];
                         nearby?: {
                             kind: "college" | "office" | "metro" | "other";
                             name: string;
@@ -32739,6 +32775,8 @@ export interface paths {
                                     /** @description Distance in kilometres */
                                     km: number;
                                 }[];
+                                /** @description With `campus`: how far it is from there in a straight line; null when either place isn't on the map */
+                                distanceKm?: number | null;
                                 description: string | null;
                                 addressDetail: {
                                     line: string;
@@ -32771,6 +32809,12 @@ export interface paths {
                                     amount: number;
                                     note: string | null;
                                 };
+                                /** @description Charges every tenant pays the owner once at move-in, besides the deposit; not paid on Ruxstar */
+                                extras: {
+                                    name: string;
+                                    /** @description Amount in paise */
+                                    amount: number;
+                                }[];
                                 /** @description Reservable and full rooms, in the property's order */
                                 rooms: {
                                     /** @description MongoDB ObjectId as hex */
@@ -32949,6 +32993,8 @@ export interface paths {
                                     /** @description Distance in kilometres */
                                     km: number;
                                 }[];
+                                /** @description With `campus`: how far it is from there in a straight line; null when either place isn't on the map */
+                                distanceKm?: number | null;
                                 description: string | null;
                                 addressDetail: {
                                     line: string;
@@ -32981,6 +33027,12 @@ export interface paths {
                                     amount: number;
                                     note: string | null;
                                 };
+                                /** @description Charges every tenant pays the owner once at move-in, besides the deposit; not paid on Ruxstar */
+                                extras: {
+                                    name: string;
+                                    /** @description Amount in paise */
+                                    amount: number;
+                                }[];
                                 /** @description Reservable and full rooms, in the property's order */
                                 rooms: {
                                     /** @description MongoDB ObjectId as hex */
@@ -33165,6 +33217,8 @@ export interface paths {
                                     /** @description Distance in kilometres */
                                     km: number;
                                 }[];
+                                /** @description With `campus`: how far it is from there in a straight line; null when either place isn't on the map */
+                                distanceKm?: number | null;
                                 description: string | null;
                                 addressDetail: {
                                     line: string;
@@ -33197,6 +33251,12 @@ export interface paths {
                                     amount: number;
                                     note: string | null;
                                 };
+                                /** @description Charges every tenant pays the owner once at move-in, besides the deposit; not paid on Ruxstar */
+                                extras: {
+                                    name: string;
+                                    /** @description Amount in paise */
+                                    amount: number;
+                                }[];
                                 /** @description Reservable and full rooms, in the property's order */
                                 rooms: {
                                     /** @description MongoDB ObjectId as hex */
@@ -33378,6 +33438,8 @@ export interface paths {
                                     /** @description Distance in kilometres */
                                     km: number;
                                 }[];
+                                /** @description With `campus`: how far it is from there in a straight line; null when either place isn't on the map */
+                                distanceKm?: number | null;
                                 description: string | null;
                                 addressDetail: {
                                     line: string;
@@ -33410,6 +33472,12 @@ export interface paths {
                                     amount: number;
                                     note: string | null;
                                 };
+                                /** @description Charges every tenant pays the owner once at move-in, besides the deposit; not paid on Ruxstar */
+                                extras: {
+                                    name: string;
+                                    /** @description Amount in paise */
+                                    amount: number;
+                                }[];
                                 /** @description Reservable and full rooms, in the property's order */
                                 rooms: {
                                     /** @description MongoDB ObjectId as hex */
@@ -33614,6 +33682,8 @@ export interface paths {
                                     /** @description Distance in kilometres */
                                     km: number;
                                 }[];
+                                /** @description With `campus`: how far it is from there in a straight line; null when either place isn't on the map */
+                                distanceKm?: number | null;
                                 description: string | null;
                                 addressDetail: {
                                     line: string;
@@ -33646,6 +33716,12 @@ export interface paths {
                                     amount: number;
                                     note: string | null;
                                 };
+                                /** @description Charges every tenant pays the owner once at move-in, besides the deposit; not paid on Ruxstar */
+                                extras: {
+                                    name: string;
+                                    /** @description Amount in paise */
+                                    amount: number;
+                                }[];
                                 /** @description Reservable and full rooms, in the property's order */
                                 rooms: {
                                     /** @description MongoDB ObjectId as hex */
@@ -33829,6 +33905,8 @@ export interface paths {
                                     /** @description Distance in kilometres */
                                     km: number;
                                 }[];
+                                /** @description With `campus`: how far it is from there in a straight line; null when either place isn't on the map */
+                                distanceKm?: number | null;
                                 description: string | null;
                                 addressDetail: {
                                     line: string;
@@ -33861,6 +33939,12 @@ export interface paths {
                                     amount: number;
                                     note: string | null;
                                 };
+                                /** @description Charges every tenant pays the owner once at move-in, besides the deposit; not paid on Ruxstar */
+                                extras: {
+                                    name: string;
+                                    /** @description Amount in paise */
+                                    amount: number;
+                                }[];
                                 /** @description Reservable and full rooms, in the property's order */
                                 rooms: {
                                     /** @description MongoDB ObjectId as hex */
@@ -34052,6 +34136,8 @@ export interface paths {
                                     /** @description Distance in kilometres */
                                     km: number;
                                 }[];
+                                /** @description With `campus`: how far it is from there in a straight line; null when either place isn't on the map */
+                                distanceKm?: number | null;
                                 description: string | null;
                                 addressDetail: {
                                     line: string;
@@ -34084,6 +34170,12 @@ export interface paths {
                                     amount: number;
                                     note: string | null;
                                 };
+                                /** @description Charges every tenant pays the owner once at move-in, besides the deposit; not paid on Ruxstar */
+                                extras: {
+                                    name: string;
+                                    /** @description Amount in paise */
+                                    amount: number;
+                                }[];
                                 /** @description Reservable and full rooms, in the property's order */
                                 rooms: {
                                     /** @description MongoDB ObjectId as hex */
@@ -58971,6 +59063,12 @@ export interface paths {
                                     amount: number;
                                     note: string | null;
                                 };
+                                /** @description Charges every tenant pays the owner once at move-in, besides the deposit; not paid on Ruxstar */
+                                extras: {
+                                    name: string;
+                                    /** @description Amount in paise */
+                                    amount: number;
+                                }[];
                                 noticeDays: number;
                                 refundRule: string;
                                 /** Format: date-time */
@@ -59184,6 +59282,12 @@ export interface paths {
                                     amount: number;
                                     note: string | null;
                                 };
+                                /** @description Charges every tenant pays the owner once at move-in, besides the deposit; not paid on Ruxstar */
+                                extras: {
+                                    name: string;
+                                    /** @description Amount in paise */
+                                    amount: number;
+                                }[];
                                 noticeDays: number;
                                 refundRule: string;
                                 /** Format: date-time */
@@ -59397,6 +59501,12 @@ export interface paths {
                                     amount: number;
                                     note: string | null;
                                 };
+                                /** @description Charges every tenant pays the owner once at move-in, besides the deposit; not paid on Ruxstar */
+                                extras: {
+                                    name: string;
+                                    /** @description Amount in paise */
+                                    amount: number;
+                                }[];
                                 noticeDays: number;
                                 refundRule: string;
                                 /** Format: date-time */
@@ -59611,6 +59721,12 @@ export interface paths {
                                     amount: number;
                                     note: string | null;
                                 };
+                                /** @description Charges every tenant pays the owner once at move-in, besides the deposit; not paid on Ruxstar */
+                                extras: {
+                                    name: string;
+                                    /** @description Amount in paise */
+                                    amount: number;
+                                }[];
                                 noticeDays: number;
                                 refundRule: string;
                                 /** Format: date-time */
@@ -59834,6 +59950,12 @@ export interface paths {
                                     amount: number;
                                     note: string | null;
                                 };
+                                /** @description Charges every tenant pays the owner once at move-in, besides the deposit; not paid on Ruxstar */
+                                extras: {
+                                    name: string;
+                                    /** @description Amount in paise */
+                                    amount: number;
+                                }[];
                                 noticeDays: number;
                                 refundRule: string;
                                 /** Format: date-time */
@@ -60053,6 +60175,12 @@ export interface paths {
                                     amount: number;
                                     note: string | null;
                                 };
+                                /** @description Charges every tenant pays the owner once at move-in, besides the deposit; not paid on Ruxstar */
+                                extras: {
+                                    name: string;
+                                    /** @description Amount in paise */
+                                    amount: number;
+                                }[];
                                 noticeDays: number;
                                 refundRule: string;
                                 /** Format: date-time */
@@ -60317,6 +60445,8 @@ export interface paths {
                                     /** @description Distance in kilometres */
                                     km: number;
                                 }[];
+                                /** @description With `campus`: how far it is from there in a straight line; null when either place isn't on the map */
+                                distanceKm?: number | null;
                                 description: string | null;
                                 addressDetail: {
                                     line: string;
@@ -60349,6 +60479,12 @@ export interface paths {
                                     amount: number;
                                     note: string | null;
                                 };
+                                /** @description Charges every tenant pays the owner once at move-in, besides the deposit; not paid on Ruxstar */
+                                extras: {
+                                    name: string;
+                                    /** @description Amount in paise */
+                                    amount: number;
+                                }[];
                                 /** @description Reservable and full rooms, in the property's order */
                                 rooms: {
                                     /** @description MongoDB ObjectId as hex */
@@ -60519,6 +60655,12 @@ export interface paths {
                             amount: number;
                             note?: string | null;
                         };
+                        /** @description Charges every tenant pays you once at move-in, besides the deposit; Ruxstar only shows them */
+                        extras?: {
+                            name: string;
+                            /** @description Paise */
+                            amount: number;
+                        }[];
                         nearby?: {
                             kind: "college" | "office" | "metro" | "other";
                             name: string;
@@ -60590,6 +60732,8 @@ export interface paths {
                                     /** @description Distance in kilometres */
                                     km: number;
                                 }[];
+                                /** @description With `campus`: how far it is from there in a straight line; null when either place isn't on the map */
+                                distanceKm?: number | null;
                                 description: string | null;
                                 addressDetail: {
                                     line: string;
@@ -60622,6 +60766,12 @@ export interface paths {
                                     amount: number;
                                     note: string | null;
                                 };
+                                /** @description Charges every tenant pays the owner once at move-in, besides the deposit; not paid on Ruxstar */
+                                extras: {
+                                    name: string;
+                                    /** @description Amount in paise */
+                                    amount: number;
+                                }[];
                                 /** @description Reservable and full rooms, in the property's order */
                                 rooms: {
                                     /** @description MongoDB ObjectId as hex */
@@ -60811,6 +60961,8 @@ export interface paths {
                                     /** @description Distance in kilometres */
                                     km: number;
                                 }[];
+                                /** @description With `campus`: how far it is from there in a straight line; null when either place isn't on the map */
+                                distanceKm?: number | null;
                                 description: string | null;
                                 addressDetail: {
                                     line: string;
@@ -60843,6 +60995,12 @@ export interface paths {
                                     amount: number;
                                     note: string | null;
                                 };
+                                /** @description Charges every tenant pays the owner once at move-in, besides the deposit; not paid on Ruxstar */
+                                extras: {
+                                    name: string;
+                                    /** @description Amount in paise */
+                                    amount: number;
+                                }[];
                                 /** @description Reservable and full rooms, in the property's order */
                                 rooms: {
                                     /** @description MongoDB ObjectId as hex */
@@ -61561,6 +61719,8 @@ export interface paths {
                     noticeMax?: number;
                     /** @description Comma-separated house rules it must allow: guests, smoking, alcohol, pets, late_entry (no curfew) */
                     allows?: string;
+                    /** @description An institution from GET /v1/social/institutions: adds `distanceKm` */
+                    campus?: string;
                 };
                 header?: never;
                 path?: never;
@@ -61627,6 +61787,8 @@ export interface paths {
                                     /** @description Distance in kilometres */
                                     km: number;
                                 }[];
+                                /** @description With `campus`: how far it is from there in a straight line; null when either place isn't on the map */
+                                distanceKm?: number | null;
                             }[];
                             meta: {
                                 requestId: string;
@@ -61779,6 +61941,12 @@ export interface paths {
                                     amount: number;
                                     note: string | null;
                                 };
+                                /** @description Charges every tenant pays the owner once at move-in, besides the deposit; not paid on Ruxstar */
+                                extras: {
+                                    name: string;
+                                    /** @description Amount in paise */
+                                    amount: number;
+                                }[];
                                 noticeDays: number;
                                 refundRule: string;
                                 /** Format: date-time */
@@ -62009,6 +62177,12 @@ export interface paths {
                                     amount: number;
                                     note: string | null;
                                 };
+                                /** @description Charges every tenant pays the owner once at move-in, besides the deposit; not paid on Ruxstar */
+                                extras: {
+                                    name: string;
+                                    /** @description Amount in paise */
+                                    amount: number;
+                                }[];
                                 noticeDays: number;
                                 refundRule: string;
                                 /** Format: date-time */
@@ -62317,6 +62491,12 @@ export interface paths {
                                     amount: number;
                                     note: string | null;
                                 };
+                                /** @description Charges every tenant pays the owner once at move-in, besides the deposit; not paid on Ruxstar */
+                                extras: {
+                                    name: string;
+                                    /** @description Amount in paise */
+                                    amount: number;
+                                }[];
                                 noticeDays: number;
                                 refundRule: string;
                                 /** Format: date-time */
@@ -62553,6 +62733,12 @@ export interface paths {
                                     amount: number;
                                     note: string | null;
                                 };
+                                /** @description Charges every tenant pays the owner once at move-in, besides the deposit; not paid on Ruxstar */
+                                extras: {
+                                    name: string;
+                                    /** @description Amount in paise */
+                                    amount: number;
+                                }[];
                                 noticeDays: number;
                                 refundRule: string;
                                 /** Format: date-time */
@@ -62767,6 +62953,12 @@ export interface paths {
                                     amount: number;
                                     note: string | null;
                                 };
+                                /** @description Charges every tenant pays the owner once at move-in, besides the deposit; not paid on Ruxstar */
+                                extras: {
+                                    name: string;
+                                    /** @description Amount in paise */
+                                    amount: number;
+                                }[];
                                 noticeDays: number;
                                 refundRule: string;
                                 /** Format: date-time */
@@ -63005,6 +63197,12 @@ export interface paths {
                                     amount: number;
                                     note: string | null;
                                 };
+                                /** @description Charges every tenant pays the owner once at move-in, besides the deposit; not paid on Ruxstar */
+                                extras: {
+                                    name: string;
+                                    /** @description Amount in paise */
+                                    amount: number;
+                                }[];
                                 noticeDays: number;
                                 refundRule: string;
                                 /** Format: date-time */
@@ -63473,6 +63671,12 @@ export interface paths {
                                         amount: number;
                                         note: string | null;
                                     };
+                                    /** @description Charges every tenant pays the owner once at move-in, besides the deposit; not paid on Ruxstar */
+                                    extras: {
+                                        name: string;
+                                        /** @description Amount in paise */
+                                        amount: number;
+                                    }[];
                                     noticeDays: number;
                                     refundRule: string;
                                     /** Format: date-time */
@@ -63601,7 +63805,10 @@ export interface paths {
          */
         get: {
             parameters: {
-                query?: never;
+                query?: {
+                    /** @description An institution from GET /v1/social/institutions: adds `distanceKm` */
+                    campus?: string;
+                };
                 header?: never;
                 path: {
                     /** @description MongoDB ObjectId as hex */
@@ -63670,6 +63877,8 @@ export interface paths {
                                     /** @description Distance in kilometres */
                                     km: number;
                                 }[];
+                                /** @description With `campus`: how far it is from there in a straight line; null when either place isn't on the map */
+                                distanceKm?: number | null;
                                 description: string | null;
                                 addressDetail: {
                                     line: string;
@@ -63702,6 +63911,12 @@ export interface paths {
                                     amount: number;
                                     note: string | null;
                                 };
+                                /** @description Charges every tenant pays the owner once at move-in, besides the deposit; not paid on Ruxstar */
+                                extras: {
+                                    name: string;
+                                    /** @description Amount in paise */
+                                    amount: number;
+                                }[];
                                 /** @description Reservable and full rooms, in the property's order */
                                 rooms: {
                                     /** @description MongoDB ObjectId as hex */
@@ -114554,6 +114769,8 @@ export interface paths {
                                     /** @description Distance in kilometres */
                                     km: number;
                                 }[];
+                                /** @description With `campus`: how far it is from there in a straight line; null when either place isn't on the map */
+                                distanceKm?: number | null;
                                 status: "draft" | "live" | "removed";
                                 /** @description MongoDB ObjectId as hex */
                                 vendorId: string;
@@ -114680,6 +114897,8 @@ export interface paths {
                                         /** @description Distance in kilometres */
                                         km: number;
                                     }[];
+                                    /** @description With `campus`: how far it is from there in a straight line; null when either place isn't on the map */
+                                    distanceKm?: number | null;
                                     description: string | null;
                                     addressDetail: {
                                         line: string;
@@ -114712,6 +114931,12 @@ export interface paths {
                                         amount: number;
                                         note: string | null;
                                     };
+                                    /** @description Charges every tenant pays the owner once at move-in, besides the deposit; not paid on Ruxstar */
+                                    extras: {
+                                        name: string;
+                                        /** @description Amount in paise */
+                                        amount: number;
+                                    }[];
                                     /** @description Reservable and full rooms, in the property's order */
                                     rooms: {
                                         /** @description MongoDB ObjectId as hex */
@@ -114912,6 +115137,8 @@ export interface paths {
                                         /** @description Distance in kilometres */
                                         km: number;
                                     }[];
+                                    /** @description With `campus`: how far it is from there in a straight line; null when either place isn't on the map */
+                                    distanceKm?: number | null;
                                     description: string | null;
                                     addressDetail: {
                                         line: string;
@@ -114944,6 +115171,12 @@ export interface paths {
                                         amount: number;
                                         note: string | null;
                                     };
+                                    /** @description Charges every tenant pays the owner once at move-in, besides the deposit; not paid on Ruxstar */
+                                    extras: {
+                                        name: string;
+                                        /** @description Amount in paise */
+                                        amount: number;
+                                    }[];
                                     /** @description Reservable and full rooms, in the property's order */
                                     rooms: {
                                         /** @description MongoDB ObjectId as hex */
@@ -115160,6 +115393,12 @@ export interface paths {
                                     amount: number;
                                     note: string | null;
                                 };
+                                /** @description Charges every tenant pays the owner once at move-in, besides the deposit; not paid on Ruxstar */
+                                extras: {
+                                    name: string;
+                                    /** @description Amount in paise */
+                                    amount: number;
+                                }[];
                                 noticeDays: number;
                                 refundRule: string;
                                 /** Format: date-time */
@@ -115378,6 +115617,12 @@ export interface paths {
                                     amount: number;
                                     note: string | null;
                                 };
+                                /** @description Charges every tenant pays the owner once at move-in, besides the deposit; not paid on Ruxstar */
+                                extras: {
+                                    name: string;
+                                    /** @description Amount in paise */
+                                    amount: number;
+                                }[];
                                 noticeDays: number;
                                 refundRule: string;
                                 /** Format: date-time */

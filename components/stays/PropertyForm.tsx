@@ -46,6 +46,10 @@ const ALLOWS = [
 ] as const;
 type Allow = (typeof ALLOWS)[number]["key"];
 
+/** Charges besides the deposit, each up to ₹10,00,000. */
+const MAX_EXTRAS = 5;
+const MAX_EXTRA = 10_00_000_00;
+
 interface NearbyDraft {
   kind: NearbyKind;
   name: string;
@@ -71,6 +75,7 @@ interface Draft {
   noticeDays: string;
   deposit: string;
   depositNote: string;
+  extras: { name: string; amount: string }[];
   nearby: NearbyDraft[];
   refundDays: string;
 }
@@ -99,6 +104,7 @@ function draftOf(rules: StaysRulesView, p?: PropertyDetail): Draft {
     noticeDays: String(p?.noticeDays ?? 30),
     deposit: rupees(p?.depositDetail.amount ?? 0),
     depositNote: p?.depositDetail.note ?? "",
+    extras: p?.extras?.map((x) => ({ name: x.name, amount: rupees(x.amount) })) ?? [],
     nearby: p?.nearby.map((n) => ({ kind: n.kind, name: n.name, km: String(n.km) })) ?? [],
     refundDays: String(p?.refundDays ?? rules.refundDays),
   };
@@ -117,6 +123,12 @@ function errorsOf(d: Draft, limits: { min: number; max: number }): Record<string
   const notice = whole(d.noticeDays);
   if (notice === null || notice > 90) e.noticeDays = "From 0 to 90 days";
   if (d.deposit.trim() && paiseOf(d.deposit) === null) e.deposit = "An amount in rupees, or leave it empty";
+  d.extras.forEach((x, i) => {
+    const amount = paiseOf(x.amount);
+    if (x.name.trim().length < 2) e[`extra${i}`] = "Name the charge";
+    else if (d.extras.findIndex((y) => y.name.trim().toLowerCase() === x.name.trim().toLowerCase()) < i) e[`extra${i}`] = "This charge is listed twice";
+    else if (amount === null || amount < 100 || amount > MAX_EXTRA) e[`extra${i}`] = "From ₹1 to ₹10,00,000";
+  });
   const refund = whole(d.refundDays);
   if (refund === null || refund < limits.min || refund > limits.max) e.refundDays = `From ${limits.min} to ${limits.max} days`;
   d.nearby.forEach((n, i) => {
@@ -140,6 +152,7 @@ function inputOf(d: Draft, withRefund: boolean): PropertyInput {
     rules: { curfew: d.curfew || null, ...d.allows, notes: d.notes.trim() || null },
     noticeDays: Number(d.noticeDays),
     deposit: { amount: d.deposit.trim() ? (paiseOf(d.deposit) ?? 0) : 0, note: d.depositNote.trim() || null },
+    extras: d.extras.map((x) => ({ name: x.name.trim(), amount: paiseOf(x.amount) ?? 0 })),
     nearby: d.nearby.map((n) => ({ kind: n.kind, name: n.name.trim(), km: Math.round(Number(n.km) * 10) / 10 })),
     ...(withRefund ? { refundDays: Number(d.refundDays) } : {}),
   };
@@ -181,6 +194,7 @@ function Form({ rules, facilities, mode }: { rules: StaysRulesView; facilities: 
   const set = <K extends keyof Draft>(key: K, value: Draft[K]) => setDraft((d) => ({ ...d, [key]: value }));
   const toggle = <T extends string>(list: T[], key: T) => (list.includes(key) ? list.filter((x) => x !== key) : [...list, key]);
   const setNearby = (i: number, patch: Partial<NearbyDraft>) => set("nearby", draft.nearby.map((n, j) => (j === i ? { ...n, ...patch } : n)));
+  const setExtra = (i: number, patch: Partial<Draft["extras"][number]>) => set("extras", draft.extras.map((x, j) => (j === i ? { ...x, ...patch } : x)));
   // Facilities Ruxstar has since switched off stay on the property until the owner removes them.
   const facilityOptions = [
     ...facilities.map((f) => ({ key: f.key, label: f.name })),
@@ -378,6 +392,27 @@ function Form({ rules, facilities, mode }: { rules: StaysRulesView; facilities: 
             placeholder="Like “Refunded within 7 days of moving out”"
           />
         )}
+
+        <div className={vendor.field}>
+          <span className={vendor.label}>Other move-in charges (optional)</span>
+          <p className={vendor.faint}>Charges every tenant must pay you once at move-in, like maintenance. Tenants see them before they reserve and pay them to you, not on Ruxstar.</p>
+          {draft.extras.map((x, i) => (
+            <div key={i} className={styles.extraRow}>
+              <Input label={`Charge ${i + 1}`} value={x.name} onChange={(e) => setExtra(i, { name: e.target.value })} maxLength={40} placeholder="Like “Maintenance”" error={err(`extra${i}`)} />
+              <Input label="₹" inputMode="decimal" value={x.amount} onChange={(e) => setExtra(i, { amount: e.target.value.replace(/[^\d.]/g, "") })} />
+              <button type="button" className={vendor.iconButton} aria-label={`Remove charge ${i + 1}`} onClick={() => set("extras", draft.extras.filter((_, j) => j !== i))}>
+                <Icon name="trash" size={18} />
+              </button>
+            </div>
+          ))}
+          {draft.extras.length < MAX_EXTRAS && (
+            <div>
+              <Button type="button" variant="secondary" icon={<Icon name="plus" size={16} />} onClick={() => set("extras", [...draft.extras, { name: "", amount: "" }])}>
+                Add a charge
+              </Button>
+            </div>
+          )}
+        </div>
 
         <div className={vendor.field}>
           <span className={vendor.label}>Nearby places (optional)</span>

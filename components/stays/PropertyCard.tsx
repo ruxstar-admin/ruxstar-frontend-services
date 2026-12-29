@@ -3,9 +3,10 @@ import type { ReactNode } from "react";
 import { Icon } from "@/components/ui";
 import type { PropertyCard as Card, StayPhoto } from "@/lib/api/stays";
 import { coverGradient, initialOf } from "@/lib/api/shops";
-import { FOR_SHORT, KIND_LABEL, foodText, priceFromText } from "@/lib/stays";
+import { FOR_SHORT, KIND_LABEL, distanceText, foodText, priceFromText } from "@/lib/stays";
 import shop from "@/components/shop/shop.module.css";
 import events from "@/components/events/events.module.css";
+import styles from "./stays.module.css";
 
 /** The property's cover at 16:9, or its initial on its own colours when there is none. */
 export function PropertyPhoto({
@@ -37,8 +38,8 @@ export function PropertyPhoto({
   );
 }
 
-/** A PG or hostel on Discover: the cover, its name, who it's for, food, where, and the lowest price. */
-export function PropertyCard({ property, eager, index }: { property: Card; eager?: boolean; index: number }) {
+/** A PG or hostel on Discover: the cover, its name, who it's for, food, where, the lowest price, and how far it is from the college picked. */
+export function PropertyCard({ property, eager, index, campus }: { property: Card; eager?: boolean; index: number; campus?: string }) {
   const full = property.priceFrom.month === null && property.priceFrom.night === null;
   return (
     <Link href={`/stays/${property.id}`} className={shop.card} style={{ animationDelay: `${Math.min(index, 8) * 30}ms` }}>
@@ -46,7 +47,8 @@ export function PropertyCard({ property, eager, index }: { property: Card; eager
       <div className={shop.cardBody}>
         <span className={events.cardTitle}>{property.name}</span>
         <span className={shop.meta}>{[KIND_LABEL[property.kind], FOR_SHORT[property.for], foodText(property.food)].join(" · ")}</span>
-        <span className={events.cardFacts}>
+        {campus && property.distanceKm !== undefined && <span className={shop.meta}>{distanceText(property.distanceKm, campus)}</span>}
+        <span className={`${events.cardFacts} ${styles.cardFacts}`}>
           <span>
             <Icon name="map-pin" size={14} />
             {[property.area, property.city].filter(Boolean).join(", ")}
