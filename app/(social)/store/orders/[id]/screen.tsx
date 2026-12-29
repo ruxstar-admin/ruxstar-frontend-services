@@ -10,6 +10,7 @@ import { useActionKey } from "@/components/stays/desk";
 import { Timeline } from "@/components/stays/pieces";
 import { useStoreDesk } from "@/components/store/desk";
 import { OrderLines, OrderPrice, ReturnCard } from "@/components/store/OrderPieces";
+import { ReturnPhotos } from "@/components/store/ReturnPhotos";
 import { CourierCard } from "@/components/shop/OrderParts";
 import { StoreDelivery } from "@/components/store/StoreDelivery";
 import { formError } from "@/lib/api/account";
@@ -137,7 +138,11 @@ function OrderView({ o, module, onChanged }: { o: DeskOrder; module: StoreModule
       {o.courier && (o.status === "out_for_delivery" || o.status === "delivered") && <CourierCard courier={o.courier} delivered={o.status === "delivered"} />}
       <StoreDelivery order={o} canManage={can("store.move")} onChanged={onChanged} module={module} />
 
-      {ret && <ReturnCard ret={ret} lines={o.lines} forShop word={kind.word} />}
+      {ret && (
+        <ReturnCard ret={ret} lines={o.lines} forShop word={kind.word}>
+          <ReturnPhotos module={module} orderId={o.id} viewer="desk" status={ret.status} />
+        </ReturnCard>
+      )}
       {ret?.status === "requested" && can("store.returns") && (
         <div className={order.panel}>
           <strong>Take it back?</strong>

@@ -38,6 +38,7 @@ import type {
   Quote,
   QuoteInput,
   ReturnInput,
+  ReturnPhotosView,
   StoreCard,
   StoreDetail,
   StoreFilters,
@@ -199,6 +200,12 @@ function storeApi(module: StoreModule) {
       one<StoreOrder>("POST", `${at}/orders/${enc(id)}/cancel`, { body: reason ? { reason } : {}, key }),
 
     returnStoreOrder: (id: string, body: ReturnInput, key: string) => one<StoreOrder>("POST", `${at}/orders/${enc(id)}/return`, { body, key }),
+
+    /** What arrived, on a return. The links open for 10 minutes. */
+    returnPhotos: (id: string, viewer: "customer" | "desk" | "staff") =>
+      one<ReturnPhotosView>("GET", `${viewer === "staff" ? consoleAt : viewer === "desk" ? `${at}/desk` : at}/orders/${enc(id)}/return/photos`),
+
+    addReturnPhoto: (id: string, file: Blob, key: string) => one<ReturnPhotosView>("POST", `${at}/orders/${enc(id)}/return/photos`, { file, key }),
 
     /** Null until the customer reviews it. */
     myProductReview: (orderId: string, productId: string) => one<MyReview | null>("GET", reviewPath(orderId, productId)),

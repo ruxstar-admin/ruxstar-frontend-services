@@ -283,6 +283,12 @@ export interface OrderRefund {
   status: "pending" | "done";
   at: string;
 }
+/** Photos of what arrived, on a return; `canAdd` while the customer may send another. */
+export interface ReturnPhotosView {
+  photos: { id: string; url: string }[];
+  canAdd: boolean;
+}
+
 /** requested and approved hold the shop's money until refunded or rejected. */
 export type ReturnStatus = "requested" | "approved" | "rejected" | "refunded";
 export interface OrderReturn {
@@ -544,6 +550,7 @@ export type ContractChecks = [
   Assert<Same<StoreOrder, Data<paths["/v1/shop/orders/{id}"]["get"]>>>,
   Assert<Same<StoreOrder, Data<paths["/v1/shop/orders/{id}/cancel"]["post"]>>>,
   Assert<Same<StoreOrder, Data<paths["/v1/shop/orders/{id}/return"]["post"]>>>,
+  Assert<Same<ReturnPhotosView, Data<paths["/v1/shop/orders/{id}/return/photos"]["get"]>>>,
   Assert<Same<ReturnInput, Body<paths["/v1/shop/orders/{id}/return"]["post"]>>>,
   Assert<Same<{ checkoutUrl: string }, Data<paths["/v1/shop/orders/{id}/pay"]["post"]>>>,
   Assert<Same<DeskStore, Item<Data<paths["/v1/shop/desk/stores"]["get"]>>>>,

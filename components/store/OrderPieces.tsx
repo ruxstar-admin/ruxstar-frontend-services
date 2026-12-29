@@ -107,7 +107,7 @@ export function RefundLines({ refunds }: { refunds: OrderRefund[] }) {
 }
 
 /** A return: why, what goes back, who pays the trip, what comes back and the store's answer. */
-export function ReturnCard({ ret, lines, forShop = false, word = "shop" }: { ret: OrderReturn; lines: OrderLine[]; forShop?: boolean; word?: string }) {
+export function ReturnCard({ ret, lines, forShop = false, word = "shop", children }: { ret: OrderReturn; lines: OrderLine[]; forShop?: boolean; word?: string; children?: ReactNode }) {
   const status = RETURN_STATUS[ret.status];
   const back = ret.lines.map((p) => {
     const line = lines.find((l) => l.id === p.lineId);
@@ -129,6 +129,7 @@ export function ReturnCard({ ret, lines, forShop = false, word = "shop" }: { ret
       </div>
       <p className={order.small}>{`${RETURN_REASON[ret.reason]} · ${momentText(ret.requestedAt)}`}</p>
       {ret.note && <p className={order.small}>{`“${ret.note}”`}</p>}
+      {children}
       <p className={order.small}>{`Going back: ${back.join(", ")}`}</p>
       {trip && <p className={order.small}>{trip}</p>}
       <p className={order.small}>{`${forShop ? "Refund to the customer" : "Refund"}: ${money(ret.amount)}`}</p>

@@ -8,6 +8,7 @@ import { useOnSignedOut } from "@/components/social/session";
 import { useActionKey } from "@/components/stays/desk";
 import { Timeline } from "@/components/stays/pieces";
 import { OrderLines, OrderPrice, ReturnCard } from "@/components/store/OrderPieces";
+import { ReturnPhotos } from "@/components/store/ReturnPhotos";
 import { TextArea } from "@/components/vendor/parts";
 import { Button, ButtonLink, Card, Icon, Skeleton, Tag, useToast } from "@/components/ui";
 import { formError } from "@/lib/api/account";
@@ -110,7 +111,11 @@ function OrderCase({ o, module, onChanged }: { o: ConsoleOrder; module: StoreMod
       )}
       {!cancelled && o.status !== "awaiting_payment" && <Timeline steps={orderTimeline(o, true, undefined, kind.word)} />}
 
-      {o.return && <ReturnCard ret={o.return} lines={o.lines} forShop word={kind.word} />}
+      {o.return && (
+        <ReturnCard ret={o.return} lines={o.lines} forShop word={kind.word}>
+          <ReturnPhotos module={module} orderId={o.id} viewer="staff" status={o.return.status} />
+        </ReturnCard>
+      )}
 
       {canManage && open && (
         <div className={order.panel}>

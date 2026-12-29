@@ -11,6 +11,7 @@ import { CourierCard, RiderCard } from "@/components/shop/OrderParts";
 import { Stepper, Timeline } from "@/components/stays/pieces";
 import { TextArea } from "@/components/vendor/parts";
 import { OrderLines, OrderPrice, RefundLines, ReturnCard } from "@/components/store/OrderPieces";
+import { ReturnPhotos } from "@/components/store/ReturnPhotos";
 import { formError } from "@/lib/api/account";
 import { ApiError, keepIdempotencyKey, newIdempotencyKey } from "@/lib/api/client";
 import { money } from "@/lib/api/shops";
@@ -296,7 +297,11 @@ function OrderView({ o, fresh, onChanged, module }: { o: StoreOrder; fresh: bool
         </div>
       )}
 
-      {o.return && <ReturnCard ret={o.return} lines={o.lines} word={word} />}
+      {o.return && (
+        <ReturnCard ret={o.return} lines={o.lines} word={word}>
+          <ReturnPhotos module={module} orderId={o.id} viewer="customer" status={o.return.status} />
+        </ReturnCard>
+      )}
 
       {o.canReturn &&
         (open === "return" ? (
