@@ -23332,6 +23332,8 @@ export interface paths {
                                         id: string;
                                         name: string;
                                     } | null;
+                                    /** @description The event or course it was for, whose bookings list shows it. Only on events and coaching */
+                                    listingId?: string | null;
                                     /** @description What was ordered, for example T-Shirts */
                                     label: string;
                                     /** @description The name it was delivered to */

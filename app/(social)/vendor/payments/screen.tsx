@@ -22,6 +22,7 @@ import {
 } from "@/lib/api/vendor";
 import { INVOICE_HOME, INVOICE_KIND, invoiceHref, type InvoiceAudience } from "@/lib/invoices";
 import { ago, exact } from "@/lib/time";
+import { vendorOrderHref } from "@/lib/vendor-links";
 import styles from "@/components/vendor/vendor.module.css";
 
 const KINDS = [
@@ -319,7 +320,7 @@ function LineDetails({ line, audience }: { line: StatementLine; audience: Invoic
       {(order || line.invoice) && (
         <div className={styles.actions}>
           {order && (
-            <ButtonLink href={line.module === "gigs" ? `/freelance/orders/${order.id}` : `/vendor/orders/${order.id}`} variant="secondary">
+            <ButtonLink href={vendorOrderHref(line.module, order.id, order.listingId)} variant="secondary">
               View order
             </ButtonLink>
           )}
