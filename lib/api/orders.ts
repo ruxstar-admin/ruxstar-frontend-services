@@ -122,6 +122,14 @@ export const shopOrders = async (view: ShopOrderView, cursor?: string, business?
   return { items: envelope.data, nextCursor: envelope.meta.nextCursor ?? null };
 };
 
+/** One paid order to any of your shops: `print` for print shops, `store` for local shops and groceries. */
+export type Sale = Json<"/v1/vendor/orders/all", "get">[number];
+
+export const allSales = async (filters: { view?: ShopOrderView; business?: string; from?: string; to?: string }, cursor?: string): Promise<Page<Sale>> => {
+  const envelope = await signedIn(() => unwrap(api.GET("/v1/vendor/orders/all", { params: { query: { ...filters, cursor } } })));
+  return { items: envelope.data, nextCursor: envelope.meta.nextCursor ?? null };
+};
+
 export const getShopOrder = async (id: string) =>
   (await signedIn(() => unwrap(api.GET("/v1/vendor/orders/{id}", { params: { path: { id } } })))).data;
 

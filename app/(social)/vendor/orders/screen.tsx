@@ -7,12 +7,14 @@ import { useOnSignedOut } from "@/components/social/session";
 import { useNearEnd, usePages } from "@/components/social/use-pages";
 import { SkeletonRows } from "@/app/(social)/notifications/screen";
 import { OrderRow } from "@/components/shop/OrderParts";
+import { StoreOrderRow } from "@/components/store/StoreOrderRow";
 import { useLoad } from "@/components/vendor/use-load";
 import { formError } from "@/lib/api/account";
-import { SHOP_STATUS_LABEL, shopOrders, type ShopOrderView } from "@/lib/api/orders";
+import { allSales, SHOP_STATUS_LABEL, type Sale, type ShopOrderView } from "@/lib/api/orders";
 import { myBusinesses, titleCase } from "@/lib/api/vendor";
 import social from "@/components/social/social.module.css";
 import styles from "@/components/shop/order.module.css";
+import { vendorOrderHref } from "@/lib/vendor-links";
 import vendor from "@/components/vendor/vendor.module.css";
 
 const VIEWS = [
@@ -21,15 +23,36 @@ const VIEWS = [
   { value: "past", label: "Past" },
 ] as const;
 
+/** Businesses whose sales are orders; the rest take bookings. */
+const SELLS = new Set(["pod", "shop", "grocery"]);
+
 const EMPTY: Record<ShopOrderView, { title: string; message: string }> = {
   new: { title: "No new orders", message: "Paid orders to your shops wait here for you to accept." },
   active: { title: "Nothing in progress", message: "Orders you accepted stay here until they are delivered." },
   past: { title: "No past orders", message: "Delivered, turned down and cancelled orders show here." },
 };
 
+function SaleRow({ sale }: { sale: Sale }) {
+  if (sale.kind !== "print" && sale.store) {
+    const o = sale.store;
+    return <StoreOrderRow href={vendorOrderHref(sale.kind, o.id)} order={o} subtitle={`${o.business.name} · ${o.customer.name}`} amount={o.vendorShare} forShop module={sale.kind} />;
+  }
+  const o = sale.print;
+  if (!o) return null;
+  return (
+    <OrderRow
+      href={vendorOrderHref("pod", o.id)}
+      order={o}
+      subtitle={`${o.shop.name} · ${o.method === "pickup" ? "Pickup" : titleCase(o.address.city)}`}
+      amount={o.price.payout}
+      labels={SHOP_STATUS_LABEL}
+    />
+  );
+}
+
 function SalesList({ view, business }: { view: ShopOrderView; business?: string }) {
   const onSignedOut = useOnSignedOut();
-  const { items, loading, loadingMore, hasMore, error, more, reload } = usePages((cursor) => shopOrders(view, cursor, business));
+  const { items, loading, loadingMore, hasMore, error, more, reload } = usePages((cursor) => allSales({ view, business }, cursor));
   const sentinel = useNearEnd(more, hasMore && !error);
 
   useEffect(() => {
@@ -56,8 +79,8 @@ function SalesList({ view, business }: { view: ShopOrderView; business?: string 
   }
   return (
     <ul className={styles.rows}>
-      {items.map((o) => (
-        <OrderRow key={o.id} href={`/vendor/orders/${o.id}`} order={o} subtitle={`${o.shop.name} · ${o.method === "pickup" ? "Pickup" : titleCase(o.address.city)}`} amount={o.price.payout} labels={SHOP_STATUS_LABEL} />
+      {items.map((sale) => (
+        <SaleRow key={(sale.print ?? sale.store)!.id} sale={sale} />
       ))}
       {hasMore && <li ref={sentinel} className={social.sentinel} aria-hidden />}
       {loadingMore && <SkeletonRows count={1} />}
@@ -70,7 +93,7 @@ export function SalesScreen() {
   const [view, setView] = useState<ShopOrderView>("new");
   const [business, setBusiness] = useState<string | undefined>();
   const { data: businesses } = useLoad(myBusinesses);
-  const shops = (businesses ?? []).filter((b) => b.module === "pod");
+  const shops = (businesses ?? []).filter((b) => SELLS.has(b.module));
   return (
     <div className={vendor.page}>
       <h1 className={vendor.title}>Orders</h1>
