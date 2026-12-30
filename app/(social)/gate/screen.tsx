@@ -44,7 +44,7 @@ export function GateListScreen() {
           </ul>
         ) : (
           <Empty title="No events to scan">
-            <p>Events on sale show up here: your own, and ones where you’re a gate keeper. Online events have no tickets to scan.</p>
+            <p>Events on sale show up here: your own, and ones where you’re event staff. Online events have no tickets to scan.</p>
           </Empty>
         )
       ) : error ? (

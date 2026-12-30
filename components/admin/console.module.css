@@ -68,6 +68,12 @@
     background var(--dur-quick) var(--ease-out);
 }
 
+button.section {
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
 .section:hover {
   color: var(--ink);
   background: var(--surface);

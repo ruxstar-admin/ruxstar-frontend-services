@@ -127,7 +127,7 @@ function Sales({ eventId, version }: { eventId: string; version: number }) {
           <dd>{money(data.share)}</dd>
         </div>
         <div>
-          <dt>{`Tickets, ${data.bookings} bookings`}</dt>
+          <dt>{`Tickets, ${data.bookings} booking${data.bookings === 1 ? "" : "s"}`}</dt>
           <dd>{data.tickets}</dd>
         </div>
       </dl>
