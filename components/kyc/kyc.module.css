@@ -267,6 +267,7 @@
 }
 
 .qrDialog {
+  margin: auto;
   width: min(360px, calc(100vw - 32px));
   padding: 0;
   color: var(--ink);
