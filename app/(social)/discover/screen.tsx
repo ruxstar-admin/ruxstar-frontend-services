@@ -11,6 +11,7 @@ import { FilterRow, FilterSelect } from "@/components/shop/FilterSelect";
 import { NearestShop } from "@/components/shop/NearestShop";
 import { ShopCard, ShopCardSkeleton } from "@/components/shop/ShopCard";
 import { formError } from "@/lib/api/account";
+import { PLACE_KINDS, type PlaceKind } from "@/lib/appointments";
 import {
   betaLabel,
   betaModules,
@@ -198,10 +199,11 @@ const SEARCH_HINT: Partial<Record<BusinessModule, { placeholder: string; label: 
   grocery: { placeholder: "Store or product", label: "Search grocery stores" },
   gigs: { placeholder: "Gig or freelancer", label: "Search freelancers" },
   salon: { placeholder: "Salon, spa or business", label: "Search salons" },
-  clinic: { placeholder: "Clinic, hospital or business", label: "Search clinics" },
+  clinic: { placeholder: "Clinic or business", label: "Search clinics" },
   halls: { placeholder: "Venue, hall or business", label: "Search function halls" },
   gym: { placeholder: "Gym or business", label: "Search gyms" },
 };
+const HOSPITAL_HINT = { placeholder: "Hospital or business", label: "Search hospitals" };
 
 /**
  * Businesses customers can order from: every kind at once, until they pick a type and then what it offers. Same as the app's
@@ -214,6 +216,8 @@ export function DiscoverScreen({ initialCategory = null }: { initialCategory?: B
   const [text, setText] = useState("");
   const [q, setQ] = useState("");
   const [category, setCategory] = useState<BusinessModule | null>(initialCategory);
+  /** Within clinics: hospitals only. */
+  const [hospitals, setHospitals] = useState(false);
   const [product, setProduct] = useState<PodProduct | "">("");
   const [categories, setCategories] = useState<Category[] | null>(null);
   const [products, setProducts] = useState<{ id: PodProduct; label: string }[]>([]);
@@ -256,12 +260,19 @@ export function DiscoverScreen({ initialCategory = null }: { initialCategory?: B
   const comingSoon = picked ? !picked.live || !OPEN_ON_WEB.includes(picked.module) : false;
   const printOpen = isLive("pod") && category !== "pod";
   const shown = comingSoon ? null : category;
-  const hint = (shown && SEARCH_HINT[shown]) || { placeholder: "Search all businesses", label: "Search businesses" };
+  const placeKind: PlaceKind = shown === "salon" ? "salon" : hospitals ? "hospital" : "clinic";
+  const placeKinds = (Object.keys(PLACE_KINDS) as PlaceKind[]).filter((k) => k === placeKind || isLive(PLACE_KINDS[k].module));
+  const hint = (shown === "clinic" && hospitals && HOSPITAL_HINT) || (shown && SEARCH_HINT[shown]) || { placeholder: "Search all businesses", label: "Search businesses" };
   const filters: ShopFilters = { ...(q ? { q } : {}), ...(category === "pod" && product ? { product } : {}) };
 
   const pickCategory = (next: BusinessModule | null) => {
     setCategory(next);
+    setHospitals(false);
     setProduct("");
+  };
+  const pickPlaceKind = (next: PlaceKind) => {
+    pickCategory(PLACE_KINDS[next].module);
+    setHospitals(next === "hospital");
   };
 
   return (
@@ -347,7 +358,7 @@ export function DiscoverScreen({ initialCategory = null }: { initialCategory?: B
       ) : shown === "gigs" ? (
         <GigResults q={q} />
       ) : shown === "salon" || shown === "clinic" ? (
-        <PlaceResults key={shown} module={shown} q={q} />
+        <PlaceResults kind={placeKind} kinds={placeKinds} onKind={pickPlaceKind} q={q} />
       ) : shown === "halls" ? (
         <VenueResults q={q} />
       ) : shown === "gym" ? (

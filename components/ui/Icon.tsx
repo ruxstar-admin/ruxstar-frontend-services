@@ -362,6 +362,12 @@ const ICONS = {
       <circle cx="20" cy="10" r="2" />
     </>
   ),
+  hospital: (
+    <>
+      <path d="M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16M3 21h18" />
+      <path d="M12 6.5v5M9.5 9h5M10 21v-4.5h4V21" />
+    </>
+  ),
   hall: (
     <>
       <path d="M3 9.5 12 4l9 5.5M4 20.5h16M5 10v10.5M19 10v10.5" />

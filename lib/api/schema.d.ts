@@ -94344,6 +94344,8 @@ export interface paths {
                     category?: string;
                     /** @description Salons: who it serves */
                     audience?: "women" | "men" | "unisex";
+                    /** @description Clinics only, by the type of the business: `hospital` is hospitals, `clinic` is every other kind. Left out: both. Salons ignore it */
+                    kind?: "clinic" | "hospital";
                     /** @description Words in the place's or business's name */
                     q?: string;
                 };
@@ -97404,6 +97406,8 @@ export interface paths {
                     category?: string;
                     /** @description Salons: who it serves */
                     audience?: "women" | "men" | "unisex";
+                    /** @description Clinics only, by the type of the business: `hospital` is hospitals, `clinic` is every other kind. Left out: both. Salons ignore it */
+                    kind?: "clinic" | "hospital";
                     /** @description Words in the place's or business's name */
                     q?: string;
                 };

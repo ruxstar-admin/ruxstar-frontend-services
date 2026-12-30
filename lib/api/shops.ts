@@ -37,7 +37,7 @@ export const MODULE_LABEL: Record<BusinessModule, string> = {
   shop: "Local shops",
   gigs: "Freelancers",
   salon: "Salons & spas",
-  clinic: "Clinics",
+  clinic: "Hospitals & clinics",
   halls: "Function halls",
   gym: "Gyms",
   grocery: "Groceries",

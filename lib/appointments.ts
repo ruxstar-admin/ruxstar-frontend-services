@@ -57,6 +57,32 @@ export const WORDS: Record<ApptModule, Words> = {
   },
 };
 
+/** The three buttons on Discover: hospitals are clinics by module, picked out by their type of business. */
+export type PlaceKind = ApptModule | "hospital";
+export const PLACE_KINDS: Record<PlaceKind, { module: ApptModule; label: string; places: string; icon: IconName; noneYet: string }> = {
+  salon: {
+    module: "salon",
+    label: "Salons & spas",
+    places: "salons",
+    icon: "scissors",
+    noneYet: "Salons, spas and barbers on Ruxstar show up here as soon as they open for bookings.",
+  },
+  clinic: {
+    module: "clinic",
+    label: "Clinics",
+    places: "clinics",
+    icon: "stethoscope",
+    noneYet: "Clinics on Ruxstar show up here as soon as they open for appointments.",
+  },
+  hospital: {
+    module: "clinic",
+    label: "Hospitals",
+    places: "hospitals",
+    icon: "hospital",
+    noneYet: "Hospitals on Ruxstar show up here as soon as they open for appointments.",
+  },
+};
+
 /** "Salon", "Doctor". */
 export const capital = (word: string) => word.charAt(0).toUpperCase() + word.slice(1);
 

@@ -199,6 +199,45 @@
   margin-left: auto;
 }
 
+/* Salons, clinics and hospitals */
+.kinds {
+  display: grid;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+  gap: var(--space-2);
+}
+
+.kind {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-1);
+  min-width: 0;
+  padding: var(--space-3) var(--space-2);
+  font: 600 14px/18px var(--font);
+  text-align: center;
+  color: var(--ink-2);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  cursor: pointer;
+  transition: border-color var(--dur-quick) var(--ease-out);
+}
+
+.kind:hover {
+  border-color: var(--ink-3);
+}
+
+.kind[aria-pressed="true"] {
+  color: var(--ink);
+  background: var(--raised);
+  border-color: var(--accent);
+}
+
+.kind:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
 /* Every kind of business at once */
 .all {
   display: grid;
