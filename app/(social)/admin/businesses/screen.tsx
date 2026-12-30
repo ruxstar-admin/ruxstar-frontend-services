@@ -77,7 +77,7 @@ export function BusinessesScreen() {
   const stateParam = params.get("state");
   const state: State = STATES.some((item) => item.value === stateParam) ? (stateParam as State) : "all";
   const moduleParam = params.get("module");
-  const module: Business["module"] | "" = MODULES.includes(moduleParam as Business["module"]) ? (moduleParam as Business["module"]) : "";
+  const only: Business["module"] | "" = MODULES.includes(moduleParam as Business["module"]) ? (moduleParam as Business["module"]) : "";
   const setQuery = (changes: Record<string, string>) => {
     const next = new URLSearchParams(params);
     for (const [key, value] of Object.entries(changes)) {
@@ -93,7 +93,7 @@ export function BusinessesScreen() {
     return () => clearTimeout(t);
   }, [text]);
 
-  const filter: BusinessFilter = { ...(q ? { q } : {}), ...(state === "all" ? {} : { state }), ...(module ? { module } : {}) };
+  const filter: BusinessFilter = { ...(q ? { q } : {}), ...(state === "all" ? {} : { state }), ...(only ? { module: only } : {}) };
 
   return (
     <Needs need="businesses.view">
@@ -109,7 +109,7 @@ export function BusinessesScreen() {
             maxLength={80}
             autoComplete="off"
           />
-          <select className={styles.select} aria-label="Module" value={module} onChange={(e) => setQuery({ module: e.target.value })}>
+          <select className={styles.select} aria-label="Module" value={only} onChange={(e) => setQuery({ module: e.target.value })}>
             <option value="">Every module</option>
             {MODULES.map((m) => (
               <option key={m} value={m}>
@@ -119,7 +119,7 @@ export function BusinessesScreen() {
           </select>
           <Segmented label="State" options={STATES} value={state} onChange={(value) => setQuery({ state: value })} />
         </div>
-        <Results key={`${state}:${module}:${q}`} filter={filter} />
+        <Results key={`${state}:${only}:${q}`} filter={filter} />
       </div>
     </Needs>
   );

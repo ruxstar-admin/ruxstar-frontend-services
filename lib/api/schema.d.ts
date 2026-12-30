@@ -124267,7 +124267,8 @@ export interface paths {
                 query?: {
                     cursor?: string;
                     limit?: number;
-                    status?: "draft" | "live" | "cancelled";
+                    /** @description `removed`: cancelled because Ruxstar took it down. `cancelled` has those too */
+                    status?: "draft" | "live" | "cancelled" | "removed";
                     /** @description Words in the title or the organiser's name */
                     q?: string;
                 };

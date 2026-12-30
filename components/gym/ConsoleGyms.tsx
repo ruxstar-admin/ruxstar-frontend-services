@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { Needs } from "@/components/admin/AdminFrame";
 import { Failed, MoreFailed, Rows, styles } from "@/components/admin/parts";
+import { useStatusParam } from "@/components/admin/use-status";
 import { Avatar } from "@/components/profile/Avatar";
 import { useOnSignedOut } from "@/components/social/session";
 import { useNearEnd, usePages } from "@/components/social/use-pages";
@@ -68,7 +69,7 @@ function Results({ filter }: { filter: Filter }) {
 export function ConsoleGymsScreen() {
   const [text, setText] = useState("");
   const [q, setQ] = useState("");
-  const [status, setStatus] = useState<Status>("all");
+  const [status, setStatus] = useStatusParam<GymStatus>(STATUSES);
 
   useEffect(() => {
     const t = setTimeout(() => setQ(text.trim()), 300);

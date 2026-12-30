@@ -54,6 +54,12 @@ export const MODULE_LIST: Record<StatsModule, string> = {
   delivery: "/admin/modules/delivery",
 };
 
+/** Where the listings counted on the dashboard are: a store's products and a freelancer's gigs have lists of their own. */
+export const listingsHref = (module: StatsModule, state: "live" | "takenDown") => {
+  const list = module === "shop" ? "/admin/store-products" : module === "grocery" ? "/admin/grocery-products" : module === "gigs" ? "/admin/gigs" : MODULE_LIST[module];
+  return `${list}?status=${state === "live" ? "live" : module === "gym" ? "suspended" : "removed"}`;
+};
+
 /** What a module's orders are called. */
 export const ORDERS_LABEL: Record<StatsModule, string> = {
   pod: "Orders",

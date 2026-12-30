@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { Needs } from "@/components/admin/AdminFrame";
 import { Failed, MoreFailed, Rows, styles } from "@/components/admin/parts";
+import { useStatusParam } from "@/components/admin/use-status";
 import { Avatar } from "@/components/profile/Avatar";
 import { useOnSignedOut } from "@/components/social/session";
 import { useNearEnd, usePages } from "@/components/social/use-pages";
@@ -20,6 +21,7 @@ const STATUSES: { value: Status; label: string }[] = [
   { value: "live", label: "Published" },
   { value: "draft", label: "Drafts" },
   { value: "cancelled", label: "Cancelled" },
+  { value: "removed", label: "Taken down" },
 ];
 
 function Results({ filter }: { filter: Filter }) {
@@ -71,7 +73,7 @@ function Results({ filter }: { filter: Filter }) {
 export function EventsScreen() {
   const [text, setText] = useState("");
   const [q, setQ] = useState("");
-  const [status, setStatus] = useState<Status>("all");
+  const [status, setStatus] = useStatusParam<StaffEventStatus>(STATUSES);
 
   useEffect(() => {
     const t = setTimeout(() => setQ(text.trim()), 300);

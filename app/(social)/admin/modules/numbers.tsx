@@ -6,7 +6,7 @@ import { Failed } from "@/components/admin/parts";
 import { Skeleton } from "@/components/ui";
 import { getStats, type ModuleStats, type StatsModule } from "@/lib/api/admin";
 import { money } from "@/lib/api/shops";
-import { LISTINGS_LABEL, MODULE_ICON, MODULE_LIST, ORDERS_LABEL } from "./labels";
+import { listingsHref, LISTINGS_LABEL, MODULE_ICON, ORDERS_LABEL } from "./labels";
 
 /** False when every section is null: the person may see none of this module's numbers. */
 export const hasNumbers = (m: ModuleStats) => Boolean(m.businesses || m.listings || m.orders || m.money);
@@ -14,7 +14,6 @@ export const hasNumbers = (m: ModuleStats) => Boolean(m.businesses || m.listings
 /** Every number the stats route has for one module, each opening the module's list when it has one. */
 export function ModuleFigures({ m, aside }: { m: ModuleStats; aside?: ReactNode }) {
   const { module, businesses: b, listings: l, orders: o, money: cash } = m;
-  const list = MODULE_LIST[module];
   const orders = ORDERS_LABEL[module];
   const ordersHref = (when: "today" | "week" | "open") => {
     const query = when === "open" ? "when=open" : `when=${when}`;
@@ -36,8 +35,8 @@ export function ModuleFigures({ m, aside }: { m: ModuleStats; aside?: ReactNode 
       )}
       {l && (
         <>
-          <Metric href={list} label={`${LISTINGS_LABEL[l.kind]} live`} value={count(l.live)} />
-          <Metric href={list} label={`${LISTINGS_LABEL[l.kind]} taken down`} value={count(l.takenDown)} />
+          <Metric href={listingsHref(module, "live")} label={`${LISTINGS_LABEL[l.kind]} live`} value={count(l.live)} />
+          <Metric href={listingsHref(module, "takenDown")} label={`${LISTINGS_LABEL[l.kind]} taken down`} value={count(l.takenDown)} />
         </>
       )}
       {o && (
