@@ -52,12 +52,18 @@ export function Composer({
   me,
   kind = "personal",
   businessId,
+  destination,
+  locked = false,
   community,
   onPosted,
 }: {
   me: User;
   kind?: PostKind;
   businessId?: string;
+  /** Who it goes out as, said beside Post. */
+  destination?: string;
+  /** Post stays off, for a business that can't post yet; what was written is kept. */
+  locked?: boolean;
   /** Posts into this community, the only place it then shows. `admin`: may post it as an announcement. */
   community?: { id: string; name: string; admin?: boolean };
   onPosted: (post: Post) => void;
@@ -197,7 +203,7 @@ export function Composer({
 
   const uploading = drafts.some((d) => d.status === "uploading");
   const broken = drafts.some((d) => d.status === "failed");
-  const ready = (text.trim().length > 0 || drafts.length > 0) && !uploading && !broken;
+  const ready = !locked && (text.trim().length > 0 || drafts.length > 0) && !uploading && !broken;
   const room = POST_PHOTOS_MAX - drafts.length;
 
   const submit = async () => {
@@ -389,6 +395,7 @@ export function Composer({
               {POST_TEXT_MAX - text.length}
             </span>
           )}
+          {destination && <span className={styles.destination}>{`Posting for ${destination}`}</span>}
           <Button onClick={submit} loading={posting} disabled={!ready}>
             {uploading ? "Uploading…" : "Post"}
           </Button>

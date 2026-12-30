@@ -38,7 +38,7 @@ export function TeamPostScreen({ placeId }: { placeId: string }) {
         <Icon name="info" size={20} />
         <span>{`Posts for ${place.business.name}, under ${place.owner.name}’s name. It shows on the business tab and in the feed.`}</span>
       </p>
-      <Composer me={me} kind="business" businessId={place.business.id} onPosted={() => router.push(`/work/${placeId}`)} />
+      <Composer me={me} kind="business" businessId={place.business.id} destination={place.business.name} onPosted={() => router.push(`/work/${placeId}`)} />
     </div>
   );
 }

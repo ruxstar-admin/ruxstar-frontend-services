@@ -68,8 +68,8 @@ export const feed = async (tab: FeedTab, cursor?: string) =>
 /** A multiple of three, so the profile grid fills whole rows. */
 export const PROFILE_PAGE = 24;
 
-export const userPosts = async (ref: string, kind: PostKind, cursor?: string) =>
-  toPage(await unwrap(api.GET("/v1/social/users/{ref}/posts", { params: { path: { ref }, query: { kind, cursor, limit: PROFILE_PAGE } } })));
+export const userPosts = async (ref: string, kind: PostKind, cursor?: string, business?: string) =>
+  toPage(await unwrap(api.GET("/v1/social/users/{ref}/posts", { params: { path: { ref }, query: { kind, cursor, business, limit: PROFILE_PAGE } } })));
 
 export const savedPosts = async (cursor?: string) =>
   toPage(await signedIn(() => unwrap(api.GET("/v1/social/saved", { params: { query: { cursor } } }))));

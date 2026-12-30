@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 import { Button, Icon } from "@/components/ui";
 import { formError } from "@/lib/api/account";
 import { photoSrcSet, type Post } from "@/lib/api/social";
-import { compact } from "@/lib/time";
+import { ago, compact, exact } from "@/lib/time";
 import { useNearEnd, type usePages } from "./use-pages";
 import shared from "./social.module.css";
 import styles from "./PostGrid.module.css";
@@ -15,8 +15,8 @@ type Pages = ReturnType<typeof usePages<Post>>;
 /** Three tiles to a row, in a profile column at most 935 px wide. */
 const TILE = "(max-width: 935px) 33vw, 310px";
 
-/** Square tiles, three to a row, each opening the post. Scrolls endlessly. */
-export function PostGrid({ pages, empty }: { pages: Pages; empty: ReactNode }) {
+/** Square tiles, three to a row, each opening the post. Scrolls endlessly. `labelled` says which business posted each, and when. */
+export function PostGrid({ pages, empty, labelled = false }: { pages: Pages; empty: ReactNode; labelled?: boolean }) {
   const { items, loading, loadingMore, hasMore, error, more, reload } = pages;
   const sentinel = useNearEnd(more, hasMore && !error);
 
@@ -41,6 +41,14 @@ export function PostGrid({ pages, empty }: { pages: Pages; empty: ReactNode }) {
         {items.map((post, i) => (
           <li key={post.id}>
             <Tile post={post} eager={i < 6} />
+            {labelled && (
+              <p className={styles.caption}>
+                {post.business && <strong>{post.business.name}</strong>}
+                <time dateTime={post.createdAt} title={exact(post.createdAt)}>
+                  {ago(post.createdAt)}
+                </time>
+              </p>
+            )}
           </li>
         ))}
       </ul>

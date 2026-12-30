@@ -115,6 +115,15 @@
   border-top: 1px solid var(--line);
 }
 
+.destination {
+  min-width: 0;
+  overflow: hidden;
+  font: 500 13px/18px var(--font);
+  color: var(--ink-2);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .composer[data-dropping] {
   border-color: var(--accent-soft);
   background: var(--raised);

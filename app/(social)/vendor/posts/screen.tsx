@@ -1,6 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
+import { Icon } from "@/components/ui";
 import { Composer } from "@/components/social/Composer";
 import { PostGrid } from "@/components/social/PostGrid";
 import { Empty } from "@/components/social/PostList";
@@ -11,13 +13,14 @@ import { userPosts } from "@/lib/api/social";
 import { myBusinesses } from "@/lib/api/vendor";
 import styles from "@/components/vendor/vendor.module.css";
 
-function BusinessPosts({ ownerId }: { ownerId: string }) {
-  const pages = usePages((cursor) => userPosts(ownerId, "business", cursor));
+function BusinessPosts({ ownerId, business }: { ownerId: string; business?: string }) {
+  const pages = usePages((cursor) => userPosts(ownerId, "business", cursor, business));
   return (
     <PostGrid
       pages={pages}
+      labelled
       empty={
-        <Empty title="No business posts yet">
+        <Empty title={business ? "No posts from this business yet" : "No business posts yet"}>
           <p>Offers and updates you post show on your Business tab and in the feed.</p>
         </Empty>
       }
@@ -25,16 +28,21 @@ function BusinessPosts({ ownerId }: { ownerId: string }) {
   );
 }
 
-/** Post as one of your businesses, and every business post so far (your profile's Business tab). Same as the app. */
+/**
+ * Post as one of your businesses, and every business post so far (your profile's Business tab), each with its business and time.
+ * A draft can't post until it is published. Same as the app.
+ */
 export function VendorPostsScreen({ business }: { business?: string }) {
   const me = useMe();
   const businesses = useLoad(myBusinesses);
   const [picked, setPicked] = useState<string | null>(null);
   const [posted, setPosted] = useState(0);
+  const [from, setFrom] = useState<string | undefined>();
   if (!me) return null;
 
   const list = businesses.data ?? [];
-  const businessId = picked ?? list.find((b) => b.id === business)?.id ?? list[0]?.id;
+  const at = list.find((b) => b.id === (picked ?? business)) ?? list.find((b) => b.status !== "draft") ?? list[0];
+  const draft = at?.status === "draft";
 
   return (
     <div className={styles.page}>
@@ -43,15 +51,33 @@ export function VendorPostsScreen({ business }: { business?: string }) {
         <div className={styles.pickers} role="group" aria-label="Posting for">
           <span className={styles.label}>Posting for</span>
           {list.map((b) => (
-            <button key={b.id} type="button" className={styles.chip} aria-pressed={b.id === businessId} onClick={() => setPicked(b.id)}>
+            <button key={b.id} type="button" className={styles.chip} aria-pressed={b.id === at?.id} onClick={() => setPicked(b.id)}>
+              {b.status === "draft" ? `${b.name} (draft)` : b.name}
+            </button>
+          ))}
+        </div>
+      )}
+      {draft && (
+        <div className={styles.note} role="status">
+          <Icon name="info" size={20} />
+          <span>
+            {`${at.name} is still a draft. Finish its setup and publish it before you post for it. `}
+            <Link href={`/vendor/businesses/${at.id}`}>Finish setup</Link>
+          </span>
+        </div>
+      )}
+      <Composer me={me} kind="business" businessId={at?.id} destination={at?.name} locked={draft || !businesses.data} onPosted={() => setPosted((n) => n + 1)} />
+      <h2 className={styles.overline}>{from ? `Posts from ${list.find((b) => b.id === from)?.name}` : "Posts from all your businesses"}</h2>
+      {list.length > 1 && (
+        <div className={styles.chips} role="group" aria-label="Show posts from">
+          {[{ id: undefined, name: "All businesses" }, ...list].map((b) => (
+            <button key={b.id ?? "all"} type="button" className={styles.chip} aria-pressed={from === b.id} onClick={() => setFrom(b.id)}>
               {b.name}
             </button>
           ))}
         </div>
       )}
-      <Composer me={me} kind="business" businessId={businessId} onPosted={() => setPosted((n) => n + 1)} />
-      <h2 className={styles.overline}>Your business posts</h2>
-      <BusinessPosts key={posted} ownerId={me.id} />
+      <BusinessPosts key={`${posted}:${from ?? "all"}`} ownerId={me.id} business={from} />
     </div>
   );
 }
