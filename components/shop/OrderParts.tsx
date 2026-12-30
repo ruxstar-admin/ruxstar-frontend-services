@@ -24,6 +24,7 @@ import {
 } from "@/lib/api/orders";
 import { money } from "@/lib/api/shops";
 import events from "@/components/events/events.module.css";
+import { printLines } from "@/lib/print-design";
 import { dueText, failedText } from "@/lib/sending";
 import styles from "./order.module.css";
 
@@ -35,7 +36,7 @@ export function PriceList({
   pricing,
   after = [],
 }: {
-  price: Pick<Quote, "units" | "unitPrice" | "extrasPerUnit" | "extras" | "platformFee" | "discount" | "coupon" | "delivery" | "deliveryKm" | "total"> & { deliveryKnown?: boolean };
+  price: Pick<Quote, "units" | "unitPrice" | "extrasPerUnit" | "extras" | "parts" | "platformFee" | "discount" | "coupon" | "delivery" | "deliveryKm" | "total"> & { deliveryKnown?: boolean };
   pricing: "per_unit" | "per_page";
   after?: Line[];
 }) {
@@ -80,6 +81,11 @@ export function FileItem({
       <span className={styles.fileText}>
         <span className={styles.fileName}>{file.name}</span>
         <span className={styles.faint}>{fileLine(file)}</span>
+        {printLines(file).map((line) => (
+          <span key={line} className={styles.faint}>
+            {line}
+          </span>
+        ))}
       </span>
     </>
   );

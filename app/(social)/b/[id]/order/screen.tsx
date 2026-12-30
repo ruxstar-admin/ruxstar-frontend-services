@@ -11,6 +11,8 @@ import { CourierChoices } from "@/components/shop/CourierChoices";
 import { DropLocation, PLACE_FIELDS } from "@/components/shop/DropLocation";
 import { FileItem, PriceList } from "@/components/shop/OrderParts";
 import { PaymentTerms } from "@/components/shop/PaymentTerms";
+import { DesignDialog } from "@/components/print/DesignDialog";
+import { designLine, designLink, type DesignToken, type PrintDesign } from "@/lib/print-design";
 import { customerTerms, getPodTerms, type PodTerms } from "@/lib/api/terms";
 import { formError, getMe } from "@/lib/api/account";
 import { keepIdempotencyKey, newIdempotencyKey } from "@/lib/api/client";
@@ -125,6 +127,9 @@ function OrderForm({ shop, initialProduct }: { shop: Shop; initialProduct?: stri
   const [sizeText, setSizeText] = useState<SizeText>({ width: "", height: "", unit: "cm" });
   const [files, setFiles] = useState<PrintFile[]>([]);
   const [ranges, setRanges] = useState<Record<string, string>>({});
+  /** The confirmed page design of a file, by its id. A book is ordered as the files made from it. */
+  const [designs, setDesigns] = useState<Record<string, PrintDesign>>({});
+  const [designing, setDesigning] = useState<{ file: PrintFile; token: DesignToken } | null>(null);
   const [uploading, setUploading] = useState(false);
   const [address, setAddress] = useState<OrderAddress>({ name: "", phone: "", line: "", landmark: "", city: shop.city, pincode: "", point: null });
   /** The pin was set here, not carried over from an earlier order. */
@@ -157,9 +162,10 @@ function OrderForm({ shop, initialProduct }: { shop: Shop; initialProduct?: stri
 
   const quantityError = numberError(quantity, "whole", { min: 1, max: MAX_QUANTITY });
   const qty = quantityError ? 0 : Number(quantity);
-  const fileIds = files.map((f) => f.id);
+  const fileIds = files.flatMap((f) => (perPage && designs[f.id] ? designs[f.id].files.map((made) => made.id) : [f.id]));
   // The pages typed for each PDF stay as typed, so fixing one file never clears another.
-  const canPick = (f: PrintFile) => perPage && f.pages > 1 && !f.locked;
+  const canPick = (f: PrintFile) => perPage && f.pages > 1 && !f.locked && !designs[f.id];
+  const canDesign = (f: PrintFile) => perPage && f.contentType === "application/pdf" && !f.locked;
   const rangeError = files.some((f) => canPick(f) && pickedPages(ranges[f.id] ?? "", f.pages).error);
   const pageRanges = files.filter((f) => canPick(f) && ranges[f.id]?.trim()).map((f) => ({ fileId: f.id, pages: ranges[f.id].trim() }));
   const askPages = perPage && !files.length;
@@ -266,6 +272,29 @@ function OrderForm({ shop, initialProduct }: { shop: Shop; initialProduct?: stri
     }
   };
 
+  const openDesign = async (file: PrintFile) => {
+    setError(null);
+    try {
+      const { exp, t } = await designLink(file.id);
+      setDesigning({ file, token: { exp, t } });
+    } catch (err) {
+      setError(formError(err).message);
+    }
+  };
+  const keepDesign = (file: PrintFile, design: PrintDesign) => {
+    setDesigns((now) => ({ ...now, [file.id]: design }));
+    setDesigning(null);
+    const book = design.book;
+    if (book) {
+      setOptions((now) => {
+        const next: Record<string, string> = { ...now, binding: book.binding };
+        if (book.doubleSided) next.doubleSided = "Double-sided";
+        else delete next.doubleSided;
+        return next;
+      });
+    }
+  };
+
   const set = (field: keyof OrderAddress) => (text: string) =>
     setAddress((now) => ({
       ...now,
@@ -333,6 +362,22 @@ function OrderForm({ shop, initialProduct }: { shop: Shop; initialProduct?: stri
 
   return (
     <div className={styles.page}>
+      {designing && (
+        <DesignDialog
+          fileId={designing.file.id}
+          token={designing.token}
+          choices={{
+            shopId: shop.id,
+            paperSize: options.paperSize,
+            binding: options.binding,
+            doubleSided: !!options.doubleSided,
+            copies: Math.max(1, qty),
+            pageRange: ranges[designing.file.id],
+          }}
+          onDone={(design) => keepDesign(designing.file, design)}
+          onClose={() => setDesigning(null)}
+        />
+      )}
       <button type="button" className={social.back} onClick={back}>
         <Icon name="arrow-left" size={18} /> Back
       </button>
@@ -458,6 +503,15 @@ function OrderForm({ shop, initialProduct }: { shop: Shop; initialProduct?: stri
                     error={picked.error}
                     hint={range.trim() ? `${picked.count} of ${file.pages} pages` : "Leave it empty to print every page"}
                   />
+                )}
+                {canDesign(file) && (
+                  <div className={styles.panel}>
+                    <strong>{designs[file.id] ? "Your pages are set" : "Colour for some pages only, or a book cover?"}</strong>
+                    <p className={styles.small}>{designs[file.id] ? designLine(designs[file.id]) : "Choose colour or black & white for each page, add a cover and see a preview."}</p>
+                    <Button variant="secondary" onClick={() => void openDesign(file)}>
+                      {designs[file.id] ? "Change pages and colours" : "Choose pages and colours"}
+                    </Button>
+                  </div>
                 )}
                 {perPage && file.locked && <span className={styles.faint}>This PDF is locked with a password, so every page will be printed.</span>}
               </div>

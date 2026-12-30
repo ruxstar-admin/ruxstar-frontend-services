@@ -315,9 +315,10 @@ export function progressOf(order: Pick<Order, "status" | "timeline"> & { method?
   }));
 }
 
-export function choiceLine(order: Pick<Order, "options" | "colour">) {
+export function choiceLine(order: Pick<Order, "options" | "colour"> & { price?: Pick<Order["price"], "parts"> }) {
   const parts = Object.entries(order.options).map(([option, value]) => (option === "doubleSided" ? value : `${OPTION_LABELS[option] ?? option} ${value}`));
-  if (order.colour) parts.push(order.colour === "bw" ? "Black & white" : "Colour");
+  const mixed = order.price?.parts?.some((p) => p.what === "bw") && order.price.parts.some((p) => p.what === "color");
+  if (order.colour) parts.push(mixed ? "Colour and black & white pages" : order.colour === "bw" ? "Black & white" : "Colour");
   return parts.join(" · ");
 }
 
@@ -327,7 +328,11 @@ export const quantityLine = (order: Pick<Order, "pricing" | "quantity" | "produc
 /** "Paper size A4"; a double-sided choice already says what it is. */
 const optionLine = (option: string, value: string) => (option === "doubleSided" ? value : `${OPTION_LABELS[option] ?? option} ${value}`);
 
-type Price = Pick<Quote, "units" | "unitPrice" | "extrasPerUnit" | "extras" | "platformFee" | "discount" | "coupon" | "delivery" | "deliveryKm"> & { deliveryKnown?: boolean };
+/** "3 colour pages × ₹10" */
+const partLine = (p: NonNullable<Quote["parts"]>[number]) =>
+  `${p.units} ${p.what === "cover" ? (p.units === 1 ? "cover" : "covers") : `${p.what === "bw" ? "black & white" : "colour"} ${p.units === 1 ? "page" : "pages"}`} × ${money(p.unitPrice)}`;
+
+type Price = Pick<Quote, "units" | "unitPrice" | "extrasPerUnit" | "extras" | "parts" | "platformFee" | "discount" | "coupon" | "delivery" | "deliveryKm"> & { deliveryKnown?: boolean };
 export type CouponOffer = Quote["offers"][number];
 export type AppliedCoupon = NonNullable<Quote["coupon"]>;
 
@@ -335,9 +340,9 @@ export type AppliedCoupon = NonNullable<Quote["coupon"]>;
 export function priceLines(price: Price, pricing: "per_unit" | "per_page") {
   const unit = pricing === "per_page" ? (price.units === 1 ? "page" : "pages") : price.units === 1 ? "piece" : "pieces";
   const per = pricing === "per_page" ? "page" : "piece";
-  const lines: { label: string; amount: number; negative?: boolean; text?: string }[] = [
-    { label: `${price.units} ${unit} × ${money(price.unitPrice)}`, amount: price.units * price.unitPrice },
-  ];
+  const lines: { label: string; amount: number; negative?: boolean; text?: string }[] = price.parts?.length
+    ? price.parts.map((p) => ({ label: partLine(p), amount: p.units * p.unitPrice }))
+    : [{ label: `${price.units} ${unit} × ${money(price.unitPrice)}`, amount: price.units * price.unitPrice }];
   if (price.extras?.length) {
     for (const e of price.extras) lines.push({ label: `${optionLine(e.option, e.value)}, ${money(e.price)} a ${per}`, amount: price.units * e.price });
   } else if (price.extrasPerUnit) lines.push({ label: `Extras, ${money(price.extrasPerUnit)} each`, amount: price.units * price.extrasPerUnit });

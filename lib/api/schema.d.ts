@@ -26617,6 +26617,21 @@ export interface paths {
                                     pageRange?: string;
                                     /** @description A password-protected PDF: pages can't be chosen, so all of them print */
                                     locked?: boolean;
+                                    /** @description Pages of the file as it opens to print in colour, like `2-3, 5`; the rest are black and white. Empty for none. Left out: the order's colour */
+                                    colourPages?: string;
+                                    /** @description Set on a book's outer cover. Page 1 is the front, page 2 the spine when it has text */
+                                    cover?: {
+                                        colour: "bw" | "color";
+                                        binding: string;
+                                        doubleSided: boolean;
+                                        /** @description Whether the first inside sheet is the PDF's own or the cover design */
+                                        first: "pdf" | "insert" | "replace";
+                                        spine: {
+                                            text: string;
+                                            direction: "down" | "up";
+                                            widthMm: number;
+                                        } | null;
+                                    };
                                 }[];
                                 method: "delivery" | "pickup";
                                 /** @description Where it goes. On a pickup, who collects it and where the shop is */
@@ -26760,6 +26775,13 @@ export interface paths {
                                         value: string;
                                         /** @description Amount in paise */
                                         price: number;
+                                    }[];
+                                    /** @description Documents with both black and white and colour pages, or a book cover: each priced on its own, before the extras. Use it instead of `units` × `unitPrice` */
+                                    parts?: {
+                                        what: "bw" | "color" | "cover";
+                                        units: number;
+                                        /** @description Amount in paise */
+                                        unitPrice: number;
                                     }[];
                                     /** @description Amount in paise */
                                     items: number;
@@ -27001,6 +27023,21 @@ export interface paths {
                                     pageRange?: string;
                                     /** @description A password-protected PDF: pages can't be chosen, so all of them print */
                                     locked?: boolean;
+                                    /** @description Pages of the file as it opens to print in colour, like `2-3, 5`; the rest are black and white. Empty for none. Left out: the order's colour */
+                                    colourPages?: string;
+                                    /** @description Set on a book's outer cover. Page 1 is the front, page 2 the spine when it has text */
+                                    cover?: {
+                                        colour: "bw" | "color";
+                                        binding: string;
+                                        doubleSided: boolean;
+                                        /** @description Whether the first inside sheet is the PDF's own or the cover design */
+                                        first: "pdf" | "insert" | "replace";
+                                        spine: {
+                                            text: string;
+                                            direction: "down" | "up";
+                                            widthMm: number;
+                                        } | null;
+                                    };
                                 }[];
                                 method: "delivery" | "pickup";
                                 /** @description Where it goes. On a pickup, who collects it and where the shop is */
@@ -27144,6 +27181,13 @@ export interface paths {
                                         value: string;
                                         /** @description Amount in paise */
                                         price: number;
+                                    }[];
+                                    /** @description Documents with both black and white and colour pages, or a book cover: each priced on its own, before the extras. Use it instead of `units` × `unitPrice` */
+                                    parts?: {
+                                        what: "bw" | "color" | "cover";
+                                        units: number;
+                                        /** @description Amount in paise */
+                                        unitPrice: number;
                                     }[];
                                     /** @description Amount in paise */
                                     items: number;
@@ -27334,6 +27378,21 @@ export interface paths {
                                     pageRange?: string;
                                     /** @description A password-protected PDF: pages can't be chosen, so all of them print */
                                     locked?: boolean;
+                                    /** @description Pages of the file as it opens to print in colour, like `2-3, 5`; the rest are black and white. Empty for none. Left out: the order's colour */
+                                    colourPages?: string;
+                                    /** @description Set on a book's outer cover. Page 1 is the front, page 2 the spine when it has text */
+                                    cover?: {
+                                        colour: "bw" | "color";
+                                        binding: string;
+                                        doubleSided: boolean;
+                                        /** @description Whether the first inside sheet is the PDF's own or the cover design */
+                                        first: "pdf" | "insert" | "replace";
+                                        spine: {
+                                            text: string;
+                                            direction: "down" | "up";
+                                            widthMm: number;
+                                        } | null;
+                                    };
                                 }[];
                                 method: "delivery" | "pickup";
                                 /** @description Where it goes. On a pickup, who collects it and where the shop is */
@@ -27477,6 +27536,13 @@ export interface paths {
                                         value: string;
                                         /** @description Amount in paise */
                                         price: number;
+                                    }[];
+                                    /** @description Documents with both black and white and colour pages, or a book cover: each priced on its own, before the extras. Use it instead of `units` × `unitPrice` */
+                                    parts?: {
+                                        what: "bw" | "color" | "cover";
+                                        units: number;
+                                        /** @description Amount in paise */
+                                        unitPrice: number;
                                     }[];
                                     /** @description Amount in paise */
                                     items: number;
@@ -27658,6 +27724,21 @@ export interface paths {
                                     pageRange?: string;
                                     /** @description A password-protected PDF: pages can't be chosen, so all of them print */
                                     locked?: boolean;
+                                    /** @description Pages of the file as it opens to print in colour, like `2-3, 5`; the rest are black and white. Empty for none. Left out: the order's colour */
+                                    colourPages?: string;
+                                    /** @description Set on a book's outer cover. Page 1 is the front, page 2 the spine when it has text */
+                                    cover?: {
+                                        colour: "bw" | "color";
+                                        binding: string;
+                                        doubleSided: boolean;
+                                        /** @description Whether the first inside sheet is the PDF's own or the cover design */
+                                        first: "pdf" | "insert" | "replace";
+                                        spine: {
+                                            text: string;
+                                            direction: "down" | "up";
+                                            widthMm: number;
+                                        } | null;
+                                    };
                                 }[];
                                 method: "delivery" | "pickup";
                                 /** @description Where it goes. On a pickup, who collects it and where the shop is */
@@ -27801,6 +27882,13 @@ export interface paths {
                                         value: string;
                                         /** @description Amount in paise */
                                         price: number;
+                                    }[];
+                                    /** @description Documents with both black and white and colour pages, or a book cover: each priced on its own, before the extras. Use it instead of `units` × `unitPrice` */
+                                    parts?: {
+                                        what: "bw" | "color" | "cover";
+                                        units: number;
+                                        /** @description Amount in paise */
+                                        unitPrice: number;
                                     }[];
                                     /** @description Amount in paise */
                                     items: number;
@@ -27982,6 +28070,21 @@ export interface paths {
                                     pageRange?: string;
                                     /** @description A password-protected PDF: pages can't be chosen, so all of them print */
                                     locked?: boolean;
+                                    /** @description Pages of the file as it opens to print in colour, like `2-3, 5`; the rest are black and white. Empty for none. Left out: the order's colour */
+                                    colourPages?: string;
+                                    /** @description Set on a book's outer cover. Page 1 is the front, page 2 the spine when it has text */
+                                    cover?: {
+                                        colour: "bw" | "color";
+                                        binding: string;
+                                        doubleSided: boolean;
+                                        /** @description Whether the first inside sheet is the PDF's own or the cover design */
+                                        first: "pdf" | "insert" | "replace";
+                                        spine: {
+                                            text: string;
+                                            direction: "down" | "up";
+                                            widthMm: number;
+                                        } | null;
+                                    };
                                 }[];
                                 method: "delivery" | "pickup";
                                 /** @description Where it goes. On a pickup, who collects it and where the shop is */
@@ -28125,6 +28228,13 @@ export interface paths {
                                         value: string;
                                         /** @description Amount in paise */
                                         price: number;
+                                    }[];
+                                    /** @description Documents with both black and white and colour pages, or a book cover: each priced on its own, before the extras. Use it instead of `units` × `unitPrice` */
+                                    parts?: {
+                                        what: "bw" | "color" | "cover";
+                                        units: number;
+                                        /** @description Amount in paise */
+                                        unitPrice: number;
                                     }[];
                                     /** @description Amount in paise */
                                     items: number;
@@ -28388,6 +28498,21 @@ export interface paths {
                                     pageRange?: string;
                                     /** @description A password-protected PDF: pages can't be chosen, so all of them print */
                                     locked?: boolean;
+                                    /** @description Pages of the file as it opens to print in colour, like `2-3, 5`; the rest are black and white. Empty for none. Left out: the order's colour */
+                                    colourPages?: string;
+                                    /** @description Set on a book's outer cover. Page 1 is the front, page 2 the spine when it has text */
+                                    cover?: {
+                                        colour: "bw" | "color";
+                                        binding: string;
+                                        doubleSided: boolean;
+                                        /** @description Whether the first inside sheet is the PDF's own or the cover design */
+                                        first: "pdf" | "insert" | "replace";
+                                        spine: {
+                                            text: string;
+                                            direction: "down" | "up";
+                                            widthMm: number;
+                                        } | null;
+                                    };
                                 }[];
                                 method: "delivery" | "pickup";
                                 /** @description Where it goes. On a pickup, who collects it and where the shop is */
@@ -28531,6 +28656,13 @@ export interface paths {
                                         value: string;
                                         /** @description Amount in paise */
                                         price: number;
+                                    }[];
+                                    /** @description Documents with both black and white and colour pages, or a book cover: each priced on its own, before the extras. Use it instead of `units` × `unitPrice` */
+                                    parts?: {
+                                        what: "bw" | "color" | "cover";
+                                        units: number;
+                                        /** @description Amount in paise */
+                                        unitPrice: number;
                                     }[];
                                     /** @description Amount in paise */
                                     items: number;
@@ -28685,6 +28817,21 @@ export interface paths {
                                     pageRange?: string;
                                     /** @description A password-protected PDF: pages can't be chosen, so all of them print */
                                     locked?: boolean;
+                                    /** @description Pages of the file as it opens to print in colour, like `2-3, 5`; the rest are black and white. Empty for none. Left out: the order's colour */
+                                    colourPages?: string;
+                                    /** @description Set on a book's outer cover. Page 1 is the front, page 2 the spine when it has text */
+                                    cover?: {
+                                        colour: "bw" | "color";
+                                        binding: string;
+                                        doubleSided: boolean;
+                                        /** @description Whether the first inside sheet is the PDF's own or the cover design */
+                                        first: "pdf" | "insert" | "replace";
+                                        spine: {
+                                            text: string;
+                                            direction: "down" | "up";
+                                            widthMm: number;
+                                        } | null;
+                                    };
                                 }[];
                                 method: "delivery" | "pickup";
                                 /** @description Where it goes. On a pickup, who collects it and where the shop is */
@@ -28828,6 +28975,13 @@ export interface paths {
                                         value: string;
                                         /** @description Amount in paise */
                                         price: number;
+                                    }[];
+                                    /** @description Documents with both black and white and colour pages, or a book cover: each priced on its own, before the extras. Use it instead of `units` × `unitPrice` */
+                                    parts?: {
+                                        what: "bw" | "color" | "cover";
+                                        units: number;
+                                        /** @description Amount in paise */
+                                        unitPrice: number;
                                     }[];
                                     /** @description Amount in paise */
                                     items: number;
@@ -29143,6 +29297,21 @@ export interface paths {
                                         pageRange?: string;
                                         /** @description A password-protected PDF: pages can't be chosen, so all of them print */
                                         locked?: boolean;
+                                        /** @description Pages of the file as it opens to print in colour, like `2-3, 5`; the rest are black and white. Empty for none. Left out: the order's colour */
+                                        colourPages?: string;
+                                        /** @description Set on a book's outer cover. Page 1 is the front, page 2 the spine when it has text */
+                                        cover?: {
+                                            colour: "bw" | "color";
+                                            binding: string;
+                                            doubleSided: boolean;
+                                            /** @description Whether the first inside sheet is the PDF's own or the cover design */
+                                            first: "pdf" | "insert" | "replace";
+                                            spine: {
+                                                text: string;
+                                                direction: "down" | "up";
+                                                widthMm: number;
+                                            } | null;
+                                        };
                                     }[];
                                     method: "delivery" | "pickup";
                                     /** @description Where it goes. On a pickup, who collects it and where the shop is */
@@ -29286,6 +29455,13 @@ export interface paths {
                                             value: string;
                                             /** @description Amount in paise */
                                             price: number;
+                                        }[];
+                                        /** @description Documents with both black and white and colour pages, or a book cover: each priced on its own, before the extras. Use it instead of `units` × `unitPrice` */
+                                        parts?: {
+                                            what: "bw" | "color" | "cover";
+                                            units: number;
+                                            /** @description Amount in paise */
+                                            unitPrice: number;
                                         }[];
                                         /** @description Amount in paise */
                                         items: number;
@@ -56642,6 +56818,21 @@ export interface paths {
                                 pageRange?: string;
                                 /** @description A password-protected PDF: pages can't be chosen, so all of them print */
                                 locked?: boolean;
+                                /** @description Pages of the file as it opens to print in colour, like `2-3, 5`; the rest are black and white. Empty for none. Left out: the order's colour */
+                                colourPages?: string;
+                                /** @description Set on a book's outer cover. Page 1 is the front, page 2 the spine when it has text */
+                                cover?: {
+                                    colour: "bw" | "color";
+                                    binding: string;
+                                    doubleSided: boolean;
+                                    /** @description Whether the first inside sheet is the PDF's own or the cover design */
+                                    first: "pdf" | "insert" | "replace";
+                                    spine: {
+                                        text: string;
+                                        direction: "down" | "up";
+                                        widthMm: number;
+                                    } | null;
+                                };
                             };
                             meta: {
                                 requestId: string;
@@ -56806,6 +56997,10 @@ export interface paths {
                         fileIds: string[];
                         /** @description Documents: pages to estimate with before a file is added. Ignored once there are files */
                         pages?: number;
+                        /** @description With `pages`: how many of them are in colour, the rest black and white */
+                        colourCount?: number;
+                        /** @description With `pages`: a book cover too, printed like this */
+                        cover?: "bw" | "color";
                         /** @description Where it goes, as far as the customer has filled it in, to price delivery by distance */
                         address?: {
                             line?: string;
@@ -56843,6 +57038,13 @@ export interface paths {
                                     value: string;
                                     /** @description Amount in paise */
                                     price: number;
+                                }[];
+                                /** @description Documents with both black and white and colour pages, or a book cover: each priced on its own, before the extras. Use it instead of `units` × `unitPrice` */
+                                parts?: {
+                                    what: "bw" | "color" | "cover";
+                                    units: number;
+                                    /** @description Amount in paise */
+                                    unitPrice: number;
                                 }[];
                                 /** @description Amount in paise */
                                 items: number;
@@ -56985,6 +57187,21 @@ export interface paths {
                                     pageRange?: string;
                                     /** @description A password-protected PDF: pages can't be chosen, so all of them print */
                                     locked?: boolean;
+                                    /** @description Pages of the file as it opens to print in colour, like `2-3, 5`; the rest are black and white. Empty for none. Left out: the order's colour */
+                                    colourPages?: string;
+                                    /** @description Set on a book's outer cover. Page 1 is the front, page 2 the spine when it has text */
+                                    cover?: {
+                                        colour: "bw" | "color";
+                                        binding: string;
+                                        doubleSided: boolean;
+                                        /** @description Whether the first inside sheet is the PDF's own or the cover design */
+                                        first: "pdf" | "insert" | "replace";
+                                        spine: {
+                                            text: string;
+                                            direction: "down" | "up";
+                                            widthMm: number;
+                                        } | null;
+                                    };
                                 }[];
                                 method: "delivery" | "pickup";
                                 /** @description Where it goes. On a pickup, who collects it and where the shop is */
@@ -57128,6 +57345,13 @@ export interface paths {
                                         value: string;
                                         /** @description Amount in paise */
                                         price: number;
+                                    }[];
+                                    /** @description Documents with both black and white and colour pages, or a book cover: each priced on its own, before the extras. Use it instead of `units` × `unitPrice` */
+                                    parts?: {
+                                        what: "bw" | "color" | "cover";
+                                        units: number;
+                                        /** @description Amount in paise */
+                                        unitPrice: number;
                                     }[];
                                     /** @description Amount in paise */
                                     items: number;
@@ -57323,6 +57547,21 @@ export interface paths {
                                         pageRange?: string;
                                         /** @description A password-protected PDF: pages can't be chosen, so all of them print */
                                         locked?: boolean;
+                                        /** @description Pages of the file as it opens to print in colour, like `2-3, 5`; the rest are black and white. Empty for none. Left out: the order's colour */
+                                        colourPages?: string;
+                                        /** @description Set on a book's outer cover. Page 1 is the front, page 2 the spine when it has text */
+                                        cover?: {
+                                            colour: "bw" | "color";
+                                            binding: string;
+                                            doubleSided: boolean;
+                                            /** @description Whether the first inside sheet is the PDF's own or the cover design */
+                                            first: "pdf" | "insert" | "replace";
+                                            spine: {
+                                                text: string;
+                                                direction: "down" | "up";
+                                                widthMm: number;
+                                            } | null;
+                                        };
                                     }[];
                                     method: "delivery" | "pickup";
                                     /** @description Where it goes. On a pickup, who collects it and where the shop is */
@@ -57466,6 +57705,13 @@ export interface paths {
                                             value: string;
                                             /** @description Amount in paise */
                                             price: number;
+                                        }[];
+                                        /** @description Documents with both black and white and colour pages, or a book cover: each priced on its own, before the extras. Use it instead of `units` × `unitPrice` */
+                                        parts?: {
+                                            what: "bw" | "color" | "cover";
+                                            units: number;
+                                            /** @description Amount in paise */
+                                            unitPrice: number;
                                         }[];
                                         /** @description Amount in paise */
                                         items: number;
@@ -57681,6 +57927,21 @@ export interface paths {
                                     pageRange?: string;
                                     /** @description A password-protected PDF: pages can't be chosen, so all of them print */
                                     locked?: boolean;
+                                    /** @description Pages of the file as it opens to print in colour, like `2-3, 5`; the rest are black and white. Empty for none. Left out: the order's colour */
+                                    colourPages?: string;
+                                    /** @description Set on a book's outer cover. Page 1 is the front, page 2 the spine when it has text */
+                                    cover?: {
+                                        colour: "bw" | "color";
+                                        binding: string;
+                                        doubleSided: boolean;
+                                        /** @description Whether the first inside sheet is the PDF's own or the cover design */
+                                        first: "pdf" | "insert" | "replace";
+                                        spine: {
+                                            text: string;
+                                            direction: "down" | "up";
+                                            widthMm: number;
+                                        } | null;
+                                    };
                                 }[];
                                 method: "delivery" | "pickup";
                                 /** @description Where it goes. On a pickup, who collects it and where the shop is */
@@ -57824,6 +58085,13 @@ export interface paths {
                                         value: string;
                                         /** @description Amount in paise */
                                         price: number;
+                                    }[];
+                                    /** @description Documents with both black and white and colour pages, or a book cover: each priced on its own, before the extras. Use it instead of `units` × `unitPrice` */
+                                    parts?: {
+                                        what: "bw" | "color" | "cover";
+                                        units: number;
+                                        /** @description Amount in paise */
+                                        unitPrice: number;
                                     }[];
                                     /** @description Amount in paise */
                                     items: number;
@@ -57975,6 +58243,21 @@ export interface paths {
                                     pageRange?: string;
                                     /** @description A password-protected PDF: pages can't be chosen, so all of them print */
                                     locked?: boolean;
+                                    /** @description Pages of the file as it opens to print in colour, like `2-3, 5`; the rest are black and white. Empty for none. Left out: the order's colour */
+                                    colourPages?: string;
+                                    /** @description Set on a book's outer cover. Page 1 is the front, page 2 the spine when it has text */
+                                    cover?: {
+                                        colour: "bw" | "color";
+                                        binding: string;
+                                        doubleSided: boolean;
+                                        /** @description Whether the first inside sheet is the PDF's own or the cover design */
+                                        first: "pdf" | "insert" | "replace";
+                                        spine: {
+                                            text: string;
+                                            direction: "down" | "up";
+                                            widthMm: number;
+                                        } | null;
+                                    };
                                 }[];
                                 method: "delivery" | "pickup";
                                 /** @description Where it goes. On a pickup, who collects it and where the shop is */
@@ -58118,6 +58401,13 @@ export interface paths {
                                         value: string;
                                         /** @description Amount in paise */
                                         price: number;
+                                    }[];
+                                    /** @description Documents with both black and white and colour pages, or a book cover: each priced on its own, before the extras. Use it instead of `units` × `unitPrice` */
+                                    parts?: {
+                                        what: "bw" | "color" | "cover";
+                                        units: number;
+                                        /** @description Amount in paise */
+                                        unitPrice: number;
                                     }[];
                                     /** @description Amount in paise */
                                     items: number;
@@ -58262,6 +58552,21 @@ export interface paths {
                                     pageRange?: string;
                                     /** @description A password-protected PDF: pages can't be chosen, so all of them print */
                                     locked?: boolean;
+                                    /** @description Pages of the file as it opens to print in colour, like `2-3, 5`; the rest are black and white. Empty for none. Left out: the order's colour */
+                                    colourPages?: string;
+                                    /** @description Set on a book's outer cover. Page 1 is the front, page 2 the spine when it has text */
+                                    cover?: {
+                                        colour: "bw" | "color";
+                                        binding: string;
+                                        doubleSided: boolean;
+                                        /** @description Whether the first inside sheet is the PDF's own or the cover design */
+                                        first: "pdf" | "insert" | "replace";
+                                        spine: {
+                                            text: string;
+                                            direction: "down" | "up";
+                                            widthMm: number;
+                                        } | null;
+                                    };
                                 }[];
                                 method: "delivery" | "pickup";
                                 /** @description Where it goes. On a pickup, who collects it and where the shop is */
@@ -58405,6 +58710,13 @@ export interface paths {
                                         value: string;
                                         /** @description Amount in paise */
                                         price: number;
+                                    }[];
+                                    /** @description Documents with both black and white and colour pages, or a book cover: each priced on its own, before the extras. Use it instead of `units` × `unitPrice` */
+                                    parts?: {
+                                        what: "bw" | "color" | "cover";
+                                        units: number;
+                                        /** @description Amount in paise */
+                                        unitPrice: number;
                                     }[];
                                     /** @description Amount in paise */
                                     items: number;
@@ -58555,6 +58867,562 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/pod/files/{fileId}/design-link": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * A link to choose colour pages and design a book
+         * @description For a document you uploaded and haven't ordered yet. Works for 3 hours.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    fileId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                exp: number;
+                                t: string;
+                                /** @description The design page, for a browser */
+                                url: string;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/pod/designs/{fileId}/artwork": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Upload artwork for a book's cover
+         * @description Send the file's bytes as the body: PDF (its first page is used), JPEG or PNG, up to 25 MB. With the design link's token, no sign-in.
+         */
+        post: {
+            parameters: {
+                query: {
+                    exp: number;
+                    t: string;
+                };
+                header?: {
+                    /** @description The file's name, URI-encoded */
+                    "x-file-name"?: string;
+                };
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    fileId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                name: string;
+                                contentType: "application/pdf" | "image/jpeg" | "image/png";
+                                bytes: number;
+                                /** @description PDF pages to print; 1 for a photo */
+                                pages: number;
+                                /** @description On an order, when only some of the PDF's pages were chosen, like `1-3, 5`. The file then opens with just those pages */
+                                pageRange?: string;
+                                /** @description A password-protected PDF: pages can't be chosen, so all of them print */
+                                locked?: boolean;
+                                /** @description Pages of the file as it opens to print in colour, like `2-3, 5`; the rest are black and white. Empty for none. Left out: the order's colour */
+                                colourPages?: string;
+                                /** @description Set on a book's outer cover. Page 1 is the front, page 2 the spine when it has text */
+                                cover?: {
+                                    colour: "bw" | "color";
+                                    binding: string;
+                                    doubleSided: boolean;
+                                    /** @description Whether the first inside sheet is the PDF's own or the cover design */
+                                    first: "pdf" | "insert" | "replace";
+                                    spine: {
+                                        text: string;
+                                        direction: "down" | "up";
+                                        widthMm: number;
+                                    } | null;
+                                };
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/pod/designs/{fileId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A document and its page design
+         * @description With the design link's token, no sign-in.
+         */
+        get: {
+            parameters: {
+                query: {
+                    exp: number;
+                    t: string;
+                };
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    fileId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                file: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    contentType: "application/pdf" | "image/jpeg" | "image/png";
+                                    bytes: number;
+                                    /** @description PDF pages to print; 1 for a photo */
+                                    pages: number;
+                                    /** @description On an order, when only some of the PDF's pages were chosen, like `1-3, 5`. The file then opens with just those pages */
+                                    pageRange?: string;
+                                    /** @description A password-protected PDF: pages can't be chosen, so all of them print */
+                                    locked?: boolean;
+                                    /** @description Pages of the file as it opens to print in colour, like `2-3, 5`; the rest are black and white. Empty for none. Left out: the order's colour */
+                                    colourPages?: string;
+                                    /** @description Set on a book's outer cover. Page 1 is the front, page 2 the spine when it has text */
+                                    cover?: {
+                                        colour: "bw" | "color";
+                                        binding: string;
+                                        doubleSided: boolean;
+                                        /** @description Whether the first inside sheet is the PDF's own or the cover design */
+                                        first: "pdf" | "insert" | "replace";
+                                        spine: {
+                                            text: string;
+                                            direction: "down" | "up";
+                                            widthMm: number;
+                                        } | null;
+                                    };
+                                };
+                                /** @description Opens the customer's file; works for 10 minutes */
+                                url: string;
+                                design: {
+                                    mode: "bw" | "color" | "smart";
+                                    pageRange: string | null;
+                                    colourPages: string;
+                                    book: {
+                                        cover: {
+                                            source: "page" | "artwork" | "template";
+                                            /** @description For `page`: which PDF page */
+                                            page?: number;
+                                            /** @description MongoDB ObjectId as hex */
+                                            artworkId?: string;
+                                            colour: "bw" | "color";
+                                            college?: {
+                                                text: string;
+                                                align: "left" | "center" | "right";
+                                                /** @description From the top of the page, 0 to 1 */
+                                                top: number;
+                                                /** @description Points */
+                                                size: number;
+                                            };
+                                            title?: {
+                                                text: string;
+                                                align: "left" | "center" | "right";
+                                                /** @description From the top of the page, 0 to 1 */
+                                                top: number;
+                                                /** @description Points */
+                                                size: number;
+                                            };
+                                        };
+                                        /** @description Keep the PDF page used as the cover inside the book too */
+                                        keepCoverPage: boolean;
+                                        first: {
+                                            /** @description `pdf`: the PDF's own first page. `insert`: the cover design before it. `replace`: the cover design instead of it */
+                                            use: "pdf" | "insert" | "replace";
+                                            colour: "bw" | "color";
+                                        };
+                                        spine?: {
+                                            text: string;
+                                            direction: "down" | "up";
+                                        };
+                                        binding: string;
+                                        doubleSided: boolean;
+                                    } | null;
+                                    /** @description Order these: the file itself, or the book and cover made from it */
+                                    files: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        contentType: "application/pdf" | "image/jpeg" | "image/png";
+                                        bytes: number;
+                                        /** @description PDF pages to print; 1 for a photo */
+                                        pages: number;
+                                        /** @description On an order, when only some of the PDF's pages were chosen, like `1-3, 5`. The file then opens with just those pages */
+                                        pageRange?: string;
+                                        /** @description A password-protected PDF: pages can't be chosen, so all of them print */
+                                        locked?: boolean;
+                                        /** @description Pages of the file as it opens to print in colour, like `2-3, 5`; the rest are black and white. Empty for none. Left out: the order's colour */
+                                        colourPages?: string;
+                                        /** @description Set on a book's outer cover. Page 1 is the front, page 2 the spine when it has text */
+                                        cover?: {
+                                            colour: "bw" | "color";
+                                            binding: string;
+                                            doubleSided: boolean;
+                                            /** @description Whether the first inside sheet is the PDF's own or the cover design */
+                                            first: "pdf" | "insert" | "replace";
+                                            spine: {
+                                                text: string;
+                                                direction: "down" | "up";
+                                                widthMm: number;
+                                            } | null;
+                                        };
+                                    }[];
+                                } | null;
+                                /** @description Opens each of the design's files */
+                                links: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    url: string;
+                                }[];
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        /**
+         * Save a document's page design
+         * @description A book is made into print-ready files: the inside pages in order, and the cover. Order `design.files`. Saving again replaces them.
+         */
+        put: {
+            parameters: {
+                query: {
+                    exp: number;
+                    t: string;
+                };
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    fileId: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        mode: "bw" | "color" | "smart";
+                        pageRange?: string | null;
+                        /** @description In the file's own page numbers; empty for none. Only read with `smart` */
+                        colourPages: string;
+                        book?: {
+                            cover: {
+                                source: "page" | "artwork" | "template";
+                                /** @description For `page`: which PDF page */
+                                page?: number;
+                                /** @description MongoDB ObjectId as hex */
+                                artworkId?: string;
+                                colour: "bw" | "color";
+                                college?: {
+                                    text: string;
+                                    align: "left" | "center" | "right";
+                                    /** @description From the top of the page, 0 to 1 */
+                                    top: number;
+                                    /** @description Points */
+                                    size: number;
+                                };
+                                title?: {
+                                    text: string;
+                                    align: "left" | "center" | "right";
+                                    /** @description From the top of the page, 0 to 1 */
+                                    top: number;
+                                    /** @description Points */
+                                    size: number;
+                                };
+                            };
+                            /** @description Keep the PDF page used as the cover inside the book too */
+                            keepCoverPage: boolean;
+                            first: {
+                                /** @description `pdf`: the PDF's own first page. `insert`: the cover design before it. `replace`: the cover design instead of it */
+                                use: "pdf" | "insert" | "replace";
+                                colour: "bw" | "color";
+                            };
+                            spine?: {
+                                text: string;
+                                direction: "down" | "up";
+                            };
+                            binding: string;
+                            doubleSided: boolean;
+                        } | null;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                file: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    contentType: "application/pdf" | "image/jpeg" | "image/png";
+                                    bytes: number;
+                                    /** @description PDF pages to print; 1 for a photo */
+                                    pages: number;
+                                    /** @description On an order, when only some of the PDF's pages were chosen, like `1-3, 5`. The file then opens with just those pages */
+                                    pageRange?: string;
+                                    /** @description A password-protected PDF: pages can't be chosen, so all of them print */
+                                    locked?: boolean;
+                                    /** @description Pages of the file as it opens to print in colour, like `2-3, 5`; the rest are black and white. Empty for none. Left out: the order's colour */
+                                    colourPages?: string;
+                                    /** @description Set on a book's outer cover. Page 1 is the front, page 2 the spine when it has text */
+                                    cover?: {
+                                        colour: "bw" | "color";
+                                        binding: string;
+                                        doubleSided: boolean;
+                                        /** @description Whether the first inside sheet is the PDF's own or the cover design */
+                                        first: "pdf" | "insert" | "replace";
+                                        spine: {
+                                            text: string;
+                                            direction: "down" | "up";
+                                            widthMm: number;
+                                        } | null;
+                                    };
+                                };
+                                /** @description Opens the customer's file; works for 10 minutes */
+                                url: string;
+                                design: {
+                                    mode: "bw" | "color" | "smart";
+                                    pageRange: string | null;
+                                    colourPages: string;
+                                    book: {
+                                        cover: {
+                                            source: "page" | "artwork" | "template";
+                                            /** @description For `page`: which PDF page */
+                                            page?: number;
+                                            /** @description MongoDB ObjectId as hex */
+                                            artworkId?: string;
+                                            colour: "bw" | "color";
+                                            college?: {
+                                                text: string;
+                                                align: "left" | "center" | "right";
+                                                /** @description From the top of the page, 0 to 1 */
+                                                top: number;
+                                                /** @description Points */
+                                                size: number;
+                                            };
+                                            title?: {
+                                                text: string;
+                                                align: "left" | "center" | "right";
+                                                /** @description From the top of the page, 0 to 1 */
+                                                top: number;
+                                                /** @description Points */
+                                                size: number;
+                                            };
+                                        };
+                                        /** @description Keep the PDF page used as the cover inside the book too */
+                                        keepCoverPage: boolean;
+                                        first: {
+                                            /** @description `pdf`: the PDF's own first page. `insert`: the cover design before it. `replace`: the cover design instead of it */
+                                            use: "pdf" | "insert" | "replace";
+                                            colour: "bw" | "color";
+                                        };
+                                        spine?: {
+                                            text: string;
+                                            direction: "down" | "up";
+                                        };
+                                        binding: string;
+                                        doubleSided: boolean;
+                                    } | null;
+                                    /** @description Order these: the file itself, or the book and cover made from it */
+                                    files: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        contentType: "application/pdf" | "image/jpeg" | "image/png";
+                                        bytes: number;
+                                        /** @description PDF pages to print; 1 for a photo */
+                                        pages: number;
+                                        /** @description On an order, when only some of the PDF's pages were chosen, like `1-3, 5`. The file then opens with just those pages */
+                                        pageRange?: string;
+                                        /** @description A password-protected PDF: pages can't be chosen, so all of them print */
+                                        locked?: boolean;
+                                        /** @description Pages of the file as it opens to print in colour, like `2-3, 5`; the rest are black and white. Empty for none. Left out: the order's colour */
+                                        colourPages?: string;
+                                        /** @description Set on a book's outer cover. Page 1 is the front, page 2 the spine when it has text */
+                                        cover?: {
+                                            colour: "bw" | "color";
+                                            binding: string;
+                                            doubleSided: boolean;
+                                            /** @description Whether the first inside sheet is the PDF's own or the cover design */
+                                            first: "pdf" | "insert" | "replace";
+                                            spine: {
+                                                text: string;
+                                                direction: "down" | "up";
+                                                widthMm: number;
+                                            } | null;
+                                        };
+                                    }[];
+                                } | null;
+                                /** @description Opens each of the design's files */
+                                links: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    url: string;
+                                }[];
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/pod/orders/{id}/problem": {
         parameters: {
             query?: never;
@@ -58625,6 +59493,21 @@ export interface paths {
                                     pageRange?: string;
                                     /** @description A password-protected PDF: pages can't be chosen, so all of them print */
                                     locked?: boolean;
+                                    /** @description Pages of the file as it opens to print in colour, like `2-3, 5`; the rest are black and white. Empty for none. Left out: the order's colour */
+                                    colourPages?: string;
+                                    /** @description Set on a book's outer cover. Page 1 is the front, page 2 the spine when it has text */
+                                    cover?: {
+                                        colour: "bw" | "color";
+                                        binding: string;
+                                        doubleSided: boolean;
+                                        /** @description Whether the first inside sheet is the PDF's own or the cover design */
+                                        first: "pdf" | "insert" | "replace";
+                                        spine: {
+                                            text: string;
+                                            direction: "down" | "up";
+                                            widthMm: number;
+                                        } | null;
+                                    };
                                 }[];
                                 method: "delivery" | "pickup";
                                 /** @description Where it goes. On a pickup, who collects it and where the shop is */
@@ -58768,6 +59651,13 @@ export interface paths {
                                         value: string;
                                         /** @description Amount in paise */
                                         price: number;
+                                    }[];
+                                    /** @description Documents with both black and white and colour pages, or a book cover: each priced on its own, before the extras. Use it instead of `units` × `unitPrice` */
+                                    parts?: {
+                                        what: "bw" | "color" | "cover";
+                                        units: number;
+                                        /** @description Amount in paise */
+                                        unitPrice: number;
                                     }[];
                                     /** @description Amount in paise */
                                     items: number;
@@ -58911,6 +59801,21 @@ export interface paths {
                                     pageRange?: string;
                                     /** @description A password-protected PDF: pages can't be chosen, so all of them print */
                                     locked?: boolean;
+                                    /** @description Pages of the file as it opens to print in colour, like `2-3, 5`; the rest are black and white. Empty for none. Left out: the order's colour */
+                                    colourPages?: string;
+                                    /** @description Set on a book's outer cover. Page 1 is the front, page 2 the spine when it has text */
+                                    cover?: {
+                                        colour: "bw" | "color";
+                                        binding: string;
+                                        doubleSided: boolean;
+                                        /** @description Whether the first inside sheet is the PDF's own or the cover design */
+                                        first: "pdf" | "insert" | "replace";
+                                        spine: {
+                                            text: string;
+                                            direction: "down" | "up";
+                                            widthMm: number;
+                                        } | null;
+                                    };
                                 }[];
                                 method: "delivery" | "pickup";
                                 /** @description Where it goes. On a pickup, who collects it and where the shop is */
@@ -59054,6 +59959,13 @@ export interface paths {
                                         value: string;
                                         /** @description Amount in paise */
                                         price: number;
+                                    }[];
+                                    /** @description Documents with both black and white and colour pages, or a book cover: each priced on its own, before the extras. Use it instead of `units` × `unitPrice` */
+                                    parts?: {
+                                        what: "bw" | "color" | "cover";
+                                        units: number;
+                                        /** @description Amount in paise */
+                                        unitPrice: number;
                                     }[];
                                     /** @description Amount in paise */
                                     items: number;
@@ -116783,6 +117695,21 @@ export interface paths {
                                     pageRange?: string;
                                     /** @description A password-protected PDF: pages can't be chosen, so all of them print */
                                     locked?: boolean;
+                                    /** @description Pages of the file as it opens to print in colour, like `2-3, 5`; the rest are black and white. Empty for none. Left out: the order's colour */
+                                    colourPages?: string;
+                                    /** @description Set on a book's outer cover. Page 1 is the front, page 2 the spine when it has text */
+                                    cover?: {
+                                        colour: "bw" | "color";
+                                        binding: string;
+                                        doubleSided: boolean;
+                                        /** @description Whether the first inside sheet is the PDF's own or the cover design */
+                                        first: "pdf" | "insert" | "replace";
+                                        spine: {
+                                            text: string;
+                                            direction: "down" | "up";
+                                            widthMm: number;
+                                        } | null;
+                                    };
                                 }[];
                                 method: "delivery" | "pickup";
                                 /** @description Where it goes. On a pickup, who collects it and where the shop is */
@@ -116926,6 +117853,13 @@ export interface paths {
                                         value: string;
                                         /** @description Amount in paise */
                                         price: number;
+                                    }[];
+                                    /** @description Documents with both black and white and colour pages, or a book cover: each priced on its own, before the extras. Use it instead of `units` × `unitPrice` */
+                                    parts?: {
+                                        what: "bw" | "color" | "cover";
+                                        units: number;
+                                        /** @description Amount in paise */
+                                        unitPrice: number;
                                     }[];
                                     /** @description Amount in paise */
                                     items: number;
@@ -117095,6 +118029,21 @@ export interface paths {
                                     pageRange?: string;
                                     /** @description A password-protected PDF: pages can't be chosen, so all of them print */
                                     locked?: boolean;
+                                    /** @description Pages of the file as it opens to print in colour, like `2-3, 5`; the rest are black and white. Empty for none. Left out: the order's colour */
+                                    colourPages?: string;
+                                    /** @description Set on a book's outer cover. Page 1 is the front, page 2 the spine when it has text */
+                                    cover?: {
+                                        colour: "bw" | "color";
+                                        binding: string;
+                                        doubleSided: boolean;
+                                        /** @description Whether the first inside sheet is the PDF's own or the cover design */
+                                        first: "pdf" | "insert" | "replace";
+                                        spine: {
+                                            text: string;
+                                            direction: "down" | "up";
+                                            widthMm: number;
+                                        } | null;
+                                    };
                                 }[];
                                 method: "delivery" | "pickup";
                                 /** @description Where it goes. On a pickup, who collects it and where the shop is */
@@ -117238,6 +118187,13 @@ export interface paths {
                                         value: string;
                                         /** @description Amount in paise */
                                         price: number;
+                                    }[];
+                                    /** @description Documents with both black and white and colour pages, or a book cover: each priced on its own, before the extras. Use it instead of `units` × `unitPrice` */
+                                    parts?: {
+                                        what: "bw" | "color" | "cover";
+                                        units: number;
+                                        /** @description Amount in paise */
+                                        unitPrice: number;
                                     }[];
                                     /** @description Amount in paise */
                                     items: number;
@@ -117427,6 +118383,21 @@ export interface paths {
                                     pageRange?: string;
                                     /** @description A password-protected PDF: pages can't be chosen, so all of them print */
                                     locked?: boolean;
+                                    /** @description Pages of the file as it opens to print in colour, like `2-3, 5`; the rest are black and white. Empty for none. Left out: the order's colour */
+                                    colourPages?: string;
+                                    /** @description Set on a book's outer cover. Page 1 is the front, page 2 the spine when it has text */
+                                    cover?: {
+                                        colour: "bw" | "color";
+                                        binding: string;
+                                        doubleSided: boolean;
+                                        /** @description Whether the first inside sheet is the PDF's own or the cover design */
+                                        first: "pdf" | "insert" | "replace";
+                                        spine: {
+                                            text: string;
+                                            direction: "down" | "up";
+                                            widthMm: number;
+                                        } | null;
+                                    };
                                 }[];
                                 method: "delivery" | "pickup";
                                 /** @description Where it goes. On a pickup, who collects it and where the shop is */
@@ -117570,6 +118541,13 @@ export interface paths {
                                         value: string;
                                         /** @description Amount in paise */
                                         price: number;
+                                    }[];
+                                    /** @description Documents with both black and white and colour pages, or a book cover: each priced on its own, before the extras. Use it instead of `units` × `unitPrice` */
+                                    parts?: {
+                                        what: "bw" | "color" | "cover";
+                                        units: number;
+                                        /** @description Amount in paise */
+                                        unitPrice: number;
                                     }[];
                                     /** @description Amount in paise */
                                     items: number;
@@ -117750,6 +118728,21 @@ export interface paths {
                                     pageRange?: string;
                                     /** @description A password-protected PDF: pages can't be chosen, so all of them print */
                                     locked?: boolean;
+                                    /** @description Pages of the file as it opens to print in colour, like `2-3, 5`; the rest are black and white. Empty for none. Left out: the order's colour */
+                                    colourPages?: string;
+                                    /** @description Set on a book's outer cover. Page 1 is the front, page 2 the spine when it has text */
+                                    cover?: {
+                                        colour: "bw" | "color";
+                                        binding: string;
+                                        doubleSided: boolean;
+                                        /** @description Whether the first inside sheet is the PDF's own or the cover design */
+                                        first: "pdf" | "insert" | "replace";
+                                        spine: {
+                                            text: string;
+                                            direction: "down" | "up";
+                                            widthMm: number;
+                                        } | null;
+                                    };
                                 }[];
                                 method: "delivery" | "pickup";
                                 /** @description Where it goes. On a pickup, who collects it and where the shop is */
@@ -117893,6 +118886,13 @@ export interface paths {
                                         value: string;
                                         /** @description Amount in paise */
                                         price: number;
+                                    }[];
+                                    /** @description Documents with both black and white and colour pages, or a book cover: each priced on its own, before the extras. Use it instead of `units` × `unitPrice` */
+                                    parts?: {
+                                        what: "bw" | "color" | "cover";
+                                        units: number;
+                                        /** @description Amount in paise */
+                                        unitPrice: number;
                                     }[];
                                     /** @description Amount in paise */
                                     items: number;
@@ -118073,6 +119073,21 @@ export interface paths {
                                     pageRange?: string;
                                     /** @description A password-protected PDF: pages can't be chosen, so all of them print */
                                     locked?: boolean;
+                                    /** @description Pages of the file as it opens to print in colour, like `2-3, 5`; the rest are black and white. Empty for none. Left out: the order's colour */
+                                    colourPages?: string;
+                                    /** @description Set on a book's outer cover. Page 1 is the front, page 2 the spine when it has text */
+                                    cover?: {
+                                        colour: "bw" | "color";
+                                        binding: string;
+                                        doubleSided: boolean;
+                                        /** @description Whether the first inside sheet is the PDF's own or the cover design */
+                                        first: "pdf" | "insert" | "replace";
+                                        spine: {
+                                            text: string;
+                                            direction: "down" | "up";
+                                            widthMm: number;
+                                        } | null;
+                                    };
                                 }[];
                                 method: "delivery" | "pickup";
                                 /** @description Where it goes. On a pickup, who collects it and where the shop is */
@@ -118216,6 +119231,13 @@ export interface paths {
                                         value: string;
                                         /** @description Amount in paise */
                                         price: number;
+                                    }[];
+                                    /** @description Documents with both black and white and colour pages, or a book cover: each priced on its own, before the extras. Use it instead of `units` × `unitPrice` */
+                                    parts?: {
+                                        what: "bw" | "color" | "cover";
+                                        units: number;
+                                        /** @description Amount in paise */
+                                        unitPrice: number;
                                     }[];
                                     /** @description Amount in paise */
                                     items: number;
@@ -118478,6 +119500,21 @@ export interface paths {
                                     pageRange?: string;
                                     /** @description A password-protected PDF: pages can't be chosen, so all of them print */
                                     locked?: boolean;
+                                    /** @description Pages of the file as it opens to print in colour, like `2-3, 5`; the rest are black and white. Empty for none. Left out: the order's colour */
+                                    colourPages?: string;
+                                    /** @description Set on a book's outer cover. Page 1 is the front, page 2 the spine when it has text */
+                                    cover?: {
+                                        colour: "bw" | "color";
+                                        binding: string;
+                                        doubleSided: boolean;
+                                        /** @description Whether the first inside sheet is the PDF's own or the cover design */
+                                        first: "pdf" | "insert" | "replace";
+                                        spine: {
+                                            text: string;
+                                            direction: "down" | "up";
+                                            widthMm: number;
+                                        } | null;
+                                    };
                                 }[];
                                 method: "delivery" | "pickup";
                                 /** @description Where it goes. On a pickup, who collects it and where the shop is */
@@ -118621,6 +119658,13 @@ export interface paths {
                                         value: string;
                                         /** @description Amount in paise */
                                         price: number;
+                                    }[];
+                                    /** @description Documents with both black and white and colour pages, or a book cover: each priced on its own, before the extras. Use it instead of `units` × `unitPrice` */
+                                    parts?: {
+                                        what: "bw" | "color" | "cover";
+                                        units: number;
+                                        /** @description Amount in paise */
+                                        unitPrice: number;
                                     }[];
                                     /** @description Amount in paise */
                                     items: number;
@@ -118777,6 +119821,21 @@ export interface paths {
                                     pageRange?: string;
                                     /** @description A password-protected PDF: pages can't be chosen, so all of them print */
                                     locked?: boolean;
+                                    /** @description Pages of the file as it opens to print in colour, like `2-3, 5`; the rest are black and white. Empty for none. Left out: the order's colour */
+                                    colourPages?: string;
+                                    /** @description Set on a book's outer cover. Page 1 is the front, page 2 the spine when it has text */
+                                    cover?: {
+                                        colour: "bw" | "color";
+                                        binding: string;
+                                        doubleSided: boolean;
+                                        /** @description Whether the first inside sheet is the PDF's own or the cover design */
+                                        first: "pdf" | "insert" | "replace";
+                                        spine: {
+                                            text: string;
+                                            direction: "down" | "up";
+                                            widthMm: number;
+                                        } | null;
+                                    };
                                 }[];
                                 method: "delivery" | "pickup";
                                 /** @description Where it goes. On a pickup, who collects it and where the shop is */
@@ -118920,6 +119979,13 @@ export interface paths {
                                         value: string;
                                         /** @description Amount in paise */
                                         price: number;
+                                    }[];
+                                    /** @description Documents with both black and white and colour pages, or a book cover: each priced on its own, before the extras. Use it instead of `units` × `unitPrice` */
+                                    parts?: {
+                                        what: "bw" | "color" | "cover";
+                                        units: number;
+                                        /** @description Amount in paise */
+                                        unitPrice: number;
                                     }[];
                                     /** @description Amount in paise */
                                     items: number;
@@ -126253,6 +127319,21 @@ export interface paths {
                                     pageRange?: string;
                                     /** @description A password-protected PDF: pages can't be chosen, so all of them print */
                                     locked?: boolean;
+                                    /** @description Pages of the file as it opens to print in colour, like `2-3, 5`; the rest are black and white. Empty for none. Left out: the order's colour */
+                                    colourPages?: string;
+                                    /** @description Set on a book's outer cover. Page 1 is the front, page 2 the spine when it has text */
+                                    cover?: {
+                                        colour: "bw" | "color";
+                                        binding: string;
+                                        doubleSided: boolean;
+                                        /** @description Whether the first inside sheet is the PDF's own or the cover design */
+                                        first: "pdf" | "insert" | "replace";
+                                        spine: {
+                                            text: string;
+                                            direction: "down" | "up";
+                                            widthMm: number;
+                                        } | null;
+                                    };
                                 }[];
                                 method: "delivery" | "pickup";
                                 /** @description Where it goes. On a pickup, who collects it and where the shop is */
@@ -126396,6 +127477,13 @@ export interface paths {
                                         value: string;
                                         /** @description Amount in paise */
                                         price: number;
+                                    }[];
+                                    /** @description Documents with both black and white and colour pages, or a book cover: each priced on its own, before the extras. Use it instead of `units` × `unitPrice` */
+                                    parts?: {
+                                        what: "bw" | "color" | "cover";
+                                        units: number;
+                                        /** @description Amount in paise */
+                                        unitPrice: number;
                                     }[];
                                     /** @description Amount in paise */
                                     items: number;
@@ -126577,6 +127665,21 @@ export interface paths {
                                     pageRange?: string;
                                     /** @description A password-protected PDF: pages can't be chosen, so all of them print */
                                     locked?: boolean;
+                                    /** @description Pages of the file as it opens to print in colour, like `2-3, 5`; the rest are black and white. Empty for none. Left out: the order's colour */
+                                    colourPages?: string;
+                                    /** @description Set on a book's outer cover. Page 1 is the front, page 2 the spine when it has text */
+                                    cover?: {
+                                        colour: "bw" | "color";
+                                        binding: string;
+                                        doubleSided: boolean;
+                                        /** @description Whether the first inside sheet is the PDF's own or the cover design */
+                                        first: "pdf" | "insert" | "replace";
+                                        spine: {
+                                            text: string;
+                                            direction: "down" | "up";
+                                            widthMm: number;
+                                        } | null;
+                                    };
                                 }[];
                                 method: "delivery" | "pickup";
                                 /** @description Where it goes. On a pickup, who collects it and where the shop is */
@@ -126720,6 +127823,13 @@ export interface paths {
                                         value: string;
                                         /** @description Amount in paise */
                                         price: number;
+                                    }[];
+                                    /** @description Documents with both black and white and colour pages, or a book cover: each priced on its own, before the extras. Use it instead of `units` × `unitPrice` */
+                                    parts?: {
+                                        what: "bw" | "color" | "cover";
+                                        units: number;
+                                        /** @description Amount in paise */
+                                        unitPrice: number;
                                     }[];
                                     /** @description Amount in paise */
                                     items: number;
@@ -126916,6 +128026,21 @@ export interface paths {
                                     pageRange?: string;
                                     /** @description A password-protected PDF: pages can't be chosen, so all of them print */
                                     locked?: boolean;
+                                    /** @description Pages of the file as it opens to print in colour, like `2-3, 5`; the rest are black and white. Empty for none. Left out: the order's colour */
+                                    colourPages?: string;
+                                    /** @description Set on a book's outer cover. Page 1 is the front, page 2 the spine when it has text */
+                                    cover?: {
+                                        colour: "bw" | "color";
+                                        binding: string;
+                                        doubleSided: boolean;
+                                        /** @description Whether the first inside sheet is the PDF's own or the cover design */
+                                        first: "pdf" | "insert" | "replace";
+                                        spine: {
+                                            text: string;
+                                            direction: "down" | "up";
+                                            widthMm: number;
+                                        } | null;
+                                    };
                                 }[];
                                 method: "delivery" | "pickup";
                                 /** @description Where it goes. On a pickup, who collects it and where the shop is */
@@ -127059,6 +128184,13 @@ export interface paths {
                                         value: string;
                                         /** @description Amount in paise */
                                         price: number;
+                                    }[];
+                                    /** @description Documents with both black and white and colour pages, or a book cover: each priced on its own, before the extras. Use it instead of `units` × `unitPrice` */
+                                    parts?: {
+                                        what: "bw" | "color" | "cover";
+                                        units: number;
+                                        /** @description Amount in paise */
+                                        unitPrice: number;
                                     }[];
                                     /** @description Amount in paise */
                                     items: number;
