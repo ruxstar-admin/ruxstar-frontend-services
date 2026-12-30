@@ -3,13 +3,16 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { Needs, useAccess } from "@/components/admin/AdminFrame";
 import { Failed, Rows, styles } from "@/components/admin/parts";
+import { useSecondPerson } from "@/components/admin/SecondPerson";
 import { useUserSearch } from "@/components/admin/people";
 import { Avatar } from "@/components/profile/Avatar";
 import { useOnSignedOut } from "@/components/social/session";
 import { Button, Card, Icon, Input, Switch, Tag, useToast } from "@/components/ui";
 import { formError } from "@/lib/api/account";
-import { listStaff, removeStaff, saveStaff, type Permission, type StaffMember, type UserRow } from "@/lib/api/admin";
+import { listStaff, removeStaff, saveStaff, type Permission, type StaffGrant, type StaffMember, type UserRow } from "@/lib/api/admin";
+import { titleCase } from "@/lib/api/vendor";
 import { ago } from "@/lib/time";
+import { MODULE_LABEL } from "../modules/labels";
 
 const AREA: Record<string, string> = {
   kyc: "Verification",
@@ -20,25 +23,43 @@ const AREA: Record<string, string> = {
   orders: "Print orders",
   support: "Help tickets",
   audit: "Audit log",
+  approvals: "Approvals",
+  payouts: "Payouts",
+  coupons: "Coupons",
+  institutions: "Institutions",
 };
+const MODULES = Object.entries(MODULE_LABEL).filter(([key]) => key !== "delivery" && key !== "ledger") as [NonNullable<StaffGrant["onlyModules"]>[number], string][];
+const cityList = (text: string) => [...new Set(text.split(",").map((c) => c.trim()).filter(Boolean))];
 
-/** A title plus the permissions it carries, grouped by section. */
+/** A title, who they report to, the permissions it carries by section, and the modules and cities it covers. Heads can give only what they have. */
 function Grant({
-  title: startTitle,
-  permissions: startPermissions,
+  userId,
+  before,
+  staff,
   confirm,
   onCancel,
   onSave,
 }: {
-  title: string;
-  permissions: Permission[];
+  userId: string;
+  before: StaffMember | undefined;
+  staff: StaffMember[];
   confirm: string;
   onCancel: () => void;
-  onSave: (title: string, permissions: Permission[]) => Promise<void>;
+  onSave: (grant: StaffGrant) => Promise<void>;
 }) {
-  const { catalog } = useAccess();
-  const [title, setTitle] = useState(startTitle);
-  const [picked, setPicked] = useState<Set<Permission>>(new Set(startPermissions));
+  const access = useAccess();
+  const catalog = access.catalog.filter((p) => access.admin || access.permissions.includes(p.key));
+  const modules = MODULES.filter(([key]) => !access.onlyModules.length || access.onlyModules.includes(key));
+  const managerField = useId();
+  const [title, setTitle] = useState(before?.title ?? "");
+  const [picked, setPicked] = useState<Set<Permission>>(new Set(before?.permissions));
+  const [managerId, setManagerId] = useState(before?.manager?.id ?? "");
+  const [leads, setLeads] = useState(before?.leads ?? false);
+  const [limited, setLimited] = useState(!!before?.onlyModules.length);
+  const [onlyModules, setOnlyModules] = useState(new Set(before?.onlyModules));
+  const [cities, setCities] = useState((before?.onlyCities ?? []).map(titleCase).join(", "));
+  const managers = staff.filter((m) => m.status === "active" && m.user.id !== userId).map((m) => ({ id: m.user.id, name: m.user.name || m.user.username }));
+  if (before?.manager && !managers.some((m) => m.id === before.manager!.id)) managers.push(before.manager);
   const [busy, setBusy] = useState(false);
   const areas = [...new Set(catalog.map((p) => p.key.split(".")[0]!))];
 
@@ -50,11 +71,33 @@ function Grant({
       return next;
     });
 
-  const valid = title.trim().length >= 2 && picked.size > 0;
+  const citiesError = cityList(cities).some((c) => c.length < 2) ? "Enter city names, separated by commas" : undefined;
+  const noModule = limited && onlyModules.size === 0;
+  const valid = title.trim().length >= 2 && picked.size > 0 && !citiesError && !noModule;
 
   return (
     <div className={styles.detail}>
       <Input label="Title" hint="What they do, for example Support lead" value={title} onChange={(e) => setTitle(e.target.value)} maxLength={60} />
+      {access.admin && (
+        <>
+          <div className={styles.group}>
+            <label className={styles.label} htmlFor={managerField}>
+              Reports to
+            </label>
+            <select id={managerField} className={styles.filterControl} value={managerId} onChange={(e) => setManagerId(e.target.value)}>
+              <option value="">Ruxstar admins</option>
+              {managers.map((m) => (
+                <option key={m.id} value={m.id}>
+                  {m.name}
+                </option>
+              ))}
+            </select>
+          </div>
+          <Switch checked={leads} onChange={setLeads} description="Can add people to their own team and change them, with only the access they have themselves.">
+            Department head
+          </Switch>
+        </>
+      )}
       {areas.map((area) => (
         <div key={area} className={styles.group}>
           <span className={styles.label}>{AREA[area] ?? area}</span>
@@ -67,8 +110,39 @@ function Grant({
             ))}
         </div>
       ))}
+      <div className={styles.group}>
+        <span className={styles.label}>Limits</span>
+        <Switch checked={limited} onChange={setLimited} description="Off gives every module. On closes payouts, refunds, invoices, coupons and the audit log.">
+          Only some modules
+        </Switch>
+        {limited &&
+          modules.map(([key, label]) => (
+            <Switch
+              key={key}
+              checked={onlyModules.has(key)}
+              onChange={(on) =>
+                setOnlyModules((set) => {
+                  const next = new Set(set);
+                  if (on) next.add(key);
+                  else next.delete(key);
+                  return next;
+                })
+              }
+            >
+              {label}
+            </Switch>
+          ))}
+      </div>
+      <Input
+        label="Only these cities"
+        value={cities}
+        onChange={(e) => setCities(e.target.value)}
+        placeholder="All of India"
+        hint="Separate with commas. Leave empty for all of India. People, payouts and settings have no city, so a city limit closes them."
+        error={citiesError}
+      />
       <div className={styles.actions}>
-        {picked.size === 0 && <span className={styles.muted}>Pick at least one permission.</span>}
+        {picked.size === 0 ? <span className={styles.muted}>Pick at least one permission.</span> : noModule && <span className={styles.muted}>Pick at least one module.</span>}
         <Button variant="ghost" onClick={onCancel} disabled={busy}>
           Cancel
         </Button>
@@ -78,7 +152,13 @@ function Grant({
           onClick={async () => {
             setBusy(true);
             try {
-              await onSave(title.trim(), catalog.map((p) => p.key).filter((k) => picked.has(k)));
+              await onSave({
+                title: title.trim(),
+                permissions: access.catalog.map((p) => p.key).filter((k) => picked.has(k)),
+                ...(access.admin ? { managerId: managerId || null, leads } : {}),
+                onlyModules: limited ? modules.map(([key]) => key).filter((k) => onlyModules.has(k)) : [],
+                onlyCities: cityList(cities),
+              });
             } finally {
               setBusy(false);
             }
@@ -99,6 +179,7 @@ function AddMember({ staff, onAdded, onCancel }: { staff: StaffMember[]; onAdded
   const { results, searching, error } = useUserSearch(text, "active");
   const [chosen, setChosen] = useState<UserRow | null>(null);
   const key = useRef(crypto.randomUUID());
+  const second = useSecondPerson(onCancel);
   const current = new Set(staff.filter((m) => m.status === "active").map((m) => m.user.id));
   const taken = (u: UserRow) => (u.roles.admin ? "Admin" : current.has(u.id) || u.roles.ruxstarStaff ? "Already staff" : null);
   const note = error
@@ -123,18 +204,22 @@ function AddMember({ staff, onAdded, onCancel }: { staff: StaffMember[]; onAdded
           </span>
         </div>
         <Grant
-          title={before?.title ?? ""}
-          permissions={before?.permissions ?? []}
+          userId={chosen.id}
+          before={before}
+          staff={staff}
           confirm="Add to staff"
           onCancel={() => setChosen(null)}
-          onSave={async (title, permissions) => {
+          onSave={async (grant) => {
             try {
-              onAdded(await saveStaff(chosen.id, title, permissions, key.current));
+              onAdded(await saveStaff(chosen.id, grant, key.current));
             } catch (err) {
+              key.current = crypto.randomUUID();
+              if (second.needed(err, { kind: "staff", target: chosen.id, change: grant })) return;
               if (!onSignedOut(err)) toast(formError(err).message, "danger");
             }
           }}
         />
+        {second.panel}
       </Card>
     );
   }
@@ -196,13 +281,18 @@ function AddMember({ staff, onAdded, onCancel }: { staff: StaffMember[]; onAdded
   );
 }
 
-function Member({ m, onChanged }: { m: StaffMember; onChanged: (m: StaffMember, message: string) => void }) {
+function Member({ m, staff, onChanged }: { m: StaffMember; staff: StaffMember[]; onChanged: (m: StaffMember, message: string) => void }) {
   const toast = useToast();
   const onSignedOut = useOnSignedOut();
   const [open, setOpen] = useState(false);
   const [removing, setRemoving] = useState(false);
   const keys = useRef({ save: crypto.randomUUID(), remove: crypto.randomUUID() });
   const active = m.status === "active";
+  const second = useSecondPerson(() => setOpen(false));
+  const covers = [
+    m.onlyModules.length ? MODULES.filter(([key]) => m.onlyModules.includes(key)).map(([, label]) => label).join(", ") : null,
+    m.onlyCities.length ? m.onlyCities.map(titleCase).join(", ") : null,
+  ].filter(Boolean);
 
   return (
     <li className={styles.item} data-open={open || undefined}>
@@ -212,8 +302,11 @@ function Member({ m, onChanged }: { m: StaffMember; onChanged: (m: StaffMember, 
           <span className={styles.name}>{m.user.name || "No name"}</span>
           <span className={`${styles.muted} ${styles.line}`}>
             {m.title} · {m.permissions.length === 1 ? "1 permission" : `${m.permissions.length} permissions`}
+            {active && m.manager ? ` · reports to ${m.manager.name}` : ""}
+            {covers.length > 0 && ` · only ${covers.join(" in ")}`}
           </span>
         </span>
+        {active && m.leads && <Tag>Head</Tag>}
         {!active && <Tag>Removed</Tag>}
         <span className={styles.time}>{active ? `Since ${ago(m.grantedAt)}` : `Removed ${ago(m.updatedAt)}`}</span>
         <Icon name="chevron-down" size={20} className={styles.chevron} />
@@ -221,21 +314,25 @@ function Member({ m, onChanged }: { m: StaffMember; onChanged: (m: StaffMember, 
       {open && (
         <>
           <Grant
-            title={m.title}
-            permissions={m.permissions}
+            userId={m.user.id}
+            before={m}
+            staff={staff}
             confirm={active ? "Save changes" : "Bring back"}
             onCancel={() => setOpen(false)}
-            onSave={async (title, permissions) => {
+            onSave={async (grant) => {
               try {
-                const done = await saveStaff(m.user.id, title, permissions, keys.current.save);
+                const done = await saveStaff(m.user.id, grant, keys.current.save);
                 keys.current.save = crypto.randomUUID();
                 setOpen(false);
                 onChanged(done, active ? "Saved." : m.user.name ? `${m.user.name} is back on staff.` : "Back on staff.");
               } catch (err) {
+                keys.current.save = crypto.randomUUID();
+                if (second.needed(err, { kind: "staff", target: m.user.id, change: grant })) return;
                 if (!onSignedOut(err)) toast(formError(err).message, "danger");
               }
             }}
           />
+          {second.panel && <div className={styles.detail}>{second.panel}</div>}
           {active && (
             <div className={styles.detail}>
               <div className={styles.actions}>
@@ -270,7 +367,7 @@ function Member({ m, onChanged }: { m: StaffMember; onChanged: (m: StaffMember, 
 
 export function StaffScreen() {
   return (
-    <Needs need="admin">
+    <Needs need="leads">
       <StaffList />
     </Needs>
   );
@@ -279,6 +376,10 @@ export function StaffScreen() {
 function StaffList() {
   const toast = useToast();
   const onSignedOut = useOnSignedOut();
+  const access = useAccess();
+  const { admin } = access;
+  // Finding someone to add needs the people list, which has no city.
+  const canAdd = admin || (access.permissions.includes("users.view") && !access.onlyCities.length);
   const [staff, setStaff] = useState<StaffMember[] | null>(null);
   const [error, setError] = useState<unknown>(null);
   const [attempt, setAttempt] = useState(0);
@@ -312,9 +413,9 @@ function StaffList() {
       <div className={styles.head}>
         <div>
           <h1 className={styles.title}>Ruxstar staff</h1>
-          <p className={styles.muted}>Give team members only the sections they need. Admins have everything and are not listed.</p>
+          <p className={styles.muted}>{admin ? "Give team members only the sections they need. Admins have everything and are not listed." : `The people in your team. You can give them only the access you have yourself.${canAdd ? "" : " Ask an admin to add someone new."}`}</p>
         </div>
-        {!adding && staff && (
+        {!adding && staff && canAdd && (
           <Button onClick={() => setAdding(true)} icon={<Icon name="plus" size={18} />}>
             Add
           </Button>
@@ -376,6 +477,7 @@ function StaffList() {
                 <Member
                   key={m.user.id}
                   m={m}
+                  staff={staff}
                   onChanged={(done, message) => {
                     put(done);
                     toast(message, "success");

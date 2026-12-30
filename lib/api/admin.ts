@@ -1,6 +1,7 @@
 import { signedIn } from "./account";
 import { api, newIdempotencyKey, unwrap } from "./client";
 import type { Parcel } from "./orders";
+import { readPrivateFile } from "./private-files";
 import type { paths } from "./schema";
 import type { Page } from "./social";
 
@@ -259,15 +260,31 @@ export const signOutUser = async (id: string, key = newIdempotencyKey()) =>
 
 export const listStaff = async () => (await signedIn(() => unwrap(api.GET("/v1/ruxstar/staff")))).data;
 
-export const saveStaff = async (userId: string, title: string, permissions: Permission[], key = newIdempotencyKey()) =>
+export type StaffGrant = paths["/v1/ruxstar/staff/{userId}"]["put"]["requestBody"]["content"]["application/json"];
+
+export const saveStaff = async (userId: string, grant: StaffGrant, key = newIdempotencyKey()) =>
   (
     await signedIn(() =>
-      unwrap(api.PUT("/v1/ruxstar/staff/{userId}", { params: { path: { userId } }, body: { title, permissions }, ...keyed(key) })),
+      unwrap(api.PUT("/v1/ruxstar/staff/{userId}", { params: { path: { userId } }, body: grant, ...keyed(key) })),
     )
   ).data;
 
 export const removeStaff = async (userId: string, key = newIdempotencyKey()) =>
   (await signedIn(() => unwrap(api.DELETE("/v1/ruxstar/staff/{userId}", { params: { path: { userId } }, ...keyed(key) })))).data;
+
+// Sensitive changes that need a second person when staff make them.
+
+export type Approval = Json<"/v1/ruxstar/approvals", "get">["data"][number];
+export type ApprovalAsk = paths["/v1/ruxstar/approvals"]["post"]["requestBody"]["content"]["application/json"];
+
+export const listApprovals = async (status: Approval["status"], cursor?: string) =>
+  toPage(await signedIn(() => unwrap(api.GET("/v1/ruxstar/approvals", { params: { query: { status, cursor } } }))));
+
+export const askApproval = async (ask: ApprovalAsk, key = newIdempotencyKey()) =>
+  (await signedIn(() => unwrap(api.POST("/v1/ruxstar/approvals", { body: ask, ...keyed(key) })))).data;
+
+export const decideApproval = async (id: string, approve: boolean, note?: string, key = newIdempotencyKey()) =>
+  (await signedIn(() => unwrap(api.POST("/v1/ruxstar/approvals/{id}/decide", { params: { path: { id } }, body: { approve, note }, ...keyed(key) })))).data;
 
 // Modules.
 
@@ -344,5 +361,8 @@ export const getBusinessCatalog = () =>
 
 export const auditLog = async (filter: AuditFilter, cursor?: string) =>
   toPage(await signedIn(() => unwrap(api.GET("/v1/ruxstar/audit", { params: { query: { ...filter, cursor } } }))));
+
+/** The same entries as a CSV file, up to 5,000. */
+export const auditCsv = (filter: AuditFilter) => signedIn(() => readPrivateFile(`/v1/ruxstar/audit/export?${new URLSearchParams(filter as Record<string, string>)}`));
 
 export type CourierClaim = NonNullable<StaffDeliveryDetail["claims"]>[number];

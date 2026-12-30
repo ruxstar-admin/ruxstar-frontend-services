@@ -6,13 +6,14 @@ import { createContext, useContext, useEffect, useState, type ReactNode } from "
 import { useMe, useOnSignedOut } from "@/components/social/session";
 import { Button, ButtonLink, Icon, Skeleton, type IconName } from "@/components/ui";
 import { formError } from "@/lib/api/account";
-import { getAccess, type Access, type Permission } from "@/lib/api/admin";
+import { getAccess, type Access, type ModuleName, type Permission } from "@/lib/api/admin";
 import styles from "./console.module.css";
 
-/** `"admin"` sections are for admins only; the rest need the permission named, or any one of a list. */
-type Need = Permission | "admin" | null | readonly Permission[];
+/** `"admin"` sections are for admins only and `"leads"` for them and department heads; the rest need the permission named, or any one of a list. */
+type Need = Permission | "admin" | "leads" | null | readonly Permission[];
 
-type Section = { href: string; label: string; icon: IconName; need: Need };
+/** `module`: hidden from staff limited to other modules. `closed`: hidden from staff with a city limit, or with any limit, because nothing in it belongs to one city or module. */
+type Section = { href: string; label: string; icon: IconName; need: Need; module?: ModuleName | readonly ModuleName[]; closed?: "city" | "limited" };
 
 /** Filled, these lose the lines drawn inside them. */
 const OUTLINE_ONLY: readonly IconName[] = ["clock", "alert", "home"];
@@ -23,66 +24,67 @@ const GROUPS: { title: string | null; sections: Section[] }[] = [
   {
     title: "People & safety",
     sections: [
-      { href: "/admin/users", label: "People", icon: "user", need: "users.view" },
-      { href: "/admin/staff", label: "Staff", icon: "shield", need: "admin" },
-      { href: "/admin/kyc", label: "Verification", icon: "verified", need: "kyc.view" },
+      { href: "/admin/users", label: "People", icon: "user", need: "users.view", closed: "city" },
+      { href: "/admin/staff", label: "Staff", icon: "shield", need: "leads" },
+      { href: "/admin/approvals", label: "Approvals", icon: "check", need: ["approvals.decide", "modules.manage", "payouts.manage"] },
+      { href: "/admin/kyc", label: "Verification", icon: "verified", need: "kyc.view", closed: "city" },
       { href: "/admin/reports", label: "Reports", icon: "flag", need: ["reports.view", "orders.view"] },
-      { href: "/admin/objections", label: "Tenant objections", icon: "alert", need: "orders.view" },
-      { href: "/admin/support", label: "Help tickets", icon: "chat", need: "support.view" },
+      { href: "/admin/objections", label: "Tenant objections", icon: "alert", need: "orders.view", module: "stays" },
+      { href: "/admin/support", label: "Help tickets", icon: "chat", need: "support.view", closed: "city" },
     ],
   },
   {
     title: "Businesses",
     sections: [
       { href: "/admin/businesses", label: "Businesses", icon: "store", need: "businesses.view" },
-      { href: "/admin/events", label: "Events", icon: "calendar", need: "businesses.view" },
-      { href: "/admin/courses", label: "Courses", icon: "book", need: "businesses.view" },
-      { href: "/admin/grounds", label: "Grounds", icon: "ball", need: "businesses.view" },
-      { href: "/admin/sports", label: "Sports list", icon: "ball", need: "businesses.view" },
-      { href: "/admin/properties", label: "PGs & hostels", icon: "bed", need: "businesses.view" },
-      { href: "/admin/salons", label: "Salons & spas", icon: "scissors", need: "businesses.view" },
-      { href: "/admin/clinics", label: "Clinics", icon: "stethoscope", need: "businesses.view" },
-      { href: "/admin/halls", label: "Function halls", icon: "hall", need: "businesses.view" },
-      { href: "/admin/gyms", label: "Gyms", icon: "dumbbell", need: "businesses.view" },
-      { href: "/admin/facilities", label: "Facilities", icon: "home", need: "businesses.view" },
-      { href: "/admin/stores", label: "Local shops", icon: "bag", need: "businesses.view" },
-      { href: "/admin/store-products", label: "Shop products", icon: "tag", need: "businesses.view" },
-      { href: "/admin/store-orders", label: "Shop orders", icon: "receipt", need: "orders.view" },
-      { href: "/admin/grocery-stores", label: "Grocery stores", icon: "bag", need: "businesses.view" },
-      { href: "/admin/grocery-products", label: "Grocery products", icon: "tag", need: "businesses.view" },
-      { href: "/admin/grocery-orders", label: "Grocery orders", icon: "receipt", need: "orders.view" },
+      { href: "/admin/events", label: "Events", icon: "calendar", need: "businesses.view", module: "events" },
+      { href: "/admin/courses", label: "Courses", icon: "book", need: "businesses.view", module: "coaching" },
+      { href: "/admin/grounds", label: "Grounds", icon: "ball", need: "businesses.view", module: "turf" },
+      { href: "/admin/sports", label: "Sports list", icon: "ball", need: "businesses.view", module: "turf" },
+      { href: "/admin/properties", label: "PGs & hostels", icon: "bed", need: "businesses.view", module: "stays" },
+      { href: "/admin/salons", label: "Salons & spas", icon: "scissors", need: "businesses.view", module: "salon" },
+      { href: "/admin/clinics", label: "Clinics", icon: "stethoscope", need: "businesses.view", module: "clinic" },
+      { href: "/admin/halls", label: "Function halls", icon: "hall", need: "businesses.view", module: "halls" },
+      { href: "/admin/gyms", label: "Gyms", icon: "dumbbell", need: "businesses.view", module: "gym" },
+      { href: "/admin/facilities", label: "Facilities", icon: "home", need: "businesses.view", module: "stays" },
+      { href: "/admin/stores", label: "Local shops", icon: "bag", need: "businesses.view", module: "shop" },
+      { href: "/admin/store-products", label: "Shop products", icon: "tag", need: "businesses.view", module: "shop" },
+      { href: "/admin/store-orders", label: "Shop orders", icon: "receipt", need: "orders.view", module: "shop" },
+      { href: "/admin/grocery-stores", label: "Grocery stores", icon: "bag", need: "businesses.view", module: "grocery" },
+      { href: "/admin/grocery-products", label: "Grocery products", icon: "tag", need: "businesses.view", module: "grocery" },
+      { href: "/admin/grocery-orders", label: "Grocery orders", icon: "receipt", need: "orders.view", module: "grocery" },
       { href: "/admin/deliveries", label: "Deliveries", icon: "truck", need: "orders.view" },
-      { href: "/admin/freelancers", label: "Freelancers", icon: "briefcase", need: "businesses.view" },
-      { href: "/admin/gigs", label: "Gigs", icon: "stack", need: "businesses.view" },
-      { href: "/admin/gig-orders", label: "Freelance orders", icon: "receipt", need: "orders.view" },
-      { href: "/admin/banned-words", label: "Banned categories", icon: "flag", need: "businesses.view" },
+      { href: "/admin/freelancers", label: "Freelancers", icon: "briefcase", need: "businesses.view", module: "gigs" },
+      { href: "/admin/gigs", label: "Gigs", icon: "stack", need: "businesses.view", module: "gigs" },
+      { href: "/admin/gig-orders", label: "Freelance orders", icon: "receipt", need: "orders.view", module: "gigs" },
+      { href: "/admin/banned-words", label: "Banned categories", icon: "flag", need: "businesses.view", module: ["shop", "grocery"] },
     ],
   },
   {
     title: "Institutions",
     sections: [
       { href: "/admin/institutions", label: "Institutions", icon: "school", need: "institutions.view" },
-      { href: "/admin/institution-reps", label: "Representatives", icon: "verified", need: "institutions.view" },
-      { href: "/admin/ambassadors", label: "Campus ambassadors", icon: "star", need: "institutions.view" },
-      { href: "/admin/share-rules", label: "Share rules", icon: "wallet", need: "institutions.view" },
+      { href: "/admin/institution-reps", label: "Representatives", icon: "verified", need: "institutions.view", closed: "city" },
+      { href: "/admin/ambassadors", label: "Campus ambassadors", icon: "star", need: "institutions.view", closed: "city" },
+      { href: "/admin/share-rules", label: "Share rules", icon: "wallet", need: "institutions.view", closed: "city" },
     ],
   },
   {
     title: "Money",
     sections: [
-      { href: "/admin/payouts", label: "Payouts", icon: "wallet", need: "payouts.view" },
-      { href: "/admin/refunds", label: "Refunds", icon: "wallet", need: "orders.view" },
-      { href: "/admin/hall-deposits", label: "Hall deposits", icon: "hall", need: "orders.view" },
-      { href: "/admin/invoices", label: "Invoices", icon: "receipt", need: "orders.view" },
-      { href: "/admin/gst", label: "GST", icon: "receipt", need: "modules.view" },
-      { href: "/admin/coupons", label: "Coupons", icon: "ticket", need: "coupons.view" },
+      { href: "/admin/payouts", label: "Payouts", icon: "wallet", need: "payouts.view", closed: "limited" },
+      { href: "/admin/refunds", label: "Refunds", icon: "wallet", need: "orders.view", closed: "limited" },
+      { href: "/admin/hall-deposits", label: "Hall deposits", icon: "hall", need: "orders.view", module: "halls" },
+      { href: "/admin/invoices", label: "Invoices", icon: "receipt", need: "orders.view", closed: "limited" },
+      { href: "/admin/gst", label: "GST", icon: "receipt", need: "modules.view", closed: "limited" },
+      { href: "/admin/coupons", label: "Coupons", icon: "ticket", need: "coupons.view", closed: "limited" },
     ],
   },
   {
     title: "Settings",
     sections: [
-      { href: "/admin/modules", label: "Modules", icon: "stack", need: "modules.view" },
-      { href: "/admin/audit", label: "Audit log", icon: "clock", need: "audit.view" },
+      { href: "/admin/modules", label: "Modules", icon: "stack", need: "modules.view", closed: "city" },
+      { href: "/admin/audit", label: "Audit log", icon: "clock", need: "audit.view", closed: "limited" },
     ],
   },
 ];
@@ -92,7 +94,14 @@ const AccessContext = createContext<Access | null>(null);
 export const allows = (access: Access, need: Need): boolean =>
   need === null ||
   access.admin ||
-  (typeof need === "string" ? need !== "admin" && access.permissions.includes(need) : need.some((p) => access.permissions.includes(p)));
+  (need === "leads" && access.leads) ||
+  (typeof need === "string" ? need !== "admin" && need !== "leads" && access.permissions.includes(need) : need.some((p) => access.permissions.includes(p)));
+
+/** Whether a section has anything for someone limited to some modules or cities. */
+const within = (access: Access, s: Section): boolean =>
+  !(s.closed && access.onlyCities.length > 0) &&
+  !(s.closed === "limited" && access.onlyModules.length > 0) &&
+  !(s.module && access.onlyModules.length > 0 && ![s.module].flat().some((m) => (access.onlyModules as string[]).includes(m)));
 
 /** What the signed-in person may do in the console. Only inside `AdminFrame`. */
 export function useAccess(): Access {
@@ -177,7 +186,7 @@ export function AdminFrame({ children }: { children: ReactNode }) {
     );
   }
 
-  const groups = GROUPS.map((g) => ({ ...g, sections: g.sections.filter((s) => allows(access, s.need)) })).filter((g) => g.sections.length > 0);
+  const groups = GROUPS.map((g) => ({ ...g, sections: g.sections.filter((s) => within(access, s) && (allows(access, s.need) || (s.href === "/admin/approvals" && access.leads))) })).filter((g) => g.sections.length > 0);
   const current = groups
     .flatMap((g) => g.sections)
     .sort((a, b) => b.href.length - a.href.length)

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useCan } from "@/components/admin/AdminFrame";
 import { Fact, styles } from "@/components/admin/parts";
+import { useSecondPerson } from "@/components/admin/SecondPerson";
 import { useOnSignedOut } from "@/components/social/session";
 import { Button, Card, Input, Switch, useToast } from "@/components/ui";
 import { PAUSED_HINT, PAUSED_LABEL, pausedLine, pausedProblem, readPaused } from "@/lib/deliveries";
@@ -28,6 +29,7 @@ export function Withdrawals({ m, payouts, onSaved }: { m: ModuleSettings; payout
   const canManage = useCan("modules.manage");
   const [fee, setFee] = useState(rupeesOf(payouts.fee));
   const [minimum, setMinimum] = useState(rupeesOf(payouts.minimum));
+  const second = useSecondPerson();
   const [busy, setBusy] = useState(false);
 
   const feePaise = paiseOf(fee);
@@ -52,6 +54,7 @@ export function Withdrawals({ m, payouts, onSaved }: { m: ModuleSettings; payout
       }
       toast("Withdrawal settings saved.", "success");
     } catch (err) {
+      if (second.needed(err, { kind: "module", target: m.module, change: { payoutFee: feePaise, minPayout: minPaise } })) return;
       if (!onSignedOut(err)) toast(formError(err).message, "danger");
     } finally {
       setBusy(false);
@@ -84,6 +87,7 @@ export function Withdrawals({ m, payouts, onSaved }: { m: ModuleSettings; payout
           Save withdrawal settings
         </Button>
       )}
+      {second.panel}
     </div>
   );
 }
@@ -108,6 +112,7 @@ export function DeliveryRates({ m, delivery: d, onSaved }: { m: ModuleSettings; 
   const [areas, setAreas] = useState(d.areas.map(titleCase).join(", "));
   const [couriers, setCouriers] = useState(d.couriers);
   const [paused, setPaused] = useState(pausedLine(d.pausedCouriers ?? []));
+  const second = useSecondPerson();
   const [busy, setBusy] = useState(false);
 
   const riderRate = { base: paiseOf(riderBase), includedKm: wholeOf(riderKm), perKm: paiseOf(riderPerKm) };
@@ -143,6 +148,7 @@ export function DeliveryRates({ m, delivery: d, onSaved }: { m: ModuleSettings; 
       onSaved(await updateModule(m.module, { riderRate, shopFeeMax, offerMinutes, areas: areaList, couriers, pausedCouriers }));
       toast("Delivery rates saved.", "success");
     } catch (err) {
+      if (second.needed(err, { kind: "module", target: m.module, change: { riderRate, shopFeeMax, offerMinutes, areas: areaList, couriers, pausedCouriers } })) return;
       if (!onSignedOut(err)) toast(formError(err).message, "danger");
     } finally {
       setBusy(false);
@@ -194,6 +200,7 @@ export function DeliveryRates({ m, delivery: d, onSaved }: { m: ModuleSettings; 
           </Button>
         )}
       </div>
+      {second.panel}
     </>
   );
 }
@@ -1397,6 +1404,7 @@ export function ModuleCore({ m, onSaved }: { m: ModuleSettings; onSaved: (m: Mod
   const [commission, setCommission] = useState(percentOf(m.commissionBps));
   const [fee, setFee] = useState(rupeesOf(m.platformFee));
   const [turningOff, setTurningOff] = useState(false);
+  const second = useSecondPerson();
 
   const bps = Math.round(Number(commission) * 100);
   const commissionValid = commission.trim() !== "" && Number.isFinite(bps) && bps >= 0 && bps <= 10000;
@@ -1412,6 +1420,7 @@ export function ModuleCore({ m, onSaved }: { m: ModuleSettings; onSaved: (m: Mod
       setFee(rupeesOf(done.platformFee));
       toast(`${MODULE_LABEL[m.module]} saved.`, "success");
     } catch (err) {
+      if (second.needed(err, { kind: "module", target: m.module, change: patch })) return;
       if (!onSignedOut(err)) toast(formError(err).message, "danger");
     } finally {
       setBusy(null);
@@ -1422,6 +1431,7 @@ export function ModuleCore({ m, onSaved }: { m: ModuleSettings; onSaved: (m: Mod
 
   return (
     <>
+      {second.panel}
       <Card as="section" padding="lg" className={styles.page} aria-labelledby="module-switches">
         <h2 id="module-switches" className={styles.subtitle}>
           Switches

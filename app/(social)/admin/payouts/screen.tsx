@@ -4,12 +4,13 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Needs, useCan } from "@/components/admin/AdminFrame";
 import { Failed, Fact, MoreFailed, ReasonForm, Rows, styles } from "@/components/admin/parts";
+import { SENT } from "@/components/admin/SecondPerson";
 import { Avatar } from "@/components/profile/Avatar";
 import { useOnSignedOut } from "@/components/social/session";
 import { useNearEnd, usePages } from "@/components/social/use-pages";
 import { Button, Icon, Input, Segmented, Skeleton, Tag, useToast } from "@/components/ui";
 import { formError } from "@/lib/api/account";
-import { checkPayout, heldOrders, listPayouts, releaseHeld, type HeldOrder, type PayoutStatus, type StaffPayout } from "@/lib/api/admin";
+import { askApproval, checkPayout, heldOrders, listPayouts, releaseHeld, type HeldOrder, type PayoutStatus, type StaffPayout } from "@/lib/api/admin";
 import { money } from "@/lib/api/shops";
 import { newIdempotencyKey } from "@/lib/api/client";
 import { ago, exact } from "@/lib/time";
@@ -163,6 +164,16 @@ function HeldDetail({ order, onReleased }: { order: HeldOrder; onReleased: () =>
       key.current = newIdempotencyKey();
       onReleased();
     } catch (err) {
+      if (formError(err).code === "APPROVAL_NEEDED") {
+        try {
+          await askApproval({ kind: "release", target: order.id, reason });
+          setAsking(false);
+          toast(SENT, "success");
+        } catch (failed) {
+          if (!onSignedOut(failed)) toast(formError(failed).message, "danger");
+        }
+        return;
+      }
       if (!onSignedOut(err)) toast(formError(err).message, "danger");
     } finally {
       setBusy(false);

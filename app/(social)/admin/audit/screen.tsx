@@ -7,8 +7,10 @@ import { Needs, useCan } from "@/components/admin/AdminFrame";
 import { Failed, MoreFailed, Rows, styles } from "@/components/admin/parts";
 import { useOnSignedOut } from "@/components/social/session";
 import { useNearEnd, usePages } from "@/components/social/use-pages";
-import { Button, Icon, Skeleton, Tag } from "@/components/ui";
-import { auditLog, type AuditEntry, type AuditFilter } from "@/lib/api/admin";
+import { Button, Icon, Skeleton, Tag, useToast } from "@/components/ui";
+import { formError } from "@/lib/api/account";
+import { auditCsv, auditLog, type AuditEntry, type AuditFilter } from "@/lib/api/admin";
+import { saveFile } from "@/lib/api/private-files";
 import { ago, exact, istDate } from "@/lib/time";
 import { MODULE_LABEL } from "../modules/labels";
 import { WhoFilter } from "./who";
@@ -31,6 +33,10 @@ const ACTIONS: Record<string, string> = {
   "staff.grant": "Added to staff",
   "staff.update": "Changed staff access",
   "staff.revoke": "Removed from staff",
+  "approval.ask": "Asked for a second person's approval",
+  "approval.approve": "Approved a change",
+  "approval.reject": "Rejected a change",
+  "audit.export": "Downloaded the audit log",
   "module_settings.update": "Changed module settings",
   "module_settings.tester_add": "Added a module tester",
   "module_settings.tester_remove": "Removed a module tester",
@@ -197,6 +203,9 @@ export function AuditScreen() {
   const pathname = usePathname();
   const params = useSearchParams();
   const canSeePeople = useCan("users.view");
+  const toast = useToast();
+  const onSignedOut = useOnSignedOut();
+  const [downloading, setDownloading] = useState(false);
   const ids = { when: useId(), from: useId(), to: useId(), area: useId(), action: useId() };
   const area = params.get("module") ?? "";
   const action = params.get("action") ?? "";
@@ -227,12 +236,28 @@ export function AuditScreen() {
   };
   const filtered = !!(area || action || target || actor || when);
 
+  async function download() {
+    setDownloading(true);
+    try {
+      saveFile(await auditCsv(filter), "ruxstar-audit-log.csv");
+    } catch (err) {
+      if (!onSignedOut(err)) toast(formError(err).message, "danger");
+    } finally {
+      setDownloading(false);
+    }
+  }
+
   return (
     <Needs need="audit.view">
       <div className={styles.page}>
-        <div>
-          <h1 className={styles.title}>Audit log</h1>
-          <p className={styles.muted}>Every change made by the team, and account changes people make themselves. Newest first. Days are India time.</p>
+        <div className={styles.head}>
+          <div>
+            <h1 className={styles.title}>Audit log</h1>
+            <p className={styles.muted}>Every change made by the team, and account changes people make themselves. Newest first. Days are India time.</p>
+          </div>
+          <Button variant="secondary" loading={downloading} onClick={() => void download()}>
+            Download
+          </Button>
         </div>
         <div className={styles.filters} role="group" aria-label="Filters">
           <div className={styles.filter}>
