@@ -15,7 +15,7 @@ import { exact } from "@/lib/time";
 
 export const percentOk = (text: string) => /^\d{1,3}$/.test(text.trim()) && Number(text) <= 100;
 
-type Dated = { effectiveFrom?: string | null; effectiveTo?: string | null };
+export type Dated = { effectiveFrom?: string | null; effectiveTo?: string | null };
 
 const localValue = (iso?: string | null) => {
   if (!iso) return "";
@@ -27,7 +27,7 @@ const localValue = (iso?: string | null) => {
 
 const toIso = (value: string) => (value ? new Date(value).toISOString() : null);
 
-const windowText = (from?: string | null, to?: string | null) => {
+export const windowText = (from?: string | null, to?: string | null) => {
   if (!from && !to) return "Any time";
   if (from && to) return `${date(from)} – ${date(to)}`;
   return from ? `From ${date(from)}` : `Until ${date(to ?? "")}`;

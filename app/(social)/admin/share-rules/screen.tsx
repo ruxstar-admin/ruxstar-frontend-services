@@ -20,7 +20,7 @@ import {
 } from "@/lib/api/colleges";
 import { moduleLabel } from "@/lib/institutions";
 import { ago, exact } from "@/lib/time";
-import { matchOf, percentOk, RuleDetail } from "./rule";
+import { windowText, type Dated, matchOf, percentOk, RuleDetail } from "./rule";
 
 const SHOW = [
   { value: "current", label: "Current" },
@@ -69,7 +69,7 @@ function AddRule({ onAdded }: { onAdded: () => void }) {
       setNote("");
       setFrom("");
       setTo("");
-      toast(`${SCOPE_LABEL[added.scope]} rule added. Shares released from now on use it.`, "success");
+      toast(`${SCOPE_LABEL[added.scope]} rule added. ${from || to ? "Shares released while it is in force use it." : "Shares released from now on use it."}`, "success");
     } catch (err) {
       if (!onSignedOut(err)) toast(formError(err).message, "danger");
     } finally {
@@ -163,7 +163,7 @@ function RuleList({ scope, removed }: { scope: RuleScope | ""; removed: boolean 
             <button type="button" className={styles.row} aria-expanded={expanded} onClick={() => setOpen(expanded ? null : r.id)}>
               <span className={styles.whoRow}>
                 <span className={styles.name}>{`${r.percent}% · ${matchOf(r)}`}</span>
-                <span className={`${styles.muted} ${styles.line}`}>{[SCOPE_LABEL[r.scope], `version ${r.version}`, r.note].filter(Boolean).join(" · ")}</span>
+                <span className={`${styles.muted} ${styles.line}`}>{[SCOPE_LABEL[r.scope], windowText((r as typeof r & Dated).effectiveFrom, (r as typeof r & Dated).effectiveTo), `version ${r.version}`, r.note].filter((part) => part && part !== "Any time").join(" · ")}</span>
               </span>
               {!r.active && !r.removed && <Tag>Off</Tag>}
               <time className={styles.time} dateTime={r.updatedAt} title={exact(r.updatedAt)}>
