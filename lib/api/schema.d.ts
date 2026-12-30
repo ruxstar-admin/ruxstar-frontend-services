@@ -417,6 +417,8 @@ export interface paths {
                                     /** @description MongoDB ObjectId as hex */
                                     id: string;
                                     orderNo: number;
+                                    /** @description MongoDB ObjectId as hex */
+                                    listingId?: string;
                                 };
                                 business: {
                                     /** @description MongoDB ObjectId as hex */
@@ -602,6 +604,8 @@ export interface paths {
                                     /** @description MongoDB ObjectId as hex */
                                     id: string;
                                     orderNo: number;
+                                    /** @description MongoDB ObjectId as hex */
+                                    listingId?: string;
                                 };
                                 business: {
                                     /** @description MongoDB ObjectId as hex */
@@ -21364,7 +21368,7 @@ export interface paths {
         };
         /**
          * Someone's posts on one profile tab, newest first
-         * @description No sign-in needed. `kind` is personal (the default) or business; only vendors have business posts.
+         * @description No sign-in needed. `kind` is personal (the default) or business; only vendors have business posts. `business` keeps one business's posts.
          */
         get: {
             parameters: {
@@ -21372,6 +21376,8 @@ export interface paths {
                     cursor?: string;
                     limit?: number;
                     kind?: "personal" | "business";
+                    /** @description MongoDB ObjectId as hex */
+                    business?: string;
                 };
                 header?: never;
                 path: {
@@ -23612,6 +23618,8 @@ export interface paths {
                                     /** @description MongoDB ObjectId as hex */
                                     id: string;
                                     orderNo: number;
+                                    /** @description MongoDB ObjectId as hex */
+                                    listingId?: string;
                                 };
                                 business: {
                                     /** @description MongoDB ObjectId as hex */
@@ -23759,7 +23767,7 @@ export interface paths {
         };
         /**
          * Your GST documents for a period as a spreadsheet (CSV)
-         * @description One row per line, for your GST returns. Up to a year and 5,000 documents at a time; amounts in rupees.
+         * @description One row per line, for your GST returns. Up to a year and 5,000 documents at a time; amounts in rupees. `business`, `kind` and `module` narrow it like the list.
          */
         get: {
             parameters: {
@@ -23770,6 +23778,10 @@ export interface paths {
                     to: string;
                     /** @description MongoDB ObjectId as hex */
                     business?: string;
+                    /** @description tax_invoice: a sale with GST. bill_of_supply: a sale without GST, when the seller has no GSTIN. credit_note: money refunded against an invoice. */
+                    kind?: "tax_invoice" | "bill_of_supply" | "credit_note";
+                    /** @description ecommerce is local shops; gigs is freelancers; halls is function halls and banquets; gym is gyms and fitness centres; grocery is grocery stores */
+                    module?: "pod" | "events" | "coaching" | "stays" | "turf" | "ecommerce" | "gigs" | "salon" | "clinic" | "halls" | "gym" | "grocery";
                 };
                 header?: never;
                 path?: never;
@@ -23861,6 +23873,8 @@ export interface paths {
                                     /** @description MongoDB ObjectId as hex */
                                     id: string;
                                     orderNo: number;
+                                    /** @description MongoDB ObjectId as hex */
+                                    listingId?: string;
                                 };
                                 business: {
                                     /** @description MongoDB ObjectId as hex */
@@ -139279,6 +139293,8 @@ export interface paths {
                                     /** @description MongoDB ObjectId as hex */
                                     id: string;
                                     orderNo: number;
+                                    /** @description MongoDB ObjectId as hex */
+                                    listingId?: string;
                                 };
                                 business: {
                                     /** @description MongoDB ObjectId as hex */
@@ -139464,6 +139480,8 @@ export interface paths {
                                     /** @description MongoDB ObjectId as hex */
                                     id: string;
                                     orderNo: number;
+                                    /** @description MongoDB ObjectId as hex */
+                                    listingId?: string;
                                 };
                                 business: {
                                     /** @description MongoDB ObjectId as hex */

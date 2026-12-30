@@ -1,8 +1,28 @@
 import type { TagTone } from "@/components/ui";
-import type { InvoiceKind, InvoiceRef } from "@/lib/api/invoices";
+import type { GstModule, Invoice, InvoiceKind, InvoiceRef } from "@/lib/api/invoices";
+import { MODULE_LABEL } from "@/lib/api/shops";
+import { vendorOrderHref } from "@/lib/vendor-links";
 
 /** `freelance` is a business owner's documents opened under Freelancing, for freelancers without the vendor portal; the API sees `vendor`. */
 export type InvoiceAudience = "customer" | "vendor" | "freelance" | "staff";
+
+type InvoiceModule = GstModule;
+type BusinessModule = keyof typeof MODULE_LABEL;
+
+/** The kind of sale on a business's documents. Local shops are "ecommerce" in GST. */
+export const saleKind = (module: BusinessModule): InvoiceModule => (module === "shop" ? "ecommerce" : module);
+export const businessModule = (kind: InvoiceModule): BusinessModule => (kind === "ecommerce" ? "shop" : kind);
+export const saleKindLabel = (kind: InvoiceModule) => MODULE_LABEL[businessModule(kind)];
+
+/** Where the business opens the order a document is for. Null for a booking whose event or course isn't known. Same as the app. */
+export function soldOrderHref(invoice: Pick<Invoice, "module" | "order">): string | null {
+  const { id, listingId } = invoice.order;
+  if ((invoice.module === "events" || invoice.module === "coaching") && !listingId) return null;
+  return vendorOrderHref(businessModule(invoice.module), id, listingId);
+}
+
+/** What the CSV will have in it: "Nov 2026 · Tax invoices · Local shops". Same as the app. */
+export const exportScope = (parts: (string | null | undefined)[]) => parts.filter(Boolean).join(" · ");
 
 /** The business owner reading their own sales documents. */
 export const isSeller = (audience: InvoiceAudience) => audience === "vendor" || audience === "freelance";

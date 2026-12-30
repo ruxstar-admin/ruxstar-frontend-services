@@ -9,8 +9,9 @@ import { InvoiceTable } from "@/components/invoices/InvoiceTable";
 import { formError } from "@/lib/api/account";
 import { exportVendorInvoices, vendorInvoices, type InvoiceKind, type VendorInvoiceFilter } from "@/lib/api/invoices";
 import { myBusinesses, type Business } from "@/lib/api/vendor";
-import type { InvoiceAudience } from "@/lib/invoices";
+import { exportScope, saleKind, saleKindLabel, type InvoiceAudience } from "@/lib/invoices";
 import { Back } from "@/components/vendor/parts";
+import { useFilters } from "@/components/vendor/use-filters";
 import vendor from "@/components/vendor/vendor.module.css";
 import styles from "@/components/invoices/invoices.module.css";
 
@@ -21,7 +22,6 @@ const KINDS: { value: InvoiceKind | ""; label: string }[] = [
   { value: "credit_note", label: "Credit notes" },
 ];
 type InvoiceModule = NonNullable<VendorInvoiceFilter["module"]>;
-const MODULE_LABEL: Partial<Record<InvoiceModule, string>> = { pod: "Print", events: "Events", coaching: "Coaching" };
 const MONTHS_BACK = 24;
 
 /** Today as YYYY-MM-DD in India time, the time the documents and the CSV use. */
@@ -82,9 +82,20 @@ function Choice<T extends string>({ label, value, options, onChange }: { label: 
   );
 }
 
-function List({ filter, month, showBusiness, audience }: { filter: VendorInvoiceFilter; month: string; showBusiness: boolean; audience: InvoiceAudience }) {
+interface Picked {
+  month: string;
+  kind: InvoiceKind | "";
+  only: InvoiceModule | "";
+  business: string;
+}
+
+function List({ month, kind, only, business, showBusiness, audience }: Picked & { showBusiness: boolean; audience: InvoiceAudience }) {
   const onSignedOut = useOnSignedOut();
-  const load = useCallback((cursor?: string) => vendorInvoices(filter, cursor), [filter]);
+  const load = useCallback(
+    (cursor?: string) =>
+      vendorInvoices({ ...(kind ? { kind } : {}), ...(business ? { business } : {}), ...(only ? { module: only } : {}), ...(month ? monthBounds(month) : {}) }, cursor),
+    [kind, business, only, month],
+  );
   const { items, loading, loadingMore, hasMore, error, more, reload } = usePages(load);
 
   useEffect(() => {
@@ -106,13 +117,13 @@ function List({ filter, month, showBusiness, audience }: { filter: VendorInvoice
       </div>
     );
   }
-  const filtered = !!(month || filter.kind || filter.business || filter.module);
+  const filtered = !!(month || kind || business || only);
   if (items.length === 0) {
     return (
       <div className={vendor.card}>
         <strong>{filtered ? "Nothing matches" : "No GST documents yet"}</strong>
         <p className={vendor.muted}>
-          {filtered ? "Try another month or type." : "Ruxstar issues a GST invoice in your business's name for every paid order, and a credit note for every refund."}
+          {filtered ? "Try another month, type or business, or clear the filters." : "Ruxstar issues a GST invoice in your business's name for every paid order, and a credit note for every refund."}
         </p>
       </div>
     );
@@ -137,16 +148,14 @@ function List({ filter, month, showBusiness, audience }: { filter: VendorInvoice
 }
 
 /**
- * Every GST document issued in the vendor's businesses' names, by month and type, with the CSV for GST returns. Same as the app.
+ * Every GST document issued in the vendor's businesses' names, by month, type, kind and business, with the CSV for GST returns.
+ * The filters are in the address, so coming back from an order or a document keeps them. Same as the app.
  * `freelance` is the same under Freelancing, for freelancers who can't open the vendor portal.
  */
 export function VendorInvoicesScreen({ freelance = false }: { freelance?: boolean }) {
   const onSignedOut = useOnSignedOut();
   const months = useMemo(() => recentMonths(), []);
-  const [month, setMonth] = useState("");
-  const [kind, setKind] = useState<InvoiceKind | "">("");
-  const [business, setBusiness] = useState("");
-  const [module, setModule] = useState<InvoiceModule | "">("");
+  const [params, setFilters] = useFilters();
   const [businesses, setBusinesses] = useState<Business[]>([]);
   const [exporting, setExporting] = useState(false);
   const [exportError, setExportError] = useState<string | null>(null);
@@ -163,19 +172,25 @@ export function VendorInvoicesScreen({ freelance = false }: { freelance?: boolea
     };
   }, [onSignedOut, freelance]);
 
-  const filter = useMemo<VendorInvoiceFilter>(
-    () => ({ ...(kind ? { kind } : {}), ...(business ? { business } : {}), ...(module ? { module } : {}), ...(month ? monthBounds(month) : {}) }),
-    [kind, business, module, month],
-  );
+  const kinds = [...new Set(businesses.map((b) => saleKind(b.module)))];
+  const month = months.find((m) => m === params.get("month")) ?? "";
+  const kind = KINDS.find((k) => k.value === params.get("type"))?.value ?? "";
+  const only: InvoiceModule | "" = kinds.find((k) => k === params.get("kind")) ?? "";
+  const at = businesses.find((b) => b.id === params.get("business") && (!only || saleKind(b.module) === only));
+  const business = at?.id ?? "";
+  // A kind or business in the address means nothing until the businesses are here.
+  const waiting = !businesses.length && !!(params.get("kind") || params.get("business")) && !freelance;
+
   const period = month ? { ...monthBounds(month), label: monthLabel(month) } : financialYearSoFar();
-  const modules = (Object.keys(MODULE_LABEL) as InvoiceModule[]).filter((m) => businesses.some((b) => b.module === m));
+  const narrowed = !!(kind || only || business);
+  const scope = exportScope([period.label, kind && KINDS.find((k) => k.value === kind)?.label, only && saleKindLabel(only), at?.name]);
 
   const exportCsv = async () => {
     setExporting(true);
     setExportError(null);
     try {
-      const csv = await exportVendorInvoices({ from: period.from, to: period.to, ...(business ? { business } : {}) });
-      saveFile(csv, `ruxstar-gst-${period.from}-to-${period.to}.csv`);
+      const csv = await exportVendorInvoices({ from: period.from, to: period.to, ...(business ? { business } : {}), ...(kind ? { kind } : {}), ...(only ? { module: only } : {}) });
+      saveFile(csv, `ruxstar-gst-${period.from}-to-${period.to}${narrowed ? "-filtered" : ""}.csv`);
     } catch (err) {
       if (!onSignedOut(err)) setExportError(formError(err).message);
     } finally {
@@ -193,38 +208,45 @@ export function VendorInvoicesScreen({ freelance = false }: { freelance?: boolea
         </div>
       </div>
       <div className={styles.filters}>
-        <Choice label="Month" value={month} onChange={setMonth} options={[{ value: "", label: "Any month" }, ...months.map((m) => ({ value: m, label: monthLabel(m) }))]} />
-        <Choice label="Type" value={kind} onChange={setKind} options={KINDS} />
-        {modules.length > 1 && (
+        <Choice label="Month" value={month} onChange={(next) => setFilters({ month: next })} options={[{ value: "", label: "Any month" }, ...months.map((m) => ({ value: m, label: monthLabel(m) }))]} />
+        <Choice label="Type" value={kind} onChange={(next) => setFilters({ type: next })} options={KINDS} />
+        {kinds.length > 1 && (
           <Choice
             label="Kind"
-            value={module}
-            onChange={(next) => {
-              setModule(next);
-              setBusiness("");
-            }}
-            options={[{ value: "", label: "Every kind" }, ...modules.map((m) => ({ value: m, label: MODULE_LABEL[m]! }))]}
+            value={only}
+            onChange={(next) => setFilters({ kind: next, business: undefined })}
+            options={[{ value: "" as const, label: "Every kind" }, ...kinds.map((k) => ({ value: k, label: saleKindLabel(k) }))]}
           />
         )}
         {businesses.length > 1 && (
           <Choice
             label="Business"
             value={business}
-            onChange={setBusiness}
-            options={[{ value: "", label: "Every business" }, ...businesses.filter((b) => !module || b.module === module).map((b) => ({ value: b.id, label: b.name }))]}
+            onChange={(next) => setFilters({ business: next })}
+            options={[{ value: "", label: "Every business" }, ...businesses.filter((b) => !only || saleKind(b.module) === only).map((b) => ({ value: b.id, label: b.name }))]}
           />
         )}
         <Button variant="secondary" icon={<Icon name="download" size={18} />} loading={exporting} onClick={() => void exportCsv()}>
           {`Export ${period.label} as CSV`}
         </Button>
+        {(month || narrowed) && (
+          <Button variant="ghost" onClick={() => setFilters({ month: undefined, type: undefined, kind: undefined, business: undefined })}>
+            Clear filters
+          </Button>
+        )}
       </div>
-      <p className={vendor.faint}>For your GST return: every invoice, bill of supply and credit note in that period, one row per item, amounts in rupees.</p>
+      <p className={vendor.faint} aria-live="polite">
+        {`The CSV will have: ${scope}. `}
+        {narrowed
+          ? "It leaves out everything else, so clear the filters for your full GST return."
+          : "For your GST return: every invoice, bill of supply and credit note in that period, one row per item, amounts in rupees."}
+      </p>
       {exportError && (
         <p className={vendor.error} role="alert">
           {exportError}
         </p>
       )}
-      <List key={`${month}|${kind}|${business}|${module}`} filter={filter} month={month} showBusiness={businesses.length > 1} audience={freelance ? "freelance" : "vendor"} />
+      {waiting ? <SkeletonRows count={3} /> : <List key={`${month}|${kind}|${business}|${only}`} month={month} kind={kind} only={only} business={business} showBusiness={businesses.length > 1} audience={freelance ? "freelance" : "vendor"} />}
     </div>
   );
 }

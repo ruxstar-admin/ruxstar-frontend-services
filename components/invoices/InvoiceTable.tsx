@@ -1,13 +1,24 @@
 import Link from "next/link";
 import type { Invoice } from "@/lib/api/invoices";
 import { money } from "@/lib/api/shops";
-import { INVOICE_KIND, invoiceHref, issuedOn, type InvoiceAudience } from "@/lib/invoices";
+import { INVOICE_KIND, invoiceHref, isSeller, issuedOn, soldOrderHref, type InvoiceAudience } from "@/lib/invoices";
 import styles from "./invoices.module.css";
 
 /** Credit notes take money back, so they read as minus in a list of sales. */
 const signed = (d: Invoice, paise: number) => (d.kind === "credit_note" && paise ? `−${money(paise)}` : money(paise));
 
-/** Documents as rows for a business's or the console's list; each number opens the document. */
+function OrderNo({ doc, href }: { doc: Invoice; href: string | null }) {
+  const no = `#${doc.order.orderNo}`;
+  return href ? (
+    <Link href={href} aria-label={`Open order ${no} at ${doc.business.name}`}>
+      {no}
+    </Link>
+  ) : (
+    no
+  );
+}
+
+/** Documents as rows for a business's or the console's list; each number opens the document. A business's order numbers open the order. */
 export function InvoiceTable({ items, audience, caption, showBusiness }: { items: Invoice[]; audience: InvoiceAudience; caption: string; showBusiness: boolean }) {
   return (
     <div className={styles.tableWrap} role="region" aria-label={caption} tabIndex={0}>
@@ -42,7 +53,9 @@ export function InvoiceTable({ items, audience, caption, showBusiness }: { items
               <td>{d.role === "fee" ? `${INVOICE_KIND[d.kind]} (Ruxstar fee)` : INVOICE_KIND[d.kind]}</td>
               {showBusiness && <td>{d.business.name}</td>}
               <td>{d.buyer.name}</td>
-              <td>{`#${d.order.orderNo}`}</td>
+              <td>
+                <OrderNo doc={d} href={isSeller(audience) ? soldOrderHref(d) : null} />
+              </td>
               <td className={styles.num}>{signed(d, d.totals.taxable)}</td>
               <td className={styles.num}>{signed(d, d.totals.tax)}</td>
               <td className={styles.num}>{signed(d, d.totals.total)}</td>
