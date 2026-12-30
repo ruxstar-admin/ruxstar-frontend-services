@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Avatar } from "@/components/profile/Avatar";
+import { EventInvites } from "@/components/events/EventInvites";
 import { Empty } from "@/components/social/PostList";
 import { useOnSignedOut } from "@/components/social/session";
 import { InviteCard } from "@/components/team/InviteCard";
@@ -232,12 +233,17 @@ export function WorkPlaceScreen({ id }: { id: string }) {
           <Allowed catalog={data.permissions} permissions={invite.permissions} />
         </>
       ) : (
-        <Empty title="Not open any more">
-          <p>This invite ran out or was cancelled, or you&apos;re no longer on this team.</p>
-          <ButtonLink href="/work" variant="secondary">
-            Open Work
-          </ButtonLink>
-        </Empty>
+        <EventInvites
+          onNote={() => router.push("/work")}
+          empty={
+            <Empty title="Not open any more">
+              <p>This invite ran out or was cancelled, or you&apos;re no longer on this team.</p>
+              <ButtonLink href="/work" variant="secondary">
+                Open Work
+              </ButtonLink>
+            </Empty>
+          }
+        />
       )}
     </div>
   );

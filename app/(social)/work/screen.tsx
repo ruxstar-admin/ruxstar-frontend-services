@@ -19,17 +19,23 @@ export function WorkScreen() {
   const [note, setNote] = useState<string | null>(null);
   if (error && !data) return <Failed error={error} onRetry={reload} />;
   if (!data) return <Loading rows={2} />;
+  const none = data.invites.length === 0 && data.places.length === 0;
 
   return (
     <div className={styles.page}>
       <h1 className={styles.title}>Work</h1>
       {note && <p className={team.success}>{note}</p>}
-      <EventInvites onNote={setNote} />
-      {data.invites.length === 0 && data.places.length === 0 ? (
-        <Empty title="No teams yet">
-          <p>When a business owner invites you by your username, it shows up here.</p>
-        </Empty>
-      ) : (
+      <EventInvites
+        onNote={setNote}
+        empty={
+          none && !note ? (
+            <Empty title="No teams yet">
+              <p>When a business owner or event organiser invites you by your username, it shows up here.</p>
+            </Empty>
+          ) : null
+        }
+      />
+      {!none && (
         <>
           {data.invites.length > 0 && (
             <>

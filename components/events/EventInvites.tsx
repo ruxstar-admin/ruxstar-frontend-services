@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { Button, Icon } from "@/components/ui";
 import { useLoad } from "@/components/vendor/use-load";
 import { formError } from "@/lib/api/account";
@@ -55,13 +55,14 @@ function Invite({ invite, onAnswered }: { invite: EventInvite; onAnswered: (acce
   );
 }
 
-/** On the Work page: events you're asked to help at, and the ones you already do. Shows nothing when there are none. Same as the app. */
-export function EventInvites({ onNote }: { onNote: (note: string) => void }) {
-  const { data, reload } = useLoad(async () => {
+/** On the Work page: events you're asked to help at, and the ones you already do. `empty` shows when there are none. Same as the app. */
+export function EventInvites({ onNote, empty = null }: { onNote: (note: string) => void; empty?: ReactNode }) {
+  const { data, error, reload } = useLoad(async () => {
     const [invites, desk] = await Promise.all([eventInvites(), deskEvents()]);
     return { invites, events: desk.items.filter((e) => e.mine) };
   });
-  if (!data) return null;
+  if (!data) return error ? empty : null;
+  if (!data.invites.length && !data.events.length) return empty;
   return (
     <>
       {data.invites.length > 0 && (
