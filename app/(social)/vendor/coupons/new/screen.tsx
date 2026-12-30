@@ -46,7 +46,7 @@ function VendorCoupon({ pick }: { pick?: string }) {
       ) : (
         <div className={styles.card}>
           <h2 className={styles.cardHead}>No business for coupons yet</h2>
-          <p className={styles.muted}>Coupons work on print orders, event tickets and coaching fees. Add a print shop, events or coaching business first.</p>
+          <p className={styles.muted}>Coupons work for every kind of business: print and local shops, groceries, events, coaching, sports, stays, salons, clinics, function halls, gyms and freelance work. Add a business first.</p>
           <div>
             <ButtonLink href="/vendor/businesses/new">Add a business</ButtonLink>
           </div>

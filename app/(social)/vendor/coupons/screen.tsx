@@ -59,7 +59,7 @@ export function VendorCouponsScreen({ placeId, freelance = false }: { placeId?: 
               ? "Make one to bring customers to this shop."
               : freelance
                 ? "Make one to bring customers to your gigs and custom offers."
-                : "Make one to bring customers to your print shops, events and courses."}
+                : "Make one to bring customers to your businesses."}
           </p>
         </div>
       ) : (
