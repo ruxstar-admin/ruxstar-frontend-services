@@ -10,6 +10,7 @@ import { RateOrder } from "@/components/reviews/Reviews";
 import { ReadyMoved } from "@/components/shop/ReadyDate";
 import { OrderBusiness, OrderPayment } from "@/components/shop/OrderLinks";
 import { CourierCard, FileItem, PriceList, ProblemCard, Progress, RiderCard } from "@/components/shop/OrderParts";
+import { pickedText } from "@/lib/courier-choice";
 import { formError } from "@/lib/api/account";
 import { ApiError, newIdempotencyKey } from "@/lib/api/client";
 import {
@@ -234,6 +235,7 @@ function OrderDetails({ order, onChanged }: { order: Order; onChanged: (order: O
       <OrderBusiness label="From" name={order.shop.name} href={`/b/${order.shop.id}`} />
 
       <News order={order} />
+      {pickedText(order, false) && <p className={styles.small}>{pickedText(order, false)}</p>}
       {order.courier && (order.status === "out_for_delivery" || order.status === "delivered") && <CourierCard courier={order.courier} delivered={order.status === "delivered"} />}
       {order.delivery?.rider && order.delivery.status !== "cancelled" && !isClosed(order.status) && (
         <RiderCard delivery={order.delivery} code={order.delivery.dropCode} />

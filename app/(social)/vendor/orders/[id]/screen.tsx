@@ -9,6 +9,7 @@ import { DeliverySection, type DeliveryDesk } from "@/components/shop/DeliverySe
 import { OrderBusiness, OrderPayment } from "@/components/shop/OrderLinks";
 import { ReadyDate } from "@/components/shop/ReadyDate";
 import { ParcelForm } from "@/components/shop/Sending";
+import { pickedText } from "@/lib/courier-choice";
 import type { Parcel } from "@/lib/sending";
 import { CourierCard, FileItem, PriceList, ProblemCard, Progress } from "@/components/shop/OrderParts";
 import { Back } from "@/components/vendor/parts";
@@ -285,6 +286,7 @@ export function ShopOrderDetails<T extends ShopOrder | TeamOrder>({ order, desk,
       )}
 
       <ReadyDate order={order} delay={desk.delay} canManage={can("orders.move")} onChanged={onChanged} />
+      {pickedText(order, true) && <p className={styles.small}>{pickedText(order, true)}</p>}
       {order.courier && (order.status === "out_for_delivery" || order.status === "delivered") && <CourierCard courier={order.courier} delivered={order.status === "delivered"} />}
       {order.method !== "pickup" && <DeliverySection order={order} desk={desk} canManage={can("orders.move")} onChanged={onChanged} />}
 

@@ -7,6 +7,7 @@ import { useBack } from "@/components/social/Shell";
 import { useMe, useOnSignedOut, useSignInFirst } from "@/components/social/session";
 import { keepTyped, numberError } from "@/lib/numbers";
 import { CheckoutCoupons } from "@/components/coupons/CheckoutCoupons";
+import { CourierChoices } from "@/components/shop/CourierChoices";
 import { DropLocation, PLACE_FIELDS } from "@/components/shop/DropLocation";
 import { FileItem, PriceList } from "@/components/shop/OrderParts";
 import { PaymentTerms } from "@/components/shop/PaymentTerms";
@@ -132,6 +133,10 @@ function OrderForm({ shop, initialProduct }: { shop: Shop; initialProduct?: stri
   const pickup = method === "pickup" ? shop.pickup : null;
   const [note, setNote] = useState("");
   const [couponCode, setCouponCode] = useState<string | null>(null);
+  /** Null is the recommended one. */
+  const [courierId, setCourierId] = useState<number | null>(null);
+  /** Goes up when the price has to be asked again for the same choices. */
+  const [asked, setAsked] = useState(0);
   const [priced, setPriced] = useState<{ key: string; quote: Quote | null; error: string | null } | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [placing, setPlacing] = useState(false);
@@ -189,7 +194,11 @@ function OrderForm({ shop, initialProduct }: { shop: Shop; initialProduct?: stri
   const findable = !!address.point || (/^[1-9]\d{5}$/.test(address.pincode) && address.line.trim().length >= 5);
   const gate = address.landmark?.trim();
   const drop = byDistance && findable ? { line: address.line.trim(), city: address.city.trim(), pincode: address.pincode, ...(gate ? { landmark: gate } : {}), point: address.point ?? null } : undefined;
-  const choiceKey = JSON.stringify([productId, options, customSize, colour, qty, fileIds, pageRanges, pages, couponCode, drop, method]);
+  // Outside the Ruxstar area some products go by a courier company the customer picks; the pincode is enough to ask.
+  const byCourier = !guest && !pickup && !!product.byCourier;
+  const goesTo = drop ?? (byCourier && /^[1-9]\d{5}$/.test(address.pincode) ? { city: address.city.trim() || undefined, pincode: address.pincode } : undefined);
+  const courier = byCourier ? courierId : undefined;
+  const choiceKey = JSON.stringify([productId, options, customSize, colour, qty, fileIds, pageRanges, pages, couponCode, goesTo, method, courier, asked]);
   const priceable = !rangeError && !missing && !sizeMissing && !pagesError && qty >= 1 && !(perPage && !colour);
   const current = priceable && priced?.key === choiceKey ? priced : null;
   const quote = current?.quote ?? null;
@@ -197,12 +206,13 @@ function OrderForm({ shop, initialProduct }: { shop: Shop; initialProduct?: stri
   const pricing = priceable && !quote && !quoteError;
   // The offers stay on screen while a new price loads, so the list doesn't jump.
   const offers = priceable ? (priced?.quote?.offers ?? null) : null;
+  const couriers = priceable && byCourier && goesTo && !quoteError ? (priced?.quote?.couriers ?? null) : null;
   useEffect(() => {
     attempt.current = newIdempotencyKey();
     if (!priceable) return;
     let live = true;
     const timer = setTimeout(() => {
-      quoteOrder({ shopId: shop.id, product: productId, options, customSize, colour, quantity: qty, fileIds, pageRanges, pages, couponCode: couponCode ?? undefined, address: drop, method })
+      quoteOrder({ shopId: shop.id, product: productId, options, customSize, colour, quantity: qty, fileIds, pageRanges, pages, couponCode: couponCode ?? undefined, address: goesTo, method, courier })
         .then((q) => live && setPriced({ key: choiceKey, quote: q, error: null }))
         .catch((err) => live && setPriced({ key: choiceKey, quote: null, error: formError(err).message }));
     }, QUOTE_DELAY_MS);
@@ -286,6 +296,7 @@ function OrderForm({ shop, initialProduct }: { shop: Shop; initialProduct?: stri
     }
     setPlacing(true);
     setError(null);
+    const picked = quote.couriers?.find((c) => c.id === quote.courier);
     try {
       const { order, checkoutUrl } = await placeOrder(
         {
@@ -302,6 +313,7 @@ function OrderForm({ shop, initialProduct }: { shop: Shop; initialProduct?: stri
             : { address: { ...address, name: address.name.trim(), line: address.line.trim(), city: address.city.trim(), landmark: address.landmark?.trim() || undefined } }),
           note: note.trim() || undefined,
           couponCode: quote?.coupon?.code,
+          courier: picked && { id: picked.id, charge: picked.charge, due: picked.due },
           returnTo: `${window.location.origin}/orders`,
         },
         attempt.current,
@@ -311,6 +323,7 @@ function OrderForm({ shop, initialProduct }: { shop: Shop; initialProduct?: stri
       window.location.assign(checkoutUrl);
     } catch (err) {
       setError(formError(err).message);
+      if (picked && formError(err).code === "CONFLICT") setAsked((n) => n + 1);
       if (!keepIdempotencyKey(err)) attempt.current = newIdempotencyKey();
       setPlacing(false);
     }
@@ -577,6 +590,8 @@ function OrderForm({ shop, initialProduct }: { shop: Shop; initialProduct?: stri
           />
         </section>
       )}
+
+      {!!couriers?.length && <CourierChoices couriers={couriers} value={quote?.courier ?? courierId} onChange={setCourierId} />}
 
       {!guest && priceable && (
         <section className={styles.section}>

@@ -22,7 +22,7 @@ interface TierRow {
   price: string;
 }
 
-type Errors = Partial<Record<"base" | "page" | "bw" | "color" | "minQuantity" | "turnaround" | "tiers" | "extras", string>>;
+type Errors = Partial<Record<"base" | "page" | "bw" | "color" | "minQuantity" | "turnaround" | "weight" | "tiers" | "extras", string>>;
 
 let nextTierKey = 0;
 
@@ -51,6 +51,7 @@ function Form({
   const [color, setColor] = useState(rupeesText(current?.color));
   const [minQuantity, setMinQuantity] = useState(String(current?.minQuantity ?? info.minQuantity));
   const [turnaround, setTurnaround] = useState(current?.turnaroundDays == null ? "" : String(current.turnaroundDays));
+  const [weight, setWeight] = useState(current?.unitGrams ? String(current.unitGrams) : "");
   const [extras, setExtras] = useState<Record<string, string>>(() =>
     Object.fromEntries((current?.extras ?? []).map((e) => [extraKey(e.option, e.value), rupeesText(e.price)])),
   );
@@ -81,6 +82,8 @@ function Form({
       const problem = numberError(turnaround, "whole", { allowBlank: true, min: 0, max: maxDays });
       if (problem) e.turnaround = problem.startsWith("At most") ? `At most ${maxDays} days.` : problem;
     }
+    const weightProblem = numberError(weight, "whole", { allowBlank: true, min: 1, max: 30_000 });
+    if (weightProblem) e.weight = weightProblem;
     if (tiers.some((t) => (t.from.trim() && numberError(t.from, "whole", { min: 2 })) || (t.price.trim() && numberError(t.price, "rupees", { min: 0.01 })))) {
       e.tiers = `Each bulk price needs a whole quantity of 2 or more and a price per ${unit}.`;
     }
@@ -130,6 +133,7 @@ function Form({
             extras: extraList,
             offered: info.options.map(({ option }) => ({ option, values: offered[option] })),
             tiers: tiers.map((t) => ({ from: Number(t.from), unitPrice: paiseOf(t.price)! })),
+            unitGrams: weight.trim() ? Number(weight) : null,
           },
         ],
       });
@@ -197,6 +201,16 @@ function Form({
           error={live.turnaround ?? errors.turnaround}
         />
       </div>
+
+      <Input
+        label={`Packed weight per ${unit} (grams)`}
+        value={weight}
+        onChange={(e) => setWeight(keepTyped(e.target.value, 6))}
+        inputMode="decimal"
+        placeholder="Optional"
+        hint="On Automatic, customers outside Ruxstar's delivery area can then choose a courier, and pay for it. If the parcel is heavier than this, you pay the difference."
+        error={live.weight}
+      />
 
       {info.options.map(({ option, values }) => (
         <section key={option} className={styles.form}>

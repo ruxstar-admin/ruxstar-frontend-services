@@ -24172,6 +24172,13 @@ export interface paths {
                                     at: string;
                                 } | null;
                                 deliveredAt: string | null;
+                                /** @description The courier company the customer picked and paid for; `courier` is the one that took it */
+                                pickedCourier?: {
+                                    name: string;
+                                    /** @description Amount in paise */
+                                    charge: number;
+                                    due: string | null;
+                                };
                                 /** @description Set when a courier company has it, booked by the Ruxstar team */
                                 courier?: {
                                     name: string;
@@ -24549,6 +24556,13 @@ export interface paths {
                                     at: string;
                                 } | null;
                                 deliveredAt: string | null;
+                                /** @description The courier company the customer picked and paid for; `courier` is the one that took it */
+                                pickedCourier?: {
+                                    name: string;
+                                    /** @description Amount in paise */
+                                    charge: number;
+                                    due: string | null;
+                                };
                                 /** @description Set when a courier company has it, booked by the Ruxstar team */
                                 courier?: {
                                     name: string;
@@ -24875,6 +24889,13 @@ export interface paths {
                                     at: string;
                                 } | null;
                                 deliveredAt: string | null;
+                                /** @description The courier company the customer picked and paid for; `courier` is the one that took it */
+                                pickedCourier?: {
+                                    name: string;
+                                    /** @description Amount in paise */
+                                    charge: number;
+                                    due: string | null;
+                                };
                                 /** @description Set when a courier company has it, booked by the Ruxstar team */
                                 courier?: {
                                     name: string;
@@ -25192,6 +25213,13 @@ export interface paths {
                                     at: string;
                                 } | null;
                                 deliveredAt: string | null;
+                                /** @description The courier company the customer picked and paid for; `courier` is the one that took it */
+                                pickedCourier?: {
+                                    name: string;
+                                    /** @description Amount in paise */
+                                    charge: number;
+                                    due: string | null;
+                                };
                                 /** @description Set when a courier company has it, booked by the Ruxstar team */
                                 courier?: {
                                     name: string;
@@ -25509,6 +25537,13 @@ export interface paths {
                                     at: string;
                                 } | null;
                                 deliveredAt: string | null;
+                                /** @description The courier company the customer picked and paid for; `courier` is the one that took it */
+                                pickedCourier?: {
+                                    name: string;
+                                    /** @description Amount in paise */
+                                    charge: number;
+                                    due: string | null;
+                                };
                                 /** @description Set when a courier company has it, booked by the Ruxstar team */
                                 courier?: {
                                     name: string;
@@ -25908,6 +25943,13 @@ export interface paths {
                                     at: string;
                                 } | null;
                                 deliveredAt: string | null;
+                                /** @description The courier company the customer picked and paid for; `courier` is the one that took it */
+                                pickedCourier?: {
+                                    name: string;
+                                    /** @description Amount in paise */
+                                    charge: number;
+                                    due: string | null;
+                                };
                                 /** @description Set when a courier company has it, booked by the Ruxstar team */
                                 courier?: {
                                     name: string;
@@ -26198,6 +26240,13 @@ export interface paths {
                                     at: string;
                                 } | null;
                                 deliveredAt: string | null;
+                                /** @description The courier company the customer picked and paid for; `courier` is the one that took it */
+                                pickedCourier?: {
+                                    name: string;
+                                    /** @description Amount in paise */
+                                    charge: number;
+                                    due: string | null;
+                                };
                                 /** @description Set when a courier company has it, booked by the Ruxstar team */
                                 courier?: {
                                     name: string;
@@ -48187,6 +48236,7 @@ export interface paths {
                                             /** @description Paise per unit (or page) from this many */
                                             unitPrice: number;
                                         }[];
+                                        unitGrams?: number | null;
                                     }[];
                                     /** @description Chosen products still without a price */
                                     unpriced: ("tshirts" | "hoodies" | "jerseys" | "business_cards" | "posters" | "flex_banners" | "stickers" | "invitations" | "photo_prints" | "documents")[];
@@ -48382,6 +48432,7 @@ export interface paths {
                                             /** @description Paise per unit (or page) from this many */
                                             unitPrice: number;
                                         }[];
+                                        unitGrams?: number | null;
                                     }[];
                                     /** @description Chosen products still without a price */
                                     unpriced: ("tshirts" | "hoodies" | "jerseys" | "business_cards" | "posters" | "flex_banners" | "stickers" | "invitations" | "photo_prints" | "documents")[];
@@ -48557,6 +48608,7 @@ export interface paths {
                                             /** @description Paise per unit (or page) from this many */
                                             unitPrice: number;
                                         }[];
+                                        unitGrams?: number | null;
                                     }[];
                                     /** @description Chosen products still without a price */
                                     unpriced: ("tshirts" | "hoodies" | "jerseys" | "business_cards" | "posters" | "flex_banners" | "stickers" | "invitations" | "photo_prints" | "documents")[];
@@ -48803,6 +48855,7 @@ export interface paths {
                                             /** @description Paise per unit (or page) from this many */
                                             unitPrice: number;
                                         }[];
+                                        unitGrams?: number | null;
                                     }[];
                                     /** @description Chosen products still without a price */
                                     unpriced: ("tshirts" | "hoodies" | "jerseys" | "business_cards" | "posters" | "flex_banners" | "stickers" | "invitations" | "photo_prints" | "documents")[];
@@ -48941,6 +48994,8 @@ export interface paths {
                                 /** @description Paise per unit (or page) from this many */
                                 unitPrice: number;
                             }[];
+                            /** @description Packed weight of one unit (or page), in grams. On Automatic, customers outside the Ruxstar area then pick their courier. Left out, the earlier weight stays */
+                            unitGrams?: number | null;
                         }[];
                         /** @description Up to the most Ruxstar allows, in the catalog's limits */
                         deliveryFee?: {
@@ -49036,6 +49091,7 @@ export interface paths {
                                             /** @description Paise per unit (or page) from this many */
                                             unitPrice: number;
                                         }[];
+                                        unitGrams?: number | null;
                                     }[];
                                     /** @description Chosen products still without a price */
                                     unpriced: ("tshirts" | "hoodies" | "jerseys" | "business_cards" | "posters" | "flex_banners" | "stickers" | "invitations" | "photo_prints" | "documents")[];
@@ -49212,6 +49268,7 @@ export interface paths {
                                             /** @description Paise per unit (or page) from this many */
                                             unitPrice: number;
                                         }[];
+                                        unitGrams?: number | null;
                                     }[];
                                     /** @description Chosen products still without a price */
                                     unpriced: ("tshirts" | "hoodies" | "jerseys" | "business_cards" | "posters" | "flex_banners" | "stickers" | "invitations" | "photo_prints" | "documents")[];
@@ -49394,6 +49451,7 @@ export interface paths {
                                             /** @description Paise per unit (or page) from this many */
                                             unitPrice: number;
                                         }[];
+                                        unitGrams?: number | null;
                                     }[];
                                     /** @description Chosen products still without a price */
                                     unpriced: ("tshirts" | "hoodies" | "jerseys" | "business_cards" | "posters" | "flex_banners" | "stickers" | "invitations" | "photo_prints" | "documents")[];
@@ -49573,6 +49631,7 @@ export interface paths {
                                             /** @description Paise per unit (or page) from this many */
                                             unitPrice: number;
                                         }[];
+                                        unitGrams?: number | null;
                                     }[];
                                     /** @description Chosen products still without a price */
                                     unpriced: ("tshirts" | "hoodies" | "jerseys" | "business_cards" | "posters" | "flex_banners" | "stickers" | "invitations" | "photo_prints" | "documents")[];
@@ -49753,6 +49812,7 @@ export interface paths {
                                             /** @description Paise per unit (or page) from this many */
                                             unitPrice: number;
                                         }[];
+                                        unitGrams?: number | null;
                                     }[];
                                     /** @description Chosen products still without a price */
                                     unpriced: ("tshirts" | "hoodies" | "jerseys" | "business_cards" | "posters" | "flex_banners" | "stickers" | "invitations" | "photo_prints" | "documents")[];
@@ -49933,6 +49993,7 @@ export interface paths {
                                             /** @description Paise per unit (or page) from this many */
                                             unitPrice: number;
                                         }[];
+                                        unitGrams?: number | null;
                                     }[];
                                     /** @description Chosen products still without a price */
                                     unpriced: ("tshirts" | "hoodies" | "jerseys" | "business_cards" | "posters" | "flex_banners" | "stickers" | "invitations" | "photo_prints" | "documents")[];
@@ -50208,6 +50269,8 @@ export interface paths {
                             height: number;
                             unit: "cm" | "in" | "ft";
                         };
+                        /** @description The courier picked from `couriers`; null for the recommended one. Left out, the price has the shop's own delivery fee and no couriers */
+                        courier?: number | null;
                         /** @description Documents are priced by their pages; none counts as 1 page, or `pages` */
                         fileIds: string[];
                         /** @description Documents: pages to estimate with before a file is added. Ignored once there are files */
@@ -50288,6 +50351,19 @@ export interface paths {
                                     discount: number;
                                     problem: string | null;
                                 }[];
+                                /** @description Couriers to pick from, when `courier` was sent and this order goes by courier */
+                                couriers?: {
+                                    id: number;
+                                    name: string;
+                                    /** @description Amount in paise. The delivery fee with this courier. */
+                                    charge: number;
+                                    due: string | null;
+                                    /** @description Recommended, Cheapest, Fastest */
+                                    labels: string[];
+                                    why: string;
+                                }[];
+                                /** @description The one in the price */
+                                courier?: number;
                             };
                             meta: {
                                 requestId: string;
@@ -50436,6 +50512,13 @@ export interface paths {
                                     at: string;
                                 } | null;
                                 deliveredAt: string | null;
+                                /** @description The courier company the customer picked and paid for; `courier` is the one that took it */
+                                pickedCourier?: {
+                                    name: string;
+                                    /** @description Amount in paise */
+                                    charge: number;
+                                    due: string | null;
+                                };
                                 /** @description Set when a courier company has it, booked by the Ruxstar team */
                                 courier?: {
                                     name: string;
@@ -50634,6 +50717,12 @@ export interface paths {
                             height: number;
                             unit: "cm" | "in" | "ft";
                         };
+                        /** @description The courier from the quote, as it was shown. CONFLICT when it now costs more or arrives later */
+                        courier?: {
+                            id: number;
+                            charge: number;
+                            due: string | null;
+                        };
                         fileIds: string[];
                         address?: {
                             name: string;
@@ -50761,6 +50850,13 @@ export interface paths {
                                         at: string;
                                     } | null;
                                     deliveredAt: string | null;
+                                    /** @description The courier company the customer picked and paid for; `courier` is the one that took it */
+                                    pickedCourier?: {
+                                        name: string;
+                                        /** @description Amount in paise */
+                                        charge: number;
+                                        due: string | null;
+                                    };
                                     /** @description Set when a courier company has it, booked by the Ruxstar team */
                                     courier?: {
                                         name: string;
@@ -51112,6 +51208,13 @@ export interface paths {
                                     at: string;
                                 } | null;
                                 deliveredAt: string | null;
+                                /** @description The courier company the customer picked and paid for; `courier` is the one that took it */
+                                pickedCourier?: {
+                                    name: string;
+                                    /** @description Amount in paise */
+                                    charge: number;
+                                    due: string | null;
+                                };
                                 /** @description Set when a courier company has it, booked by the Ruxstar team */
                                 courier?: {
                                     name: string;
@@ -51399,6 +51502,13 @@ export interface paths {
                                     at: string;
                                 } | null;
                                 deliveredAt: string | null;
+                                /** @description The courier company the customer picked and paid for; `courier` is the one that took it */
+                                pickedCourier?: {
+                                    name: string;
+                                    /** @description Amount in paise */
+                                    charge: number;
+                                    due: string | null;
+                                };
                                 /** @description Set when a courier company has it, booked by the Ruxstar team */
                                 courier?: {
                                     name: string;
@@ -51679,6 +51789,13 @@ export interface paths {
                                     at: string;
                                 } | null;
                                 deliveredAt: string | null;
+                                /** @description The courier company the customer picked and paid for; `courier` is the one that took it */
+                                pickedCourier?: {
+                                    name: string;
+                                    /** @description Amount in paise */
+                                    charge: number;
+                                    due: string | null;
+                                };
                                 /** @description Set when a courier company has it, booked by the Ruxstar team */
                                 courier?: {
                                     name: string;
@@ -52035,6 +52152,13 @@ export interface paths {
                                     at: string;
                                 } | null;
                                 deliveredAt: string | null;
+                                /** @description The courier company the customer picked and paid for; `courier` is the one that took it */
+                                pickedCourier?: {
+                                    name: string;
+                                    /** @description Amount in paise */
+                                    charge: number;
+                                    due: string | null;
+                                };
                                 /** @description Set when a courier company has it, booked by the Ruxstar team */
                                 courier?: {
                                     name: string;
@@ -52314,6 +52438,13 @@ export interface paths {
                                     at: string;
                                 } | null;
                                 deliveredAt: string | null;
+                                /** @description The courier company the customer picked and paid for; `courier` is the one that took it */
+                                pickedCourier?: {
+                                    name: string;
+                                    /** @description Amount in paise */
+                                    charge: number;
+                                    due: string | null;
+                                };
                                 /** @description Set when a courier company has it, booked by the Ruxstar team */
                                 courier?: {
                                     name: string;
@@ -53232,6 +53363,8 @@ export interface paths {
                                         option: string;
                                         values: string[];
                                     }[];
+                                    /** @description The customer may get a choice of couriers: quote with `courier` and the address's pincode to see them */
+                                    byCourier?: boolean;
                                 }[];
                                 /** @description What the shop charges customers to deliver: the base, then per km after includedKm. All 0 is free. */
                                 deliveryFee: {
@@ -104308,6 +104441,13 @@ export interface paths {
                                     at: string;
                                 } | null;
                                 deliveredAt: string | null;
+                                /** @description The courier company the customer picked and paid for; `courier` is the one that took it */
+                                pickedCourier?: {
+                                    name: string;
+                                    /** @description Amount in paise */
+                                    charge: number;
+                                    due: string | null;
+                                };
                                 /** @description Set when a courier company has it, booked by the Ruxstar team */
                                 courier?: {
                                     name: string;
@@ -104613,6 +104753,13 @@ export interface paths {
                                     at: string;
                                 } | null;
                                 deliveredAt: string | null;
+                                /** @description The courier company the customer picked and paid for; `courier` is the one that took it */
+                                pickedCourier?: {
+                                    name: string;
+                                    /** @description Amount in paise */
+                                    charge: number;
+                                    due: string | null;
+                                };
                                 /** @description Set when a courier company has it, booked by the Ruxstar team */
                                 courier?: {
                                     name: string;
@@ -104938,6 +105085,13 @@ export interface paths {
                                     at: string;
                                 } | null;
                                 deliveredAt: string | null;
+                                /** @description The courier company the customer picked and paid for; `courier` is the one that took it */
+                                pickedCourier?: {
+                                    name: string;
+                                    /** @description Amount in paise */
+                                    charge: number;
+                                    due: string | null;
+                                };
                                 /** @description Set when a courier company has it, booked by the Ruxstar team */
                                 courier?: {
                                     name: string;
@@ -105254,6 +105408,13 @@ export interface paths {
                                     at: string;
                                 } | null;
                                 deliveredAt: string | null;
+                                /** @description The courier company the customer picked and paid for; `courier` is the one that took it */
+                                pickedCourier?: {
+                                    name: string;
+                                    /** @description Amount in paise */
+                                    charge: number;
+                                    due: string | null;
+                                };
                                 /** @description Set when a courier company has it, booked by the Ruxstar team */
                                 courier?: {
                                     name: string;
@@ -105570,6 +105731,13 @@ export interface paths {
                                     at: string;
                                 } | null;
                                 deliveredAt: string | null;
+                                /** @description The courier company the customer picked and paid for; `courier` is the one that took it */
+                                pickedCourier?: {
+                                    name: string;
+                                    /** @description Amount in paise */
+                                    charge: number;
+                                    due: string | null;
+                                };
                                 /** @description Set when a courier company has it, booked by the Ruxstar team */
                                 courier?: {
                                     name: string;
@@ -105968,6 +106136,13 @@ export interface paths {
                                     at: string;
                                 } | null;
                                 deliveredAt: string | null;
+                                /** @description The courier company the customer picked and paid for; `courier` is the one that took it */
+                                pickedCourier?: {
+                                    name: string;
+                                    /** @description Amount in paise */
+                                    charge: number;
+                                    due: string | null;
+                                };
                                 /** @description Set when a courier company has it, booked by the Ruxstar team */
                                 courier?: {
                                     name: string;
@@ -106260,6 +106435,13 @@ export interface paths {
                                     at: string;
                                 } | null;
                                 deliveredAt: string | null;
+                                /** @description The courier company the customer picked and paid for; `courier` is the one that took it */
+                                pickedCourier?: {
+                                    name: string;
+                                    /** @description Amount in paise */
+                                    charge: number;
+                                    due: string | null;
+                                };
                                 /** @description Set when a courier company has it, booked by the Ruxstar team */
                                 courier?: {
                                     name: string;
@@ -106620,6 +106802,7 @@ export interface paths {
                                             /** @description Paise per unit (or page) from this many */
                                             unitPrice: number;
                                         }[];
+                                        unitGrams?: number | null;
                                     }[];
                                     /** @description Chosen products still without a price */
                                     unpriced: ("tshirts" | "hoodies" | "jerseys" | "business_cards" | "posters" | "flex_banners" | "stickers" | "invitations" | "photo_prints" | "documents")[];
@@ -106813,6 +106996,7 @@ export interface paths {
                                             /** @description Paise per unit (or page) from this many */
                                             unitPrice: number;
                                         }[];
+                                        unitGrams?: number | null;
                                     }[];
                                     /** @description Chosen products still without a price */
                                     unpriced: ("tshirts" | "hoodies" | "jerseys" | "business_cards" | "posters" | "flex_banners" | "stickers" | "invitations" | "photo_prints" | "documents")[];
@@ -106951,6 +107135,8 @@ export interface paths {
                                 /** @description Paise per unit (or page) from this many */
                                 unitPrice: number;
                             }[];
+                            /** @description Packed weight of one unit (or page), in grams. On Automatic, customers outside the Ruxstar area then pick their courier. Left out, the earlier weight stays */
+                            unitGrams?: number | null;
                         }[];
                         /** @description Up to the most Ruxstar allows, in the catalog's limits */
                         deliveryFee?: {
@@ -107046,6 +107232,7 @@ export interface paths {
                                             /** @description Paise per unit (or page) from this many */
                                             unitPrice: number;
                                         }[];
+                                        unitGrams?: number | null;
                                     }[];
                                     /** @description Chosen products still without a price */
                                     unpriced: ("tshirts" | "hoodies" | "jerseys" | "business_cards" | "posters" | "flex_banners" | "stickers" | "invitations" | "photo_prints" | "documents")[];
@@ -107222,6 +107409,7 @@ export interface paths {
                                             /** @description Paise per unit (or page) from this many */
                                             unitPrice: number;
                                         }[];
+                                        unitGrams?: number | null;
                                     }[];
                                     /** @description Chosen products still without a price */
                                     unpriced: ("tshirts" | "hoodies" | "jerseys" | "business_cards" | "posters" | "flex_banners" | "stickers" | "invitations" | "photo_prints" | "documents")[];
@@ -107404,6 +107592,7 @@ export interface paths {
                                             /** @description Paise per unit (or page) from this many */
                                             unitPrice: number;
                                         }[];
+                                        unitGrams?: number | null;
                                     }[];
                                     /** @description Chosen products still without a price */
                                     unpriced: ("tshirts" | "hoodies" | "jerseys" | "business_cards" | "posters" | "flex_banners" | "stickers" | "invitations" | "photo_prints" | "documents")[];
@@ -107583,6 +107772,7 @@ export interface paths {
                                             /** @description Paise per unit (or page) from this many */
                                             unitPrice: number;
                                         }[];
+                                        unitGrams?: number | null;
                                     }[];
                                     /** @description Chosen products still without a price */
                                     unpriced: ("tshirts" | "hoodies" | "jerseys" | "business_cards" | "posters" | "flex_banners" | "stickers" | "invitations" | "photo_prints" | "documents")[];
@@ -107763,6 +107953,7 @@ export interface paths {
                                             /** @description Paise per unit (or page) from this many */
                                             unitPrice: number;
                                         }[];
+                                        unitGrams?: number | null;
                                     }[];
                                     /** @description Chosen products still without a price */
                                     unpriced: ("tshirts" | "hoodies" | "jerseys" | "business_cards" | "posters" | "flex_banners" | "stickers" | "invitations" | "photo_prints" | "documents")[];
@@ -113668,6 +113859,13 @@ export interface paths {
                                     at: string;
                                 } | null;
                                 deliveredAt: string | null;
+                                /** @description The courier company the customer picked and paid for; `courier` is the one that took it */
+                                pickedCourier?: {
+                                    name: string;
+                                    /** @description Amount in paise */
+                                    charge: number;
+                                    due: string | null;
+                                };
                                 /** @description Set when a courier company has it, booked by the Ruxstar team */
                                 courier?: {
                                     name: string;
@@ -113985,6 +114183,13 @@ export interface paths {
                                     at: string;
                                 } | null;
                                 deliveredAt: string | null;
+                                /** @description The courier company the customer picked and paid for; `courier` is the one that took it */
+                                pickedCourier?: {
+                                    name: string;
+                                    /** @description Amount in paise */
+                                    charge: number;
+                                    due: string | null;
+                                };
                                 /** @description Set when a courier company has it, booked by the Ruxstar team */
                                 courier?: {
                                     name: string;
@@ -114317,6 +114522,13 @@ export interface paths {
                                     at: string;
                                 } | null;
                                 deliveredAt: string | null;
+                                /** @description The courier company the customer picked and paid for; `courier` is the one that took it */
+                                pickedCourier?: {
+                                    name: string;
+                                    /** @description Amount in paise */
+                                    charge: number;
+                                    due: string | null;
+                                };
                                 /** @description Set when a courier company has it, booked by the Ruxstar team */
                                 courier?: {
                                     name: string;
@@ -120324,6 +120536,7 @@ export interface paths {
                                                 /** @description Paise per unit (or page) from this many */
                                                 unitPrice: number;
                                             }[];
+                                            unitGrams?: number | null;
                                         }[];
                                         /** @description Chosen products still without a price */
                                         unpriced: ("tshirts" | "hoodies" | "jerseys" | "business_cards" | "posters" | "flex_banners" | "stickers" | "invitations" | "photo_prints" | "documents")[];
@@ -120516,6 +120729,7 @@ export interface paths {
                                                 /** @description Paise per unit (or page) from this many */
                                                 unitPrice: number;
                                             }[];
+                                            unitGrams?: number | null;
                                         }[];
                                         /** @description Chosen products still without a price */
                                         unpriced: ("tshirts" | "hoodies" | "jerseys" | "business_cards" | "posters" | "flex_banners" | "stickers" | "invitations" | "photo_prints" | "documents")[];
@@ -120730,6 +120944,7 @@ export interface paths {
                                                 /** @description Paise per unit (or page) from this many */
                                                 unitPrice: number;
                                             }[];
+                                            unitGrams?: number | null;
                                         }[];
                                         /** @description Chosen products still without a price */
                                         unpriced: ("tshirts" | "hoodies" | "jerseys" | "business_cards" | "posters" | "flex_banners" | "stickers" | "invitations" | "photo_prints" | "documents")[];
@@ -120935,6 +121150,7 @@ export interface paths {
                                                 /** @description Paise per unit (or page) from this many */
                                                 unitPrice: number;
                                             }[];
+                                            unitGrams?: number | null;
                                         }[];
                                         /** @description Chosen products still without a price */
                                         unpriced: ("tshirts" | "hoodies" | "jerseys" | "business_cards" | "posters" | "flex_banners" | "stickers" | "invitations" | "photo_prints" | "documents")[];

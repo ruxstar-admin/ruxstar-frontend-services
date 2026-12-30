@@ -515,6 +515,16 @@ button.file:hover {
   opacity: 0.5;
 }
 
+.courierChoice[aria-checked="true"] {
+  border-color: var(--accent);
+}
+
+.courierText {
+  display: grid;
+  flex: 1;
+  gap: 2px;
+}
+
 .choiceIcon {
   display: grid;
   flex: none;
