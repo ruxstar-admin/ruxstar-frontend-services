@@ -41,6 +41,16 @@
   font: 600 20px/28px var(--font);
 }
 
+.article h3 {
+  margin-top: var(--space-6);
+  font: 600 16px/24px var(--font);
+}
+
+.article h3 + p,
+.article h3 + ol {
+  margin-top: var(--space-2);
+}
+
 .article p,
 .article li {
   font: 400 16px/26px var(--font);

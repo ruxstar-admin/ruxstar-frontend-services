@@ -11,7 +11,7 @@ export default function RefundsPage() {
   return (
     <article className={styles.article}>
       <h1 className={styles.title}>Refund &amp; cancellation policy</h1>
-      <p className={styles.updated}>Last updated 21 December 2026</p>
+      <p className={styles.updated}>Last updated 30 December 2026</p>
       <p className={styles.lede}>
         This page explains when you can cancel an order or booking on Ruxstar, how much comes back, and how the money reaches you.
         The exact rule for each order is shown on the booking or checkout page, above the Pay button, before you pay.
@@ -37,7 +37,7 @@ export default function RefundsPage() {
           If the shop turns your order down, or does not accept it within 6 hours of payment, it is cancelled and you get everything
           back automatically, including the Ruxstar fee.
         </li>
-        <li>Once the shop has accepted your order, it can&apos;t be cancelled in the app. Contact the shop, or us.</li>
+        <li>Once the shop has accepted your order, it can&apos;t be cancelled in the app or on the website. Contact the shop, or us.</li>
         <li>
           If something is wrong, such as the order did not arrive, the print is wrong or poor, or it arrived damaged, report it from
           the order page within 48 hours of delivery. If it hasn&apos;t arrived, you can report it any time after its ready date.
@@ -212,8 +212,8 @@ export default function RefundsPage() {
       <h2>Questions</h2>
       <p>
         If a refund hasn&apos;t arrived after 7 working days, or you think a rule was applied wrongly, message us from{" "}
-        <strong>Help &amp; support</strong> in the app, or email <a href="mailto:admin@ruxstar.com">admin@ruxstar.com</a> with your
-        order number. More ways to reach us are on <Link href="/contact">Contact us</Link>. Deliveries are covered in our{" "}
+        <strong>Help &amp; support</strong> in the app or on <Link href="/support">the website</Link>, or email <a href="mailto:admin@ruxstar.com">admin@ruxstar.com</a> with your
+        order number. More ways to reach us, and steps for cancelling, are on <Link href="/contact">Contact us</Link>. Deliveries are covered in our{" "}
         <Link href="/shipping">Shipping &amp; delivery policy</Link>.
       </p>
     </article>

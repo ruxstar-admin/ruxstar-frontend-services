@@ -48,7 +48,24 @@ function Tickets({ hold, pass }: { hold: boolean; pass: SupportPass | null }) {
           <p className={styles.small}>You can still message the Ruxstar team here.</p>
         </div>
       ) : (
-        <p className={styles.small}>Questions about orders, payments, verification or your account. The Ruxstar team usually answers within a day.</p>
+        <>
+          <p className={styles.small}>Questions about orders, payments, verification or your account. The Ruxstar team usually answers within a day.</p>
+          <div className={styles.news}>
+            <strong>Is it about an order?</strong>
+            <p className={styles.small}>Open it to cancel it, report a problem or see its refund.</p>
+            <div className={styles.actions}>
+              <ButtonLink href="/orders" variant="secondary" icon={<Icon name="receipt" size={16} />}>
+                Your orders
+              </ButtonLink>
+              <ButtonLink href="/discover" variant="ghost">
+                Tickets and bookings
+              </ButtonLink>
+            </div>
+            <p className={styles.small}>
+              Or email <a href="mailto:admin@ruxstar.com">admin@ruxstar.com</a>.
+            </p>
+          </div>
+        </>
       )}
 
       {loading ? (

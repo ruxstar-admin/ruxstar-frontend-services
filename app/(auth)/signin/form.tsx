@@ -57,9 +57,14 @@ export function SignInForm() {
   }
 
   const foot = (
-    <p className={styles.foot}>
-      New to Ruxstar? <Link href={signUpHref}>Create an account</Link>
-    </p>
+    <>
+      <p className={styles.foot}>
+        New to Ruxstar? <Link href={signUpHref}>Create an account</Link>
+      </p>
+      <p className={styles.foot}>
+        Can&apos;t sign in? <Link href="/contact">Contact us</Link>
+      </p>
+    </>
   );
 
   if (mode === "code") {

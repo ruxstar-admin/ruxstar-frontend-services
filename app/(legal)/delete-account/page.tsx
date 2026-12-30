@@ -11,7 +11,7 @@ export default function DeleteAccountPage() {
   return (
     <article className={styles.article}>
       <h1 className={styles.title}>Delete your Ruxstar account</h1>
-      <p className={styles.updated}>Last updated 15 November 2026</p>
+      <p className={styles.updated}>Last updated 30 December 2026</p>
       <p className={styles.lede}>
         This page explains how to delete your account in the Ruxstar app or on ruxstar.com, what happens to your information, and
         how to ask us to do it if you cannot use the app.
@@ -37,7 +37,8 @@ export default function DeleteAccountPage() {
           Sign in at <Link href="/account">ruxstar.com/account</Link>.
         </li>
         <li>
-          Under <strong>Delete account</strong>, enter your password and confirm.
+          Under <strong>Delete account</strong>, click <strong>Delete account</strong>, enter your password and click{" "}
+          <strong>Delete account</strong> again.
         </li>
       </ol>
 

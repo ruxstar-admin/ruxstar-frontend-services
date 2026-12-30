@@ -7,7 +7,7 @@ const COMPANY = { legalName: "", address: "", phone: "" };
 
 export const metadata: Metadata = {
   title: "Contact us · Ruxstar",
-  description: "How to reach the Ruxstar team by email or in the app, and how soon we reply.",
+  description: "How to reach the Ruxstar team by email, on the website or in the app, and how to get help, cancel, or delete your account.",
 };
 
 export default function ContactPage() {
@@ -15,7 +15,7 @@ export default function ContactPage() {
   return (
     <article className={styles.article}>
       <h1 className={styles.title}>Contact us</h1>
-      <p className={styles.updated}>Last updated 15 November 2026</p>
+      <p className={styles.updated}>Last updated 30 December 2026</p>
       <p className={styles.lede}>
         Questions about an order, a refund, your account or a business on Ruxstar? Here is how to reach us. We reply within 2
         working days.
@@ -24,8 +24,61 @@ export default function ContactPage() {
       <h2>Email</h2>
       <p>
         Write to <a href="mailto:admin@ruxstar.com">admin@ruxstar.com</a>. If it&apos;s about an order or booking, include its
-        number, and send it from the email address on your account if you can.
+        number, and send it from the email address on your account if you can. Email works even if you can&apos;t sign in.
       </p>
+
+      <h2>On the website</h2>
+      <ol>
+        <li>
+          <Link href="/signin?next=%2Fsupport">Sign in</Link> and open <Link href="/support">Help &amp; support</Link>.
+        </li>
+        <li>
+          Click <strong>Message support</strong>, tell us what happened and send it. Our replies show up in the same place.
+        </li>
+      </ol>
+
+      <h3>Get help with an order</h3>
+      <ol>
+        <li>
+          Open <Link href="/orders">Your orders</Link>, choose <strong>Print</strong>, <strong>Shops</strong>, <strong>Grocery</strong>{" "}
+          or <strong>Freelance</strong>, and open the order.
+        </li>
+        <li>
+          On a print order, click <strong>Get help with this order</strong>. If something is wrong with it, click{" "}
+          <strong>Report a problem</strong>.
+        </li>
+        <li>For any other order, message us from Help &amp; support with its order number.</li>
+      </ol>
+
+      <h3>Cancel an order or booking</h3>
+      <ol>
+        <li>
+          Open the order from <Link href="/orders">Your orders</Link>. For tickets, classes, stays and other bookings, open{" "}
+          <Link href="/discover">Discover</Link> and pick yours at the top.
+        </li>
+        <li>
+          Click <strong>Cancel order</strong> or <strong>Cancel and get a refund</strong>. On some bookings the button shows the
+          amount you get back.
+        </li>
+        <li>Check what comes back, then confirm. If there is no cancel button, it can no longer be cancelled online: message us.</li>
+      </ol>
+
+      <h3>Check a refund</h3>
+      <p>
+        Open the order or booking to see its refund. Refunds go back to how you paid, usually within 5 to 7 working days. The rules
+        for each kind of order are in the <Link href="/refunds">Refund &amp; cancellation policy</Link>.
+      </p>
+
+      <h3>Delete your account</h3>
+      <ol>
+        <li>
+          Sign in and open <Link href="/account#delete">your account</Link>.
+        </li>
+        <li>
+          Under <strong>Delete account</strong>, click <strong>Delete account</strong>, enter your password and click{" "}
+          <strong>Delete account</strong> again.
+        </li>
+      </ol>
 
       <h2>In the Ruxstar app</h2>
       <ol>
@@ -38,7 +91,7 @@ export default function ContactPage() {
         </li>
       </ol>
       <p>
-        On the website, sign in and go to <Link href="/support">ruxstar.com/support</Link>.
+        <strong>Help &amp; support</strong> also opens your orders, where you can cancel one or see its refund.
       </p>
 
       {registered && (
