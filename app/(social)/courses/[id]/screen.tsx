@@ -1,5 +1,6 @@
 "use client";
 
+import { useVisit } from "@/components/vendor/use-visit";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { Button, ButtonLink, Icon, Tag } from "@/components/ui";
@@ -73,6 +74,7 @@ function BatchCard({ batch, courseId, canEnrol }: { batch: BatchView; courseId: 
 }
 
 function CourseView({ course, mine, signedOut, reviews }: { course: PublicCourse; mine: CourseDetail | null; signedOut: boolean; reviews: Page<Review> | null }) {
+  useVisit(course.business.id);
   const signIn = useSignInFirst();
   const myOrders = (mine?.myOrders ?? []).filter((o) => o.status !== "cancelled");
   const openBatches = course.batches.filter((b) => b.status === "open");

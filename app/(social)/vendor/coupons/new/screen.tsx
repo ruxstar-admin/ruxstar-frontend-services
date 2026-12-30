@@ -23,7 +23,7 @@ function TeamCoupon({ placeId }: { placeId: string }) {
   );
 }
 
-function VendorCoupon() {
+function VendorCoupon({ pick }: { pick?: string }) {
   const router = useRouter();
   const businesses = useLoad(myBusinesses);
 
@@ -39,6 +39,7 @@ function VendorCoupon() {
         <NewCouponForm
           who="vendor"
           shops={shops}
+          pick={pick}
           create={(body, key) => createVendorCoupon({ ...body, businessIds: body.businessIds ?? [] }, key)}
           onDone={() => router.push("/vendor/coupons")}
         />
@@ -89,7 +90,7 @@ function FreelanceCoupon() {
 }
 
 /** A vendor's new coupon for their businesses, a freelancer's for their gigs, or with `placeId` one shop's from Work. Same as the app. */
-export function NewVendorCouponScreen({ placeId, freelance = false }: { placeId?: string; freelance?: boolean }) {
+export function NewVendorCouponScreen({ placeId, freelance = false, business }: { placeId?: string; freelance?: boolean; business?: string }) {
   if (freelance) return <FreelanceCoupon />;
-  return placeId ? <TeamCoupon placeId={placeId} /> : <VendorCoupon />;
+  return placeId ? <TeamCoupon placeId={placeId} /> : <VendorCoupon pick={business} />;
 }

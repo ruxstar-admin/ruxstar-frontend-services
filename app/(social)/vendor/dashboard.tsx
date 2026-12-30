@@ -4,7 +4,10 @@ import Link from "next/link";
 import { ButtonLink, Icon, Tag } from "@/components/ui";
 import { FilterRow, FilterSelect } from "@/components/shop/FilterSelect";
 import { useBusinessChoice } from "@/components/vendor/business-choice";
+import { CreateLinks } from "@/components/vendor/CreateLinks";
 import { EarningsCard } from "@/components/vendor/EarningsCard";
+import { GrowthCards } from "@/components/vendor/GrowthCards";
+import { HelpCard } from "@/components/vendor/HelpCard";
 import { DashboardCards } from "@/components/vendor/DashboardCards";
 import { Failed, Loading } from "@/components/vendor/parts";
 import { useLoad } from "@/components/vendor/use-load";
@@ -60,6 +63,23 @@ export function VendorDashboard() {
           />
         </FilterRow>
       )}
+
+      {list.length > 0 && (
+        <ul className={styles.rows}>
+          <li>
+            <Link href={business ? `/vendor/search?business=${business}` : "/vendor/search"} className={styles.row}>
+              <Icon name="search" size={20} />
+              <span className={styles.rowText}>
+                <span className={styles.rowTitle}>Search</span>
+                <span className={styles.rowLine}>Orders, bookings, products and invoices</span>
+              </span>
+              <Icon name="chevron-right" size={18} />
+            </Link>
+          </li>
+        </ul>
+      )}
+
+      {list.length > 0 && <CreateLinks key={`create-${business ?? "all"}`} businesses={list} />}
 
       {list.length > 0 && <DashboardCards key={business ?? "all"} business={business} businesses={list} />}
 
@@ -147,6 +167,10 @@ export function VendorDashboard() {
           )}
         </Link>
       )}
+
+      {list.length > 0 && <GrowthCards key={`growth-${business ?? "all"}`} business={business} />}
+
+      <HelpCard business={list.length === 1 ? list[0] : undefined} />
 
       {couponBusinesses(list).length > 0 && (
         <ul className={styles.rows}>

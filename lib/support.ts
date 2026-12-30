@@ -5,6 +5,11 @@ import type { ContextType, SupportCategory, SupportPriority, SupportStatus } fro
 export const SUBJECT_MIN = 3;
 export const SUBJECT_MAX = 80;
 export const TEXT_MAX = 2000;
+/** The order number a vendor can add, and the room its line takes in the message. */
+export const ORDER_MAX = 20;
+export const ORDER_ROOM = 50;
+/** The message as sent, with the order it is about on its first line. */
+export const withOrder = (order: string, text: string) => (order.trim() ? `Order number: ${order.trim().replace(/^#\s*/, "")}\n\n${text.trim()}` : text.trim());
 export const PHOTOS_MAX = 3;
 /** The API keeps help photos at 1600 px on the long side. */
 export const PHOTO_SIDE = 1600;

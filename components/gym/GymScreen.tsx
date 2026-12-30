@@ -1,5 +1,6 @@
 "use client";
 
+import { useVisit } from "@/components/vendor/use-visit";
 import { useCallback, useEffect, useState } from "react";
 import { Button, ButtonLink, Icon, Tag, type IconName } from "@/components/ui";
 import { Empty } from "@/components/social/PostList";
@@ -32,6 +33,7 @@ function Fact({ icon, title, detail }: { icon: IconName; title: string; detail?:
 
 /** Signed out, anyone can look; signing in comes before paying. */
 function GymView({ gym, reviews }: { gym: GymDetail; reviews: Page<Review> | null }) {
+  useVisit(gym.business.id);
   const photos = gym.photos.length ? gym.photos : gym.photo ? [gym.photo] : [];
   const live = gym.status === "live";
   const onSale = gym.plans.filter((p) => p.enabled);

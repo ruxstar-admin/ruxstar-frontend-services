@@ -26,7 +26,7 @@ function BusinessPosts({ ownerId }: { ownerId: string }) {
 }
 
 /** Post as one of your businesses, and every business post so far (your profile's Business tab). Same as the app. */
-export function VendorPostsScreen() {
+export function VendorPostsScreen({ business }: { business?: string }) {
   const me = useMe();
   const businesses = useLoad(myBusinesses);
   const [picked, setPicked] = useState<string | null>(null);
@@ -34,7 +34,7 @@ export function VendorPostsScreen() {
   if (!me) return null;
 
   const list = businesses.data ?? [];
-  const businessId = picked ?? list[0]?.id;
+  const businessId = picked ?? list.find((b) => b.id === business)?.id ?? list[0]?.id;
 
   return (
     <div className={styles.page}>

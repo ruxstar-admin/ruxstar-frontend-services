@@ -1,5 +1,6 @@
 "use client";
 
+import { useVisit } from "@/components/vendor/use-visit";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { Button, ButtonLink, Icon, Tag, type IconName } from "@/components/ui";
@@ -155,6 +156,7 @@ function Availability({ venue, halls, bookable }: { venue: VenueDetail; halls: H
 
 /** Signed out, anyone can look at free dates; signing in comes before paying or asking for a visit. */
 function VenueView({ venue, reviews }: { venue: VenueDetail; reviews: Page<Review> | null }) {
+  useVisit(venue.business.id);
   const photos = venue.photos.length ? venue.photos : venue.photo ? [venue.photo] : [];
   const live = venue.status === "live";
   const liveHalls = venue.hallList.filter((h) => h.status === "live");

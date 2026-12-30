@@ -117,9 +117,14 @@ function ReplyForm({ review, send, onClose }: { review: ShopReview; send: (text:
  * A shop's reviews with its replies: the owner's from the vendor portal (`id` is the business), or the team's from Work
  * (`id` is the place, and it needs "Reply to reviews"). Same as the app.
  */
-export function ReplyReviews({ id, team = false }: { id: string; team?: boolean }) {
+export function ReplyReviews({ id, team = false, unanswered = false }: { id: string; team?: boolean; unanswered?: boolean }) {
+  const [waiting, setWaiting] = useState(unanswered);
+  return <Reviews key={String(waiting)} id={id} team={team} waiting={waiting} setWaiting={setWaiting} />;
+}
+
+function Reviews({ id, team, waiting, setWaiting }: { id: string; team: boolean; waiting: boolean; setWaiting: (only: boolean) => void }) {
   const onSignedOut = useOnSignedOut();
-  const load = useCallback((cursor?: string) => (team ? workReviews(id, cursor) : businessReviews(id, cursor)), [id, team]);
+  const load = useCallback((cursor?: string) => (team ? workReviews(id, cursor) : businessReviews(id, cursor, waiting)), [id, team, waiting]);
   const { items, setItems, loading, loadingMore, hasMore, error, more, reload } = usePages(load);
   const sentinel = useNearEnd(more, hasMore && !error);
   const [replying, setReplying] = useState<string | null>(null);
@@ -143,6 +148,15 @@ export function ReplyReviews({ id, team = false }: { id: string; team?: boolean 
       {team ? <Back href={`/work/${id}`}>Work</Back> : <Back href={`/vendor/businesses/${id}`}>Business</Back>}
       <h1 className={vendor.title}>Reviews</h1>
       <p className={vendor.muted}>{`${reviewModule ? `${WHEN[reviewModule]} ` : ""}Only Ruxstar can remove a review.`}</p>
+      {!team && (
+        <div className={vendor.pickers} role="group" aria-label="Which reviews">
+          {([false, true] as const).map((only) => (
+            <button key={String(only)} type="button" className={vendor.chip} aria-pressed={waiting === only} onClick={() => setWaiting(only)}>
+              {only ? "Without a reply" : "All"}
+            </button>
+          ))}
+        </div>
+      )}
       {loading ? (
         <div className={styles.list} aria-busy>
           {[0, 1, 2].map((i) => (
@@ -151,6 +165,8 @@ export function ReplyReviews({ id, team = false }: { id: string; team?: boolean 
         </div>
       ) : error && items.length === 0 ? (
         <Failed error={error} onRetry={reload} />
+      ) : items.length === 0 && waiting ? (
+        <p className={vendor.muted}>No reviews are waiting for a reply.</p>
       ) : items.length === 0 ? (
         <div className={vendor.card}>
           <h2 className={vendor.cardHead}>No reviews yet</h2>

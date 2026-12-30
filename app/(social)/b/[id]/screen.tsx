@@ -1,5 +1,6 @@
 "use client";
 
+import { useVisit } from "@/components/vendor/use-visit";
 import { useEffect, useState } from "react";
 import { Button, ButtonLink, Icon, Tag } from "@/components/ui";
 import { Empty } from "@/components/social/PostList";
@@ -95,6 +96,7 @@ function ReviewsPreview({ shop }: { shop: Shop }) {
 }
 
 function ShopView({ shop }: { shop: Shop }) {
+  useVisit(shop.id);
   const back = useBack();
   const price = fromLine(shop);
   const photos = shop.photos.length ? shop.photos : [null];

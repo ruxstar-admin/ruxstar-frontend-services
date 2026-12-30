@@ -1,5 +1,6 @@
 "use client";
 
+import { useVisit } from "@/components/vendor/use-visit";
 import { useCallback, useEffect, useState } from "react";
 import { Button, ButtonLink, Icon, Tag } from "@/components/ui";
 import { Empty } from "@/components/social/PostList";
@@ -79,6 +80,7 @@ function Products({ storeId, q, aisle, initial, module }: { storeId: string; q: 
 }
 
 function StoreView({ store, products, module }: { store: StoreDetail; products: Page<ProductCard> | null; module: StoreModule }) {
+  useVisit(store.id);
   const kind = STORE_KIND[module];
   const cart = useCart(module);
   const [text, setText] = useState("");

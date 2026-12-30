@@ -3,6 +3,8 @@ import { NewVendorCouponScreen } from "./screen";
 
 export const metadata: Metadata = { title: "New coupon · Vendor portal", robots: { index: false } };
 
-export default function NewVendorCouponPage() {
-  return <NewVendorCouponScreen />;
+type Props = { searchParams: Promise<{ business?: string }> };
+
+export default async function NewVendorCouponPage({ searchParams }: Props) {
+  return <NewVendorCouponScreen business={(await searchParams).business} />;
 }

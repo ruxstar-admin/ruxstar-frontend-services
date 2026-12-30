@@ -15,6 +15,8 @@ interface NewCouponFormProps {
   who: "ruxstar" | "vendor" | "team";
   /** The vendor's businesses that take coupons. */
   shops?: { id: string; name: string }[];
+  /** The business to start with ticked. */
+  pick?: string;
   create: (body: NewCoupon & { businessIds?: string[] }, idempotencyKey: string) => Promise<{ code: string }>;
   onDone: () => void;
 }
@@ -23,10 +25,10 @@ interface NewCouponFormProps {
  * Making a coupon: Ruxstar's from the console (for print orders, event tickets, coaching fees or any of them), a
  * vendor's for their own businesses, or one shop's from Work. Same as the app.
  */
-export function NewCouponForm({ who, shops, create, onDone }: NewCouponFormProps) {
+export function NewCouponForm({ who, shops, pick, create, onDone }: NewCouponFormProps) {
   const toast = useToast();
   const onSignedOut = useOnSignedOut();
-  const [draft, setDraft] = useState(() => ({ ...emptyDraft(), businessIds: shops?.length === 1 ? [shops[0]!.id] : [] }));
+  const [draft, setDraft] = useState(() => ({ ...emptyDraft(), businessIds: shops?.length === 1 ? [shops[0]!.id] : (shops ?? []).filter((s) => s.id === pick).map((s) => s.id) }));
   const [modules, setModules] = useState<CouponModule[]>(["pod"]);
   const [busy, setBusy] = useState(false);
   const key = useRef(newIdempotencyKey());

@@ -1,5 +1,6 @@
 "use client";
 
+import { useVisit } from "@/components/vendor/use-visit";
 import { useCallback, useEffect, useState } from "react";
 import { Button, ButtonLink, Icon, Tag } from "@/components/ui";
 import { Empty } from "@/components/social/PostList";
@@ -21,6 +22,7 @@ import stays from "@/components/stays/stays.module.css";
 
 /** Signed out, anyone can look and pick a package; signing in comes before ordering. */
 function GigView({ gig, reviews }: { gig: GigDetail; reviews: Page<Review> | null }) {
+  useVisit(gig.freelancer.businessId);
   const me = useMe();
   const [tier, setTier] = useState<GigTier>(() => pickPackage(gig.packages)?.tier ?? "basic");
   const picked = pickPackage(gig.packages, tier);

@@ -18,6 +18,17 @@ export const vendorUpcoming = async (business?: string) => (await signedIn(() =>
 export const stockAlerts = async (business?: string) => (await signedIn(() => unwrap(api.GET("/v1/vendor/stock-alerts", query(business))))).data;
 export const vendorAlerts = async () => (await signedIn(() => unwrap(api.GET("/v1/vendor/alerts")))).data;
 
+export type ReviewSummary = Data<"/v1/vendor/reviews/summary">;
+export type Customers = Data<"/v1/vendor/customers">;
+export type Visits = Data<"/v1/vendor/visits">;
+export type Found = Data<"/v1/vendor/search">[number];
+export const reviewSummary = async (business?: string) => (await signedIn(() => unwrap(api.GET("/v1/vendor/reviews/summary", query(business))))).data;
+export const vendorCustomers = async (days: { from?: string; to?: string }, business?: string) =>
+  (await signedIn(() => unwrap(api.GET("/v1/vendor/customers", { params: { query: { business, ...days } } })))).data;
+export const vendorVisits = async (days: { from?: string; to?: string }, business?: string) =>
+  (await signedIn(() => unwrap(api.GET("/v1/vendor/visits", { params: { query: { business, ...days } } })))).data;
+export const vendorSearch = async (q: string, business?: string) => (await signedIn(() => unwrap(api.GET("/v1/vendor/search", { params: { query: { q, business } } })))).data;
+
 export type Earnings = Data<"/v1/vendor/earnings">;
 export const vendorEarnings = async (days: { from?: string; to?: string }, business?: string) =>
   (await signedIn(() => unwrap(api.GET("/v1/vendor/earnings", { params: { query: { business, ...days } } })))).data;

@@ -1,5 +1,6 @@
 "use client";
 
+import { useVisit } from "@/components/vendor/use-visit";
 import { useCallback, useEffect, useState } from "react";
 import { Button, ButtonLink, Icon, Tag } from "@/components/ui";
 import { Empty } from "@/components/social/PostList";
@@ -81,6 +82,7 @@ function RoomCard({ room, live, propertyId, canReserve }: { room: RoomView; live
 
 /** Signed out, anyone can look and pick a bed; signing in and KYC come before paying. */
 function PropertyView({ property, reviews }: { property: PropertyDetail; reviews: Page<Review> | null }) {
+  useVisit(property.business.id);
   const photos = property.photos.length ? property.photos : property.photo ? [property.photo] : [];
   const live = property.status === "live";
   const reservable = live && property.canReserve && property.rooms.some((r) => r.status === "live");

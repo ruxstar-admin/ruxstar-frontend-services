@@ -210,8 +210,8 @@ export const reportReview = async (reviewId: string, reason: ReviewReportReason,
 
 // The shop's side: the owner's by business id, the team's by place id (with "Reply to reviews").
 
-export const businessReviews = async (businessId: string, cursor?: string): Promise<Page<ShopReview>> =>
-  pageOf(await signedIn(() => unwrap(api.GET("/v1/vendor/businesses/{id}/reviews", { params: { path: { id: businessId }, query: { cursor } } }))));
+export const businessReviews = async (businessId: string, cursor?: string, unanswered?: boolean): Promise<Page<ShopReview>> =>
+  pageOf(await signedIn(() => unwrap(api.GET("/v1/vendor/businesses/{id}/reviews", { params: { path: { id: businessId }, query: { cursor, ...(unanswered ? { unanswered } : {}) } } }))));
 
 export const replyAsOwner = async (businessId: string, reviewId: string, text: string) =>
   (

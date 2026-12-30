@@ -1,5 +1,6 @@
 "use client";
 
+import { useVisit } from "@/components/vendor/use-visit";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Button, ButtonLink, Icon, Tag } from "@/components/ui";
@@ -130,6 +131,7 @@ function EventView({
   reviews: Page<Review> | null;
   onChanged: () => void;
 }) {
+  useVisit(event.business?.id);
   const signIn = useSignInFirst();
   const [joining, setJoining] = useState(false);
   const [leaving, setLeaving] = useState<MyWait | null>(null);

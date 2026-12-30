@@ -1,5 +1,6 @@
 "use client";
 
+import { useVisit } from "@/components/vendor/use-visit";
 import { useCallback, useEffect, useState } from "react";
 import { Button, ButtonLink, Icon, Tag } from "@/components/ui";
 import { Empty } from "@/components/social/PostList";
@@ -57,6 +58,7 @@ function CourtCard({ court, groundId, canBook }: { court: CourtView; groundId: s
 
 /** Signed out, anyone can look at free slots; signing in comes before paying. */
 function GroundView({ ground, reviews }: { ground: GroundDetail; reviews: Page<Review> | null }) {
+  useVisit(ground.business.id);
   const photos = ground.photos.length ? ground.photos : ground.photo ? [ground.photo] : [];
   const live = ground.status === "live";
   const bookable = live && ground.canBook && ground.courtList.some((c) => c.status === "live");

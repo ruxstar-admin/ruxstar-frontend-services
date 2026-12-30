@@ -1,5 +1,6 @@
 "use client";
 
+import { useVisit } from "@/components/vendor/use-visit";
 import { useCallback, useEffect, useState } from "react";
 import { Button, ButtonLink, Icon, Tag, type IconName } from "@/components/ui";
 import { Empty } from "@/components/social/PostList";
@@ -67,6 +68,7 @@ function StaffCard({ person }: { person: StaffView }) {
 
 /** Signed out, anyone can look at free times; signing in comes before paying. */
 function PlaceView({ place, reviews }: { place: PlaceDetail; reviews: Page<Review> | null }) {
+  useVisit(place.business.id);
   const words = WORDS[place.module];
   const photos = place.photos.length ? place.photos : place.photo ? [place.photo] : [];
   const live = place.status === "live";

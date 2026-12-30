@@ -7,7 +7,7 @@ import { useOnSignedOut } from "@/components/social/session";
 import { SkeletonRows } from "@/app/(social)/notifications/screen";
 import { newIdempotencyKey } from "@/lib/api/client";
 import { createTicket, type ContextType, type SupportCategory, type TicketDetail } from "@/lib/api/support";
-import { CATEGORIES, CONTEXT_TYPES, isCategory, SUBJECT_MAX, SUBJECT_MIN, supportBase, supportErrorText, TEXT_MAX } from "@/lib/support";
+import { CATEGORIES, CONTEXT_TYPES, isCategory, SUBJECT_MAX, ORDER_MAX, ORDER_ROOM, SUBJECT_MIN, supportBase, supportErrorText, TEXT_MAX, withOrder } from "@/lib/support";
 import { attachPhotos, PickedPhotos, useHoldPass } from "./Parts";
 import { PassEnded } from "./SupportList";
 import styles from "./support.module.css";
@@ -30,6 +30,7 @@ function Form({ hold, token, params }: { hold: boolean; token: string | undefine
   const [category, setCategory] = useState<SupportCategory | "">(isCategory(params.category ?? null) ? (params.category as SupportCategory) : "");
   const [subject, setSubject] = useState("");
   const [text, setText] = useState("");
+  const [order, setOrder] = useState("");
   const [photos, setPhotos] = useState<File[]>([]);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -45,7 +46,7 @@ function Form({ hold, token, params }: { hold: boolean; token: string | undefine
     try {
       created = await createTicket(
         token,
-        { category, subject: subject.trim(), text: text.trim(), ...(context ? { context: { type: context.type, id: context.id } } : {}) },
+        { category, subject: subject.trim(), text: withOrder(order, text), ...(context ? { context: { type: context.type, id: context.id } } : {}) },
         key.current,
       );
     } catch (err) {
@@ -105,6 +106,16 @@ function Form({ hold, token, params }: { hold: boolean; token: string | undefine
           placeholder="For example: Payment taken but no order"
           required
         />
+        {context?.type === "business" && (
+          <Input
+            label="Order number (optional)"
+            value={order}
+            onChange={(e) => setOrder(e.target.value)}
+            maxLength={ORDER_MAX}
+            placeholder="For example: 90000013"
+            hint="Don't add bank details, passwords or codes to your message."
+          />
+        )}
         <div className={styles.field}>
           <label className={styles.label} htmlFor="support-text">
             What happened?
@@ -114,11 +125,11 @@ function Form({ hold, token, params }: { hold: boolean; token: string | undefine
             className={styles.textarea}
             value={text}
             onChange={(e) => setText(e.target.value)}
-            maxLength={TEXT_MAX}
+            maxLength={context?.type === "business" ? TEXT_MAX - ORDER_ROOM : TEXT_MAX}
             placeholder="Tell us what you expected and what happened instead. Order numbers and dates help."
             required
           />
-          <span className={styles.faint}>{`${text.length}/${TEXT_MAX}`}</span>
+          <span className={styles.faint}>{`${text.length}/${context?.type === "business" ? TEXT_MAX - ORDER_ROOM : TEXT_MAX}`}</span>
         </div>
         <div className={styles.field}>
           <span className={styles.label}>Photos (optional)</span>
