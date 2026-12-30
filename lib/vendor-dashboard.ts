@@ -1,6 +1,8 @@
 /** What the dashboard's cards say. The app has the same words. */
 
 const INDIA = "Asia/Kolkata";
+/** The day in India, `YYYY-MM-DD`. */
+export const indiaDay = (iso: string) => dayKey(new Date(iso));
 const dayKey = (date: Date) => date.toLocaleDateString("en-CA", { timeZone: INDIA });
 
 /** "Today, 6:00 pm", "Tomorrow", "Fri, 2 Jan, 6:00 pm": in India time. `time` is null for something any time that day. */

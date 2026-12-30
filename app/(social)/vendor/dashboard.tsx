@@ -4,11 +4,14 @@ import Link from "next/link";
 import { ButtonLink, Icon, Tag } from "@/components/ui";
 import { FilterRow, FilterSelect } from "@/components/shop/FilterSelect";
 import { useBusinessChoice } from "@/components/vendor/business-choice";
+import { EarningsCard } from "@/components/vendor/EarningsCard";
 import { DashboardCards } from "@/components/vendor/DashboardCards";
 import { Failed, Loading } from "@/components/vendor/parts";
 import { useLoad } from "@/components/vendor/use-load";
 import { MODULE_LABEL, money } from "@/lib/api/shops";
 import { inStatus, listOf, MISSING_LABEL, myBusinesses, statusOf, vendorPayments } from "@/lib/api/vendor";
+import { indiaDay, whenText } from "@/lib/vendor-dashboard";
+import { nextMoney } from "@/lib/vendor-money";
 import { COUPON_MODULES, COUPON_WHERE, couponBusinesses } from "@/lib/coupons";
 import styles from "@/components/vendor/vendor.module.css";
 
@@ -39,6 +42,8 @@ export function VendorDashboard() {
   const all = businesses.data;
   const chosen = all.find((b) => b.id === business);
   const list = chosen ? [chosen] : all;
+  const next = nextMoney(payments.data?.upcoming ?? []);
+  const held = (payments.data?.upcoming ?? []).filter((u) => u.held);
   const drafts = list.filter((b) => b.status === "draft" && !b.suspension);
 
   return (
@@ -114,6 +119,8 @@ export function VendorDashboard() {
         </div>
       )}
 
+      {list.length > 0 && <EarningsCard key={`money-${business ?? "all"}`} business={business} />}
+
       {payments.data && (
         <Link href="/vendor/payments" className={styles.card}>
           <span className={styles.cardHead}>
@@ -121,9 +128,17 @@ export function VendorDashboard() {
             <Icon name="chevron-right" size={18} />
           </span>
           <dl className={styles.stats}>
-            <Stat value={money(payments.data.balance.available)} label="Available" />
+            <Stat value={money(payments.data.balance.available)} label="Available to withdraw" />
+            <Stat value={money(payments.data.balance.pending)} label="Pending" />
             <Stat value={money(payments.data.balance.paidOut)} label="Paid out" />
           </dl>
+          {next && <span className={styles.rowLine}>{`Next: ${money(next.amount)} from order #${next.orderNo} can be withdrawn from ${whenText(indiaDay(next.availableAt), next.availableAt).replace(/^To/, "to")}`}</span>}
+          {held.length > 0 && (
+            <span className={styles.note}>
+              <Icon name="alert" size={18} />
+              {`${held.length === 1 ? `Order #${held[0]!.orderNo} is` : `${held.length} orders are`} on hold until a problem or return is settled`}
+            </span>
+          )}
           {!payments.data.payoutMethod && (
             <span className={styles.note}>
               <Icon name="alert" size={18} />

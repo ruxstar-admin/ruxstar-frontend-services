@@ -27565,6 +27565,479 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/vendor/earnings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Sales and earnings for a period: in total, for each day and for each business, and today's
+         * @description India's days, both included; the last 30 days when none are given, 366 at most. Money counts on the day it moved: a sale when it was paid, a refund when it was made. A cancelled order is a sale and a refund.
+         */
+        get: {
+            parameters: {
+                query?: {
+                    /** @description MongoDB ObjectId as hex */
+                    business?: string;
+                    /** @description YYYY-MM-DD, India time */
+                    from?: string;
+                    /** @description YYYY-MM-DD, India time */
+                    to?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /**
+                                 * Format: date
+                                 * @description YYYY-MM-DD, India time
+                                 */
+                                from: string;
+                                /**
+                                 * Format: date
+                                 * @description YYYY-MM-DD, India time
+                                 */
+                                to: string;
+                                /** @description Paise customers paid for orders in the period, before refunds */
+                                sales: number;
+                                /** @description How many payments that was */
+                                orders: number;
+                                /** @description Paise taken back from your share for refunds in the period */
+                                refunds: number;
+                                /** @description Paise taken from your share for riders and couriers */
+                                delivery: number;
+                                /** @description Your share after fees, refunds and delivery: the statement's paid, refund and delivery lines added up */
+                                earnings: number;
+                                /** @description Every day of the period, quiet ones too */
+                                days: {
+                                    /**
+                                     * Format: date
+                                     * @description YYYY-MM-DD, India time
+                                     */
+                                    day: string;
+                                    sales: number;
+                                    earnings: number;
+                                }[];
+                                /** @description Those with money in or out, the highest earning first */
+                                businesses: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    /** @description Paise customers paid for orders in the period, before refunds */
+                                    sales: number;
+                                    /** @description How many payments that was */
+                                    orders: number;
+                                    /** @description Paise taken back from your share for refunds in the period */
+                                    refunds: number;
+                                    /** @description Paise taken from your share for riders and couriers */
+                                    delivery: number;
+                                    /** @description Your share after fees, refunds and delivery: the statement's paid, refund and delivery lines added up */
+                                    earnings: number;
+                                }[];
+                                today: {
+                                    /**
+                                     * Format: date
+                                     * @description YYYY-MM-DD, India time
+                                     */
+                                    day: string;
+                                    /** @description Paise customers paid for orders in the period, before refunds */
+                                    sales: number;
+                                    /** @description How many payments that was */
+                                    orders: number;
+                                    /** @description Paise taken back from your share for refunds in the period */
+                                    refunds: number;
+                                    /** @description Paise taken from your share for riders and couriers */
+                                    delivery: number;
+                                    /** @description Your share after fees, refunds and delivery: the statement's paid, refund and delivery lines added up */
+                                    earnings: number;
+                                };
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/vendor/search": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Find your orders, bookings, products and invoices
+         * @description By order number, whole or part, with or without #; by the customer's name; by a product's name; or by an invoice number. Up to 10 of each kind of record, the newest first.
+         */
+        get: {
+            parameters: {
+                query: {
+                    /** @description MongoDB ObjectId as hex */
+                    business?: string;
+                    q: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                kind: "order" | "booking" | "product" | "invoice";
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                /** @description pod is print on demand. turf is sports grounds and courts booked by the slot. shop is local shops that deliver in their city. grocery is grocery stores that deliver in slots or as soon as possible. gigs is a freelancer's profile, made with POST /v1/gigs/me rather than here. salon is salons and spas, clinic is clinics and hospitals; both are booked by appointment. halls is function halls and banquets, booked by the date and session. gym is gyms and fitness centres, sold as memberships */
+                                module: "pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "grocery" | "gigs" | "salon" | "clinic" | "halls" | "gym";
+                                /** @description The event or course of a booking */
+                                listingId: string | null;
+                                title: string;
+                                detail: string;
+                                business: string;
+                                /** @description MongoDB ObjectId as hex */
+                                businessId: string;
+                            }[];
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/vendor/customers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * How many customers were new and how many came back, for a period
+         * @description Each customer counts once. New: their first purchase was in the period. Returning: they had bought before it. A purchase is one paid for and not refunded in full. For a business, only purchases there count; the total looks at all of them together, so a customer of two businesses counts once.
+         */
+        get: {
+            parameters: {
+                query?: {
+                    /** @description MongoDB ObjectId as hex */
+                    business?: string;
+                    /** @description YYYY-MM-DD, India time */
+                    from?: string;
+                    /** @description YYYY-MM-DD, India time */
+                    to?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /**
+                                 * Format: date
+                                 * @description YYYY-MM-DD, India time
+                                 */
+                                from: string;
+                                /**
+                                 * Format: date
+                                 * @description YYYY-MM-DD, India time
+                                 */
+                                to: string;
+                                new: number;
+                                returning: number;
+                                businesses: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    new: number;
+                                    returning: number;
+                                }[];
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/vendor/businesses/{id}/visit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Count one opening of a live business's public page
+         * @description No sign-in needed. `device` is a random code the website or app made for this device. The owner's own visits aren't counted.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        device: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @enum {boolean} */
+                                done: true;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/vendor/visits": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Views, visitors and how many of them bought, for a period
+         * @description `since` is the first day Ruxstar counted any visit, or null before that: earlier days have no numbers, which isn't the same as no visits. A purchase is one paid for and not refunded in full, at the business visited.
+         */
+        get: {
+            parameters: {
+                query?: {
+                    /** @description MongoDB ObjectId as hex */
+                    business?: string;
+                    /** @description YYYY-MM-DD, India time */
+                    from?: string;
+                    /** @description YYYY-MM-DD, India time */
+                    to?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /**
+                                 * Format: date
+                                 * @description YYYY-MM-DD, India time
+                                 */
+                                from: string;
+                                /**
+                                 * Format: date
+                                 * @description YYYY-MM-DD, India time
+                                 */
+                                to: string;
+                                since: string | null;
+                                /** @description Times the page was opened */
+                                views: number;
+                                /** @description Different people or devices */
+                                visitors: number;
+                                /** @description Visitors who bought after visiting, in the same days */
+                                buyers: number;
+                                businesses: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    /** @description Times the page was opened */
+                                    views: number;
+                                    /** @description Different people or devices */
+                                    visitors: number;
+                                    /** @description Visitors who bought after visiting, in the same days */
+                                    buyers: number;
+                                }[];
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/vendor/coupons": {
         parameters: {
             query?: never;
@@ -48795,6 +49268,83 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/vendor/reviews/summary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Your rating over all reviews, and how many have no reply yet
+         * @description The average is over every review, not over each business's average.
+         */
+        get: {
+            parameters: {
+                query?: {
+                    /** @description MongoDB ObjectId as hex */
+                    business?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                average: number | null;
+                                count: number;
+                                unanswered: number;
+                                businesses: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    average: number | null;
+                                    count: number;
+                                    unanswered: number;
+                                }[];
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/vendor/businesses/{id}/reviews": {
         parameters: {
             query?: never;
@@ -48811,6 +49361,8 @@ export interface paths {
                 query?: {
                     cursor?: string;
                     limit?: number;
+                    /** @description Only those you haven't replied to */
+                    unanswered?: boolean;
                 };
                 header?: never;
                 path: {

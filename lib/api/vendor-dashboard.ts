@@ -17,3 +17,7 @@ export const vendorHighlights = async (business?: string) => (await signedIn(() 
 export const vendorUpcoming = async (business?: string) => (await signedIn(() => unwrap(api.GET("/v1/vendor/upcoming", query(business))))).data;
 export const stockAlerts = async (business?: string) => (await signedIn(() => unwrap(api.GET("/v1/vendor/stock-alerts", query(business))))).data;
 export const vendorAlerts = async () => (await signedIn(() => unwrap(api.GET("/v1/vendor/alerts")))).data;
+
+export type Earnings = Data<"/v1/vendor/earnings">;
+export const vendorEarnings = async (days: { from?: string; to?: string }, business?: string) =>
+  (await signedIn(() => unwrap(api.GET("/v1/vendor/earnings", { params: { query: { business, ...days } } })))).data;
