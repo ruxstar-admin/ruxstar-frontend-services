@@ -275,6 +275,10 @@ export function statusOf(b: Business): { label: string; tone: "neutral" | "succe
   return b.open ? { label: "Open", tone: "success" } : { label: "Closed", tone: "neutral" };
 }
 
+export type StatusFilter = "open" | "closed" | "draft";
+/** The dashboard's three counts; on hold and paused are in none of them. */
+export const inStatus = (b: Business, status: StatusFilter) => statusOf(b).label.toLowerCase() === status;
+
 /** "a, b and c" */
 export const listOf = (items: string[]) => (items.length < 2 ? (items[0] ?? "") : `${items.slice(0, -1).join(", ")} and ${items.at(-1)}`);
 

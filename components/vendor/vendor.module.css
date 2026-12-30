@@ -1157,3 +1157,38 @@ button.payRow:hover {
   align-items: flex-end;
   gap: var(--space-3);
 }
+
+/* A count that opens the list it counted. */
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(104px, 1fr));
+  gap: var(--space-3);
+}
+
+.tile {
+  display: grid;
+  gap: 2px;
+  padding: var(--space-4);
+  color: inherit;
+  text-decoration: none;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+}
+
+.tile:hover {
+  border-color: var(--ink-3);
+}
+
+.tileValue {
+  font: 700 24px/30px var(--font);
+  font-variant-numeric: tabular-nums;
+}
+
+.tileLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font: var(--type-caption);
+  color: var(--ink-2);
+}

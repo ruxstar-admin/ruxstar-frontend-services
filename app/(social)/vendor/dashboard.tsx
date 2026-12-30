@@ -7,9 +7,15 @@ import { useBusinessChoice } from "@/components/vendor/business-choice";
 import { Failed, Loading } from "@/components/vendor/parts";
 import { useLoad } from "@/components/vendor/use-load";
 import { MODULE_LABEL, money } from "@/lib/api/shops";
-import { canOpen, listOf, MISSING_LABEL, myBusinesses, statusOf, vendorPayments } from "@/lib/api/vendor";
+import { inStatus, listOf, MISSING_LABEL, myBusinesses, statusOf, vendorPayments } from "@/lib/api/vendor";
 import { COUPON_MODULES, COUPON_WHERE, couponBusinesses } from "@/lib/coupons";
 import styles from "@/components/vendor/vendor.module.css";
+
+const COUNTS = [
+  { status: "open", label: "Open" },
+  { status: "closed", label: "Closed" },
+  { status: "draft", label: "Drafts" },
+] as const;
 
 function Stat({ value, label }: { value: string; label: string }) {
   return (
@@ -33,8 +39,6 @@ export function VendorDashboard() {
   const chosen = all.find((b) => b.id === business);
   const list = chosen ? [chosen] : all;
   const drafts = list.filter((b) => b.status === "draft" && !b.suspension);
-  const openable = list.filter(canOpen);
-  const open = openable.filter((b) => b.open).length;
 
   return (
     <div className={styles.page}>
@@ -64,12 +68,16 @@ export function VendorDashboard() {
               </span>
             </Link>
           ) : (
-            <div className={styles.card}>
-              <dl className={styles.stats}>
-                <Stat value={String(open)} label="Open" />
-                <Stat value={String(openable.length - open)} label="Closed" />
-                <Stat value={String(drafts.length)} label="Drafts" />
-              </dl>
+            <div className={styles.tiles}>
+              {COUNTS.map(({ status, label }) => (
+                <Link key={status} href={`/vendor/businesses?status=${status}`} className={styles.tile}>
+                  <span className={styles.tileValue}>{list.filter((b) => inStatus(b, status)).length}</span>
+                  <span className={styles.tileLabel}>
+                    {label}
+                    <Icon name="chevron-right" size={16} />
+                  </span>
+                </Link>
+              ))}
             </div>
           )}
 

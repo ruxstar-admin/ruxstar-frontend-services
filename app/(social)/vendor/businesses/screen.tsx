@@ -2,15 +2,22 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { BetaTag, ButtonLink, Icon, Tag } from "@/components/ui";
+import { BetaTag, Button, ButtonLink, Icon, Tag } from "@/components/ui";
 import { Empty } from "@/components/social/PostList";
 import { useOnSignedOut } from "@/components/social/session";
-import { Cover, Failed, Loading, Toggle } from "@/components/vendor/parts";
+import { useFilters } from "@/components/vendor/use-filters";
+import { Back, Cover, Failed, Loading, Toggle } from "@/components/vendor/parts";
 import { useLoad } from "@/components/vendor/use-load";
 import { formError } from "@/lib/api/account";
 import { betaModules, MODULE_LABEL } from "@/lib/api/shops";
-import { canOpen, myBusinesses, setBusinessOpen, statusOf, vendorCatalog, type Business } from "@/lib/api/vendor";
+import { canOpen, inStatus, myBusinesses, setBusinessOpen, statusOf, vendorCatalog, type Business } from "@/lib/api/vendor";
 import styles from "@/components/vendor/vendor.module.css";
+
+const STATUSES = [
+  { status: "open", label: "Open", none: "No open businesses" },
+  { status: "closed", label: "Closed", none: "No closed businesses" },
+  { status: "draft", label: "Drafts", none: "No drafts" },
+] as const;
 
 /** Matches the API's cap. */
 const MAX_BUSINESSES = 10;
@@ -28,6 +35,8 @@ export function BusinessesScreen() {
   const beta = betaModules(catalog.data?.categories ?? []);
   const [busy, setBusy] = useState<Set<string>>(new Set());
   const [failure, setFailure] = useState<string | null>(null);
+  const [params, setFilters] = useFilters();
+  const filter = STATUSES.find((s) => s.status === params.get("status"));
 
   if (error && !data) return <Failed error={error} onRetry={reload} />;
   if (!data) return <Loading />;
@@ -57,9 +66,11 @@ export function BusinessesScreen() {
   };
 
   const canAdd = data.length < MAX_BUSINESSES;
+  const shown = filter ? data.filter((b) => inStatus(b, filter.status)) : data;
 
   return (
     <div className={styles.page}>
+      {filter && <Back href="/vendor">Dashboard</Back>}
       <div className={styles.head}>
         <h1 className={styles.title}>Businesses</h1>
         {canAdd && data.length > 0 && (
@@ -73,9 +84,27 @@ export function BusinessesScreen() {
           {failure}
         </p>
       )}
-      {data.length ? (
+      {data.length > 0 && (
+        <div className={styles.chips} role="group" aria-label="Which businesses">
+          <button type="button" className={styles.chip} aria-pressed={!filter} onClick={() => setFilters({ status: undefined })}>
+            {`All (${data.length})`}
+          </button>
+          {STATUSES.map((s) => (
+            <button key={s.status} type="button" className={styles.chip} aria-pressed={filter === s} onClick={() => setFilters({ status: s.status })}>
+              {`${s.label} (${data.filter((b) => inStatus(b, s.status)).length})`}
+            </button>
+          ))}
+        </div>
+      )}
+      {filter && data.length > 0 && !shown.length ? (
+        <Empty title={filter.none}>
+          <Button variant="secondary" onClick={() => setFilters({ status: undefined })}>
+            Show all businesses
+          </Button>
+        </Empty>
+      ) : data.length ? (
         <ul className={styles.businessGrid}>
-          {data.map((b) => {
+          {shown.map((b) => {
             const status = statusOf(b);
             const switchable = canOpen(b);
             return (
