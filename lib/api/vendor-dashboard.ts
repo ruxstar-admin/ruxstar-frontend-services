@@ -27,6 +27,9 @@ export const vendorCustomers = async (days: { from?: string; to?: string }, busi
   (await signedIn(() => unwrap(api.GET("/v1/vendor/customers", { params: { query: { business, ...days } } })))).data;
 export const vendorVisits = async (days: { from?: string; to?: string }, business?: string) =>
   (await signedIn(() => unwrap(api.GET("/v1/vendor/visits", { params: { query: { business, ...days } } })))).data;
+export type Demand = Data<"/v1/vendor/demand">;
+/** When people look and what they buy near the vendor's businesses, added up. */
+export const vendorDemand = async (business?: string) => (await signedIn(() => unwrap(api.GET("/v1/vendor/demand", query(business))))).data;
 export const vendorSearch = async (q: string, business?: string) => (await signedIn(() => unwrap(api.GET("/v1/vendor/search", { params: { query: { q, business } } })))).data;
 
 export type Earnings = Data<"/v1/vendor/earnings">;

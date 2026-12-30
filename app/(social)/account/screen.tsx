@@ -400,6 +400,19 @@ export function AccountScreen() {
           )}
 
           {user && (
+            <Setting id="interests" title="Your interests" description="What you see more of in your feed.">
+              <div className={`${styles.panel} ${styles.devices}`}>
+                <div className={styles.device}>
+                  <p className={styles.muted}>Pick what you like. Only you can see this.</p>
+                  <ButtonLink href="/interests" variant="secondary">
+                    Open
+                  </ButtonLink>
+                </div>
+              </div>
+            </Setting>
+          )}
+
+          {user && (
             <Setting id="blocked" title="Blocked accounts" description="People you blocked can't see your posts, comment, follow or message you.">
               <div className={`${styles.panel} ${styles.devices}`}>
                 <div className={styles.device}>

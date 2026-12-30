@@ -22105,7 +22105,7 @@ export interface paths {
         };
         /**
          * The feed: For you, or Following
-         * @description `for_you` (the default) is the last week's posts ranked by likes and comments, newer first, with people you follow boosted; older posts follow, newest first. `following` is posts by people you follow, and yours, newest first. Both include the posts of communities you are a member of (`community` names it), and leave out anyone you blocked or who blocked you.
+         * @description `for_you` (the default) is the last week's posts ranked by likes and comments, newer first, with people you follow, your interests and new creators boosted; older posts follow, newest first. `following` is posts by people you follow, and yours, newest first. Both include the posts of communities you are a member of (`community` names it), and leave out anyone you blocked or who blocked you, and posts you said you're not interested in.
          */
         get: {
             parameters: {
@@ -24271,6 +24271,250 @@ export interface paths {
                 };
             };
         };
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/social/posts/{id}/not-interested": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Not interested in a post
+         * @description It leaves your feed and you see less from its author. Nobody is told, and it still opens from a link.
+         */
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                notInterested: boolean;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        post?: never;
+        /**
+         * Undo not interested
+         * @description It leaves your feed and you see less from its author. Nobody is told, and it still opens from a link.
+         */
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                notInterested: boolean;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/social/interests": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** What you picked to see more of, and what can be picked */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                picked: ("pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "gigs" | "salon" | "clinic" | "halls" | "gym" | "grocery")[];
+                                /** @description Everything that can be picked, in order */
+                                options: {
+                                    key: "pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "gigs" | "salon" | "clinic" | "halls" | "gym" | "grocery";
+                                    label: string;
+                                }[];
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        /**
+         * Pick what you want to see more of
+         * @description Posts about them come higher in For you. Only you can see your interests.
+         */
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** @description Replaces the list; empty clears it */
+                        picked: ("pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "gigs" | "salon" | "clinic" | "halls" | "gym" | "grocery")[];
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                picked: ("pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "gigs" | "salon" | "clinic" | "halls" | "gym" | "grocery")[];
+                                /** @description Everything that can be picked, in order */
+                                options: {
+                                    key: "pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "gigs" | "salon" | "clinic" | "halls" | "gym" | "grocery";
+                                    label: string;
+                                }[];
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -31199,6 +31443,80 @@ export interface paths {
                                     visitors: number;
                                     /** @description Visitors who bought after visiting, in the same days */
                                     buyers: number;
+                                }[];
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/vendor/demand": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * When people look and what they buy near your businesses
+         * @description The last four weeks, added up. Nothing is said about fewer than 10 people, or an area with fewer than 3 other owners, and no customer or shop is ever named. Empty when there is too little to say.
+         */
+        get: {
+            parameters: {
+                query?: {
+                    business?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                tips: {
+                                    business: {
+                                        id: string;
+                                        name: string;
+                                    };
+                                    title: string;
+                                    /** @description What they could do about it */
+                                    detail: string;
                                 }[];
                             };
                             meta: {

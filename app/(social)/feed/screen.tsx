@@ -32,6 +32,7 @@ function Tab({ tab, posted }: { tab: FeedTab; posted: Post | null }) {
   return (
     <PostList
       pages={pages}
+      canDismiss
       empty={
         tab === "following" ? (
           <Empty title="No one to show yet">

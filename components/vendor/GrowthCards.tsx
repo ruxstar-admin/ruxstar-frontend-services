@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { FilterRow, FilterSelect } from "@/components/shop/FilterSelect";
 import { Icon } from "@/components/ui";
-import { reviewSummary, vendorCustomers, vendorVisits } from "@/lib/api/vendor-dashboard";
+import { reviewSummary, vendorCustomers, vendorDemand, vendorVisits } from "@/lib/api/vendor-dashboard";
 import { conversionText, ratingText, visitsCounted } from "@/lib/vendor-growth";
 import { dayName, lastDays, PERIODS } from "@/lib/vendor-money";
 import { Failed, Loading } from "./parts";
@@ -47,6 +47,29 @@ function Ratings({ business }: { business?: string }) {
   );
 }
 
+/** Tips from demand nearby. Nothing shows until enough people are behind a number. */
+function DemandTips({ business }: { business?: string }) {
+  const { data } = useLoad(() => vendorDemand(business));
+  if (!data?.tips.length) return null;
+  const several = new Set(data.tips.map((t) => t.business.id)).size > 1;
+  return (
+    <>
+      <h2 className={styles.overline}>Demand near you</h2>
+      <div className={styles.card}>
+        <ul className={styles.rows}>
+          {data.tips.map((t) => (
+            <li key={`${t.business.id}|${t.title}`} className={styles.rowText}>
+              <span className={styles.rowTitle}>{t.title}</span>
+              <span className={styles.rowLine}>{several ? `${t.business.name} · ${t.detail}` : t.detail}</span>
+            </li>
+          ))}
+        </ul>
+        <p className={styles.faint}>From the last 4 weeks, added up. We never show single customers or shops.</p>
+      </div>
+    </>
+  );
+}
+
 /** Ratings, new and returning customers, and page visits with how many bought. Same as the app. */
 export function GrowthCards({ business }: { business?: string }) {
   const [period, setPeriod] = useState("30");
@@ -61,6 +84,7 @@ export function GrowthCards({ business }: { business?: string }) {
   return (
     <>
       <Ratings business={business} />
+      <DemandTips business={business} />
 
       <h2 className={styles.overline}>Customers and visits</h2>
       <FilterRow label="Which days">

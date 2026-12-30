@@ -145,6 +145,15 @@ export const setLike = async (postId: string, on: boolean) =>
 export const setSave = async (postId: string, on: boolean) =>
   (await signedIn(() => unwrap(on ? api.PUT("/v1/social/posts/{id}/save", id(postId)) : api.DELETE("/v1/social/posts/{id}/save", id(postId))))).data;
 
+/** It leaves your feed and you see less from its author. Nobody is told. */
+export const notInterested = async (postId: string) => (await signedIn(() => unwrap(api.PUT("/v1/social/posts/{id}/not-interested", id(postId))))).data;
+
+export type Interests = Json<"/v1/social/interests", "get">["data"];
+export type Interest = Interests["picked"][number];
+/** What someone picked to see more of, and what can be picked. */
+export const getInterests = async () => (await signedIn(() => unwrap(api.GET("/v1/social/interests")))).data;
+export const setInterests = async (picked: Interest[]) => (await signedIn(() => unwrap(api.PUT("/v1/social/interests", { body: { picked } })))).data;
+
 /** Answers the report's reference, to quote to support. */
 export const reportPost = async (postId: string, reason: ReportReason) =>
   (await signedIn(() => unwrap(api.POST("/v1/social/posts/{id}/report", { ...id(postId), body: { reason } })))).data.reference;

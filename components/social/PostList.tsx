@@ -11,7 +11,7 @@ import styles from "./social.module.css";
 type Pages = ReturnType<typeof usePages<Post>>;
 
 /** Posts with endless scroll. Edits and deletes from a card update the list in place. `canRemove`, `canAnnounce`: a community's admins. */
-export function PostList({ pages, empty, canRemove, canAnnounce }: { pages: Pages; empty: ReactNode; canRemove?: boolean; canAnnounce?: boolean }) {
+export function PostList({ pages, empty, canRemove, canAnnounce, canDismiss }: { pages: Pages; empty: ReactNode; canRemove?: boolean; canAnnounce?: boolean; canDismiss?: boolean }) {
   const { items, setItems, loading, loadingMore, hasMore, error, more, reload } = pages;
   const sentinel = useNearEnd(more, hasMore && !error);
 
@@ -43,7 +43,7 @@ export function PostList({ pages, empty, canRemove, canAnnounce }: { pages: Page
   return (
     <div>
       {items.map((post, i) => (
-        <PostCard key={post.id} post={post} onChange={change} onRemove={remove} eager={i < 2} canRemove={canRemove} canAnnounce={canAnnounce} />
+        <PostCard key={post.id} post={post} onChange={change} onRemove={remove} eager={i < 2} canRemove={canRemove} canAnnounce={canAnnounce} canDismiss={canDismiss} />
       ))}
       {hasMore && <div ref={sentinel} className={styles.sentinel} aria-hidden />}
       {loadingMore && <PostSkeleton />}

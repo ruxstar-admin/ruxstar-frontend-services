@@ -7,7 +7,7 @@ import { VerifiedTick } from "@/components/kyc/VerifiedTick";
 import { Avatar } from "@/components/profile/Avatar";
 import { Button, ButtonLink, Icon, Switch, Tag, useToast } from "@/components/ui";
 import { formError } from "@/lib/api/account";
-import { deletePost, editPost, POST_TEXT_MAX, REPORT_REASONS, reportPost, setAnnouncement, setLike, setSave, type Post, type ReportReason } from "@/lib/api/social";
+import { deletePost, editPost, notInterested, POST_TEXT_MAX, REPORT_REASONS, reportPost, setAnnouncement, setLike, setSave, type Post, type ReportReason } from "@/lib/api/social";
 import { listingOf } from "@/lib/listings";
 import { ago, compact, exact } from "@/lib/time";
 import { Mentions } from "./Mentions";
@@ -31,6 +31,8 @@ interface PostCardProps {
   canRemove?: boolean;
   /** A community's admins (a club's heads) mark its posts as announcements. */
   canAnnounce?: boolean;
+  /** In the feed: "Not interested" takes a post out of it. */
+  canDismiss?: boolean;
 }
 
 const EVENT_STATUS = { sold_out: "Sold out", ended: "Event over", cancelled: "Cancelled" } as const;
@@ -44,6 +46,7 @@ function Menu({
   onRemove,
   canRemove,
   canAnnounce,
+  canDismiss,
 }: {
   post: Post;
   onEdit: () => void;
@@ -51,6 +54,7 @@ function Menu({
   onRemove: (id: string) => void;
   canRemove?: boolean;
   canAnnounce?: boolean;
+  canDismiss?: boolean;
 }) {
   const toast = useToast();
   const onSignedOut = useOnSignedOut();
@@ -173,6 +177,17 @@ function Menu({
                     <Icon name="trash" size={18} /> Remove
                   </button>
                 )}
+                {canDismiss && (
+                  <button
+                    type="button"
+                    role="menuitem"
+                    className={styles.menuItem}
+                    disabled={busy}
+                    onClick={() => run(() => notInterested(post.id), () => (onRemove(post.id), toast("Got it. You’ll see less like this.")))}
+                  >
+                    <Icon name="close" size={18} /> Not interested
+                  </button>
+                )}
                 <button type="button" role="menuitem" className={styles.menuItem} onClick={() => setView("report")}>
                   <Icon name="flag" size={18} /> Report
                 </button>
@@ -289,7 +304,7 @@ function Editor({ post, onDone }: { post: Post; onDone: (post?: Post) => void })
 }
 
 /** One post: author, text, photos, and like, comment, share and save. Likes and saves show at once and undo on failure. */
-export const PostCard = memo(function PostCard({ post, onChange, onRemove, eager, onComment, canRemove, canAnnounce }: PostCardProps) {
+export const PostCard = memo(function PostCard({ post, onChange, onRemove, eager, onComment, canRemove, canAnnounce, canDismiss }: PostCardProps) {
   const me = useMe();
   const toast = useToast();
   const signInFirst = useSignInFirst();
@@ -363,7 +378,7 @@ export const PostCard = memo(function PostCard({ post, onChange, onRemove, eager
             </span>
           </span>
         </Link>
-        {me && <Menu post={post} onEdit={() => setEditing(true)} onChange={onChange} onRemove={onRemove} canRemove={canRemove} canAnnounce={canAnnounce} />}
+        {me && <Menu post={post} onEdit={() => setEditing(true)} onChange={onChange} onRemove={onRemove} canRemove={canRemove} canAnnounce={canAnnounce} canDismiss={canDismiss} />}
       </header>
 
       {post.community && (
