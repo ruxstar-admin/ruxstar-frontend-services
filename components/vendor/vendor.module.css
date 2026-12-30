@@ -1192,3 +1192,29 @@ button.payRow:hover {
   font: var(--type-caption);
   color: var(--ink-2);
 }
+
+/* How much of a draft's setup is done. */
+.progress {
+  display: block;
+  width: 100%;
+  height: 6px;
+  overflow: hidden;
+  appearance: none;
+  background: var(--line);
+  border: 0;
+  border-radius: 3px;
+}
+
+.progress::-webkit-progress-bar {
+  background: var(--line);
+}
+
+.progress::-webkit-progress-value {
+  background: var(--accent);
+  border-radius: 3px;
+}
+
+.progress::-moz-progress-bar {
+  background: var(--accent);
+  border-radius: 3px;
+}

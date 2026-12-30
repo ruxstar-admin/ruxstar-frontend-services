@@ -28038,6 +28038,218 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/vendor/signup-draft": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The business you started adding, or null */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                module: ("pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "grocery" | "gigs" | "salon" | "clinic" | "halls" | "gym") | null;
+                                type: ("print_shop" | "concert" | "sports_event" | "meetup" | "coaching" | "pg" | "hostel" | "coliving" | "turf" | "sports_complex" | "court" | "clothing" | "electronics" | "grocery" | "gifts" | "bakery" | "general_store" | "supermarket" | "kirana" | "fruits_vegetables" | "dairy" | "freelancer" | "salon" | "spa" | "barber" | "beauty_parlour" | "clinic" | "dental" | "hospital" | "diagnostic" | "function_hall" | "banquet_hall" | "convention_centre" | "party_hall" | "gym" | "fitness_studio") | null;
+                                values: {
+                                    name: string;
+                                    phone: string;
+                                    description: string;
+                                    state: string;
+                                    city: string;
+                                    doorNo: string;
+                                    building: string;
+                                    street: string;
+                                    area: string;
+                                    pincode: string;
+                                    point: {
+                                        lat: number;
+                                        lng: number;
+                                    } | null;
+                                };
+                            } | null;
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        /**
+         * Save the business you're adding, to finish later
+         * @description One each, kept 90 days after the last save. It creates and publishes nothing, and agrees to nothing: the terms are agreed when the business is created, which removes this.
+         */
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        module: ("pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "grocery" | "gigs" | "salon" | "clinic" | "halls" | "gym") | null;
+                        type: ("print_shop" | "concert" | "sports_event" | "meetup" | "coaching" | "pg" | "hostel" | "coliving" | "turf" | "sports_complex" | "court" | "clothing" | "electronics" | "grocery" | "gifts" | "bakery" | "general_store" | "supermarket" | "kirana" | "fruits_vegetables" | "dairy" | "freelancer" | "salon" | "spa" | "barber" | "beauty_parlour" | "clinic" | "dental" | "hospital" | "diagnostic" | "function_hall" | "banquet_hall" | "convention_centre" | "party_hall" | "gym" | "fitness_studio") | null;
+                        values: {
+                            name: string;
+                            phone: string;
+                            description: string;
+                            state: string;
+                            city: string;
+                            doorNo: string;
+                            building: string;
+                            street: string;
+                            area: string;
+                            pincode: string;
+                            point: {
+                                lat: number;
+                                lng: number;
+                            } | null;
+                        };
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                module: ("pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "grocery" | "gigs" | "salon" | "clinic" | "halls" | "gym") | null;
+                                type: ("print_shop" | "concert" | "sports_event" | "meetup" | "coaching" | "pg" | "hostel" | "coliving" | "turf" | "sports_complex" | "court" | "clothing" | "electronics" | "grocery" | "gifts" | "bakery" | "general_store" | "supermarket" | "kirana" | "fruits_vegetables" | "dairy" | "freelancer" | "salon" | "spa" | "barber" | "beauty_parlour" | "clinic" | "dental" | "hospital" | "diagnostic" | "function_hall" | "banquet_hall" | "convention_centre" | "party_hall" | "gym" | "fitness_studio") | null;
+                                values: {
+                                    name: string;
+                                    phone: string;
+                                    description: string;
+                                    state: string;
+                                    city: string;
+                                    doorNo: string;
+                                    building: string;
+                                    street: string;
+                                    area: string;
+                                    pincode: string;
+                                    point: {
+                                        lat: number;
+                                        lng: number;
+                                    } | null;
+                                };
+                            } | null;
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        post?: never;
+        /** Forget the business you started adding */
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @enum {boolean} */
+                                done: true;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/vendor/coupons": {
         parameters: {
             query?: never;
@@ -49891,6 +50103,12 @@ export interface paths {
                                 moduleLive: boolean;
                                 /** @description What is still needed before it can be published */
                                 missing: ("photo" | "phone" | "location" | "products" | "area" | "pricing" | "gstin")[];
+                                /** @description Everything it needs to be published, in the order to set it up */
+                                setup: {
+                                    /** @description products, area and pricing are for print on demand; gstin when Ruxstar needs one for this category */
+                                    item: "photo" | "phone" | "location" | "products" | "area" | "pricing" | "gstin";
+                                    done: boolean;
+                                }[];
                                 suspension: {
                                     reason: string;
                                     /** Format: date-time */
@@ -50087,6 +50305,12 @@ export interface paths {
                                 moduleLive: boolean;
                                 /** @description What is still needed before it can be published */
                                 missing: ("photo" | "phone" | "location" | "products" | "area" | "pricing" | "gstin")[];
+                                /** @description Everything it needs to be published, in the order to set it up */
+                                setup: {
+                                    /** @description products, area and pricing are for print on demand; gstin when Ruxstar needs one for this category */
+                                    item: "photo" | "phone" | "location" | "products" | "area" | "pricing" | "gstin";
+                                    done: boolean;
+                                }[];
                                 suspension: {
                                     reason: string;
                                     /** Format: date-time */
@@ -50263,6 +50487,12 @@ export interface paths {
                                 moduleLive: boolean;
                                 /** @description What is still needed before it can be published */
                                 missing: ("photo" | "phone" | "location" | "products" | "area" | "pricing" | "gstin")[];
+                                /** @description Everything it needs to be published, in the order to set it up */
+                                setup: {
+                                    /** @description products, area and pricing are for print on demand; gstin when Ruxstar needs one for this category */
+                                    item: "photo" | "phone" | "location" | "products" | "area" | "pricing" | "gstin";
+                                    done: boolean;
+                                }[];
                                 suspension: {
                                     reason: string;
                                     /** Format: date-time */
@@ -50510,6 +50740,12 @@ export interface paths {
                                 moduleLive: boolean;
                                 /** @description What is still needed before it can be published */
                                 missing: ("photo" | "phone" | "location" | "products" | "area" | "pricing" | "gstin")[];
+                                /** @description Everything it needs to be published, in the order to set it up */
+                                setup: {
+                                    /** @description products, area and pricing are for print on demand; gstin when Ruxstar needs one for this category */
+                                    item: "photo" | "phone" | "location" | "products" | "area" | "pricing" | "gstin";
+                                    done: boolean;
+                                }[];
                                 suspension: {
                                     reason: string;
                                     /** Format: date-time */
@@ -50746,6 +50982,12 @@ export interface paths {
                                 moduleLive: boolean;
                                 /** @description What is still needed before it can be published */
                                 missing: ("photo" | "phone" | "location" | "products" | "area" | "pricing" | "gstin")[];
+                                /** @description Everything it needs to be published, in the order to set it up */
+                                setup: {
+                                    /** @description products, area and pricing are for print on demand; gstin when Ruxstar needs one for this category */
+                                    item: "photo" | "phone" | "location" | "products" | "area" | "pricing" | "gstin";
+                                    done: boolean;
+                                }[];
                                 suspension: {
                                     reason: string;
                                     /** Format: date-time */
@@ -50923,6 +51165,12 @@ export interface paths {
                                 moduleLive: boolean;
                                 /** @description What is still needed before it can be published */
                                 missing: ("photo" | "phone" | "location" | "products" | "area" | "pricing" | "gstin")[];
+                                /** @description Everything it needs to be published, in the order to set it up */
+                                setup: {
+                                    /** @description products, area and pricing are for print on demand; gstin when Ruxstar needs one for this category */
+                                    item: "photo" | "phone" | "location" | "products" | "area" | "pricing" | "gstin";
+                                    done: boolean;
+                                }[];
                                 suspension: {
                                     reason: string;
                                     /** Format: date-time */
@@ -51106,6 +51354,12 @@ export interface paths {
                                 moduleLive: boolean;
                                 /** @description What is still needed before it can be published */
                                 missing: ("photo" | "phone" | "location" | "products" | "area" | "pricing" | "gstin")[];
+                                /** @description Everything it needs to be published, in the order to set it up */
+                                setup: {
+                                    /** @description products, area and pricing are for print on demand; gstin when Ruxstar needs one for this category */
+                                    item: "photo" | "phone" | "location" | "products" | "area" | "pricing" | "gstin";
+                                    done: boolean;
+                                }[];
                                 suspension: {
                                     reason: string;
                                     /** Format: date-time */
@@ -51286,6 +51540,12 @@ export interface paths {
                                 moduleLive: boolean;
                                 /** @description What is still needed before it can be published */
                                 missing: ("photo" | "phone" | "location" | "products" | "area" | "pricing" | "gstin")[];
+                                /** @description Everything it needs to be published, in the order to set it up */
+                                setup: {
+                                    /** @description products, area and pricing are for print on demand; gstin when Ruxstar needs one for this category */
+                                    item: "photo" | "phone" | "location" | "products" | "area" | "pricing" | "gstin";
+                                    done: boolean;
+                                }[];
                                 suspension: {
                                     reason: string;
                                     /** Format: date-time */
@@ -51467,6 +51727,12 @@ export interface paths {
                                 moduleLive: boolean;
                                 /** @description What is still needed before it can be published */
                                 missing: ("photo" | "phone" | "location" | "products" | "area" | "pricing" | "gstin")[];
+                                /** @description Everything it needs to be published, in the order to set it up */
+                                setup: {
+                                    /** @description products, area and pricing are for print on demand; gstin when Ruxstar needs one for this category */
+                                    item: "photo" | "phone" | "location" | "products" | "area" | "pricing" | "gstin";
+                                    done: boolean;
+                                }[];
                                 suspension: {
                                     reason: string;
                                     /** Format: date-time */
@@ -51648,6 +51914,12 @@ export interface paths {
                                 moduleLive: boolean;
                                 /** @description What is still needed before it can be published */
                                 missing: ("photo" | "phone" | "location" | "products" | "area" | "pricing" | "gstin")[];
+                                /** @description Everything it needs to be published, in the order to set it up */
+                                setup: {
+                                    /** @description products, area and pricing are for print on demand; gstin when Ruxstar needs one for this category */
+                                    item: "photo" | "phone" | "location" | "products" | "area" | "pricing" | "gstin";
+                                    done: boolean;
+                                }[];
                                 suspension: {
                                     reason: string;
                                     /** Format: date-time */
@@ -108461,6 +108733,12 @@ export interface paths {
                                 moduleLive: boolean;
                                 /** @description What is still needed before it can be published */
                                 missing: ("photo" | "phone" | "location" | "products" | "area" | "pricing" | "gstin")[];
+                                /** @description Everything it needs to be published, in the order to set it up */
+                                setup: {
+                                    /** @description products, area and pricing are for print on demand; gstin when Ruxstar needs one for this category */
+                                    item: "photo" | "phone" | "location" | "products" | "area" | "pricing" | "gstin";
+                                    done: boolean;
+                                }[];
                                 suspension: {
                                     reason: string;
                                     /** Format: date-time */
@@ -108655,6 +108933,12 @@ export interface paths {
                                 moduleLive: boolean;
                                 /** @description What is still needed before it can be published */
                                 missing: ("photo" | "phone" | "location" | "products" | "area" | "pricing" | "gstin")[];
+                                /** @description Everything it needs to be published, in the order to set it up */
+                                setup: {
+                                    /** @description products, area and pricing are for print on demand; gstin when Ruxstar needs one for this category */
+                                    item: "photo" | "phone" | "location" | "products" | "area" | "pricing" | "gstin";
+                                    done: boolean;
+                                }[];
                                 suspension: {
                                     reason: string;
                                     /** Format: date-time */
@@ -108891,6 +109175,12 @@ export interface paths {
                                 moduleLive: boolean;
                                 /** @description What is still needed before it can be published */
                                 missing: ("photo" | "phone" | "location" | "products" | "area" | "pricing" | "gstin")[];
+                                /** @description Everything it needs to be published, in the order to set it up */
+                                setup: {
+                                    /** @description products, area and pricing are for print on demand; gstin when Ruxstar needs one for this category */
+                                    item: "photo" | "phone" | "location" | "products" | "area" | "pricing" | "gstin";
+                                    done: boolean;
+                                }[];
                                 suspension: {
                                     reason: string;
                                     /** Format: date-time */
@@ -109068,6 +109358,12 @@ export interface paths {
                                 moduleLive: boolean;
                                 /** @description What is still needed before it can be published */
                                 missing: ("photo" | "phone" | "location" | "products" | "area" | "pricing" | "gstin")[];
+                                /** @description Everything it needs to be published, in the order to set it up */
+                                setup: {
+                                    /** @description products, area and pricing are for print on demand; gstin when Ruxstar needs one for this category */
+                                    item: "photo" | "phone" | "location" | "products" | "area" | "pricing" | "gstin";
+                                    done: boolean;
+                                }[];
                                 suspension: {
                                     reason: string;
                                     /** Format: date-time */
@@ -109251,6 +109547,12 @@ export interface paths {
                                 moduleLive: boolean;
                                 /** @description What is still needed before it can be published */
                                 missing: ("photo" | "phone" | "location" | "products" | "area" | "pricing" | "gstin")[];
+                                /** @description Everything it needs to be published, in the order to set it up */
+                                setup: {
+                                    /** @description products, area and pricing are for print on demand; gstin when Ruxstar needs one for this category */
+                                    item: "photo" | "phone" | "location" | "products" | "area" | "pricing" | "gstin";
+                                    done: boolean;
+                                }[];
                                 suspension: {
                                     reason: string;
                                     /** Format: date-time */
@@ -109431,6 +109733,12 @@ export interface paths {
                                 moduleLive: boolean;
                                 /** @description What is still needed before it can be published */
                                 missing: ("photo" | "phone" | "location" | "products" | "area" | "pricing" | "gstin")[];
+                                /** @description Everything it needs to be published, in the order to set it up */
+                                setup: {
+                                    /** @description products, area and pricing are for print on demand; gstin when Ruxstar needs one for this category */
+                                    item: "photo" | "phone" | "location" | "products" | "area" | "pricing" | "gstin";
+                                    done: boolean;
+                                }[];
                                 suspension: {
                                     reason: string;
                                     /** Format: date-time */
@@ -109612,6 +109920,12 @@ export interface paths {
                                 moduleLive: boolean;
                                 /** @description What is still needed before it can be published */
                                 missing: ("photo" | "phone" | "location" | "products" | "area" | "pricing" | "gstin")[];
+                                /** @description Everything it needs to be published, in the order to set it up */
+                                setup: {
+                                    /** @description products, area and pricing are for print on demand; gstin when Ruxstar needs one for this category */
+                                    item: "photo" | "phone" | "location" | "products" | "area" | "pricing" | "gstin";
+                                    done: boolean;
+                                }[];
                                 suspension: {
                                     reason: string;
                                     /** Format: date-time */
@@ -122195,6 +122509,12 @@ export interface paths {
                                     moduleLive: boolean;
                                     /** @description What is still needed before it can be published */
                                     missing: ("photo" | "phone" | "location" | "products" | "area" | "pricing" | "gstin")[];
+                                    /** @description Everything it needs to be published, in the order to set it up */
+                                    setup: {
+                                        /** @description products, area and pricing are for print on demand; gstin when Ruxstar needs one for this category */
+                                        item: "photo" | "phone" | "location" | "products" | "area" | "pricing" | "gstin";
+                                        done: boolean;
+                                    }[];
                                     suspension: {
                                         reason: string;
                                         /** Format: date-time */
@@ -122388,6 +122708,12 @@ export interface paths {
                                     moduleLive: boolean;
                                     /** @description What is still needed before it can be published */
                                     missing: ("photo" | "phone" | "location" | "products" | "area" | "pricing" | "gstin")[];
+                                    /** @description Everything it needs to be published, in the order to set it up */
+                                    setup: {
+                                        /** @description products, area and pricing are for print on demand; gstin when Ruxstar needs one for this category */
+                                        item: "photo" | "phone" | "location" | "products" | "area" | "pricing" | "gstin";
+                                        done: boolean;
+                                    }[];
                                     suspension: {
                                         reason: string;
                                         /** Format: date-time */
@@ -122603,6 +122929,12 @@ export interface paths {
                                     moduleLive: boolean;
                                     /** @description What is still needed before it can be published */
                                     missing: ("photo" | "phone" | "location" | "products" | "area" | "pricing" | "gstin")[];
+                                    /** @description Everything it needs to be published, in the order to set it up */
+                                    setup: {
+                                        /** @description products, area and pricing are for print on demand; gstin when Ruxstar needs one for this category */
+                                        item: "photo" | "phone" | "location" | "products" | "area" | "pricing" | "gstin";
+                                        done: boolean;
+                                    }[];
                                     suspension: {
                                         reason: string;
                                         /** Format: date-time */
@@ -122809,6 +123141,12 @@ export interface paths {
                                     moduleLive: boolean;
                                     /** @description What is still needed before it can be published */
                                     missing: ("photo" | "phone" | "location" | "products" | "area" | "pricing" | "gstin")[];
+                                    /** @description Everything it needs to be published, in the order to set it up */
+                                    setup: {
+                                        /** @description products, area and pricing are for print on demand; gstin when Ruxstar needs one for this category */
+                                        item: "photo" | "phone" | "location" | "products" | "area" | "pricing" | "gstin";
+                                        done: boolean;
+                                    }[];
                                     suspension: {
                                         reason: string;
                                         /** Format: date-time */

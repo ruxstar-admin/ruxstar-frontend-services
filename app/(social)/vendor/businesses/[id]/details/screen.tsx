@@ -22,6 +22,7 @@ import {
   type ProfileErrors,
   type ProfileValues,
 } from "@/lib/api/vendor";
+import { addressNote, needLine } from "@/lib/vendor-setup";
 import styles from "@/components/vendor/vendor.module.css";
 
 type Errors = ProfileErrors & { gstin?: string };
@@ -90,6 +91,8 @@ function Form({ id, team, business, catalog }: { id: string; team: boolean; busi
         states={catalog.states}
         namePlaceholder={typeInfo?.namePlaceholder}
         detailHint={typeInfo?.detailHint}
+        locationNote={addressNote(business.module)}
+        onProblem={(found) => setErrors((e) => ({ ...e, ...found }))}
       />
       {!team && (
         <Input
@@ -112,6 +115,7 @@ function Form({ id, team, business, catalog }: { id: string; team: boolean; busi
           {failure}
         </p>
       )}
+      {needLine(values) && <p className={styles.muted}>{needLine(values)}</p>}
       <div>
         <Button type="submit" size="lg" loading={saving}>
           Save details

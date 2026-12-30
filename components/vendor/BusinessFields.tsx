@@ -5,6 +5,7 @@ import { Button, Icon, Input } from "@/components/ui";
 import { useOnSignedOut } from "@/components/social/session";
 import { cityAt } from "@/lib/api/account";
 import { DESCRIPTION_MAX, digitsOnly, type BusinessCatalog, type ProfileErrors, type ProfileField, type ProfileValues } from "@/lib/api/vendor";
+import { problemOnLeaving } from "@/lib/vendor-setup";
 import { Select, TextArea } from "./parts";
 import styles from "./vendor.module.css";
 
@@ -26,15 +27,29 @@ interface BusinessFieldsProps {
   states: BusinessCatalog["states"];
   namePlaceholder?: string;
   detailHint?: string;
+  /** Said under Location: what the address is for. */
+  locationNote?: string;
+  /** A field was left with something that can't be right. */
+  onProblem: (errors: ProfileErrors) => void;
 }
 
+const ADDRESS: ProfileField[] = ["doorNo", "building", "street", "area", "pincode"];
+
 /** Name, phone, the location (current location, state, city, address lines) and the description. Same fields as the app. */
-export function BusinessFields({ values, errors, onChange, states, namePlaceholder, detailHint }: BusinessFieldsProps) {
+export function BusinessFields({ values, errors, onChange, states, namePlaceholder, detailHint, locationNote, onProblem }: BusinessFieldsProps) {
   const onSignedOut = useOnSignedOut();
   const cities = useMemo(() => states.find((s) => s.name === values.state)?.cities ?? [], [states, values.state]);
   const [otherCity, setOtherCity] = useState(() => !!values.city && !cities.some((c) => same(c, values.city)));
   const [locating, setLocating] = useState(false);
   const [locateNote, setLocateNote] = useState<string | null>(null);
+
+  const [fullAddress, setFullAddress] = useState(() => ADDRESS.some((f) => values[f]));
+  const showAddress = fullAddress || ADDRESS.some((f) => errors[f]);
+
+  const leaving = (field: ProfileField) => () => {
+    const problem = problemOnLeaving(field, values);
+    if (problem) onProblem({ [field]: problem });
+  };
 
   const text = (field: ProfileField, clean: (t: string) => string = (t) => t) => (t: string) => onChange({ [field]: clean(t) });
 
@@ -54,6 +69,7 @@ export function BusinessFields({ values, errors, onChange, states, namePlacehold
       }
       const city = state.cities.find((c) => same(c, found.city!))!;
       setOtherCity(false);
+      setFullAddress(true);
       onChange({ point, state: state.name, city });
       setLocateNote(`Filled from your location (${found.attribution}). Add the door number, building and street.`);
     } catch (err) {
@@ -68,19 +84,22 @@ export function BusinessFields({ values, errors, onChange, states, namePlacehold
   return (
     <>
       <Input
-        label="Business name"
+        label="Business name (required)"
         value={values.name}
         onChange={(e) => text("name")(e.target.value)}
         error={errors.name}
         placeholder={namePlaceholder}
         autoComplete="organization"
+        required
         maxLength={80}
       />
       <Input
-        label="Business phone"
+        label="Business phone (required)"
         value={values.phone}
         onChange={(e) => text("phone", (t) => digitsOnly(t, 10))(e.target.value)}
+        onBlur={leaving("phone")}
         error={errors.phone}
+        required
         hint="Customers call this number."
         prefix="+91"
         inputMode="tel"
@@ -89,6 +108,7 @@ export function BusinessFields({ values, errors, onChange, states, namePlacehold
       />
 
       <h2 className={styles.overline}>Location</h2>
+      {locationNote && <p className={styles.muted}>{locationNote}</p>}
       <div className={styles.actions}>
         <Button variant="secondary" loading={locating} icon={<Icon name="map-pin" size={18} />} onClick={() => void locate()}>
           {values.point ? "Update from current location" : "Use current location"}
@@ -98,7 +118,7 @@ export function BusinessFields({ values, errors, onChange, states, namePlacehold
 
       <div className={styles.pair} data-even>
         <Select
-          label="State"
+          label="State (required)"
           value={values.state}
           options={states.map((s) => s.name)}
           placeholder="Choose the state"
@@ -110,7 +130,7 @@ export function BusinessFields({ values, errors, onChange, states, namePlacehold
           }}
         />
         <Select
-          label="City"
+          label="City (required)"
           value={otherCity ? OTHER_CITY : (cities.find((c) => same(c, values.city)) ?? "")}
           options={[...cities, OTHER_CITY]}
           placeholder={values.state ? "Choose the city" : "Choose the state first"}
@@ -125,7 +145,7 @@ export function BusinessFields({ values, errors, onChange, states, namePlacehold
       </div>
       {otherCity && (
         <Input
-          label="City name"
+          label="City name (required)"
           value={values.city}
           onChange={(e) => text("city")(e.target.value)}
           error={errors.city}
@@ -133,23 +153,36 @@ export function BusinessFields({ values, errors, onChange, states, namePlacehold
           maxLength={60}
         />
       )}
-      <div className={styles.pair}>
-        <Input label="Door no." value={values.doorNo} onChange={(e) => text("doorNo")(e.target.value)} error={errors.doorNo} maxLength={60} />
-        <Input label="Building" value={values.building} onChange={(e) => text("building")(e.target.value)} error={errors.building} maxLength={120} />
-      </div>
-      <Input label="Street" value={values.street} onChange={(e) => text("street")(e.target.value)} error={errors.street} maxLength={120} />
-      <div className={styles.pair} data-even>
-        <Input label="Area" value={values.area} onChange={(e) => text("area")(e.target.value)} error={errors.area} maxLength={120} />
-        <Input
-          label="PIN code"
-          value={values.pincode}
-          onChange={(e) => text("pincode", (t) => digitsOnly(t, 6))(e.target.value)}
-          error={errors.pincode}
-          inputMode="numeric"
-          autoComplete="postal-code"
-          maxLength={6}
-        />
-      </div>
+      {showAddress ? (
+        <>
+          <div className={styles.pair}>
+            <Input label="Door no." value={values.doorNo} onChange={(e) => text("doorNo")(e.target.value)} error={errors.doorNo} maxLength={60} />
+            <Input label="Building" value={values.building} onChange={(e) => text("building")(e.target.value)} error={errors.building} maxLength={120} />
+          </div>
+          <Input label="Street" value={values.street} onChange={(e) => text("street")(e.target.value)} error={errors.street} maxLength={120} />
+          <div className={styles.pair} data-even>
+            <Input label="Area" value={values.area} onChange={(e) => text("area")(e.target.value)} error={errors.area} maxLength={120} />
+            <Input
+              label="PIN code"
+              value={values.pincode}
+              onChange={(e) => text("pincode", (t) => digitsOnly(t, 6))(e.target.value)}
+              onBlur={leaving("pincode")}
+              error={errors.pincode}
+              hint="6 digits"
+              inputMode="numeric"
+              autoComplete="postal-code"
+              maxLength={6}
+            />
+          </div>
+        </>
+      ) : (
+        <div>
+          <button type="button" className={styles.link} onClick={() => setFullAddress(true)}>
+            Add the door number, street and PIN code (optional)
+          </button>
+          <p className={styles.faint}>You can add these later. You need them before customers can collect orders or a rider can come.</p>
+        </div>
+      )}
 
       <TextArea
         label="About (optional)"

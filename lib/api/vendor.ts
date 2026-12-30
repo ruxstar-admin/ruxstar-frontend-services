@@ -392,7 +392,7 @@ export const profileOf = (b: Business): ProfileValues => ({
 export function checkProfile(v: ProfileValues): ProfileErrors {
   const e: ProfileErrors = {};
   if (v.name.trim().length < 2) e.name = "Enter the business name.";
-  if (!PHONE.test(v.phone)) e.phone = "Enter a 10-digit mobile number customers can call.";
+  if (!PHONE.test(v.phone)) e.phone = "Enter a 10-digit Indian mobile number, starting with 6, 7, 8 or 9.";
   if (!v.state) e.state = "Choose the state.";
   if (v.city.trim().length < 2) e.city = "Choose or type the city.";
   if (v.pincode && !PINCODE.test(v.pincode)) e.pincode = "Enter the 6-digit PIN code, or leave it empty.";

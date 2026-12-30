@@ -11,6 +11,8 @@ import { useLoad } from "@/components/vendor/use-load";
 import { formError } from "@/lib/api/account";
 import { betaModules, MODULE_LABEL } from "@/lib/api/shops";
 import { canOpen, inStatus, myBusinesses, setBusinessOpen, statusOf, vendorCatalog, type Business } from "@/lib/api/vendor";
+import { ResumeSignup } from "@/components/vendor/ResumeSignup";
+import { setupLine } from "@/lib/vendor-setup";
 import styles from "@/components/vendor/vendor.module.css";
 
 const STATUSES = [
@@ -23,7 +25,7 @@ const STATUSES = [
 const MAX_BUSINESSES = 10;
 
 function subtitleOf(b: Business) {
-  if (b.status === "draft") return "Finish setup";
+  if (b.status === "draft") return setupLine(b);
   return [MODULE_LABEL[b.module], b.location?.city].filter(Boolean).join(" · ");
 }
 
@@ -84,6 +86,7 @@ export function BusinessesScreen() {
           {failure}
         </p>
       )}
+      {canAdd && <ResumeSignup />}
       {data.length > 0 && (
         <div className={styles.chips} role="group" aria-label="Which businesses">
           <button type="button" className={styles.chip} aria-pressed={!filter} onClick={() => setFilters({ status: undefined })}>
@@ -136,7 +139,7 @@ export function BusinessesScreen() {
         </ul>
       ) : (
         <Empty title="Open your first business">
-          <p>Each business runs in one category: print on demand, events, coaching or stays. You can have several.</p>
+          <p>Each business runs in one category. If you do two things, like printing and a clothing shop, add a business for each.</p>
           <ButtonLink href="/vendor/businesses/new" icon={<Icon name="plus" size={18} />}>
             Add business
           </ButtonLink>

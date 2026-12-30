@@ -12,10 +12,11 @@ import { DashboardCards } from "@/components/vendor/DashboardCards";
 import { Failed, Loading } from "@/components/vendor/parts";
 import { useLoad } from "@/components/vendor/use-load";
 import { MODULE_LABEL, money } from "@/lib/api/shops";
-import { inStatus, listOf, MISSING_LABEL, myBusinesses, statusOf, vendorPayments } from "@/lib/api/vendor";
+import { inStatus, listOf, myBusinesses, statusOf, vendorPayments } from "@/lib/api/vendor";
 import { indiaDay, whenText } from "@/lib/vendor-dashboard";
 import { nextMoney } from "@/lib/vendor-money";
 import { COUPON_MODULES, COUPON_WHERE, couponBusinesses } from "@/lib/coupons";
+import { setupHref, setupLine, setupScore } from "@/lib/vendor-setup";
 import styles from "@/components/vendor/vendor.module.css";
 
 const COUNTS = [
@@ -115,11 +116,11 @@ export function VendorDashboard() {
               <ul className={styles.rows}>
                 {drafts.map((b) => (
                   <li key={b.id}>
-                    <Link href={`/vendor/businesses/${b.id}`} className={styles.row}>
+                    <Link href={setupHref(b.id, setupScore(b)?.next ?? null)} className={styles.row}>
                       <Icon name="edit" size={20} />
                       <span className={styles.rowText}>
                         <span className={styles.rowTitle}>{b.name}</span>
-                        <span className={styles.rowLine}>{b.missing.length ? `Add ${listOf(b.missing.map((m) => MISSING_LABEL[m]))}` : "Ready to publish"}</span>
+                        <span className={styles.rowLine}>{setupLine(b)}</span>
                       </span>
                       <Icon name="chevron-right" size={18} />
                     </Link>

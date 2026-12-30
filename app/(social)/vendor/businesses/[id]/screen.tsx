@@ -6,7 +6,8 @@ import { useRef, useState } from "react";
 import { BetaTag, Button, ButtonLink, Icon, Segmented, Tag, type IconName } from "@/components/ui";
 import { Empty } from "@/components/social/PostList";
 import { useOnSignedOut } from "@/components/social/session";
-import { Back, Failed, Loading } from "@/components/vendor/parts";
+import { Back, Cover, Failed, Loading } from "@/components/vendor/parts";
+import { SetupCard } from "@/components/vendor/SetupCard";
 import { useLoad } from "@/components/vendor/use-load";
 import { formError } from "@/lib/api/account";
 import { ApiError } from "@/lib/api/client";
@@ -180,7 +181,9 @@ function Details({
         </div>
       )}
 
-      <ul className={styles.photos} aria-label="Photos">
+      {b.status === "draft" && editable && !team && <SetupCard business={b} />}
+
+      <ul id="photos" className={styles.photos} aria-label="Photos">
         {b.photos.map((photo, i) => (
           <li key={photo.id} className={styles.photo}>
             <img src={photo.url} alt={i === 0 ? "Cover photo" : `Photo ${i + 1}`} />
@@ -426,6 +429,16 @@ function Details({
 
       {b.status === "draft" && editable && !team && (
         <section className={styles.form}>
+          <h2 className={styles.section}>Review and publish</h2>
+          <div className={styles.chosen}>
+            <Cover business={b} />
+            <span className={styles.rowText}>
+              <span className={styles.faint}>How customers see it</span>
+              <span className={styles.rowTitle}>{b.name}</span>
+              <span className={styles.rowLine}>{[typeLabel, b.location?.city].filter(Boolean).join(" · ")}</span>
+              {b.description && <span className={styles.muted}>{b.description}</span>}
+            </span>
+          </div>
           <p className={styles.muted}>
             {b.missing.length ? `To publish, add ${listOf(b.missing.map((m) => MISSING_LABEL[m]))}.` : "All set. Publishing lets customers find it and opens it straight away."}
           </p>
