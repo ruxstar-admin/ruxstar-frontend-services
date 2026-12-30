@@ -394,7 +394,7 @@ export function AccountScreen() {
           )}
 
           {user && (
-            <Setting id="alerts" title="Phone alerts" description="What the Ruxstar app may alert you about. Everything still shows under Alerts.">
+            <Setting id="alerts" title="Phone alerts" description="What the Ruxstar app may alert you about. Everything still shows under Notifications.">
               <AlertsPanel onSignedOut={toSignIn} />
             </Setting>
           )}
