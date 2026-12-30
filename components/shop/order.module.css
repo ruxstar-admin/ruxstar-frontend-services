@@ -773,3 +773,10 @@ button.row {
     grid-template-columns: minmax(0, 1fr) 110px;
   }
 }
+
+.design {
+  display: block;
+  max-width: 100%;
+  max-height: 420px;
+  border-radius: var(--radius-control);
+}

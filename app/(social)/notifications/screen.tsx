@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { DesignAnswer } from "@/components/shop/DesignCheck";
 import { useEffect, useRef } from "react";
 import { Button, Icon, type IconName } from "@/components/ui";
 import { Empty } from "@/components/social/PostList";
@@ -23,6 +24,7 @@ const ICONS: Record<Notification["type"], IconName> = {
   "business.restored": "store",
   "order.placed": "print",
   "order.updated": "print",
+  "order.design": "image",
   "user.followed": "user",
   "payout.updated": "wallet",
   "team.invited": "users",
@@ -293,6 +295,7 @@ export function NotificationsScreen() {
                 ) : (
                   <div className={styles.row}>{row}</div>
                 )}
+                {n.design && <DesignAnswer orderId={n.design.orderId} picture={{ id: n.design.pictureId, url: n.design.url }} answerBy={n.design.answerBy} onAnswered={reload} />}
               </li>
             );
           })}

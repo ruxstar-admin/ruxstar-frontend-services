@@ -15,6 +15,7 @@ import {
   delayTeamOrder,
   refundTeamOrder,
   teamDeliveryOptions,
+  sendTeamDesign,
   teamOrderFileLink,
   type TeamOrder,
 } from "@/lib/api/orders";
@@ -33,6 +34,7 @@ export function TeamOrderScreen({ id }: { id: string }) {
       fileLink: teamOrderFileLink,
       refund: refundTeamOrder,
       delay: delayTeamOrder,
+      sendDesign: sendTeamDesign,
       deliveryOptions: teamDeliveryOptions,
       assign: assignTeamDelivery,
       cancelDelivery: cancelTeamDelivery,

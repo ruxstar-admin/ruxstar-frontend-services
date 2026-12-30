@@ -11,6 +11,7 @@ import { CourierChoices } from "@/components/shop/CourierChoices";
 import { DropLocation, PLACE_FIELDS } from "@/components/shop/DropLocation";
 import { FileItem, PriceList } from "@/components/shop/OrderParts";
 import { PaymentTerms } from "@/components/shop/PaymentTerms";
+import { DesignChoice } from "@/components/shop/DesignCheck";
 import { DesignDialog } from "@/components/print/DesignDialog";
 import { designLine, designLink, type DesignToken, type PrintDesign } from "@/lib/print-design";
 import { customerTerms, getPodTerms, type PodTerms } from "@/lib/api/terms";
@@ -137,6 +138,7 @@ function OrderForm({ shop, initialProduct }: { shop: Shop; initialProduct?: stri
   const [method, setMethod] = useState<"delivery" | "pickup">("delivery");
   const pickup = method === "pickup" ? shop.pickup : null;
   const [note, setNote] = useState("");
+  const [showDesign, setShowDesign] = useState(false);
   const [couponCode, setCouponCode] = useState<string | null>(null);
   /** Null is the recommended one. */
   const [courierId, setCourierId] = useState<number | null>(null);
@@ -341,6 +343,7 @@ function OrderForm({ shop, initialProduct }: { shop: Shop; initialProduct?: stri
             ? { method, contact: { name: address.name.trim(), phone: address.phone } }
             : { address: { ...address, name: address.name.trim(), line: address.line.trim(), city: address.city.trim(), landmark: address.landmark?.trim() || undefined } }),
           note: note.trim() || undefined,
+          designCheck: (!perPage && showDesign) || undefined,
           couponCode: quote?.coupon?.code,
           courier: picked && { id: picked.id, charge: picked.charge, due: picked.due },
           returnTo: `${window.location.origin}/orders`,
@@ -642,6 +645,7 @@ function OrderForm({ shop, initialProduct }: { shop: Shop; initialProduct?: stri
             maxLength={500}
             placeholder="Optional: colours, placement, deadline…"
           />
+          {!perPage && <DesignChoice value={showDesign} onChange={setShowDesign} />}
         </section>
       )}
 

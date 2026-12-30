@@ -94,10 +94,10 @@ export const reportProblem = async (id: string, body: { kind: ProblemKind; note:
   (await signedIn(() => unwrap(api.POST("/v1/pod/orders/{id}/problem", { params: { path: { id } }, body, headers: { "Idempotency-Key": idempotencyKey } })))).data;
 
 /** The spec has no body for this route (it is the raw image), so it skips the typed client. */
-async function postProblemPhoto(id: string, photo: Blob, key: string): Promise<Order> {
+async function postPhoto<T>(path: string, photo: Blob, key: string): Promise<T> {
   let response: Response;
   try {
-    response = await fetch(`${API_URL}/v1/pod/orders/${id}/problem/photos`, {
+    response = await fetch(`${API_URL}/v1${path}`, {
       method: "POST",
       credentials: "include",
       headers: { "X-Client": "web", "Content-Type": photo.type, "Idempotency-Key": key },
@@ -106,13 +106,20 @@ async function postProblemPhoto(id: string, photo: Blob, key: string): Promise<O
   } catch {
     throw new ApiError(0, "NETWORK", "The photo didn't upload. Check your connection and try again.");
   }
-  const body = (await response.json().catch(() => null)) as { data?: Order; error?: ApiErrorBody } | null;
+  const body = (await response.json().catch(() => null)) as { data?: T; error?: ApiErrorBody } | null;
   if (response.ok && body?.data) return body.data;
   if (body?.error) throw new ApiError(response.status, body.error.code, body.error.message, body.error.details);
   throw new ApiError(response.status, "INTERNAL", "Something went wrong on our side.");
 }
 
-export const addProblemPhoto = (id: string, photo: Blob, key: string) => signedIn(() => postProblemPhoto(id, photo, key));
+export const addProblemPhoto = (id: string, photo: Blob, key: string) => signedIn(() => postPhoto<Order>(`/pod/orders/${id}/problem/photos`, photo, key));
+
+export type DesignCheck = NonNullable<Order["designCheck"]>;
+/** Approves the picture of the design, or says what to change. */
+export const answerDesign = async (id: string, body: { answer: "approve" | "changes"; pictureId: string; changes?: string }, idempotencyKey: string) =>
+  (await signedIn(() => unwrap(api.POST("/v1/pod/orders/{id}/design", { params: { path: { id } }, body, headers: { "Idempotency-Key": idempotencyKey } })))).data;
+export const sendShopDesign = (id: string, photo: Blob, key: string) => signedIn(() => postPhoto<ShopOrder>(`/vendor/orders/${id}/design`, photo, key));
+export const sendTeamDesign = (id: string, photo: Blob, key: string) => signedIn(() => postPhoto<TeamOrder>(`/employment/orders/${id}/design`, photo, key));
 
 /** Paid orders not accepted yet, in print, shops and groceries, the soonest to run out first. */
 export const waitingOrders = async () => (await signedIn(() => unwrap(api.GET("/v1/vendor/orders/waiting")))).data;
@@ -416,7 +423,9 @@ export function pickedPages(range: string, total: number): { count: number; erro
 export const fileLine = (file: PrintFile) => `${file.pages} ${file.pages === 1 ? "page" : "pages"}${file.pageRange ? ` (${file.pageRange})` : ""} · ${fileSize(file.bytes)}`;
 
 /** What the shop can move a paid order to next. Turning down is only before accepting; a rider's trip is theirs to move. */
-export function nextSteps(order: Pick<ShopOrder, "status"> & { method?: Order["method"]; delivery?: Pick<OrderDelivery, "status"> | null; sending?: ShopOrder["sending"] }): ShopStatus[] {
+export function nextSteps(order: Pick<ShopOrder, "status"> & { method?: Order["method"]; delivery?: Pick<OrderDelivery, "status"> | null; sending?: ShopOrder["sending"]; designCheck?: Pick<DesignCheck, "state"> }): ShopStatus[] {
+  // The customer sees the design first; it can't be printed until they approve it.
+  if (order.status === "accepted" && order.designCheck && order.designCheck.state !== "approved") return [];
   if (tripActive(order.delivery) || (order.sending && order.sending.state !== "stuck")) return [];
   switch (order.status) {
     case "placed":

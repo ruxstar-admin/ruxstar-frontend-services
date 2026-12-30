@@ -9,6 +9,7 @@ import { RateDelivery } from "@/components/reviews/RateDelivery";
 import { RateOrder } from "@/components/reviews/Reviews";
 import { ReadyMoved } from "@/components/shop/ReadyDate";
 import { OrderBusiness, OrderPayment } from "@/components/shop/OrderLinks";
+import { CustomerDesign } from "@/components/shop/DesignCheck";
 import { CourierCard, FileItem, PriceList, ProblemCard, Progress, RiderCard } from "@/components/shop/OrderParts";
 import { pickedText } from "@/lib/courier-choice";
 import { formError } from "@/lib/api/account";
@@ -62,7 +63,7 @@ function News({ order }: { order: Order }) {
       <div className={styles.news}>
         <strong>Cancelled</strong>
         {order.reason && <p className={styles.small}>{order.reason}</p>}
-        <p className={styles.small}>{full ? refundLine(full) : "Nothing was charged."}</p>
+        <p className={styles.small}>{full ? refundLine(full) : order.designCheck?.state === "expired" ? `${money(order.price.total)} was paid and isn't refunded.` : "Nothing was charged."}</p>
       </div>
     );
   }
@@ -235,6 +236,7 @@ function OrderDetails({ order, onChanged }: { order: Order; onChanged: (order: O
       <OrderBusiness label="From" name={order.shop.name} href={`/b/${order.shop.id}`} />
 
       <News order={order} />
+      <CustomerDesign order={order} onChanged={onChanged} />
       {pickedText(order, false) && <p className={styles.small}>{pickedText(order, false)}</p>}
       {order.courier && (order.status === "out_for_delivery" || order.status === "delivered") && <CourierCard courier={order.courier} delivered={order.status === "delivered"} />}
       {order.delivery?.rider && order.delivery.status !== "cancelled" && !isClosed(order.status) && (

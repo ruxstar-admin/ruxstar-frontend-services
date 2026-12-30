@@ -25240,7 +25240,7 @@ export interface paths {
                                 /** @description MongoDB ObjectId as hex */
                                 id: string;
                                 kind: "social" | "account";
-                                type: "post.like" | "post.comment" | "post.removed" | "post.mention" | "report.resolved" | "kyc.approved" | "kyc.rejected" | "business.suspended" | "business.restored" | "order.placed" | "order.updated" | "user.followed" | "payout.updated" | "team.invited" | "team.joined" | "team.ended" | "review.posted" | "review.replied" | "review.removed" | "delivery.offer" | "delivery.updated" | "support.replied" | "support.resolved" | "kyc.reopened" | "event.ticket" | "event.updated" | "coaching.enrolled" | "coaching.updated" | "turf.booked" | "turf.updated" | "stays.reserved" | "stays.updated" | "shop.ordered" | "shop.updated" | "invoice.issued" | "gigs.ordered" | "gigs.updated" | "appointment.booked" | "appointment.updated" | "hall.booked" | "hall.updated" | "hall.visit" | "institution.verified" | "institution.rejected" | "institution.rep_verified" | "institution.rep_rejected" | "institution.student_request" | "institution.student_approved" | "institution.student_rejected" | "institution.student_correction_requested" | "institution.student_graduated" | "institution.course_end_extended" | "institution.link_expired" | "institution.suspended" | "institution.restored" | "institution.rep_revoked" | "institution.paid_out" | "institution.ambassador_applied" | "institution.ambassador_approved" | "institution.ambassador_rejected" | "institution.ambassador_removed" | "institution.welcome_kit_ready" | "institution.welcome_kit_changes" | "institution.certificate_issued" | "institution.certificate_corrected" | "institution.certificate_revoked" | "gym.joined" | "gym.reminder" | "gym.updated" | "grocery.ordered" | "grocery.updated" | "community.announcement" | "community.club_proposal" | "community.club_approved" | "community.club_rejected" | "community.club_head";
+                                type: "post.like" | "post.comment" | "post.removed" | "post.mention" | "report.resolved" | "kyc.approved" | "kyc.rejected" | "business.suspended" | "business.restored" | "order.placed" | "order.updated" | "order.design" | "user.followed" | "payout.updated" | "team.invited" | "team.joined" | "team.ended" | "review.posted" | "review.replied" | "review.removed" | "delivery.offer" | "delivery.updated" | "support.replied" | "support.resolved" | "kyc.reopened" | "event.ticket" | "event.updated" | "coaching.enrolled" | "coaching.updated" | "turf.booked" | "turf.updated" | "stays.reserved" | "stays.updated" | "shop.ordered" | "shop.updated" | "invoice.issued" | "gigs.ordered" | "gigs.updated" | "appointment.booked" | "appointment.updated" | "hall.booked" | "hall.updated" | "hall.visit" | "institution.verified" | "institution.rejected" | "institution.rep_verified" | "institution.rep_rejected" | "institution.student_request" | "institution.student_approved" | "institution.student_rejected" | "institution.student_correction_requested" | "institution.student_graduated" | "institution.course_end_extended" | "institution.link_expired" | "institution.suspended" | "institution.restored" | "institution.rep_revoked" | "institution.paid_out" | "institution.ambassador_applied" | "institution.ambassador_approved" | "institution.ambassador_rejected" | "institution.ambassador_removed" | "institution.welcome_kit_ready" | "institution.welcome_kit_changes" | "institution.certificate_issued" | "institution.certificate_corrected" | "institution.certificate_revoked" | "gym.joined" | "gym.reminder" | "gym.updated" | "grocery.ordered" | "grocery.updated" | "community.announcement" | "community.club_proposal" | "community.club_approved" | "community.club_rejected" | "community.club_head";
                                 title: string;
                                 body: string;
                                 link: {
@@ -25249,6 +25249,16 @@ export interface paths {
                                     id: string;
                                 };
                                 read: boolean;
+                                /** @description A design still waiting for your answer: POST /v1/pod/orders/{orderId}/design approves it or asks for changes */
+                                design?: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    orderId: string;
+                                    /** @description MongoDB ObjectId as hex */
+                                    pictureId: string;
+                                    url: string;
+                                    /** Format: date-time */
+                                    answerBy: string;
+                                };
                                 /** Format: date-time */
                                 createdAt: string;
                             }[];
@@ -26740,6 +26750,25 @@ export interface paths {
                                         at: string;
                                     } | null;
                                 } | null;
+                                /** @description Set when the customer asked to see the design before it is printed */
+                                designCheck?: {
+                                    /** @description `wanted` waits for the shop's picture, `sent` for the customer's answer, `changes` for a new picture. `expired`: never answered, so the order was cancelled and Ruxstar kept the payment */
+                                    state: "wanted" | "sent" | "changes" | "approved" | "expired";
+                                    /** @description The latest one */
+                                    picture: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        /** @description Works for 10 minutes */
+                                        url: string;
+                                    } | null;
+                                    /** @description How many pictures the shop has sent */
+                                    round: number;
+                                    /** @description What the customer last asked to change */
+                                    changes: string | null;
+                                    sentAt: string | null;
+                                    /** @description While `sent`: without an answer by then the order is cancelled and not refunded */
+                                    answerBy: string | null;
+                                };
                                 /** @description GST invoices and credit notes for it, oldest first. Open one with its invoice routes. */
                                 invoices?: {
                                     /** @description MongoDB ObjectId as hex */
@@ -27146,6 +27175,25 @@ export interface paths {
                                         at: string;
                                     } | null;
                                 } | null;
+                                /** @description Set when the customer asked to see the design before it is printed */
+                                designCheck?: {
+                                    /** @description `wanted` waits for the shop's picture, `sent` for the customer's answer, `changes` for a new picture. `expired`: never answered, so the order was cancelled and Ruxstar kept the payment */
+                                    state: "wanted" | "sent" | "changes" | "approved" | "expired";
+                                    /** @description The latest one */
+                                    picture: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        /** @description Works for 10 minutes */
+                                        url: string;
+                                    } | null;
+                                    /** @description How many pictures the shop has sent */
+                                    round: number;
+                                    /** @description What the customer last asked to change */
+                                    changes: string | null;
+                                    sentAt: string | null;
+                                    /** @description While `sent`: without an answer by then the order is cancelled and not refunded */
+                                    answerBy: string | null;
+                                };
                                 /** @description GST invoices and credit notes for it, oldest first. Open one with its invoice routes. */
                                 invoices?: {
                                     /** @description MongoDB ObjectId as hex */
@@ -27501,6 +27549,381 @@ export interface paths {
                                         at: string;
                                     } | null;
                                 } | null;
+                                /** @description Set when the customer asked to see the design before it is printed */
+                                designCheck?: {
+                                    /** @description `wanted` waits for the shop's picture, `sent` for the customer's answer, `changes` for a new picture. `expired`: never answered, so the order was cancelled and Ruxstar kept the payment */
+                                    state: "wanted" | "sent" | "changes" | "approved" | "expired";
+                                    /** @description The latest one */
+                                    picture: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        /** @description Works for 10 minutes */
+                                        url: string;
+                                    } | null;
+                                    /** @description How many pictures the shop has sent */
+                                    round: number;
+                                    /** @description What the customer last asked to change */
+                                    changes: string | null;
+                                    sentAt: string | null;
+                                    /** @description While `sent`: without an answer by then the order is cancelled and not refunded */
+                                    answerBy: string | null;
+                                };
+                                /** @description GST invoices and credit notes for it, oldest first. Open one with its invoice routes. */
+                                invoices?: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    /** @description tax_invoice: a sale with GST. bill_of_supply: a sale without GST, when the seller has no GSTIN. credit_note: money refunded against an invoice. */
+                                    kind: "tax_invoice" | "bill_of_supply" | "credit_note";
+                                    number: string;
+                                    /** @description Whose document it is: the business's, or Ruxstar's */
+                                    issuer: "vendor" | "ruxstar";
+                                    /** @description supply: what was bought. fee: Ruxstar's platform fee. */
+                                    role: "supply" | "fee";
+                                    /** @description Amount in paise */
+                                    total: number;
+                                    /** @description Credit notes: the refund behind it */
+                                    refundId: string | null;
+                                    /** Format: date-time */
+                                    issuedAt: string;
+                                }[];
+                                /** Format: date-time */
+                                createdAt: string;
+                                /** Format: date-time */
+                                updatedAt: string;
+                                price: {
+                                    /** @description Pieces, or pages times copies for documents */
+                                    units: number;
+                                    /** @description Amount in paise */
+                                    unitPrice: number;
+                                    /** @description Amount in paise */
+                                    extrasPerUnit: number;
+                                    /** @description The chosen options that `extrasPerUnit` adds up, each priced per unit. Missing on older orders */
+                                    extras?: {
+                                        option: string;
+                                        value: string;
+                                        /** @description Amount in paise */
+                                        price: number;
+                                    }[];
+                                    /** @description Documents with both black and white and colour pages, or a book cover: each priced on its own, before the extras. Use it instead of `units` × `unitPrice` */
+                                    parts?: {
+                                        what: "bw" | "color" | "cover";
+                                        units: number;
+                                        /** @description Amount in paise */
+                                        unitPrice: number;
+                                    }[];
+                                    /** @description Amount in paise */
+                                    items: number;
+                                    /** @description Amount in paise. Taken off the items by the coupon. */
+                                    discount: number;
+                                    coupon: {
+                                        code: string;
+                                        /** @description Who pays for the discount: Ruxstar, or the vendor out of their share */
+                                        fundedBy: "ruxstar" | "vendor";
+                                        /** @description "Ruxstar offer" or "Shop offer" */
+                                        label: string;
+                                    } | null;
+                                    /** @description Amount in paise */
+                                    platformFee: number;
+                                    /** @description Amount in paise. The shop's delivery fee. */
+                                    delivery: number;
+                                    /** @description Road km the delivery fee was worked out on; null when not known */
+                                    deliveryKm: number | null;
+                                    /** @description Amount in paise. The items less the discount, plus delivery and the platform fee. */
+                                    total: number;
+                                    commissionBps: number;
+                                    /** @description Amount in paise. On the items, or on the items less the discount when the coupon is yours. */
+                                    commission: number;
+                                    /** @description Amount in paise. Items and delivery less commission, and less the discount when the coupon is yours. */
+                                    payout: number;
+                                    /** @description Amount in paise. The payout less partial refunds and a Ruxstar partner's pay; 0 once the order is refunded, turned down or cancelled. */
+                                    payoutLeft: number;
+                                };
+                                /** @description When your share becomes available: 48 hours after delivery, later while a problem is open */
+                                releaseAt: string | null;
+                                releasedAt: string | null;
+                                /** @description Amount in paise. The most you can refund now; 0 once your share is released. */
+                                refundable: number;
+                                /** @description Null while the shop delivers it itself. The last job stays here after it is cancelled */
+                                delivery: {
+                                    /** @description Someone on the shop's team, or a Ruxstar delivery partner */
+                                    carrier: "team" | "partner";
+                                    /** @description `offered` waits for a rider to accept; `cancelled` sent it back to the shop */
+                                    status: "offered" | "accepted" | "picked_up" | "delivered" | "cancelled";
+                                    /** @description Once someone accepted it */
+                                    rider: {
+                                        name: string;
+                                        avatarUrl: string | null;
+                                        /** @description To call them about the delivery */
+                                        phone: string;
+                                        vehicle: {
+                                            type: "bike" | "scooter";
+                                            /** @description The number plate */
+                                            number: string;
+                                        };
+                                    } | null;
+                                    /** @description MongoDB ObjectId as hex */
+                                    jobId: string;
+                                    /** @description Amount in paise. To the Ruxstar partner, out of your share at delivery; 0 for your team */
+                                    pay: number;
+                                    /** @description A partner offer nobody accepts is cancelled then */
+                                    offerUntil: string | null;
+                                } | null;
+                                /** @description Automatic delivery, while it is at work */
+                                sending?: {
+                                    /** @description finding: being offered to the next one who can take it. courier: a courier company is booked. returning: it couldn't deliver. stuck: nobody could take it */
+                                    state: "finding" | "courier" | "returning" | "stuck";
+                                    /** @description Who was asked last */
+                                    turn: ("team" | "partner" | "courier") | null;
+                                    why: string | null;
+                                    /** @description The parcel's weight and size are known */
+                                    hasParcel: boolean;
+                                    courier: {
+                                        name: string;
+                                        /** @description Amount in paise. Out of the shop's share */
+                                        charge: number;
+                                        status: string | null;
+                                        labelUrl: string | null;
+                                        /** @description The Ruxstar team can still cancel it: the courier hasn't collected it */
+                                        canCancel: boolean;
+                                    } | null;
+                                } | null;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/vendor/orders/{id}/design": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Send the customer a picture of the design to approve
+         * @description Send a JPEG, PNG or WebP up to 8 MB as the body, with its Content-Type. For an accepted order whose customer asked to see the design; it can be printed once they approve.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                orderNo: number;
+                                shop: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                /** @enum {unknown} */
+                                product: "tshirts" | "hoodies" | "jerseys" | "business_cards" | "posters" | "flex_banners" | "stickers" | "invitations" | "photo_prints" | "documents";
+                                productLabel: string;
+                                pricing: "per_unit" | "per_page";
+                                options: {
+                                    [key: string]: string;
+                                };
+                                colour: ("bw" | "color") | null;
+                                quantity: number;
+                                files: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    contentType: "application/pdf" | "image/jpeg" | "image/png";
+                                    bytes: number;
+                                    /** @description PDF pages to print; 1 for a photo */
+                                    pages: number;
+                                    /** @description On an order, when only some of the PDF's pages were chosen, like `1-3, 5`. The file then opens with just those pages */
+                                    pageRange?: string;
+                                    /** @description A password-protected PDF: pages can't be chosen, so all of them print */
+                                    locked?: boolean;
+                                    /** @description Pages of the file as it opens to print in colour, like `2-3, 5`; the rest are black and white. Empty for none. Left out: the order's colour */
+                                    colourPages?: string;
+                                    /** @description Set on a book's outer cover. Page 1 is the front, page 2 the spine when it has text */
+                                    cover?: {
+                                        colour: "bw" | "color";
+                                        binding: string;
+                                        doubleSided: boolean;
+                                        /** @description Whether the first inside sheet is the PDF's own or the cover design */
+                                        first: "pdf" | "insert" | "replace";
+                                        spine: {
+                                            text: string;
+                                            direction: "down" | "up";
+                                            widthMm: number;
+                                        } | null;
+                                    };
+                                }[];
+                                method: "delivery" | "pickup";
+                                /** @description Where it goes. On a pickup, who collects it and where the shop is */
+                                address: {
+                                    name: string;
+                                    /** @description 10 digits */
+                                    phone: string;
+                                    /** @description House, street and area */
+                                    line: string;
+                                    /** @description A gate, block or landmark, so the rider can find the door. Null when there isn't one. */
+                                    landmark?: string | null;
+                                    city: string;
+                                    pincode: string;
+                                    point: {
+                                        lat: number;
+                                        lng: number;
+                                    } | null;
+                                };
+                                note: string | null;
+                                /** @description `placed` is paid and waiting for the shop; `rejected` and `cancelled` after payment are refunded. `refunded` is an accepted order Ruxstar refunded in full. */
+                                status: "awaiting_payment" | "placed" | "accepted" | "printing" | "ready" | "out_for_delivery" | "delivered" | "rejected" | "cancelled" | "refunded";
+                                timeline: {
+                                    /** @description `placed` is paid and waiting for the shop; `rejected` and `cancelled` after payment are refunded. `refunded` is an accepted order Ruxstar refunded in full. */
+                                    status: "awaiting_payment" | "placed" | "accepted" | "printing" | "ready" | "out_for_delivery" | "delivered" | "rejected" | "cancelled" | "refunded";
+                                    /** Format: date-time */
+                                    at: string;
+                                }[];
+                                paidAt: string | null;
+                                paymentId: string | null;
+                                /** @description Oldest first */
+                                refunds: {
+                                    /** @description Amount in paise */
+                                    amount: number;
+                                    /** @description Partial refunds come out of the shop's share */
+                                    kind: "full" | "partial";
+                                    reason: string | null;
+                                    status: "pending" | "done";
+                                    /** Format: date-time */
+                                    at: string;
+                                }[];
+                                /** @description Amount in paise */
+                                refunded: number;
+                                reason: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
+                                /** @description While placed: cancelled and refunded if the shop hasn't accepted by then */
+                                acceptBy: string | null;
+                                /** @description When the shop says it will be ready: accepted plus the ready-in days, or the later date it moved to */
+                                readyBy: string | null;
+                                /** @description Set when the shop needed longer: the date it first promised, and why */
+                                readyMoved?: {
+                                    /** Format: date-time */
+                                    from: string;
+                                    reason: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
+                                deliveredAt: string | null;
+                                /** @description The courier company the customer picked and paid for; `courier` is the one that took it */
+                                pickedCourier?: {
+                                    name: string;
+                                    /** @description Amount in paise */
+                                    charge: number;
+                                    due: string | null;
+                                };
+                                /** @description Set when a courier company has it, booked by the Ruxstar team */
+                                courier?: {
+                                    name: string;
+                                    /** @description The tracking (AWB) number */
+                                    reference: string;
+                                    trackingUrl: string | null;
+                                    /** Format: date-time */
+                                    at: string;
+                                    due?: string | null;
+                                    /** @description The courier tried to deliver and couldn't. Null once the parcel moves again */
+                                    failed?: {
+                                        attempt: number;
+                                        reason: string | null;
+                                    } | null;
+                                } | null;
+                                /** @description The customer can report a problem now */
+                                canReport: boolean;
+                                /** @description The last moment to report a problem after delivery */
+                                reportUntil: string | null;
+                                /** @description The last moment the customer can write or change a review: 30 days after delivery. Null when it can't be reviewed now */
+                                reviewUntil: string | null;
+                                problem: {
+                                    kind: "not_received" | "wrong_item" | "poor_quality" | "damaged" | "other";
+                                    note: string;
+                                    photos: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        /** @description Opens the photo without signing in; works for 10 minutes */
+                                        url: string;
+                                    }[];
+                                    status: "open" | "resolved";
+                                    /** Format: date-time */
+                                    reportedAt: string;
+                                    resolution: {
+                                        outcome: "refunded" | "partial" | "dismissed";
+                                        /** @description Amount in paise */
+                                        amount: number;
+                                        /** @description Ruxstar's answer, shown to the customer and the shop */
+                                        note: string;
+                                        /** Format: date-time */
+                                        at: string;
+                                    } | null;
+                                } | null;
+                                /** @description Set when the customer asked to see the design before it is printed */
+                                designCheck?: {
+                                    /** @description `wanted` waits for the shop's picture, `sent` for the customer's answer, `changes` for a new picture. `expired`: never answered, so the order was cancelled and Ruxstar kept the payment */
+                                    state: "wanted" | "sent" | "changes" | "approved" | "expired";
+                                    /** @description The latest one */
+                                    picture: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        /** @description Works for 10 minutes */
+                                        url: string;
+                                    } | null;
+                                    /** @description How many pictures the shop has sent */
+                                    round: number;
+                                    /** @description What the customer last asked to change */
+                                    changes: string | null;
+                                    sentAt: string | null;
+                                    /** @description While `sent`: without an answer by then the order is cancelled and not refunded */
+                                    answerBy: string | null;
+                                };
                                 /** @description GST invoices and credit notes for it, oldest first. Open one with its invoice routes. */
                                 invoices?: {
                                     /** @description MongoDB ObjectId as hex */
@@ -27847,6 +28270,25 @@ export interface paths {
                                         at: string;
                                     } | null;
                                 } | null;
+                                /** @description Set when the customer asked to see the design before it is printed */
+                                designCheck?: {
+                                    /** @description `wanted` waits for the shop's picture, `sent` for the customer's answer, `changes` for a new picture. `expired`: never answered, so the order was cancelled and Ruxstar kept the payment */
+                                    state: "wanted" | "sent" | "changes" | "approved" | "expired";
+                                    /** @description The latest one */
+                                    picture: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        /** @description Works for 10 minutes */
+                                        url: string;
+                                    } | null;
+                                    /** @description How many pictures the shop has sent */
+                                    round: number;
+                                    /** @description What the customer last asked to change */
+                                    changes: string | null;
+                                    sentAt: string | null;
+                                    /** @description While `sent`: without an answer by then the order is cancelled and not refunded */
+                                    answerBy: string | null;
+                                };
                                 /** @description GST invoices and credit notes for it, oldest first. Open one with its invoice routes. */
                                 invoices?: {
                                     /** @description MongoDB ObjectId as hex */
@@ -28193,6 +28635,25 @@ export interface paths {
                                         at: string;
                                     } | null;
                                 } | null;
+                                /** @description Set when the customer asked to see the design before it is printed */
+                                designCheck?: {
+                                    /** @description `wanted` waits for the shop's picture, `sent` for the customer's answer, `changes` for a new picture. `expired`: never answered, so the order was cancelled and Ruxstar kept the payment */
+                                    state: "wanted" | "sent" | "changes" | "approved" | "expired";
+                                    /** @description The latest one */
+                                    picture: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        /** @description Works for 10 minutes */
+                                        url: string;
+                                    } | null;
+                                    /** @description How many pictures the shop has sent */
+                                    round: number;
+                                    /** @description What the customer last asked to change */
+                                    changes: string | null;
+                                    sentAt: string | null;
+                                    /** @description While `sent`: without an answer by then the order is cancelled and not refunded */
+                                    answerBy: string | null;
+                                };
                                 /** @description GST invoices and credit notes for it, oldest first. Open one with its invoice routes. */
                                 invoices?: {
                                     /** @description MongoDB ObjectId as hex */
@@ -28621,6 +29082,25 @@ export interface paths {
                                         at: string;
                                     } | null;
                                 } | null;
+                                /** @description Set when the customer asked to see the design before it is printed */
+                                designCheck?: {
+                                    /** @description `wanted` waits for the shop's picture, `sent` for the customer's answer, `changes` for a new picture. `expired`: never answered, so the order was cancelled and Ruxstar kept the payment */
+                                    state: "wanted" | "sent" | "changes" | "approved" | "expired";
+                                    /** @description The latest one */
+                                    picture: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        /** @description Works for 10 minutes */
+                                        url: string;
+                                    } | null;
+                                    /** @description How many pictures the shop has sent */
+                                    round: number;
+                                    /** @description What the customer last asked to change */
+                                    changes: string | null;
+                                    sentAt: string | null;
+                                    /** @description While `sent`: without an answer by then the order is cancelled and not refunded */
+                                    answerBy: string | null;
+                                };
                                 /** @description GST invoices and credit notes for it, oldest first. Open one with its invoice routes. */
                                 invoices?: {
                                     /** @description MongoDB ObjectId as hex */
@@ -28940,6 +29420,25 @@ export interface paths {
                                         at: string;
                                     } | null;
                                 } | null;
+                                /** @description Set when the customer asked to see the design before it is printed */
+                                designCheck?: {
+                                    /** @description `wanted` waits for the shop's picture, `sent` for the customer's answer, `changes` for a new picture. `expired`: never answered, so the order was cancelled and Ruxstar kept the payment */
+                                    state: "wanted" | "sent" | "changes" | "approved" | "expired";
+                                    /** @description The latest one */
+                                    picture: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        /** @description Works for 10 minutes */
+                                        url: string;
+                                    } | null;
+                                    /** @description How many pictures the shop has sent */
+                                    round: number;
+                                    /** @description What the customer last asked to change */
+                                    changes: string | null;
+                                    sentAt: string | null;
+                                    /** @description While `sent`: without an answer by then the order is cancelled and not refunded */
+                                    answerBy: string | null;
+                                };
                                 /** @description GST invoices and credit notes for it, oldest first. Open one with its invoice routes. */
                                 invoices?: {
                                     /** @description MongoDB ObjectId as hex */
@@ -29420,6 +29919,25 @@ export interface paths {
                                             at: string;
                                         } | null;
                                     } | null;
+                                    /** @description Set when the customer asked to see the design before it is printed */
+                                    designCheck?: {
+                                        /** @description `wanted` waits for the shop's picture, `sent` for the customer's answer, `changes` for a new picture. `expired`: never answered, so the order was cancelled and Ruxstar kept the payment */
+                                        state: "wanted" | "sent" | "changes" | "approved" | "expired";
+                                        /** @description The latest one */
+                                        picture: {
+                                            /** @description MongoDB ObjectId as hex */
+                                            id: string;
+                                            /** @description Works for 10 minutes */
+                                            url: string;
+                                        } | null;
+                                        /** @description How many pictures the shop has sent */
+                                        round: number;
+                                        /** @description What the customer last asked to change */
+                                        changes: string | null;
+                                        sentAt: string | null;
+                                        /** @description While `sent`: without an answer by then the order is cancelled and not refunded */
+                                        answerBy: string | null;
+                                    };
                                     /** @description GST invoices and credit notes for it, oldest first. Open one with its invoice routes. */
                                     invoices?: {
                                         /** @description MongoDB ObjectId as hex */
@@ -57310,6 +57828,25 @@ export interface paths {
                                         at: string;
                                     } | null;
                                 } | null;
+                                /** @description Set when the customer asked to see the design before it is printed */
+                                designCheck?: {
+                                    /** @description `wanted` waits for the shop's picture, `sent` for the customer's answer, `changes` for a new picture. `expired`: never answered, so the order was cancelled and Ruxstar kept the payment */
+                                    state: "wanted" | "sent" | "changes" | "approved" | "expired";
+                                    /** @description The latest one */
+                                    picture: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        /** @description Works for 10 minutes */
+                                        url: string;
+                                    } | null;
+                                    /** @description How many pictures the shop has sent */
+                                    round: number;
+                                    /** @description What the customer last asked to change */
+                                    changes: string | null;
+                                    sentAt: string | null;
+                                    /** @description While `sent`: without an answer by then the order is cancelled and not refunded */
+                                    answerBy: string | null;
+                                };
                                 /** @description GST invoices and credit notes for it, oldest first. Open one with its invoice routes. */
                                 invoices?: {
                                     /** @description MongoDB ObjectId as hex */
@@ -57503,6 +58040,8 @@ export interface paths {
                         };
                         /** @description For the shop */
                         note?: string;
+                        /** @description Not for documents. True: the shop sends a picture of the design to approve before printing. A picture not answered within 4 days of reminders cancels the order without a refund, so say that before payment. Left out: print without asking */
+                        designCheck?: boolean;
                         /** @description Where the checkout page sends the customer afterwards: this site, or the app's own link. `order=<id>` is added. */
                         returnTo: string;
                     };
@@ -57670,6 +58209,25 @@ export interface paths {
                                             at: string;
                                         } | null;
                                     } | null;
+                                    /** @description Set when the customer asked to see the design before it is printed */
+                                    designCheck?: {
+                                        /** @description `wanted` waits for the shop's picture, `sent` for the customer's answer, `changes` for a new picture. `expired`: never answered, so the order was cancelled and Ruxstar kept the payment */
+                                        state: "wanted" | "sent" | "changes" | "approved" | "expired";
+                                        /** @description The latest one */
+                                        picture: {
+                                            /** @description MongoDB ObjectId as hex */
+                                            id: string;
+                                            /** @description Works for 10 minutes */
+                                            url: string;
+                                        } | null;
+                                        /** @description How many pictures the shop has sent */
+                                        round: number;
+                                        /** @description What the customer last asked to change */
+                                        changes: string | null;
+                                        sentAt: string | null;
+                                        /** @description While `sent`: without an answer by then the order is cancelled and not refunded */
+                                        answerBy: string | null;
+                                    };
                                     /** @description GST invoices and credit notes for it, oldest first. Open one with its invoice routes. */
                                     invoices?: {
                                         /** @description MongoDB ObjectId as hex */
@@ -58050,6 +58608,25 @@ export interface paths {
                                         at: string;
                                     } | null;
                                 } | null;
+                                /** @description Set when the customer asked to see the design before it is printed */
+                                designCheck?: {
+                                    /** @description `wanted` waits for the shop's picture, `sent` for the customer's answer, `changes` for a new picture. `expired`: never answered, so the order was cancelled and Ruxstar kept the payment */
+                                    state: "wanted" | "sent" | "changes" | "approved" | "expired";
+                                    /** @description The latest one */
+                                    picture: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        /** @description Works for 10 minutes */
+                                        url: string;
+                                    } | null;
+                                    /** @description How many pictures the shop has sent */
+                                    round: number;
+                                    /** @description What the customer last asked to change */
+                                    changes: string | null;
+                                    sentAt: string | null;
+                                    /** @description While `sent`: without an answer by then the order is cancelled and not refunded */
+                                    answerBy: string | null;
+                                };
                                 /** @description GST invoices and credit notes for it, oldest first. Open one with its invoice routes. */
                                 invoices?: {
                                     /** @description MongoDB ObjectId as hex */
@@ -58366,6 +58943,25 @@ export interface paths {
                                         at: string;
                                     } | null;
                                 } | null;
+                                /** @description Set when the customer asked to see the design before it is printed */
+                                designCheck?: {
+                                    /** @description `wanted` waits for the shop's picture, `sent` for the customer's answer, `changes` for a new picture. `expired`: never answered, so the order was cancelled and Ruxstar kept the payment */
+                                    state: "wanted" | "sent" | "changes" | "approved" | "expired";
+                                    /** @description The latest one */
+                                    picture: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        /** @description Works for 10 minutes */
+                                        url: string;
+                                    } | null;
+                                    /** @description How many pictures the shop has sent */
+                                    round: number;
+                                    /** @description What the customer last asked to change */
+                                    changes: string | null;
+                                    sentAt: string | null;
+                                    /** @description While `sent`: without an answer by then the order is cancelled and not refunded */
+                                    answerBy: string | null;
+                                };
                                 /** @description GST invoices and credit notes for it, oldest first. Open one with its invoice routes. */
                                 invoices?: {
                                     /** @description MongoDB ObjectId as hex */
@@ -58484,6 +59080,343 @@ export interface paths {
             };
         };
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/pod/orders/{id}/design": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Approve the design the shop sent, or ask for changes
+         * @description Approving lets the shop print it. Asking for changes makes the shop send a new picture.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        answer: "approve" | "changes";
+                        /** @description The picture being answered, so a newer one is never approved unseen */
+                        pictureId: string;
+                        /** @description Needed with `changes`: what to change */
+                        changes?: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                orderNo: number;
+                                shop: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                /** @enum {unknown} */
+                                product: "tshirts" | "hoodies" | "jerseys" | "business_cards" | "posters" | "flex_banners" | "stickers" | "invitations" | "photo_prints" | "documents";
+                                productLabel: string;
+                                pricing: "per_unit" | "per_page";
+                                options: {
+                                    [key: string]: string;
+                                };
+                                colour: ("bw" | "color") | null;
+                                quantity: number;
+                                files: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    contentType: "application/pdf" | "image/jpeg" | "image/png";
+                                    bytes: number;
+                                    /** @description PDF pages to print; 1 for a photo */
+                                    pages: number;
+                                    /** @description On an order, when only some of the PDF's pages were chosen, like `1-3, 5`. The file then opens with just those pages */
+                                    pageRange?: string;
+                                    /** @description A password-protected PDF: pages can't be chosen, so all of them print */
+                                    locked?: boolean;
+                                    /** @description Pages of the file as it opens to print in colour, like `2-3, 5`; the rest are black and white. Empty for none. Left out: the order's colour */
+                                    colourPages?: string;
+                                    /** @description Set on a book's outer cover. Page 1 is the front, page 2 the spine when it has text */
+                                    cover?: {
+                                        colour: "bw" | "color";
+                                        binding: string;
+                                        doubleSided: boolean;
+                                        /** @description Whether the first inside sheet is the PDF's own or the cover design */
+                                        first: "pdf" | "insert" | "replace";
+                                        spine: {
+                                            text: string;
+                                            direction: "down" | "up";
+                                            widthMm: number;
+                                        } | null;
+                                    };
+                                }[];
+                                method: "delivery" | "pickup";
+                                /** @description Where it goes. On a pickup, who collects it and where the shop is */
+                                address: {
+                                    name: string;
+                                    /** @description 10 digits */
+                                    phone: string;
+                                    /** @description House, street and area */
+                                    line: string;
+                                    /** @description A gate, block or landmark, so the rider can find the door. Null when there isn't one. */
+                                    landmark?: string | null;
+                                    city: string;
+                                    pincode: string;
+                                    point: {
+                                        lat: number;
+                                        lng: number;
+                                    } | null;
+                                };
+                                note: string | null;
+                                /** @description `placed` is paid and waiting for the shop; `rejected` and `cancelled` after payment are refunded. `refunded` is an accepted order Ruxstar refunded in full. */
+                                status: "awaiting_payment" | "placed" | "accepted" | "printing" | "ready" | "out_for_delivery" | "delivered" | "rejected" | "cancelled" | "refunded";
+                                timeline: {
+                                    /** @description `placed` is paid and waiting for the shop; `rejected` and `cancelled` after payment are refunded. `refunded` is an accepted order Ruxstar refunded in full. */
+                                    status: "awaiting_payment" | "placed" | "accepted" | "printing" | "ready" | "out_for_delivery" | "delivered" | "rejected" | "cancelled" | "refunded";
+                                    /** Format: date-time */
+                                    at: string;
+                                }[];
+                                paidAt: string | null;
+                                paymentId: string | null;
+                                /** @description Oldest first */
+                                refunds: {
+                                    /** @description Amount in paise */
+                                    amount: number;
+                                    /** @description Partial refunds come out of the shop's share */
+                                    kind: "full" | "partial";
+                                    reason: string | null;
+                                    status: "pending" | "done";
+                                    /** Format: date-time */
+                                    at: string;
+                                }[];
+                                /** @description Amount in paise */
+                                refunded: number;
+                                reason: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
+                                /** @description While placed: cancelled and refunded if the shop hasn't accepted by then */
+                                acceptBy: string | null;
+                                /** @description When the shop says it will be ready: accepted plus the ready-in days, or the later date it moved to */
+                                readyBy: string | null;
+                                /** @description Set when the shop needed longer: the date it first promised, and why */
+                                readyMoved?: {
+                                    /** Format: date-time */
+                                    from: string;
+                                    reason: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
+                                deliveredAt: string | null;
+                                /** @description The courier company the customer picked and paid for; `courier` is the one that took it */
+                                pickedCourier?: {
+                                    name: string;
+                                    /** @description Amount in paise */
+                                    charge: number;
+                                    due: string | null;
+                                };
+                                /** @description Set when a courier company has it, booked by the Ruxstar team */
+                                courier?: {
+                                    name: string;
+                                    /** @description The tracking (AWB) number */
+                                    reference: string;
+                                    trackingUrl: string | null;
+                                    /** Format: date-time */
+                                    at: string;
+                                    due?: string | null;
+                                    /** @description The courier tried to deliver and couldn't. Null once the parcel moves again */
+                                    failed?: {
+                                        attempt: number;
+                                        reason: string | null;
+                                    } | null;
+                                } | null;
+                                /** @description The customer can report a problem now */
+                                canReport: boolean;
+                                /** @description The last moment to report a problem after delivery */
+                                reportUntil: string | null;
+                                /** @description The last moment the customer can write or change a review: 30 days after delivery. Null when it can't be reviewed now */
+                                reviewUntil: string | null;
+                                problem: {
+                                    kind: "not_received" | "wrong_item" | "poor_quality" | "damaged" | "other";
+                                    note: string;
+                                    photos: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        /** @description Opens the photo without signing in; works for 10 minutes */
+                                        url: string;
+                                    }[];
+                                    status: "open" | "resolved";
+                                    /** Format: date-time */
+                                    reportedAt: string;
+                                    resolution: {
+                                        outcome: "refunded" | "partial" | "dismissed";
+                                        /** @description Amount in paise */
+                                        amount: number;
+                                        /** @description Ruxstar's answer, shown to the customer and the shop */
+                                        note: string;
+                                        /** Format: date-time */
+                                        at: string;
+                                    } | null;
+                                } | null;
+                                /** @description Set when the customer asked to see the design before it is printed */
+                                designCheck?: {
+                                    /** @description `wanted` waits for the shop's picture, `sent` for the customer's answer, `changes` for a new picture. `expired`: never answered, so the order was cancelled and Ruxstar kept the payment */
+                                    state: "wanted" | "sent" | "changes" | "approved" | "expired";
+                                    /** @description The latest one */
+                                    picture: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        /** @description Works for 10 minutes */
+                                        url: string;
+                                    } | null;
+                                    /** @description How many pictures the shop has sent */
+                                    round: number;
+                                    /** @description What the customer last asked to change */
+                                    changes: string | null;
+                                    sentAt: string | null;
+                                    /** @description While `sent`: without an answer by then the order is cancelled and not refunded */
+                                    answerBy: string | null;
+                                };
+                                /** @description GST invoices and credit notes for it, oldest first. Open one with its invoice routes. */
+                                invoices?: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    /** @description tax_invoice: a sale with GST. bill_of_supply: a sale without GST, when the seller has no GSTIN. credit_note: money refunded against an invoice. */
+                                    kind: "tax_invoice" | "bill_of_supply" | "credit_note";
+                                    number: string;
+                                    /** @description Whose document it is: the business's, or Ruxstar's */
+                                    issuer: "vendor" | "ruxstar";
+                                    /** @description supply: what was bought. fee: Ruxstar's platform fee. */
+                                    role: "supply" | "fee";
+                                    /** @description Amount in paise */
+                                    total: number;
+                                    /** @description Credit notes: the refund behind it */
+                                    refundId: string | null;
+                                    /** Format: date-time */
+                                    issuedAt: string;
+                                }[];
+                                /** Format: date-time */
+                                createdAt: string;
+                                /** Format: date-time */
+                                updatedAt: string;
+                                price: {
+                                    /** @description Pieces, or pages times copies for documents */
+                                    units: number;
+                                    /** @description Amount in paise */
+                                    unitPrice: number;
+                                    /** @description Amount in paise */
+                                    extrasPerUnit: number;
+                                    /** @description The chosen options that `extrasPerUnit` adds up, each priced per unit. Missing on older orders */
+                                    extras?: {
+                                        option: string;
+                                        value: string;
+                                        /** @description Amount in paise */
+                                        price: number;
+                                    }[];
+                                    /** @description Documents with both black and white and colour pages, or a book cover: each priced on its own, before the extras. Use it instead of `units` × `unitPrice` */
+                                    parts?: {
+                                        what: "bw" | "color" | "cover";
+                                        units: number;
+                                        /** @description Amount in paise */
+                                        unitPrice: number;
+                                    }[];
+                                    /** @description Amount in paise */
+                                    items: number;
+                                    /** @description Amount in paise. Taken off the items by the coupon. */
+                                    discount: number;
+                                    coupon: {
+                                        code: string;
+                                        /** @description Who pays for the discount: Ruxstar, or the vendor out of their share */
+                                        fundedBy: "ruxstar" | "vendor";
+                                        /** @description "Ruxstar offer" or "Shop offer" */
+                                        label: string;
+                                    } | null;
+                                    /** @description Amount in paise */
+                                    platformFee: number;
+                                    /** @description Amount in paise. The shop's delivery fee. */
+                                    delivery: number;
+                                    /** @description Road km the delivery fee was worked out on; null when not known */
+                                    deliveryKm: number | null;
+                                    /** @description Amount in paise. The items less the discount, plus delivery and the platform fee. */
+                                    total: number;
+                                };
+                                /** @description Null while the shop delivers it itself */
+                                delivery: {
+                                    /** @description Someone on the shop's team, or a Ruxstar delivery partner */
+                                    carrier: "team" | "partner";
+                                    /** @description `offered` waits for a rider to accept; `cancelled` sent it back to the shop */
+                                    status: "offered" | "accepted" | "picked_up" | "delivered" | "cancelled";
+                                    /** @description Once someone accepted it */
+                                    rider: {
+                                        name: string;
+                                        avatarUrl: string | null;
+                                        /** @description To call them about the delivery */
+                                        phone: string;
+                                        vehicle: {
+                                            type: "bike" | "scooter";
+                                            /** @description The number plate */
+                                            number: string;
+                                        };
+                                    } | null;
+                                    dropCode: string | null;
+                                } | null;
+                                /** @description The customer's own rating of the delivery */
+                                deliveryRating?: {
+                                    stars: number;
+                                    text: string | null;
+                                } | null;
+                                /** @description The delivery can be rated, or the rating changed, until then. Null: not now */
+                                rateDeliveryUntil?: string | null;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
         delete?: never;
         options?: never;
         head?: never;
@@ -58675,6 +59608,25 @@ export interface paths {
                                         at: string;
                                     } | null;
                                 } | null;
+                                /** @description Set when the customer asked to see the design before it is printed */
+                                designCheck?: {
+                                    /** @description `wanted` waits for the shop's picture, `sent` for the customer's answer, `changes` for a new picture. `expired`: never answered, so the order was cancelled and Ruxstar kept the payment */
+                                    state: "wanted" | "sent" | "changes" | "approved" | "expired";
+                                    /** @description The latest one */
+                                    picture: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        /** @description Works for 10 minutes */
+                                        url: string;
+                                    } | null;
+                                    /** @description How many pictures the shop has sent */
+                                    round: number;
+                                    /** @description What the customer last asked to change */
+                                    changes: string | null;
+                                    sentAt: string | null;
+                                    /** @description While `sent`: without an answer by then the order is cancelled and not refunded */
+                                    answerBy: string | null;
+                                };
                                 /** @description GST invoices and credit notes for it, oldest first. Open one with its invoice routes. */
                                 invoices?: {
                                     /** @description MongoDB ObjectId as hex */
@@ -59616,6 +60568,25 @@ export interface paths {
                                         at: string;
                                     } | null;
                                 } | null;
+                                /** @description Set when the customer asked to see the design before it is printed */
+                                designCheck?: {
+                                    /** @description `wanted` waits for the shop's picture, `sent` for the customer's answer, `changes` for a new picture. `expired`: never answered, so the order was cancelled and Ruxstar kept the payment */
+                                    state: "wanted" | "sent" | "changes" | "approved" | "expired";
+                                    /** @description The latest one */
+                                    picture: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        /** @description Works for 10 minutes */
+                                        url: string;
+                                    } | null;
+                                    /** @description How many pictures the shop has sent */
+                                    round: number;
+                                    /** @description What the customer last asked to change */
+                                    changes: string | null;
+                                    sentAt: string | null;
+                                    /** @description While `sent`: without an answer by then the order is cancelled and not refunded */
+                                    answerBy: string | null;
+                                };
                                 /** @description GST invoices and credit notes for it, oldest first. Open one with its invoice routes. */
                                 invoices?: {
                                     /** @description MongoDB ObjectId as hex */
@@ -59924,6 +60895,25 @@ export interface paths {
                                         at: string;
                                     } | null;
                                 } | null;
+                                /** @description Set when the customer asked to see the design before it is printed */
+                                designCheck?: {
+                                    /** @description `wanted` waits for the shop's picture, `sent` for the customer's answer, `changes` for a new picture. `expired`: never answered, so the order was cancelled and Ruxstar kept the payment */
+                                    state: "wanted" | "sent" | "changes" | "approved" | "expired";
+                                    /** @description The latest one */
+                                    picture: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        /** @description Works for 10 minutes */
+                                        url: string;
+                                    } | null;
+                                    /** @description How many pictures the shop has sent */
+                                    round: number;
+                                    /** @description What the customer last asked to change */
+                                    changes: string | null;
+                                    sentAt: string | null;
+                                    /** @description While `sent`: without an answer by then the order is cancelled and not refunded */
+                                    answerBy: string | null;
+                                };
                                 /** @description GST invoices and credit notes for it, oldest first. Open one with its invoice routes. */
                                 invoices?: {
                                     /** @description MongoDB ObjectId as hex */
@@ -117818,6 +118808,25 @@ export interface paths {
                                         at: string;
                                     } | null;
                                 } | null;
+                                /** @description Set when the customer asked to see the design before it is printed */
+                                designCheck?: {
+                                    /** @description `wanted` waits for the shop's picture, `sent` for the customer's answer, `changes` for a new picture. `expired`: never answered, so the order was cancelled and Ruxstar kept the payment */
+                                    state: "wanted" | "sent" | "changes" | "approved" | "expired";
+                                    /** @description The latest one */
+                                    picture: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        /** @description Works for 10 minutes */
+                                        url: string;
+                                    } | null;
+                                    /** @description How many pictures the shop has sent */
+                                    round: number;
+                                    /** @description What the customer last asked to change */
+                                    changes: string | null;
+                                    sentAt: string | null;
+                                    /** @description While `sent`: without an answer by then the order is cancelled and not refunded */
+                                    answerBy: string | null;
+                                };
                                 /** @description GST invoices and credit notes for it, oldest first. Open one with its invoice routes. */
                                 invoices?: {
                                     /** @description MongoDB ObjectId as hex */
@@ -118152,6 +119161,25 @@ export interface paths {
                                         at: string;
                                     } | null;
                                 } | null;
+                                /** @description Set when the customer asked to see the design before it is printed */
+                                designCheck?: {
+                                    /** @description `wanted` waits for the shop's picture, `sent` for the customer's answer, `changes` for a new picture. `expired`: never answered, so the order was cancelled and Ruxstar kept the payment */
+                                    state: "wanted" | "sent" | "changes" | "approved" | "expired";
+                                    /** @description The latest one */
+                                    picture: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        /** @description Works for 10 minutes */
+                                        url: string;
+                                    } | null;
+                                    /** @description How many pictures the shop has sent */
+                                    round: number;
+                                    /** @description What the customer last asked to change */
+                                    changes: string | null;
+                                    sentAt: string | null;
+                                    /** @description While `sent`: without an answer by then the order is cancelled and not refunded */
+                                    answerBy: string | null;
+                                };
                                 /** @description GST invoices and credit notes for it, oldest first. Open one with its invoice routes. */
                                 invoices?: {
                                     /** @description MongoDB ObjectId as hex */
@@ -118506,6 +119534,380 @@ export interface paths {
                                         at: string;
                                     } | null;
                                 } | null;
+                                /** @description Set when the customer asked to see the design before it is printed */
+                                designCheck?: {
+                                    /** @description `wanted` waits for the shop's picture, `sent` for the customer's answer, `changes` for a new picture. `expired`: never answered, so the order was cancelled and Ruxstar kept the payment */
+                                    state: "wanted" | "sent" | "changes" | "approved" | "expired";
+                                    /** @description The latest one */
+                                    picture: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        /** @description Works for 10 minutes */
+                                        url: string;
+                                    } | null;
+                                    /** @description How many pictures the shop has sent */
+                                    round: number;
+                                    /** @description What the customer last asked to change */
+                                    changes: string | null;
+                                    sentAt: string | null;
+                                    /** @description While `sent`: without an answer by then the order is cancelled and not refunded */
+                                    answerBy: string | null;
+                                };
+                                /** @description GST invoices and credit notes for it, oldest first. Open one with its invoice routes. */
+                                invoices?: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    /** @description tax_invoice: a sale with GST. bill_of_supply: a sale without GST, when the seller has no GSTIN. credit_note: money refunded against an invoice. */
+                                    kind: "tax_invoice" | "bill_of_supply" | "credit_note";
+                                    number: string;
+                                    /** @description Whose document it is: the business's, or Ruxstar's */
+                                    issuer: "vendor" | "ruxstar";
+                                    /** @description supply: what was bought. fee: Ruxstar's platform fee. */
+                                    role: "supply" | "fee";
+                                    /** @description Amount in paise */
+                                    total: number;
+                                    /** @description Credit notes: the refund behind it */
+                                    refundId: string | null;
+                                    /** Format: date-time */
+                                    issuedAt: string;
+                                }[];
+                                /** Format: date-time */
+                                createdAt: string;
+                                /** Format: date-time */
+                                updatedAt: string;
+                                price: {
+                                    /** @description Pieces, or pages times copies for documents */
+                                    units: number;
+                                    /** @description Amount in paise */
+                                    unitPrice: number;
+                                    /** @description Amount in paise */
+                                    extrasPerUnit: number;
+                                    /** @description The chosen options that `extrasPerUnit` adds up, each priced per unit. Missing on older orders */
+                                    extras?: {
+                                        option: string;
+                                        value: string;
+                                        /** @description Amount in paise */
+                                        price: number;
+                                    }[];
+                                    /** @description Documents with both black and white and colour pages, or a book cover: each priced on its own, before the extras. Use it instead of `units` × `unitPrice` */
+                                    parts?: {
+                                        what: "bw" | "color" | "cover";
+                                        units: number;
+                                        /** @description Amount in paise */
+                                        unitPrice: number;
+                                    }[];
+                                    /** @description Amount in paise */
+                                    items: number;
+                                    /** @description Amount in paise. Taken off the items by the coupon. */
+                                    discount: number;
+                                    coupon: {
+                                        code: string;
+                                        /** @description Who pays for the discount: Ruxstar, or the vendor out of their share */
+                                        fundedBy: "ruxstar" | "vendor";
+                                        /** @description "Ruxstar offer" or "Shop offer" */
+                                        label: string;
+                                    } | null;
+                                    /** @description Amount in paise */
+                                    platformFee: number;
+                                    /** @description Amount in paise. The shop's delivery fee. */
+                                    delivery: number;
+                                    /** @description Road km the delivery fee was worked out on; null when not known */
+                                    deliveryKm: number | null;
+                                    /** @description Amount in paise. The items less the discount, plus delivery and the platform fee. */
+                                    total: number;
+                                    commissionBps: number | null;
+                                    commission: number | null;
+                                    payout: number | null;
+                                    payoutLeft: number | null;
+                                };
+                                releaseAt: string | null;
+                                releasedAt: string | null;
+                                /** @description Amount in paise. The most you can refund now; 0 without permission to refund, or once the shop's share is released. */
+                                refundable: number;
+                                /** @description Null while the shop delivers it itself. The last job stays here after it is cancelled */
+                                delivery: {
+                                    /** @description Someone on the shop's team, or a Ruxstar delivery partner */
+                                    carrier: "team" | "partner";
+                                    /** @description `offered` waits for a rider to accept; `cancelled` sent it back to the shop */
+                                    status: "offered" | "accepted" | "picked_up" | "delivered" | "cancelled";
+                                    /** @description Once someone accepted it */
+                                    rider: {
+                                        name: string;
+                                        avatarUrl: string | null;
+                                        /** @description To call them about the delivery */
+                                        phone: string;
+                                        vehicle: {
+                                            type: "bike" | "scooter";
+                                            /** @description The number plate */
+                                            number: string;
+                                        };
+                                    } | null;
+                                    /** @description MongoDB ObjectId as hex */
+                                    jobId: string;
+                                    /** @description Amount in paise. To the Ruxstar partner, out of your share at delivery; 0 for your team */
+                                    pay: number;
+                                    /** @description A partner offer nobody accepts is cancelled then */
+                                    offerUntil: string | null;
+                                } | null;
+                                sending?: {
+                                    /** @description finding: being offered to the next one who can take it. courier: a courier company is booked. returning: it couldn't deliver. stuck: nobody could take it */
+                                    state: "finding" | "courier" | "returning" | "stuck";
+                                    /** @description Who was asked last */
+                                    turn: ("team" | "partner" | "courier") | null;
+                                    why: string | null;
+                                    /** @description The parcel's weight and size are known */
+                                    hasParcel: boolean;
+                                    courier: {
+                                        name: string;
+                                        /** @description Amount in paise. Out of the shop's share */
+                                        charge: number;
+                                        status: string | null;
+                                        labelUrl: string | null;
+                                        /** @description The Ruxstar team can still cancel it: the courier hasn't collected it */
+                                        canCancel: boolean;
+                                    } | null;
+                                } | null;
+                                /** @description MongoDB ObjectId as hex */
+                                placeId: string;
+                                /** @description What you may do at this shop */
+                                permissions: ("orders.view" | "orders.move" | "orders.reject" | "orders.refund" | "earnings.view" | "shop.open" | "shop.catalog" | "shop.details" | "coupons.manage" | "posts.create" | "reviews.reply" | "orders.deliver" | "tickets.scan" | "tickets.guests" | "classes.view" | "classes.attendance" | "classes.message" | "classes.materials" | "classes.reschedule" | "turf.bookings" | "turf.block" | "turf.cancel" | "turf.prices" | "turf.arrivals" | "stays.reservations" | "stays.movein" | "stays.beds" | "stays.cancel" | "stays.listing" | "store.orders" | "store.move" | "store.cancel" | "store.returns" | "store.products" | "store.stock" | "grocery.orders" | "grocery.move" | "grocery.cancel" | "grocery.returns" | "grocery.products" | "grocery.stock" | "salon.bookings" | "salon.block" | "salon.cancel" | "salon.arrivals" | "clinic.bookings" | "clinic.block" | "clinic.cancel" | "clinic.arrivals" | "halls.bookings" | "halls.block" | "halls.cancel" | "halls.visits" | "gym.members" | "gym.checkin" | "gym.cancel")[];
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/employment/orders/{id}/design": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Send the customer a picture of the design to approve
+         * @description Needs "Accept and move orders". Send a JPEG, PNG or WebP up to 8 MB as the body, with its Content-Type. For an accepted order whose customer asked to see the design; it can be printed once they approve.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                orderNo: number;
+                                shop: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                /** @enum {unknown} */
+                                product: "tshirts" | "hoodies" | "jerseys" | "business_cards" | "posters" | "flex_banners" | "stickers" | "invitations" | "photo_prints" | "documents";
+                                productLabel: string;
+                                pricing: "per_unit" | "per_page";
+                                options: {
+                                    [key: string]: string;
+                                };
+                                colour: ("bw" | "color") | null;
+                                quantity: number;
+                                files: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    contentType: "application/pdf" | "image/jpeg" | "image/png";
+                                    bytes: number;
+                                    /** @description PDF pages to print; 1 for a photo */
+                                    pages: number;
+                                    /** @description On an order, when only some of the PDF's pages were chosen, like `1-3, 5`. The file then opens with just those pages */
+                                    pageRange?: string;
+                                    /** @description A password-protected PDF: pages can't be chosen, so all of them print */
+                                    locked?: boolean;
+                                    /** @description Pages of the file as it opens to print in colour, like `2-3, 5`; the rest are black and white. Empty for none. Left out: the order's colour */
+                                    colourPages?: string;
+                                    /** @description Set on a book's outer cover. Page 1 is the front, page 2 the spine when it has text */
+                                    cover?: {
+                                        colour: "bw" | "color";
+                                        binding: string;
+                                        doubleSided: boolean;
+                                        /** @description Whether the first inside sheet is the PDF's own or the cover design */
+                                        first: "pdf" | "insert" | "replace";
+                                        spine: {
+                                            text: string;
+                                            direction: "down" | "up";
+                                            widthMm: number;
+                                        } | null;
+                                    };
+                                }[];
+                                method: "delivery" | "pickup";
+                                /** @description Where it goes. On a pickup, who collects it and where the shop is */
+                                address: {
+                                    name: string;
+                                    /** @description 10 digits */
+                                    phone: string;
+                                    /** @description House, street and area */
+                                    line: string;
+                                    /** @description A gate, block or landmark, so the rider can find the door. Null when there isn't one. */
+                                    landmark?: string | null;
+                                    city: string;
+                                    pincode: string;
+                                    point: {
+                                        lat: number;
+                                        lng: number;
+                                    } | null;
+                                };
+                                note: string | null;
+                                /** @description `placed` is paid and waiting for the shop; `rejected` and `cancelled` after payment are refunded. `refunded` is an accepted order Ruxstar refunded in full. */
+                                status: "awaiting_payment" | "placed" | "accepted" | "printing" | "ready" | "out_for_delivery" | "delivered" | "rejected" | "cancelled" | "refunded";
+                                timeline: {
+                                    /** @description `placed` is paid and waiting for the shop; `rejected` and `cancelled` after payment are refunded. `refunded` is an accepted order Ruxstar refunded in full. */
+                                    status: "awaiting_payment" | "placed" | "accepted" | "printing" | "ready" | "out_for_delivery" | "delivered" | "rejected" | "cancelled" | "refunded";
+                                    /** Format: date-time */
+                                    at: string;
+                                }[];
+                                paidAt: string | null;
+                                paymentId: string | null;
+                                /** @description Oldest first */
+                                refunds: {
+                                    /** @description Amount in paise */
+                                    amount: number;
+                                    /** @description Partial refunds come out of the shop's share */
+                                    kind: "full" | "partial";
+                                    reason: string | null;
+                                    status: "pending" | "done";
+                                    /** Format: date-time */
+                                    at: string;
+                                }[];
+                                /** @description Amount in paise */
+                                refunded: number;
+                                reason: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
+                                /** @description While placed: cancelled and refunded if the shop hasn't accepted by then */
+                                acceptBy: string | null;
+                                /** @description When the shop says it will be ready: accepted plus the ready-in days, or the later date it moved to */
+                                readyBy: string | null;
+                                /** @description Set when the shop needed longer: the date it first promised, and why */
+                                readyMoved?: {
+                                    /** Format: date-time */
+                                    from: string;
+                                    reason: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
+                                deliveredAt: string | null;
+                                /** @description The courier company the customer picked and paid for; `courier` is the one that took it */
+                                pickedCourier?: {
+                                    name: string;
+                                    /** @description Amount in paise */
+                                    charge: number;
+                                    due: string | null;
+                                };
+                                /** @description Set when a courier company has it, booked by the Ruxstar team */
+                                courier?: {
+                                    name: string;
+                                    /** @description The tracking (AWB) number */
+                                    reference: string;
+                                    trackingUrl: string | null;
+                                    /** Format: date-time */
+                                    at: string;
+                                    due?: string | null;
+                                    /** @description The courier tried to deliver and couldn't. Null once the parcel moves again */
+                                    failed?: {
+                                        attempt: number;
+                                        reason: string | null;
+                                    } | null;
+                                } | null;
+                                /** @description The customer can report a problem now */
+                                canReport: boolean;
+                                /** @description The last moment to report a problem after delivery */
+                                reportUntil: string | null;
+                                /** @description The last moment the customer can write or change a review: 30 days after delivery. Null when it can't be reviewed now */
+                                reviewUntil: string | null;
+                                problem: {
+                                    kind: "not_received" | "wrong_item" | "poor_quality" | "damaged" | "other";
+                                    note: string;
+                                    photos: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        /** @description Opens the photo without signing in; works for 10 minutes */
+                                        url: string;
+                                    }[];
+                                    status: "open" | "resolved";
+                                    /** Format: date-time */
+                                    reportedAt: string;
+                                    resolution: {
+                                        outcome: "refunded" | "partial" | "dismissed";
+                                        /** @description Amount in paise */
+                                        amount: number;
+                                        /** @description Ruxstar's answer, shown to the customer and the shop */
+                                        note: string;
+                                        /** Format: date-time */
+                                        at: string;
+                                    } | null;
+                                } | null;
+                                /** @description Set when the customer asked to see the design before it is printed */
+                                designCheck?: {
+                                    /** @description `wanted` waits for the shop's picture, `sent` for the customer's answer, `changes` for a new picture. `expired`: never answered, so the order was cancelled and Ruxstar kept the payment */
+                                    state: "wanted" | "sent" | "changes" | "approved" | "expired";
+                                    /** @description The latest one */
+                                    picture: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        /** @description Works for 10 minutes */
+                                        url: string;
+                                    } | null;
+                                    /** @description How many pictures the shop has sent */
+                                    round: number;
+                                    /** @description What the customer last asked to change */
+                                    changes: string | null;
+                                    sentAt: string | null;
+                                    /** @description While `sent`: without an answer by then the order is cancelled and not refunded */
+                                    answerBy: string | null;
+                                };
                                 /** @description GST invoices and credit notes for it, oldest first. Open one with its invoice routes. */
                                 invoices?: {
                                     /** @description MongoDB ObjectId as hex */
@@ -118851,6 +120253,25 @@ export interface paths {
                                         at: string;
                                     } | null;
                                 } | null;
+                                /** @description Set when the customer asked to see the design before it is printed */
+                                designCheck?: {
+                                    /** @description `wanted` waits for the shop's picture, `sent` for the customer's answer, `changes` for a new picture. `expired`: never answered, so the order was cancelled and Ruxstar kept the payment */
+                                    state: "wanted" | "sent" | "changes" | "approved" | "expired";
+                                    /** @description The latest one */
+                                    picture: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        /** @description Works for 10 minutes */
+                                        url: string;
+                                    } | null;
+                                    /** @description How many pictures the shop has sent */
+                                    round: number;
+                                    /** @description What the customer last asked to change */
+                                    changes: string | null;
+                                    sentAt: string | null;
+                                    /** @description While `sent`: without an answer by then the order is cancelled and not refunded */
+                                    answerBy: string | null;
+                                };
                                 /** @description GST invoices and credit notes for it, oldest first. Open one with its invoice routes. */
                                 invoices?: {
                                     /** @description MongoDB ObjectId as hex */
@@ -119196,6 +120617,25 @@ export interface paths {
                                         at: string;
                                     } | null;
                                 } | null;
+                                /** @description Set when the customer asked to see the design before it is printed */
+                                designCheck?: {
+                                    /** @description `wanted` waits for the shop's picture, `sent` for the customer's answer, `changes` for a new picture. `expired`: never answered, so the order was cancelled and Ruxstar kept the payment */
+                                    state: "wanted" | "sent" | "changes" | "approved" | "expired";
+                                    /** @description The latest one */
+                                    picture: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        /** @description Works for 10 minutes */
+                                        url: string;
+                                    } | null;
+                                    /** @description How many pictures the shop has sent */
+                                    round: number;
+                                    /** @description What the customer last asked to change */
+                                    changes: string | null;
+                                    sentAt: string | null;
+                                    /** @description While `sent`: without an answer by then the order is cancelled and not refunded */
+                                    answerBy: string | null;
+                                };
                                 /** @description GST invoices and credit notes for it, oldest first. Open one with its invoice routes. */
                                 invoices?: {
                                     /** @description MongoDB ObjectId as hex */
@@ -119623,6 +121063,25 @@ export interface paths {
                                         at: string;
                                     } | null;
                                 } | null;
+                                /** @description Set when the customer asked to see the design before it is printed */
+                                designCheck?: {
+                                    /** @description `wanted` waits for the shop's picture, `sent` for the customer's answer, `changes` for a new picture. `expired`: never answered, so the order was cancelled and Ruxstar kept the payment */
+                                    state: "wanted" | "sent" | "changes" | "approved" | "expired";
+                                    /** @description The latest one */
+                                    picture: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        /** @description Works for 10 minutes */
+                                        url: string;
+                                    } | null;
+                                    /** @description How many pictures the shop has sent */
+                                    round: number;
+                                    /** @description What the customer last asked to change */
+                                    changes: string | null;
+                                    sentAt: string | null;
+                                    /** @description While `sent`: without an answer by then the order is cancelled and not refunded */
+                                    answerBy: string | null;
+                                };
                                 /** @description GST invoices and credit notes for it, oldest first. Open one with its invoice routes. */
                                 invoices?: {
                                     /** @description MongoDB ObjectId as hex */
@@ -119944,6 +121403,25 @@ export interface paths {
                                         at: string;
                                     } | null;
                                 } | null;
+                                /** @description Set when the customer asked to see the design before it is printed */
+                                designCheck?: {
+                                    /** @description `wanted` waits for the shop's picture, `sent` for the customer's answer, `changes` for a new picture. `expired`: never answered, so the order was cancelled and Ruxstar kept the payment */
+                                    state: "wanted" | "sent" | "changes" | "approved" | "expired";
+                                    /** @description The latest one */
+                                    picture: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        /** @description Works for 10 minutes */
+                                        url: string;
+                                    } | null;
+                                    /** @description How many pictures the shop has sent */
+                                    round: number;
+                                    /** @description What the customer last asked to change */
+                                    changes: string | null;
+                                    sentAt: string | null;
+                                    /** @description While `sent`: without an answer by then the order is cancelled and not refunded */
+                                    answerBy: string | null;
+                                };
                                 /** @description GST invoices and credit notes for it, oldest first. Open one with its invoice routes. */
                                 invoices?: {
                                     /** @description MongoDB ObjectId as hex */
@@ -127442,6 +128920,25 @@ export interface paths {
                                         at: string;
                                     } | null;
                                 } | null;
+                                /** @description Set when the customer asked to see the design before it is printed */
+                                designCheck?: {
+                                    /** @description `wanted` waits for the shop's picture, `sent` for the customer's answer, `changes` for a new picture. `expired`: never answered, so the order was cancelled and Ruxstar kept the payment */
+                                    state: "wanted" | "sent" | "changes" | "approved" | "expired";
+                                    /** @description The latest one */
+                                    picture: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        /** @description Works for 10 minutes */
+                                        url: string;
+                                    } | null;
+                                    /** @description How many pictures the shop has sent */
+                                    round: number;
+                                    /** @description What the customer last asked to change */
+                                    changes: string | null;
+                                    sentAt: string | null;
+                                    /** @description While `sent`: without an answer by then the order is cancelled and not refunded */
+                                    answerBy: string | null;
+                                };
                                 /** @description GST invoices and credit notes for it, oldest first. Open one with its invoice routes. */
                                 invoices?: {
                                     /** @description MongoDB ObjectId as hex */
@@ -127788,6 +129285,25 @@ export interface paths {
                                         at: string;
                                     } | null;
                                 } | null;
+                                /** @description Set when the customer asked to see the design before it is printed */
+                                designCheck?: {
+                                    /** @description `wanted` waits for the shop's picture, `sent` for the customer's answer, `changes` for a new picture. `expired`: never answered, so the order was cancelled and Ruxstar kept the payment */
+                                    state: "wanted" | "sent" | "changes" | "approved" | "expired";
+                                    /** @description The latest one */
+                                    picture: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        /** @description Works for 10 minutes */
+                                        url: string;
+                                    } | null;
+                                    /** @description How many pictures the shop has sent */
+                                    round: number;
+                                    /** @description What the customer last asked to change */
+                                    changes: string | null;
+                                    sentAt: string | null;
+                                    /** @description While `sent`: without an answer by then the order is cancelled and not refunded */
+                                    answerBy: string | null;
+                                };
                                 /** @description GST invoices and credit notes for it, oldest first. Open one with its invoice routes. */
                                 invoices?: {
                                     /** @description MongoDB ObjectId as hex */
@@ -128149,6 +129665,25 @@ export interface paths {
                                         at: string;
                                     } | null;
                                 } | null;
+                                /** @description Set when the customer asked to see the design before it is printed */
+                                designCheck?: {
+                                    /** @description `wanted` waits for the shop's picture, `sent` for the customer's answer, `changes` for a new picture. `expired`: never answered, so the order was cancelled and Ruxstar kept the payment */
+                                    state: "wanted" | "sent" | "changes" | "approved" | "expired";
+                                    /** @description The latest one */
+                                    picture: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        /** @description Works for 10 minutes */
+                                        url: string;
+                                    } | null;
+                                    /** @description How many pictures the shop has sent */
+                                    round: number;
+                                    /** @description What the customer last asked to change */
+                                    changes: string | null;
+                                    sentAt: string | null;
+                                    /** @description While `sent`: without an answer by then the order is cancelled and not refunded */
+                                    answerBy: string | null;
+                                };
                                 /** @description GST invoices and credit notes for it, oldest first. Open one with its invoice routes. */
                                 invoices?: {
                                     /** @description MongoDB ObjectId as hex */

@@ -11,6 +11,7 @@ import { ReadyDate } from "@/components/shop/ReadyDate";
 import { ParcelForm } from "@/components/shop/Sending";
 import { pickedText } from "@/lib/courier-choice";
 import type { Parcel } from "@/lib/sending";
+import { ShopDesign } from "@/components/shop/DesignCheck";
 import { CourierCard, FileItem, PriceList, ProblemCard, Progress } from "@/components/shop/OrderParts";
 import { Back } from "@/components/vendor/parts";
 import { formError } from "@/lib/api/account";
@@ -31,6 +32,7 @@ import {
   statusLabel,
   stepAction,
   shopDeliveryOptions,
+  sendShopDesign,
   shopOrderFileLink,
   STATUS_TONE,
   type PrintFile,
@@ -52,6 +54,7 @@ export interface OrderDesk<T extends ShopOrder | TeamOrder> extends DeliveryDesk
   fileLink: (id: string, fileId: string) => Promise<{ url: string }>;
   refund: (id: string, amount: number, reason: string, idempotencyKey: string) => Promise<T>;
   delay: (id: string, days: number, reason: string, idempotencyKey: string) => Promise<T>;
+  sendDesign: (id: string, photo: Blob, key: string) => Promise<T>;
   back: { href: string; label: string };
 }
 
@@ -60,6 +63,7 @@ const SHOP_DESK: OrderDesk<ShopOrder> = {
   fileLink: shopOrderFileLink,
   refund: refundShopOrder,
   delay: delayShopOrder,
+  sendDesign: sendShopDesign,
   deliveryOptions: shopDeliveryOptions,
   assign: assignShopDelivery,
   cancelDelivery: cancelShopDelivery,
@@ -218,7 +222,7 @@ export function ShopOrderDetails<T extends ShopOrder | TeamOrder>({ order, desk,
         <div className={styles.news}>
           <strong>{order.reason ? "Cancelled" : "The customer cancelled"}</strong>
           {order.reason && <p className={styles.small}>{order.reason}</p>}
-          <p className={styles.small}>They were refunded in full. Nothing to make.</p>
+          <p className={styles.small}>{order.designCheck?.state === "expired" ? "Nothing to make, and there is no payout for this order." : "They were refunded in full. Nothing to make."}</p>
         </div>
       )}
       {order.status === "refunded" && (
@@ -285,6 +289,7 @@ export function ShopOrderDetails<T extends ShopOrder | TeamOrder>({ order, desk,
         )
       )}
 
+      <ShopDesign order={order} send={desk.sendDesign} canSend={can("orders.move")} onChanged={onChanged} />
       <ReadyDate order={order} delay={desk.delay} canManage={can("orders.move")} onChanged={onChanged} />
       {pickedText(order, true) && <p className={styles.small}>{pickedText(order, true)}</p>}
       {order.courier && (order.status === "out_for_delivery" || order.status === "delivered") && <CourierCard courier={order.courier} delivered={order.status === "delivered"} />}
