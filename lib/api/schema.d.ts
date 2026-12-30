@@ -26505,6 +26505,73 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/vendor/orders/counts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** How many orders are new and in progress, counted as in GET /vendor/orders/all */
+        get: {
+            parameters: {
+                query?: {
+                    /** @description MongoDB ObjectId as hex */
+                    business?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description Waiting for you to accept */
+                                new: number;
+                                /** @description Accepted and not delivered yet */
+                                active: number;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/vendor/orders/all": {
         parameters: {
             query?: never;
@@ -27065,6 +27132,407 @@ export interface paths {
                             meta: {
                                 requestId: string;
                                 nextCursor: string | null;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/vendor/todo": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Orders to accept, work to deliver, returns and visits to answer, and what failed; overdue first, then the soonest
+         * @description Up to 50. `total` counts them all.
+         */
+        get: {
+            parameters: {
+                query?: {
+                    /** @description MongoDB ObjectId as hex */
+                    business?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                total: number;
+                                items: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    /** @description `visit`: open the venue in `listingId`. `payout`: open payments. The rest: open the order */
+                                    kind: "accept" | "deliver" | "return" | "sending" | "visit" | "payout";
+                                    module: ("pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "grocery" | "gigs" | "salon" | "clinic" | "halls" | "gym") | null;
+                                    listingId: string | null;
+                                    business: string | null;
+                                    title: string;
+                                    /** @description What to do */
+                                    next: string;
+                                    dueAt: string | null;
+                                    overdue: boolean;
+                                }[];
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/vendor/highlights": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** What matters now for each kind of business you have live: prints to make, tickets sold, beds, slots, batches and orders to pack */
+        get: {
+            parameters: {
+                query?: {
+                    /** @description MongoDB ObjectId as hex */
+                    business?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description pod is print on demand. turf is sports grounds and courts booked by the slot. shop is local shops that deliver in their city. grocery is grocery stores that deliver in slots or as soon as possible. gigs is a freelancer's profile, made with POST /v1/gigs/me rather than here. salon is salons and spas, clinic is clinics and hospitals; both are booked by appointment. halls is function halls and banquets, booked by the date and session. gym is gyms and fitness centres, sold as memberships */
+                                module: "pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "grocery" | "gigs" | "salon" | "clinic" | "halls" | "gym";
+                                lines: {
+                                    label: string;
+                                    value: number;
+                                    /** @description Out of how many */
+                                    of: number | null;
+                                }[];
+                            }[];
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/vendor/upcoming": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Events, slots, classes, appointments, hall bookings and check-ins from now to 14 days ahead, the soonest first
+         * @description Up to 50. Days are India's. Cancelled ones are left out.
+         */
+        get: {
+            parameters: {
+                query?: {
+                    /** @description MongoDB ObjectId as hex */
+                    business?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description pod is print on demand. turf is sports grounds and courts booked by the slot. shop is local shops that deliver in their city. grocery is grocery stores that deliver in slots or as soon as possible. gigs is a freelancer's profile, made with POST /v1/gigs/me rather than here. salon is salons and spas, clinic is clinics and hospitals; both are booked by appointment. halls is function halls and banquets, booked by the date and session. gym is gyms and fitness centres, sold as memberships */
+                                module: "pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "grocery" | "gigs" | "salon" | "clinic" | "halls" | "gym";
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                /** @description The event or course, for its list of people */
+                                listingId: string | null;
+                                business: string;
+                                title: string;
+                                detail: string | null;
+                                /**
+                                 * Format: date
+                                 * @description YYYY-MM-DD, India time
+                                 */
+                                day: string;
+                                /** @description Null for a check-in, which is any time that day */
+                                startsAt: string | null;
+                                endsAt: string | null;
+                            }[];
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/vendor/alerts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The latest news about your orders and bookings, newest first, one line each
+         * @description Up to 5. The dashboard asks every few seconds while it is open. New orders waiting to be accepted are in GET /vendor/orders/waiting instead.
+         */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                type: string;
+                                title: string;
+                                body: string;
+                                link: {
+                                    screen: string;
+                                    id: string;
+                                };
+                                read: boolean;
+                                /** Format: date-time */
+                                createdAt: string;
+                            }[];
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/vendor/stock-alerts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Shops with sizes or packs that are sold out or running low, by each shop's own low-stock number
+         * @description Products on sale only. A shop with nothing to restock isn't listed.
+         */
+        get: {
+            parameters: {
+                query?: {
+                    /** @description MongoDB ObjectId as hex */
+                    business?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                business: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                module: "shop" | "grocery";
+                                lowStockAt: number;
+                                out: {
+                                    count: number;
+                                    /** @description The first 3, fewest left first */
+                                    items: {
+                                        product: string;
+                                        variant: string | null;
+                                        left: number;
+                                    }[];
+                                };
+                                low: {
+                                    count: number;
+                                    /** @description The first 3, fewest left first */
+                                    items: {
+                                        product: string;
+                                        variant: string | null;
+                                        left: number;
+                                    }[];
+                                };
+                            }[];
+                            meta: {
+                                requestId: string;
                             };
                         };
                     };
@@ -35719,6 +36187,8 @@ export interface paths {
                                 notes: string | null;
                                 /** @description Its own people deliver, anywhere it says it does. Off is Automatic: a ready order goes to its own free delivery person, else to Ruxstar partners in their areas, else (not groceries) by a courier company; what a partner or courier costs comes out of the shop's share */
                                 ownDelivery: boolean;
+                                /** @description You are warned when a size or pack has this many left or fewer; 5 until you set it */
+                                lowStockAt: number;
                                 /** @description Ruxstar's return days, when returns are on */
                                 returnDays: number;
                             };
@@ -35781,6 +36251,8 @@ export interface paths {
                         /** @description true: returns within Ruxstar's return days. false: "No returns" */
                         returns?: boolean;
                         notes?: string | null;
+                        /** @description You are warned when a size or pack has this many left or fewer; 5 until you set it */
+                        lowStockAt?: number;
                     };
                 };
             };
@@ -35815,6 +36287,8 @@ export interface paths {
                                 notes: string | null;
                                 /** @description Its own people deliver, anywhere it says it does. Off is Automatic: a ready order goes to its own free delivery person, else to Ruxstar partners in their areas, else (not groceries) by a courier company; what a partner or courier costs comes out of the shop's share */
                                 ownDelivery: boolean;
+                                /** @description You are warned when a size or pack has this many left or fewer; 5 until you set it */
+                                lowStockAt: number;
                                 /** @description Ruxstar's return days, when returns are on */
                                 returnDays: number;
                             };
@@ -35867,6 +36341,8 @@ export interface paths {
                     /** @description hidden: the shop took it off sale. removed: Ruxstar took it down */
                     status?: "live" | "hidden" | "removed";
                     q?: string;
+                    /** @description `low`: a size or pack at or under the shop's own low-stock number but not sold out. `out`: one that is sold out */
+                    stock?: "low" | "out";
                     /** @description Only products with a variant at or under this stock */
                     lowStock?: number;
                 };
@@ -36844,6 +37320,8 @@ export interface paths {
                                 notes: string | null;
                                 /** @description Its own people deliver, anywhere it says it does. Off is Automatic: a ready order goes to its own free delivery person, else to Ruxstar partners in their areas, else (not groceries) by a courier company; what a partner or courier costs comes out of the shop's share */
                                 ownDelivery: boolean;
+                                /** @description You are warned when a size or pack has this many left or fewer; 5 until you set it */
+                                lowStockAt: number;
                                 /** @description Ruxstar's return days for non-perishables, when returns are on */
                                 returnDays: number;
                                 /** @description The store's week of delivery windows */
@@ -36929,6 +37407,8 @@ export interface paths {
                         /** @description true: returns within Ruxstar's return days. false: "No returns" */
                         returns?: boolean;
                         notes?: string | null;
+                        /** @description You are warned when a size or pack has this many left or fewer; 5 until you set it */
+                        lowStockAt?: number;
                         /** @description The whole week, replacing what's there; up to the rules' `maxSlots`. Slots on one day can't overlap */
                         slots?: {
                             /** @description Keep a slot's id to keep orders in it */
@@ -36985,6 +37465,8 @@ export interface paths {
                                 notes: string | null;
                                 /** @description Its own people deliver, anywhere it says it does. Off is Automatic: a ready order goes to its own free delivery person, else to Ruxstar partners in their areas, else (not groceries) by a courier company; what a partner or courier costs comes out of the shop's share */
                                 ownDelivery: boolean;
+                                /** @description You are warned when a size or pack has this many left or fewer; 5 until you set it */
+                                lowStockAt: number;
                                 /** @description Ruxstar's return days for non-perishables, when returns are on */
                                 returnDays: number;
                                 /** @description The store's week of delivery windows */
@@ -37060,6 +37542,8 @@ export interface paths {
                     /** @description hidden: the shop took it off sale. removed: Ruxstar took it down */
                     status?: "live" | "hidden" | "removed";
                     q?: string;
+                    /** @description `low`: a size or pack at or under the shop's own low-stock number but not sold out. `out`: one that is sold out */
+                    stock?: "low" | "out";
                     /** @description Only products with a variant at or under this stock */
                     lowStock?: number;
                 };
@@ -73212,6 +73696,8 @@ export interface paths {
                     /** @description hidden: the shop took it off sale. removed: Ruxstar took it down */
                     status?: "live" | "hidden" | "removed";
                     q?: string;
+                    /** @description `low`: a size or pack at or under the shop's own low-stock number but not sold out. `out`: one that is sold out */
+                    stock?: "low" | "out";
                     /** @description Only products with a variant at or under this stock */
                     lowStock?: number;
                 };
@@ -80449,6 +80935,8 @@ export interface paths {
                     /** @description hidden: the shop took it off sale. removed: Ruxstar took it down */
                     status?: "live" | "hidden" | "removed";
                     q?: string;
+                    /** @description `low`: a size or pack at or under the shop's own low-stock number but not sold out. `out`: one that is sold out */
+                    stock?: "low" | "out";
                     /** @description Only products with a variant at or under this stock */
                     lowStock?: number;
                 };

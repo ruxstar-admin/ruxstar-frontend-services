@@ -448,9 +448,12 @@ export interface StoreSetupInput {
   minOrder?: number;
   returns?: boolean;
   notes?: string | null;
+  /** The owner is warned when a size or pack has this many left or fewer. */
+  lowStockAt?: number;
 }
 export interface StoreSetupView extends StoreSetup {
   ownDelivery: boolean;
+  lowStockAt: number;
   /** Ruxstar's return days, when returns are on. */
   returnDays: number;
 }
@@ -482,6 +485,8 @@ export interface VendorProductFilters {
   status?: ProductStatus;
   q?: string;
   lowStock?: number;
+  /** By the shop's own low-stock number; low leaves out what is sold out. */
+  stock?: "low" | "out";
 }
 
 // The console.

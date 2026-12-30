@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ButtonLink, Icon, Tag } from "@/components/ui";
 import { FilterRow, FilterSelect } from "@/components/shop/FilterSelect";
 import { useBusinessChoice } from "@/components/vendor/business-choice";
+import { DashboardCards } from "@/components/vendor/DashboardCards";
 import { Failed, Loading } from "@/components/vendor/parts";
 import { useLoad } from "@/components/vendor/use-load";
 import { MODULE_LABEL, money } from "@/lib/api/shops";
@@ -54,6 +55,8 @@ export function VendorDashboard() {
           />
         </FilterRow>
       )}
+
+      {list.length > 0 && <DashboardCards key={business ?? "all"} business={business} businesses={list} />}
 
       {list.length ? (
         <>

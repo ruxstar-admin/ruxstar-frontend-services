@@ -98,8 +98,8 @@ const YOUR_COLLEGE: Notification["type"][] = [
 ];
 
 /** Where a notification opens on the website, or null for screens that only exist in the app. */
-function hrefOf({ type, link }: Pick<Notification, "type" | "link">): string | null {
-  if (YOUR_COLLEGE.includes(type)) return "/passport/institutions";
+export function hrefOf({ type, link }: { type: string; link: { screen: string; id: string } }): string | null {
+  if ((YOUR_COLLEGE as string[]).includes(type)) return "/passport/institutions";
   switch (link.screen as string) {
     case "post":
       return `/p/${link.id}`;

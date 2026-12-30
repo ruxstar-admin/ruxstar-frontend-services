@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { Button, ButtonLink, Icon, Segmented, Skeleton, Tag } from "@/components/ui";
 import { Empty } from "@/components/social/PostList";
 import { useNearEnd, usePages } from "@/components/social/use-pages";
+import { useFilters } from "@/components/vendor/use-filters";
 import { Back } from "@/components/vendor/parts";
 import { deskBack, useStoreDesk } from "@/components/store/desk";
 import { PriceTag } from "@/components/store/cards";
@@ -19,12 +20,13 @@ import styles from "@/components/store/store.module.css";
 const DEBOUNCE_MS = 300;
 const MAX_STOCK = 100_000;
 
-type View = "all" | "live" | "hidden" | "low" | "removed";
+type View = "all" | "live" | "hidden" | "low" | "out" | "removed";
 const VIEWS = [
   { value: "all", label: "All" },
   { value: "live", label: "On sale" },
   { value: "hidden", label: "Off sale" },
   { value: "low", label: "Low stock" },
+  { value: "out", label: "Sold out" },
   { value: "removed", label: "Taken down" },
 ] as const satisfies readonly { value: View; label: string }[];
 
@@ -190,8 +192,8 @@ function Products({ shopId, filters, module, canEdit, canStock }: { shopId: stri
   }
   if (items.length === 0) {
     return (
-      <Empty title={filters.q || filters.status || filters.lowStock !== undefined ? "Nothing matches" : "No products yet"}>
-        <p>{filters.q || filters.status || filters.lowStock !== undefined ? "Try another name or view." : `Products the ${STORE_KIND[module].word} sells show up here.`}</p>
+      <Empty title={filters.q || filters.status || filters.stock ? "Nothing matches" : "No products yet"}>
+        <p>{filters.q || filters.status || filters.stock ? "Try another name or view." : `Products the ${STORE_KIND[module].word} sells show up here.`}</p>
       </Empty>
     );
   }
@@ -220,7 +222,9 @@ function Products({ shopId, filters, module, canEdit, canStock }: { shopId: stri
 /** A local shop's or grocery store's products for the owner and team: search, what's off sale or low, a quick stock edit, and the full form. */
 export function DeskProductsScreen({ id, module = "shop" }: { id: string; module?: StoreModule }) {
   const { stores, store, can } = useStoreDesk(id, module);
-  const [view, setView] = useState<View>("all");
+  // The dashboard opens ?stock=low or ?stock=out.
+  const [params, setFilters] = useFilters();
+  const view: View = VIEWS.find((v) => v.value === params.get("stock"))?.value ?? "all";
   const [text, setText] = useState("");
   const [q, setQ] = useState("");
   const kind = STORE_KIND[module];
@@ -245,7 +249,7 @@ export function DeskProductsScreen({ id, module = "shop" }: { id: string; module
   const filters: VendorProductFilters = {
     ...(q ? { q: q.slice(0, 60) } : {}),
     ...(view === "live" || view === "hidden" || view === "removed" ? { status: view } : {}),
-    ...(view === "low" ? { lowStock: LOW_STOCK } : {}),
+    ...(view === "low" || view === "out" ? { stock: view } : {}),
   };
   return (
     <div className={order.page}>
@@ -262,7 +266,7 @@ export function DeskProductsScreen({ id, module = "shop" }: { id: string; module
         <Icon name="search" size={20} />
         <input className={social.searchInput} type="search" value={text} onChange={(e) => setText(e.target.value)} placeholder="Product name" aria-label="Search products" maxLength={60} />
       </label>
-      <Segmented label="Which products" options={VIEWS} value={view} onChange={setView} />
+      <Segmented label="Which products" options={VIEWS} value={view} onChange={(next) => setFilters({ stock: next === "all" ? undefined : next })} />
       {store && <Products key={`${view}|${q}`} shopId={id} filters={filters} module={module} canEdit={can("store.products")} canStock={can("store.stock")} />}
     </div>
   );

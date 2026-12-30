@@ -17,7 +17,7 @@ import { allSales, SHOP_STATUS_LABEL, type Sale, type ShopOrderView } from "@/li
 import { myBusinesses, titleCase } from "@/lib/api/vendor";
 import social from "@/components/social/social.module.css";
 import styles from "@/components/shop/order.module.css";
-import { vendorOrderHref } from "@/lib/vendor-links";
+import { SELLS, vendorOrderHref } from "@/lib/vendor-links";
 import vendor from "@/components/vendor/vendor.module.css";
 
 const VIEWS = [
@@ -25,9 +25,6 @@ const VIEWS = [
   { value: "active", label: "In progress" },
   { value: "past", label: "Past" },
 ] as const;
-
-/** Businesses whose sales are orders; the rest take bookings. */
-const SELLS = new Set(["pod", "shop", "grocery"]);
 
 const EMPTY: Record<ShopOrderView, { title: string; message: string }> = {
   new: { title: "No new orders", message: "Paid orders to your shops wait here for you to accept." },

@@ -71,6 +71,7 @@ function Form({ id, loaded, catalog, rules }: { id: string; loaded: Setup; catal
   const [feeKm, setFeeKm] = useState(setup.deliveryFee.includedKm);
   const [feePerKm, setFeePerKm] = useState(setup.deliveryFee.perKm ? rupeesText(setup.deliveryFee.perKm) : "");
   const [minOrder, setMinOrder] = useState(setup.minOrder ? rupeesText(setup.minOrder) : "");
+  const [lowAt, setLowAt] = useState(String(setup.lowStockAt));
   const [returns, setReturns] = useState(setup.returns);
   const [notes, setNotes] = useState(setup.notes ?? "");
   const [problem, setProblem] = useState<string | null>(null);
@@ -100,6 +101,7 @@ function Form({ id, loaded, catalog, rules }: { id: string; loaded: Setup; catal
       minOrder: paiseOf(minOrder) ?? 0,
       returns,
       notes: notes.trim() || null,
+      ...(Number(lowAt) >= 1 ? { lowStockAt: Math.min(Number(lowAt), 1000) } : {}),
     };
     try {
       if (times) {
@@ -195,6 +197,16 @@ function Form({ id, loaded, catalog, rules }: { id: string; loaded: Setup; catal
         inputMode="decimal"
         placeholder="0"
         hint="Carts below this can't be ordered."
+      />
+
+      <h2 className={styles.overline}>Stock</h2>
+      <Input
+        label="Warn me when this many are left"
+        value={lowAt}
+        onChange={(e) => setLowAt(e.target.value.replace(/\D/g, "").slice(0, 4))}
+        inputMode="numeric"
+        placeholder="5"
+        hint="For each size or pack. Your dashboard lists what is running low."
       />
 
       <h2 className={styles.overline}>Returns</h2>

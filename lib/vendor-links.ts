@@ -28,3 +28,6 @@ export function vendorOrderHref(module: StatementLine["module"], id: string, lis
       return `/vendor/orders/${id}`;
   }
 }
+
+/** Businesses whose sales are orders; the rest take bookings. */
+export const SELLS: ReadonlySet<string> = new Set(["pod", "shop", "grocery"]);
