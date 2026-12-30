@@ -259,6 +259,12 @@ const LINES = {
   returned: { icon: "refresh", title: "Withdrawal returned", note: "The bank couldn't complete the withdrawal, so it's back in your balance." },
 } as const satisfies Record<StatementLine["kind"], { icon: IconName; title: string; note: string }>;
 
+const KEPT_LINE = { icon: "close", title: "Kept by Ruxstar", note: "The customer never answered about the design, so the order was cancelled. Nobody was refunded and there is no payout." } as const;
+/** An order cancelled because the customer never answered about the design: not a refund. */
+const isKept = (line: StatementLine) => !!line.refund?.id.startsWith("forfeit:");
+const lookOf = (line: StatementLine) => (isKept(line) ? KEPT_LINE : LINES[line.kind]);
+const earnedOf = (row: OrderEarning) => (row.lines.some(isKept) ? { label: "Cancelled, no payout", tone: "neutral" as const } : EARNED[row.state]);
+
 const REFUNDED_BY: Record<NonNullable<StatementLine["refund"]>["by"], string> = {
   vendor: "You",
   customer: "The customer, before you accepted",
@@ -299,19 +305,19 @@ function LineDetails({ line, audience }: { line: StatementLine; audience: Invoic
   const { order, refund, payout } = line;
   return (
     <div className={styles.payDetails}>
-      <p className={styles.faint}>{LINES[line.kind].note}</p>
+      <p className={styles.faint}>{lookOf(line).note}</p>
       <dl className={styles.payFacts}>
         <Fact label="When" value={exact(line.at)} />
         {order && (
           <>
             {order.business && <Fact label="Business" value={order.business.name} />}
-            <Fact label={line.kind === "refund" ? "Refunded to" : "Paid by"} value={order.customer} />
+            <Fact label={line.kind === "refund" && !isKept(line) ? "Refunded to" : "Paid by"} value={order.customer} />
             <Fact label="Order" value={`#${order.orderNo} · ${order.label} · ${money(order.total)} paid`} />
             {order.paymentId && <Fact label="Payment ID" value={order.paymentId} copy="Payment ID" />}
             {order.paidAt && line.kind !== "paid" && <Fact label="Paid on" value={exact(order.paidAt)} />}
           </>
         )}
-        {refund && (
+        {refund && !isKept(line) && (
           <>
             <Fact label="Refund ID" value={refund.id} copy="Refund ID" />
             <Fact label="Refunded by" value={REFUNDED_BY[refund.by]} />
@@ -375,7 +381,7 @@ function Statement({ audience }: { audience: InvoiceAudience }) {
     <>
       <ul className={styles.payRows}>
         {items.map((line) => {
-          const look = LINES[line.kind];
+          const look = lookOf(line);
           const where = line.order ? [`#${line.order.orderNo}`, line.order.label, line.order.business?.name] : [line.payout?.to];
           return (
             <li key={line.id}>
@@ -417,10 +423,10 @@ function OrderTimeline({ row, audience }: { row: OrderEarning; audience: Invoice
         {row.lines.map((line) => (
           <li key={line.id} className={styles.payStep}>
             <span className={styles.payIcon} data-kind={line.kind}>
-              <Icon name={LINES[line.kind].icon} size={16} />
+              <Icon name={lookOf(line).icon} size={16} />
             </span>
             <span className={styles.identity}>
-              <strong>{LINES[line.kind].title}</strong>
+              <strong>{lookOf(line).title}</strong>
               <span className={styles.muted}>{[exact(line.at), line.refund?.reason].filter(Boolean).join(" · ")}</span>
             </span>
             <span className={styles.payAmount} data-kind={line.kind}>
@@ -467,7 +473,7 @@ function ByOrder({ audience }: { audience: InvoiceAudience }) {
                 <strong>{`#${row.order.orderNo} · ${row.order.label}`}</strong>
                 <span className={styles.muted}>{[row.order.business?.name, ago(row.at)].filter(Boolean).join(" · ")}</span>
               </span>
-              <Tag tone={EARNED[row.state].tone}>{EARNED[row.state].label}</Tag>
+              <Tag tone={earnedOf(row).tone}>{earnedOf(row).label}</Tag>
               <span className={styles.payAmount}>{money(row.net)}</span>
               <Icon name={open === row.id ? "chevron-down" : "chevron-right"} size={16} />
             </button>
