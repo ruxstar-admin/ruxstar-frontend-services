@@ -85720,7 +85720,7 @@ export interface paths {
         };
         /**
          * Products for sale at local shops, newest first
-         * @description No sign-in needed. Filter by city, one shop, words in the title, and in stock. A shop's own page lists its products with `shop`.
+         * @description No sign-in needed. Filter by city, one shop, kind of shop, price, words in the title or the shop's name, and in stock. A shop's own page lists its products with `shop`.
          */
         get: {
             parameters: {
@@ -85730,7 +85730,13 @@ export interface paths {
                     city?: string;
                     /** @description MongoDB ObjectId as hex */
                     shop?: string;
-                    /** @description Words in the product's title */
+                    /** @description Products of one kind of local shop, such as clothing */
+                    type?: string;
+                    /** @description Paise; the product's lowest price is at least this */
+                    priceMin?: number;
+                    /** @description Paise; the product's lowest price is at most this */
+                    priceMax?: number;
+                    /** @description Words in the product's title, or the shop's name when no `shop` is given */
                     q?: string;
                     inStock?: boolean;
                     /** @description Vegetarian, has egg, or non-vegetarian */
@@ -93244,7 +93250,13 @@ export interface paths {
                     city?: string;
                     /** @description MongoDB ObjectId as hex */
                     shop?: string;
-                    /** @description Words in the product's title */
+                    /** @description Products of one kind of local shop, such as clothing */
+                    type?: string;
+                    /** @description Paise; the product's lowest price is at least this */
+                    priceMin?: number;
+                    /** @description Paise; the product's lowest price is at most this */
+                    priceMax?: number;
+                    /** @description Words in the product's title, or the shop's name when no `shop` is given */
                     q?: string;
                     inStock?: boolean;
                     /** @description Vegetarian, has egg, or non-vegetarian */
@@ -103556,6 +103568,642 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/salon/desk/places/{id}/queue": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Today's queues with names, in the order they'll be seen
+         * @description Team members need salon.bookings.
+         */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                place: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                day: string;
+                                rules: {
+                                    /** @description Customers can take a token themselves */
+                                    online: boolean;
+                                    /** @description Online tokens a day for each person */
+                                    perDay: number;
+                                    /** @description Rough minutes for each customer */
+                                    minutes: number;
+                                };
+                                queues: {
+                                    staff: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        title: string | null;
+                                    };
+                                    /** @description The token whose turn it is */
+                                    current: number | null;
+                                    waiting: number;
+                                    /** @description Roughly how long a new token waits */
+                                    waitMinutes: number;
+                                    /** @description Why the queue is on hold */
+                                    paused: string | null;
+                                    /** @description In the order they'll be seen */
+                                    tokens: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        number: number;
+                                        name: string;
+                                        phone: string | null;
+                                        /** @description Taken by the customer; false for a walk-in */
+                                        online: boolean;
+                                        urgent: boolean;
+                                        /** @description called: it's their turn. skipped: they weren't there; the desk can bring them back */
+                                        status: "waiting" | "called" | "done" | "skipped" | "cancelled";
+                                    }[];
+                                }[];
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        /**
+         * Set the token rules
+         * @description Team members need salon.block.
+         */
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** @description Customers can take a token themselves */
+                        online: boolean;
+                        /** @description Online tokens a day for each person */
+                        perDay: number;
+                        /** @description Rough minutes for each customer */
+                        minutes: number;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                place: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                day: string;
+                                rules: {
+                                    /** @description Customers can take a token themselves */
+                                    online: boolean;
+                                    /** @description Online tokens a day for each person */
+                                    perDay: number;
+                                    /** @description Rough minutes for each customer */
+                                    minutes: number;
+                                };
+                                queues: {
+                                    staff: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        title: string | null;
+                                    };
+                                    /** @description The token whose turn it is */
+                                    current: number | null;
+                                    waiting: number;
+                                    /** @description Roughly how long a new token waits */
+                                    waitMinutes: number;
+                                    /** @description Why the queue is on hold */
+                                    paused: string | null;
+                                    /** @description In the order they'll be seen */
+                                    tokens: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        number: number;
+                                        name: string;
+                                        phone: string | null;
+                                        /** @description Taken by the customer; false for a walk-in */
+                                        online: boolean;
+                                        urgent: boolean;
+                                        /** @description called: it's their turn. skipped: they weren't there; the desk can bring them back */
+                                        status: "waiting" | "called" | "done" | "skipped" | "cancelled";
+                                    }[];
+                                }[];
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/salon/desk/queue/walk-in": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Add a walk-in to a queue
+         * @description Team members need salon.arrivals. Not counted in the online limit.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** @description MongoDB ObjectId as hex */
+                        staffId: string;
+                        name: string;
+                        phone?: string;
+                        /** @description Seen before everyone waiting */
+                        urgent?: boolean;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                number: number;
+                                name: string;
+                                phone: string | null;
+                                /** @description Taken by the customer; false for a walk-in */
+                                online: boolean;
+                                urgent: boolean;
+                                /** @description called: it's their turn. skipped: they weren't there; the desk can bring them back */
+                                status: "waiting" | "called" | "done" | "skipped" | "cancelled";
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/salon/desk/queue/next": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Finish the token being seen and call the next
+         * @description Team members need salon.arrivals.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** @description MongoDB ObjectId as hex */
+                        staffId: string;
+                        /** @description The called token's id you see, so two people pressing Next together move the queue once */
+                        current: string | null;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                place: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                day: string;
+                                rules: {
+                                    /** @description Customers can take a token themselves */
+                                    online: boolean;
+                                    /** @description Online tokens a day for each person */
+                                    perDay: number;
+                                    /** @description Rough minutes for each customer */
+                                    minutes: number;
+                                };
+                                queues: {
+                                    staff: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        title: string | null;
+                                    };
+                                    /** @description The token whose turn it is */
+                                    current: number | null;
+                                    waiting: number;
+                                    /** @description Roughly how long a new token waits */
+                                    waitMinutes: number;
+                                    /** @description Why the queue is on hold */
+                                    paused: string | null;
+                                    /** @description In the order they'll be seen */
+                                    tokens: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        number: number;
+                                        name: string;
+                                        phone: string | null;
+                                        /** @description Taken by the customer; false for a walk-in */
+                                        online: boolean;
+                                        urgent: boolean;
+                                        /** @description called: it's their turn. skipped: they weren't there; the desk can bring them back */
+                                        status: "waiting" | "called" | "done" | "skipped" | "cancelled";
+                                    }[];
+                                }[];
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/salon/desk/queue/pause": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Put a queue on hold with a note customers see, or carry on
+         * @description Team members need salon.arrivals.
+         */
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** @description MongoDB ObjectId as hex */
+                        staffId: string;
+                        paused: string | null;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                place: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                day: string;
+                                rules: {
+                                    /** @description Customers can take a token themselves */
+                                    online: boolean;
+                                    /** @description Online tokens a day for each person */
+                                    perDay: number;
+                                    /** @description Rough minutes for each customer */
+                                    minutes: number;
+                                };
+                                queues: {
+                                    staff: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        title: string | null;
+                                    };
+                                    /** @description The token whose turn it is */
+                                    current: number | null;
+                                    waiting: number;
+                                    /** @description Roughly how long a new token waits */
+                                    waitMinutes: number;
+                                    /** @description Why the queue is on hold */
+                                    paused: string | null;
+                                    /** @description In the order they'll be seen */
+                                    tokens: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        number: number;
+                                        name: string;
+                                        phone: string | null;
+                                        /** @description Taken by the customer; false for a walk-in */
+                                        online: boolean;
+                                        urgent: boolean;
+                                        /** @description called: it's their turn. skipped: they weren't there; the desk can bring them back */
+                                        status: "waiting" | "called" | "done" | "skipped" | "cancelled";
+                                    }[];
+                                }[];
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/salon/desk/tokens/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Skip a token, bring it back, finish it, mark it urgent or cancel it
+         * @description Team members need salon.arrivals. Recalling the token being seen alerts them again; recalling a skipped one puts it back in its place.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        action: "skip" | "recall" | "done" | "urgent" | "cancel";
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                place: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                day: string;
+                                rules: {
+                                    /** @description Customers can take a token themselves */
+                                    online: boolean;
+                                    /** @description Online tokens a day for each person */
+                                    perDay: number;
+                                    /** @description Rough minutes for each customer */
+                                    minutes: number;
+                                };
+                                queues: {
+                                    staff: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        title: string | null;
+                                    };
+                                    /** @description The token whose turn it is */
+                                    current: number | null;
+                                    waiting: number;
+                                    /** @description Roughly how long a new token waits */
+                                    waitMinutes: number;
+                                    /** @description Why the queue is on hold */
+                                    paused: string | null;
+                                    /** @description In the order they'll be seen */
+                                    tokens: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        number: number;
+                                        name: string;
+                                        phone: string | null;
+                                        /** @description Taken by the customer; false for a walk-in */
+                                        online: boolean;
+                                        urgent: boolean;
+                                        /** @description called: it's their turn. skipped: they weren't there; the desk can bring them back */
+                                        status: "waiting" | "called" | "done" | "skipped" | "cancelled";
+                                    }[];
+                                }[];
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/salon/desk/places": {
         parameters: {
             query?: never;
@@ -105054,6 +105702,353 @@ export interface paths {
                             data: {
                                 /** @enum {boolean} */
                                 done: true;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/salon/{id}/queue": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Today's token queues at a salon: the number being seen, how many wait and roughly how long
+         * @description No sign-in needed. Numbers only, never names.
+         */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                place: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                day: string;
+                                online: boolean;
+                                /** @description Token numbers only, never names: safe for a waiting room screen */
+                                queues: {
+                                    staff: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        title: string | null;
+                                    };
+                                    /** @description The token whose turn it is */
+                                    current: number | null;
+                                    waiting: number;
+                                    /** @description Roughly how long a new token waits */
+                                    waitMinutes: number;
+                                    /** @description Why the queue is on hold */
+                                    paused: string | null;
+                                    canTake: boolean;
+                                    whyNot: string | null;
+                                }[];
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/salon/{id}/tokens": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Take a token for today with one stylist
+         * @description Free on Ruxstar: the customer pays at the salon. One open token for each stylist.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** @description MongoDB ObjectId as hex */
+                        staffId: string;
+                        /** @description Who it's for; you when left out */
+                        name?: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                place: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                staff: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                number: number;
+                                /** @description called: it's their turn. skipped: they weren't there; the desk can bring them back */
+                                status: "waiting" | "called" | "done" | "skipped" | "cancelled";
+                                current: number | null;
+                                ahead: number;
+                                waitMinutes: number;
+                                paused: string | null;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/salon/tokens": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Your tokens for today */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                place: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                staff: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                number: number;
+                                /** @description called: it's their turn. skipped: they weren't there; the desk can bring them back */
+                                status: "waiting" | "called" | "done" | "skipped" | "cancelled";
+                                current: number | null;
+                                ahead: number;
+                                waitMinutes: number;
+                                paused: string | null;
+                            }[];
+                            meta: {
+                                requestId: string;
+                                nextCursor: string | null;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/salon/tokens/{id}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Give your token up */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                place: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                staff: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                number: number;
+                                /** @description called: it's their turn. skipped: they weren't there; the desk can bring them back */
+                                status: "waiting" | "called" | "done" | "skipped" | "cancelled";
+                                current: number | null;
+                                ahead: number;
+                                waitMinutes: number;
+                                paused: string | null;
                             };
                             meta: {
                                 requestId: string;
@@ -106999,6 +107994,642 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/clinic/desk/places/{id}/queue": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Today's queues with names, in the order they'll be seen
+         * @description Team members need clinic.bookings.
+         */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                place: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                day: string;
+                                rules: {
+                                    /** @description Customers can take a token themselves */
+                                    online: boolean;
+                                    /** @description Online tokens a day for each person */
+                                    perDay: number;
+                                    /** @description Rough minutes for each customer */
+                                    minutes: number;
+                                };
+                                queues: {
+                                    staff: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        title: string | null;
+                                    };
+                                    /** @description The token whose turn it is */
+                                    current: number | null;
+                                    waiting: number;
+                                    /** @description Roughly how long a new token waits */
+                                    waitMinutes: number;
+                                    /** @description Why the queue is on hold */
+                                    paused: string | null;
+                                    /** @description In the order they'll be seen */
+                                    tokens: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        number: number;
+                                        name: string;
+                                        phone: string | null;
+                                        /** @description Taken by the customer; false for a walk-in */
+                                        online: boolean;
+                                        urgent: boolean;
+                                        /** @description called: it's their turn. skipped: they weren't there; the desk can bring them back */
+                                        status: "waiting" | "called" | "done" | "skipped" | "cancelled";
+                                    }[];
+                                }[];
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        /**
+         * Set the token rules
+         * @description Team members need clinic.block.
+         */
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** @description Customers can take a token themselves */
+                        online: boolean;
+                        /** @description Online tokens a day for each person */
+                        perDay: number;
+                        /** @description Rough minutes for each customer */
+                        minutes: number;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                place: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                day: string;
+                                rules: {
+                                    /** @description Customers can take a token themselves */
+                                    online: boolean;
+                                    /** @description Online tokens a day for each person */
+                                    perDay: number;
+                                    /** @description Rough minutes for each customer */
+                                    minutes: number;
+                                };
+                                queues: {
+                                    staff: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        title: string | null;
+                                    };
+                                    /** @description The token whose turn it is */
+                                    current: number | null;
+                                    waiting: number;
+                                    /** @description Roughly how long a new token waits */
+                                    waitMinutes: number;
+                                    /** @description Why the queue is on hold */
+                                    paused: string | null;
+                                    /** @description In the order they'll be seen */
+                                    tokens: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        number: number;
+                                        name: string;
+                                        phone: string | null;
+                                        /** @description Taken by the customer; false for a walk-in */
+                                        online: boolean;
+                                        urgent: boolean;
+                                        /** @description called: it's their turn. skipped: they weren't there; the desk can bring them back */
+                                        status: "waiting" | "called" | "done" | "skipped" | "cancelled";
+                                    }[];
+                                }[];
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/clinic/desk/queue/walk-in": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Add a walk-in to a queue
+         * @description Team members need clinic.arrivals. Not counted in the online limit.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** @description MongoDB ObjectId as hex */
+                        staffId: string;
+                        name: string;
+                        phone?: string;
+                        /** @description Seen before everyone waiting */
+                        urgent?: boolean;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                number: number;
+                                name: string;
+                                phone: string | null;
+                                /** @description Taken by the customer; false for a walk-in */
+                                online: boolean;
+                                urgent: boolean;
+                                /** @description called: it's their turn. skipped: they weren't there; the desk can bring them back */
+                                status: "waiting" | "called" | "done" | "skipped" | "cancelled";
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/clinic/desk/queue/next": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Finish the token being seen and call the next
+         * @description Team members need clinic.arrivals.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** @description MongoDB ObjectId as hex */
+                        staffId: string;
+                        /** @description The called token's id you see, so two people pressing Next together move the queue once */
+                        current: string | null;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                place: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                day: string;
+                                rules: {
+                                    /** @description Customers can take a token themselves */
+                                    online: boolean;
+                                    /** @description Online tokens a day for each person */
+                                    perDay: number;
+                                    /** @description Rough minutes for each customer */
+                                    minutes: number;
+                                };
+                                queues: {
+                                    staff: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        title: string | null;
+                                    };
+                                    /** @description The token whose turn it is */
+                                    current: number | null;
+                                    waiting: number;
+                                    /** @description Roughly how long a new token waits */
+                                    waitMinutes: number;
+                                    /** @description Why the queue is on hold */
+                                    paused: string | null;
+                                    /** @description In the order they'll be seen */
+                                    tokens: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        number: number;
+                                        name: string;
+                                        phone: string | null;
+                                        /** @description Taken by the customer; false for a walk-in */
+                                        online: boolean;
+                                        urgent: boolean;
+                                        /** @description called: it's their turn. skipped: they weren't there; the desk can bring them back */
+                                        status: "waiting" | "called" | "done" | "skipped" | "cancelled";
+                                    }[];
+                                }[];
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/clinic/desk/queue/pause": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Put a queue on hold with a note customers see, or carry on
+         * @description Team members need clinic.arrivals.
+         */
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** @description MongoDB ObjectId as hex */
+                        staffId: string;
+                        paused: string | null;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                place: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                day: string;
+                                rules: {
+                                    /** @description Customers can take a token themselves */
+                                    online: boolean;
+                                    /** @description Online tokens a day for each person */
+                                    perDay: number;
+                                    /** @description Rough minutes for each customer */
+                                    minutes: number;
+                                };
+                                queues: {
+                                    staff: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        title: string | null;
+                                    };
+                                    /** @description The token whose turn it is */
+                                    current: number | null;
+                                    waiting: number;
+                                    /** @description Roughly how long a new token waits */
+                                    waitMinutes: number;
+                                    /** @description Why the queue is on hold */
+                                    paused: string | null;
+                                    /** @description In the order they'll be seen */
+                                    tokens: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        number: number;
+                                        name: string;
+                                        phone: string | null;
+                                        /** @description Taken by the customer; false for a walk-in */
+                                        online: boolean;
+                                        urgent: boolean;
+                                        /** @description called: it's their turn. skipped: they weren't there; the desk can bring them back */
+                                        status: "waiting" | "called" | "done" | "skipped" | "cancelled";
+                                    }[];
+                                }[];
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/clinic/desk/tokens/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Skip a token, bring it back, finish it, mark it urgent or cancel it
+         * @description Team members need clinic.arrivals. Recalling the token being seen alerts them again; recalling a skipped one puts it back in its place.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        action: "skip" | "recall" | "done" | "urgent" | "cancel";
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                place: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                day: string;
+                                rules: {
+                                    /** @description Customers can take a token themselves */
+                                    online: boolean;
+                                    /** @description Online tokens a day for each person */
+                                    perDay: number;
+                                    /** @description Rough minutes for each customer */
+                                    minutes: number;
+                                };
+                                queues: {
+                                    staff: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        title: string | null;
+                                    };
+                                    /** @description The token whose turn it is */
+                                    current: number | null;
+                                    waiting: number;
+                                    /** @description Roughly how long a new token waits */
+                                    waitMinutes: number;
+                                    /** @description Why the queue is on hold */
+                                    paused: string | null;
+                                    /** @description In the order they'll be seen */
+                                    tokens: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        number: number;
+                                        name: string;
+                                        phone: string | null;
+                                        /** @description Taken by the customer; false for a walk-in */
+                                        online: boolean;
+                                        urgent: boolean;
+                                        /** @description called: it's their turn. skipped: they weren't there; the desk can bring them back */
+                                        status: "waiting" | "called" | "done" | "skipped" | "cancelled";
+                                    }[];
+                                }[];
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/clinic/desk/places": {
         parameters: {
             query?: never;
@@ -108497,6 +110128,353 @@ export interface paths {
                             data: {
                                 /** @enum {boolean} */
                                 done: true;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/clinic/{id}/queue": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Today's token queues at a clinic: the number being seen, how many wait and roughly how long
+         * @description No sign-in needed. Numbers only, never names.
+         */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                place: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                day: string;
+                                online: boolean;
+                                /** @description Token numbers only, never names: safe for a waiting room screen */
+                                queues: {
+                                    staff: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        title: string | null;
+                                    };
+                                    /** @description The token whose turn it is */
+                                    current: number | null;
+                                    waiting: number;
+                                    /** @description Roughly how long a new token waits */
+                                    waitMinutes: number;
+                                    /** @description Why the queue is on hold */
+                                    paused: string | null;
+                                    canTake: boolean;
+                                    whyNot: string | null;
+                                }[];
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/clinic/{id}/tokens": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Take a token for today with one doctor
+         * @description Free on Ruxstar: the customer pays at the clinic. One open token for each doctor.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** @description MongoDB ObjectId as hex */
+                        staffId: string;
+                        /** @description Who it's for; you when left out */
+                        name?: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                place: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                staff: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                number: number;
+                                /** @description called: it's their turn. skipped: they weren't there; the desk can bring them back */
+                                status: "waiting" | "called" | "done" | "skipped" | "cancelled";
+                                current: number | null;
+                                ahead: number;
+                                waitMinutes: number;
+                                paused: string | null;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/clinic/tokens": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Your tokens for today */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                place: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                staff: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                number: number;
+                                /** @description called: it's their turn. skipped: they weren't there; the desk can bring them back */
+                                status: "waiting" | "called" | "done" | "skipped" | "cancelled";
+                                current: number | null;
+                                ahead: number;
+                                waitMinutes: number;
+                                paused: string | null;
+                            }[];
+                            meta: {
+                                requestId: string;
+                                nextCursor: string | null;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/clinic/tokens/{id}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Give your token up */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                place: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                staff: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                number: number;
+                                /** @description called: it's their turn. skipped: they weren't there; the desk can bring them back */
+                                status: "waiting" | "called" | "done" | "skipped" | "cancelled";
+                                current: number | null;
+                                ahead: number;
+                                waitMinutes: number;
+                                paused: string | null;
                             };
                             meta: {
                                 requestId: string;

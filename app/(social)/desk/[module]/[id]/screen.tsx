@@ -376,6 +376,18 @@ export function ApptBoardScreen({ module, id, date: initialDate }: { module: App
 
       <ul className={order.rows}>
         <li>
+          <Link href={`/desk/${module}/${id}/queue`} className={order.row}>
+            <span className={order.rowIcon}>
+              <Icon name="users" size={20} />
+            </span>
+            <span className={order.rowText}>
+              <span className={order.rowTitle}>Today’s token queue</span>
+              <span className={order.small}>Walk-ins, call next, and a waiting room screen</span>
+            </span>
+            <Icon name="chevron-right" size={18} />
+          </Link>
+        </li>
+        <li>
           <Link href={`/desk/${module}/${id}/bookings`} className={order.row}>
             <span className={order.rowIcon}>
               <Icon name="calendar" size={20} />

@@ -1,0 +1,45 @@
+.page {
+  min-height: 100dvh;
+  padding: clamp(16px, 4vw, 56px);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(16px, 3vw, 40px);
+}
+.place {
+  font-size: clamp(24px, 4vw, 56px);
+  text-align: center;
+}
+.list {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: clamp(12px, 2vw, 32px);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: clamp(16px, 3vw, 40px);
+  border: 1px solid currentColor;
+  border-radius: 24px;
+  text-align: center;
+}
+.staff {
+  font-size: clamp(20px, 2.6vw, 40px);
+  font-weight: 700;
+}
+.label,
+.note {
+  font-size: clamp(16px, 1.8vw, 28px);
+  text-align: center;
+}
+.number {
+  font-size: clamp(80px, 16vw, 240px);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}

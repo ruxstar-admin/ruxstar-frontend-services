@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { Button, ButtonLink, Icon, Segmented, Skeleton, Tag } from "@/components/ui";
 import { Empty } from "@/components/social/PostList";
 import { useOnSignedOut } from "@/components/social/session";
+import { MyTokens } from "@/components/appointments/TokenBox";
 import { useNearEnd, usePages } from "@/components/social/use-pages";
 import { formError } from "@/lib/api/account";
 import { myAppointments, type Appointment, type ApptModule, type MyAppointmentsView } from "@/lib/api/appointments";
@@ -110,6 +111,7 @@ export function MyAppointmentsScreen({ initialModule }: { initialModule: ApptMod
       </div>
       <Segmented label="Kind of place" options={MODULES} value={module} onChange={setModule} />
       <Segmented label="Which appointments" options={VIEWS} value={view} onChange={setView} />
+      {view === "current" && <MyTokens key={module} module={module} />}
       <Appointments key={`${module}|${view}`} module={module} view={view} />
     </div>
   );

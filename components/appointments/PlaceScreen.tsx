@@ -6,6 +6,7 @@ import { Button, ButtonLink, Icon, Tag, type IconName } from "@/components/ui";
 import { Empty } from "@/components/social/PostList";
 import { useMe } from "@/components/social/session";
 import { ListingReviews } from "@/components/reviews/ListingReviews";
+import { TokenBox } from "@/components/appointments/TokenBox";
 import { GroundPhoto } from "@/components/turf/GroundCard";
 import { formError } from "@/lib/api/account";
 import { getPlace, type ApptModule, type PlaceDetail, type ServiceView, type StaffView } from "@/lib/api/appointments";
@@ -168,6 +169,8 @@ function PlaceView({ place, reviews }: { place: PlaceDetail; reviews: Page<Revie
           </ul>
         </section>
       )}
+
+      {live && <TokenBox module={place.module} placeId={place.id} own={place.whyNot === `This is your ${words.place}.`} />}
 
       {place.description && (
         <section className={order.section}>

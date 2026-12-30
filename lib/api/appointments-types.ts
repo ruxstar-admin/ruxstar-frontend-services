@@ -32,6 +32,65 @@ export type Amenity =
   | "home_visits"
   | "emergency";
 
+export type TokenStatus = "waiting" | "called" | "done" | "skipped" | "cancelled";
+/** One person's queue today. Numbers only, never names. */
+export interface QueueHead {
+  staff: { id: string; name: string; title: string | null };
+  /** The token whose turn it is. */
+  current: number | null;
+  waiting: number;
+  /** Roughly how long a new token waits. */
+  waitMinutes: number;
+  /** Why the queue is on hold. */
+  paused: string | null;
+}
+/** GET /v1/{module}/{id}/queue. */
+export interface PlaceQueue {
+  place: { id: string; name: string };
+  day: string;
+  online: boolean;
+  queues: (QueueHead & { canTake: boolean; whyNot: string | null })[];
+}
+export interface MyToken {
+  id: string;
+  place: { id: string; name: string };
+  staff: { id: string; name: string };
+  number: number;
+  status: TokenStatus;
+  current: number | null;
+  ahead: number;
+  waitMinutes: number;
+  paused: string | null;
+}
+export interface QueueRules {
+  online: boolean;
+  perDay: number;
+  minutes: number;
+}
+export interface DeskToken {
+  id: string;
+  number: number;
+  name: string;
+  phone: string | null;
+  online: boolean;
+  urgent: boolean;
+  status: TokenStatus;
+}
+/** GET /v1/{module}/desk/places/{id}/queue. */
+export interface DeskQueue {
+  place: { id: string; name: string };
+  day: string;
+  rules: QueueRules;
+  queues: (QueueHead & { tokens: DeskToken[] })[];
+}
+export interface WalkInInput {
+  staffId: string;
+  name: string;
+  phone?: string;
+  urgent?: boolean;
+}
+export type TokenAction = "skip" | "recall" | "done" | "urgent" | "cancel";
+
 export interface Category {
   key: string;
   name: string;
@@ -480,6 +539,12 @@ export type ContractChecks = [
   Assert<Same<VendorPlace, Data<paths[`/v1/vendor/${M}/services/{id}`]["patch"]>>>,
   Assert<Same<ServicePatch, Body<paths[`/v1/vendor/${M}/services/{id}`]["patch"]>>>,
   Assert<Same<VendorPlace, Data<paths[`/v1/vendor/${M}/services/{id}`]["delete"]>>>,
+  Assert<Same<PlaceQueue, Data<paths[`/v1/${M}/{id}/queue`]["get"]>>>,
+  Assert<Same<MyToken, Data<paths[`/v1/${M}/{id}/tokens`]["post"]>>>,
+  Assert<Same<MyToken, Item<Data<paths[`/v1/${M}/tokens`]["get"]>>>>,
+  Assert<Same<DeskQueue, Data<paths[`/v1/${M}/desk/places/{id}/queue`]["get"]>>>,
+  Assert<Same<QueueRules, Body<paths[`/v1/${M}/desk/places/{id}/queue`]["put"]>>>,
+  Assert<Same<WalkInInput, Body<paths[`/v1/${M}/desk/queue/walk-in`]["post"]>>>,
   Assert<Same<DeskPlace, Item<Data<paths[`/v1/${M}/desk/places`]["get"]>>>>,
   Assert<Same<Board, Data<paths[`/v1/${M}/desk/places/{id}/board`]["get"]>>>,
   Assert<Same<{ done: number }, Data<paths[`/v1/${M}/desk/time/block`]["post"]>>>,

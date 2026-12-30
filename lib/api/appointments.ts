@@ -14,6 +14,13 @@ import type {
   DeskAppointment,
   DeskBookingsView,
   DeskPlace,
+  DeskQueue,
+  DeskToken,
+  MyToken,
+  PlaceQueue,
+  QueueRules,
+  TokenAction,
+  WalkInInput,
   MyAppointmentsView,
   Offers,
   OffersInput,
@@ -191,6 +198,26 @@ export const deskCancel = (module: ApptModule, id: string, reason: string, key: 
 
 export const markArrival = (module: ApptModule, id: string, status: "arrived" | "no_show", key: string) =>
   one<DeskAppointment>("POST", `/v1/${module}/desk/orders/${enc(id)}/arrival`, { body: { status }, key });
+
+// Same-day tokens.
+
+/** Today's queues: numbers only. Works signed out. */
+export const placeQueue = (module: ApptModule, placeId: string) => one<PlaceQueue>("GET", `/v1/${module}/${enc(placeId)}/queue`);
+export const takeToken = (module: ApptModule, placeId: string, staffId: string, key: string) =>
+  one<MyToken>("POST", `/v1/${module}/${enc(placeId)}/tokens`, { body: { staffId }, key });
+export const myTokens = async (module: ApptModule) => (await list<MyToken>(`/v1/${module}/tokens`)).items;
+export const cancelToken = (module: ApptModule, id: string, key: string) => one<MyToken>("POST", `/v1/${module}/tokens/${enc(id)}/cancel`, { body: {}, key });
+export const deskQueue = (module: ApptModule, placeId: string) => one<DeskQueue>("GET", `/v1/${module}/desk/places/${enc(placeId)}/queue`);
+export const setQueueRules = (module: ApptModule, placeId: string, body: QueueRules, key: string) =>
+  one<DeskQueue>("PUT", `/v1/${module}/desk/places/${enc(placeId)}/queue`, { body, key });
+export const addWalkIn = (module: ApptModule, body: WalkInInput, key: string) => one<DeskToken>("POST", `/v1/${module}/desk/queue/walk-in`, { body, key });
+/** `current` is the called token on screen, so two people pressing Next move the queue once. */
+export const callNext = (module: ApptModule, body: { staffId: string; current: string | null }, key: string) =>
+  one<DeskQueue>("POST", `/v1/${module}/desk/queue/next`, { body, key });
+export const pauseQueue = (module: ApptModule, body: { staffId: string; paused: string | null }, key: string) =>
+  one<DeskQueue>("PUT", `/v1/${module}/desk/queue/pause`, { body, key });
+export const tokenAction = (module: ApptModule, id: string, action: TokenAction, key: string) =>
+  one<DeskQueue>("POST", `/v1/${module}/desk/tokens/${enc(id)}`, { body: { action }, key });
 
 // The console.
 
