@@ -265,3 +265,39 @@
     transition: none;
   }
 }
+
+.qrDialog {
+  width: min(360px, calc(100vw - 32px));
+  padding: 0;
+  color: var(--ink);
+  background: var(--raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+}
+
+.qrDialog::backdrop {
+  background: var(--scrim);
+}
+
+.qrBody {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  text-align: center;
+}
+
+.qrBody > svg {
+  max-width: 100%;
+  border-radius: 12px;
+}
+
+.qrName {
+  font: 600 20px/26px var(--font);
+  overflow-wrap: anywhere;
+}
+
+.qrVerified {
+  font: 500 14px/20px var(--font);
+  color: var(--ink-2);
+}
