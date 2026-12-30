@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Button, Icon } from "@/components/ui";
+import { NoMatches } from "@/components/discover/NoMatches";
 import { Empty } from "@/components/social/PostList";
 import { useOnSignedOut } from "@/components/social/session";
 import { useNearEnd, usePages } from "@/components/social/use-pages";
@@ -12,14 +13,15 @@ import { listGigs, type GigsQuery } from "@/lib/api/gigs";
 import { GigCard } from "./GigCard";
 import { useGigsRules } from "./use-gigs";
 import social from "@/components/social/social.module.css";
+import { useKept } from "@/lib/kept";
 import styles from "@/components/shop/shop.module.css";
 
 /** Waits this long after the last keystroke before filtering by city. */
 const CITY_DELAY_MS = 350;
 
-function Cards({ query }: { query: GigsQuery }) {
+function Cards({ query, onClear }: { query: GigsQuery; onClear: () => void }) {
   const onSignedOut = useOnSignedOut();
-  const { items, loading, loadingMore, hasMore, error, more, reload } = usePages((cursor) => listGigs(query, cursor));
+  const { items, loading, loadingMore, hasMore, error, more, reload } = usePages((cursor) => listGigs(query, cursor), undefined, `gigs|${JSON.stringify(query)}`);
   const sentinel = useNearEnd(more, hasMore && !error);
 
   useEffect(() => {
@@ -46,11 +48,16 @@ function Cards({ query }: { query: GigsQuery }) {
     );
   }
   if (items.length === 0) {
-    const filtered = Object.keys(query).length > 0;
     return (
-      <Empty title={filtered ? "No gigs match" : "No gigs yet"}>
-        <p>{filtered ? "Try another category, city or word." : "Designers, editors, writers and more show their packages here as soon as they start."}</p>
-      </Empty>
+      <NoMatches
+        title="No gigs match"
+        none={{ title: "No gigs yet", text: "Designers, editors, writers and more show their packages here as soon as they start." }}
+        narrowed={Boolean(Object.keys(query).length > 0)}
+        city={undefined}
+        onClear={onClear}
+      >
+        Try another category, city or word.
+      </NoMatches>
     );
   }
   return (
@@ -73,11 +80,11 @@ function Cards({ query }: { query: GigsQuery }) {
 }
 
 /** Freelancers' gigs for Discover: a category and a city. The search box matches titles and names. Same as the app. */
-export default function GigResults({ q }: { q: string }) {
+export default function GigResults({ q, onClear }: { q: string; onClear: () => void }) {
   const rules = useGigsRules();
-  const [category, setCategory] = useState("");
-  const [cityText, setCityText] = useState("");
-  const [city, setCity] = useState("");
+  const [category, setCategory] = useKept("gigs.category", "");
+  const [cityText, setCityText] = useKept("gigs.cityText", "");
+  const [city, setCity] = useKept("gigs.city", "");
 
   useEffect(() => {
     const t = setTimeout(() => setCity(cityText.trim()), CITY_DELAY_MS);
@@ -125,13 +132,22 @@ export default function GigResults({ q }: { q: string }) {
           type="search"
           value={cityText}
           onChange={(e) => setCityText(e.target.value)}
-          placeholder="Any city"
+          placeholder="Freelancers in any city"
           aria-label="City"
           autoComplete="address-level2"
           maxLength={60}
         />
       </label>
-      <Cards key={JSON.stringify(query)} query={query} />
+      <Cards
+        key={JSON.stringify(query)}
+        query={query}
+        onClear={() => {
+          setCategory("");
+          setCityText("");
+          setCity("");
+          onClear();
+        }}
+      />
     </>
   );
 }

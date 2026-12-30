@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Button, Icon } from "@/components/ui";
-import { Empty } from "@/components/social/PostList";
+import { NoMatches, type ResultsProps } from "@/components/discover/NoMatches";
 import { useOnSignedOut } from "@/components/social/session";
 import { useNearEnd, usePages } from "@/components/social/use-pages";
 import { FilterRow, FilterSelect } from "@/components/shop/FilterSelect";
@@ -12,17 +12,17 @@ import { listGyms, type Facility, type GymFilters, type Point } from "@/lib/api/
 import { FACILITIES, FACILITY_LABEL } from "@/lib/gym";
 import { GymCard } from "./GymCard";
 import social from "@/components/social/social.module.css";
+import { useKept } from "@/lib/kept";
 import styles from "@/components/shop/shop.module.css";
 import order from "@/components/shop/order.module.css";
 
-const DEBOUNCE_MS = 300;
 /** Kilometres around you; the API allows 1 to 50. */
 const RADII = ["3", "5", "10", "25"] as const;
 type Near = "" | (typeof RADII)[number];
 
-function Cards({ filters }: { filters: GymFilters }) {
+function Cards({ filters, onClear }: { filters: GymFilters; onClear: () => void }) {
   const onSignedOut = useOnSignedOut();
-  const { items, loading, loadingMore, hasMore, error, more, reload } = usePages((cursor) => listGyms(filters, cursor));
+  const { items, loading, loadingMore, hasMore, error, more, reload } = usePages((cursor) => listGyms(filters, cursor), undefined, `gym|${JSON.stringify(filters)}`);
   const sentinel = useNearEnd(more, hasMore && !error);
 
   useEffect(() => {
@@ -49,17 +49,16 @@ function Cards({ filters }: { filters: GymFilters }) {
     );
   }
   if (items.length === 0) {
-    const searching = Boolean(filters.q || filters.city || filters.facility || filters.womenOnly);
     return (
-      <Empty title={filters.lat !== undefined ? "No gyms that close" : searching ? "No gyms match" : "No gyms yet"}>
-        <p>
-          {filters.lat !== undefined
-            ? `Nothing within ${filters.radiusKm} km. Try a wider distance, or search by city.`
-            : searching
-              ? "Try another city, facility or word."
-              : "Gyms and fitness centres on Ruxstar show up here as soon as they open for members."}
-        </p>
-      </Empty>
+      <NoMatches
+        title={filters.lat !== undefined ? "No gyms that close" : "No gyms match"}
+        none={{ title: "No gyms yet", text: "Gyms and fitness centres on Ruxstar show up here as soon as they open for members." }}
+        narrowed={Boolean(filters.q || filters.facility || filters.womenOnly || filters.lat !== undefined)}
+        city={filters.city}
+        onClear={onClear}
+      >
+        {filters.lat !== undefined ? `Nothing within ${filters.radiusKm} km. Try a wider distance.` : "Try another facility or word."}
+      </NoMatches>
     );
   }
   return (
@@ -85,27 +84,20 @@ function Cards({ filters }: { filters: GymFilters }) {
  * Gyms taking members, for Discover: filter by city, a facility and women-only; the search box matches gym and business
  * names. Near me asks the browser where you are and lists gyms around you, nearest first, instead of by city.
  */
-export default function GymResults({ q }: { q: string }) {
-  const [cityText, setCityText] = useState("");
-  const [city, setCity] = useState("");
-  const [facility, setFacility] = useState<"" | Facility>("");
-  const [women, setWomen] = useState<"" | "women">("");
+export default function GymResults({ q, city, onClear }: ResultsProps) {
+  const [facility, setFacility] = useKept<"" | Facility>("gym.facility", "");
+  const [women, setWomen] = useKept<"" | "women">("gym.women", "");
   const [near, setNear] = useState<Near>("");
   const [point, setPoint] = useState<Point | null>(null);
   const [locating, setLocating] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
-
-  useEffect(() => {
-    const t = setTimeout(() => setCity(cityText.trim()), DEBOUNCE_MS);
-    return () => clearTimeout(t);
-  }, [cityText]);
 
   const pickNear = (next: Near) => {
     setProblem(null);
     setNear(next);
     if (!next || point) return;
     if (!("geolocation" in navigator)) {
-      setProblem("This browser can’t share where you are. Search by city instead.");
+      setProblem("This browser can’t share where you are. Choose your city at the top instead.");
       setNear("");
       return;
     }
@@ -116,7 +108,7 @@ export default function GymResults({ q }: { q: string }) {
         setLocating(false);
       },
       () => {
-        setProblem("Couldn’t get your location. Allow location for this site, or search by city.");
+        setProblem("Couldn’t get your location. Allow location for this site, or choose your city at the top.");
         setNear("");
         setLocating(false);
       },
@@ -135,21 +127,6 @@ export default function GymResults({ q }: { q: string }) {
   return (
     <>
       <FilterRow label="Gym filters">
-        {!near && (
-          <label className={social.searchBox}>
-            <Icon name="map-pin" size={20} />
-            <input
-              className={social.searchInput}
-              type="search"
-              value={cityText}
-              onChange={(e) => setCityText(e.target.value)}
-              placeholder="Any city"
-              aria-label="City"
-              autoComplete="address-level2"
-              maxLength={60}
-            />
-          </label>
-        )}
         <FilterSelect
           label="Near me"
           value={near}
@@ -183,7 +160,16 @@ export default function GymResults({ q }: { q: string }) {
           <ShopCardSkeleton />
         </div>
       ) : (
-        <Cards key={JSON.stringify(filters)} filters={filters} />
+        <Cards
+          key={JSON.stringify(filters)}
+          filters={filters}
+          onClear={() => {
+            setFacility("");
+            setWomen("");
+            setNear("");
+            onClear();
+          }}
+        />
       )}
     </>
   );

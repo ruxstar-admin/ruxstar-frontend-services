@@ -2360,6 +2360,8 @@ export interface paths {
                 query?: {
                     /** @description The start of a username, or of any word in a name. Leave out for the newest members. */
                     q?: string;
+                    /** @description Only accounts with a vendor portal, or only the rest. Leave out for everyone. */
+                    kind?: "people" | "vendors";
                     limit?: number;
                 };
                 header?: never;
@@ -2908,6 +2910,74 @@ export interface paths {
                 query: {
                     lat: number;
                     lng: number;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                city: string | null;
+                                /** @description Show this wherever the city is shown as looked up */
+                                attribution: string;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/account/city/by-pin": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The city a PIN code is in, to browse what is near it
+         * @description No sign-in needed. `city` is null when the map doesn't know the PIN; ask for the city's name instead.
+         */
+        get: {
+            parameters: {
+                query: {
+                    pincode: string;
                 };
                 header?: never;
                 path?: never;

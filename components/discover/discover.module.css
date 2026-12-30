@@ -1,0 +1,56 @@
+.place {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.placeButton {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: var(--space-2);
+  max-width: 100%;
+  min-height: var(--size-touch);
+  padding: 0 var(--space-4);
+  font: 600 14px/20px var(--font);
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+}
+
+.placeChange {
+  font-weight: 500;
+  color: var(--ink-2);
+}
+
+.placeForm {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.placeInput {
+  flex: 1 1 200px;
+  max-width: 320px;
+  min-height: 48px;
+  padding: 0 var(--space-4);
+  font: var(--type-body);
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+}
+
+.placeProblem,
+.placeNote {
+  flex-basis: 100%;
+  margin: 0;
+  font: 500 13px/18px var(--font);
+  color: var(--ink-2);
+}
+
+.placeProblem {
+  color: var(--danger, #ff8f8f);
+}

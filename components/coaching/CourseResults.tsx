@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui";
-import { Empty } from "@/components/social/PostList";
+import { NoMatches, type ResultsProps } from "@/components/discover/NoMatches";
 import { useOnSignedOut } from "@/components/social/session";
 import { useNearEnd, usePages } from "@/components/social/use-pages";
 import { FilterRow, FilterSelect } from "@/components/shop/FilterSelect";
@@ -12,6 +12,7 @@ import { listCourses, type CourseCategory, type CourseFilters } from "@/lib/api/
 import { CATEGORIES, CATEGORY_LABEL } from "@/lib/coaching";
 import { CourseCard } from "./CourseCard";
 import social from "@/components/social/social.module.css";
+import { useKept } from "@/lib/kept";
 import styles from "@/components/shop/shop.module.css";
 
 type Where = "any" | "online" | "offline";
@@ -21,9 +22,9 @@ const WHERE: { value: Where; label: string }[] = [
   { value: "offline", label: "In person" },
 ];
 
-function Cards({ filters }: { filters: CourseFilters }) {
+function Cards({ filters, onClear }: { filters: CourseFilters; onClear: () => void }) {
   const onSignedOut = useOnSignedOut();
-  const { items, loading, loadingMore, hasMore, error, more, reload } = usePages((cursor) => listCourses(filters, cursor));
+  const { items, loading, loadingMore, hasMore, error, more, reload } = usePages((cursor) => listCourses(filters, cursor), undefined, `coaching|${JSON.stringify(filters)}`);
   const sentinel = useNearEnd(more, hasMore && !error);
 
   useEffect(() => {
@@ -50,11 +51,16 @@ function Cards({ filters }: { filters: CourseFilters }) {
     );
   }
   if (items.length === 0) {
-    const searching = Boolean(filters.q || filters.category || filters.online !== undefined);
     return (
-      <Empty title={searching ? "No courses match" : "No courses yet"}>
-        <p>{searching ? "Try another subject, name or way to learn." : "Tuition, music, dance and more on Ruxstar show up here as soon as institutes open their batches."}</p>
-      </Empty>
+      <NoMatches
+        title="No courses match"
+        none={{ title: "No courses yet", text: "Tuition, music, dance and more on Ruxstar show up here as soon as institutes open their batches." }}
+        narrowed={Boolean(filters.q || filters.category || filters.online !== undefined)}
+        city={filters.city}
+        onClear={onClear}
+      >
+        Try another subject, name or way to learn.
+      </NoMatches>
     );
   }
   return (
@@ -77,17 +83,25 @@ function Cards({ filters }: { filters: CourseFilters }) {
 }
 
 /** Courses taking students, newest first, for Discover: filter by subject and online or in person; the search box matches titles and institutes. Same as the app. */
-export default function CourseResults({ q }: { q: string }) {
-  const [category, setCategory] = useState<CourseCategory | "">("");
-  const [where, setWhere] = useState<Where>("any");
-  const filters: CourseFilters = { ...(q ? { q } : {}), ...(category ? { category } : {}), ...(where === "any" ? {} : { online: where === "online" }) };
+export default function CourseResults({ q, city, onClear }: ResultsProps) {
+  const [category, setCategory] = useKept<CourseCategory | "">("coaching.category", "");
+  const [where, setWhere] = useKept<Where>("coaching.where", "any");
+  const filters: CourseFilters = { ...(city ? { city } : {}), ...(q ? { q } : {}), ...(category ? { category } : {}), ...(where === "any" ? {} : { online: where === "online" }) };
   return (
     <>
       <FilterRow label="Course filters">
         <FilterSelect label="In person or online" value={where} onChange={setWhere} options={WHERE} />
         <FilterSelect label="Subject" value={category} onChange={setCategory} options={[{ value: "", label: "All subjects" }, ...CATEGORIES.map((c) => ({ value: c, label: CATEGORY_LABEL[c] }))]} />
       </FilterRow>
-      <Cards key={`${q}|${category}|${where}`} filters={filters} />
+      <Cards
+        key={JSON.stringify(filters)}
+        filters={filters}
+        onClear={() => {
+          setCategory("");
+          setWhere("any");
+          onClear();
+        }}
+      />
     </>
   );
 }

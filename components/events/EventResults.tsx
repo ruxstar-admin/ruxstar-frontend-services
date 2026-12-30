@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Button, ButtonLink, Icon } from "@/components/ui";
+import type { ResultsProps } from "@/components/discover/NoMatches";
 import { Empty } from "@/components/social/PostList";
 import { useOnSignedOut } from "@/components/social/session";
 import { useNearEnd, usePages } from "@/components/social/use-pages";
@@ -14,6 +15,7 @@ import { useLoad } from "@/components/vendor/use-load";
 import { EventAlerts } from "./EventAlerts";
 import { EventCard } from "./EventCard";
 import social from "@/components/social/social.module.css";
+import { useKept } from "@/lib/kept";
 import styles from "@/components/shop/shop.module.css";
 
 function CreateEvent() {
@@ -26,7 +28,7 @@ function CreateEvent() {
 
 function Cards({ filters, onReset }: { filters: EventFilters; onReset: () => void }) {
   const onSignedOut = useOnSignedOut();
-  const { items, loading, loadingMore, hasMore, error, more, reload } = usePages((cursor) => listEvents(filters, cursor));
+  const { items, loading, loadingMore, hasMore, error, more, reload } = usePages((cursor) => listEvents(filters, cursor), undefined, `events|${JSON.stringify(filters)}`);
   const sentinel = useNearEnd(more, hasMore && !error);
 
   useEffect(() => {
@@ -53,19 +55,19 @@ function Cards({ filters, onReset }: { filters: EventFilters; onReset: () => voi
     );
   }
   if (items.length === 0) {
-    const filtered = Object.keys(filters).some((k) => k !== "q");
+    const filtered = Object.keys(filters).some((k) => k !== "city");
     return (
       <>
-        <Empty title={filtered || filters.q ? "No events match" : "No events coming up"}>
+        <Empty title={filtered ? "No events match" : filters.city ? `No events in ${filters.city} yet` : "No events coming up"}>
           <p>
-            {filtered || filters.q
+            {filtered
               ? "Try fewer filters or another name, or get told when something new is on."
               : "Concerts, matches and meetups on Ruxstar show up here as soon as they go on sale."}
           </p>
           <div className={styles.filterRow}>
             {filtered && (
               <Button icon={<Icon name="refresh" size={16} />} onClick={onReset}>
-                Reset filters
+                Clear filters
               </Button>
             )}
             <CreateEvent />
@@ -95,15 +97,16 @@ function Cards({ filters, onReset }: { filters: EventFilters; onReset: () => voi
 }
 
 /** What's on, soonest first, for Discover: filter by kind, date, college and price; the search box matches titles, organisers and cities. Same as the app. */
-export default function EventResults({ q }: { q: string }) {
-  const [kind, setKind] = useState<EventKind | "">("");
-  const [when, setWhen] = useState<When>("any");
-  const [day, setDay] = useState("");
-  const [college, setCollege] = useState("");
-  const [price, setPrice] = useState<"" | "free" | "paid">("");
+export default function EventResults({ q, city, onClear }: ResultsProps) {
+  const [kind, setKind] = useKept<EventKind | "">("events.kind", "");
+  const [when, setWhen] = useKept<When>("events.when", "any");
+  const [day, setDay] = useKept("events.day", "");
+  const [college, setCollege] = useKept("events.college", "");
+  const [price, setPrice] = useKept<"" | "free" | "paid">("events.price", "");
   const { data: colleges } = useLoad(() => eventColleges());
   const filters: EventFilters = {
     ...(q ? { q } : {}),
+    ...(city ? { city } : {}),
     ...(kind ? { kind } : {}),
     ...whenRange(when, day),
     ...(college ? { institutionId: college } : {}),
@@ -150,7 +153,11 @@ export default function EventResults({ q }: { q: string }) {
         )}
         <CreateEvent />
       </FilterRow>
-      <Cards key={JSON.stringify(filters)} filters={filters} onReset={reset} />
+      <Cards key={JSON.stringify(filters)} filters={filters} onReset={() => {
+          reset();
+          onClear();
+        }}
+      />
     </>
   );
 }

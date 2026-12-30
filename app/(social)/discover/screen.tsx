@@ -2,9 +2,12 @@
 
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { useEffect, useEffectEvent, useState } from "react";
 import { Button, ButtonLink, Icon } from "@/components/ui";
 import { CategoryGrid } from "@/components/discover/CategoryGrid";
+import { NoMatches } from "@/components/discover/NoMatches";
+import { PlacePicker } from "@/components/discover/PlacePicker";
 import { Empty } from "@/components/social/PostList";
 import { useMe, useOnSignedOut } from "@/components/social/session";
 import { useNearEnd, usePages } from "@/components/social/use-pages";
@@ -25,6 +28,7 @@ import {
   type PodProduct,
   type ShopFilters,
 } from "@/lib/api/shops";
+import { usePlace } from "@/lib/place";
 import social from "@/components/social/social.module.css";
 import styles from "@/components/shop/shop.module.css";
 
@@ -123,9 +127,9 @@ const AllBusinesses = dynamic(() => import("@/components/discover/AllBusinesses"
   ),
 });
 
-function Results({ filters }: { filters: ShopFilters }) {
+function Results({ filters, onClear }: { filters: ShopFilters; onClear: () => void }) {
   const onSignedOut = useOnSignedOut();
-  const { items, loading, loadingMore, hasMore, error, more, reload } = usePages((cursor) => shops(filters, cursor));
+  const { items, loading, loadingMore, hasMore, error, more, reload } = usePages((cursor) => shops(filters, cursor), undefined, `pod|${JSON.stringify(filters)}`);
   const sentinel = useNearEnd(more, hasMore && !error);
 
   useEffect(() => {
@@ -152,11 +156,16 @@ function Results({ filters }: { filters: ShopFilters }) {
     );
   }
   if (items.length === 0) {
-    const searching = Boolean(filters.q || filters.product);
     return (
-      <Empty title={searching ? "No businesses match" : "No businesses yet"}>
-        <p>{searching ? "Try another product or name." : "Businesses on Ruxstar show up here as soon as they open."}</p>
-      </Empty>
+      <NoMatches
+        title="No businesses match"
+        none={{ title: "No businesses yet", text: "Businesses on Ruxstar show up here as soon as they open." }}
+        narrowed={Boolean(filters.q || filters.product)}
+        city={filters.city}
+        onClear={onClear}
+      >
+        Try another product or name.
+      </NoMatches>
     );
   }
 
@@ -208,23 +217,44 @@ const HOSPITAL_HINT = { placeholder: "Hospital or business", label: "Search hosp
  * Businesses customers can order from: every kind at once, until they pick a type and then what it offers. Same as the app's
  * Discover tab. Signed out, everything the API lists without an account can be browsed; print shops ask to sign in.
  */
-export function DiscoverScreen({ initialCategory = null }: { initialCategory?: BusinessModule | null }) {
+export function DiscoverScreen() {
   const onSignedOut = useOnSignedOut();
   const me = useMe();
   const [guest, setGuest] = useState(false);
-  const [text, setText] = useState("");
-  const [q, setQ] = useState("");
-  const [category, setCategory] = useState<BusinessModule | null>(initialCategory);
+  const place = usePlace();
+  const city = place?.city ?? "";
+  /** The search and category live in the address, so Back, Refresh and shared links open the same results. */
+  const params = useSearchParams();
+  const q = params.get("q") ?? "";
+  const category = OPEN_ON_WEB.find((c) => c === params.get("category")) ?? null;
   /** Within clinics: hospitals only. */
-  const [hospitals, setHospitals] = useState(false);
-  const [product, setProduct] = useState<PodProduct | "">("");
+  const hospitals = category === "clinic" && params.get("kind") === "hospital";
+  const product = category === "pod" ? ((params.get("product") ?? "") as PodProduct | "") : "";
+  const go = (next: { q?: string; category?: BusinessModule | null; hospitals?: boolean; product?: string }) => {
+    const to = { q, category, hospitals, product, ...next };
+    const search = new URLSearchParams();
+    if (to.category) search.set("category", to.category);
+    if (to.hospitals) search.set("kind", "hospital");
+    if (to.product) search.set("product", to.product);
+    if (to.q) search.set("q", to.q);
+    window.history.replaceState(null, "", search.size ? `/discover?${search}` : "/discover");
+  };
+  const [text, setText] = useState(q);
+  const [seenQ, setSeenQ] = useState(q);
+  if (seenQ !== q) {
+    setSeenQ(q);
+    if (text.trim() !== q) setText(q);
+  }
   const [categories, setCategories] = useState<Category[] | null>(null);
   const [products, setProducts] = useState<{ id: PodProduct; label: string }[]>([]);
   const [catalogError, setCatalogError] = useState<unknown>(null);
   const [catalogTry, setCatalogTry] = useState(0);
 
+  const search = useEffectEvent(() => {
+    if (text.trim() !== q) go({ q: text.trim() });
+  });
   useEffect(() => {
-    const t = setTimeout(() => setQ(text.trim()), DEBOUNCE_MS);
+    const t = setTimeout(search, DEBOUNCE_MS);
     return () => clearTimeout(t);
   }, [text]);
 
@@ -262,17 +292,19 @@ export function DiscoverScreen({ initialCategory = null }: { initialCategory?: B
   const placeKind: PlaceKind = shown === "salon" ? "salon" : hospitals ? "hospital" : "clinic";
   const placeKinds = (Object.keys(PLACE_KINDS) as PlaceKind[]).filter((k) => k === placeKind || isLive(PLACE_KINDS[k].module));
   const hint = (shown === "clinic" && hospitals && HOSPITAL_HINT) || (shown && SEARCH_HINT[shown]) || { placeholder: "Search all businesses", label: "Search businesses" };
-  const filters: ShopFilters = { ...(q ? { q } : {}), ...(category === "pod" && product ? { product } : {}) };
+  const filters: ShopFilters = { ...(city ? { city } : {}), ...(q ? { q } : {}), ...(category === "pod" && product ? { product } : {}) };
 
   const pickCategory = (next: BusinessModule | null) => {
-    setCategory(next);
-    setHospitals(false);
-    setProduct("");
+    go({ category: next, hospitals: false, product: "", q: text.trim() });
   };
   const pickPlaceKind = (next: PlaceKind) => {
-    pickCategory(PLACE_KINDS[next].module);
-    setHospitals(next === "hospital");
+    go({ category: PLACE_KINDS[next].module, hospitals: next === "hospital", product: "", q: text.trim() });
   };
+  const clearSearch = () => {
+    setText("");
+    go({ q: "", product: "" });
+  };
+  const results = { q, city, onClear: clearSearch };
 
   return (
     <div className={styles.page}>
@@ -299,6 +331,7 @@ export function DiscoverScreen({ initialCategory = null }: { initialCategory?: B
           <Shortcut href="/payments" label="Payments" spoken="Your payments" />
         </nav>
       )}
+      {place !== undefined && <PlacePicker place={place} />}
       <label className={social.searchBox}>
         <Icon name="search" size={20} />
         <input
@@ -323,7 +356,7 @@ export function DiscoverScreen({ initialCategory = null }: { initialCategory?: B
           <FilterSelect
             label="What they print"
             value={product}
-            onChange={setProduct}
+            onChange={(next) => go({ product: next })}
             options={[{ value: "", label: "All print" }, ...products.map((p) => ({ value: p.id, label: p.label }))]}
           />
         )}
@@ -344,24 +377,30 @@ export function DiscoverScreen({ initialCategory = null }: { initialCategory?: B
             </Button>
           )}
         </Empty>
+      ) : place === undefined ? (
+        <div className={styles.grid} aria-busy>
+          <ShopCardSkeleton />
+          <ShopCardSkeleton />
+          <ShopCardSkeleton />
+        </div>
       ) : shown === "events" ? (
-        <EventResults q={q} />
+        <EventResults {...results} />
       ) : shown === "coaching" ? (
-        <CourseResults q={q} />
+        <CourseResults {...results} />
       ) : shown === "turf" ? (
-        <GroundResults q={q} />
+        <GroundResults {...results} />
       ) : shown === "stays" ? (
-        <PropertyResults q={q} />
+        <PropertyResults {...results} />
       ) : shown === "shop" || shown === "grocery" ? (
-        <StoreResults key={shown} q={q} module={shown} />
+        <StoreResults key={shown} {...results} module={shown} />
       ) : shown === "gigs" ? (
-        <GigResults q={q} />
+        <GigResults q={q} onClear={clearSearch} />
       ) : shown === "salon" || shown === "clinic" ? (
-        <PlaceResults kind={placeKind} kinds={placeKinds} onKind={pickPlaceKind} q={q} />
+        <PlaceResults kind={placeKind} kinds={placeKinds} onKind={pickPlaceKind} {...results} />
       ) : shown === "halls" ? (
-        <VenueResults q={q} />
+        <VenueResults {...results} />
       ) : shown === "gym" ? (
-        <GymResults q={q} />
+        <GymResults {...results} />
       ) : shown === "pod" && guest ? (
         <Empty title="Sign in to see print shops">
           <p>Events, courses, grounds, stays, local shops, grocery stores, freelancers, salons, clinics, function halls and gyms are open to browse without an account.</p>
@@ -370,12 +409,12 @@ export function DiscoverScreen({ initialCategory = null }: { initialCategory?: B
       ) : shown === "pod" ? (
         <>
           <NearestShop key={product} product={product} />
-          <Results key={`${q}|${product}`} filters={filters} />
+          <Results key={`${q}|${product}|${city}`} filters={filters} onClear={clearSearch} />
         </>
       ) : categories ? (
         <>
           <CategoryGrid modules={known.filter((c) => c.live).map((c) => c.module)} beta={beta} onPick={pickCategory} />
-          <AllBusinesses key={q} modules={browsable} beta={beta} q={q} onPick={pickCategory} />
+          <AllBusinesses key={`${q}|${city}`} modules={browsable} beta={beta} {...results} onPick={pickCategory} />
         </>
       ) : catalogError ? (
         <div className={social.failed} role="alert">

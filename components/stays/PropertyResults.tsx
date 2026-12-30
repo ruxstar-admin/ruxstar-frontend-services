@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Button, Icon } from "@/components/ui";
-import { Empty } from "@/components/social/PostList";
+import { NoMatches, type ResultsProps } from "@/components/discover/NoMatches";
 import { useOnSignedOut } from "@/components/social/session";
 import { useNearEnd, usePages } from "@/components/social/use-pages";
 import { FilterRow, FilterSelect } from "@/components/shop/FilterSelect";
@@ -14,6 +14,7 @@ import { useCampus, type Campus } from "./campus";
 import { CampusPicker } from "./CampusPicker";
 import { PropertyCard } from "./PropertyCard";
 import social from "@/components/social/social.module.css";
+import { useKept } from "@/lib/kept";
 import styles from "@/components/shop/shop.module.css";
 import stays from "./stays.module.css";
 
@@ -31,9 +32,9 @@ const ALLOWS = [
 ];
 type FoodPick = "any" | "veg" | null;
 
-function Cards({ filters, campus }: { filters: PropertyFilters; campus: Campus | null }) {
+function Cards({ filters, campus, onClear }: { filters: PropertyFilters; campus: Campus | null; onClear: () => void }) {
   const onSignedOut = useOnSignedOut();
-  const { items, loading, loadingMore, hasMore, error, more, reload } = usePages((cursor) => listProperties({ ...filters, ...(campus ? { campus: campus.id } : {}) }, cursor));
+  const { items, loading, loadingMore, hasMore, error, more, reload } = usePages((cursor) => listProperties({ ...filters, ...(campus ? { campus: campus.id } : {}) }, cursor), undefined, `stays|${campus?.id ?? ""}|${JSON.stringify(filters)}`);
   const sentinel = useNearEnd(more, hasMore && !error);
 
   useEffect(() => {
@@ -60,11 +61,16 @@ function Cards({ filters, campus }: { filters: PropertyFilters; campus: Campus |
     );
   }
   if (items.length === 0) {
-    const searching = Object.keys(filters).length > 0;
     return (
-      <Empty title={searching ? "No places match" : "No PGs or hostels yet"}>
-        <p>{searching ? "Try another city, or fewer filters." : "PGs, hostels and co-living places on Ruxstar show up here as soon as they open for reservations."}</p>
-      </Empty>
+      <NoMatches
+        title="No places match"
+        none={{ title: "No PGs or hostels yet", text: "PGs, hostels and co-living places on Ruxstar show up here as soon as they open for reservations." }}
+        narrowed={Boolean(Object.keys(filters).some((k) => k !== "city"))}
+        city={filters.city}
+        onClear={onClear}
+      >
+        Try fewer filters.
+      </NoMatches>
     );
   }
   return (
@@ -109,23 +115,21 @@ function Chips<T extends string | number>({
 }
 
 /** PGs and hostels taking reservations, for Discover. The search box matches property and business names. */
-export default function PropertyResults({ q }: { q: string }) {
+export default function PropertyResults({ q, city, onClear }: ResultsProps) {
   const [facilities, setFacilities] = useState<Facility[]>([]);
-  const [kind, setKind] = useState<StayKind | "">("");
-  const [forWhom, setForWhom] = useState<"men" | "women" | null>(null);
-  const [room, setRoom] = useState<RoomKind | null>(null);
-  const [budget, setBudget] = useState<number | null>(null);
-  const [food, setFood] = useState<FoodPick>(null);
-  const [picked, setPicked] = useState<string[]>([]);
-  const [occupant, setOccupant] = useState<Occupant | null>(null);
-  const [allows, setAllows] = useState<string[]>([]);
-  const [notice, setNotice] = useState<number | null>(null);
-  const [cityText, setCityText] = useState("");
-  const [areaText, setAreaText] = useState("");
-  const [nearText, setNearText] = useState("");
-  const [city, setCity] = useState("");
-  const [area, setArea] = useState("");
-  const [near, setNear] = useState("");
+  const [kind, setKind] = useKept<StayKind | "">("stays.kind", "");
+  const [forWhom, setForWhom] = useKept<"men" | "women" | null>("stays.forWhom", null);
+  const [room, setRoom] = useKept<RoomKind | null>("stays.room", null);
+  const [budget, setBudget] = useKept<number | null>("stays.budget", null);
+  const [food, setFood] = useKept<FoodPick>("stays.food", null);
+  const [picked, setPicked] = useKept<string[]>("stays.picked", []);
+  const [occupant, setOccupant] = useKept<Occupant | null>("stays.occupant", null);
+  const [allows, setAllows] = useKept<string[]>("stays.allows", []);
+  const [notice, setNotice] = useKept<number | null>("stays.notice", null);
+  const [areaText, setAreaText] = useKept("stays.areaText", "");
+  const [nearText, setNearText] = useKept("stays.nearText", "");
+  const [area, setArea] = useKept("stays.area", "");
+  const [near, setNear] = useKept("stays.near", "");
   const campus = useCampus();
 
   useEffect(() => {
@@ -134,12 +138,11 @@ export default function PropertyResults({ q }: { q: string }) {
 
   useEffect(() => {
     const t = setTimeout(() => {
-      setCity(cityText.trim());
       setArea(areaText.trim());
       setNear(nearText.trim());
     }, DEBOUNCE_MS);
     return () => clearTimeout(t);
-  }, [cityText, areaText, nearText]);
+  }, [areaText, nearText]);
 
   const filters: PropertyFilters = {
     ...(q ? { q: q.slice(0, 60) } : {}),
@@ -169,19 +172,6 @@ export default function PropertyResults({ q }: { q: string }) {
       <FilterRow label="Stay filters">
         <FilterSelect label="Kind of place" value={kind} onChange={setKind} options={[{ value: "", label: "All kinds" }, ...KINDS.map((k) => ({ value: k, label: KIND_LABEL[k] }))]} />
       </FilterRow>
-      <label className={social.searchBox}>
-        <Icon name="map-pin" size={20} />
-        <input
-          className={social.searchInput}
-          type="search"
-          value={cityText}
-          onChange={(e) => setCityText(e.target.value)}
-          placeholder="Any city"
-          aria-label="City"
-          autoComplete="address-level2"
-          maxLength={60}
-        />
-      </label>
       <CampusPicker />
       <details className={stays.more}>
         <summary>
@@ -279,7 +269,27 @@ export default function PropertyResults({ q }: { q: string }) {
           </label>
         </div>
       </details>
-      <Cards key={`${campus?.id ?? ""}|${JSON.stringify(filters)}`} filters={filters} campus={campus} />
+      <Cards
+        key={`${campus?.id ?? ""}|${JSON.stringify(filters)}`}
+        filters={filters}
+        campus={campus}
+        onClear={() => {
+          setKind("");
+          setForWhom(null);
+          setRoom(null);
+          setBudget(null);
+          setFood(null);
+          setPicked([]);
+          setOccupant(null);
+          setAllows([]);
+          setNotice(null);
+          setAreaText("");
+          setNearText("");
+          setArea("");
+          setNear("");
+          onClear();
+        }}
+      />
     </>
   );
 }

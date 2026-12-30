@@ -184,8 +184,9 @@ export const reportUser = async (userId: string, reason: UserReportReason) =>
   (await signedIn(() => unwrap(api.POST("/v1/social/users/{id}/report", { ...id(userId), body: { reason } })))).data.reference;
 
 /** Without `q`, the newest members. Never includes you. */
-export const findPeople = async (q?: string) =>
-  (await signedIn(() => unwrap(api.GET("/v1/account/profiles", { params: { query: q ? { q } : {} } })))).data;
+export type PeopleKind = "people" | "vendors";
+export const findPeople = async (q?: string, kind?: PeopleKind) =>
+  (await signedIn(() => unwrap(api.GET("/v1/account/profiles", { params: { query: { ...(q ? { q } : {}), ...(kind ? { kind } : {}) } } })))).data;
 
 /** For server components: anonymous, cached briefly, and null when the post is gone. */
 export async function fetchPublicPost(postId: string): Promise<Post | null> {

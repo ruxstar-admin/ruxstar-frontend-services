@@ -120,6 +120,9 @@ export const checkUsername = async (check?: string) =>
 export const cityAt = async (lat: number, lng: number) =>
   (await signedIn(() => unwrap(api.GET("/v1/account/city", { params: { query: { lat, lng } } })))).data;
 
+/** The city a PIN code is in, or null when the map doesn't know it. No sign-in needed. */
+export const cityOfPin = async (pincode: string) => (await unwrap(api.GET("/v1/account/city/by-pin", { params: { query: { pincode } } }))).data.city;
+
 export const listSessions = async () => (await signedIn(() => unwrap(api.GET("/v1/account/sessions")))).data;
 
 export const endSession = async (id: string) =>

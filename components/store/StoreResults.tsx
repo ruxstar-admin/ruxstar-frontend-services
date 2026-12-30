@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Button, Icon } from "@/components/ui";
+import { NoMatches, type ResultsProps } from "@/components/discover/NoMatches";
 import { Empty } from "@/components/social/PostList";
 import { useOnSignedOut } from "@/components/social/session";
 import { useNearEnd, usePages } from "@/components/social/use-pages";
@@ -13,10 +14,10 @@ import { GROCERY_TYPE_LABEL, STORE_TYPE_LABEL, type StoreModule } from "@/lib/st
 import { useGroceryCategories } from "./grocery";
 import { ProductTile, StoreCard } from "./cards";
 import social from "@/components/social/social.module.css";
+import { useKept } from "@/lib/kept";
 import styles from "@/components/shop/shop.module.css";
 import store from "./store.module.css";
 
-const DEBOUNCE_MS = 300;
 const TYPES: Record<StoreModule, [string, string][]> = { shop: Object.entries(STORE_TYPE_LABEL), grocery: Object.entries(GROCERY_TYPE_LABEL) };
 const WORDS: Record<StoreModule, { many: string; kind: string; empty: string }> = {
   shop: { many: "shops", kind: "Kind of shop", empty: "Local shops on Ruxstar show up here as soon as they open." },
@@ -34,9 +35,9 @@ function Failed({ error, reload }: { error: unknown; reload: () => void }) {
   );
 }
 
-function Cards({ filters, module }: { filters: StoreFilters; module: StoreModule }) {
+function Cards({ filters, module, onClear }: { filters: StoreFilters; module: StoreModule; onClear: () => void }) {
   const onSignedOut = useOnSignedOut();
-  const { items, loading, loadingMore, hasMore, error, more, reload } = usePages((cursor) => STORE_API[module].listStores(filters, cursor));
+  const { items, loading, loadingMore, hasMore, error, more, reload } = usePages((cursor) => STORE_API[module].listStores(filters, cursor), undefined, `${module}|${JSON.stringify(filters)}`);
   const sentinel = useNearEnd(more, hasMore && !error);
   const words = WORDS[module];
 
@@ -55,11 +56,16 @@ function Cards({ filters, module }: { filters: StoreFilters; module: StoreModule
   }
   if (error && items.length === 0) return <Failed error={error} reload={reload} />;
   if (items.length === 0) {
-    const searching = Boolean(filters.q || filters.type || filters.city);
     return (
-      <Empty title={searching ? `No ${words.many} match` : `No ${words.many} yet`}>
-        <p>{searching ? `Try another kind of ${words.many.slice(0, -1)}, city or name.` : words.empty}</p>
-      </Empty>
+      <NoMatches
+        title={`No ${words.many} match`}
+        none={{ title: `No ${words.many} yet`, text: words.empty }}
+        narrowed={Boolean(filters.q || filters.type)}
+        city={filters.city}
+        onClear={onClear}
+      >
+        {`Try another kind of ${words.many.slice(0, -1)} or name.`}
+      </NoMatches>
     );
   }
   return (
@@ -84,7 +90,7 @@ function Cards({ filters, module }: { filters: StoreFilters; module: StoreModule
 /** Grocery products in one aisle across stores, for Discover. */
 function Products({ filters }: { filters: ProductFilters }) {
   const onSignedOut = useOnSignedOut();
-  const { items, loading, loadingMore, hasMore, error, more, reload } = usePages((cursor) => STORE_API.grocery.listProducts(filters, cursor));
+  const { items, loading, loadingMore, hasMore, error, more, reload } = usePages((cursor) => STORE_API.grocery.listProducts(filters, cursor), undefined, `aisle|${JSON.stringify(filters)}`);
   const sentinel = useNearEnd(more, hasMore && !error);
 
   useEffect(() => {
@@ -119,17 +125,10 @@ function Products({ filters }: { filters: ProductFilters }) {
  * Local shops or grocery stores for Discover: filter by kind and city; the search box matches names. Same as the app.
  * Grocery also has aisles: picking one shows that aisle's products across stores.
  */
-export default function StoreResults({ q, module = "shop" }: { q: string; module?: StoreModule }) {
-  const [type, setType] = useState("");
-  const [aisle, setAisle] = useState("");
-  const [cityText, setCityText] = useState("");
-  const [city, setCity] = useState("");
+export default function StoreResults({ q, city, onClear, module = "shop" }: ResultsProps & { module?: StoreModule }) {
+  const [type, setType] = useKept(`${module}.type`, "");
+  const [aisle, setAisle] = useKept(`${module}.aisle`, "");
   const categories = useGroceryCategories(module === "grocery");
-
-  useEffect(() => {
-    const t = setTimeout(() => setCity(cityText.trim()), DEBOUNCE_MS);
-    return () => clearTimeout(t);
-  }, [cityText]);
 
   const words = WORDS[module];
   const where = { ...(q ? { q: q.slice(0, 60) } : {}), ...(city.length >= 2 ? { city: city.slice(0, 60) } : {}) };
@@ -154,23 +153,18 @@ export default function StoreResults({ q, module = "shop" }: { q: string; module
           />
         )}
       </FilterRow>
-      <label className={social.searchBox}>
-        <Icon name="map-pin" size={20} />
-        <input
-          className={social.searchInput}
-          type="search"
-          value={cityText}
-          onChange={(e) => setCityText(e.target.value)}
-          placeholder="Any city"
-          aria-label="City"
-          autoComplete="address-level2"
-          maxLength={60}
-        />
-      </label>
       {aisle ? (
         <Products key={`${where.q ?? ""}|${aisle}|${where.city ?? ""}`} filters={{ ...where, category: aisle, inStock: true }} />
       ) : (
-        <Cards key={`${module}|${filters.q ?? ""}|${type}|${filters.city ?? ""}`} filters={filters} module={module} />
+        <Cards
+          key={`${module}|${filters.q ?? ""}|${type}|${filters.city ?? ""}`}
+          filters={filters}
+          module={module}
+          onClear={() => {
+            setType("");
+            onClear();
+          }}
+        />
       )}
     </>
   );

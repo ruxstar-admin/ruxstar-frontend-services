@@ -1,13 +1,14 @@
 "use client";
 
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Avatar } from "@/components/profile/Avatar";
-import { ButtonLink, Icon, Tag } from "@/components/ui";
+import { Button, ButtonLink, Icon, Segmented, Tag } from "@/components/ui";
 import { Empty } from "@/components/social/PostList";
 import { useMe } from "@/components/social/session";
 import { isSignedOut, type ProfileCard } from "@/lib/api/account";
-import { findPeople } from "@/lib/api/social";
+import { findPeople, type PeopleKind } from "@/lib/api/social";
 import { SkeletonRows } from "../notifications/screen";
 import styles from "@/components/social/social.module.css";
 
@@ -15,8 +16,16 @@ const DEBOUNCE_MS = 250;
 const MIN_QUERY = 2;
 const RECENT_MAX = 10;
 
+type Kind = PeopleKind | "all";
+const KINDS = [
+  { value: "all", label: "Everyone" },
+  { value: "people", label: "People" },
+  { value: "vendors", label: "Vendors" },
+] as const satisfies readonly { value: Kind; label: string }[];
+
 interface Outcome {
   term: string;
+  kind: Kind;
   people: ProfileCard[];
   failed: boolean;
   signedOut?: boolean;
@@ -79,7 +88,10 @@ const subtitleOf = (p: { username: string; city: string | null }) => [`@${p.user
 export function SearchScreen() {
   const me = useMe();
   const recent = useRecentPeople(me?.id);
-  const [query, setQuery] = useState("");
+  const params = useSearchParams();
+  const [query, setQuery] = useState(params.get("q") ?? "");
+  const [kind, setKind] = useState<Kind>(() => KINDS.find((k) => k.value === params.get("kind"))?.value ?? "all");
+  const [attempt, setAttempt] = useState(0);
   const [outcome, setOutcome] = useState<Outcome | null>(null);
   const raw = query.trim().replace(/^@/, "");
   const term = raw.length >= MIN_QUERY ? raw : "";
@@ -88,18 +100,26 @@ export function SearchScreen() {
     let live = true;
     const timer = setTimeout(
       () =>
-        findPeople(term || undefined)
-          .then((people) => live && setOutcome({ term, people, failed: false }))
-          .catch((err) => live && setOutcome({ term, people: [], failed: true, signedOut: isSignedOut(err) })),
+        findPeople(term || undefined, kind === "all" ? undefined : kind)
+          .then((people) => live && setOutcome({ term, kind, people, failed: false }))
+          .catch((err) => live && setOutcome({ term, kind, people: [], failed: true, signedOut: isSignedOut(err) })),
       term ? DEBOUNCE_MS : 0,
     );
     return () => {
       live = false;
       clearTimeout(timer);
     };
-  }, [term]);
+  }, [term, kind, attempt]);
 
-  const current = outcome?.term === term ? outcome : null;
+  // Kept in the address, so Back from a profile finds the same search.
+  useEffect(() => {
+    const to = new URLSearchParams();
+    if (raw) to.set("q", raw);
+    if (kind !== "all") to.set("kind", kind);
+    window.history.replaceState(null, "", to.size ? `/search?${to}` : "/search");
+  }, [raw, kind]);
+
+  const current = outcome?.term === term && outcome.kind === kind ? outcome : null;
 
   if (me === null || outcome?.signedOut) {
     return (
@@ -126,14 +146,15 @@ export function SearchScreen() {
           type="search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search people by name or @username"
-          aria-label="Search people"
+          placeholder="Search people and vendors by name or @username"
+          aria-label="Search people and vendors"
           autoComplete="off"
           autoCapitalize="none"
           spellCheck={false}
           autoFocus
         />
       </label>
+      <Segmented label="Who to show" options={KINDS} value={kind} onChange={setKind} />
 
       {!term && recent.people.length > 0 && (
         <>
@@ -167,9 +188,18 @@ export function SearchScreen() {
       ) : current.failed ? (
         <Empty title="Search failed">
           <p>Check your connection and try again.</p>
+          <Button
+            variant="secondary"
+            onClick={() => {
+              setOutcome(null);
+              setAttempt((n) => n + 1);
+            }}
+          >
+            Try again
+          </Button>
         </Empty>
       ) : current.people.length === 0 ? (
-        <Empty title={term ? "No one found" : "No one else here yet"}>
+        <Empty title={term ? (kind === "vendors" ? "No vendors found" : "No one found") : "No one else here yet"}>
           <p>{term ? `Nobody matched "${raw}". Try a first name or a username.` : "Invite friends to join you on Ruxstar."}</p>
         </Empty>
       ) : (

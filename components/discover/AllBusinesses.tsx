@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useId, useState, type ReactNode } from "react";
 import { BetaTag, Icon } from "@/components/ui";
-import { Empty } from "@/components/social/PostList";
+import { NoMatches } from "./NoMatches";
 import { useOnSignedOut } from "@/components/social/session";
 import { usePages } from "@/components/social/use-pages";
 import { PlaceCard } from "@/components/appointments/PlaceCard";
@@ -36,9 +36,10 @@ const first = <T,>(page: Promise<Page<T>>, draw: (item: T, index: number) => Rea
   page.then((p) => ({ items: p.items.slice(0, PER_SECTION).map(draw), nextCursor: null }));
 
 /** The first few of one kind, as grid items. */
-function load(module: BusinessModule, q: string): Promise<Page<ReactNode>> {
-  const query = q ? { q } : {};
-  const short = q ? { q: q.slice(0, 60) } : {};
+function load(module: BusinessModule, q: string, city: string): Promise<Page<ReactNode>> {
+  const where = city ? { city } : {};
+  const query = { ...(q ? { q } : {}), ...where };
+  const short = { ...(q ? { q: q.slice(0, 60) } : {}), ...where };
   switch (module) {
     case "pod":
       return first(shops(query), (s, i) => (
@@ -83,7 +84,7 @@ function load(module: BusinessModule, q: string): Promise<Page<ReactNode>> {
         </li>
       ));
     case "gigs":
-      return first(listGigs(short), (g, i) => (
+      return first(listGigs(q ? { q: q.slice(0, 60) } : {}), (g, i) => (
         <li key={g.id}>
           <GigCard gig={g} index={i} />
         </li>
@@ -116,18 +117,20 @@ function Section({
   module,
   beta,
   q,
+  city,
   onSeeAll,
   onShown,
 }: {
   module: BusinessModule;
   beta: boolean;
   q: string;
+  city: string;
   onSeeAll: () => void;
   onShown: (module: BusinessModule, shown: boolean) => void;
 }) {
   const headingId = useId();
   const onSignedOut = useOnSignedOut();
-  const { items, loading, error, reload } = usePages(() => load(module, q));
+  const { items, loading, error, reload } = usePages(() => load(module, q, city), undefined, `all|${module}|${q}|${city}`);
   const empty = !loading && !error && items.length === 0;
 
   useEffect(() => {
@@ -179,12 +182,16 @@ export default function AllBusinesses({
   modules,
   beta,
   q,
+  city,
+  onClear,
   onPick,
 }: {
   modules: readonly BusinessModule[];
   /** Switched off for everyone else, open to this person as a tester or Ruxstar staff. */
   beta: ReadonlySet<BusinessModule>;
   q: string;
+  city: string;
+  onClear: () => void;
   onPick: (module: BusinessModule) => void;
 }) {
   const [shown, setShown] = useState<Partial<Record<BusinessModule, boolean>>>({});
@@ -195,12 +202,12 @@ export default function AllBusinesses({
   return (
     <div className={styles.all}>
       {modules.map((m) => (
-        <Section key={m} module={m} beta={beta.has(m)} q={q} onSeeAll={() => onPick(m)} onShown={mark} />
+        <Section key={m} module={m} beta={beta.has(m)} q={q} city={city} onSeeAll={() => onPick(m)} onShown={mark} />
       ))}
       {nothing && (
-        <Empty title={q ? "Nothing matches" : "No businesses yet"}>
-          <p>{q ? "Try another name or city." : "Businesses on Ruxstar show up here as soon as they open."}</p>
-        </Empty>
+        <NoMatches title="Nothing matches" none={{ title: "No businesses yet", text: "Businesses on Ruxstar show up here as soon as they open." }} narrowed={!!q} city={city} onClear={onClear}>
+          Try another name.
+        </NoMatches>
       )}
     </div>
   );

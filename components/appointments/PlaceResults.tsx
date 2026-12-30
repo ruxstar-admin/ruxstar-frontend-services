@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Button, Icon } from "@/components/ui";
-import { Empty } from "@/components/social/PostList";
+import { NoMatches, type ResultsProps } from "@/components/discover/NoMatches";
 import { useOnSignedOut } from "@/components/social/session";
 import { useNearEnd, usePages } from "@/components/social/use-pages";
 import { FilterRow, FilterSelect } from "@/components/shop/FilterSelect";
@@ -12,14 +12,14 @@ import { listCategories, listPlaces, type Audience, type Category, type PlaceFil
 import { AUDIENCE_LABEL, PLACE_KINDS, type PlaceKind } from "@/lib/appointments";
 import { PlaceCard } from "./PlaceCard";
 import social from "@/components/social/social.module.css";
+import { useKept } from "@/lib/kept";
 import styles from "@/components/shop/shop.module.css";
 
-const DEBOUNCE_MS = 300;
 
-function Cards({ kind, filters }: { kind: PlaceKind; filters: PlaceFilters }) {
+function Cards({ kind, filters, onClear }: { kind: PlaceKind; filters: PlaceFilters; onClear: () => void }) {
   const { module, places, noneYet } = PLACE_KINDS[kind];
   const onSignedOut = useOnSignedOut();
-  const { items, loading, loadingMore, hasMore, error, more, reload } = usePages((cursor) => listPlaces(module, filters, cursor));
+  const { items, loading, loadingMore, hasMore, error, more, reload } = usePages((cursor) => listPlaces(module, filters, cursor), undefined, `${kind}|${JSON.stringify(filters)}`);
   const sentinel = useNearEnd(more, hasMore && !error);
 
   useEffect(() => {
@@ -46,11 +46,16 @@ function Cards({ kind, filters }: { kind: PlaceKind; filters: PlaceFilters }) {
     );
   }
   if (items.length === 0) {
-    const searching = Boolean(filters.q || filters.category || filters.city || filters.audience);
     return (
-      <Empty title={searching ? `No ${places} match` : `No ${places} yet`}>
-        <p>{searching ? "Try another category, city or name." : noneYet}</p>
-      </Empty>
+      <NoMatches
+        title={`No ${places} match`}
+        none={{ title: `No ${places} yet`, text: noneYet }}
+        narrowed={Boolean(filters.q || filters.category || filters.audience)}
+        city={filters.city}
+        onClear={onClear}
+      >
+        Try another category or name.
+      </NoMatches>
     );
   }
   return (
@@ -82,19 +87,18 @@ export default function PlaceResults({
   kinds,
   onKind,
   q,
-}: {
+  city,
+  onClear,
+}: ResultsProps & {
   kind: PlaceKind;
   /** The ones open to this person, in the order shown. */
   kinds: readonly PlaceKind[];
   onKind: (kind: PlaceKind) => void;
-  q: string;
 }) {
   const { module, label } = PLACE_KINDS[kind];
   const [categories, setCategories] = useState<Category[]>([]);
-  const [category, setCategory] = useState("");
-  const [audience, setAudience] = useState<Audience | "">("");
-  const [cityText, setCityText] = useState("");
-  const [city, setCity] = useState("");
+  const [category, setCategory] = useKept("places.category", "");
+  const [audience, setAudience] = useKept<Audience | "">("places.audience", "");
 
   const [seen, setSeen] = useState(kind);
   if (seen !== kind) {
@@ -115,11 +119,6 @@ export default function PlaceResults({
     };
   }, [module]);
 
-  useEffect(() => {
-    const t = setTimeout(() => setCity(cityText.trim()), DEBOUNCE_MS);
-    return () => clearTimeout(t);
-  }, [cityText]);
-
   const filters: PlaceFilters = {
     ...(kind === "salon" ? {} : { kind }),
     ...(q ? { q: q.slice(0, 60) } : {}),
@@ -139,19 +138,6 @@ export default function PlaceResults({
       </div>
       <h2 className={styles.allTitle}>{label}</h2>
       <FilterRow label={`${label} filters`}>
-        <label className={social.searchBox}>
-          <Icon name="map-pin" size={20} />
-          <input
-            className={social.searchInput}
-            type="search"
-            value={cityText}
-            onChange={(e) => setCityText(e.target.value)}
-            placeholder="Any city"
-            aria-label="City"
-            autoComplete="address-level2"
-            maxLength={60}
-          />
-        </label>
         {categories.length > 0 && (
           <FilterSelect
             label={module === "clinic" ? "Speciality" : "Category"}
@@ -173,7 +159,16 @@ export default function PlaceResults({
           />
         )}
       </FilterRow>
-      <Cards key={`${kind}|${filters.q ?? ""}|${category}|${audience}|${filters.city ?? ""}`} kind={kind} filters={filters} />
+      <Cards
+        key={`${kind}|${filters.q ?? ""}|${category}|${audience}|${filters.city ?? ""}`}
+        kind={kind}
+        filters={filters}
+        onClear={() => {
+          setCategory("");
+          setAudience("");
+          onClear();
+        }}
+      />
     </>
   );
 }
