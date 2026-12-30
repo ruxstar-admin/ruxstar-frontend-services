@@ -9,6 +9,7 @@ import { ButtonLink, Icon, ToastProvider, type IconName } from "@/components/ui"
 import { homeFor, signOut } from "@/lib/api/account";
 import { unreadCount } from "@/lib/api/social";
 import { getWork } from "@/lib/api/team";
+import { inPortal } from "@/lib/vendor-paths";
 import { SessionProvider, useMe } from "./session";
 import styles from "./Shell.module.css";
 
@@ -42,8 +43,6 @@ export function useBack() {
   const router = useRouter();
   return useCallback(() => (visits > 1 ? router.back() : router.push("/feed")), [router]);
 }
-
-const inPortal = (path: string) => path === "/vendor" || path.startsWith("/vendor/");
 
 /** Where the switch goes back to in the portal, for this visit. */
 let lastPortalPath = "/vendor";
