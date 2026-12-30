@@ -7,8 +7,9 @@ import { Empty } from "@/components/social/PostList";
 import { useOnSignedOut } from "@/components/social/session";
 import { useNearEnd, usePages } from "@/components/social/use-pages";
 import { formError } from "@/lib/api/account";
-import { myStays, type MyStaysView, type StayReservation } from "@/lib/api/stays";
-import { bedsText, STAY_STATUS, stayText } from "@/lib/stays";
+import { myStays, sharedBeds, type MyStaysView, type StayReservation } from "@/lib/api/stays";
+import { useLoad } from "@/components/vendor/use-load";
+import { bedsText, dayShort, directionsUrl, STAY_STATUS, stayText } from "@/lib/stays";
 import social from "@/components/social/social.module.css";
 import shop from "@/components/shop/shop.module.css";
 import order from "@/components/shop/order.module.css";
@@ -92,6 +93,30 @@ function Stays({ view }: { view: MyStaysView }) {
   );
 }
 
+/** Beds friends booked and shared: where to go, which bed and when. */
+function SharedWithYou() {
+  const { data } = useLoad(sharedBeds, "shared-beds");
+  if (!data?.length) return null;
+  return (
+    <section className={order.section} aria-labelledby="shared-title">
+      <h2 id="shared-title" className={order.overline}>
+        Shared with you
+      </h2>
+      {data.map((b) => (
+        <div key={b.id} className={order.panel}>
+          <strong>{b.property.name}</strong>
+          <span className={order.small}>{b.bed ? `${b.room} · bed ${b.bed}` : b.room}</span>
+          <span className={order.small}>{b.until ? `${dayShort(b.moveIn)} – ${dayShort(b.until)}` : `From ${dayShort(b.moveIn)}`}</span>
+          <span className={order.faint}>{`${b.property.address}, ${b.property.city} · Booked by ${b.sharedBy}`}</span>
+          <a className={order.small} href={directionsUrl(b.property)} target="_blank" rel="noreferrer">
+            Open in Google Maps
+          </a>
+        </div>
+      ))}
+    </section>
+  );
+}
+
 /** Your PG and hostel reservations: current ones (unpaid, reserved, living there), then past and cancelled. */
 export function MyStaysScreen() {
   const [view, setView] = useState<MyStaysView>("current");
@@ -106,6 +131,7 @@ export function MyStaysScreen() {
         </div>
       </div>
       <Segmented label="Which stays" options={VIEWS} value={view} onChange={setView} />
+      {view === "current" && <SharedWithYou />}
       <Stays key={view} view={view} />
     </div>
   );

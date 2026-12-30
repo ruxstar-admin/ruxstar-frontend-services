@@ -222,8 +222,10 @@ export function stayTimeline(r: TimelineFields, now: number, owner = false): Tim
   return [reserved, arrived, check, end];
 }
 
-export const bedsText = (r: { whole: boolean; beds: { label: string }[]; room: { name: string; kind: RoomKind } }) =>
-  r.whole || r.room.kind === "private" ? `${r.room.name} · whole room` : `${r.room.name} · bed ${r.beds.map((b) => b.label).join(", ")}`;
+export const roomText = (r: { name: string; kind: RoomKind; whole: boolean; beds: { label: string }[] }) =>
+  r.whole || r.kind === "private" ? `${r.name} · whole room` : `${r.name} · bed${r.beds.length === 1 ? "" : "s"} ${r.beds.map((b) => b.label).join(", ")}`;
+/** Every room and bed of a reservation. */
+export const bedsText = (r: { rooms: Parameters<typeof roomText>[0][] }) => r.rooms.map(roomText).join("; ");
 
 export const depositLine = (deposit: Deposit) =>
   deposit.amount > 0 ? `${money(deposit.amount)} deposit, paid to the owner, not on Ruxstar${deposit.note ? `. ${deposit.note}` : ""}` : "No deposit";

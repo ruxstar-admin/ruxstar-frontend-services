@@ -8,6 +8,7 @@ import { Empty } from "@/components/social/PostList";
 import { useOnSignedOut } from "@/components/social/session";
 import { InvoiceLinks } from "@/components/invoices/InvoiceLinks";
 import { TextArea } from "@/components/vendor/parts";
+import { BookedBeds, RoomPrices } from "@/components/stays/BookedBeds";
 import { PriceLine, Timeline } from "@/components/stays/pieces";
 import { formError } from "@/lib/api/account";
 import { ApiError, keepIdempotencyKey, newIdempotencyKey } from "@/lib/api/client";
@@ -100,12 +101,13 @@ function StayView({ item, fresh, onChanged }: { item: StayReservation; fresh: bo
   const reasonOk = reason.trim().length >= 5;
   const mayReview = item.movedInAt !== null || !!item.canReview;
   const back = item.refundIfCancelled ?? 0;
+  const beds = item.guests > 1 ? "The whole booking is cancelled, and all its beds go back" : "The bed goes back";
 
   return (
     <div className={order.page}>
       {fresh && item.status === "confirmed" && (
         <div className={events.wait} data-offered role="status">
-          <strong>{`You’re in. Your ${item.whole || item.room.kind === "private" ? "room" : "bed"} is reserved.`}</strong>
+          <strong>{`You’re in. ${item.guests > 1 && item.rooms.length > 1 ? `Your ${item.rooms.length} rooms are` : item.whole || item.room.kind === "private" ? "Your room is" : item.guests > 1 ? `Your ${item.guests} beds are` : "Your bed is"} reserved.`}</strong>
           <p className={order.small}>{`The owner has your reservation. Move in on ${dayShort(item.moveIn)}; we’ll tell you if anything changes.`}</p>
         </div>
       )}
@@ -230,6 +232,8 @@ function StayView({ item, fresh, onChanged }: { item: StayReservation; fresh: bo
         />
       )}
 
+      <BookedBeds stay={item} onChanged={onChanged} />
+
       {item.rent && (
         <div className={order.panel}>
           <strong>{rentText(item.rent)}</strong>
@@ -241,7 +245,7 @@ function StayView({ item, fresh, onChanged }: { item: StayReservation; fresh: bo
       <div className={order.panel}>
         <span className={order.faint}>{`Reservation #${item.orderNo}`}</span>
         <dl className={order.prices}>
-          <PriceLine label={`Rent, ${unitsText(item.stay, item.units)}`} amount={item.price.items} />
+          <RoomPrices stay={item} one={`Rent, ${unitsText(item.stay, item.units)}`} />
           {item.price.discount > 0 && (
             <PriceLine label={item.coupon ? `Coupon ${item.coupon.code} · ${offerWord(item.coupon.fundedBy, "stays")}` : "Discount"} amount={item.price.discount} minus />
           )}
@@ -297,10 +301,10 @@ function StayView({ item, fresh, onChanged }: { item: StayReservation; fresh: bo
             <strong>Cancel this reservation?</strong>
             <p className={order.small}>
               {unpaid
-                ? "The bed goes back for someone else."
+                ? `${beds} for someone else.`
                 : back > 0
-                  ? `${money(back)} goes back to how you paid. The bed goes back for someone else.`
-                  : "It’s too close to move-in for a refund. The bed goes back for someone else."}
+                  ? `${money(back)} goes back to how you paid. ${beds} for someone else.`
+                  : `It’s too close to move-in for a refund. ${beds} for someone else.`}
             </p>
             {!unpaid && <TextArea label="Why? (optional)" value={reason} onChange={setReason} max={300} />}
             <div className={order.actions}>

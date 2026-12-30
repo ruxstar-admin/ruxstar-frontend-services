@@ -213,11 +213,18 @@ interface StayFields {
   months?: number;
   nights?: number;
 }
-export interface ReserveInput extends StayFields {
+/** One room asked for: some beds of a shared room, all of it, or a private room. */
+export interface RoomPick {
+  roomId: string;
+  bedIds?: string[];
+  whole?: boolean;
+}
+type RoomsFields = Omit<StayFields, "bedId" | "whole"> & { rooms: RoomPick[] };
+export interface ReserveInput extends RoomsFields {
   coupon?: string;
   returnTo: string;
 }
-export interface OffersInput extends StayFields {
+export interface OffersInput extends RoomsFields {
   code?: string;
 }
 export interface CouponOffer {
@@ -266,6 +273,10 @@ interface ReservationFields {
   room: { id: string; name: string; kind: RoomKind };
   beds: Bed[];
   whole: boolean;
+  /** Every room with its beds and price; `room` is the first. */
+  rooms: { id: string; name: string; kind: RoomKind; whole: boolean; beds: Bed[]; unitPrice: number; quantity: number; items: number }[];
+  /** How many beds in all. */
+  guests: number;
   business: { id: string; name: string };
   stay: StayUnit;
   /** Months or nights paid. */
@@ -301,9 +312,23 @@ export interface StayReservation extends ReservationFields {
   canObject: boolean;
   canGiveNotice: boolean;
   noticeFrom: string | null;
+  /** Beds whose details you shared. */
+  shares: { bedId: string; name: string; username: string | null }[];
   invoices?: InvoiceRef[];
   canReview?: boolean;
   reviewUntil?: string | null;
+}
+/** A bed someone shared with you. */
+export interface SharedBed {
+  id: string;
+  property: { id: string; name: string; address: string; city: string; point: Point | null; photo: StayPhoto | null };
+  room: string;
+  /** Null for a private room. */
+  bed: string | null;
+  stay: StayUnit;
+  moveIn: string;
+  until: string | null;
+  sharedBy: string;
 }
 export interface Placed {
   reservation: StayReservation;
@@ -450,10 +475,13 @@ export type ContractChecks = [
   Assert<Same<PropertyDetail, Data<paths["/v1/stays/{id}"]["get"]>>>,
   Assert<Same<AvailabilityQuery, Query<paths["/v1/stays/{id}/availability"]["get"]>>>,
   Assert<Same<Availability, Data<paths["/v1/stays/{id}/availability"]["get"]>>>,
-  Assert<Same<Offers, Data<paths["/v1/stays/rooms/{id}/offers"]["post"]>>>,
-  Assert<Same<OffersInput, Body<paths["/v1/stays/rooms/{id}/offers"]["post"]>>>,
-  Assert<Same<Placed, Data<paths["/v1/stays/rooms/{id}/reserve"]["post"]>>>,
-  Assert<Same<ReserveInput, Body<paths["/v1/stays/rooms/{id}/reserve"]["post"]>>>,
+  Assert<Same<Offers, Data<paths["/v1/stays/{id}/offers"]["post"]>>>,
+  Assert<Same<OffersInput, Body<paths["/v1/stays/{id}/offers"]["post"]>>>,
+  Assert<Same<Placed, Data<paths["/v1/stays/{id}/reserve"]["post"]>>>,
+  Assert<Same<ReserveInput, Body<paths["/v1/stays/{id}/reserve"]["post"]>>>,
+  Assert<Same<SharedBed, Item<Data<paths["/v1/stays/shared"]["get"]>>>>,
+  Assert<Same<StayReservation, Data<paths["/v1/stays/orders/{id}/beds/{bedId}/share"]["post"]>>>,
+  Assert<Same<StayReservation, Data<paths["/v1/stays/orders/{id}/beds/{bedId}/share"]["delete"]>>>,
   Assert<Same<StayReservation, Item<Data<paths["/v1/stays/orders"]["get"]>>>>,
   Assert<Same<StayReservation, Data<paths["/v1/stays/orders/{id}"]["get"]>>>,
   Assert<Same<StayReservation, Data<paths["/v1/stays/orders/{id}/cancel"]["post"]>>>,

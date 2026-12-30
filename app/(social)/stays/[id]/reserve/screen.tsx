@@ -16,16 +16,17 @@ import { money } from "@/lib/api/shops";
 import {
   availability,
   getProperty,
-  reserveRoom,
+  reserveBeds,
   staysRules,
   stayOffers,
   type AvailabilityRoom,
   type PropertyDetail,
+  type RoomPick as RoomAsk,
   type RoomView,
   type StaysRulesView,
   type StayUnit,
 } from "@/lib/api/stays";
-import { addDays, dayShort, FEATURE_LABEL, istToday, perText, plural, pricesText, ROOM_KIND_LABEL, unitsText } from "@/lib/stays";
+import { addDays, dayShort, FEATURE_LABEL, istToday, perText, plural, pricesText, ROOM_KIND_LABEL, roomText, unitsText } from "@/lib/stays";
 import shop from "@/components/shop/shop.module.css";
 import order from "@/components/shop/order.module.css";
 import events from "@/components/events/events.module.css";
@@ -35,25 +36,43 @@ export interface ReservePick {
   room?: string;
   bed?: string;
   whole: boolean;
+  /** Everything picked, to bring back after signing in. */
+  picks?: string;
   from?: string;
   stay?: StayUnit;
   n?: number;
 }
 
+/** Beds one reservation can take. */
+const MAX_BEDS = 20;
+
+/** What's picked in one room: some beds, or all of it. A private room is always whole. */
 interface Choice {
   roomId: string;
-  bedId: string | null;
+  bedIds: string[];
   whole: boolean;
 }
 
-/** The bed or room picked, if it's still free for these dates, with its price for the stay. */
-function priced(choice: Choice | null, rooms: AvailabilityRoom[]) {
-  if (!choice) return null;
+/** What's picked in a room, if it's still free for these dates, with its price for the stay. */
+function priced(choice: Choice, rooms: AvailabilityRoom[]) {
   const room = rooms.find((r) => r.id === choice.roomId);
   if (!room || room.status !== "live") return null;
-  if (room.kind === "private" || choice.whole) return room.roomTotal !== null ? { room, items: room.roomTotal } : null;
-  const bed = room.beds.find((b) => b.id === choice.bedId);
-  return bed && bed.state === "free" && room.bedTotal !== null ? { room, bed, items: room.bedTotal } : null;
+  const whole = room.kind === "private" || choice.whole;
+  if (whole) return room.roomTotal !== null ? { room, whole, beds: room.beds, items: room.roomTotal } : null;
+  const beds = room.beds.filter((b) => choice.bedIds.includes(b.id) && b.state === "free");
+  return beds.length === choice.bedIds.length && room.bedTotal !== null ? { room, whole, beds, items: room.bedTotal * beds.length } : null;
+}
+
+const picksText = (choices: Choice[]) => choices.map((c) => [c.roomId, ...(c.whole ? ["all"] : c.bedIds)].join("-")).join("_");
+function choicesOf(pick: ReservePick, property: PropertyDetail): Choice[] {
+  if (pick.picks)
+    return pick.picks.split("_").map((p) => {
+      const [roomId, ...beds] = p.split("-");
+      return beds.includes("all") ? { roomId: roomId!, bedIds: [], whole: true } : { roomId: roomId!, bedIds: beds, whole: false };
+    });
+  if (pick.room && (pick.bed || pick.whole)) return [{ roomId: pick.room, bedIds: pick.bed && !pick.whole ? [pick.bed] : [], whole: pick.whole }];
+  // A link to a private room picks it.
+  return pick.room && property.rooms.some((r) => r.id === pick.room && r.kind === "private") ? [{ roomId: pick.room, bedIds: [], whole: true }] : [];
 }
 
 function RoomPick({
@@ -66,10 +85,16 @@ function RoomPick({
   room: AvailabilityRoom;
   view: RoomView | undefined;
   live: boolean;
-  choice: Choice | null;
-  onChoose: (c: Choice) => void;
+  choice: Choice | undefined;
+  /** Null: nothing in this room. */
+  onChoose: (c: Choice | null) => void;
 }) {
-  const mine = choice?.roomId === room.id;
+  const mine = !!choice;
+  const toggleBed = (bedId: string) => {
+    const had = choice && !choice.whole ? choice.bedIds : [];
+    const bedIds = had.includes(bedId) ? had.filter((b) => b !== bedId) : [...had, bedId];
+    onChoose(bedIds.length ? { roomId: room.id, bedIds, whole: false } : null);
+  };
   const paused = room.status === "paused";
   const free = room.beds.filter((b) => b.state === "free").length;
   const wholeOk = room.roomTotal !== null;
@@ -86,8 +111,8 @@ function RoomPick({
           <BedDots
             beds={room.beds}
             room={room.name}
-            picked={mine && !choice?.whole ? choice?.bedId : null}
-            onPick={live && room.bedTotal !== null ? (bedId) => onChoose({ roomId: room.id, bedId, whole: false }) : undefined}
+            picked={choice && !choice.whole ? choice.bedIds : undefined}
+            onPick={live && room.bedTotal !== null ? toggleBed : undefined}
           />
           <span className={order.small}>
             {paused
@@ -103,9 +128,9 @@ function RoomPick({
               <button
                 type="button"
                 className={styles.whole}
-                aria-pressed={mine && choice?.whole}
+                aria-pressed={!!choice?.whole}
                 disabled={!live || !wholeOk}
-                onClick={() => onChoose({ roomId: room.id, bedId: null, whole: true })}
+                onClick={() => onChoose(choice?.whole ? null : { roomId: room.id, bedIds: [], whole: true })}
               >
                 <Icon name="home" size={16} />
                 {wholeOk ? `Whole room · ${money(room.roomTotal!)}` : "Whole room not free"}
@@ -122,7 +147,7 @@ function RoomPick({
               className={styles.whole}
               aria-pressed={mine}
               disabled={!live || !wholeOk}
-              onClick={() => onChoose({ roomId: room.id, bedId: null, whole: false })}
+              onClick={() => onChoose(mine ? null : { roomId: room.id, bedIds: [], whole: true })}
             >
               <Icon name={mine ? "check" : "home"} size={16} />
               {paused ? "Full right now" : wholeOk ? `This room · ${money(room.roomTotal!)}` : "Not free for these dates"}
@@ -146,9 +171,7 @@ function Reserve({ property, rules, pick }: { property: PropertyDetail; rules: S
   const maxN = unit === "month" ? rules.maxMonths : rules.maxNights;
   const [count, setCount] = useState(() => Math.min(pick.n ?? 1, maxN));
   const n = Math.min(Math.max(count, 1), maxN);
-  const [choice, setChoice] = useState<Choice | null>(() =>
-    pick.room ? { roomId: pick.room, bedId: pick.bed ?? null, whole: pick.whole } : null,
-  );
+  const [choices, setChoices] = useState<Choice[]>(() => choicesOf(pick, property));
   const [stage, setStage] = useState<"pick" | "pay">("pick");
   const [failure, setFailure] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -162,8 +185,16 @@ function Reserve({ property, rules, pick }: { property: PropertyDetail; rules: S
     sig,
   );
   const current = free.data?.sig === sig ? free.data.a : null;
-  const picked = current ? priced(choice, current.rooms) : null;
-  const lost = current !== null && choice !== null && !picked && (choice.bedId !== null || choice.whole || current.rooms.find((r) => r.id === choice.roomId)?.kind === "private");
+  const checked = current ? choices.map((c) => ({ choice: c, got: priced(c, current.rooms) })) : [];
+  const picks = checked.flatMap(({ got }) => (got ? [got] : []));
+  const gone = checked.filter(({ got }) => !got).map(({ choice }) => {
+    const room = current!.rooms.find((r) => r.id === choice.roomId);
+    const taken = room?.beds.filter((b) => choice.bedIds.includes(b.id) && b.state !== "free").map((b) => b.label) ?? [];
+    return room ? (taken.length ? `${room.name} bed ${taken.join(", ")}` : room.name) : "A room";
+  });
+  const bedCount = picks.reduce((s, p) => s + p.beds.length, 0);
+  const tooMany = bedCount > MAX_BEDS;
+  const ready = picks.length > 0 && !gone.length && !tooMany;
 
   const reloadFree = free.reload;
   useEffect(() => {
@@ -195,26 +226,22 @@ function Reserve({ property, rules, pick }: { property: PropertyDetail; rules: S
   }, [stage, me, approved]);
   const verified = approved || kycOk === true;
 
+  const asked: RoomAsk[] = picks.map((p) => ({ roomId: p.room.id, ...(p.room.kind === "private" ? {} : p.whole ? { whole: true } : { bedIds: p.beds.map((b) => b.id) }) }));
   const body = {
-    ...(choice?.bedId && !choice.whole ? { bedId: choice.bedId } : {}),
-    ...(choice?.whole ? { whole: true } : {}),
+    rooms: asked,
     moveIn,
     stay: unit,
     ...(unit === "month" ? { months: n } : { nights: n }),
   };
-  const bodySig = JSON.stringify([choice?.roomId, body]);
-  const coupon = useOffers((code) => stayOffers(choice!.roomId, { ...body, ...(code ? { code } : {}) }), stage === "pay" && picked ? bodySig : null);
-  const items = picked?.items ?? 0;
+  const bodySig = JSON.stringify(body);
+  const coupon = useOffers((code) => stayOffers(property.id, { ...body, ...(code ? { code } : {}) }), stage === "pay" && ready ? bodySig : null);
+  const items = picks.reduce((s, p) => s + p.items, 0);
   const discount = Math.min(coupon.discount, items);
   const total = items - discount + property.platformFee;
 
   const here = () => {
     const q = new URLSearchParams({ from: moveIn, stay: unit, n: String(n) });
-    if (choice) {
-      q.set("room", choice.roomId);
-      if (choice.bedId && !choice.whole) q.set("bed", choice.bedId);
-      if (choice.whole) q.set("whole", "1");
-    }
+    if (choices.length) q.set("picks", picksText(choices));
     return `/stays/${property.id}/reserve?${q.toString()}`;
   };
 
@@ -238,13 +265,13 @@ function Reserve({ property, rules, pick }: { property: PropertyDetail; rules: S
   };
 
   const place = async () => {
-    if (!choice) return;
+    if (!ready) return;
     setBusy(true);
     setFailure(null);
     if (attempt.current?.sig !== bodySig) attempt.current = { sig: bodySig, key: newIdempotencyKey() };
     try {
-      const placed = await reserveRoom(
-        choice.roomId,
+      const placed = await reserveBeds(
+        property.id,
         {
           ...body,
           ...(discount && coupon.applied ? { coupon: coupon.applied.code } : {}),
@@ -273,11 +300,8 @@ function Reserve({ property, rules, pick }: { property: PropertyDetail; rules: S
     unit === "month"
       ? `Moving in ${dayShort(moveIn)} · ${unitsText("month", n)} paid now`
       : `${dayShort(moveIn)} – ${dayShort(addDays(moveIn, n))} · ${unitsText("night", n)}`;
-  const choiceLine = picked
-    ? picked.room.kind === "private" || choice?.whole
-      ? `${picked.room.name} · whole room`
-      : `${picked.room.name} · bed ${picked.bed?.label}`
-    : null;
+  const lineOf = (p: (typeof picks)[number]) => roomText({ name: p.room.name, kind: p.room.kind, whole: p.whole, beds: p.beds });
+  const choiceLine = picks.length > 1 ? `${plural(picks.length, "room")}, ${plural(bedCount, "bed")}` : picks[0] ? lineOf(picks[0]) : null;
 
   return (
     <div className={order.page}>
@@ -343,8 +367,9 @@ function Reserve({ property, rules, pick }: { property: PropertyDetail; rules: S
 
           <section className={order.section} aria-labelledby="rooms-title">
             <h2 id="rooms-title" className={order.overline}>
-              {property.rooms.some((r) => r.kind === "shared") ? "Pick a bed or a room" : "Pick a room"}
+              {property.rooms.some((r) => r.kind === "shared") ? "Pick beds or rooms" : "Pick your rooms"}
             </h2>
+            <p className={order.small}>Booking for more people? Pick as many beds and rooms as you need and pay once.</p>
             <DotLegend picking />
             {free.error && !current ? (
               <div className={order.news} role="alert">
@@ -367,15 +392,23 @@ function Reserve({ property, rules, pick }: { property: PropertyDetail; rules: S
                     room={r}
                     view={property.rooms.find((x) => x.id === r.id)}
                     live={r.status === "live"}
-                    choice={choice}
-                    onChoose={(c) => change(() => setChoice(c))}
+                    choice={choices.find((c) => c.roomId === r.id)}
+                    onChoose={(c) => change(() => setChoices((all) => [...all.filter((x) => x.roomId !== r.id), ...(c ? [c] : [])]))}
                   />
                 ))}
               </ul>
             )}
-            {lost && (
+            {gone.length > 0 && (
+              <div className={order.news} role="alert">
+                <p className={order.small}>{`${gone.join(", ")} ${gone.length === 1 ? "isn’t" : "aren’t"} free for these dates. Pick another bed, room or date.`}</p>
+                <Button variant="ghost" onClick={() => setChoices(checked.filter((c) => c.got).map((c) => c.choice))}>
+                  Take out what isn’t free
+                </Button>
+              </div>
+            )}
+            {tooMany && (
               <p className={order.error} role="alert">
-                What you picked isn’t free for these dates. Pick another bed or room.
+                {`Reserve up to ${MAX_BEDS} beds at a time.`}
               </p>
             )}
           </section>
@@ -386,10 +419,20 @@ function Reserve({ property, rules, pick }: { property: PropertyDetail; rules: S
             ‹ Change room or dates
           </button>
           <div className={order.panel}>
-            <strong>{choiceLine}</strong>
+            <strong>{picks.length > 1 || bedCount > 1 ? `${plural(bedCount, "bed")} in ${plural(picks.length, "room")}` : choiceLine}</strong>
             <span className={order.small}>{stayLine}</span>
             <dl className={order.prices}>
-              <PriceLine label={`Rent, ${unitsText(unit, n)}`} amount={items} />
+              {picks.length === 1 && bedCount === 1 ? (
+                <PriceLine label={`Rent, ${unitsText(unit, n)}`} amount={items} />
+              ) : (
+                picks.map((p) => (
+                  <PriceLine
+                    key={p.room.id}
+                    label={p.room.kind === "shared" && p.beds.length > 1 ? `${lineOf(p)} · ${p.beds.length} × ${money(p.items / p.beds.length)}` : lineOf(p)}
+                    amount={p.items}
+                  />
+                ))
+              )}
               {discount > 0 && coupon.applied && <PriceLine label={`Coupon ${coupon.applied.code}`} amount={discount} minus />}
               {property.platformFee > 0 && <PriceLine label="Platform fee" amount={property.platformFee} />}
               <PriceLine label="Total due today" amount={total} strong />
@@ -428,7 +471,7 @@ function Reserve({ property, rules, pick }: { property: PropertyDetail; rules: S
             <Icon name="shield" size={18} />
             <span>{property.refundRule}</span>
           </div>
-          <p className={order.faint}>{`You’ll pay on Cashfree’s secure page. The ${choice?.whole || picked?.room.kind === "private" ? "room is" : "bed is"} held for ${rules.holdMinutes} minutes while you pay.`}</p>
+          <p className={order.faint}>{`You’ll pay on Cashfree’s secure page. ${picks.length > 1 ? "Everything you picked is" : picks[0]?.whole ? "The room is" : bedCount > 1 ? "The beds are" : "The bed is"} held for ${rules.holdMinutes} minutes while you pay.`}</p>
         </>
       )}
 
@@ -440,15 +483,15 @@ function Reserve({ property, rules, pick }: { property: PropertyDetail; rules: S
 
       <div className={shop.orderBar}>
         <span className={shop.orderText}>
-          <strong>{picked ? `${choiceLine} · ${money(stage === "pay" ? total : items)}` : "Pick a bed or room"}</strong>
+          <strong>{choiceLine ? `${choiceLine} · ${money(stage === "pay" ? total : items)}` : "Pick beds or rooms"}</strong>
           <span className={order.faint}>{stayLine}</span>
         </span>
         {stage === "pick" ? (
-          <Button disabled={!picked} onClick={toPay}>
+          <Button disabled={!ready} onClick={toPay}>
             Continue
           </Button>
         ) : (
-          <Button loading={busy} disabled={coupon.pricing || !picked || !verified} onClick={() => void place()}>
+          <Button loading={busy} disabled={coupon.pricing || !ready || !verified} onClick={() => void place()}>
             {coupon.pricing ? "Working out the price…" : `Pay ${money(total)}`}
           </Button>
         )}

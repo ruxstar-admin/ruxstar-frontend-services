@@ -240,7 +240,7 @@ function Dashboard({ venue, setVenue, reload, fresh }: { venue: VendorVenue; set
                 <Icon name={p.kind === "catering" ? "receipt" : "hall"} size={20} />
                 <span className={vendor.rowText}>
                   <span className={vendor.rowTitle}>{p.name}</span>
-                  <span className={vendor.rowLine}>{[KIND_LABEL[p.kind], p.food ? FOOD_LABEL[p.food] : null, plateText(p) || null].filter(Boolean).join(" · ")}</span>
+                  <span className={vendor.rowLine}>{[KIND_LABEL[p.kind], p.food ? FOOD_LABEL[p.food] : null, plateText(p) || null, p.services.length ? `${p.services.length} service${p.services.length === 1 ? "" : "s"}` : null].filter(Boolean).join(" · ")}</span>
                 </span>
                 {p.status === "paused" && <Tag>Paused</Tag>}
                 <Icon name="chevron-right" size={18} />

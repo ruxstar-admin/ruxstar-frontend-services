@@ -28,6 +28,7 @@ import type {
   RoomInput,
   RoomPatch,
   RoomPrices,
+  SharedBed,
   RoomStatus,
   StayReservation,
   StaysRulesView,
@@ -108,10 +109,18 @@ export async function fetchPublicProperty(id: string): Promise<PropertyDetail | 
 export const availability = (propertyId: string, query: AvailabilityQuery) =>
   one<Availability>("GET", `/v1/stays/${enc(propertyId)}/availability`, { query: { ...query } });
 
-export const stayOffers = (roomId: string, body: OffersInput) => one<Offers>("POST", `/v1/stays/rooms/${enc(roomId)}/offers`, { body });
+export const stayOffers = (propertyId: string, body: OffersInput) => one<Offers>("POST", `/v1/stays/${enc(propertyId)}/offers`, { body });
 
-/** Holds the bed for the checkout. Needs base KYC. Pass the same key when retrying the same click. */
-export const reserveRoom = (roomId: string, body: ReserveInput, key: string) => one<Placed>("POST", `/v1/stays/rooms/${enc(roomId)}/reserve`, { body, key });
+/** Holds every bed picked for the checkout, or none of them. Needs base KYC. Pass the same key when retrying the same click. */
+export const reserveBeds = (propertyId: string, body: ReserveInput, key: string) => one<Placed>("POST", `/v1/stays/${enc(propertyId)}/reserve`, { body, key });
+
+/** Beds others booked and shared with you. */
+export const sharedBeds = async () => (await list<SharedBed>("/v1/stays/shared")).items;
+
+/** Shows one bed's details to someone by their username, or stops. */
+export const shareBed = (id: string, bedId: string, username: string) =>
+  one<StayReservation>("POST", `/v1/stays/orders/${enc(id)}/beds/${enc(bedId)}/share`, { body: { username } });
+export const unshareBed = (id: string, bedId: string) => one<StayReservation>("DELETE", `/v1/stays/orders/${enc(id)}/beds/${enc(bedId)}/share`);
 
 // Your stays.
 

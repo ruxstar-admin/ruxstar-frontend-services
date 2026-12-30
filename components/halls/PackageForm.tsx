@@ -11,6 +11,7 @@ import { keepIdempotencyKey, newIdempotencyKey } from "@/lib/api/client";
 import { addPackage, removePackage, updatePackage, vendorVenue, type Food, type PackageInput, type PackageKind, type PackageView, type VendorVenue } from "@/lib/api/halls";
 import { rupeesText } from "@/lib/api/vendor";
 import { FOOD_LABEL, FOODS, KIND_LABEL, MAX_PLATE_PRICE, paiseOf, vendorVenueHref } from "@/lib/halls";
+import { serviceDrafts, serviceErrors, serviceInputs, ServicesEditor, type ServiceDraft } from "./Services";
 import vendor from "@/components/vendor/vendor.module.css";
 
 interface Draft {
@@ -21,6 +22,7 @@ interface Draft {
   minPlates: string;
   menu: string;
   live: boolean;
+  services: ServiceDraft[];
 }
 
 const KINDS: { value: PackageKind; label: string }[] = [
@@ -37,11 +39,12 @@ function draftOf(pkg?: PackageView): Draft {
     minPlates: pkg?.minPlates ? String(pkg.minPlates) : "",
     menu: pkg?.menu ?? "",
     live: pkg ? pkg.status === "live" : true,
+    services: serviceDrafts(pkg?.services),
   };
 }
 
 function errorsOf(d: Draft): Record<string, string> {
-  const e: Record<string, string> = {};
+  const e: Record<string, string> = serviceErrors(d.services);
   if (d.name.trim().length < 2) e.name = "At least 2 characters";
   if (d.kind === "catering") {
     const price = paiseOf(d.platePrice);
@@ -62,8 +65,9 @@ const inputOf = (d: Draft): PackageInput =>
         minPlates: d.minPlates ? Number(d.minPlates) : null,
         menu: d.menu.trim() || null,
         status: d.live ? "live" : "paused",
+        services: serviceInputs(d.services),
       }
-    : { kind: "hall_only", name: d.name.trim(), food: null, platePrice: null, minPlates: null, menu: d.menu.trim() || null, status: d.live ? "live" : "paused" };
+    : { kind: "hall_only", name: d.name.trim(), food: null, platePrice: null, minPlates: null, menu: d.menu.trim() || null, status: d.live ? "live" : "paused", services: serviceInputs(d.services) };
 
 function Form({ venue, pkg }: { venue: VendorVenue; pkg?: PackageView }) {
   const router = useRouter();
@@ -162,6 +166,8 @@ function Form({ venue, pkg }: { venue: VendorVenue; pkg?: PackageView }) {
           </>
         )}
         <TextArea label={catering ? "Menu (optional)" : "What’s included (optional)"} value={draft.menu} onChange={(v) => set("menu", v)} max={2000} placeholder={catering ? "Starters, mains, sweets, drinks" : undefined} />
+
+        <ServicesEditor list={draft.services} onChange={(services) => set("services", services)} error={err} />
 
         <div className={vendor.switches}>
           <Switch checked={draft.live} onChange={(v) => set("live", v)} description="Paused packages show on the venue page but can’t be booked. Bookings already made keep it.">

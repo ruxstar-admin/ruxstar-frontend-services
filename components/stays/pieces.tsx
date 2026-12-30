@@ -31,7 +31,7 @@ export function BedDots({
   room,
 }: {
   beds: { id: string; label: string; state?: BedState }[];
-  picked?: string | null;
+  picked?: readonly string[];
   onPick?: (bedId: string) => void;
   room: string;
 }) {
@@ -46,7 +46,7 @@ export function BedDots({
                 type="button"
                 className={styles.dot}
                 data-state={b.state ?? "unknown"}
-                aria-pressed={picked === b.id}
+                aria-pressed={!!picked?.includes(b.id)}
                 aria-label={`Bed ${b.label}, ${word}`}
                 disabled={b.state !== "free"}
                 onClick={() => onPick(b.id)}

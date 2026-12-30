@@ -9,6 +9,7 @@ import { useOnSignedOut } from "@/components/social/session";
 import { InvoiceLinks } from "@/components/invoices/InvoiceLinks";
 import { TextArea } from "@/components/vendor/parts";
 import { PriceLine } from "@/components/turf/booking";
+import { BookedServices } from "@/components/halls/Services";
 import { formError } from "@/lib/api/account";
 import { ApiError, keepIdempotencyKey, newIdempotencyKey } from "@/lib/api/client";
 import { cancelHallBooking, getHallBooking, payHallBalance, payHallBooking, type HallBooking } from "@/lib/api/halls";
@@ -202,7 +203,7 @@ function BookingView({ item, fresh, onChanged }: { item: HallBooking; fresh: boo
         />
       )}
 
-      {(item.package || item.addOns.length > 0) && (
+      {(item.package || item.addOns.length + item.services.length > 0) && (
         <section className={order.section}>
           <h2 className={order.overline}>What’s included</h2>
           <div className={order.rows}>
@@ -213,7 +214,7 @@ function BookingView({ item, fresh, onChanged }: { item: HallBooking; fresh: boo
                   <span className={order.faint}>
                     {item.package.kind === "catering"
                       ? [item.package.food ? FOOD_LABEL[item.package.food] : null, `${plural(item.package.plates, "plate")} × ${money(item.package.platePrice ?? 0)}`].filter(Boolean).join(" · ")
-                      : "The hall alone"}
+                      : "Hall Only"}
                   </span>
                   {item.package.menu && <span className={order.faint}>{item.package.menu}</span>}
                 </span>
@@ -227,6 +228,7 @@ function BookingView({ item, fresh, onChanged }: { item: HallBooking; fresh: boo
                 <span className={order.rowEnd}>{money(a.price)}</span>
               </div>
             ))}
+            <BookedServices services={item.services} />
           </div>
         </section>
       )}
@@ -243,6 +245,7 @@ function BookingView({ item, fresh, onChanged }: { item: HallBooking; fresh: boo
           <PriceLine label={`${item.hall.name}, ${SESSION_LABEL[item.session].toLowerCase()}`} amount={item.price.hall} />
           {item.price.catering > 0 && <PriceLine label="Catering" amount={item.price.catering} />}
           {item.price.addOns > 0 && <PriceLine label="Add-ons" amount={item.price.addOns} />}
+          {item.price.services > 0 && <PriceLine label="Services and royalties" amount={item.price.services} />}
           {item.price.discount > 0 && (
             <PriceLine label={item.coupon ? `Coupon ${item.coupon.code} · ${offerWord(item.coupon.fundedBy, "halls")}` : "Discount"} amount={item.price.discount} minus />
           )}

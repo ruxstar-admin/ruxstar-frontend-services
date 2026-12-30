@@ -12,10 +12,11 @@ import { TextArea } from "@/components/vendor/parts";
 import { PriceLine } from "@/components/turf/booking";
 import { formError } from "@/lib/api/account";
 import { ApiError, keepIdempotencyKey, newIdempotencyKey } from "@/lib/api/client";
-import { bookHall, bookingOffers, getVenue, hallsRules, type HallPick, type HallsRulesView, type SessionName, type VenueDetail } from "@/lib/api/halls";
+import { bookHall, bookingOffers, getVenue, hallsRules, type HallPick, type HallsRulesView, type ServicePick, type SessionName, type VenueDetail } from "@/lib/api/halls";
 import { money } from "@/lib/api/shops";
 import {
   addDays,
+  bookedServiceText,
   bookHref,
   breakdownOf,
   dayShort,
@@ -24,6 +25,7 @@ import {
   istToday,
   MAX_ORDER_TOTAL,
   monthOf,
+  offersBareHall,
   plateText,
   plural,
   rangeText,
@@ -31,6 +33,7 @@ import {
   termsLine,
   venueHref,
 } from "@/lib/halls";
+import { pickedServices, ServicePicker } from "./Services";
 import { MonthGrid, useHallCalendar } from "./MonthGrid";
 import shop from "@/components/shop/shop.module.css";
 import order from "@/components/shop/order.module.css";
@@ -53,7 +56,8 @@ function Booking({ venue, rules, initial }: { venue: VenueDetail; rules: HallsRu
   const [month, setMonth] = useState(() => monthOf(initial.date && initial.date >= today && initial.date <= lastDay ? initial.date : today));
   const [date, setDate] = useState<string | null>(initial.date ?? null);
   const [session, setSession] = useState<SessionName | null>(initial.session ?? null);
-  const [packageId, setPackageId] = useState<string | null>(null);
+  const [packageId, setPackageId] = useState<string | null>(() => (offersBareHall(packages) ? null : packages.find((p) => p.kind === "hall_only")!.id));
+  const [servicePicks, setServicePicks] = useState<ServicePick[]>([]);
   const [guestsText, setGuestsText] = useState("");
   const [addOnIds, setAddOnIds] = useState<string[]>([]);
   const [stage, setStage] = useState<"pick" | "pay">("pick");
@@ -76,14 +80,19 @@ function Booking({ venue, rules, initial }: { venue: VenueDetail; rules: HallsRu
         ? "Catering is priced by the plate: say how many guests are coming."
         : null;
   const picked = addOnList.filter((a) => addOnIds.includes(a.id));
+  const services = pickedServices(pkg, servicePicks);
   const ready = !!slot && !guestsProblem;
+  const pickPackage = (id: string | null) => {
+    setPackageId(id);
+    setServicePicks([]);
+  };
 
-  const pick: HallPick | null = slot && date ? { date, session: slot.session, packageId, guests, addOnIds } : null;
+  const pick: HallPick | null = slot && date ? { date, session: slot.session, packageId, guests, addOnIds, ...(services.length ? { services: services.map(({ id, by }) => ({ id, by })) } : {}) } : null;
   const sig = JSON.stringify({ hallId, pick });
   const coupon = useOffers((code) => bookingOffers(hallId, { ...pick!, ...(code ? { code } : {}) }), stage === "pay" && pick && ready ? sig : null);
-  const price = slot && date ? breakdownOf({ date, start: slot.start, hallPrice: slot.price, pkg, guests, addOns: picked, discount: 0, platformFee: venue.platformFee, terms: venue.terms }) : null;
+  const price = slot && date ? breakdownOf({ date, start: slot.start, hallPrice: slot.price, pkg, guests, addOns: picked, services, discount: 0, platformFee: venue.platformFee, terms: venue.terms }) : null;
   const discount = price ? Math.min(coupon.discount, price.items) : 0;
-  const final = slot && date ? breakdownOf({ date, start: slot.start, hallPrice: slot.price, pkg, guests, addOns: picked, discount, platformFee: venue.platformFee, terms: venue.terms }) : null;
+  const final = slot && date ? breakdownOf({ date, start: slot.start, hallPrice: slot.price, pkg, guests, addOns: picked, services, discount, platformFee: venue.platformFee, terms: venue.terms }) : null;
   const tooBig = !!final && (final.advance > MAX_ORDER_TOTAL || final.balance > MAX_ORDER_TOTAL);
 
   const repick = () => {
@@ -210,11 +219,13 @@ function Booking({ venue, rules, initial }: { venue: VenueDetail; rules: HallsRu
                   Package
                 </h2>
                 <div className={shop.chips} role="radiogroup" aria-label="Package">
-                  <button type="button" role="radio" className={shop.subChip} aria-checked={packageId === null} onClick={() => setPackageId(null)}>
-                    Just the hall
-                  </button>
+                  {offersBareHall(packages) && (
+                    <button type="button" role="radio" className={shop.subChip} aria-checked={packageId === null} onClick={() => pickPackage(null)}>
+                      Hall Only
+                    </button>
+                  )}
                   {packages.map((p) => (
-                    <button key={p.id} type="button" role="radio" className={shop.subChip} aria-checked={packageId === p.id} onClick={() => setPackageId(p.id)}>
+                    <button key={p.id} type="button" role="radio" className={shop.subChip} aria-checked={packageId === p.id} onClick={() => pickPackage(p.id)}>
                       {p.name}
                     </button>
                   ))}
@@ -236,6 +247,8 @@ function Booking({ venue, rules, initial }: { venue: VenueDetail; rules: HallsRu
                   onChange={(e) => setGuestsText(e.target.value.replace(/\D/g, ""))}
                 />
               </section>
+
+              {pkg && <ServicePicker pkg={pkg} picks={servicePicks} onChange={setServicePicks} />}
 
               {addOnList.length > 0 && (
                 <section className={order.section} aria-labelledby="addons-title">
@@ -296,6 +309,9 @@ function Booking({ venue, rules, initial }: { venue: VenueDetail; rules: HallsRu
             {shown.catering > 0 && pkg && <PriceLine label={`${pkg.name}, ${plural(shown.plates, "plate")}`} amount={shown.catering} />}
             {picked.map((a) => (
               <PriceLine key={a.id} label={a.name} amount={a.price} />
+            ))}
+            {services.map((s) => (
+              <PriceLine key={s.id} label={bookedServiceText(s)} amount={s.price} />
             ))}
             {shown.discount > 0 && coupon.applied && <PriceLine label={`Coupon ${coupon.applied.code}`} amount={shown.discount} minus />}
             {shown.platformFee > 0 && <PriceLine label="Platform fee" amount={shown.platformFee} />}

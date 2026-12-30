@@ -48749,6 +48749,21 @@ export interface paths {
                                     menu: string | null;
                                     /** @description paused: shown but not bookable */
                                     status: "live" | "paused";
+                                    /** @description Sound, a DJ, decoration…: what the venue offers and what customers may bring */
+                                    services: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        description: string | null;
+                                        /** @description The venue's own price for it; null when it doesn't offer it */
+                                        price: number | null;
+                                        /** @description May the customer bring someone else for it: no, free, or for a royalty paid to the venue */
+                                        outside: "not_allowed" | "free" | "royalty";
+                                        royalty: number | null;
+                                        basis: ("event" | "session") | null;
+                                        /** @description paused: shown but not bookable */
+                                        status: "live" | "paused";
+                                    }[];
                                 }[];
                                 /** @description Bookable and paused add-ons, in the venue's order */
                                 addOns: {
@@ -48966,6 +48981,21 @@ export interface paths {
                                     menu: string | null;
                                     /** @description paused: shown but not bookable */
                                     status: "live" | "paused";
+                                    /** @description Sound, a DJ, decoration…: what the venue offers and what customers may bring */
+                                    services: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        description: string | null;
+                                        /** @description The venue's own price for it; null when it doesn't offer it */
+                                        price: number | null;
+                                        /** @description May the customer bring someone else for it: no, free, or for a royalty paid to the venue */
+                                        outside: "not_allowed" | "free" | "royalty";
+                                        royalty: number | null;
+                                        basis: ("event" | "session") | null;
+                                        /** @description paused: shown but not bookable */
+                                        status: "live" | "paused";
+                                    }[];
                                 }[];
                                 /** @description Bookable and paused add-ons, in the venue's order */
                                 addOns: {
@@ -49163,6 +49193,21 @@ export interface paths {
                                     menu: string | null;
                                     /** @description paused: shown but not bookable */
                                     status: "live" | "paused";
+                                    /** @description Sound, a DJ, decoration…: what the venue offers and what customers may bring */
+                                    services: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        description: string | null;
+                                        /** @description The venue's own price for it; null when it doesn't offer it */
+                                        price: number | null;
+                                        /** @description May the customer bring someone else for it: no, free, or for a royalty paid to the venue */
+                                        outside: "not_allowed" | "free" | "royalty";
+                                        royalty: number | null;
+                                        basis: ("event" | "session") | null;
+                                        /** @description paused: shown but not bookable */
+                                        status: "live" | "paused";
+                                    }[];
                                 }[];
                                 /** @description Bookable and paused add-ons, in the venue's order */
                                 addOns: {
@@ -49435,6 +49480,21 @@ export interface paths {
                                     menu: string | null;
                                     /** @description paused: shown but not bookable */
                                     status: "live" | "paused";
+                                    /** @description Sound, a DJ, decoration…: what the venue offers and what customers may bring */
+                                    services: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        description: string | null;
+                                        /** @description The venue's own price for it; null when it doesn't offer it */
+                                        price: number | null;
+                                        /** @description May the customer bring someone else for it: no, free, or for a royalty paid to the venue */
+                                        outside: "not_allowed" | "free" | "royalty";
+                                        royalty: number | null;
+                                        basis: ("event" | "session") | null;
+                                        /** @description paused: shown but not bookable */
+                                        status: "live" | "paused";
+                                    }[];
                                 }[];
                                 /** @description Bookable and paused add-ons, in the venue's order */
                                 addOns: {
@@ -49633,6 +49693,21 @@ export interface paths {
                                     menu: string | null;
                                     /** @description paused: shown but not bookable */
                                     status: "live" | "paused";
+                                    /** @description Sound, a DJ, decoration…: what the venue offers and what customers may bring */
+                                    services: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        description: string | null;
+                                        /** @description The venue's own price for it; null when it doesn't offer it */
+                                        price: number | null;
+                                        /** @description May the customer bring someone else for it: no, free, or for a royalty paid to the venue */
+                                        outside: "not_allowed" | "free" | "royalty";
+                                        royalty: number | null;
+                                        basis: ("event" | "session") | null;
+                                        /** @description paused: shown but not bookable */
+                                        status: "live" | "paused";
+                                    }[];
                                 }[];
                                 /** @description Bookable and paused add-ons, in the venue's order */
                                 addOns: {
@@ -49837,6 +49912,21 @@ export interface paths {
                                     menu: string | null;
                                     /** @description paused: shown but not bookable */
                                     status: "live" | "paused";
+                                    /** @description Sound, a DJ, decoration…: what the venue offers and what customers may bring */
+                                    services: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        description: string | null;
+                                        /** @description The venue's own price for it; null when it doesn't offer it */
+                                        price: number | null;
+                                        /** @description May the customer bring someone else for it: no, free, or for a royalty paid to the venue */
+                                        outside: "not_allowed" | "free" | "royalty";
+                                        royalty: number | null;
+                                        basis: ("event" | "session") | null;
+                                        /** @description paused: shown but not bookable */
+                                        status: "live" | "paused";
+                                    }[];
                                 }[];
                                 /** @description Bookable and paused add-ons, in the venue's order */
                                 addOns: {
@@ -50038,6 +50128,21 @@ export interface paths {
                                     menu: string | null;
                                     /** @description paused: shown but not bookable */
                                     status: "live" | "paused";
+                                    /** @description Sound, a DJ, decoration…: what the venue offers and what customers may bring */
+                                    services: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        description: string | null;
+                                        /** @description The venue's own price for it; null when it doesn't offer it */
+                                        price: number | null;
+                                        /** @description May the customer bring someone else for it: no, free, or for a royalty paid to the venue */
+                                        outside: "not_allowed" | "free" | "royalty";
+                                        royalty: number | null;
+                                        basis: ("event" | "session") | null;
+                                        /** @description paused: shown but not bookable */
+                                        status: "live" | "paused";
+                                    }[];
                                 }[];
                                 /** @description Bookable and paused add-ons, in the venue's order */
                                 addOns: {
@@ -50264,6 +50369,21 @@ export interface paths {
                                     menu: string | null;
                                     /** @description paused: shown but not bookable */
                                     status: "live" | "paused";
+                                    /** @description Sound, a DJ, decoration…: what the venue offers and what customers may bring */
+                                    services: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        description: string | null;
+                                        /** @description The venue's own price for it; null when it doesn't offer it */
+                                        price: number | null;
+                                        /** @description May the customer bring someone else for it: no, free, or for a royalty paid to the venue */
+                                        outside: "not_allowed" | "free" | "royalty";
+                                        royalty: number | null;
+                                        basis: ("event" | "session") | null;
+                                        /** @description paused: shown but not bookable */
+                                        status: "live" | "paused";
+                                    }[];
                                 }[];
                                 /** @description Bookable and paused add-ons, in the venue's order */
                                 addOns: {
@@ -50467,6 +50587,21 @@ export interface paths {
                                     menu: string | null;
                                     /** @description paused: shown but not bookable */
                                     status: "live" | "paused";
+                                    /** @description Sound, a DJ, decoration…: what the venue offers and what customers may bring */
+                                    services: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        description: string | null;
+                                        /** @description The venue's own price for it; null when it doesn't offer it */
+                                        price: number | null;
+                                        /** @description May the customer bring someone else for it: no, free, or for a royalty paid to the venue */
+                                        outside: "not_allowed" | "free" | "royalty";
+                                        royalty: number | null;
+                                        basis: ("event" | "session") | null;
+                                        /** @description paused: shown but not bookable */
+                                        status: "live" | "paused";
+                                    }[];
                                 }[];
                                 /** @description Bookable and paused add-ons, in the venue's order */
                                 addOns: {
@@ -50680,6 +50815,21 @@ export interface paths {
                                     menu: string | null;
                                     /** @description paused: shown but not bookable */
                                     status: "live" | "paused";
+                                    /** @description Sound, a DJ, decoration…: what the venue offers and what customers may bring */
+                                    services: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        description: string | null;
+                                        /** @description The venue's own price for it; null when it doesn't offer it */
+                                        price: number | null;
+                                        /** @description May the customer bring someone else for it: no, free, or for a royalty paid to the venue */
+                                        outside: "not_allowed" | "free" | "royalty";
+                                        royalty: number | null;
+                                        basis: ("event" | "session") | null;
+                                        /** @description paused: shown but not bookable */
+                                        status: "live" | "paused";
+                                    }[];
                                 }[];
                                 /** @description Bookable and paused add-ons, in the venue's order */
                                 addOns: {
@@ -50878,6 +51028,21 @@ export interface paths {
                                     menu: string | null;
                                     /** @description paused: shown but not bookable */
                                     status: "live" | "paused";
+                                    /** @description Sound, a DJ, decoration…: what the venue offers and what customers may bring */
+                                    services: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        description: string | null;
+                                        /** @description The venue's own price for it; null when it doesn't offer it */
+                                        price: number | null;
+                                        /** @description May the customer bring someone else for it: no, free, or for a royalty paid to the venue */
+                                        outside: "not_allowed" | "free" | "royalty";
+                                        royalty: number | null;
+                                        basis: ("event" | "session") | null;
+                                        /** @description paused: shown but not bookable */
+                                        status: "live" | "paused";
+                                    }[];
                                 }[];
                                 /** @description Bookable and paused add-ons, in the venue's order */
                                 addOns: {
@@ -51079,6 +51244,21 @@ export interface paths {
                                     menu: string | null;
                                     /** @description paused: shown but not bookable */
                                     status: "live" | "paused";
+                                    /** @description Sound, a DJ, decoration…: what the venue offers and what customers may bring */
+                                    services: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        description: string | null;
+                                        /** @description The venue's own price for it; null when it doesn't offer it */
+                                        price: number | null;
+                                        /** @description May the customer bring someone else for it: no, free, or for a royalty paid to the venue */
+                                        outside: "not_allowed" | "free" | "royalty";
+                                        royalty: number | null;
+                                        basis: ("event" | "session") | null;
+                                        /** @description paused: shown but not bookable */
+                                        status: "live" | "paused";
+                                    }[];
                                 }[];
                                 /** @description Bookable and paused add-ons, in the venue's order */
                                 addOns: {
@@ -51194,6 +51374,20 @@ export interface paths {
                         menu?: string | null;
                         /** @description paused: shown but not bookable */
                         status?: "live" | "paused";
+                        /** @description Every service of the package; send an existing one's `id` to keep it. Names can't repeat */
+                        services?: {
+                            /** @description MongoDB ObjectId as hex */
+                            id?: string;
+                            name: string;
+                            description?: string | null;
+                            price?: number | null;
+                            /** @description May the customer bring someone else for it: no, free, or for a royalty paid to the venue */
+                            outside: "not_allowed" | "free" | "royalty";
+                            royalty?: number | null;
+                            basis?: ("event" | "session") | null;
+                            /** @description paused: shown but not bookable */
+                            status?: "live" | "paused";
+                        }[];
                     };
                 };
             };
@@ -51294,6 +51488,21 @@ export interface paths {
                                     menu: string | null;
                                     /** @description paused: shown but not bookable */
                                     status: "live" | "paused";
+                                    /** @description Sound, a DJ, decoration…: what the venue offers and what customers may bring */
+                                    services: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        description: string | null;
+                                        /** @description The venue's own price for it; null when it doesn't offer it */
+                                        price: number | null;
+                                        /** @description May the customer bring someone else for it: no, free, or for a royalty paid to the venue */
+                                        outside: "not_allowed" | "free" | "royalty";
+                                        royalty: number | null;
+                                        basis: ("event" | "session") | null;
+                                        /** @description paused: shown but not bookable */
+                                        status: "live" | "paused";
+                                    }[];
                                 }[];
                                 /** @description Bookable and paused add-ons, in the venue's order */
                                 addOns: {
@@ -51497,6 +51706,21 @@ export interface paths {
                                     menu: string | null;
                                     /** @description paused: shown but not bookable */
                                     status: "live" | "paused";
+                                    /** @description Sound, a DJ, decoration…: what the venue offers and what customers may bring */
+                                    services: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        description: string | null;
+                                        /** @description The venue's own price for it; null when it doesn't offer it */
+                                        price: number | null;
+                                        /** @description May the customer bring someone else for it: no, free, or for a royalty paid to the venue */
+                                        outside: "not_allowed" | "free" | "royalty";
+                                        royalty: number | null;
+                                        basis: ("event" | "session") | null;
+                                        /** @description paused: shown but not bookable */
+                                        status: "live" | "paused";
+                                    }[];
                                 }[];
                                 /** @description Bookable and paused add-ons, in the venue's order */
                                 addOns: {
@@ -51600,6 +51824,20 @@ export interface paths {
                         menu?: string | null;
                         /** @description paused: shown but not bookable */
                         status?: "live" | "paused";
+                        /** @description Every service of the package; send an existing one's `id` to keep it. Names can't repeat */
+                        services?: {
+                            /** @description MongoDB ObjectId as hex */
+                            id?: string;
+                            name: string;
+                            description?: string | null;
+                            price?: number | null;
+                            /** @description May the customer bring someone else for it: no, free, or for a royalty paid to the venue */
+                            outside: "not_allowed" | "free" | "royalty";
+                            royalty?: number | null;
+                            basis?: ("event" | "session") | null;
+                            /** @description paused: shown but not bookable */
+                            status?: "live" | "paused";
+                        }[];
                     };
                 };
             };
@@ -51700,6 +51938,21 @@ export interface paths {
                                     menu: string | null;
                                     /** @description paused: shown but not bookable */
                                     status: "live" | "paused";
+                                    /** @description Sound, a DJ, decoration…: what the venue offers and what customers may bring */
+                                    services: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        description: string | null;
+                                        /** @description The venue's own price for it; null when it doesn't offer it */
+                                        price: number | null;
+                                        /** @description May the customer bring someone else for it: no, free, or for a royalty paid to the venue */
+                                        outside: "not_allowed" | "free" | "royalty";
+                                        royalty: number | null;
+                                        basis: ("event" | "session") | null;
+                                        /** @description paused: shown but not bookable */
+                                        status: "live" | "paused";
+                                    }[];
                                 }[];
                                 /** @description Bookable and paused add-ons, in the venue's order */
                                 addOns: {
@@ -51909,6 +52162,21 @@ export interface paths {
                                     menu: string | null;
                                     /** @description paused: shown but not bookable */
                                     status: "live" | "paused";
+                                    /** @description Sound, a DJ, decoration…: what the venue offers and what customers may bring */
+                                    services: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        description: string | null;
+                                        /** @description The venue's own price for it; null when it doesn't offer it */
+                                        price: number | null;
+                                        /** @description May the customer bring someone else for it: no, free, or for a royalty paid to the venue */
+                                        outside: "not_allowed" | "free" | "royalty";
+                                        royalty: number | null;
+                                        basis: ("event" | "session") | null;
+                                        /** @description paused: shown but not bookable */
+                                        status: "live" | "paused";
+                                    }[];
                                 }[];
                                 /** @description Bookable and paused add-ons, in the venue's order */
                                 addOns: {
@@ -52112,6 +52380,21 @@ export interface paths {
                                     menu: string | null;
                                     /** @description paused: shown but not bookable */
                                     status: "live" | "paused";
+                                    /** @description Sound, a DJ, decoration…: what the venue offers and what customers may bring */
+                                    services: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        description: string | null;
+                                        /** @description The venue's own price for it; null when it doesn't offer it */
+                                        price: number | null;
+                                        /** @description May the customer bring someone else for it: no, free, or for a royalty paid to the venue */
+                                        outside: "not_allowed" | "free" | "royalty";
+                                        royalty: number | null;
+                                        basis: ("event" | "session") | null;
+                                        /** @description paused: shown but not bookable */
+                                        status: "live" | "paused";
+                                    }[];
                                 }[];
                                 /** @description Bookable and paused add-ons, in the venue's order */
                                 addOns: {
@@ -52312,6 +52595,21 @@ export interface paths {
                                     menu: string | null;
                                     /** @description paused: shown but not bookable */
                                     status: "live" | "paused";
+                                    /** @description Sound, a DJ, decoration…: what the venue offers and what customers may bring */
+                                    services: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        description: string | null;
+                                        /** @description The venue's own price for it; null when it doesn't offer it */
+                                        price: number | null;
+                                        /** @description May the customer bring someone else for it: no, free, or for a royalty paid to the venue */
+                                        outside: "not_allowed" | "free" | "royalty";
+                                        royalty: number | null;
+                                        basis: ("event" | "session") | null;
+                                        /** @description paused: shown but not bookable */
+                                        status: "live" | "paused";
+                                    }[];
                                 }[];
                                 /** @description Bookable and paused add-ons, in the venue's order */
                                 addOns: {
@@ -69162,6 +69460,29 @@ export interface paths {
                                     label: string;
                                 }[];
                                 whole: boolean;
+                                /** @description Every room of the reservation with its beds and price. With more than one, `room` is the first and its name lists them all */
+                                rooms: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    /** @description private: reserved whole, priced per room. shared: priced per bed; beds reserved one by one, or all together when `wholeRoom` */
+                                    kind: "private" | "shared";
+                                    whole: boolean;
+                                    beds: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        /** @description A, B, C… in the room */
+                                        label: string;
+                                    }[];
+                                    /** @description Amount in paise */
+                                    unitPrice: number;
+                                    /** @description Beds charged; 1 for a private room */
+                                    quantity: number;
+                                    /** @description Amount in paise */
+                                    items: number;
+                                }[];
+                                /** @description How many beds it has in all */
+                                guests: number;
                                 business: {
                                     /** @description MongoDB ObjectId as hex */
                                     id: string;
@@ -69390,6 +69711,29 @@ export interface paths {
                                     label: string;
                                 }[];
                                 whole: boolean;
+                                /** @description Every room of the reservation with its beds and price. With more than one, `room` is the first and its name lists them all */
+                                rooms: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    /** @description private: reserved whole, priced per room. shared: priced per bed; beds reserved one by one, or all together when `wholeRoom` */
+                                    kind: "private" | "shared";
+                                    whole: boolean;
+                                    beds: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        /** @description A, B, C… in the room */
+                                        label: string;
+                                    }[];
+                                    /** @description Amount in paise */
+                                    unitPrice: number;
+                                    /** @description Beds charged; 1 for a private room */
+                                    quantity: number;
+                                    /** @description Amount in paise */
+                                    items: number;
+                                }[];
+                                /** @description How many beds it has in all */
+                                guests: number;
                                 business: {
                                     /** @description MongoDB ObjectId as hex */
                                     id: string;
@@ -69618,6 +69962,29 @@ export interface paths {
                                     label: string;
                                 }[];
                                 whole: boolean;
+                                /** @description Every room of the reservation with its beds and price. With more than one, `room` is the first and its name lists them all */
+                                rooms: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    /** @description private: reserved whole, priced per room. shared: priced per bed; beds reserved one by one, or all together when `wholeRoom` */
+                                    kind: "private" | "shared";
+                                    whole: boolean;
+                                    beds: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        /** @description A, B, C… in the room */
+                                        label: string;
+                                    }[];
+                                    /** @description Amount in paise */
+                                    unitPrice: number;
+                                    /** @description Beds charged; 1 for a private room */
+                                    quantity: number;
+                                    /** @description Amount in paise */
+                                    items: number;
+                                }[];
+                                /** @description How many beds it has in all */
+                                guests: number;
                                 business: {
                                     /** @description MongoDB ObjectId as hex */
                                     id: string;
@@ -69847,6 +70214,29 @@ export interface paths {
                                     label: string;
                                 }[];
                                 whole: boolean;
+                                /** @description Every room of the reservation with its beds and price. With more than one, `room` is the first and its name lists them all */
+                                rooms: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    /** @description private: reserved whole, priced per room. shared: priced per bed; beds reserved one by one, or all together when `wholeRoom` */
+                                    kind: "private" | "shared";
+                                    whole: boolean;
+                                    beds: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        /** @description A, B, C… in the room */
+                                        label: string;
+                                    }[];
+                                    /** @description Amount in paise */
+                                    unitPrice: number;
+                                    /** @description Beds charged; 1 for a private room */
+                                    quantity: number;
+                                    /** @description Amount in paise */
+                                    items: number;
+                                }[];
+                                /** @description How many beds it has in all */
+                                guests: number;
                                 business: {
                                     /** @description MongoDB ObjectId as hex */
                                     id: string;
@@ -70085,6 +70475,29 @@ export interface paths {
                                     label: string;
                                 }[];
                                 whole: boolean;
+                                /** @description Every room of the reservation with its beds and price. With more than one, `room` is the first and its name lists them all */
+                                rooms: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    /** @description private: reserved whole, priced per room. shared: priced per bed; beds reserved one by one, or all together when `wholeRoom` */
+                                    kind: "private" | "shared";
+                                    whole: boolean;
+                                    beds: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        /** @description A, B, C… in the room */
+                                        label: string;
+                                    }[];
+                                    /** @description Amount in paise */
+                                    unitPrice: number;
+                                    /** @description Beds charged; 1 for a private room */
+                                    quantity: number;
+                                    /** @description Amount in paise */
+                                    items: number;
+                                }[];
+                                /** @description How many beds it has in all */
+                                guests: number;
                                 business: {
                                     /** @description MongoDB ObjectId as hex */
                                     id: string;
@@ -70319,6 +70732,29 @@ export interface paths {
                                     label: string;
                                 }[];
                                 whole: boolean;
+                                /** @description Every room of the reservation with its beds and price. With more than one, `room` is the first and its name lists them all */
+                                rooms: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    /** @description private: reserved whole, priced per room. shared: priced per bed; beds reserved one by one, or all together when `wholeRoom` */
+                                    kind: "private" | "shared";
+                                    whole: boolean;
+                                    beds: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        /** @description A, B, C… in the room */
+                                        label: string;
+                                    }[];
+                                    /** @description Amount in paise */
+                                    unitPrice: number;
+                                    /** @description Beds charged; 1 for a private room */
+                                    quantity: number;
+                                    /** @description Amount in paise */
+                                    items: number;
+                                }[];
+                                /** @description How many beds it has in all */
+                                guests: number;
                                 business: {
                                     /** @description MongoDB ObjectId as hex */
                                     id: string;
@@ -70546,6 +70982,29 @@ export interface paths {
                                     label: string;
                                 }[];
                                 whole: boolean;
+                                /** @description Every room of the reservation with its beds and price. With more than one, `room` is the first and its name lists them all */
+                                rooms: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    /** @description private: reserved whole, priced per room. shared: priced per bed; beds reserved one by one, or all together when `wholeRoom` */
+                                    kind: "private" | "shared";
+                                    whole: boolean;
+                                    beds: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        /** @description A, B, C… in the room */
+                                        label: string;
+                                    }[];
+                                    /** @description Amount in paise */
+                                    unitPrice: number;
+                                    /** @description Beds charged; 1 for a private room */
+                                    quantity: number;
+                                    /** @description Amount in paise */
+                                    items: number;
+                                }[];
+                                /** @description How many beds it has in all */
+                                guests: number;
                                 business: {
                                     /** @description MongoDB ObjectId as hex */
                                     id: string;
@@ -70783,6 +71242,29 @@ export interface paths {
                                     label: string;
                                 }[];
                                 whole: boolean;
+                                /** @description Every room of the reservation with its beds and price. With more than one, `room` is the first and its name lists them all */
+                                rooms: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    /** @description private: reserved whole, priced per room. shared: priced per bed; beds reserved one by one, or all together when `wholeRoom` */
+                                    kind: "private" | "shared";
+                                    whole: boolean;
+                                    beds: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        /** @description A, B, C… in the room */
+                                        label: string;
+                                    }[];
+                                    /** @description Amount in paise */
+                                    unitPrice: number;
+                                    /** @description Beds charged; 1 for a private room */
+                                    quantity: number;
+                                    /** @description Amount in paise */
+                                    items: number;
+                                }[];
+                                /** @description How many beds it has in all */
+                                guests: number;
                                 business: {
                                     /** @description MongoDB ObjectId as hex */
                                     id: string;
@@ -71017,6 +71499,29 @@ export interface paths {
                                     label: string;
                                 }[];
                                 whole: boolean;
+                                /** @description Every room of the reservation with its beds and price. With more than one, `room` is the first and its name lists them all */
+                                rooms: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    /** @description private: reserved whole, priced per room. shared: priced per bed; beds reserved one by one, or all together when `wholeRoom` */
+                                    kind: "private" | "shared";
+                                    whole: boolean;
+                                    beds: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        /** @description A, B, C… in the room */
+                                        label: string;
+                                    }[];
+                                    /** @description Amount in paise */
+                                    unitPrice: number;
+                                    /** @description Beds charged; 1 for a private room */
+                                    quantity: number;
+                                    /** @description Amount in paise */
+                                    items: number;
+                                }[];
+                                /** @description How many beds it has in all */
+                                guests: number;
                                 business: {
                                     /** @description MongoDB ObjectId as hex */
                                     id: string;
@@ -72792,6 +73297,29 @@ export interface paths {
                                     label: string;
                                 }[];
                                 whole: boolean;
+                                /** @description Every room of the reservation with its beds and price. With more than one, `room` is the first and its name lists them all */
+                                rooms: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    /** @description private: reserved whole, priced per room. shared: priced per bed; beds reserved one by one, or all together when `wholeRoom` */
+                                    kind: "private" | "shared";
+                                    whole: boolean;
+                                    beds: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        /** @description A, B, C… in the room */
+                                        label: string;
+                                    }[];
+                                    /** @description Amount in paise */
+                                    unitPrice: number;
+                                    /** @description Beds charged; 1 for a private room */
+                                    quantity: number;
+                                    /** @description Amount in paise */
+                                    items: number;
+                                }[];
+                                /** @description How many beds it has in all */
+                                guests: number;
                                 business: {
                                     /** @description MongoDB ObjectId as hex */
                                     id: string;
@@ -72908,6 +73436,13 @@ export interface paths {
                                 canGiveNotice: boolean;
                                 /** @description The earliest move-out day a notice now can ask for */
                                 noticeFrom: string | null;
+                                /** @description Beds whose details you shared */
+                                shares: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    bedId: string;
+                                    name: string;
+                                    username: string | null;
+                                }[];
                                 /** @description GST invoices and credit notes for it, oldest first. Open one with its invoice routes. */
                                 invoices?: {
                                     /** @description MongoDB ObjectId as hex */
@@ -73037,6 +73572,29 @@ export interface paths {
                                     label: string;
                                 }[];
                                 whole: boolean;
+                                /** @description Every room of the reservation with its beds and price. With more than one, `room` is the first and its name lists them all */
+                                rooms: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    /** @description private: reserved whole, priced per room. shared: priced per bed; beds reserved one by one, or all together when `wholeRoom` */
+                                    kind: "private" | "shared";
+                                    whole: boolean;
+                                    beds: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        /** @description A, B, C… in the room */
+                                        label: string;
+                                    }[];
+                                    /** @description Amount in paise */
+                                    unitPrice: number;
+                                    /** @description Beds charged; 1 for a private room */
+                                    quantity: number;
+                                    /** @description Amount in paise */
+                                    items: number;
+                                }[];
+                                /** @description How many beds it has in all */
+                                guests: number;
                                 business: {
                                     /** @description MongoDB ObjectId as hex */
                                     id: string;
@@ -73153,6 +73711,13 @@ export interface paths {
                                 canGiveNotice: boolean;
                                 /** @description The earliest move-out day a notice now can ask for */
                                 noticeFrom: string | null;
+                                /** @description Beds whose details you shared */
+                                shares: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    bedId: string;
+                                    name: string;
+                                    username: string | null;
+                                }[];
                                 /** @description GST invoices and credit notes for it, oldest first. Open one with its invoice routes. */
                                 invoices?: {
                                     /** @description MongoDB ObjectId as hex */
@@ -73360,6 +73925,29 @@ export interface paths {
                                     label: string;
                                 }[];
                                 whole: boolean;
+                                /** @description Every room of the reservation with its beds and price. With more than one, `room` is the first and its name lists them all */
+                                rooms: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    /** @description private: reserved whole, priced per room. shared: priced per bed; beds reserved one by one, or all together when `wholeRoom` */
+                                    kind: "private" | "shared";
+                                    whole: boolean;
+                                    beds: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        /** @description A, B, C… in the room */
+                                        label: string;
+                                    }[];
+                                    /** @description Amount in paise */
+                                    unitPrice: number;
+                                    /** @description Beds charged; 1 for a private room */
+                                    quantity: number;
+                                    /** @description Amount in paise */
+                                    items: number;
+                                }[];
+                                /** @description How many beds it has in all */
+                                guests: number;
                                 business: {
                                     /** @description MongoDB ObjectId as hex */
                                     id: string;
@@ -73476,6 +74064,13 @@ export interface paths {
                                 canGiveNotice: boolean;
                                 /** @description The earliest move-out day a notice now can ask for */
                                 noticeFrom: string | null;
+                                /** @description Beds whose details you shared */
+                                shares: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    bedId: string;
+                                    name: string;
+                                    username: string | null;
+                                }[];
                                 /** @description GST invoices and credit notes for it, oldest first. Open one with its invoice routes. */
                                 invoices?: {
                                     /** @description MongoDB ObjectId as hex */
@@ -73611,6 +74206,29 @@ export interface paths {
                                     label: string;
                                 }[];
                                 whole: boolean;
+                                /** @description Every room of the reservation with its beds and price. With more than one, `room` is the first and its name lists them all */
+                                rooms: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    /** @description private: reserved whole, priced per room. shared: priced per bed; beds reserved one by one, or all together when `wholeRoom` */
+                                    kind: "private" | "shared";
+                                    whole: boolean;
+                                    beds: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        /** @description A, B, C… in the room */
+                                        label: string;
+                                    }[];
+                                    /** @description Amount in paise */
+                                    unitPrice: number;
+                                    /** @description Beds charged; 1 for a private room */
+                                    quantity: number;
+                                    /** @description Amount in paise */
+                                    items: number;
+                                }[];
+                                /** @description How many beds it has in all */
+                                guests: number;
                                 business: {
                                     /** @description MongoDB ObjectId as hex */
                                     id: string;
@@ -73727,6 +74345,13 @@ export interface paths {
                                 canGiveNotice: boolean;
                                 /** @description The earliest move-out day a notice now can ask for */
                                 noticeFrom: string | null;
+                                /** @description Beds whose details you shared */
+                                shares: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    bedId: string;
+                                    name: string;
+                                    username: string | null;
+                                }[];
                                 /** @description GST invoices and credit notes for it, oldest first. Open one with its invoice routes. */
                                 invoices?: {
                                     /** @description MongoDB ObjectId as hex */
@@ -73840,6 +74465,29 @@ export interface paths {
                                     label: string;
                                 }[];
                                 whole: boolean;
+                                /** @description Every room of the reservation with its beds and price. With more than one, `room` is the first and its name lists them all */
+                                rooms: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    /** @description private: reserved whole, priced per room. shared: priced per bed; beds reserved one by one, or all together when `wholeRoom` */
+                                    kind: "private" | "shared";
+                                    whole: boolean;
+                                    beds: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        /** @description A, B, C… in the room */
+                                        label: string;
+                                    }[];
+                                    /** @description Amount in paise */
+                                    unitPrice: number;
+                                    /** @description Beds charged; 1 for a private room */
+                                    quantity: number;
+                                    /** @description Amount in paise */
+                                    items: number;
+                                }[];
+                                /** @description How many beds it has in all */
+                                guests: number;
                                 business: {
                                     /** @description MongoDB ObjectId as hex */
                                     id: string;
@@ -73956,6 +74604,13 @@ export interface paths {
                                 canGiveNotice: boolean;
                                 /** @description The earliest move-out day a notice now can ask for */
                                 noticeFrom: string | null;
+                                /** @description Beds whose details you shared */
+                                shares: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    bedId: string;
+                                    name: string;
+                                    username: string | null;
+                                }[];
                                 /** @description GST invoices and credit notes for it, oldest first. Open one with its invoice routes. */
                                 invoices?: {
                                     /** @description MongoDB ObjectId as hex */
@@ -74093,6 +74748,29 @@ export interface paths {
                                     label: string;
                                 }[];
                                 whole: boolean;
+                                /** @description Every room of the reservation with its beds and price. With more than one, `room` is the first and its name lists them all */
+                                rooms: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    /** @description private: reserved whole, priced per room. shared: priced per bed; beds reserved one by one, or all together when `wholeRoom` */
+                                    kind: "private" | "shared";
+                                    whole: boolean;
+                                    beds: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        /** @description A, B, C… in the room */
+                                        label: string;
+                                    }[];
+                                    /** @description Amount in paise */
+                                    unitPrice: number;
+                                    /** @description Beds charged; 1 for a private room */
+                                    quantity: number;
+                                    /** @description Amount in paise */
+                                    items: number;
+                                }[];
+                                /** @description How many beds it has in all */
+                                guests: number;
                                 business: {
                                     /** @description MongoDB ObjectId as hex */
                                     id: string;
@@ -74209,6 +74887,13 @@ export interface paths {
                                 canGiveNotice: boolean;
                                 /** @description The earliest move-out day a notice now can ask for */
                                 noticeFrom: string | null;
+                                /** @description Beds whose details you shared */
+                                shares: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    bedId: string;
+                                    name: string;
+                                    username: string | null;
+                                }[];
                                 /** @description GST invoices and credit notes for it, oldest first. Open one with its invoice routes. */
                                 invoices?: {
                                     /** @description MongoDB ObjectId as hex */
@@ -74576,6 +75261,29 @@ export interface paths {
                                         label: string;
                                     }[];
                                     whole: boolean;
+                                    /** @description Every room of the reservation with its beds and price. With more than one, `room` is the first and its name lists them all */
+                                    rooms: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        /** @description private: reserved whole, priced per room. shared: priced per bed; beds reserved one by one, or all together when `wholeRoom` */
+                                        kind: "private" | "shared";
+                                        whole: boolean;
+                                        beds: {
+                                            /** @description MongoDB ObjectId as hex */
+                                            id: string;
+                                            /** @description A, B, C… in the room */
+                                            label: string;
+                                        }[];
+                                        /** @description Amount in paise */
+                                        unitPrice: number;
+                                        /** @description Beds charged; 1 for a private room */
+                                        quantity: number;
+                                        /** @description Amount in paise */
+                                        items: number;
+                                    }[];
+                                    /** @description How many beds it has in all */
+                                    guests: number;
                                     business: {
                                         /** @description MongoDB ObjectId as hex */
                                         id: string;
@@ -74692,6 +75400,13 @@ export interface paths {
                                     canGiveNotice: boolean;
                                     /** @description The earliest move-out day a notice now can ask for */
                                     noticeFrom: string | null;
+                                    /** @description Beds whose details you shared */
+                                    shares: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        bedId: string;
+                                        name: string;
+                                        username: string | null;
+                                    }[];
                                     /** @description GST invoices and credit notes for it, oldest first. Open one with its invoice routes. */
                                     invoices?: {
                                         /** @description MongoDB ObjectId as hex */
@@ -74744,6 +75459,1051 @@ export interface paths {
             };
         };
         delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/stays/{id}/offers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Coupons that work on beds in one or more rooms, best first */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** @description Each room once; up to 20 beds in all */
+                        rooms: {
+                            /** @description MongoDB ObjectId as hex */
+                            roomId: string;
+                            /** @description Beds of a shared room. Left out for a private room or `whole` */
+                            bedIds?: string[];
+                            /** @description Every bed of a shared room */
+                            whole?: boolean;
+                        }[];
+                        /**
+                         * Format: date
+                         * @description YYYY-MM-DD, in India
+                         */
+                        moveIn: string;
+                        /** @default month */
+                        stay?: "month" | "night";
+                        /** @description stay=month: months paid now, the first included; up to the rules' `maxMonths`. Default 1 */
+                        months?: number;
+                        /** @description stay=night: up to the rules' `maxNights`. Default 1 */
+                        nights?: number;
+                        /** @description Check this code too */
+                        code?: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                offers: {
+                                    code: string;
+                                    /** @description Who pays for the discount: Ruxstar, or the vendor out of their share */
+                                    fundedBy: "ruxstar" | "vendor";
+                                    label: string;
+                                    terms: string | null;
+                                    /** @description Paise it takes off this order; 0 when it doesn't apply yet */
+                                    discount: number;
+                                    problem: string | null;
+                                }[];
+                                /** @description With `code` */
+                                checked: {
+                                    code: string;
+                                    /** @description Amount in paise */
+                                    discount: number;
+                                    problem: string | null;
+                                } | null;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/stays/{id}/reserve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Reserve beds and rooms of one property together, for the same dates
+         * @description One reservation and one payment for all of them, or nothing: when any is taken, a CONFLICT names it and none is held. Otherwise the same as reserving one room.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** @description Each room once; up to 20 beds in all */
+                        rooms: {
+                            /** @description MongoDB ObjectId as hex */
+                            roomId: string;
+                            /** @description Beds of a shared room. Left out for a private room or `whole` */
+                            bedIds?: string[];
+                            /** @description Every bed of a shared room */
+                            whole?: boolean;
+                        }[];
+                        /**
+                         * Format: date
+                         * @description YYYY-MM-DD, in India
+                         */
+                        moveIn: string;
+                        /** @default month */
+                        stay?: "month" | "night";
+                        /** @description stay=month: months paid now, the first included; up to the rules' `maxMonths`. Default 1 */
+                        months?: number;
+                        /** @description stay=night: up to the rules' `maxNights`. Default 1 */
+                        nights?: number;
+                        coupon?: string;
+                        /** @description Where the checkout page sends the customer afterwards: this site, or the app's own link. `order=<id>` is added. */
+                        returnTo: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                reservation: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    orderNo: number;
+                                    /** @description confirmed: paid, waiting for move-in. moved_in: the owner marked it; the stay may have an end date (`until`) */
+                                    status: "awaiting_payment" | "confirmed" | "moved_in" | "moved_out" | "cancelled";
+                                    property: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        /** @description pg and coliving rooms are usually priced per month, hostel beds per night; any room can offer both */
+                                        kind: "pg" | "hostel" | "coliving";
+                                        address: string;
+                                        city: string;
+                                        point: {
+                                            lat: number;
+                                            lng: number;
+                                        } | null;
+                                        photo: {
+                                            id: string;
+                                            url: string;
+                                            width: number;
+                                            height: number;
+                                        } | null;
+                                        /** @description Taken down by Ruxstar */
+                                        removed: boolean;
+                                    };
+                                    room: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        /** @description private: reserved whole, priced per room. shared: priced per bed; beds reserved one by one, or all together when `wholeRoom` */
+                                        kind: "private" | "shared";
+                                    };
+                                    beds: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        /** @description A, B, C… in the room */
+                                        label: string;
+                                    }[];
+                                    whole: boolean;
+                                    /** @description Every room of the reservation with its beds and price. With more than one, `room` is the first and its name lists them all */
+                                    rooms: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        /** @description private: reserved whole, priced per room. shared: priced per bed; beds reserved one by one, or all together when `wholeRoom` */
+                                        kind: "private" | "shared";
+                                        whole: boolean;
+                                        beds: {
+                                            /** @description MongoDB ObjectId as hex */
+                                            id: string;
+                                            /** @description A, B, C… in the room */
+                                            label: string;
+                                        }[];
+                                        /** @description Amount in paise */
+                                        unitPrice: number;
+                                        /** @description Beds charged; 1 for a private room */
+                                        quantity: number;
+                                        /** @description Amount in paise */
+                                        items: number;
+                                    }[];
+                                    /** @description How many beds it has in all */
+                                    guests: number;
+                                    business: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                    };
+                                    stay: "month" | "night";
+                                    /** @description Months or nights paid */
+                                    units: number;
+                                    /**
+                                     * Format: date
+                                     * @description YYYY-MM-DD, in India
+                                     */
+                                    moveIn: string;
+                                    /** Format: date-time */
+                                    from: string;
+                                    /** @description When the beds are free again; null while a monthly stay has no end date */
+                                    until: string | null;
+                                    price: {
+                                        /** @description Amount in paise */
+                                        unitPrice: number;
+                                        /** @description Beds charged */
+                                        quantity: number;
+                                        /** @description Amount in paise */
+                                        items: number;
+                                        /** @description Amount in paise */
+                                        discount: number;
+                                        /** @description Amount in paise */
+                                        platformFee: number;
+                                        /** @description Amount in paise */
+                                        total: number;
+                                    };
+                                    coupon: {
+                                        code: string;
+                                        /** @description Who pays for the discount: Ruxstar, or the vendor out of their share */
+                                        fundedBy: "ruxstar" | "vendor";
+                                        /** @description "Ruxstar offer" or "Shop offer" */
+                                        label: string;
+                                    } | null;
+                                    deposit: {
+                                        /** @description Amount in paise */
+                                        amount: number;
+                                        note: string | null;
+                                    };
+                                    /** @description Charges every tenant pays the owner once at move-in, besides the deposit; not paid on Ruxstar */
+                                    extras: {
+                                        name: string;
+                                        /** @description Amount in paise */
+                                        amount: number;
+                                    }[];
+                                    noticeDays: number;
+                                    refundRule: string;
+                                    /** Format: date-time */
+                                    refundUntil: string;
+                                    refund: {
+                                        /** @description Amount in paise */
+                                        amount: number;
+                                        status: "pending" | "done";
+                                        reason: string | null;
+                                        /** Format: date-time */
+                                        at: string;
+                                    } | null;
+                                    cancellation: {
+                                        by: "customer" | "property" | "ruxstar" | "system";
+                                        reason: string;
+                                        /** Format: date-time */
+                                        at: string;
+                                    } | null;
+                                    movedInAt: string | null;
+                                    /** @description After "Moved in": the tenant can object until then */
+                                    objectionUntil: string | null;
+                                    objection: {
+                                        reason: string;
+                                        /** Format: date-time */
+                                        at: string;
+                                        /** @description released: Ruxstar paid the owner. refunded: Ruxstar refunded the tenant */
+                                        status: "open" | "withdrawn" | "released" | "refunded";
+                                        note: string | null;
+                                        resolvedAt: string | null;
+                                    } | null;
+                                    moveOut: {
+                                        /**
+                                         * Format: date
+                                         * @description YYYY-MM-DD, in India
+                                         */
+                                        on: string;
+                                        kind: "notice" | "move_out";
+                                        by: "tenant" | "property" | "ruxstar";
+                                    } | null;
+                                    /** @description Moved in and not moved out yet */
+                                    staying: boolean;
+                                    /** @description Tenants living there by the month; later rent is paid to the owner directly. Null otherwise */
+                                    rent: {
+                                        /** @description YYYY-MM-DD, the last day covered by the months paid here and the rent the owner marked received */
+                                        paidUntil: string;
+                                        /** @description YYYY-MM-DD, `paidUntil` once the next month's rent is received */
+                                        next: string;
+                                        note: string | null;
+                                        remindedOn: string | null;
+                                    } | null;
+                                    reason: string | null;
+                                    /** @description Unpaid, the beds go back after this */
+                                    payBy: string | null;
+                                    /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                    paymentPending: boolean;
+                                    /** Format: date-time */
+                                    createdAt: string;
+                                    /** @description Unpaid, or paid and not moved in */
+                                    canCancel: boolean;
+                                    /** @description What cancelling now gives back */
+                                    refundIfCancelled: number | null;
+                                    /** @description Within the window after "Moved in", with no objection yet */
+                                    canObject: boolean;
+                                    /** @description A monthly stay with no end date yet */
+                                    canGiveNotice: boolean;
+                                    /** @description The earliest move-out day a notice now can ask for */
+                                    noticeFrom: string | null;
+                                    /** @description Beds whose details you shared */
+                                    shares: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        bedId: string;
+                                        name: string;
+                                        username: string | null;
+                                    }[];
+                                    /** @description GST invoices and credit notes for it, oldest first. Open one with its invoice routes. */
+                                    invoices?: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        /** @description tax_invoice: a sale with GST. bill_of_supply: a sale without GST, when the seller has no GSTIN. credit_note: money refunded against an invoice. */
+                                        kind: "tax_invoice" | "bill_of_supply" | "credit_note";
+                                        number: string;
+                                        /** @description Whose document it is: the business's, or Ruxstar's */
+                                        issuer: "vendor" | "ruxstar";
+                                        /** @description supply: what was bought. fee: Ruxstar's platform fee. */
+                                        role: "supply" | "fee";
+                                        /** @description Amount in paise */
+                                        total: number;
+                                        /** @description Credit notes: the refund behind it */
+                                        refundId: string | null;
+                                        /** Format: date-time */
+                                        issuedAt: string;
+                                    }[];
+                                    /** @description The order is open for a review now (write or change it), and Ruxstar hasn't removed one */
+                                    canReview?: boolean;
+                                    /** @description The last moment to write or change the review; null when it can't be reviewed now */
+                                    reviewUntil?: string | null;
+                                };
+                                checkoutUrl: string;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/stays/shared": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Beds others booked and shared with you: the property, dates, room and bed */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description For lists */
+                                id: string;
+                                property: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    address: string;
+                                    city: string;
+                                    point: {
+                                        lat: number;
+                                        lng: number;
+                                    } | null;
+                                    photo: {
+                                        id: string;
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                    } | null;
+                                };
+                                room: string;
+                                bed: string | null;
+                                stay: "month" | "night";
+                                /**
+                                 * Format: date
+                                 * @description YYYY-MM-DD, in India
+                                 */
+                                moveIn: string;
+                                /** @description The checkout day; null while a monthly stay has no end */
+                                until: string | null;
+                                sharedBy: string;
+                            }[];
+                            meta: {
+                                requestId: string;
+                                nextCursor: string | null;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/stays/orders/{id}/beds/{bedId}/share": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Share one booked bed's details with someone by their username
+         * @description They're told, and see the property, dates, room and bed. They can't change the reservation or see its price. Sharing again moves it to the new person.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                    /** @description MongoDB ObjectId as hex */
+                    bedId: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        username: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                orderNo: number;
+                                /** @description confirmed: paid, waiting for move-in. moved_in: the owner marked it; the stay may have an end date (`until`) */
+                                status: "awaiting_payment" | "confirmed" | "moved_in" | "moved_out" | "cancelled";
+                                property: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    /** @description pg and coliving rooms are usually priced per month, hostel beds per night; any room can offer both */
+                                    kind: "pg" | "hostel" | "coliving";
+                                    address: string;
+                                    city: string;
+                                    point: {
+                                        lat: number;
+                                        lng: number;
+                                    } | null;
+                                    photo: {
+                                        id: string;
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                    } | null;
+                                    /** @description Taken down by Ruxstar */
+                                    removed: boolean;
+                                };
+                                room: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    /** @description private: reserved whole, priced per room. shared: priced per bed; beds reserved one by one, or all together when `wholeRoom` */
+                                    kind: "private" | "shared";
+                                };
+                                beds: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    /** @description A, B, C… in the room */
+                                    label: string;
+                                }[];
+                                whole: boolean;
+                                /** @description Every room of the reservation with its beds and price. With more than one, `room` is the first and its name lists them all */
+                                rooms: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    /** @description private: reserved whole, priced per room. shared: priced per bed; beds reserved one by one, or all together when `wholeRoom` */
+                                    kind: "private" | "shared";
+                                    whole: boolean;
+                                    beds: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        /** @description A, B, C… in the room */
+                                        label: string;
+                                    }[];
+                                    /** @description Amount in paise */
+                                    unitPrice: number;
+                                    /** @description Beds charged; 1 for a private room */
+                                    quantity: number;
+                                    /** @description Amount in paise */
+                                    items: number;
+                                }[];
+                                /** @description How many beds it has in all */
+                                guests: number;
+                                business: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                stay: "month" | "night";
+                                /** @description Months or nights paid */
+                                units: number;
+                                /**
+                                 * Format: date
+                                 * @description YYYY-MM-DD, in India
+                                 */
+                                moveIn: string;
+                                /** Format: date-time */
+                                from: string;
+                                /** @description When the beds are free again; null while a monthly stay has no end date */
+                                until: string | null;
+                                price: {
+                                    /** @description Amount in paise */
+                                    unitPrice: number;
+                                    /** @description Beds charged */
+                                    quantity: number;
+                                    /** @description Amount in paise */
+                                    items: number;
+                                    /** @description Amount in paise */
+                                    discount: number;
+                                    /** @description Amount in paise */
+                                    platformFee: number;
+                                    /** @description Amount in paise */
+                                    total: number;
+                                };
+                                coupon: {
+                                    code: string;
+                                    /** @description Who pays for the discount: Ruxstar, or the vendor out of their share */
+                                    fundedBy: "ruxstar" | "vendor";
+                                    /** @description "Ruxstar offer" or "Shop offer" */
+                                    label: string;
+                                } | null;
+                                deposit: {
+                                    /** @description Amount in paise */
+                                    amount: number;
+                                    note: string | null;
+                                };
+                                /** @description Charges every tenant pays the owner once at move-in, besides the deposit; not paid on Ruxstar */
+                                extras: {
+                                    name: string;
+                                    /** @description Amount in paise */
+                                    amount: number;
+                                }[];
+                                noticeDays: number;
+                                refundRule: string;
+                                /** Format: date-time */
+                                refundUntil: string;
+                                refund: {
+                                    /** @description Amount in paise */
+                                    amount: number;
+                                    status: "pending" | "done";
+                                    reason: string | null;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
+                                cancellation: {
+                                    by: "customer" | "property" | "ruxstar" | "system";
+                                    reason: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
+                                movedInAt: string | null;
+                                /** @description After "Moved in": the tenant can object until then */
+                                objectionUntil: string | null;
+                                objection: {
+                                    reason: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                    /** @description released: Ruxstar paid the owner. refunded: Ruxstar refunded the tenant */
+                                    status: "open" | "withdrawn" | "released" | "refunded";
+                                    note: string | null;
+                                    resolvedAt: string | null;
+                                } | null;
+                                moveOut: {
+                                    /**
+                                     * Format: date
+                                     * @description YYYY-MM-DD, in India
+                                     */
+                                    on: string;
+                                    kind: "notice" | "move_out";
+                                    by: "tenant" | "property" | "ruxstar";
+                                } | null;
+                                /** @description Moved in and not moved out yet */
+                                staying: boolean;
+                                /** @description Tenants living there by the month; later rent is paid to the owner directly. Null otherwise */
+                                rent: {
+                                    /** @description YYYY-MM-DD, the last day covered by the months paid here and the rent the owner marked received */
+                                    paidUntil: string;
+                                    /** @description YYYY-MM-DD, `paidUntil` once the next month's rent is received */
+                                    next: string;
+                                    note: string | null;
+                                    remindedOn: string | null;
+                                } | null;
+                                reason: string | null;
+                                /** @description Unpaid, the beds go back after this */
+                                payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
+                                /** Format: date-time */
+                                createdAt: string;
+                                /** @description Unpaid, or paid and not moved in */
+                                canCancel: boolean;
+                                /** @description What cancelling now gives back */
+                                refundIfCancelled: number | null;
+                                /** @description Within the window after "Moved in", with no objection yet */
+                                canObject: boolean;
+                                /** @description A monthly stay with no end date yet */
+                                canGiveNotice: boolean;
+                                /** @description The earliest move-out day a notice now can ask for */
+                                noticeFrom: string | null;
+                                /** @description Beds whose details you shared */
+                                shares: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    bedId: string;
+                                    name: string;
+                                    username: string | null;
+                                }[];
+                                /** @description GST invoices and credit notes for it, oldest first. Open one with its invoice routes. */
+                                invoices?: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    /** @description tax_invoice: a sale with GST. bill_of_supply: a sale without GST, when the seller has no GSTIN. credit_note: money refunded against an invoice. */
+                                    kind: "tax_invoice" | "bill_of_supply" | "credit_note";
+                                    number: string;
+                                    /** @description Whose document it is: the business's, or Ruxstar's */
+                                    issuer: "vendor" | "ruxstar";
+                                    /** @description supply: what was bought. fee: Ruxstar's platform fee. */
+                                    role: "supply" | "fee";
+                                    /** @description Amount in paise */
+                                    total: number;
+                                    /** @description Credit notes: the refund behind it */
+                                    refundId: string | null;
+                                    /** Format: date-time */
+                                    issuedAt: string;
+                                }[];
+                                /** @description The order is open for a review now (write or change it), and Ruxstar hasn't removed one */
+                                canReview?: boolean;
+                                /** @description The last moment to write or change the review; null when it can't be reviewed now */
+                                reviewUntil?: string | null;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        /**
+         * Stop sharing a bed's details
+         * @description They no longer see it.
+         */
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                    /** @description MongoDB ObjectId as hex */
+                    bedId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                orderNo: number;
+                                /** @description confirmed: paid, waiting for move-in. moved_in: the owner marked it; the stay may have an end date (`until`) */
+                                status: "awaiting_payment" | "confirmed" | "moved_in" | "moved_out" | "cancelled";
+                                property: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    /** @description pg and coliving rooms are usually priced per month, hostel beds per night; any room can offer both */
+                                    kind: "pg" | "hostel" | "coliving";
+                                    address: string;
+                                    city: string;
+                                    point: {
+                                        lat: number;
+                                        lng: number;
+                                    } | null;
+                                    photo: {
+                                        id: string;
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                    } | null;
+                                    /** @description Taken down by Ruxstar */
+                                    removed: boolean;
+                                };
+                                room: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    /** @description private: reserved whole, priced per room. shared: priced per bed; beds reserved one by one, or all together when `wholeRoom` */
+                                    kind: "private" | "shared";
+                                };
+                                beds: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    /** @description A, B, C… in the room */
+                                    label: string;
+                                }[];
+                                whole: boolean;
+                                /** @description Every room of the reservation with its beds and price. With more than one, `room` is the first and its name lists them all */
+                                rooms: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    /** @description private: reserved whole, priced per room. shared: priced per bed; beds reserved one by one, or all together when `wholeRoom` */
+                                    kind: "private" | "shared";
+                                    whole: boolean;
+                                    beds: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        /** @description A, B, C… in the room */
+                                        label: string;
+                                    }[];
+                                    /** @description Amount in paise */
+                                    unitPrice: number;
+                                    /** @description Beds charged; 1 for a private room */
+                                    quantity: number;
+                                    /** @description Amount in paise */
+                                    items: number;
+                                }[];
+                                /** @description How many beds it has in all */
+                                guests: number;
+                                business: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                stay: "month" | "night";
+                                /** @description Months or nights paid */
+                                units: number;
+                                /**
+                                 * Format: date
+                                 * @description YYYY-MM-DD, in India
+                                 */
+                                moveIn: string;
+                                /** Format: date-time */
+                                from: string;
+                                /** @description When the beds are free again; null while a monthly stay has no end date */
+                                until: string | null;
+                                price: {
+                                    /** @description Amount in paise */
+                                    unitPrice: number;
+                                    /** @description Beds charged */
+                                    quantity: number;
+                                    /** @description Amount in paise */
+                                    items: number;
+                                    /** @description Amount in paise */
+                                    discount: number;
+                                    /** @description Amount in paise */
+                                    platformFee: number;
+                                    /** @description Amount in paise */
+                                    total: number;
+                                };
+                                coupon: {
+                                    code: string;
+                                    /** @description Who pays for the discount: Ruxstar, or the vendor out of their share */
+                                    fundedBy: "ruxstar" | "vendor";
+                                    /** @description "Ruxstar offer" or "Shop offer" */
+                                    label: string;
+                                } | null;
+                                deposit: {
+                                    /** @description Amount in paise */
+                                    amount: number;
+                                    note: string | null;
+                                };
+                                /** @description Charges every tenant pays the owner once at move-in, besides the deposit; not paid on Ruxstar */
+                                extras: {
+                                    name: string;
+                                    /** @description Amount in paise */
+                                    amount: number;
+                                }[];
+                                noticeDays: number;
+                                refundRule: string;
+                                /** Format: date-time */
+                                refundUntil: string;
+                                refund: {
+                                    /** @description Amount in paise */
+                                    amount: number;
+                                    status: "pending" | "done";
+                                    reason: string | null;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
+                                cancellation: {
+                                    by: "customer" | "property" | "ruxstar" | "system";
+                                    reason: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
+                                movedInAt: string | null;
+                                /** @description After "Moved in": the tenant can object until then */
+                                objectionUntil: string | null;
+                                objection: {
+                                    reason: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                    /** @description released: Ruxstar paid the owner. refunded: Ruxstar refunded the tenant */
+                                    status: "open" | "withdrawn" | "released" | "refunded";
+                                    note: string | null;
+                                    resolvedAt: string | null;
+                                } | null;
+                                moveOut: {
+                                    /**
+                                     * Format: date
+                                     * @description YYYY-MM-DD, in India
+                                     */
+                                    on: string;
+                                    kind: "notice" | "move_out";
+                                    by: "tenant" | "property" | "ruxstar";
+                                } | null;
+                                /** @description Moved in and not moved out yet */
+                                staying: boolean;
+                                /** @description Tenants living there by the month; later rent is paid to the owner directly. Null otherwise */
+                                rent: {
+                                    /** @description YYYY-MM-DD, the last day covered by the months paid here and the rent the owner marked received */
+                                    paidUntil: string;
+                                    /** @description YYYY-MM-DD, `paidUntil` once the next month's rent is received */
+                                    next: string;
+                                    note: string | null;
+                                    remindedOn: string | null;
+                                } | null;
+                                reason: string | null;
+                                /** @description Unpaid, the beds go back after this */
+                                payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
+                                /** Format: date-time */
+                                createdAt: string;
+                                /** @description Unpaid, or paid and not moved in */
+                                canCancel: boolean;
+                                /** @description What cancelling now gives back */
+                                refundIfCancelled: number | null;
+                                /** @description Within the window after "Moved in", with no objection yet */
+                                canObject: boolean;
+                                /** @description A monthly stay with no end date yet */
+                                canGiveNotice: boolean;
+                                /** @description The earliest move-out day a notice now can ask for */
+                                noticeFrom: string | null;
+                                /** @description Beds whose details you shared */
+                                shares: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    bedId: string;
+                                    name: string;
+                                    username: string | null;
+                                }[];
+                                /** @description GST invoices and credit notes for it, oldest first. Open one with its invoice routes. */
+                                invoices?: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    /** @description tax_invoice: a sale with GST. bill_of_supply: a sale without GST, when the seller has no GSTIN. credit_note: money refunded against an invoice. */
+                                    kind: "tax_invoice" | "bill_of_supply" | "credit_note";
+                                    number: string;
+                                    /** @description Whose document it is: the business's, or Ruxstar's */
+                                    issuer: "vendor" | "ruxstar";
+                                    /** @description supply: what was bought. fee: Ruxstar's platform fee. */
+                                    role: "supply" | "fee";
+                                    /** @description Amount in paise */
+                                    total: number;
+                                    /** @description Credit notes: the refund behind it */
+                                    refundId: string | null;
+                                    /** Format: date-time */
+                                    issuedAt: string;
+                                }[];
+                                /** @description The order is open for a review now (write or change it), and Ruxstar hasn't removed one */
+                                canReview?: boolean;
+                                /** @description The last moment to write or change the review; null when it can't be reviewed now */
+                                reviewUntil?: string | null;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
         options?: never;
         head?: never;
         patch?: never;
@@ -107263,6 +109023,16 @@ export interface paths {
                                     /** @description Amount in paise */
                                     price: number;
                                 }[];
+                                /** @description As booked. `outside`: the customer brings their own, and `price` is the venue's royalty (0: free), separate from that provider's bill */
+                                services: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    by: "venue" | "outside";
+                                    /** @description Amount in paise */
+                                    price: number;
+                                    basis: ("event" | "session") | null;
+                                }[];
                                 note: string | null;
                                 price: {
                                     /** @description Amount in paise */
@@ -107271,6 +109041,8 @@ export interface paths {
                                     catering: number;
                                     /** @description Amount in paise */
                                     addOns: number;
+                                    /** @description Amount in paise */
+                                    services: number;
                                     /** @description Amount in paise */
                                     items: number;
                                     /** @description Amount in paise */
@@ -107477,6 +109249,16 @@ export interface paths {
                                     /** @description Amount in paise */
                                     price: number;
                                 }[];
+                                /** @description As booked. `outside`: the customer brings their own, and `price` is the venue's royalty (0: free), separate from that provider's bill */
+                                services: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    by: "venue" | "outside";
+                                    /** @description Amount in paise */
+                                    price: number;
+                                    basis: ("event" | "session") | null;
+                                }[];
                                 note: string | null;
                                 price: {
                                     /** @description Amount in paise */
@@ -107485,6 +109267,8 @@ export interface paths {
                                     catering: number;
                                     /** @description Amount in paise */
                                     addOns: number;
+                                    /** @description Amount in paise */
+                                    services: number;
                                     /** @description Amount in paise */
                                     items: number;
                                     /** @description Amount in paise */
@@ -107699,6 +109483,16 @@ export interface paths {
                                     /** @description Amount in paise */
                                     price: number;
                                 }[];
+                                /** @description As booked. `outside`: the customer brings their own, and `price` is the venue's royalty (0: free), separate from that provider's bill */
+                                services: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    by: "venue" | "outside";
+                                    /** @description Amount in paise */
+                                    price: number;
+                                    basis: ("event" | "session") | null;
+                                }[];
                                 note: string | null;
                                 price: {
                                     /** @description Amount in paise */
@@ -107707,6 +109501,8 @@ export interface paths {
                                     catering: number;
                                     /** @description Amount in paise */
                                     addOns: number;
+                                    /** @description Amount in paise */
+                                    services: number;
                                     /** @description Amount in paise */
                                     items: number;
                                     /** @description Amount in paise */
@@ -107919,6 +109715,16 @@ export interface paths {
                                     /** @description Amount in paise */
                                     price: number;
                                 }[];
+                                /** @description As booked. `outside`: the customer brings their own, and `price` is the venue's royalty (0: free), separate from that provider's bill */
+                                services: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    by: "venue" | "outside";
+                                    /** @description Amount in paise */
+                                    price: number;
+                                    basis: ("event" | "session") | null;
+                                }[];
                                 note: string | null;
                                 price: {
                                     /** @description Amount in paise */
@@ -107927,6 +109733,8 @@ export interface paths {
                                     catering: number;
                                     /** @description Amount in paise */
                                     addOns: number;
+                                    /** @description Amount in paise */
+                                    services: number;
                                     /** @description Amount in paise */
                                     items: number;
                                     /** @description Amount in paise */
@@ -109086,6 +110894,16 @@ export interface paths {
                                     /** @description Amount in paise */
                                     price: number;
                                 }[];
+                                /** @description As booked. `outside`: the customer brings their own, and `price` is the venue's royalty (0: free), separate from that provider's bill */
+                                services: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    by: "venue" | "outside";
+                                    /** @description Amount in paise */
+                                    price: number;
+                                    basis: ("event" | "session") | null;
+                                }[];
                                 note: string | null;
                                 price: {
                                     /** @description Amount in paise */
@@ -109094,6 +110912,8 @@ export interface paths {
                                     catering: number;
                                     /** @description Amount in paise */
                                     addOns: number;
+                                    /** @description Amount in paise */
+                                    services: number;
                                     /** @description Amount in paise */
                                     items: number;
                                     /** @description Amount in paise */
@@ -109322,6 +111142,16 @@ export interface paths {
                                     /** @description Amount in paise */
                                     price: number;
                                 }[];
+                                /** @description As booked. `outside`: the customer brings their own, and `price` is the venue's royalty (0: free), separate from that provider's bill */
+                                services: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    by: "venue" | "outside";
+                                    /** @description Amount in paise */
+                                    price: number;
+                                    basis: ("event" | "session") | null;
+                                }[];
                                 note: string | null;
                                 price: {
                                     /** @description Amount in paise */
@@ -109330,6 +111160,8 @@ export interface paths {
                                     catering: number;
                                     /** @description Amount in paise */
                                     addOns: number;
+                                    /** @description Amount in paise */
+                                    services: number;
                                     /** @description Amount in paise */
                                     items: number;
                                     /** @description Amount in paise */
@@ -109710,6 +111542,16 @@ export interface paths {
                                     /** @description Amount in paise */
                                     price: number;
                                 }[];
+                                /** @description As booked. `outside`: the customer brings their own, and `price` is the venue's royalty (0: free), separate from that provider's bill */
+                                services: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    by: "venue" | "outside";
+                                    /** @description Amount in paise */
+                                    price: number;
+                                    basis: ("event" | "session") | null;
+                                }[];
                                 note: string | null;
                                 price: {
                                     /** @description Amount in paise */
@@ -109718,6 +111560,8 @@ export interface paths {
                                     catering: number;
                                     /** @description Amount in paise */
                                     addOns: number;
+                                    /** @description Amount in paise */
+                                    services: number;
                                     /** @description Amount in paise */
                                     items: number;
                                     /** @description Amount in paise */
@@ -110186,6 +112030,12 @@ export interface paths {
                         packageId?: string | null;
                         guests?: number | null;
                         addOnIds?: string[];
+                        /** @description Services of the package: the venue's own (`venue`, at its price) or someone you bring (`outside`, free or for the royalty). Each once */
+                        services?: {
+                            /** @description MongoDB ObjectId as hex */
+                            id: string;
+                            by: "venue" | "outside";
+                        }[];
                         /** @description Check this code too */
                         code?: string;
                     };
@@ -110287,6 +112137,12 @@ export interface paths {
                         packageId?: string | null;
                         guests?: number | null;
                         addOnIds?: string[];
+                        /** @description Services of the package: the venue's own (`venue`, at its price) or someone you bring (`outside`, free or for the royalty). Each once */
+                        services?: {
+                            /** @description MongoDB ObjectId as hex */
+                            id: string;
+                            by: "venue" | "outside";
+                        }[];
                         note?: string | null;
                         coupon?: string;
                         /** @description Where the checkout page sends the customer afterwards: this site, or the app's own link. `order=<id>` is added. */
@@ -110371,6 +112227,16 @@ export interface paths {
                                         /** @description Amount in paise */
                                         price: number;
                                     }[];
+                                    /** @description As booked. `outside`: the customer brings their own, and `price` is the venue's royalty (0: free), separate from that provider's bill */
+                                    services: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        by: "venue" | "outside";
+                                        /** @description Amount in paise */
+                                        price: number;
+                                        basis: ("event" | "session") | null;
+                                    }[];
                                     note: string | null;
                                     price: {
                                         /** @description Amount in paise */
@@ -110379,6 +112245,8 @@ export interface paths {
                                         catering: number;
                                         /** @description Amount in paise */
                                         addOns: number;
+                                        /** @description Amount in paise */
+                                        services: number;
                                         /** @description Amount in paise */
                                         items: number;
                                         /** @description Amount in paise */
@@ -110746,6 +112614,21 @@ export interface paths {
                                     menu: string | null;
                                     /** @description paused: shown but not bookable */
                                     status: "live" | "paused";
+                                    /** @description Sound, a DJ, decoration…: what the venue offers and what customers may bring */
+                                    services: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        description: string | null;
+                                        /** @description The venue's own price for it; null when it doesn't offer it */
+                                        price: number | null;
+                                        /** @description May the customer bring someone else for it: no, free, or for a royalty paid to the venue */
+                                        outside: "not_allowed" | "free" | "royalty";
+                                        royalty: number | null;
+                                        basis: ("event" | "session") | null;
+                                        /** @description paused: shown but not bookable */
+                                        status: "live" | "paused";
+                                    }[];
                                 }[];
                                 /** @description Bookable and paused add-ons, in the venue's order */
                                 addOns: {
@@ -135337,6 +137220,29 @@ export interface paths {
                                     label: string;
                                 }[];
                                 whole: boolean;
+                                /** @description Every room of the reservation with its beds and price. With more than one, `room` is the first and its name lists them all */
+                                rooms: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    /** @description private: reserved whole, priced per room. shared: priced per bed; beds reserved one by one, or all together when `wholeRoom` */
+                                    kind: "private" | "shared";
+                                    whole: boolean;
+                                    beds: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        /** @description A, B, C… in the room */
+                                        label: string;
+                                    }[];
+                                    /** @description Amount in paise */
+                                    unitPrice: number;
+                                    /** @description Beds charged; 1 for a private room */
+                                    quantity: number;
+                                    /** @description Amount in paise */
+                                    items: number;
+                                }[];
+                                /** @description How many beds it has in all */
+                                guests: number;
                                 business: {
                                     /** @description MongoDB ObjectId as hex */
                                     id: string;
@@ -135570,6 +137476,29 @@ export interface paths {
                                     label: string;
                                 }[];
                                 whole: boolean;
+                                /** @description Every room of the reservation with its beds and price. With more than one, `room` is the first and its name lists them all */
+                                rooms: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    /** @description private: reserved whole, priced per room. shared: priced per bed; beds reserved one by one, or all together when `wholeRoom` */
+                                    kind: "private" | "shared";
+                                    whole: boolean;
+                                    beds: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        /** @description A, B, C… in the room */
+                                        label: string;
+                                    }[];
+                                    /** @description Amount in paise */
+                                    unitPrice: number;
+                                    /** @description Beds charged; 1 for a private room */
+                                    quantity: number;
+                                    /** @description Amount in paise */
+                                    items: number;
+                                }[];
+                                /** @description How many beds it has in all */
+                                guests: number;
                                 business: {
                                     /** @description MongoDB ObjectId as hex */
                                     id: string;
@@ -147172,6 +149101,21 @@ export interface paths {
                                         menu: string | null;
                                         /** @description paused: shown but not bookable */
                                         status: "live" | "paused";
+                                        /** @description Sound, a DJ, decoration…: what the venue offers and what customers may bring */
+                                        services: {
+                                            /** @description MongoDB ObjectId as hex */
+                                            id: string;
+                                            name: string;
+                                            description: string | null;
+                                            /** @description The venue's own price for it; null when it doesn't offer it */
+                                            price: number | null;
+                                            /** @description May the customer bring someone else for it: no, free, or for a royalty paid to the venue */
+                                            outside: "not_allowed" | "free" | "royalty";
+                                            royalty: number | null;
+                                            basis: ("event" | "session") | null;
+                                            /** @description paused: shown but not bookable */
+                                            status: "live" | "paused";
+                                        }[];
                                     }[];
                                     /** @description Bookable and paused add-ons, in the venue's order */
                                     addOns: {
@@ -147390,6 +149334,21 @@ export interface paths {
                                         menu: string | null;
                                         /** @description paused: shown but not bookable */
                                         status: "live" | "paused";
+                                        /** @description Sound, a DJ, decoration…: what the venue offers and what customers may bring */
+                                        services: {
+                                            /** @description MongoDB ObjectId as hex */
+                                            id: string;
+                                            name: string;
+                                            description: string | null;
+                                            /** @description The venue's own price for it; null when it doesn't offer it */
+                                            price: number | null;
+                                            /** @description May the customer bring someone else for it: no, free, or for a royalty paid to the venue */
+                                            outside: "not_allowed" | "free" | "royalty";
+                                            royalty: number | null;
+                                            basis: ("event" | "session") | null;
+                                            /** @description paused: shown but not bookable */
+                                            status: "live" | "paused";
+                                        }[];
                                     }[];
                                     /** @description Bookable and paused add-ons, in the venue's order */
                                     addOns: {

@@ -9,6 +9,8 @@ import type {
   PackageKind,
   PackageView,
   PaymentKind,
+  RoyaltyBasis,
+  ServiceView,
   SessionName,
   VenueDetail,
   VenueStatus,
@@ -41,7 +43,28 @@ export const AMENITIES = Object.keys(AMENITY_LABEL) as Amenity[];
 
 export const SESSION_LABEL: Record<SessionName, string> = { morning: "Morning", evening: "Evening", full_day: "Full day" };
 export const SESSIONS = Object.keys(SESSION_LABEL) as SessionName[];
-export const KIND_LABEL: Record<PackageKind, string> = { hall_only: "Hall only", catering: "Catering" };
+export const KIND_LABEL: Record<PackageKind, string> = { hall_only: "Hall Only", catering: "Catering" };
+
+/** Whether to offer the hall with no package: not when the venue has its own hall-only package, which is the same thing. */
+export const offersBareHall = (packages: readonly Pick<PackageView, "kind" | "status">[]) => !packages.some((p) => p.kind === "hall_only" && p.status === "live");
+
+/** Asked about every package. */
+export const MAIN_SERVICES = ["Sound", "DJ", "Stage Decoration"];
+export const MORE_SERVICES = ["Catering", "Photography", "Videography", "Lighting", "LED Screens", "Floral Decoration", "Generators"];
+export const BASIS_LABEL: Record<RoyaltyBasis, string> = { event: "per event", session: "per session" };
+/** "Bring your own: ₹1,000 royalty per event". */
+export const outsideText = (s: Pick<ServiceView, "outside" | "royalty" | "basis">) =>
+  s.outside === "not_allowed"
+    ? "Bringing your own isn’t allowed"
+    : s.outside === "free"
+      ? "Bring your own: free"
+      : `Bring your own: ${money(s.royalty ?? 0)} royalty ${BASIS_LABEL[s.basis ?? "event"]}`;
+export const venueServiceText = (s: Pick<ServiceView, "price">) => (s.price === null ? "The venue doesn’t offer it" : `The venue’s own: ${money(s.price)}`);
+export const ROYALTY_NOTE = "A royalty is what the venue charges for letting in someone from outside. Your provider bills you separately.";
+export const bookedServiceText = (s: { name: string; by: "venue" | "outside"; price: number; basis: RoyaltyBasis | null }) =>
+  s.by === "venue" ? `${s.name}, by the venue` : s.price > 0 ? `${s.name}, your own: royalty ${BASIS_LABEL[s.basis ?? "event"]}` : `${s.name}, your own: free`;
+/** What a picked service adds to the bill. */
+export const servicePrice = (s: Pick<ServiceView, "price" | "outside" | "royalty">, by: "venue" | "outside") => (by === "venue" ? (s.price ?? 0) : s.outside === "royalty" ? (s.royalty ?? 0) : 0);
 export const FOOD_LABEL: Record<Food, string> = { veg: "Veg", non_veg: "Non-veg", both: "Veg and non-veg" };
 export const FOODS = Object.keys(FOOD_LABEL) as Food[];
 export const PAYMENT_LABEL: Record<PaymentKind, string> = { advance: "Advance", balance: "Balance", full: "In full" };
@@ -143,6 +166,7 @@ export function breakdownOf(input: {
   pkg: Pick<PackageView, "kind" | "platePrice" | "minPlates"> | null;
   guests: number | null;
   addOns: readonly Pick<AddOnView, "price">[];
+  services?: readonly { price: number }[];
   discount: number;
   platformFee: number;
   terms: { advancePercent: number; balanceDueDays: number };
@@ -151,7 +175,8 @@ export function breakdownOf(input: {
   const plates = input.pkg?.kind === "catering" && input.guests ? Math.max(input.guests, input.pkg.minPlates ?? 0) : 0;
   const catering = plates * (input.pkg?.platePrice ?? 0);
   const addOns = input.addOns.reduce((s, a) => s + a.price, 0);
-  const items = input.hallPrice + catering + addOns;
+  const services = (input.services ?? []).reduce((s, x) => s + x.price, 0);
+  const items = input.hallPrice + catering + addOns + services;
   const supply = items - input.discount;
   const total = supply + input.platformFee;
   const dueAt = Date.parse(fromIst(input.date, input.start)) - input.terms.balanceDueDays * 86_400_000;

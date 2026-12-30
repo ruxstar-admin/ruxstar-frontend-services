@@ -9,6 +9,7 @@ import { useLoad } from "@/components/vendor/use-load";
 import { useHallsDesk } from "@/components/halls/desk";
 import { PriceLine } from "@/components/turf/booking";
 import { useActionKey } from "@/components/turf/desk";
+import { BookedServices } from "@/components/halls/Services";
 import { formError } from "@/lib/api/account";
 import { ApiError } from "@/lib/api/client";
 import { deskBooking, deskCancel, deskCancelUnpaid, type DeskBooking } from "@/lib/api/halls";
@@ -138,7 +139,7 @@ function BookingView({ item, onChanged }: { item: DeskBooking; onChanged: (next:
         <div className={order.rows}>
           <div className={order.row}>
             <span className={order.rowText}>
-              <span className={order.rowTitle}>{item.package?.name ?? "Just the hall"}</span>
+              <span className={order.rowTitle}>{item.package?.name ?? "Hall Only"}</span>
               {item.package?.kind === "catering" && (
                 <span className={order.faint}>
                   {[item.package.food ? FOOD_LABEL[item.package.food] : null, `${plural(item.package.plates, "plate")} × ${money(item.package.platePrice ?? 0)}`].filter(Boolean).join(" · ")}
@@ -155,6 +156,7 @@ function BookingView({ item, onChanged }: { item: DeskBooking; onChanged: (next:
               <span className={order.rowEnd}>{money(a.price)}</span>
             </div>
           ))}
+          <BookedServices services={item.services} />
         </div>
         {item.note && <p className={order.small}>{`Note: ${item.note}`}</p>}
       </section>
@@ -165,6 +167,7 @@ function BookingView({ item, onChanged }: { item: DeskBooking; onChanged: (next:
           <PriceLine label={`${item.hall.name}, ${SESSION_LABEL[item.session].toLowerCase()}`} amount={item.price.hall} />
           {item.price.catering > 0 && <PriceLine label="Catering" amount={item.price.catering} />}
           {item.price.addOns > 0 && <PriceLine label="Add-ons" amount={item.price.addOns} />}
+          {item.price.services > 0 && <PriceLine label="Services and royalties" amount={item.price.services} />}
           {item.price.discount > 0 && (
             <PriceLine label={item.coupon ? `Coupon ${item.coupon.code} · ${offerWord(item.coupon.fundedBy, "halls")}` : "Discount"} amount={item.price.discount} minus />
           )}

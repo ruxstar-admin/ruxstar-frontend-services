@@ -31,8 +31,8 @@ import {
   rangeText,
   SESSION_LABEL,
   termsLine,
-  visitHref,
-} from "@/lib/halls";
+  visitHref, ROYALTY_NOTE } from "@/lib/halls";
+import { ServiceRules } from "./Services";
 import { MonthGrid, useHallCalendar } from "./MonthGrid";
 import shop from "@/components/shop/shop.module.css";
 import order from "@/components/shop/order.module.css";
@@ -262,11 +262,14 @@ function VenueView({ venue, reviews }: { venue: VenueDetail; reviews: Page<Revie
                 </div>
                 {p.kind === "catering" ? <span className={order.small}>{plateText(p)}</span> : <span className={order.small}>The hall alone, no food</span>}
                 {p.menu && <span className={order.faint}>{p.menu}</span>}
+                <ServiceRules services={p.services} />
               </li>
             ))}
           </ul>
         </section>
       )}
+
+      {packages.some((p) => p.services.some((s) => s.status === "live" && s.outside === "royalty")) && <p className={order.faint}>{ROYALTY_NOTE}</p>}
 
       {addOns.length > 0 && (
         <section className={order.section}>
