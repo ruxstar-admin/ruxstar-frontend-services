@@ -11,7 +11,7 @@ export default function TermsPage() {
   return (
     <article className={styles.article}>
       <h1 className={styles.title}>Terms of Service</h1>
-      <p className={styles.updated}>Last updated 1 November 2026</p>
+      <p className={styles.updated}>Last updated 30 December 2026</p>
       <p className={styles.lede}>
         These terms are the agreement between you and Ruxstar when you use ruxstar.com or the Ruxstar app. By creating an
         account you agree to them.
@@ -48,6 +48,19 @@ export default function TermsPage() {
         Print shops, event hosts, coaches and stays on Ruxstar are independent businesses. Each is responsible for what it
         offers. The price, what is included and the refund rules are shown before you pay. How cancellations and refunds work is
         in our <Link href="/refunds">Refund &amp; cancellation policy</Link>.
+      </p>
+
+      <h2>Deliveries</h2>
+      <p>
+        The business packs your order. A Ruxstar delivery partner, a courier company or the business&apos;s own team brings it, and your order page shows who. Whoever
+        brings it, come to Ruxstar support first and we sort it out with them. The details are in our <Link href="/shipping">Shipping &amp; delivery policy</Link>.
+      </p>
+
+      <h2>Selling on Ruxstar</h2>
+      <p>
+        If you sell here, you agree to have orders packed and ready on time, hand them only to the person shown on the order, follow the return rule you chose, and let
+        refunds and Ruxstar&apos;s commission be taken from your sales. If you disagree with a decision on an order, reply on its help request and we look again. See{" "}
+        <Link href="/sell">Sell on Ruxstar</Link>.
       </p>
 
       <h2>Ending your account</h2>

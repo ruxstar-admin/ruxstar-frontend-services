@@ -29,6 +29,11 @@ export const FAQ: Faq[] = [
     link: { href: "/contact", label: "Contact us" },
   },
   {
+    question: "How do I sell on Ruxstar?",
+    answer: "Create an account, verify your identity once, and add your business. Signing up is free, and Ruxstar keeps a commission from each sale.",
+    link: { href: "/sell", label: "See what you need" },
+  },
+  {
     question: "Can I delete my account?",
     answer: "Yes. You can delete it from your account settings, or follow the steps on our account deletion page.",
     link: { href: "/delete-account", label: "How to delete your account" },

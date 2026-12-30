@@ -200,7 +200,7 @@ export function VerifyScreen({ next }: { next?: string }) {
     <div className={styles.page}>
       <header className={styles.head}>
         <h1 className={styles.title}>Verification</h1>
-        <p className={styles.muted}>Verify once to get your Ruxstar Card, the Verified tick and the vendor portal.</p>
+        <p className={styles.muted}>Verify once to get your Ruxstar Card, the Verified tick and the vendor portal. <Link href="/sell">How selling works</Link></p>
       </header>
 
       {returnTo && (

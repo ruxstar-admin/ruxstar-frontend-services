@@ -11,7 +11,7 @@ export default function PrivacyPage() {
   return (
     <article className={styles.article}>
       <h1 className={styles.title}>Privacy Policy</h1>
-      <p className={styles.updated}>Last updated 1 November 2026</p>
+      <p className={styles.updated}>Last updated 30 December 2026</p>
       <p className={styles.lede}>
         This is what Ruxstar collects when you use ruxstar.com or the Ruxstar app, why we need it, and what you can do about it.
         We do not sell your information.
@@ -50,6 +50,17 @@ export default function PrivacyPage() {
         <li>Google sends the codes we email you, and Google Cloud runs our servers and stores profile photos.</li>
         <li>MongoDB Atlas stores our database.</li>
         <li>OpenStreetMap turns a location into a city name, when you ask for it.</li>
+      </ul>
+
+      <h2>When something is delivered to you</h2>
+      <ul>
+        <li>
+          The shop, and the Ruxstar delivery partner or courier company bringing your order, get your name, phone number, delivery address, map location if you
+          added one, and what they need to carry the parcel. They may use it only to deliver that order.
+        </li>
+        <li>A courier company also gets the order number, the value of the goods and the parcel&apos;s weight and size. We use our own email address, not yours.</li>
+        <li>We never send your print files to a delivery partner or a courier. Only the print shop can open them.</li>
+        <li>A photo of a parcel at the door is kept privately for 30 days. We keep the order itself as long as the law asks us to.</li>
       </ul>
 
       <h2>Cookies</h2>

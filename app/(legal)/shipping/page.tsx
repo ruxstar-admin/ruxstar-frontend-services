@@ -11,10 +11,10 @@ export default function ShippingPage() {
   return (
     <article className={styles.article}>
       <h1 className={styles.title}>Shipping &amp; delivery policy</h1>
-      <p className={styles.updated}>Last updated 15 November 2026</p>
+      <p className={styles.updated}>Last updated 30 December 2026</p>
       <p className={styles.lede}>
-        Ruxstar delivers three kinds of orders: print orders, local shop orders and grocery orders. They are delivered within the city by a Ruxstar
-        delivery partner or by the shop&apos;s own team, or you pick them up from the shop. This page explains how that works.
+        Ruxstar delivers three kinds of orders: print orders, local shop orders and grocery orders. A Ruxstar delivery partner, a courier company
+        or the shop&apos;s own team brings them, or you pick them up from the shop. This page explains how that works.
       </p>
 
       <h2>Where we deliver</h2>
@@ -32,6 +32,10 @@ export default function ShippingPage() {
           the order.
         </li>
         <li>
+          <strong>A courier company.</strong> Some print and local shop orders go by courier. Your order page shows the courier&apos;s name, the tracking number and a
+          tracking link. Grocery orders never go by courier.
+        </li>
+        <li>
           <strong>The shop&apos;s own team.</strong> Your order page says someone from the shop is bringing it.
         </li>
         <li>
@@ -45,6 +49,17 @@ export default function ShippingPage() {
         Each shop sets its own delivery fee, up to the most Ruxstar allows. It is often a base fee plus a charge for each km after
         the first few, and some shops deliver free. The fee for your address is shown at checkout, before you pay.
       </p>
+      <ul>
+        <li>
+          <strong>By courier:</strong> when checkout lets you choose a courier, you pay the price shown for the one you pick.
+        </li>
+        <li>
+          <strong>Free delivery:</strong> when a shop delivers free, checkout shows no delivery fee and the shop bears the cost.
+        </li>
+        <li>
+          <strong>Pickup:</strong> no delivery fee.
+        </li>
+      </ul>
 
       <h2>How long it takes</h2>
       <ul>
@@ -67,12 +82,21 @@ export default function ShippingPage() {
         <li>You can follow every step on the order page in the app or on the website, and we notify you as it moves.</li>
       </ul>
 
-      <h2>The drop code</h2>
-      <p>
-        When your order is on its way, the order page shows a 4-digit drop code. Give it to the person delivering only when you have
-        the order in your hands. They need it, and a photo at your door, to mark the order delivered. Do not share the code before
-        that.
-      </p>
+      <h2>When it reaches you</h2>
+      <ul>
+        <li>
+          <strong>Ruxstar delivery partner:</strong> your order page shows a 4-digit drop code. Give it only when you have the order in your hands. The partner
+          needs the code, and a photo of the parcel at your door, to mark it delivered.
+        </li>
+        <li>
+          <strong>Courier company:</strong> there is no Ruxstar code. The courier follows its own steps and may ask for its own code or a signature. We can&apos;t
+          promise a photo.
+        </li>
+        <li>
+          <strong>The shop&apos;s own team:</strong> if your order page shows a drop code, give it only when you have the order. If it shows none, the shop marks the
+          order delivered itself.
+        </li>
+      </ul>
 
       <h2>If a delivery fails</h2>
       <ul>
@@ -81,9 +105,15 @@ export default function ShippingPage() {
           If they can&apos;t hand it over, they take the order back to the shop. The shop then arranges another delivery or contacts
           you.
         </li>
+        <li>A courier may try again on another day before the parcel goes back to the shop.</li>
         <li>
-          If a print order hasn&apos;t arrived after its ready date, report it from the order page. For a local shop order, contact the
-          shop or us.
+          If the address or phone number you gave was wrong, or nobody was there to take it, sending it again can cost another delivery fee. We tell you the amount
+          first.
+        </li>
+        <li>If an order is lost on the way, you get everything back, including the delivery fee and the Ruxstar fee.</li>
+        <li>
+          If your order is late, open it and choose <strong>Get help with this delivery</strong>. We answer late orders first. If a print order hasn&apos;t arrived
+          after its ready date, you can also report it from the order page.
         </li>
       </ul>
 

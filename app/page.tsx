@@ -103,7 +103,7 @@ const FOOT_LINKS: { title: string; links: { href: string; label: string }[] }[] 
   {
     title: "Work with us",
     links: [
-      { href: "/signin", label: "List your business" },
+      { href: "/sell", label: "List your business" },
       { href: "/verify/delivery", label: "Deliver with Ruxstar" },
     ],
   },
@@ -184,7 +184,7 @@ export default async function Home() {
                 <ButtonLink href="/discover" size="lg">
                   Explore Ruxstar
                 </ButtonLink>
-                <ButtonLink href="/signin" size="lg" variant="secondary">
+                <ButtonLink href="/sell" size="lg" variant="secondary">
                   List your business
                 </ButtonLink>
               </div>
@@ -331,7 +331,7 @@ export default async function Home() {
                   Reply to messages and reviews
                 </li>
               </ul>
-              <ButtonLink href="/signin" size="lg" className={styles.panelButton}>
+              <ButtonLink href="/sell" size="lg" className={styles.panelButton}>
                 List your business
               </ButtonLink>
             </div>
@@ -453,7 +453,7 @@ export default async function Home() {
               <ButtonLink href="/discover" size="lg">
                 Explore Ruxstar
               </ButtonLink>
-              <ButtonLink href="/signin" size="lg" variant="secondary">
+              <ButtonLink href="/sell" size="lg" variant="secondary">
                 List your business
               </ButtonLink>
             </div>

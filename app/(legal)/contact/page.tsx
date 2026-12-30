@@ -18,7 +18,7 @@ export default function ContactPage() {
       <p className={styles.updated}>Last updated 30 December 2026</p>
       <p className={styles.lede}>
         Questions about an order, a refund, your account or a business on Ruxstar? Here is how to reach us. We reply within 2
-        working days.
+        working days, and answer late deliveries first.
       </p>
 
       <h2>Email</h2>
@@ -44,7 +44,10 @@ export default function ContactPage() {
           or <strong>Freelance</strong>, and open the order.
         </li>
         <li>
-          On a print order, click <strong>Get help with this order</strong>. If something is wrong with it, click{" "}
+          If it is still on its way, click <strong>Get help with this delivery</strong>. We answer late orders first.
+        </li>
+        <li>
+          On any other print order, click <strong>Get help with this order</strong>. If something is wrong with it, click{" "}
           <strong>Report a problem</strong>.
         </li>
         <li>For any other order, message us from Help &amp; support with its order number.</li>
@@ -93,6 +96,17 @@ export default function ContactPage() {
       <p>
         <strong>Help &amp; support</strong> also opens your orders, where you can cancel one or see its refund.
       </p>
+
+      <h2>If you are not happy with our answer</h2>
+      <ol>
+        <li>Reply on the same help request, so nothing gets lost. A solved request opens again when you reply before its date.</li>
+        <li>
+          Still not settled? Email <a href="mailto:admin@ruxstar.com">admin@ruxstar.com</a> with &ldquo;Complaint&rdquo; and your request number (it starts with
+          RX-) in the subject. Someone senior looks at it.
+        </li>
+        <li>We tell you we have it within 48 hours, and aim to settle it within one month.</li>
+      </ol>
+      <p>This works the same for customers, businesses and delivery partners.</p>
 
       {registered && (
         <>

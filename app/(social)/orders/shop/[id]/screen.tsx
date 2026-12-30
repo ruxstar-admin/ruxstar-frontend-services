@@ -32,7 +32,8 @@ import {
   STORE_KIND,
   type StoreModule,
 } from "@/lib/store";
-import { contactSupport } from "@/lib/support";
+import { DeliveryHelp } from "@/components/support/DeliveryHelp";
+import { contactSupport, deliveryActive } from "@/lib/support";
 import { RateDelivery } from "@/components/reviews/RateDelivery";
 import shop from "@/components/shop/shop.module.css";
 import order from "@/components/shop/order.module.css";
@@ -365,6 +366,8 @@ function OrderView({ o, fresh, onChanged, module }: { o: StoreOrder; fresh: bool
       </div>
 
       <InvoiceLinks refs={o.invoices} audience="customer" paymentOf={o.id} />
+
+      {deliveryActive(o) && <DeliveryHelp type="payment" id={o.id} orderNo={o.orderNo} />}
 
       {o.canCancel &&
         (open === "cancel" ? (

@@ -73,6 +73,10 @@ export function contactSupport(category: SupportCategory, context?: { type: Cont
   return `${supportBase(hold)}/new?${query}`;
 }
 
+/** Still to come to the door: the shop has it, or it's on the way. Pickup orders aren't. */
+export const deliveryActive = (order: { status: string; method?: string | null }) =>
+  order.method !== "pickup" && ["accepted", "printing", "ready", "packed", "out_for_delivery"].includes(order.status);
+
 /** "Solved. Reply by 21 Nov to reopen it.", or why it can't be. */
 export function reopenLine(status: SupportStatus, reopenUntil: string | null): string | null {
   if (status === "closed") return "This ticket is closed. Open a new one if you still need help.";

@@ -30,6 +30,29 @@ export default function RefundsPage() {
         </li>
       </ul>
 
+      <h2>Print, shop and grocery orders at a glance</h2>
+      <ul>
+        <li>
+          <strong>Before the shop accepts:</strong> cancel and get everything back.
+        </li>
+        <li>
+          <strong>After it is packed, picked up or printed:</strong> it can&apos;t be cancelled online. Contact the shop, or us.
+        </li>
+        <li>
+          <strong>Lost on the way:</strong> you get everything back, including the delivery fee and the Ruxstar fee.
+        </li>
+        <li>
+          <strong>Damaged or wrong:</strong> tell us with photos from the order page. You don&apos;t pay for the trip back.
+        </li>
+        <li>
+          <strong>You changed your mind about a shop item:</strong> if the shop takes returns, one delivery fee is taken off the refund for the trip back.
+        </li>
+        <li>
+          <strong>Nobody took the delivery:</strong> the order goes back to the shop, and it contacts you about another delivery. See our{" "}
+          <Link href="/shipping">Shipping &amp; delivery policy</Link>.
+        </li>
+      </ul>
+
       <h2>Print orders</h2>
       <ul>
         <li>You can cancel until the print shop accepts your order. You get everything back, including the Ruxstar fee.</li>

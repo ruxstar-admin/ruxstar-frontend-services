@@ -130000,7 +130000,7 @@ export interface paths {
         put?: never;
         /**
          * Ask Ruxstar for help
-         * @description Up to 5 tickets open at once. Add photos to the first message with POST /tickets/{id}/messages/{messageId}/photos.
+         * @description Up to 5 tickets open at once. A ticket about a delivery that is late starts as urgent. Add photos to the first message with POST /tickets/{id}/messages/{messageId}/photos.
          */
         post: {
             parameters: {
