@@ -61891,8 +61891,10 @@ export interface paths {
                                 acceptHours: number;
                                 /** @description After delivery, the customer has this long to report a problem; the shop's share waits for it */
                                 reportHours: number;
-                                /** @description Days a delivered order's print files are kept */
+                                /** @description Days after delivery the customer can open the order's print files; then they are deleted */
                                 filesDays: number;
+                                /** @description Hours after delivery the shop can still open them */
+                                shopFilesHours: number;
                                 /** @description Days a bank can take to show a refund */
                                 refundDays: number;
                                 /** @description Amount in paise. Taken from each withdrawal. */

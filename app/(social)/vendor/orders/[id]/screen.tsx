@@ -172,7 +172,7 @@ export function ShopOrderDetails<T extends ShopOrder | TeamOrder>({ order, desk,
 
   const steps = nextSteps(order).filter((status) => can(status === "rejected" ? "orders.reject" : "orders.move"));
   const closed = isClosed(order.status);
-  const kept = filesKept(order);
+  const kept = filesKept(order, "shop");
   const { address } = order;
   const partials = order.refunds.filter((r) => r.kind === "partial");
   const balance = team ? "the shop's available balance" : "your available balance";
@@ -318,7 +318,7 @@ export function ShopOrderDetails<T extends ShopOrder | TeamOrder>({ order, desk,
             downloading={downloading === file.id}
           />
         ))}
-        {!kept && order.status === "delivered" && <p className={styles.small}>Files are kept for 30 days after delivery.</p>}
+        {!kept && order.status === "delivered" && <p className={styles.small}>You can open files for 24 hours after delivery.</p>}
       </section>
 
       <section className={styles.section}>

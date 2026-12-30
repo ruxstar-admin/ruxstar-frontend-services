@@ -314,9 +314,9 @@ function OrderDetails({ order, onChanged }: { order: Order; onChanged: (order: O
           {order.note && <p className={styles.small}>{`Note: ${order.note}`}</p>}
         </div>
         {order.files.map((file) => (
-          <FileItem key={file.id} file={file} onOpen={filesKept(order) ? () => void openFile(file) : undefined} />
+          <FileItem key={file.id} file={file} onOpen={filesKept(order, "customer") ? () => void openFile(file) : undefined} />
         ))}
-        {!filesKept(order) && order.status === "delivered" && <p className={styles.small}>Files are kept for 30 days after delivery.</p>}
+        {!filesKept(order, "customer") && order.status === "delivered" && <p className={styles.small}>Files are kept for 7 days after delivery.</p>}
       </section>
 
       <section className={styles.section}>

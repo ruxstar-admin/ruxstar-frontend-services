@@ -33,7 +33,7 @@ export const vendorSummary = (t: PodTerms): { label: string; value: string }[] =
   { label: "Refunds", value: "In full if you turn it down, miss the time, or they cancel before you accept" },
   { label: "You're paid", value: `${t.reportHours} hours after delivery` },
   { label: "Withdrawals", value: `From ${money(t.minPayout)}, ${money(t.payoutFee)} each` },
-  { label: "Print files", value: `Kept ${t.filesDays} days after delivery` },
+  { label: "Print files", value: `You can open them for ${t.shopFilesHours} hours after delivery` },
 ];
 
 /** What a vendor agrees to by opening a print shop. Same as the app. */
@@ -50,5 +50,5 @@ export const vendorTerms = (t: PodTerms): Term[] => [
     text: `Your share is ready to withdraw ${t.reportHours} hours after delivery, so the customer can report a problem first. A report holds it until Ruxstar settles it.`,
   },
   { icon: "wallet", text: `You can withdraw once ${money(t.minPayout)} is available. Each withdrawal costs ${money(t.payoutFee)}.` },
-  { icon: "print", text: `Customers' print files are kept for ${t.filesDays} days after delivery, then deleted.` },
+  { icon: "print", text: `You can open a customer's print files for ${t.shopFilesHours} hours after delivery. The customer can for ${t.filesDays} days, then they're deleted.` },
 ];
