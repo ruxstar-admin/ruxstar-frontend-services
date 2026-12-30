@@ -10,7 +10,7 @@ import { FilterRow, FilterSelect } from "@/components/shop/FilterSelect";
 import { ShopCardSkeleton } from "@/components/shop/ShopCard";
 import { formError } from "@/lib/api/account";
 import { STORE_API, type Diet, type ProductFilters, type StoreFilters } from "@/lib/api/store";
-import { GROCERY_TYPE_LABEL, STORE_TYPE_LABEL, type StoreModule } from "@/lib/store";
+import { GROCERY_TYPE_LABEL, PRICE_RANGES, priceRange, STORE_TYPE_LABEL, type StoreModule } from "@/lib/store";
 import { useGroceryCategories } from "./grocery";
 import { ProductTile, StoreCard } from "./cards";
 import { DIET_LABEL, DIETS } from "./DietMark";
@@ -88,10 +88,10 @@ function Cards({ filters, module, onClear }: { filters: StoreFilters; module: St
   );
 }
 
-/** Grocery products in one aisle across stores, for Discover. */
-function Products({ filters }: { filters: ProductFilters }) {
+/** Products across shops for Discover: the Shopping page, or one grocery aisle. */
+function Products({ filters, module, onClear }: { filters: ProductFilters; module: StoreModule; onClear: () => void }) {
   const onSignedOut = useOnSignedOut();
-  const { items, loading, loadingMore, hasMore, error, more, reload } = usePages((cursor) => STORE_API.grocery.listProducts(filters, cursor), undefined, `aisle|${JSON.stringify(filters)}`);
+  const { items, loading, loadingMore, hasMore, error, more, reload } = usePages((cursor) => STORE_API[module].listProducts(filters, cursor), undefined, `aisle|${JSON.stringify(filters)}`);
   const sentinel = useNearEnd(more, hasMore && !error);
 
   useEffect(() => {
@@ -100,6 +100,19 @@ function Products({ filters }: { filters: ProductFilters }) {
 
   if (loading) return <p className={styles.faint}>Loading products…</p>;
   if (error && items.length === 0) return <Failed error={error} reload={reload} />;
+  if (items.length === 0 && module === "shop") {
+    return (
+      <NoMatches
+        title="No products match"
+        none={{ title: "No products yet", text: "Products from every shop on Ruxstar show up here as soon as they go on sale." }}
+        narrowed={Boolean(filters.q || filters.type || filters.priceMin || filters.priceMax || filters.inStock)}
+        city={filters.city}
+        onClear={onClear}
+      >
+        Try another category, price or word.
+      </NoMatches>
+    );
+  }
   if (items.length === 0) {
     return (
       <Empty title="Nothing in this aisle yet">
@@ -112,7 +125,7 @@ function Products({ filters }: { filters: ProductFilters }) {
       <ul className={store.products}>
         {items.map((p, i) => (
           <li key={p.id}>
-            <ProductTile product={p} eager={i < 4} />
+            <ProductTile product={p} eager={i < 4} across />
           </li>
         ))}
       </ul>
@@ -124,13 +137,17 @@ function Products({ filters }: { filters: ProductFilters }) {
 
 /**
  * Local shops or grocery stores for Discover: filter by kind and city; the search box matches names. Same as the app.
- * Grocery also has aisles: picking one shows that aisle's products across stores.
+ * Local shops open on Shopping, every shop's products in one place. Grocery also has aisles: picking one shows that aisle's products across stores.
  */
 export default function StoreResults({ q, city, onClear, module = "shop" }: ResultsProps & { module?: StoreModule }) {
   const [type, setType] = useKept(`${module}.type`, "");
   const [aisle, setAisle] = useKept(`${module}.aisle`, "");
   const [diet, setDiet] = useKept<Diet | "">(`${module}.diet`, "");
+  const [view, setView] = useKept<"products" | "shops">("shop.view", "products");
+  const [price, setPrice] = useKept("shop.price", "");
+  const [stock, setStock] = useKept("shop.stock", "");
   const categories = useGroceryCategories(module === "grocery");
+  const shopping = module === "shop" && view === "products";
 
   const words = WORDS[module];
   const where = { ...(q ? { q: q.slice(0, 60) } : {}), ...(city.length >= 2 ? { city: city.slice(0, 60) } : {}) };
@@ -138,6 +155,17 @@ export default function StoreResults({ q, city, onClear, module = "shop" }: Resu
   return (
     <>
       <FilterRow label={module === "grocery" ? "Grocery filters" : "Shop filters"}>
+        {module === "shop" && (
+          <FilterSelect
+            label="Show"
+            value={view}
+            onChange={setView}
+            options={[
+              { value: "products", label: "Products" },
+              { value: "shops", label: "Shops" },
+            ]}
+          />
+        )}
         {module === "grocery" && (
           <FilterSelect
             label="Aisle"
@@ -156,15 +184,46 @@ export default function StoreResults({ q, city, onClear, module = "shop" }: Resu
         )}
         {!aisle && (
           <FilterSelect
-            label={words.kind}
+            label={shopping ? "Category" : words.kind}
             value={type}
             onChange={setType}
-            options={[{ value: "", label: `All ${words.many}` }, ...TYPES[module].map(([value, label]) => ({ value, label }))]}
+            options={[{ value: "", label: shopping ? "All categories" : `All ${words.many}` }, ...TYPES[module].map(([value, label]) => ({ value, label }))]}
           />
         )}
+        {shopping && (
+          <>
+            <FilterSelect
+              label="Price"
+              value={price}
+              onChange={setPrice}
+              options={[{ value: "", label: "Any price" }, ...Object.entries(PRICE_RANGES).map(([value, r]) => ({ value, label: r.label }))]}
+            />
+            <FilterSelect
+              label="Stock"
+              value={stock}
+              onChange={setStock}
+              options={[
+                { value: "", label: "All products" },
+                { value: "in", label: "In stock only" },
+              ]}
+            />
+          </>
+        )}
       </FilterRow>
-      {aisle ? (
-        <Products key={`${where.q ?? ""}|${aisle}|${diet}|${where.city ?? ""}`} filters={{ ...where, category: aisle, inStock: true, ...(diet ? { diet } : {}) }} />
+      {shopping ? (
+        <Products
+          key={`${filters.q ?? ""}|${type}|${price}|${stock}|${filters.city ?? ""}`}
+          module="shop"
+          filters={{ ...filters, ...priceRange(price), ...(stock ? { inStock: true } : {}) }}
+          onClear={() => {
+            setType("");
+            setPrice("");
+            setStock("");
+            onClear();
+          }}
+        />
+      ) : aisle ? (
+        <Products module="grocery" onClear={onClear} key={`${where.q ?? ""}|${aisle}|${diet}|${where.city ?? ""}`} filters={{ ...where, category: aisle, inStock: true, ...(diet ? { diet } : {}) }} />
       ) : (
         <Cards
           key={`${module}|${filters.q ?? ""}|${type}|${filters.city ?? ""}`}

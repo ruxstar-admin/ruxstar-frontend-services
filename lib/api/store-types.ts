@@ -182,6 +182,10 @@ export interface ProductFilters {
   shop?: string;
   q?: string;
   inStock?: boolean;
+  /** Local shops only: products of one kind of shop. */
+  type?: string;
+  priceMin?: number;
+  priceMax?: number;
   /** Grocery only: an aisle's key. */
   category?: string;
   diet?: Diet;

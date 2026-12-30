@@ -203,7 +203,7 @@ const SEARCH_HINT: Partial<Record<BusinessModule, { placeholder: string; label: 
   coaching: { placeholder: "Course or institute", label: "Search courses" },
   turf: { placeholder: "Ground or business", label: "Search grounds" },
   stays: { placeholder: "PG, hostel or business", label: "Search PGs and hostels" },
-  shop: { placeholder: "Shop name", label: "Search shops" },
+  shop: { placeholder: "Product or shop", label: "Search products and shops" },
   grocery: { placeholder: "Store or product", label: "Search grocery stores" },
   gigs: { placeholder: "Gig or freelancer", label: "Search freelancers" },
   salon: { placeholder: "Salon, spa or business", label: "Search salons" },

@@ -41,7 +41,7 @@ export function ProductPhoto({ photo, title, eager, className = styles.square, o
 }
 
 /** A product in a store's grid, added to the cart right there: photo, title, the price with the MRP struck, "Sold out", and "Fresh" for perishable groceries. */
-export function ProductTile({ product, eager }: { product: ProductCard; eager?: boolean }) {
+export function ProductTile({ product, eager, across }: { product: ProductCard; eager?: boolean; /** Products from many shops: name the shop. */ across?: boolean }) {
   const many = product.mrpFrom !== null && product.mrpFrom < product.priceFrom;
   const kind = product.grocery ? "grocery" : "shop";
   return (
@@ -61,6 +61,7 @@ export function ProductTile({ product, eager }: { product: ProductCard; eager?: 
             {product.diet && <DietMark diet={product.diet} />}
             {product.title}
           </span>
+          {across && <span className={shop.faint}>{product.business.name}</span>}
           <PriceTag price={product.priceFrom} mrp={many ? null : product.mrpFrom} unit={product.unit} />
           {product.rating.count > 0 && (
             <span className={shop.faint}>

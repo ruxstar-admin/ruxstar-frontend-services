@@ -69,7 +69,7 @@ export function CategoryGrid({
             <span className={styles.categoryIcon}>
               <Icon name={iconOf(module)} size={28} />
             </span>
-            <span className={styles.categoryLabel}>{MODULE_LABEL[module]}</span>
+            <span className={styles.categoryLabel}>{module === "shop" ? "Shopping" : MODULE_LABEL[module]}</span>
             {beta.has(module) && <BetaTag />}
           </button>
         </li>

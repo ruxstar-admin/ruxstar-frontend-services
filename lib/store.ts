@@ -104,6 +104,17 @@ export const GROCERY_TYPE_LABEL: Record<string, string> = {
   fruits_vegetables: "Fruits & vegetables",
   dairy: "Dairy",
 };
+/** The Shopping page's price choices, in paise. Same on the website and the app. */
+export const PRICE_RANGES: Record<string, { label: string; priceMin?: number; priceMax?: number }> = {
+  under200: { label: "Under ₹200", priceMax: 19_999 },
+  to500: { label: "₹200 to ₹500", priceMin: 20_000, priceMax: 50_000 },
+  to1000: { label: "₹500 to ₹1,000", priceMin: 50_000, priceMax: 100_000 },
+  over1000: { label: "Over ₹1,000", priceMin: 100_001 },
+};
+export const priceRange = (key: string) => {
+  const { priceMin, priceMax } = PRICE_RANGES[key] ?? {};
+  return { ...(priceMin !== undefined ? { priceMin } : {}), ...(priceMax !== undefined ? { priceMax } : {}) };
+};
 export const storeTypeLabel = (type: string) => STORE_TYPE_LABEL[type] ?? GROCERY_TYPE_LABEL[type] ?? "Shop";
 
 export const STATUS: Record<StoreOrderStatus, { label: string; tone: "neutral" | "solid" | "success" | "warning" | "danger" }> = {
