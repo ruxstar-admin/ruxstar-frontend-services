@@ -25,7 +25,20 @@ interface Draft {
   balanceDueDays: string;
   fullDays: string;
   halfDays: string;
+  /** Rupees; empty when included in the price, or no deposit. */
+  electricity: string;
+  cleaning: string;
+  deposit: string;
 }
+
+/** Paise: ₹1 to ₹2,00,000, as the API allows. */
+const EXTRA_MAX = 2_00_000_00;
+const rupeesOf = (paise: number | null | undefined) => (paise ? String(paise / 100) : "");
+const paiseOf = (text: string) => (text.trim() ? Math.round(Number(text) * 100) : null);
+const extraOk = (text: string) => {
+  const p = paiseOf(text);
+  return p === null || (p >= 100 && p <= EXTRA_MAX);
+};
 
 const whole = (text: string) => (/^\d+$/.test(text.trim()) ? Number(text.trim()) : null);
 
@@ -44,6 +57,9 @@ function draftOf(rules: HallsRulesView, venue?: VendorVenue, at?: BusinessLocati
     balanceDueDays: String(venue?.terms.balanceDueDays ?? rules.balanceDueDays),
     fullDays: String(venue?.refunds.fullDays ?? rules.refundFullDays),
     halfDays: String(venue?.refunds.halfDays ?? rules.refundHalfDays),
+    electricity: rupeesOf(venue?.charges.electricity),
+    cleaning: rupeesOf(venue?.charges.cleaning),
+    deposit: rupeesOf(venue?.deposit),
   };
 }
 
@@ -61,6 +77,7 @@ function errorsOf(d: Draft, rules: HallsRulesView): Record<string, string> {
   const half = whole(d.halfDays);
   if (full === null || full < rules.minFullDays || full > rules.maxFullDays) e.fullDays = `From ${rules.minFullDays} to ${rules.maxFullDays} days`;
   if (half === null || (full !== null && half > full)) e.halfDays = "No more than the full refund days";
+  for (const f of ["electricity", "cleaning", "deposit"] as const) if (!extraOk(d[f])) e[f] = "From ₹1 to ₹2,00,000, or leave it empty";
   return e;
 }
 
@@ -72,6 +89,8 @@ const inputOf = (d: Draft): VenueInput => ({
   advancePercent: Number(d.advancePercent),
   balanceDueDays: Number(d.balanceDueDays),
   refunds: { fullDays: Number(d.fullDays), halfDays: Number(d.halfDays) },
+  charges: { electricity: paiseOf(d.electricity), cleaning: paiseOf(d.cleaning) },
+  deposit: paiseOf(d.deposit),
 });
 
 /** "Everything back from 30 days before the event, 50% from 7 days, nothing nearer." */
@@ -220,6 +239,38 @@ function Form({ rules, venue, businessId, at }: { rules: HallsRulesView; venue?:
         </div>
 
         <div className={vendor.field}>
+          <span className={vendor.label}>Extra charges and deposit</span>
+          <div className={vendor.pair} data-even>
+            <Input
+              label="Electricity (₹, optional)"
+              inputMode="decimal"
+              value={draft.electricity}
+              onChange={(e) => set("electricity", e.target.value.replace(/[^\d.]/g, "").slice(0, 9))}
+              hint="Empty when it’s in the hall’s price"
+              error={err("electricity")}
+            />
+            <Input
+              label="Cleaning (₹, optional)"
+              inputMode="decimal"
+              value={draft.cleaning}
+              onChange={(e) => set("cleaning", e.target.value.replace(/[^\d.]/g, "").slice(0, 9))}
+              hint="Empty when it’s in the hall’s price"
+              error={err("cleaning")}
+            />
+          </div>
+          <Input
+            label="Refundable deposit (₹, optional)"
+            inputMode="decimal"
+            value={draft.deposit}
+            onChange={(e) => set("deposit", e.target.value.replace(/[^\d.]/g, "").slice(0, 9))}
+            error={err("deposit")}
+          />
+          <p className={vendor.faint}>
+            Charges are added to every booking. The deposit is paid with the balance and Ruxstar holds it. It goes back 48 hours after the event, unless you report damage by then and Ruxstar agrees.
+          </p>
+        </div>
+
+        <div className={vendor.field}>
           <span className={vendor.label}>Refunds when customers cancel</span>
           <div className={vendor.pair} data-even>
             <Input
@@ -241,7 +292,7 @@ function Form({ rules, venue, businessId, at }: { rules: HallsRulesView; venue?:
           {full !== null && half !== null && half <= full && (
             <p className={vendor.faint}>{`Customers read: “${refundPreview(full, half, rules.halfPercent)}” If you cancel, they get everything back.`}</p>
           )}
-          {venue && venue.upcoming > 0 && <p className={vendor.faint}>Bookings already made keep the terms and refund rule they were booked with.</p>}
+          {venue && venue.upcoming > 0 && <p className={vendor.faint}>Bookings already made keep the terms, charges, deposit and refund rule they were booked with.</p>}
         </div>
 
         {failure && (

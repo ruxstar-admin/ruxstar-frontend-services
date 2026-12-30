@@ -97,6 +97,8 @@ export interface CourtView {
   name: string;
   sports: Sport[];
   slotMinutes: number;
+  /** Minutes kept free after every slot; 0 for none. */
+  gapMinutes: number;
   hours: Hours[];
   prices: Prices;
   addOns: AddOn[];
@@ -154,7 +156,7 @@ export interface DaySlot {
   state: PublicSlotState;
 }
 export interface DaySlots {
-  court: { id: string; name: string; slotMinutes: number; status: CourtStatus };
+  court: { id: string; name: string; slotMinutes: number; gapMinutes: number; status: CourtStatus };
   date: string;
   /** False when the court is closed that day. */
   open: boolean;
@@ -234,6 +236,8 @@ interface BookingFields {
   court: { id: string; name: string };
   business: { id: string; name: string };
   sport: Sport | null;
+  /** The booking this one plays on after. */
+  extends: { id: string; orderNo: number } | null;
   slotMinutes: number;
   addOns: { id: string; name: string; price: number; per: AddOnPer; quantity: number }[];
   weeks: number;
@@ -261,6 +265,19 @@ export interface Placed {
   booking: TurfBooking;
   checkoutUrl: string;
 }
+/** The slot right after a booking, while it can still be added. */
+export interface Extension {
+  slot: { startAt: string; endAt: string; start: string; end: string; price: number } | null;
+  platformFee: number;
+  total: number;
+  refundRule: string;
+  why: string | null;
+}
+export interface ExtendInput {
+  startAt: string;
+  expectedTotal: number;
+  returnTo: string;
+}
 export type MyBookingsView = "current" | "past";
 
 // The owner's setup.
@@ -286,10 +303,13 @@ export interface AddOnInput {
   price: number;
   per: AddOnPer;
 }
+/** Minutes kept free after every slot, to clean up or change over. */
+export type GapMinutes = 0 | 10 | 15 | 30;
 export interface CourtInput {
   name: string;
   sports: string[];
   slotMinutes: SlotMinutes;
+  gapMinutes?: GapMinutes;
   /** One entry per open weekday; leave a day out to close it. */
   hours: Hours[];
   prices: Prices;
@@ -412,6 +432,9 @@ export type ContractChecks = [
   Assert<Same<TurfBooking, Item<Data<paths["/v1/turf/orders"]["get"]>>>>,
   Assert<Same<TurfBooking, Data<paths["/v1/turf/orders/{id}"]["get"]>>>,
   Assert<Same<TurfBooking, Data<paths["/v1/turf/orders/{id}/cancel"]["post"]>>>,
+  Assert<Same<Extension, Data<paths["/v1/turf/orders/{id}/extension"]["get"]>>>,
+  Assert<Same<Placed, Data<paths["/v1/turf/orders/{id}/extend"]["post"]>>>,
+  Assert<Same<ExtendInput, Body<paths["/v1/turf/orders/{id}/extend"]["post"]>>>,
   Assert<Same<{ checkoutUrl: string }, Data<paths["/v1/turf/orders/{id}/pay"]["post"]>>>,
   Assert<Same<VendorGround, Item<Data<paths["/v1/vendor/businesses/{id}/grounds"]["get"]>>>>,
   Assert<Same<VendorGround, Data<paths["/v1/vendor/businesses/{id}/grounds"]["post"]>>>,

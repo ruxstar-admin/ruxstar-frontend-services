@@ -13,6 +13,8 @@ import type {
   DeskBooking,
   DeskBookingsView,
   DeskGround,
+  ExtendInput,
+  Extension,
   GroundCard,
   GroundDetail,
   GroundFilters,
@@ -120,6 +122,12 @@ export const payBooking = (id: string, returnTo: string) => one<{ checkoutUrl: s
 /** Leave out `occurrences` for every date still to come. */
 export const cancelBooking = (id: string, body: { occurrences?: number[]; reason?: string }, key: string) =>
   one<TurfBooking>("POST", `/v1/turf/orders/${enc(id)}/cancel`, { body, key });
+
+/** The slot right after the booking, or why there isn't one. */
+export const getExtension = (id: string) => one<Extension>("GET", `/v1/turf/orders/${enc(id)}/extension`);
+
+/** Books that slot as its own linked booking, held while it's paid. */
+export const extendBooking = (id: string, body: ExtendInput, key: string) => one<Placed>("POST", `/v1/turf/orders/${enc(id)}/extend`, { body, key });
 
 // The owner's setup.
 

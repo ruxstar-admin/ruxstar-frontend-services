@@ -18,6 +18,7 @@ import order from "@/components/shop/order.module.css";
 import events from "@/components/events/events.module.css";
 import styles from "@/components/turf/turf.module.css";
 import { PendingPayment } from "@/components/shop/PendingPayment";
+import { PlayLonger } from "@/components/turf/PlayLonger";
 
 /** While it waits for payment, each look also asks Cashfree whether it was paid. */
 const POLL_MS = 8000;
@@ -145,6 +146,11 @@ function BookingView({ item, fresh, onChanged }: { item: TurfBooking; fresh: boo
           <p className={order.small}>{[item.court.name, item.sport?.name].filter(Boolean).join(" · ")}</p>
           <p className={order.small}>{item.weeks > 1 ? `Weekly, ${weeksText(item.weeks)}` : whenText(item.firstAt, item.occurrences[0]!.endAt)}</p>
           <p className={order.small}>{`${item.ground.address}, ${item.ground.city}`}</p>
+          {item.extends && (
+            <p className={order.small}>
+              <Link href={`/bookings/${item.extends.id}`}>{`Plays on after booking #${item.extends.orderNo}`}</Link>
+            </p>
+          )}
         </div>
         <Tag tone={status.tone}>{status.label}</Tag>
       </div>
@@ -182,6 +188,8 @@ function BookingView({ item, fresh, onChanged }: { item: TurfBooking; fresh: boo
           {`Pay ${money(total)}`}
         </Button>
       )}
+
+      {confirmed && item.occurrences.some((o) => o.status === "booked" && Date.parse(o.endAt) > now) && <PlayLonger item={item} />}
 
       {confirmed && (
         <a

@@ -8,7 +8,7 @@ import { Back, Failed, Loading } from "@/components/vendor/parts";
 import { useLoad } from "@/components/vendor/use-load";
 import { formError } from "@/lib/api/account";
 import { keepIdempotencyKey, newIdempotencyKey } from "@/lib/api/client";
-import { addCourt, listSports, removeCourt, turfRules, updateCourt, vendorGround, type CourtInput, type CourtView, type Hours, type SlotMinutes, type Sport, type TurfRulesView, type VendorGround } from "@/lib/api/turf";
+import { addCourt, listSports, removeCourt, turfRules, updateCourt, vendorGround, type CourtInput, type CourtView, type Hours, type GapMinutes, type SlotMinutes, type Sport, type TurfRulesView, type VendorGround } from "@/lib/api/turf";
 import { DAY_LONG, HALF_HOURS, slotLengthText, WEEK } from "@/lib/turf";
 import { PricesFields, pricesDraftOf, pricesErrors, pricesOf, type PricesDraft } from "./PricesFields";
 import vendor from "@/components/vendor/vendor.module.css";
@@ -25,10 +25,13 @@ interface Draft {
   name: string;
   sports: string[];
   slotMinutes: SlotMinutes;
+  gapMinutes: GapMinutes;
   days: Record<number, DayDraft>;
   prices: PricesDraft;
   live: boolean;
 }
+
+const GAPS: GapMinutes[] = [0, 10, 15, 30];
 
 const minutes = (clock: string) => Number(clock.slice(0, 2)) * 60 + Number(clock.slice(3, 5));
 
@@ -42,6 +45,7 @@ function draftOf(rules: TurfRulesView, court?: CourtView): Draft {
     name: court?.name ?? "",
     sports: court?.sports.map((s) => s.key) ?? [],
     slotMinutes: (court?.slotMinutes as SlotMinutes | undefined) ?? (rules.slotLengths.includes(60) ? 60 : rules.slotLengths[0]),
+    gapMinutes: (court?.gapMinutes ?? 0) as GapMinutes,
     days,
     prices: pricesDraftOf(court),
     live: court ? court.status === "live" : true,
@@ -63,7 +67,7 @@ function errorsOf(d: Draft, rules: TurfRulesView): Record<string, string> {
 
 function inputOf(d: Draft): CourtInput {
   const { prices, addOns } = pricesOf(d.prices);
-  return { name: d.name.trim(), sports: d.sports, slotMinutes: d.slotMinutes, hours: hoursOf(d), prices, addOns, status: d.live ? "live" : "paused" };
+  return { name: d.name.trim(), sports: d.sports, slotMinutes: d.slotMinutes, gapMinutes: d.gapMinutes, hours: hoursOf(d), prices, addOns, status: d.live ? "live" : "paused" };
 }
 
 function DayRow({ day, value, error, onChange }: { day: number; value: DayDraft; error?: string; onChange: (next: DayDraft) => void }) {
@@ -197,13 +201,27 @@ function Form({ rules, sports, ground, court }: { rules: TurfRulesView; sports: 
         </div>
 
         <div className={vendor.field}>
+          <span id="court-gap" className={vendor.label}>
+            Cleaning gap after each slot
+          </span>
+          <div className={vendor.chips} role="radiogroup" aria-labelledby="court-gap">
+            {GAPS.map((m) => (
+              <button key={m} type="button" role="radio" className={vendor.chip} aria-checked={draft.gapMinutes === m} aria-pressed={draft.gapMinutes === m} onClick={() => set("gapMinutes", m)}>
+                {m ? `${m} min` : "None"}
+              </button>
+            ))}
+          </div>
+          <p className={vendor.faint}>The court stays free for this long after every slot, to clean up or change over.</p>
+        </div>
+
+        <div className={vendor.field}>
           <span className={vendor.label}>Open hours</span>
           <ul className={styles.hours}>
             {WEEK.map((day) => (
               <DayRow key={day} day={day} value={draft.days[day]} error={shownErrors[`day${day}`]} onChange={(next) => set("days", { ...draft.days, [day]: next })} />
             ))}
           </ul>
-          {court && ground.upcoming > 0 && <p className={vendor.faint}>Hours or slot length can’t change in a way that leaves a booked slot outside them.</p>}
+          {court && ground.upcoming > 0 && <p className={vendor.faint}>Hours, slot length or the gap can’t change in a way that leaves a booked slot outside them.</p>}
         </div>
 
         <PricesFields draft={draft.prices} onChange={(next) => set("prices", next)} errors={shownErrors} rules={rules} hours={hoursOf(draft)} slotMinutes={draft.slotMinutes} />

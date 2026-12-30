@@ -153,6 +153,12 @@ export const vendorGymHref = (id: string) => `/vendor/gyms/${id}`;
 export const deskHref = (gymId: string) => `/desk/gym/${gymId}`;
 export const deskMemberHref = (id: string) => `/desk/gym/members/${id}`;
 
+/** "Paid ₹1,500 in cash at the gym", for members added by the desk. */
+export function offlineText(o: { paid: number | null; method: "cash" | "upi" | "card" | null }): string {
+  const how = o.method === "cash" ? " in cash" : o.method === "upi" ? " by UPI" : o.method === "card" ? " by card" : "";
+  return o.paid ? `Paid ${money(o.paid)}${how} at the gym` : `Paid${how} at the gym`;
+}
+
 export const isPlanKind = (value: string | undefined): value is PlanKind => !!value && (PLAN_KINDS as string[]).includes(value);
 export const isDay = (value: string | undefined): value is string => !!value && /^\d{4}-\d{2}-\d{2}$/.test(value);
 

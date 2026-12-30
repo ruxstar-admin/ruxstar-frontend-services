@@ -151,13 +151,13 @@ export interface PickSlot {
 }
 
 export const isPickable = (slot: Pick<PickSlot, "state">) => slot.state === "free" || slot.state === "peak";
-const touches = (a: PickSlot, b: PickSlot) => endMinutes(a.end) === minutesOf(b.start);
+const touches = (a: PickSlot, b: PickSlot, gapMinutes: number) => endMinutes(a.end) + gapMinutes === minutesOf(b.start);
 
 /**
  * The selection after tapping `key`. A slot next to the selection extends it, any other slot starts again, tapping either
  * end shrinks it, and tapping one in the middle ends the selection there. `slots` and `selected` are in time order.
  */
-export function toggleSlot(slots: readonly PickSlot[], selected: readonly string[], key: string): string[] {
+export function toggleSlot(slots: readonly PickSlot[], selected: readonly string[], key: string, gapMinutes = 0): string[] {
   const at = slots.findIndex((s) => s.key === key);
   const slot = slots[at];
   if (!slot || !isPickable(slot)) return [...selected];
@@ -170,8 +170,8 @@ export function toggleSlot(slots: readonly PickSlot[], selected: readonly string
     if (at === first) return selected.slice(1);
     return selected.slice(0, at - first);
   }
-  if (at === last + 1 && touches(slots[last]!, slot)) return [...selected, key];
-  if (at === first - 1 && touches(slot, slots[first]!)) return [key, ...selected];
+  if (at === last + 1 && touches(slots[last]!, slot, gapMinutes)) return [...selected, key];
+  if (at === first - 1 && touches(slot, slots[first]!, gapMinutes)) return [key, ...selected];
   return [key];
 }
 
@@ -179,7 +179,7 @@ export function toggleSlot(slots: readonly PickSlot[], selected: readonly string
  * The selection still valid after the slots reload: the first back-to-back run of picked slots still free. The same array
  * when nothing changed, so it can be worked out during render.
  */
-export function keepSelection(slots: readonly PickSlot[], selected: string[]): string[] {
+export function keepSelection(slots: readonly PickSlot[], selected: string[], gapMinutes = 0): string[] {
   const kept: string[] = [];
   let prev: PickSlot | undefined;
   for (const slot of slots) {
@@ -187,7 +187,7 @@ export function keepSelection(slots: readonly PickSlot[], selected: string[]): s
       if (kept.length) break;
       continue;
     }
-    if (!isPickable(slot) || (prev && !touches(prev, slot))) break;
+    if (!isPickable(slot) || (prev && !touches(prev, slot, gapMinutes))) break;
     kept.push(slot.key);
     prev = slot;
   }

@@ -163,6 +163,27 @@ export interface VenueFilters {
   maxPrice?: number;
   /** A bookable hall has a session free that day. */
   date?: string;
+  parking?: boolean;
+  ac?: boolean;
+  catering?: boolean;
+}
+
+/** Added to every booking; null: included in the hall's price. Paise. */
+export interface VenueCharges {
+  electricity: number | null;
+  cleaning: number | null;
+}
+
+/** The refundable deposit on a booking: due with the last payment, back 48 hours after the event unless Ruxstar agrees there was damage. */
+export interface HallDeposit {
+  amount: number;
+  state: "due" | "held" | "claimed" | "returned";
+  paidAt: string | null;
+  returnAt: string | null;
+  claim: { amount: number; reason: string; at: string } | null;
+  /** What the venue was given of it for damage. */
+  kept: number;
+  note: string | null;
 }
 
 export interface VenueDetail extends VenueCard {
@@ -173,6 +194,8 @@ export interface VenueDetail extends VenueCard {
   hallList: HallView[];
   packages: PackageView[];
   addOns: AddOnView[];
+  charges: VenueCharges;
+  deposit: number | null;
   terms: { advancePercent: number; balanceDueDays: number; text: string };
   refunds: { fullDays: number; halfDays: number; halfPercent: number };
   /** The refund rule in one sentence. */
@@ -278,8 +301,11 @@ interface BookingFields {
   addOns: { id: string; name: string; price: number }[];
   /** `outside`: `price` is the royalty to the venue, 0 when free. */
   services: { id: string; name: string; by: "venue" | "outside"; price: number; basis: RoyaltyBasis | null }[];
+  charges: { kind: "electricity" | "cleaning"; price: number }[];
+  /** Apart from the price and `payment.paid`; in `payment.due` while it's to be paid. */
+  deposit: HallDeposit | null;
   note: string | null;
-  price: { hall: number; catering: number; addOns: number; services: number; items: number; discount: number; platformFee: number; total: number };
+  price: { hall: number; catering: number; addOns: number; services: number; charges: number; items: number; discount: number; platformFee: number; total: number };
   coupon: AppliedCoupon | null;
   payment: {
     advance: number;
@@ -369,6 +395,8 @@ export interface VenueInput {
   advancePercent?: number;
   balanceDueDays?: number;
   refunds?: { fullDays: number; halfDays: number };
+  charges?: VenueCharges;
+  deposit?: number | null;
 }
 export type VenuePatch = Partial<VenueInput>;
 export interface SessionInput {
@@ -477,10 +505,30 @@ export interface DeskBooking extends BookingFields {
   canCancel: boolean;
   /** The balance is overdue: cancelling refunds what the customer would get cancelling today. */
   canCancelUnpaid: boolean;
+  /** The event is over and the deposit hasn't gone back: damage can be reported. */
+  canClaimDeposit: boolean;
+}
+export interface DepositClaimInput {
+  amount: number;
+  reason: string;
 }
 export type DeskBookingsView = "upcoming" | "past" | "all";
 
 // The console.
+
+/** A deposit a venue asked to keep part of. */
+export interface ConsoleDeposit {
+  id: string;
+  orderNo: number;
+  venue: { id: string; name: string };
+  hall: string;
+  business: BusinessRef;
+  customer: { id: string; name: string };
+  endAt: string;
+  deposit: HallDeposit;
+}
+/** open: waiting for a decision. */
+export type DepositsView = "open" | "decided";
 
 export interface ConsoleVenue extends VenueCard {
   status: VenueStatus;
@@ -573,6 +621,11 @@ export type ContractChecks = [
   Assert<Same<AcceptVisitInput, Body<paths["/v1/halls/desk/visits/{id}/accept"]["post"]>>>,
   Assert<Same<Visit, Data<paths["/v1/halls/desk/visits/{id}/decline"]["post"]>>>,
   Assert<Same<{ note: string }, Body<paths["/v1/halls/desk/visits/{id}/decline"]["post"]>>>,
+  Assert<Same<DeskBooking, Data<paths["/v1/halls/desk/orders/{id}/deposit-claim"]["post"]>>>,
+  Assert<Same<DepositClaimInput, Body<paths["/v1/halls/desk/orders/{id}/deposit-claim"]["post"]>>>,
+  Assert<Same<ConsoleDeposit, Item<Data<paths["/v1/ruxstar/halls/deposits"]["get"]>>>>,
+  Assert<Same<ConsoleDeposit, Data<paths["/v1/ruxstar/halls/deposits/{id}/decide"]["post"]>>>,
+  Assert<Same<{ keep: number; note: string }, Body<paths["/v1/ruxstar/halls/deposits/{id}/decide"]["post"]>>>,
   Assert<Same<ConsoleVenue, Item<Data<paths["/v1/ruxstar/halls/venues"]["get"]>>>>,
   Assert<Same<ConsoleVenueDetail, Data<paths["/v1/ruxstar/halls/venues/{id}"]["get"]>>>,
   Assert<Same<{ venue: VendorVenue; refunded: number }, Data<paths["/v1/ruxstar/halls/venues/{id}/take-down"]["post"]>>>,

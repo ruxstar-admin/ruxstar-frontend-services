@@ -30,8 +30,10 @@ import {
   priceFromText,
   rangeText,
   SESSION_LABEL,
+  visitHref,
+  ROYALTY_NOTE,
   termsLine,
-  visitHref, ROYALTY_NOTE } from "@/lib/halls";
+} from "@/lib/halls";
 import { ServiceRules } from "./Services";
 import { MonthGrid, useHallCalendar } from "./MonthGrid";
 import shop from "@/components/shop/shop.module.css";

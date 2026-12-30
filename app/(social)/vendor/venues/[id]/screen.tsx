@@ -11,7 +11,7 @@ import { formError } from "@/lib/api/account";
 import { ApiError, keepIdempotencyKey, newIdempotencyKey } from "@/lib/api/client";
 import { addVenuePhoto, deleteVenue, publishVenue, removeVenuePhoto, vendorVenue, type VendorVenue } from "@/lib/api/halls";
 import { money } from "@/lib/api/shops";
-import { AMENITY_LABEL, capacityText, deskHref, FOOD_LABEL, KIND_LABEL, MAX_PHOTOS, plateText, termsLine, VENUE_STATUS, vendorVenueHref, venueHref } from "@/lib/halls";
+import { AMENITY_LABEL, capacityText, deskHref, FOOD_LABEL, KIND_LABEL, MAX_PHOTOS, plateText, VENUE_STATUS, vendorVenueHref, venueHref } from "@/lib/halls";
 import { shrinkPhoto } from "@/lib/photo";
 import vendor from "@/components/vendor/vendor.module.css";
 import events from "@/components/events/events.module.css";
@@ -91,7 +91,7 @@ function Dashboard({ venue, setVenue, reload, fresh }: { venue: VendorVenue; set
         <div className={vendor.identity}>
           <h1 className={vendor.title}>{venue.name}</h1>
           <span className={vendor.muted}>{`${venue.venue.address}, ${venue.venue.city}`}</span>
-          <span className={vendor.muted}>{termsLine(venue.terms)}</span>
+          <span className={vendor.muted}>{venue.terms.text}</span>
           <span className={vendor.muted}>{venue.refundRule}</span>
         </div>
         <Tag tone={status.tone}>{status.label}</Tag>
@@ -283,7 +283,7 @@ function Dashboard({ venue, setVenue, reload, fresh }: { venue: VendorVenue; set
       <ul className={vendor.rows}>
         {!draft && <Row href={deskHref(venue.id)} icon="calendar" title="Calendar" subtitle="Each month’s bookings, block dates, site visits" />}
         {!draft && <Row href={`${deskHref(venue.id)}/bookings`} icon="receipt" title="Bookings" subtitle="Upcoming and past, with payments and customers" />}
-        {!removed && <Row href={`${here}/edit`} icon="edit" title="Edit details" subtitle="Name, address, amenities, advance, balance and refund days" />}
+        {!removed && <Row href={`${here}/edit`} icon="edit" title="Edit details" subtitle="Name, address, amenities, advance, balance, charges, deposit and refund days" />}
         {!draft && <Row href={venueHref(venue.id)} icon="hall" title="See it as customers do" subtitle="The public page with halls, dates and reviews" />}
         <Row href={`/vendor/businesses/${venue.business.id}/team`} icon="shield" title="Team" subtitle="Invite staff to your team and choose what they can do" />
       </ul>

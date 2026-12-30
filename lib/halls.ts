@@ -4,6 +4,7 @@ import type {
   AddOnView,
   Amenity,
   Food,
+  HallDeposit,
   HallStatus,
   LiveOrPaused,
   PackageKind,
@@ -12,12 +13,13 @@ import type {
   RoyaltyBasis,
   ServiceView,
   SessionName,
+  VenueCharges,
   VenueDetail,
   VenueStatus,
   VisitStatus,
 } from "@/lib/api/halls";
 import { money } from "@/lib/api/shops";
-import { fromIst } from "@/lib/events";
+import { dayText, fromIst } from "@/lib/events";
 import { clockText, weekdayOf } from "@/lib/turf";
 
 export { addDays, clockText, dayLong, dayShort, directionsUrl, rangeText, weekdayOf } from "@/lib/turf";
@@ -142,11 +144,38 @@ export function plateText(p: Pick<PackageView, "platePrice" | "minPlates">): str
 /** "Seats 300 · up to 500 guests". */
 export const capacityText = (h: { seated: number; floating: number }) => `Seats ${h.seated.toLocaleString("en-IN")} · up to ${plural(h.floating, "guest")}`;
 
+export type ChargeKind = "electricity" | "cleaning";
+export const CHARGE_LABEL: Record<ChargeKind, string> = { electricity: "Electricity", cleaning: "Cleaning" };
+
+export const chargesOf = (c?: VenueCharges): { kind: ChargeKind; price: number }[] =>
+  (["electricity", "cleaning"] as const).flatMap((kind) => (c?.[kind] ? [{ kind, price: c[kind] }] : []));
+
+/** When a deposit goes back, the same words as the app. */
+export const DEPOSIT_RULE = "It comes back 48 hours after the event, unless Ruxstar agrees there was damage.";
+
+/** Where a booking's deposit stands, for the customer or the venue. */
+export function depositText(d: HallDeposit, viewer: "customer" | "venue"): string {
+  if (d.state === "due") return `${money(d.amount)} to pay. ${DEPOSIT_RULE}`;
+  if (d.state === "held") return d.returnAt ? `Ruxstar holds ${money(d.amount)}. It goes back on ${dayText(d.returnAt)}, unless Ruxstar agrees there was damage.` : `Ruxstar holds ${money(d.amount)}. ${DEPOSIT_RULE}`;
+  if (d.state === "claimed") {
+    const asked = d.claim ? `${money(d.claim.amount)} for damage: “${d.claim.reason}”` : "part of it for damage";
+    return `${viewer === "customer" ? "The venue" : "You"} asked to keep ${asked}. Ruxstar is checking and will decide.`;
+  }
+  const note = d.note ? ` Ruxstar’s note: “${d.note}”` : "";
+  if (d.kept <= 0) return `${money(d.amount)} went back${viewer === "customer" ? " to how you paid" : " to the customer"}.${note}`;
+  const back = d.amount - d.kept;
+  return `${viewer === "customer" ? "The venue" : "You"} kept ${money(d.kept)} for damage${back > 0 ? ` and ${money(back)} went back${viewer === "customer" ? " to how you paid" : " to the customer"}` : ""}.${note}`;
+}
+
 export interface Breakdown {
   hall: number;
   plates: number;
   catering: number;
   addOns: number;
+  /** What the venue adds to every booking: electricity, cleaning. */
+  charges: { kind: ChargeKind; price: number }[];
+  /** Refundable, apart from the total; paid with the last payment. */
+  deposit: number;
   items: number;
   discount: number;
   platformFee: number;
@@ -167,6 +196,8 @@ export function breakdownOf(input: {
   guests: number | null;
   addOns: readonly Pick<AddOnView, "price">[];
   services?: readonly { price: number }[];
+  charges?: VenueCharges;
+  deposit?: number | null;
   discount: number;
   platformFee: number;
   terms: { advancePercent: number; balanceDueDays: number };
@@ -176,12 +207,14 @@ export function breakdownOf(input: {
   const catering = plates * (input.pkg?.platePrice ?? 0);
   const addOns = input.addOns.reduce((s, a) => s + a.price, 0);
   const services = (input.services ?? []).reduce((s, x) => s + x.price, 0);
-  const items = input.hallPrice + catering + addOns + services;
+  const charges = chargesOf(input.charges);
+  const deposit = input.deposit ?? 0;
+  const items = input.hallPrice + catering + addOns + services + charges.reduce((s, c) => s + c.price, 0);
   const supply = items - input.discount;
   const total = supply + input.platformFee;
   const dueAt = Date.parse(fromIst(input.date, input.start)) - input.terms.balanceDueDays * 86_400_000;
   const later = input.terms.advancePercent < 100 && (input.now ?? Date.now()) < dueAt ? supply - Math.round((supply * input.terms.advancePercent) / 100) : 0;
-  const base = { hall: input.hallPrice, plates, catering, addOns, items, discount: input.discount, platformFee: input.platformFee, total };
+  const base = { hall: input.hallPrice, plates, catering, addOns, charges, deposit, items, discount: input.discount, platformFee: input.platformFee, total };
   if (later <= 0) return { ...base, advance: total, balance: 0, balanceDueAt: null };
   return { ...base, advance: total - later, balance: later, balanceDueAt: new Date(dueAt).toISOString() };
 }

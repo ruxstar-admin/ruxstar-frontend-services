@@ -200,6 +200,8 @@ export interface Freeze {
   endedEarly: boolean;
 }
 
+export type PaidBy = "cash" | "upi" | "card";
+
 interface MembershipFields {
   id: string;
   orderNo: number;
@@ -207,6 +209,8 @@ interface MembershipFields {
   state: MembershipState;
   gym: { id: string; name: string; address: string; city: string; point: Point | null; photo: GymPhoto | null; suspended: boolean };
   business: BusinessRef;
+  /** Paid at the gym, not on Ruxstar: `price` is 0 and there are no Ruxstar invoices. */
+  offline: { paid: number | null; method: PaidBy | null } | null;
   plan: { kind: PlanKind; label: string; price: number; freezeDays: number; days: number };
   startDate: string;
   endDate: string;
@@ -274,6 +278,16 @@ export interface DeskGym {
   status: GymStatus;
   owner: boolean;
   permissions: string[];
+}
+
+/** Someone who joined and paid at the gym. */
+export interface OfflineMemberInput {
+  name: string;
+  phone: string;
+  plan: PlanKind;
+  startDate: string;
+  paid?: number | null;
+  method?: PaidBy | null;
 }
 
 export interface DeskMembership extends MembershipFields {
@@ -391,6 +405,8 @@ export type ContractChecks = [
   Assert<Same<V, Data<paths["/v1/vendor/gym/gyms/{id}/publish"]["post"]>>>,
   Assert<Same<DeskGym, Item<Data<paths["/v1/gym/desk/gyms"]["get"]>>>>,
   Assert<Same<DeskMembership, Item<Data<paths["/v1/gym/desk/gyms/{id}/members"]["get"]>>>>,
+  Assert<Same<DeskMembership, Data<paths["/v1/gym/desk/gyms/{id}/members"]["post"]>>>,
+  Assert<Same<OfflineMemberInput, Body<paths["/v1/gym/desk/gyms/{id}/members"]["post"]>>>,
   Assert<Same<{ view?: MembersView }, Omit<Query<paths["/v1/gym/desk/gyms/{id}/members"]["get"]>, "cursor" | "limit">>>,
   Assert<Same<DeskMembership, Data<paths["/v1/gym/desk/orders/{id}"]["get"]>>>,
   Assert<Same<CheckinResult, Data<paths["/v1/gym/desk/gyms/{id}/checkins"]["post"]>>>,

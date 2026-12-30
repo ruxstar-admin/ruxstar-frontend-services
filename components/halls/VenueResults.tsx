@@ -16,6 +16,15 @@ import social from "@/components/social/social.module.css";
 import { useKept } from "@/lib/kept";
 import styles from "@/components/shop/shop.module.css";
 
+/** What the venue has: one of these, or together. */
+const HAS = [
+  { value: "", label: "Anything" },
+  { value: "parking", label: "Parking" },
+  { value: "ac", label: "AC" },
+  { value: "catering", label: "Catering" },
+  { value: "parking,ac", label: "Parking and AC" },
+  { value: "parking,ac,catering", label: "All three" },
+] as const;
 const GUESTS = ["50", "100", "200", "300", "500", "1000"] as const;
 /** Rupees, against each venue's cheapest session. */
 const BUDGETS = ["25000", "50000", "100000", "200000"] as const;
@@ -53,7 +62,7 @@ function Cards({ filters, onClear }: { filters: VenueFilters; onClear: () => voi
       <NoMatches
         title="No venues match"
         none={{ title: "No venues yet", text: "Function halls and banquet halls on Ruxstar show up here as soon as they open for bookings." }}
-        narrowed={Boolean(filters.q || filters.guests || filters.date || filters.maxPrice)}
+        narrowed={Boolean(filters.q || filters.guests || filters.date || filters.maxPrice || filters.parking || filters.ac || filters.catering)}
         city={filters.city}
         onClear={onClear}
       >
@@ -89,6 +98,7 @@ export default function VenueResults({ q, city, onClear }: ResultsProps) {
   const [guests, setGuests] = useKept("halls.guests", "");
   const [date, setDate] = useKept("halls.date", "");
   const [price, setPrice] = useKept("halls.price", "");
+  const [has, setHas] = useKept<(typeof HAS)[number]["value"]>("halls.has", "");
   const [today] = useState(() => istToday());
 
   const filters: VenueFilters = {
@@ -97,6 +107,7 @@ export default function VenueResults({ q, city, onClear }: ResultsProps) {
     ...(guests ? { guests: Number(guests) } : {}),
     ...(date && date >= today ? { date } : {}),
     ...(price ? { maxPrice: Number(price) * 100 } : {}),
+    ...Object.fromEntries(has.split(",").filter(Boolean).map((k) => [k, true])),
   };
   return (
     <>
@@ -119,14 +130,16 @@ export default function VenueResults({ q, city, onClear }: ResultsProps) {
           onChange={setPrice}
           options={[{ value: "", label: "Any price" }, ...BUDGETS.map((b) => ({ value: b, label: `Up to ${money(Number(b) * 100)}` }))]}
         />
+        <FilterSelect label="Has" value={has} onChange={setHas} options={HAS} />
       </FilterRow>
       <Cards
-        key={`${filters.q ?? ""}|${filters.city ?? ""}|${guests}|${filters.date ?? ""}|${price}`}
+        key={`${filters.q ?? ""}|${filters.city ?? ""}|${guests}|${filters.date ?? ""}|${price}|${has}`}
         filters={filters}
         onClear={() => {
           setGuests("");
           setDate("");
           setPrice("");
+          setHas("");
           onClear();
         }}
       />

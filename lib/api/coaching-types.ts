@@ -71,6 +71,8 @@ export interface CourseCard {
   availability?: "open" | "full" | "closed";
   nextStart: string | null;
   demo: { fee: number; free: boolean } | null;
+  /** From where you asked; only on a nearby search. */
+  distanceKm?: number;
 }
 
 export interface CourseFilters {
@@ -78,6 +80,13 @@ export interface CourseFilters {
   category?: CourseCategory;
   online?: boolean;
   city?: string;
+  /** With a batch that has class on Saturday or Sunday. */
+  weekend?: boolean;
+  /** Around this point, nearest first. */
+  lat?: number;
+  lng?: number;
+  /** 1 to 50. */
+  radiusKm?: number;
 }
 
 export interface BatchView {

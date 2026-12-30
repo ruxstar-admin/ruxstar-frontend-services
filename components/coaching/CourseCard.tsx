@@ -62,7 +62,7 @@ export function CourseCard({ course, eager, index }: { course: Card; eager?: boo
         <span className={events.cardFacts}>
           <span>
             <Icon name={course.mode === "online" ? "play" : "map-pin"} size={14} />
-            {placeLine(course)}
+            {course.distanceKm !== undefined ? `${course.distanceKm < 1 ? "Under 1" : course.distanceKm.toFixed(1)} km · ${placeLine(course)}` : placeLine(course)}
           </span>
           <span className={events.cardPrice} data-free={course.feeFrom === 0 || undefined}>
             {feeLine(course)}

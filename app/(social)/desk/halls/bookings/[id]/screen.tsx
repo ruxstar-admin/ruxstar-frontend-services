@@ -9,13 +9,14 @@ import { useLoad } from "@/components/vendor/use-load";
 import { useHallsDesk } from "@/components/halls/desk";
 import { PriceLine } from "@/components/turf/booking";
 import { useActionKey } from "@/components/turf/desk";
+import { DamageBox, DepositBox } from "@/components/halls/Deposit";
 import { BookedServices } from "@/components/halls/Services";
 import { formError } from "@/lib/api/account";
 import { ApiError } from "@/lib/api/client";
 import { deskBooking, deskCancel, deskCancelUnpaid, type DeskBooking } from "@/lib/api/halls";
 import { money } from "@/lib/api/shops";
 import { offerWord } from "@/lib/coupons";
-import { BOOKING_STATUS, dayShort, dayText, deskHref, FOOD_LABEL, monthOf, PAYMENT_LABEL, plural, rangeText, SESSION_LABEL, timeText } from "@/lib/halls";
+import { BOOKING_STATUS, CHARGE_LABEL, dayShort, dayText, deskHref, FOOD_LABEL, monthOf, PAYMENT_LABEL, plural, rangeText, SESSION_LABEL, timeText } from "@/lib/halls";
 import order from "@/components/shop/order.module.css";
 import events from "@/components/events/events.module.css";
 
@@ -51,7 +52,7 @@ function CancelBox({ item, kind, onChanged, onClose }: { item: DeskBooking; kind
       <p className={order.small}>
         {unpaid
           ? `The balance of ${money(item.payment.due)} wasn’t paid by the due date. The customer gets back what cancelling it themselves today would give, by the booking’s refund rule, and the rest stays with you.`
-          : `${money(item.payment.paid)} goes back to the customer, platform fee included. The date opens up for others.`}
+          : `${money(item.payment.paid)} goes back to the customer, platform fee included${item.deposit?.state === "held" ? `, and the ${money(item.deposit.amount)} deposit too` : ""}. The date opens up for others.`}
       </p>
       <TextArea
         label={unpaid ? "Tell the customer why (optional)" : "Tell the customer why"}
@@ -116,7 +117,7 @@ function BookingView({ item, onChanged }: { item: DeskBooking; onChanged: (next:
       )}
       {item.status === "confirmed" && item.payment.due > 0 && item.payment.balanceDueAt && (
         <div className={order.news}>
-          <strong>{item.payment.overdue ? "The balance is overdue" : `${money(item.payment.due)} balance to come`}</strong>
+          <strong>{item.payment.overdue ? "The balance is overdue" : `${money(item.payment.due)} ${item.deposit?.state === "due" ? "balance and deposit" : "balance"} to come`}</strong>
           <p className={order.small}>
             {item.payment.overdue
               ? `${money(item.payment.due)} was due by ${dayText(item.payment.balanceDueAt)}. You can cancel it, refunding what the customer would get cancelling today, or wait for them to pay.`
@@ -133,6 +134,9 @@ function BookingView({ item, onChanged }: { item: DeskBooking; onChanged: (next:
           <p className={order.small}>{r.status === "done" ? `${money(r.amount)} refunded to the customer.` : `Refunding ${money(r.amount)} to the customer…`}</p>
         </div>
       ))}
+
+      {item.deposit && <DepositBox deposit={item.deposit} viewer="venue" />}
+      {item.canClaimDeposit && mayCancel && <DamageBox item={item} onChanged={onChanged} />}
 
       <section className={order.section}>
         <h2 className={order.overline}>{item.guests !== null ? `Booked · ${plural(item.guests, "guest")}` : "Booked"}</h2>
@@ -168,6 +172,9 @@ function BookingView({ item, onChanged }: { item: DeskBooking; onChanged: (next:
           {item.price.catering > 0 && <PriceLine label="Catering" amount={item.price.catering} />}
           {item.price.addOns > 0 && <PriceLine label="Add-ons" amount={item.price.addOns} />}
           {item.price.services > 0 && <PriceLine label="Services and royalties" amount={item.price.services} />}
+          {item.charges.map((c) => (
+            <PriceLine key={c.kind} label={CHARGE_LABEL[c.kind]} amount={c.price} />
+          ))}
           {item.price.discount > 0 && (
             <PriceLine label={item.coupon ? `Coupon ${item.coupon.code} · ${offerWord(item.coupon.fundedBy, "halls")}` : "Discount"} amount={item.price.discount} minus />
           )}
@@ -183,6 +190,7 @@ function BookingView({ item, onChanged }: { item: DeskBooking; onChanged: (next:
           ) : (
             <PriceLine label="Paid in full when booking" amount={item.payment.advance} />
           )}
+          {item.deposit && <PriceLine label="Refundable deposit" amount={item.deposit.amount} />}
           <PriceLine label="Paid so far" amount={item.payment.paid} strong />
           {item.payment.due > 0 && item.status !== "cancelled" && <PriceLine label="Still to pay" amount={item.payment.due} strong />}
         </dl>

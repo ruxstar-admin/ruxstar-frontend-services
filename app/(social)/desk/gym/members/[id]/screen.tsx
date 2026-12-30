@@ -14,7 +14,7 @@ import { ApiError } from "@/lib/api/client";
 import { deskCancel, deskCheckIn, deskMembership, deskSetTrainer, type CheckinResult, type DeskMembership } from "@/lib/api/gym";
 import { money } from "@/lib/api/shops";
 import { offerWord } from "@/lib/coupons";
-import { dayShort, daysLeftText, dayText, deskHref, istToday, openFreeze, plural, SCAN_OUTCOME, STATE_LABEL, timeText } from "@/lib/gym";
+import { dayShort, daysLeftText, dayText, deskHref, istToday, offlineText, openFreeze, plural, SCAN_OUTCOME, STATE_LABEL, timeText } from "@/lib/gym";
 import order from "@/components/shop/order.module.css";
 import events from "@/components/events/events.module.css";
 
@@ -43,7 +43,11 @@ function CancelBox({ item, onChanged, onClose }: { item: DeskMembership; onChang
   return (
     <div className={order.news}>
       <strong>Cancel this membership?</strong>
-      <p className={order.small}>{`${money(item.price.total)} goes back to the member, platform fee included. It hasn’t started, so they lose nothing.`}</p>
+      <p className={order.small}>
+        {item.offline
+          ? "They paid you at the gym, so any money is between you and them. Ruxstar refunds nothing."
+          : `${money(item.price.total)} goes back to the member, platform fee included. It hasn’t started, so they lose nothing.`}
+      </p>
       <TextArea label="Tell the member why" value={reason} onChange={setReason} max={300} placeholder="Like “The pool is closed for repairs that month”" />
       {failure && (
         <p className={order.error} role="alert">
@@ -52,7 +56,7 @@ function CancelBox({ item, onChanged, onClose }: { item: DeskMembership; onChang
       )}
       <div className={order.actions}>
         <Button variant="danger" loading={busy} disabled={why.length < 5} onClick={() => void cancel()}>
-          Cancel with full refund
+          {item.offline ? "Cancel membership" : "Cancel with full refund"}
         </Button>
         <Button variant="ghost" disabled={busy} onClick={onClose}>
           Keep it
@@ -206,13 +210,17 @@ function MemberView({ item, onChanged, reload }: { item: DeskMembership; onChang
 
       <div className={order.panel}>
         <span className={order.faint}>{`Membership #${item.orderNo}`}</span>
-        <dl className={order.prices}>
-          <PriceLine label={item.plan.label} amount={item.price.items} />
-          {item.price.discount > 0 && <PriceLine label={item.coupon ? `Coupon ${item.coupon.code} · ${offerWord(item.coupon.fundedBy, "gym")}` : "Discount"} amount={item.price.discount} minus />}
-          {item.price.platformFee > 0 && <PriceLine label="Ruxstar’s platform fee" amount={item.price.platformFee} />}
-          <PriceLine label="Total" amount={item.price.total} strong />
-        </dl>
-        {gym?.owner && <span className={order.small}>{`Your share: ${money(item.vendorShare)}`}</span>}
+        {item.offline ? (
+          <span>{offlineText(item.offline)}</span>
+        ) : (
+          <dl className={order.prices}>
+            <PriceLine label={item.plan.label} amount={item.price.items} />
+            {item.price.discount > 0 && <PriceLine label={item.coupon ? `Coupon ${item.coupon.code} · ${offerWord(item.coupon.fundedBy, "gym")}` : "Discount"} amount={item.price.discount} minus />}
+            {item.price.platformFee > 0 && <PriceLine label="Ruxstar’s platform fee" amount={item.price.platformFee} />}
+            <PriceLine label="Total" amount={item.price.total} strong />
+          </dl>
+        )}
+        {gym?.owner && !item.offline && <span className={order.small}>{`Your share: ${money(item.vendorShare)}`}</span>}
       </div>
 
       {cancelling ? (
@@ -229,7 +237,7 @@ function MemberView({ item, onChanged, reload }: { item: DeskMembership; onChang
         item.canCancel && (
           <div className={order.actions}>
             <button type="button" className={events.textLink} data-danger onClick={() => setCancelling(true)}>
-              Cancel with a full refund
+              {item.offline ? "Cancel membership" : "Cancel with a full refund"}
             </button>
           </div>
         )

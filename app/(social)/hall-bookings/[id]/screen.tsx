@@ -9,13 +9,14 @@ import { useOnSignedOut } from "@/components/social/session";
 import { InvoiceLinks } from "@/components/invoices/InvoiceLinks";
 import { TextArea } from "@/components/vendor/parts";
 import { PriceLine } from "@/components/turf/booking";
+import { DepositBox } from "@/components/halls/Deposit";
 import { BookedServices } from "@/components/halls/Services";
 import { formError } from "@/lib/api/account";
 import { ApiError, keepIdempotencyKey, newIdempotencyKey } from "@/lib/api/client";
 import { cancelHallBooking, getHallBooking, payHallBalance, payHallBooking, type HallBooking } from "@/lib/api/halls";
 import { money } from "@/lib/api/shops";
 import { offerWord } from "@/lib/coupons";
-import { BOOKING_STATUS, dayShort, dayText, directionsUrl, FOOD_LABEL, PAYMENT_LABEL, plural, rangeText, SESSION_LABEL, timeText, venueHref } from "@/lib/halls";
+import { BOOKING_STATUS, CHARGE_LABEL, dayShort, dayText, directionsUrl, FOOD_LABEL, PAYMENT_LABEL, plural, rangeText, SESSION_LABEL, timeText, venueHref } from "@/lib/halls";
 import shop from "@/components/shop/shop.module.css";
 import order from "@/components/shop/order.module.css";
 import events from "@/components/events/events.module.css";
@@ -104,6 +105,8 @@ function BookingView({ item, fresh, onChanged }: { item: HallBooking; fresh: boo
     }
   };
 
+  const depositDue = item.deposit?.state === "due" ? item.deposit.amount : 0;
+
   return (
     <div className={order.page}>
       {fresh && confirmed && (
@@ -140,7 +143,7 @@ function BookingView({ item, fresh, onChanged }: { item: HallBooking; fresh: boo
       {confirmed && item.payment.overdue && (
         <div className={order.news} role="status">
           <strong>Balance overdue</strong>
-          <p className={order.small}>{`The ${money(item.payment.due)} balance was due by ${dayText(item.payment.balanceDueAt!)}. Pay it now; until you do, the venue may cancel the booking.`}</p>
+          <p className={order.small}>{`The ${money(item.payment.due)} balance${depositDue ? " and deposit" : ""} was due by ${dayText(item.payment.balanceDueAt!)}. Pay it now; until you do, the venue may cancel the booking.`}</p>
         </div>
       )}
       {item.venue.removed && (
@@ -173,14 +176,16 @@ function BookingView({ item, fresh, onChanged }: { item: HallBooking; fresh: boo
       {item.paymentPending && <PendingPayment />}
       {unpaid && !item.paymentPending && (
         <Button size="lg" loading={paying} onClick={() => void pay()}>
-          {`Pay ${money(item.payment.advance)}`}
+          {`Pay ${money(item.payment.advance + (item.payment.balance === 0 ? depositDue : 0))}`}
         </Button>
       )}
       {item.canPayBalance && !item.paymentPending && (
         <Button size="lg" loading={paying} onClick={() => void payBalance()}>
-          {`Pay the balance, ${money(item.payment.due)}`}
+          {`Pay the balance${depositDue ? " and deposit" : ""}, ${money(item.payment.due)}`}
         </Button>
       )}
+
+      {item.deposit && <DepositBox deposit={item.deposit} viewer="customer" />}
 
       {confirmed && (
         <a className={events.textLink} href={directionsUrl({ name: item.venue.name, address: item.venue.address, city: item.venue.city, point: item.venue.point })} target="_blank" rel="noreferrer">
@@ -246,6 +251,9 @@ function BookingView({ item, fresh, onChanged }: { item: HallBooking; fresh: boo
           {item.price.catering > 0 && <PriceLine label="Catering" amount={item.price.catering} />}
           {item.price.addOns > 0 && <PriceLine label="Add-ons" amount={item.price.addOns} />}
           {item.price.services > 0 && <PriceLine label="Services and royalties" amount={item.price.services} />}
+          {item.charges.map((c) => (
+            <PriceLine key={c.kind} label={CHARGE_LABEL[c.kind]} amount={c.price} />
+          ))}
           {item.price.discount > 0 && (
             <PriceLine label={item.coupon ? `Coupon ${item.coupon.code} · ${offerWord(item.coupon.fundedBy, "halls")}` : "Discount"} amount={item.price.discount} minus />
           )}
@@ -261,6 +269,7 @@ function BookingView({ item, fresh, onChanged }: { item: HallBooking; fresh: boo
           ) : (
             <PriceLine label="Paid in full when booking" amount={item.payment.advance} />
           )}
+          {item.deposit && <PriceLine label="Refundable deposit" amount={item.deposit.amount} />}
           <PriceLine label="Paid so far" amount={item.payment.paid} strong />
           {item.payment.due > 0 && item.status !== "cancelled" && <PriceLine label="Still to pay" amount={item.payment.due} strong />}
         </dl>
@@ -301,6 +310,7 @@ function BookingView({ item, fresh, onChanged }: { item: HallBooking; fresh: boo
                 : back && back.amount > 0
                   ? `${money(back.amount)} (${back.percent}% of what you paid) goes back to how you paid. The date goes back for someone else.`
                   : "It’s too close to the event for a refund. The date goes back for someone else."}
+              {item.deposit?.state === "held" ? ` The ${money(item.deposit.amount)} deposit comes back in full.` : ""}
             </p>
             {!unpaid && <TextArea label="Why (optional)" value={reason} onChange={setReason} max={REASON_MAX} placeholder="The venue sees this" error={reasonProblem ?? undefined} />}
             <div className={order.actions}>

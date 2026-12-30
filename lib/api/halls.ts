@@ -4,8 +4,11 @@ import type {
   AcceptVisitInput,
   AddOnInput,
   AddOnPatch,
+  DepositClaimInput,
+  DepositsView,
   BlockInput,
   BookInput,
+  ConsoleDeposit,
   ConsoleVenue,
   ConsoleVenueDetail,
   DeskBooking,
@@ -201,6 +204,9 @@ export const deskCancel = (id: string, reason: string, key: string) => one<DeskB
 export const deskCancelUnpaid = (id: string, reason: string | undefined, key: string) =>
   one<DeskBooking>("POST", `/v1/halls/desk/orders/${enc(id)}/cancel-unpaid`, { body: reason ? { reason } : {}, key });
 
+/** Asks Ruxstar to keep part of the deposit for damage, within 48 hours of the event. */
+export const claimDeposit = (id: string, body: DepositClaimInput, key: string) => one<DeskBooking>("POST", `/v1/halls/desk/orders/${enc(id)}/deposit-claim`, { body, key });
+
 export const deskVisits = (venueId: string, view: VisitsView, cursor?: string) => list<Visit>(`/v1/halls/desk/venues/${enc(venueId)}/visits`, { view, cursor });
 
 /** Leave the time out to accept it as asked. */
@@ -209,6 +215,12 @@ export const acceptVisit = (id: string, body: AcceptVisitInput, key: string) => 
 export const declineVisit = (id: string, note: string, key: string) => one<Visit>("POST", `/v1/halls/desk/visits/${enc(id)}/decline`, { body: { note }, key });
 
 // The console.
+
+export const consoleDeposits = (view: DepositsView, cursor?: string) => list<ConsoleDeposit>("/v1/ruxstar/halls/deposits", { view, cursor });
+
+/** `keep` goes to the venue and the rest back to the customer. */
+export const decideDeposit = (id: string, body: { keep: number; note: string }, key: string) =>
+  one<ConsoleDeposit>("POST", `/v1/ruxstar/halls/deposits/${enc(id)}/decide`, { body, key });
 
 export const consoleVenues = (filters: { status?: VenueStatus; q?: string }, cursor?: string) => list<ConsoleVenue>("/v1/ruxstar/halls/venues", { ...filters, cursor });
 

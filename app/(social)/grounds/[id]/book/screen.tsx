@@ -102,7 +102,7 @@ function Booking({ ground, rules, initialCourt, initialDay, onStale }: { ground:
     () => (current?.slots ?? []).map((s) => ({ key: s.startAt, start: s.start, end: s.end, price: s.price, state: s.state === "free" ? (s.peak ? "peak" : "free") : s.state })),
     [current],
   );
-  const selected = keepSelection(slots, chosen);
+  const selected = keepSelection(slots, chosen, court?.gapMinutes);
   const lost = current !== null && chosen.length > selected.length;
   const summary = selectionSummary(slots, selected);
   const freeLeft = slots.filter((s) => s.state === "free" || s.state === "peak").length;
@@ -150,7 +150,7 @@ function Booking({ ground, rules, initialCourt, initialDay, onStale }: { ground:
     reset();
   };
   const onPick = (key: string) => {
-    const next = toggleSlot(slots, selected, key);
+    const next = toggleSlot(slots, selected, key, court?.gapMinutes);
     if (next.length > rules.maxSlots) {
       setNote(`Book up to ${rules.maxSlots} slots at a time.`);
       return;

@@ -19,6 +19,9 @@ import {
   bookedServiceText,
   bookHref,
   breakdownOf,
+  type Breakdown,
+  CHARGE_LABEL,
+  DEPOSIT_RULE,
   dayShort,
   dayText,
   FOOD_LABEL,
@@ -42,6 +45,9 @@ import turf from "@/components/turf/turf.module.css";
 import styles from "./halls.module.css";
 
 const NOTE_MAX = 300;
+
+/** What the first checkout asks for: the deposit goes with the last payment, so with this one when there is no balance. */
+const nowOf = (b: Breakdown) => b.advance + (b.balance === 0 ? b.deposit : 0);
 
 function Booking({ venue, rules, initial }: { venue: VenueDetail; rules: HallsRulesView; initial: { hall?: string; date?: string; session?: SessionName } }) {
   const router = useRouter();
@@ -90,10 +96,10 @@ function Booking({ venue, rules, initial }: { venue: VenueDetail; rules: HallsRu
   const pick: HallPick | null = slot && date ? { date, session: slot.session, packageId, guests, addOnIds, ...(services.length ? { services: services.map(({ id, by }) => ({ id, by })) } : {}) } : null;
   const sig = JSON.stringify({ hallId, pick });
   const coupon = useOffers((code) => bookingOffers(hallId, { ...pick!, ...(code ? { code } : {}) }), stage === "pay" && pick && ready ? sig : null);
-  const price = slot && date ? breakdownOf({ date, start: slot.start, hallPrice: slot.price, pkg, guests, addOns: picked, services, discount: 0, platformFee: venue.platformFee, terms: venue.terms }) : null;
+  const price = slot && date ? breakdownOf({ date, start: slot.start, hallPrice: slot.price, pkg, guests, addOns: picked, services, charges: venue.charges, deposit: venue.deposit, discount: 0, platformFee: venue.platformFee, terms: venue.terms }) : null;
   const discount = price ? Math.min(coupon.discount, price.items) : 0;
-  const final = slot && date ? breakdownOf({ date, start: slot.start, hallPrice: slot.price, pkg, guests, addOns: picked, services, discount, platformFee: venue.platformFee, terms: venue.terms }) : null;
-  const tooBig = !!final && (final.advance > MAX_ORDER_TOTAL || final.balance > MAX_ORDER_TOTAL);
+  const final = slot && date ? breakdownOf({ date, start: slot.start, hallPrice: slot.price, pkg, guests, addOns: picked, services, charges: venue.charges, deposit: venue.deposit, discount, platformFee: venue.platformFee, terms: venue.terms }) : null;
+  const tooBig = !!final && (final.advance > MAX_ORDER_TOTAL || final.balance + final.deposit > MAX_ORDER_TOTAL || nowOf(final) > MAX_ORDER_TOTAL);
 
   const repick = () => {
     setStage("pick");
@@ -313,15 +319,21 @@ function Booking({ venue, rules, initial }: { venue: VenueDetail; rules: HallsRu
             {services.map((s) => (
               <PriceLine key={s.id} label={bookedServiceText(s)} amount={s.price} />
             ))}
+            {shown.charges.map((c) => (
+              <PriceLine key={c.kind} label={CHARGE_LABEL[c.kind]} amount={c.price} />
+            ))}
             {shown.discount > 0 && coupon.applied && <PriceLine label={`Coupon ${coupon.applied.code}`} amount={shown.discount} minus />}
             {shown.platformFee > 0 && <PriceLine label="Platform fee" amount={shown.platformFee} />}
             <PriceLine label="Total" amount={shown.total} strong />
           </dl>
           <dl className={order.prices}>
             <PriceLine label={shown.balance ? "Advance, paid now" : "Paid now, in full"} amount={shown.advance} strong />
+            {shown.balance === 0 && shown.deposit > 0 && <PriceLine label="Refundable deposit, paid now" amount={shown.deposit} />}
             {shown.balance > 0 && shown.balanceDueAt && <PriceLine label={`Balance, due online by ${dayText(shown.balanceDueAt)}`} amount={shown.balance} />}
+            {shown.balance > 0 && shown.deposit > 0 && <PriceLine label="Refundable deposit, with the balance" amount={shown.deposit} />}
           </dl>
           <span className={order.faint}>{termsLine(venue.terms)}</span>
+          {shown.deposit > 0 && <span className={order.faint}>{`The deposit is refundable. ${DEPOSIT_RULE}`}</span>}
         </div>
       )}
 
@@ -348,8 +360,8 @@ function Booking({ venue, rules, initial }: { venue: VenueDetail; rules: HallsRu
 
       <div className={shop.orderBar}>
         <span className={shop.orderText}>
-          <strong>{shown && slot ? `${money(shown.advance)} now` : date ? "Pick a session" : "Pick a date"}</strong>
-          <span className={order.faint}>{shown && shown.balance > 0 ? `${money(shown.balance)} later · ${money(shown.total)} in all` : venue.city}</span>
+          <strong>{shown && slot ? `${money(nowOf(shown))} now` : date ? "Pick a session" : "Pick a date"}</strong>
+          <span className={order.faint}>{shown && shown.balance > 0 ? `${money(shown.balance + shown.deposit)} later · ${money(shown.total + shown.deposit)} in all` : venue.city}</span>
         </span>
         {stage === "pick" ? (
           <Button disabled={!ready || tooBig} onClick={toPay}>
@@ -357,7 +369,7 @@ function Booking({ venue, rules, initial }: { venue: VenueDetail; rules: HallsRu
           </Button>
         ) : (
           <Button loading={busy} disabled={coupon.pricing || !ready || tooBig} onClick={() => void book()}>
-            {coupon.pricing ? "Working out the price…" : final ? `Pay ${money(final.advance)}` : "Pay"}
+            {coupon.pricing ? "Working out the price…" : final ? `Pay ${money(nowOf(final))}` : "Pay"}
           </Button>
         )}
       </div>

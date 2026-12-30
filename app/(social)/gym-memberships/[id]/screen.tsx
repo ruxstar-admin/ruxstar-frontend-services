@@ -14,19 +14,10 @@ import { useLoad } from "@/components/vendor/use-load";
 import { PriceLine } from "@/components/turf/booking";
 import { formError } from "@/lib/api/account";
 import { ApiError, keepIdempotencyKey, newIdempotencyKey } from "@/lib/api/client";
-import {
-  cancelMembership,
-  freezeMembership,
-  getMembership,
-  gymRules,
-  membershipCheckins,
-  payMembership,
-  unfreezeMembership,
-  type Membership,
-} from "@/lib/api/gym";
+import { cancelMembership, freezeMembership, getMembership, gymRules, membershipCheckins, payMembership, unfreezeMembership, type Membership } from "@/lib/api/gym";
 import { money } from "@/lib/api/shops";
 import { offerWord } from "@/lib/coupons";
-import { addDays, dayShort, daysLeftText, dayText, directionsUrl, gymHref, istToday, joinHref, openFreeze, plural, STATE_LABEL, timeText } from "@/lib/gym";
+import { addDays, dayShort, daysLeftText, dayText, directionsUrl, gymHref, istToday, joinHref, offlineText, openFreeze, plural, STATE_LABEL, timeText } from "@/lib/gym";
 import { MemberTrainerSection } from "@/components/gym/TrainerPicker";
 import { setMyTrainer } from "@/lib/api/gym";
 import shop from "@/components/shop/shop.module.css";
@@ -255,9 +246,7 @@ function MembershipView({ item, fresh, leadDays, onChanged, reload }: { item: Me
       )}
       {item.refunds.map((r, i) => (
         <div key={i} className={order.news}>
-          <p className={order.small}>
-            {r.status === "done" ? `${money(r.amount)} refunded to how you paid. Banks take up to 7 days to show it.` : `Refunding ${money(r.amount)}…`}
-          </p>
+          <p className={order.small}>{r.status === "done" ? `${money(r.amount)} refunded to how you paid. Banks take up to 7 days to show it.` : `Refunding ${money(r.amount)}…`}</p>
         </div>
       ))}
 
@@ -352,7 +341,17 @@ function MembershipView({ item, fresh, leadDays, onChanged, reload }: { item: Me
       )}
 
       {confirmed && (
-        <a className={events.textLink} href={directionsUrl({ name: item.gym.name, address: item.gym.address, city: item.gym.city, point: item.gym.point })} target="_blank" rel="noreferrer">
+        <a
+          className={events.textLink}
+          href={directionsUrl({
+            name: item.gym.name,
+            address: item.gym.address,
+            city: item.gym.city,
+            point: item.gym.point,
+          })}
+          target="_blank"
+          rel="noreferrer"
+        >
           Get directions
         </a>
       )}
@@ -374,14 +373,16 @@ function MembershipView({ item, fresh, leadDays, onChanged, reload }: { item: Me
 
       <div className={order.panel}>
         <span className={order.faint}>{`Membership #${item.orderNo}`}</span>
-        <dl className={order.prices}>
-          <PriceLine label={item.plan.label} amount={item.price.items} />
-          {item.price.discount > 0 && (
-            <PriceLine label={item.coupon ? `Coupon ${item.coupon.code} · ${offerWord(item.coupon.fundedBy, "gym")}` : "Discount"} amount={item.price.discount} minus />
-          )}
-          {item.price.platformFee > 0 && <PriceLine label="Platform fee" amount={item.price.platformFee} />}
-          <PriceLine label={confirmed || item.status === "cancelled" ? "Paid" : "Total"} amount={item.price.total} strong />
-        </dl>
+        {item.offline ? (
+          <span>{offlineText(item.offline)}</span>
+        ) : (
+          <dl className={order.prices}>
+            <PriceLine label={item.plan.label} amount={item.price.items} />
+            {item.price.discount > 0 && <PriceLine label={item.coupon ? `Coupon ${item.coupon.code} · ${offerWord(item.coupon.fundedBy, "gym")}` : "Discount"} amount={item.price.discount} minus />}
+            {item.price.platformFee > 0 && <PriceLine label="Platform fee" amount={item.price.platformFee} />}
+            <PriceLine label={confirmed || item.status === "cancelled" ? "Paid" : "Total"} amount={item.price.total} strong />
+          </dl>
+        )}
         <span className={order.faint}>{`By ${item.business.name}`}</span>
       </div>
 
@@ -418,9 +419,11 @@ function MembershipView({ item, fresh, leadDays, onChanged, reload }: { item: Me
             <p className={order.small}>
               {unpaid
                 ? "Nothing has been paid; it’s simply dropped."
-                : item.refundIfCancelled && item.refundIfCancelled > 0
-                  ? `${money(item.refundIfCancelled)} goes back to how you paid: everything but the platform fee.`
-                  : "Nothing comes back for it."}
+                : item.offline
+                  ? "You paid at the gym, so ask them about any money back."
+                  : item.refundIfCancelled && item.refundIfCancelled > 0
+                    ? `${money(item.refundIfCancelled)} goes back to how you paid: everything but the platform fee.`
+                    : "Nothing comes back for it."}
             </p>
             {!unpaid && <TextArea label="Why (optional)" value={reason} onChange={setReason} max={REASON_MAX} placeholder="The gym sees this" error={reasonProblem ?? undefined} />}
             <div className={order.actions}>

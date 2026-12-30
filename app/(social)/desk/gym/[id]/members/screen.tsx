@@ -10,6 +10,7 @@ import { useGymDesk } from "@/components/gym/desk";
 import { formError } from "@/lib/api/account";
 import { deskMembers, type DeskMembership, type MembersView } from "@/lib/api/gym";
 import { dayShort, daysLeftText, deskHref, deskMemberHref, istToday, plural, STATE_LABEL } from "@/lib/gym";
+import { AddMember } from "./add";
 import social from "@/components/social/social.module.css";
 import order from "@/components/shop/order.module.css";
 
@@ -40,7 +41,7 @@ function MemberRow({ item, today }: { item: DeskMembership; today: string }) {
       <span className={order.rowText}>
         <span className={order.rowTitle}>{item.customer.name}</span>
         <span className={order.small}>{[item.plan.label, `${dayShort(item.startDate)} to ${dayShort(item.endDate)}`, left].filter(Boolean).join(" · ")}</span>
-        <span className={order.faint}>{[plural(item.visits, "visit"), `#${item.orderNo}`].join(" · ")}</span>
+        <span className={order.faint}>{[plural(item.visits, "visit"), `#${item.orderNo}`, item.offline ? "Paid at the gym" : null].filter(Boolean).join(" · ")}</span>
       </span>
       {item.checkedInToday && <Tag tone="success">In today</Tag>}
       {item.state !== "active" && <Tag tone={state.tone}>{state.label}</Tag>}
@@ -95,12 +96,23 @@ function Members({ gymId, view }: { gymId: string; view: MembersView }) {
 
 /** A gym's members for its owner and team: who's active, ending soon, starting, or gone. */
 export function GymDeskMembersScreen({ id }: { id: string }) {
-  const { gym } = useGymDesk(id);
+  const { gym, can } = useGymDesk(id);
+  const [adding, setAdding] = useState(false);
   const [view, setView] = useState<MembersView>("active");
   return (
     <div className={order.page}>
       <Back href={deskHref(id)}>Desk</Back>
       <h1 className={order.title}>{gym ? `Members · ${gym.name}` : "Members"}</h1>
+      {can("gym.members") &&
+        (adding ? (
+          <AddMember gymId={id} onClose={() => setAdding(false)} />
+        ) : (
+          <div className={order.actions}>
+            <Button variant="secondary" icon={<Icon name="plus" size={16} />} onClick={() => setAdding(true)}>
+              Add a member who paid at the gym
+            </Button>
+          </div>
+        ))}
       <Segmented label="Which members" options={VIEWS} value={view} onChange={setView} />
       <Members key={view} gymId={id} view={view} />
     </div>

@@ -24,6 +24,7 @@ import type {
   MyMembershipsView,
   Offers,
   OffersInput,
+  OfflineMemberInput,
   Pass,
   VendorGym,
 } from "./gym-types";
@@ -152,6 +153,9 @@ export const deskGyms = async () => (await list<DeskGym>("/v1/gym/desk/gyms")).i
 
 /** `expiring` and `upcoming` come in one page. */
 export const deskMembers = (gymId: string, view: MembersView, cursor?: string) => list<DeskMembership>(`/v1/gym/desk/gyms/${enc(gymId)}/members`, { view, cursor });
+
+/** Adds someone who joined and paid at the gym. */
+export const addOfflineMember = (gymId: string, body: OfflineMemberInput, key: string) => one<DeskMembership>("POST", `/v1/gym/desk/gyms/${enc(gymId)}/members`, { body, key });
 
 export const deskMembership = (id: string) => one<DeskMembership>("GET", `/v1/gym/desk/orders/${enc(id)}`);
 
