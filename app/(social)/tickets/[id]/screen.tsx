@@ -183,7 +183,7 @@ function OrderView({ booking, fresh, onChanged }: { booking: TicketOrder; fresh:
         <span className={order.faint}>{`By ${hostName(booking)}`}</span>
       </div>
 
-      <InvoiceLinks refs={booking.invoices} audience="customer" />
+      <InvoiceLinks refs={booking.invoices} audience="customer" paymentOf={booking.id} />
 
       {booking.canCancel &&
         valid.length > 0 &&

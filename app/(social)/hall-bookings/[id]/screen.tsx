@@ -286,7 +286,7 @@ function BookingView({ item, fresh, onChanged }: { item: HallBooking; fresh: boo
         <span>{item.refundRule}</span>
       </div>
 
-      <InvoiceLinks refs={item.invoices} audience="customer" />
+      <InvoiceLinks refs={item.invoices} audience="customer" paymentOf={item.id} />
 
       {item.canCancel &&
         (confirming ? (

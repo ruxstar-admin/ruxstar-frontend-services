@@ -5,8 +5,11 @@ import { money } from "@/lib/api/shops";
 import { invoiceHref, issuedOn, refTitle, type InvoiceAudience } from "@/lib/invoices";
 import styles from "@/components/shop/order.module.css";
 
-/** An order's GST documents, each opening its invoice page. Nothing for orders paid before invoicing started. */
-export function InvoiceLinks({ refs, audience }: { refs: InvoiceRef[] | undefined; audience: InvoiceAudience }) {
+/**
+ * An order's GST documents, each opening its invoice page. Nothing for orders paid before invoicing started.
+ * `paymentOf` (the order's id) adds a link to its payment, for the customer who paid.
+ */
+export function InvoiceLinks({ refs, audience, paymentOf }: { refs: InvoiceRef[] | undefined; audience: InvoiceAudience; paymentOf?: string }) {
   if (!refs?.length) return null;
   return (
     <section className={styles.section}>
@@ -27,6 +30,20 @@ export function InvoiceLinks({ refs, audience }: { refs: InvoiceRef[] | undefine
             </Link>
           </li>
         ))}
+        {paymentOf && (
+          <li>
+            <Link href={`/payments?open=${paymentOf}`} className={styles.row}>
+              <span className={styles.rowIcon}>
+                <Icon name="wallet" size={20} />
+              </span>
+              <span className={styles.rowText}>
+                <span className={styles.rowTitle}>Payment and refunds</span>
+                <span className={styles.faint}>How you paid, and where any refund is</span>
+              </span>
+              <Icon name="chevron-right" size={18} />
+            </Link>
+          </li>
+        )}
       </ul>
     </section>
   );

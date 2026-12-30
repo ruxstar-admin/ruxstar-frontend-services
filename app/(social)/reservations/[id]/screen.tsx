@@ -259,7 +259,7 @@ function StayView({ item, fresh, onChanged }: { item: StayReservation; fresh: bo
         <span>{item.refundRule}</span>
       </div>
 
-      <InvoiceLinks refs={item.invoices} audience="customer" />
+      <InvoiceLinks refs={item.invoices} audience="customer" paymentOf={item.id} />
 
       {item.moveOut && item.status !== "moved_out" && (
         <p className={order.small}>{`${item.moveOut.kind === "notice" ? "Notice given" : "Move-out set"}: last day ${dayShort(item.moveOut.on)}.`}</p>

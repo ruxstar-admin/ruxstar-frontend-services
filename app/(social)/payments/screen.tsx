@@ -7,7 +7,9 @@ import { useOnSignedOut } from "@/components/social/session";
 import { useNearEnd, usePages } from "@/components/social/use-pages";
 import { SkeletonRows } from "@/app/(social)/notifications/screen";
 import { formError } from "@/lib/api/account";
-import { myPayment, myPayments, PAYMENT_STATUS, type Payment } from "@/lib/api/payments";
+import { InvoiceLinks } from "@/components/invoices/InvoiceLinks";
+import { methodLabel, myPayment, myPayments, PAYMENT_STATUS, refundLine, type Payment } from "@/lib/api/payments";
+import { contactSupport } from "@/lib/support";
 import { money, type BusinessModule } from "@/lib/api/shops";
 import { ago, exact } from "@/lib/time";
 import social from "@/components/social/social.module.css";
@@ -45,6 +47,8 @@ const ORDER_PATH: Record<BusinessModule, string | null> = {
 function PaymentItem({ payment, open, onToggle }: { payment: Payment; open: boolean; onToggle: () => void }) {
   const toast = useToast();
   const status = PAYMENT_STATUS[payment.status];
+  const late = payment.refunds.some((r) => r.late);
+  const help = contactSupport(payment.refunds.length ? "refunds" : "orders", { type: "payment", id: payment.id, label: `Payment for order #${payment.order.orderNo}` });
   const copy = async (text: string) => {
     try {
       await navigator.clipboard.writeText(text);
@@ -85,6 +89,12 @@ function PaymentItem({ payment, open, onToggle }: { payment: Payment; open: bool
               <dt>Paid on</dt>
               <dd>{exact(payment.paidAt)}</dd>
             </div>
+            {payment.method && (
+              <div>
+                <dt>Paid with</dt>
+                <dd>{methodLabel(payment.method)}</dd>
+              </div>
+            )}
             {payment.paymentId && (
               <div>
                 <dt>Payment ID</dt>
@@ -102,24 +112,36 @@ function PaymentItem({ payment, open, onToggle }: { payment: Payment; open: bool
             <div className={styles.section}>
               <h2 className={styles.overline}>Refunds</h2>
               {payment.refunds.map((r, i) => (
-                <div key={`${r.at}-${i}`} className={styles.paymentRefund}>
+                <div key={r.id ?? i} className={styles.paymentRefund}>
                   <span className={styles.rowText}>
                     <span>{r.kind === "full" ? "Full refund" : (r.reason ?? "Part refund")}</span>
-                    <span className={styles.faint}>{`${exact(r.at)} · ${r.status === "done" ? "Refunded" : "Refunding…"}`}</span>
+                    <span className={styles.faint}>{`${exact(r.at)} · ${refundLine(r)}`}</span>
                   </span>
                   <strong className={styles.paymentBack}>{`+${money(r.amount)}`}</strong>
                 </div>
               ))}
-              <p className={styles.faint}>Refunds go back to how you paid. Banks take up to 7 days to show them.</p>
+              {payment.refunded < payment.amount && (
+                <p className={styles.faint}>{`You paid ${money(payment.amount)}, ${money(payment.refunded)} comes back and ${money(payment.amount - payment.refunded)} stays paid.`}</p>
+              )}
+              <p className={styles.faint}>Refunds go back to how you paid.</p>
+              {late && (
+                <p className={styles.error} role="alert">
+                  This refund is late. Contact support and we&apos;ll chase it.
+                </p>
+              )}
             </div>
           )}
-          {ORDER_PATH[payment.module] && (
-            <div className={styles.actions}>
+          <InvoiceLinks refs={payment.invoices} audience="customer" />
+          <div className={styles.actions}>
+            {ORDER_PATH[payment.module] && (
               <ButtonLink href={`${ORDER_PATH[payment.module]}/${payment.order.id}`} variant="secondary">
                 View order
               </ButtonLink>
-            </div>
-          )}
+            )}
+            <ButtonLink href={help} variant={late ? "primary" : "secondary"}>
+              {late ? "Contact support" : "Get help"}
+            </ButtonLink>
+          </div>
         </div>
       )}
     </li>
@@ -168,9 +190,9 @@ export function PaymentsScreen({ openId }: { openId?: string }) {
         </div>
       ) : items.length === 0 ? (
         <Empty title="No payments yet">
-          <p>What you pay for orders shows up here, with any refunds.</p>
+          <p>What you pay for orders and bookings shows up here, with any refunds.</p>
           <ButtonLink href="/discover" variant="secondary">
-            Find a print shop
+            Discover
           </ButtonLink>
         </Empty>
       ) : (

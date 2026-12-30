@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Button, Icon } from "@/components/ui";
+import { Button, ButtonLink, Icon } from "@/components/ui";
 import { NoMatches } from "@/components/discover/NoMatches";
 import { Empty } from "@/components/social/PostList";
 import { useOnSignedOut } from "@/components/social/session";
@@ -55,6 +55,11 @@ function Cards({ query, onClear }: { query: GigsQuery; onClear: () => void }) {
         narrowed={Boolean(Object.keys(query).length > 0)}
         city={undefined}
         onClear={onClear}
+        start={
+          <ButtonLink href="/freelance" variant="secondary">
+            Offer your service
+          </ButtonLink>
+        }
       >
         Try another category, city or word.
       </NoMatches>

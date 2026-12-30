@@ -1097,6 +1097,16 @@ button.payRow:hover {
   background: var(--bg);
 }
 
+.payStep {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.payStep > .identity {
+  flex: 1;
+}
+
 .payFacts > div {
   display: flex;
   align-items: center;

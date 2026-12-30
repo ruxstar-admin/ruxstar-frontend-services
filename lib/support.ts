@@ -54,7 +54,7 @@ export const PRIORITY: Record<SupportPriority, { label: string; tone: TagTone }>
 
 export const PRIORITIES = (Object.keys(PRIORITY) as SupportPriority[]).map((value) => ({ value, label: PRIORITY[value].label }));
 
-export const CONTEXT_TYPES: readonly ContextType[] = ["order", "business", "verification", "post", "coupon"];
+export const CONTEXT_TYPES: readonly ContextType[] = ["order", "business", "verification", "post", "coupon", "payment"];
 
 /** The API's own message when it sent one; a 401 with a pass means the pass ran out. */
 export function supportErrorText(err: unknown, hold = false): string {

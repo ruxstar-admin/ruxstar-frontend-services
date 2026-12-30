@@ -243,7 +243,7 @@ function BookingView({ item, fresh, onChanged }: { item: TurfBooking; fresh: boo
         <span>{`${item.refundRule} ${GROUND_CANCELS}`}</span>
       </div>
 
-      <InvoiceLinks refs={item.invoices} audience="customer" />
+      <InvoiceLinks refs={item.invoices} audience="customer" paymentOf={item.id} />
 
       {item.canCancel &&
         (confirming ? (

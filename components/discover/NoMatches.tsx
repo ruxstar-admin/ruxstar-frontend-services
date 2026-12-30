@@ -19,6 +19,7 @@ export function NoMatches({
   narrowed,
   city,
   onClear,
+  start,
 }: {
   /** While filters or a search are on. */
   title: string;
@@ -28,6 +29,8 @@ export function NoMatches({
   narrowed: boolean;
   city?: string | undefined;
   onClear: () => void;
+  /** Something to do when there is nothing at all to list. */
+  start?: ReactNode;
 }) {
   if (narrowed) {
     return (
@@ -46,6 +49,7 @@ export function NoMatches({
   ) : (
     <Empty title={none.title}>
       <p>{none.text}</p>
+      {start}
     </Empty>
   );
 }

@@ -46,6 +46,7 @@ const ICONS: Record<Notification["type"], IconName> = {
   "stays.updated": "bed",
   "shop.ordered": "bag",
   "shop.updated": "bag",
+  "invoice.issued": "receipt",
   "gigs.ordered": "briefcase",
   "gigs.updated": "briefcase",
   "appointment.booked": "calendar",
@@ -101,6 +102,8 @@ const YOUR_COLLEGE: Notification["type"][] = [
 export function hrefOf({ type, link }: { type: string; link: { screen: string; id: string } }): string | null {
   if ((YOUR_COLLEGE as string[]).includes(type)) return "/passport/institutions";
   switch (link.screen as string) {
+    case "invoice":
+      return `/invoices/${link.id}`;
     case "post":
       return `/p/${link.id}`;
     case "verification":

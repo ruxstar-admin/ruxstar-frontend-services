@@ -158,6 +158,14 @@ export const vendorStatement = async (cursor?: string): Promise<Page<StatementLi
   return { items: envelope.data, nextCursor: envelope.meta.nextCursor ?? null };
 };
 
+export type OrderEarning = paths["/v1/vendor/payments/orders"]["get"]["responses"][200]["content"]["application/json"]["data"][number];
+
+/** What each order earned after refunds and delivery pay, with the statement lines behind it. Latest change first. */
+export const orderEarnings = async (cursor?: string): Promise<Page<OrderEarning>> => {
+  const envelope = await signedIn(() => unwrap(api.GET("/v1/vendor/payments/orders", { params: { query: { cursor } } })));
+  return { items: envelope.data, nextCursor: envelope.meta.nextCursor ?? null };
+};
+
 /** Everything available, less the fee, to the checked bank account or UPI ID. Pass the same key when retrying the same click. */
 export const withdraw = async (idempotencyKey: string) =>
   (await signedIn(() => unwrap(api.POST("/v1/vendor/payouts", { headers: { "Idempotency-Key": idempotencyKey } })))).data;

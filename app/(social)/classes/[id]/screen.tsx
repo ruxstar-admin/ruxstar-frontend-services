@@ -291,7 +291,7 @@ function EnrolmentView({ item, fresh, onChanged }: { item: CoachingOrder; fresh:
         <span className={order.faint}>{`By ${item.business.name}`}</span>
       </div>
 
-      <InvoiceLinks refs={item.invoices} audience="customer" />
+      <InvoiceLinks refs={item.invoices} audience="customer" paymentOf={item.id} />
 
       {item.canCancel &&
         (confirming ? (

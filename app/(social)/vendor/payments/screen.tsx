@@ -12,10 +12,12 @@ import { ApiError, keepIdempotencyKey, newIdempotencyKey } from "@/lib/api/clien
 import { money } from "@/lib/api/shops";
 import {
   digitsOnly,
+  orderEarnings,
   setPayoutMethod,
   vendorPayments,
   vendorStatement,
   withdraw,
+  type OrderEarning,
   type Payments,
   type PayoutMethod,
   type StatementLine,
@@ -34,11 +36,19 @@ const IFSC = /^[A-Z]{4}0[A-Z0-9]{6}$/;
 const VPA = /^[a-zA-Z0-9._-]{2,256}@[a-zA-Z][a-zA-Z0-9.-]{1,64}$/;
 
 const TABS = [
+  { value: "orders", label: "By order" },
   { value: "statement", label: "Statement" },
   { value: "payouts", label: "Payouts" },
 ] as const;
 
 type Payout = Payments["payouts"][number];
+
+/** Where an order's money is. Same as the app. */
+const EARNED: Record<OrderEarning["state"], { label: string; tone: TagTone }> = {
+  pending: { label: "Pending", tone: "warning" },
+  available: { label: "Added to balance", tone: "success" },
+  refunded: { label: "Refunded", tone: "neutral" },
+};
 
 const PAYOUT_STATUS: Record<Payout["status"], { label: string; tone: TagTone }> = {
   paid: { label: "Paid", tone: "success" },
@@ -398,6 +408,84 @@ function Statement({ audience }: { audience: InvoiceAudience }) {
   );
 }
 
+/** One order's money from payment to balance, a dated line each. */
+function OrderTimeline({ row, audience }: { row: OrderEarning; audience: InvoiceAudience }) {
+  const invoices = row.lines.flatMap((l) => (l.invoice ? [l.invoice] : []));
+  return (
+    <div className={styles.payDetails}>
+      <ol className={styles.payFacts} style={{ listStyle: "none" }}>
+        {row.lines.map((line) => (
+          <li key={line.id} className={styles.payStep}>
+            <span className={styles.payIcon} data-kind={line.kind}>
+              <Icon name={LINES[line.kind].icon} size={16} />
+            </span>
+            <span className={styles.identity}>
+              <strong>{LINES[line.kind].title}</strong>
+              <span className={styles.muted}>{[exact(line.at), line.refund?.reason].filter(Boolean).join(" · ")}</span>
+            </span>
+            <span className={styles.payAmount} data-kind={line.kind}>
+              {signed(line)}
+            </span>
+          </li>
+        ))}
+      </ol>
+      <p className={styles.faint}>{`${row.order.customer} paid ${money(row.order.total)}. Your share after refunds and delivery pay is ${money(row.net)}.`}</p>
+      <div className={styles.actions}>
+        <ButtonLink href={vendorOrderHref(row.module, row.order.id, row.order.listingId)} variant="secondary">
+          View order
+        </ButtonLink>
+        {invoices.map((i) => (
+          <ButtonLink key={i.id} href={invoiceHref(audience, i.id)} variant="secondary" icon={<Icon name="receipt" size={16} />}>
+            {`${INVOICE_KIND[i.kind]} ${i.number}`}
+          </ButtonLink>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/** What each order earned, one row per order. Same as the app. */
+function ByOrder({ audience }: { audience: InvoiceAudience }) {
+  const onSignedOut = useOnSignedOut();
+  const { items, loading, loadingMore, hasMore, error, more, reload } = usePages(orderEarnings);
+  const [open, setOpen] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (error) onSignedOut(error);
+  }, [error, onSignedOut]);
+
+  if (loading) return <SkeletonRows count={2} />;
+  if (error && items.length === 0) return <Failed error={error} onRetry={reload} />;
+  if (items.length === 0) return <p className={styles.muted}>Nothing yet. Each paid order shows here with what you earned from it.</p>;
+  return (
+    <>
+      <ul className={styles.payRows}>
+        {items.map((row) => (
+          <li key={row.id}>
+            <button type="button" className={styles.payRow} aria-expanded={open === row.id} onClick={() => setOpen(open === row.id ? null : row.id)}>
+              <span className={styles.identity}>
+                <strong>{`#${row.order.orderNo} · ${row.order.label}`}</strong>
+                <span className={styles.muted}>{[row.order.business?.name, ago(row.at)].filter(Boolean).join(" · ")}</span>
+              </span>
+              <Tag tone={EARNED[row.state].tone}>{EARNED[row.state].label}</Tag>
+              <span className={styles.payAmount}>{money(row.net)}</span>
+              <Icon name={open === row.id ? "chevron-down" : "chevron-right"} size={16} />
+            </button>
+            {open === row.id && <OrderTimeline row={row} audience={audience} />}
+          </li>
+        ))}
+      </ul>
+      {hasMore && (
+        <div>
+          <Button variant="secondary" loading={loadingMore} onClick={more}>
+            Show more
+          </Button>
+        </div>
+      )}
+    </>
+  );
+}
+
 function Payouts({ payouts }: { payouts: Payout[] }) {
   const [open, setOpen] = useState<string | null>(null);
   if (!payouts.length) return <p className={styles.muted}>No payouts yet. Withdrawals you make show here.</p>;
@@ -451,7 +539,7 @@ export function PaymentsScreen({ freelance = false }: { freelance?: boolean }) {
   const { data, error, reload, setData } = useLoad(vendorPayments);
   const [changing, setChanging] = useState(false);
   const [showPending, setShowPending] = useState(false);
-  const [tab, setTab] = useState<(typeof TABS)[number]["value"]>("statement");
+  const [tab, setTab] = useState<(typeof TABS)[number]["value"]>("orders");
   const [statementVersion, setStatementVersion] = useState(0);
   const refresh = () => {
     reload();
@@ -551,7 +639,7 @@ export function PaymentsScreen({ freelance = false }: { freelance?: boolean }) {
       )}
 
       <Segmented label="Show" options={TABS} value={tab} onChange={setTab} />
-      {tab === "statement" ? <Statement key={statementVersion} audience={audience} /> : <Payouts payouts={data.payouts} />}
+      {tab === "orders" ? <ByOrder key={statementVersion} audience={audience} /> : tab === "statement" ? <Statement key={statementVersion} audience={audience} /> : <Payouts payouts={data.payouts} />}
     </div>
   );
 }

@@ -350,7 +350,7 @@ function OrderView({ o, fresh, onChanged, module }: { o: StoreOrder; fresh: bool
         <span>{o.returnRule}</span>
       </div>
 
-      <InvoiceLinks refs={o.invoices} audience="customer" />
+      <InvoiceLinks refs={o.invoices} audience="customer" paymentOf={o.id} />
 
       {o.canCancel &&
         (open === "cancel" ? (

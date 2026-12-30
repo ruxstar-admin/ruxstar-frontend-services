@@ -224,7 +224,7 @@ function AppointmentView({ item, fresh, onChanged }: { item: Appointment; fresh:
         <span>{item.refundRule}</span>
       </div>
 
-      <InvoiceLinks refs={item.invoices} audience="customer" />
+      <InvoiceLinks refs={item.invoices} audience="customer" paymentOf={item.id} />
 
       {item.canCancel &&
         (confirming ? (

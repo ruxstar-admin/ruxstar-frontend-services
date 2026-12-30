@@ -163,13 +163,15 @@ export interface paths {
         };
         /**
          * Your payments, newest first
-         * @description One per paid order, at every business, with its refunds. Orders never paid for are left out.
+         * @description One per paid order or booking, with its refunds and invoices. Orders never paid for are left out.
          */
         get: {
             parameters: {
                 query?: {
                     cursor?: string;
                     limit?: number;
+                    /** @description `all`: orders and bookings of every kind. Left out, print orders only, as apps before December 2026 expect */
+                    scope?: "print" | "all";
                 };
                 header?: never;
                 path?: never;
@@ -189,6 +191,7 @@ export interface paths {
                                 id: string;
                                 /** @description pod is print on demand. turf is sports grounds and courts booked by the slot. shop is local shops that deliver in their city. grocery is grocery stores that deliver in slots or as soon as possible. gigs is a freelancer's profile, made with POST /v1/gigs/me rather than here. salon is salons and spas, clinic is clinics and hospitals; both are booked by appointment. halls is function halls and banquets, booked by the date and session. gym is gyms and fitness centres, sold as memberships */
                                 module: "pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "grocery" | "gigs" | "salon" | "clinic" | "halls" | "gym";
+                                /** @description Who was paid. For a community's event, the community's name and the event's id */
                                 business: {
                                     /** @description MongoDB ObjectId as hex */
                                     id: string;
@@ -203,6 +206,8 @@ export interface paths {
                                 };
                                 /** @description Amount in paise */
                                 amount: number;
+                                /** @description How it was paid, as the gateway names it (upi, credit_card, net_banking...), when known */
+                                method?: string | null;
                                 /** Format: date-time */
                                 paidAt: string;
                                 /** @description The payment gateway's ID for it, once it confirmed the payment */
@@ -220,6 +225,30 @@ export interface paths {
                                     status: "pending" | "done";
                                     /** Format: date-time */
                                     at: string;
+                                    /** @description The refund's reference; a credit note's `refundId` is the same */
+                                    id?: string;
+                                    /** Format: date-time */
+                                    expectedBy?: string;
+                                    /** @description Still on its way after `expectedBy`: offer support */
+                                    late?: boolean;
+                                }[];
+                                /** @description GST invoices and credit notes for it, oldest first. Open one with its invoice routes. */
+                                invoices?: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    /** @description tax_invoice: a sale with GST. bill_of_supply: a sale without GST, when the seller has no GSTIN. credit_note: money refunded against an invoice. */
+                                    kind: "tax_invoice" | "bill_of_supply" | "credit_note";
+                                    number: string;
+                                    /** @description Whose document it is: the business's, or Ruxstar's */
+                                    issuer: "vendor" | "ruxstar";
+                                    /** @description supply: what was bought. fee: Ruxstar's platform fee. */
+                                    role: "supply" | "fee";
+                                    /** @description Amount in paise */
+                                    total: number;
+                                    /** @description Credit notes: the refund behind it */
+                                    refundId: string | null;
+                                    /** Format: date-time */
+                                    issuedAt: string;
                                 }[];
                             }[];
                             meta: {
@@ -266,7 +295,7 @@ export interface paths {
         };
         /**
          * One of your payments
-         * @description A payment has the same ID as the order it paid for.
+         * @description A payment has the same ID as the order or booking it paid for, of any kind.
          */
         get: {
             parameters: {
@@ -292,6 +321,7 @@ export interface paths {
                                 id: string;
                                 /** @description pod is print on demand. turf is sports grounds and courts booked by the slot. shop is local shops that deliver in their city. grocery is grocery stores that deliver in slots or as soon as possible. gigs is a freelancer's profile, made with POST /v1/gigs/me rather than here. salon is salons and spas, clinic is clinics and hospitals; both are booked by appointment. halls is function halls and banquets, booked by the date and session. gym is gyms and fitness centres, sold as memberships */
                                 module: "pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "grocery" | "gigs" | "salon" | "clinic" | "halls" | "gym";
+                                /** @description Who was paid. For a community's event, the community's name and the event's id */
                                 business: {
                                     /** @description MongoDB ObjectId as hex */
                                     id: string;
@@ -306,6 +336,8 @@ export interface paths {
                                 };
                                 /** @description Amount in paise */
                                 amount: number;
+                                /** @description How it was paid, as the gateway names it (upi, credit_card, net_banking...), when known */
+                                method?: string | null;
                                 /** Format: date-time */
                                 paidAt: string;
                                 /** @description The payment gateway's ID for it, once it confirmed the payment */
@@ -323,6 +355,30 @@ export interface paths {
                                     status: "pending" | "done";
                                     /** Format: date-time */
                                     at: string;
+                                    /** @description The refund's reference; a credit note's `refundId` is the same */
+                                    id?: string;
+                                    /** Format: date-time */
+                                    expectedBy?: string;
+                                    /** @description Still on its way after `expectedBy`: offer support */
+                                    late?: boolean;
+                                }[];
+                                /** @description GST invoices and credit notes for it, oldest first. Open one with its invoice routes. */
+                                invoices?: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    /** @description tax_invoice: a sale with GST. bill_of_supply: a sale without GST, when the seller has no GSTIN. credit_note: money refunded against an invoice. */
+                                    kind: "tax_invoice" | "bill_of_supply" | "credit_note";
+                                    number: string;
+                                    /** @description Whose document it is: the business's, or Ruxstar's */
+                                    issuer: "vendor" | "ruxstar";
+                                    /** @description supply: what was bought. fee: Ruxstar's platform fee. */
+                                    role: "supply" | "fee";
+                                    /** @description Amount in paise */
+                                    total: number;
+                                    /** @description Credit notes: the refund behind it */
+                                    refundId: string | null;
+                                    /** Format: date-time */
+                                    issuedAt: string;
                                 }[];
                             };
                             meta: {
@@ -23970,12 +24026,12 @@ export interface paths {
                                 /** @description MongoDB ObjectId as hex */
                                 id: string;
                                 kind: "social" | "account";
-                                type: "post.like" | "post.comment" | "post.removed" | "post.mention" | "report.resolved" | "kyc.approved" | "kyc.rejected" | "business.suspended" | "business.restored" | "order.placed" | "order.updated" | "user.followed" | "payout.updated" | "team.invited" | "team.joined" | "team.ended" | "review.posted" | "review.replied" | "review.removed" | "delivery.offer" | "delivery.updated" | "support.replied" | "support.resolved" | "kyc.reopened" | "event.ticket" | "event.updated" | "coaching.enrolled" | "coaching.updated" | "turf.booked" | "turf.updated" | "stays.reserved" | "stays.updated" | "shop.ordered" | "shop.updated" | "gigs.ordered" | "gigs.updated" | "appointment.booked" | "appointment.updated" | "hall.booked" | "hall.updated" | "hall.visit" | "institution.verified" | "institution.rejected" | "institution.rep_verified" | "institution.rep_rejected" | "institution.student_request" | "institution.student_approved" | "institution.student_rejected" | "institution.student_correction_requested" | "institution.student_graduated" | "institution.course_end_extended" | "institution.link_expired" | "institution.suspended" | "institution.restored" | "institution.rep_revoked" | "institution.paid_out" | "institution.ambassador_applied" | "institution.ambassador_approved" | "institution.ambassador_rejected" | "institution.ambassador_removed" | "institution.welcome_kit_ready" | "institution.welcome_kit_changes" | "institution.certificate_issued" | "institution.certificate_corrected" | "institution.certificate_revoked" | "gym.joined" | "gym.reminder" | "gym.updated" | "grocery.ordered" | "grocery.updated" | "community.announcement" | "community.club_proposal" | "community.club_approved" | "community.club_rejected" | "community.club_head";
+                                type: "post.like" | "post.comment" | "post.removed" | "post.mention" | "report.resolved" | "kyc.approved" | "kyc.rejected" | "business.suspended" | "business.restored" | "order.placed" | "order.updated" | "user.followed" | "payout.updated" | "team.invited" | "team.joined" | "team.ended" | "review.posted" | "review.replied" | "review.removed" | "delivery.offer" | "delivery.updated" | "support.replied" | "support.resolved" | "kyc.reopened" | "event.ticket" | "event.updated" | "coaching.enrolled" | "coaching.updated" | "turf.booked" | "turf.updated" | "stays.reserved" | "stays.updated" | "shop.ordered" | "shop.updated" | "invoice.issued" | "gigs.ordered" | "gigs.updated" | "appointment.booked" | "appointment.updated" | "hall.booked" | "hall.updated" | "hall.visit" | "institution.verified" | "institution.rejected" | "institution.rep_verified" | "institution.rep_rejected" | "institution.student_request" | "institution.student_approved" | "institution.student_rejected" | "institution.student_correction_requested" | "institution.student_graduated" | "institution.course_end_extended" | "institution.link_expired" | "institution.suspended" | "institution.restored" | "institution.rep_revoked" | "institution.paid_out" | "institution.ambassador_applied" | "institution.ambassador_approved" | "institution.ambassador_rejected" | "institution.ambassador_removed" | "institution.welcome_kit_ready" | "institution.welcome_kit_changes" | "institution.certificate_issued" | "institution.certificate_corrected" | "institution.certificate_revoked" | "gym.joined" | "gym.reminder" | "gym.updated" | "grocery.ordered" | "grocery.updated" | "community.announcement" | "community.club_proposal" | "community.club_approved" | "community.club_rejected" | "community.club_head";
                                 title: string;
                                 body: string;
                                 link: {
-                                    /** @description `verification` opens the KYC screen (`id` is the track: base or delivery), `business` one of your businesses in the vendor portal, `order` one of your print orders, `shop_order` an order to your shop in the vendor portal, `profile` someone's profile (by user id), `payments` Payments in the vendor portal (`id` is the payout), `work` the Work area (`id` is the place on the team), `team` a business's Team in the vendor portal (`id` is the business), `work_order` an order to a shop you work at, in the Work area, `reviews` a business's reviews in the vendor portal (`id` is the business), `work_reviews` the reviews of a shop you work at (`id` is the place on the team), `delivery_job` a delivery in the Ruxstar Delivery app and `delivery_earnings` Earnings in the Ruxstar Delivery app (`id` is the payout), `support` one of your help tickets, `event` an event's page, `event_order` your tickets for an event (`id` is the ticket order), `vendor_event` one of your events in the vendor portal, `coaching_course` a course's page, `coaching_order` your enrolment or demo class, `vendor_course` one of your courses in the vendor portal, `coaching_batch` a batch's classes for its owner or coaches, `turf_ground` a ground's page, `turf_order` your turf booking, `vendor_ground` a ground's board for its owner or team, `stay_property` a PG or hostel's page, `stay_order` your PG or hostel reservation, `vendor_property` a property's bed board for its owner or team, `store` a local shop's page, `store_product` one of its products, `store_order` your order at a local shop, `vendor_store_order` an order at the desk of a local shop you own or work at, `gig` a freelancer's gig, `gig_order` your freelance order, `vendor_gig_order` an order you are doing as a freelancer, `freelance` your Freelancing home (`id` is your freelancer business), `freelance_payments` Payments in Freelancing, sent instead of `payments` when all your businesses are freelancer ones (`id` is the payout); apps that don't know a screen ignore it, `salon` and `clinic` a place's page, `salon_order` and `clinic_order` your appointment, `vendor_salon` and `vendor_clinic` a place's board for its owner or team, `halls` a function hall venue's page, `hall_order` your hall booking, `vendor_halls` a venue's calendar for its owner or team (`id` is the venue), `institution` an institution's page, `institution_requests` its students' join requests for its representatives, `institution_ambassadors` its ambassador applications for its representatives, `institution_welcome_kit` its welcome kit for its representatives (`id` is the institution), `console_institution` an institution in the Ruxstar console, `certificates` your certificates on your education board (`id` is the certificate), `gym` a gym's page, `gym_order` your gym membership, `vendor_gym` a gym's desk for its owner or team, `grocery` a grocery store's page, `grocery_product` one of its products, `grocery_order` your grocery order, `vendor_grocery_order` an order at the desk of a grocery store you own or work at, `community` a community or club, `club_proposals` a college community's club proposals (`id` is the college community); `id` says which */
-                                    screen: "post" | "verification" | "business" | "order" | "shop_order" | "profile" | "payments" | "work" | "team" | "work_order" | "reviews" | "work_reviews" | "delivery_job" | "delivery_earnings" | "support" | "event" | "event_order" | "vendor_event" | "coaching_course" | "coaching_order" | "vendor_course" | "coaching_batch" | "turf_ground" | "turf_order" | "vendor_ground" | "stay_property" | "stay_order" | "vendor_property" | "store" | "store_product" | "store_order" | "vendor_store_order" | "gig" | "gig_order" | "vendor_gig_order" | "freelance" | "freelance_payments" | "salon" | "salon_order" | "vendor_salon" | "clinic" | "clinic_order" | "vendor_clinic" | "halls" | "hall_order" | "vendor_halls" | "institution" | "institution_requests" | "institution_ambassadors" | "institution_welcome_kit" | "console_institution" | "certificates" | "gym" | "gym_order" | "vendor_gym" | "grocery" | "grocery_product" | "grocery_order" | "vendor_grocery_order" | "community" | "club_proposals";
+                                    /** @description `invoice` opens one of your GST invoices, `verification` opens the KYC screen (`id` is the track: base or delivery), `business` one of your businesses in the vendor portal, `order` one of your print orders, `shop_order` an order to your shop in the vendor portal, `profile` someone's profile (by user id), `payments` Payments in the vendor portal (`id` is the payout), `work` the Work area (`id` is the place on the team), `team` a business's Team in the vendor portal (`id` is the business), `work_order` an order to a shop you work at, in the Work area, `reviews` a business's reviews in the vendor portal (`id` is the business), `work_reviews` the reviews of a shop you work at (`id` is the place on the team), `delivery_job` a delivery in the Ruxstar Delivery app and `delivery_earnings` Earnings in the Ruxstar Delivery app (`id` is the payout), `support` one of your help tickets, `event` an event's page, `event_order` your tickets for an event (`id` is the ticket order), `vendor_event` one of your events in the vendor portal, `coaching_course` a course's page, `coaching_order` your enrolment or demo class, `vendor_course` one of your courses in the vendor portal, `coaching_batch` a batch's classes for its owner or coaches, `turf_ground` a ground's page, `turf_order` your turf booking, `vendor_ground` a ground's board for its owner or team, `stay_property` a PG or hostel's page, `stay_order` your PG or hostel reservation, `vendor_property` a property's bed board for its owner or team, `store` a local shop's page, `store_product` one of its products, `store_order` your order at a local shop, `vendor_store_order` an order at the desk of a local shop you own or work at, `gig` a freelancer's gig, `gig_order` your freelance order, `vendor_gig_order` an order you are doing as a freelancer, `freelance` your Freelancing home (`id` is your freelancer business), `freelance_payments` Payments in Freelancing, sent instead of `payments` when all your businesses are freelancer ones (`id` is the payout); apps that don't know a screen ignore it, `salon` and `clinic` a place's page, `salon_order` and `clinic_order` your appointment, `vendor_salon` and `vendor_clinic` a place's board for its owner or team, `halls` a function hall venue's page, `hall_order` your hall booking, `vendor_halls` a venue's calendar for its owner or team (`id` is the venue), `institution` an institution's page, `institution_requests` its students' join requests for its representatives, `institution_ambassadors` its ambassador applications for its representatives, `institution_welcome_kit` its welcome kit for its representatives (`id` is the institution), `console_institution` an institution in the Ruxstar console, `certificates` your certificates on your education board (`id` is the certificate), `gym` a gym's page, `gym_order` your gym membership, `vendor_gym` a gym's desk for its owner or team, `grocery` a grocery store's page, `grocery_product` one of its products, `grocery_order` your grocery order, `vendor_grocery_order` an order at the desk of a grocery store you own or work at, `community` a community or club, `club_proposals` a college community's club proposals (`id` is the college community); `id` says which */
+                                    screen: "invoice" | "post" | "verification" | "business" | "order" | "shop_order" | "profile" | "payments" | "work" | "team" | "work_order" | "reviews" | "work_reviews" | "delivery_job" | "delivery_earnings" | "support" | "event" | "event_order" | "vendor_event" | "coaching_course" | "coaching_order" | "vendor_course" | "coaching_batch" | "turf_ground" | "turf_order" | "vendor_ground" | "stay_property" | "stay_order" | "vendor_property" | "store" | "store_product" | "store_order" | "vendor_store_order" | "gig" | "gig_order" | "vendor_gig_order" | "freelance" | "freelance_payments" | "salon" | "salon_order" | "vendor_salon" | "clinic" | "clinic_order" | "vendor_clinic" | "halls" | "hall_order" | "vendor_halls" | "institution" | "institution_requests" | "institution_ambassadors" | "institution_welcome_kit" | "console_institution" | "certificates" | "gym" | "gym_order" | "vendor_gym" | "grocery" | "grocery_product" | "grocery_order" | "vendor_grocery_order" | "community" | "club_proposals";
                                     id: string;
                                 };
                                 read: boolean;
@@ -24434,6 +24490,173 @@ export interface paths {
                                     /** Format: date-time */
                                     issuedAt: string;
                                 } | null;
+                            }[];
+                            meta: {
+                                requestId: string;
+                                nextCursor: string | null;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/vendor/payments/orders": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Your earnings order by order, latest change first
+         * @description One per order or booking: your share after refunds and delivery pay, where it is now, and every statement line behind it, oldest first. Adding up every order's `net` gives everything you have earned: what is pending, available and already withdrawn. Withdrawals are in `/vendor/payments`.
+         */
+        get: {
+            parameters: {
+                query?: {
+                    cursor?: string;
+                    limit?: number;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                module: "pod" | "events" | "coaching" | "stays" | "turf" | "salon" | "clinic" | "halls" | "gym" | "shop" | "gigs" | "grocery" | "delivery" | "ledger";
+                                order: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    orderNo: number;
+                                    business: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                    } | null;
+                                    /** @description The event or course it was for, whose bookings list shows it. Only on events and coaching */
+                                    listingId?: string | null;
+                                    /** @description What was ordered, for example T-Shirts */
+                                    label: string;
+                                    /** @description The name it was delivered to */
+                                    customer: string;
+                                    /** @description Amount in paise */
+                                    total: number;
+                                    paymentId: string | null;
+                                    paidAt: string | null;
+                                };
+                                /** @description Paise: your share of the order after refunds and delivery pay */
+                                net: number;
+                                /** @description pending: on hold until its hold ends. available: added to your balance, withdrawn since or not. refunded: nothing of it is left for you. */
+                                state: "pending" | "available" | "refunded";
+                                /**
+                                 * Format: date-time
+                                 * @description Its latest change
+                                 */
+                                at: string;
+                                /** @description Every change, oldest first */
+                                lines: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    /** @description paid: an order's share arrived, pending until its hold ends. available: the hold ended and it can be withdrawn. refund: money went back to the customer out of your share. delivery: a Ruxstar delivery partner's pay for the order, out of your share. withdrawal: you withdrew it. returned: a withdrawal failed and came back. */
+                                    kind: "paid" | "available" | "refund" | "delivery" | "withdrawal" | "returned";
+                                    /** @description Paise; negative for refunds, delivery pay and withdrawals */
+                                    amount: number;
+                                    /** Format: date-time */
+                                    at: string;
+                                    module: "pod" | "events" | "coaching" | "stays" | "turf" | "salon" | "clinic" | "halls" | "gym" | "shop" | "gigs" | "grocery" | "delivery" | "ledger";
+                                    /** @description Set on order lines */
+                                    order: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        orderNo: number;
+                                        business: {
+                                            /** @description MongoDB ObjectId as hex */
+                                            id: string;
+                                            name: string;
+                                        } | null;
+                                        /** @description The event or course it was for, whose bookings list shows it. Only on events and coaching */
+                                        listingId?: string | null;
+                                        /** @description What was ordered, for example T-Shirts */
+                                        label: string;
+                                        /** @description The name it was delivered to */
+                                        customer: string;
+                                        /** @description Amount in paise */
+                                        total: number;
+                                        paymentId: string | null;
+                                        paidAt: string | null;
+                                    } | null;
+                                    /** @description Set on refund lines */
+                                    refund: {
+                                        /** @description The gateway's refund ID */
+                                        id: string;
+                                        reason: string | null;
+                                        by: "customer" | "vendor" | "staff" | "system";
+                                    } | null;
+                                    /** @description Set on withdrawal lines */
+                                    payout: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        to: string;
+                                        /** @description Amount in paise */
+                                        fee: number;
+                                        status: "pending" | "paid" | "failed";
+                                        utr: string | null;
+                                    } | null;
+                                    /** @description The GST invoice for a paid line, or the credit note for a refund line, when one was issued */
+                                    invoice?: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        /** @description tax_invoice: a sale with GST. bill_of_supply: a sale without GST, when the seller has no GSTIN. credit_note: money refunded against an invoice. */
+                                        kind: "tax_invoice" | "bill_of_supply" | "credit_note";
+                                        number: string;
+                                        /** @description Whose document it is: the business's, or Ruxstar's */
+                                        issuer: "vendor" | "ruxstar";
+                                        /** @description supply: what was bought. fee: Ruxstar's platform fee. */
+                                        role: "supply" | "fee";
+                                        /** @description Amount in paise */
+                                        total: number;
+                                        /** @description Credit notes: the refund behind it */
+                                        refundId: string | null;
+                                        /** Format: date-time */
+                                        issuedAt: string;
+                                    } | null;
+                                }[];
                             }[];
                             meta: {
                                 requestId: string;
@@ -116619,7 +116842,7 @@ export interface paths {
                                 /** @description `waiting` is waiting on you. A resolved ticket can be reopened by replying for 7 days, then it is `closed`. */
                                 status: "open" | "waiting" | "resolved" | "closed";
                                 context: {
-                                    type: "order" | "business" | "verification" | "post" | "coupon" | "delivery" | "gig_order";
+                                    type: "order" | "business" | "verification" | "post" | "coupon" | "delivery" | "gig_order" | "payment";
                                     id: string;
                                     /** @description For example Order #1042 */
                                     label: string;
@@ -116679,9 +116902,9 @@ export interface paths {
                         category: "orders" | "refunds" | "verification" | "business" | "delivery" | "account" | "safety" | "app" | "other";
                         subject: string;
                         text: string;
-                        /** @description What it is about: an order, business, coupon or post by id, verification by track (base or delivery), a delivery job by id, or a freelance order (`gig_order`) you bought or sold by id. It must be yours, except a post; a delivery must be one you are or were the rider on. */
+                        /** @description What it is about: an order, business, coupon or post by id, verification by track (base or delivery), a delivery job by id, a freelance order (`gig_order`) you bought or sold by id, or a `payment` you made for an order or booking of any kind, by the order's id. It must be yours, except a post; a delivery must be one you are or were the rider on. */
                         context?: {
-                            type: "order" | "business" | "verification" | "post" | "coupon" | "delivery" | "gig_order";
+                            type: "order" | "business" | "verification" | "post" | "coupon" | "delivery" | "gig_order" | "payment";
                             id: string;
                         };
                     };
@@ -116706,7 +116929,7 @@ export interface paths {
                                 /** @description `waiting` is waiting on you. A resolved ticket can be reopened by replying for 7 days, then it is `closed`. */
                                 status: "open" | "waiting" | "resolved" | "closed";
                                 context: {
-                                    type: "order" | "business" | "verification" | "post" | "coupon" | "delivery" | "gig_order";
+                                    type: "order" | "business" | "verification" | "post" | "coupon" | "delivery" | "gig_order" | "payment";
                                     id: string;
                                     /** @description For example Order #1042 */
                                     label: string;
@@ -116807,7 +117030,7 @@ export interface paths {
                                 /** @description `waiting` is waiting on you. A resolved ticket can be reopened by replying for 7 days, then it is `closed`. */
                                 status: "open" | "waiting" | "resolved" | "closed";
                                 context: {
-                                    type: "order" | "business" | "verification" | "post" | "coupon" | "delivery" | "gig_order";
+                                    type: "order" | "business" | "verification" | "post" | "coupon" | "delivery" | "gig_order" | "payment";
                                     id: string;
                                     /** @description For example Order #1042 */
                                     label: string;
@@ -116918,7 +117141,7 @@ export interface paths {
                                 /** @description `waiting` is waiting on you. A resolved ticket can be reopened by replying for 7 days, then it is `closed`. */
                                 status: "open" | "waiting" | "resolved" | "closed";
                                 context: {
-                                    type: "order" | "business" | "verification" | "post" | "coupon" | "delivery" | "gig_order";
+                                    type: "order" | "business" | "verification" | "post" | "coupon" | "delivery" | "gig_order" | "payment";
                                     id: string;
                                     /** @description For example Order #1042 */
                                     label: string;
@@ -117023,7 +117246,7 @@ export interface paths {
                                 /** @description `waiting` is waiting on you. A resolved ticket can be reopened by replying for 7 days, then it is `closed`. */
                                 status: "open" | "waiting" | "resolved" | "closed";
                                 context: {
-                                    type: "order" | "business" | "verification" | "post" | "coupon" | "delivery" | "gig_order";
+                                    type: "order" | "business" | "verification" | "post" | "coupon" | "delivery" | "gig_order" | "payment";
                                     id: string;
                                     /** @description For example Order #1042 */
                                     label: string;
@@ -117126,7 +117349,7 @@ export interface paths {
                                 /** @description `waiting` is waiting on you. A resolved ticket can be reopened by replying for 7 days, then it is `closed`. */
                                 status: "open" | "waiting" | "resolved" | "closed";
                                 context: {
-                                    type: "order" | "business" | "verification" | "post" | "coupon" | "delivery" | "gig_order";
+                                    type: "order" | "business" | "verification" | "post" | "coupon" | "delivery" | "gig_order" | "payment";
                                     id: string;
                                     /** @description For example Order #1042 */
                                     label: string;
@@ -126865,7 +127088,7 @@ export interface paths {
                                 /** @description `waiting` is waiting on you. A resolved ticket can be reopened by replying for 7 days, then it is `closed`. */
                                 status: "open" | "waiting" | "resolved" | "closed";
                                 context: {
-                                    type: "order" | "business" | "verification" | "post" | "coupon" | "delivery" | "gig_order";
+                                    type: "order" | "business" | "verification" | "post" | "coupon" | "delivery" | "gig_order" | "payment";
                                     id: string;
                                     label: string;
                                     state: string | null;
@@ -127101,7 +127324,7 @@ export interface paths {
                                 /** @description `waiting` is waiting on you. A resolved ticket can be reopened by replying for 7 days, then it is `closed`. */
                                 status: "open" | "waiting" | "resolved" | "closed";
                                 context: {
-                                    type: "order" | "business" | "verification" | "post" | "coupon" | "delivery" | "gig_order";
+                                    type: "order" | "business" | "verification" | "post" | "coupon" | "delivery" | "gig_order" | "payment";
                                     id: string;
                                     label: string;
                                     state: string | null;
@@ -127228,7 +127451,7 @@ export interface paths {
                                 /** @description `waiting` is waiting on you. A resolved ticket can be reopened by replying for 7 days, then it is `closed`. */
                                 status: "open" | "waiting" | "resolved" | "closed";
                                 context: {
-                                    type: "order" | "business" | "verification" | "post" | "coupon" | "delivery" | "gig_order";
+                                    type: "order" | "business" | "verification" | "post" | "coupon" | "delivery" | "gig_order" | "payment";
                                     id: string;
                                     label: string;
                                     state: string | null;
@@ -127361,7 +127584,7 @@ export interface paths {
                                 /** @description `waiting` is waiting on you. A resolved ticket can be reopened by replying for 7 days, then it is `closed`. */
                                 status: "open" | "waiting" | "resolved" | "closed";
                                 context: {
-                                    type: "order" | "business" | "verification" | "post" | "coupon" | "delivery" | "gig_order";
+                                    type: "order" | "business" | "verification" | "post" | "coupon" | "delivery" | "gig_order" | "payment";
                                     id: string;
                                     label: string;
                                     state: string | null;

@@ -287,7 +287,7 @@ function OrderView({ item, fresh, onChanged }: { item: GigOrder; fresh: boolean;
           <PriceLine label={unpaid ? "To pay" : "Paid"} amount={item.price.total} strong />
         </dl>
       </div>
-      <InvoiceLinks refs={item.invoices} audience="customer" />
+      <InvoiceLinks refs={item.invoices} audience="customer" paymentOf={item.id} />
 
       {item.canReview && (
         <Rate

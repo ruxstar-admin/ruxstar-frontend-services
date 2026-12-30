@@ -392,7 +392,7 @@ function MembershipView({ item, fresh, leadDays, onChanged, reload }: { item: Me
         </section>
       )}
 
-      <InvoiceLinks refs={item.invoices} audience="customer" />
+      <InvoiceLinks refs={item.invoices} audience="customer" paymentOf={item.id} />
 
       {canRenew && (
         <ButtonLink href={joinHref(item.gym.id, item.plan.kind, renewFrom)} variant="secondary" icon={<Icon name="refresh" size={16} />}>
