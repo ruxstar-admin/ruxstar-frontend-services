@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { Avatar } from "@/components/profile/Avatar";
 import { Empty } from "@/components/social/PostList";
+import { EventInvites } from "@/components/events/EventInvites";
 import { InviteCard } from "@/components/team/InviteCard";
 import { Icon, Tag } from "@/components/ui";
 import { Failed, Loading } from "@/components/vendor/parts";
@@ -23,6 +24,7 @@ export function WorkScreen() {
     <div className={styles.page}>
       <h1 className={styles.title}>Work</h1>
       {note && <p className={team.success}>{note}</p>}
+      <EventInvites onNote={setNote} />
       {data.invites.length === 0 && data.places.length === 0 ? (
         <Empty title="No teams yet">
           <p>When a business owner invites you by your username, it shows up here.</p>

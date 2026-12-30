@@ -10215,6 +10215,8 @@ export interface paths {
                                 /** @description Every ticket type is free */
                                 free: boolean;
                                 soldOut: boolean;
+                                /** @description Tickets (or teams) left across every type */
+                                left: number;
                                 /** @description Drafts are listed for the community's admins and posters only */
                                 status: "draft" | "live" | "cancelled" | "ended";
                             }[];
@@ -10375,6 +10377,8 @@ export interface paths {
                                 /** @description Every ticket type is free */
                                 free: boolean;
                                 soldOut: boolean;
+                                /** @description Tickets (or teams) left across every type */
+                                left: number;
                                 description: string | null;
                                 venue: {
                                     name: string;
@@ -10551,6 +10555,8 @@ export interface paths {
                                 /** @description Every ticket type is free */
                                 free: boolean;
                                 soldOut: boolean;
+                                /** @description Tickets (or teams) left across every type */
+                                left: number;
                                 description: string | null;
                                 venue: {
                                     name: string;
@@ -10825,6 +10831,8 @@ export interface paths {
                                 /** @description Every ticket type is free */
                                 free: boolean;
                                 soldOut: boolean;
+                                /** @description Tickets (or teams) left across every type */
+                                left: number;
                                 description: string | null;
                                 venue: {
                                     name: string;
@@ -11002,6 +11010,8 @@ export interface paths {
                                 /** @description Every ticket type is free */
                                 free: boolean;
                                 soldOut: boolean;
+                                /** @description Tickets (or teams) left across every type */
+                                left: number;
                                 description: string | null;
                                 venue: {
                                     name: string;
@@ -11183,6 +11193,8 @@ export interface paths {
                                 /** @description Every ticket type is free */
                                 free: boolean;
                                 soldOut: boolean;
+                                /** @description Tickets (or teams) left across every type */
+                                left: number;
                                 description: string | null;
                                 venue: {
                                     name: string;
@@ -11371,6 +11383,8 @@ export interface paths {
                                 /** @description Every ticket type is free */
                                 free: boolean;
                                 soldOut: boolean;
+                                /** @description Tickets (or teams) left across every type */
+                                left: number;
                                 description: string | null;
                                 venue: {
                                     name: string;
@@ -11625,6 +11639,8 @@ export interface paths {
                                 /** @description With inside: when they first came in today */
                                 firstAt: string | null;
                                 message: string;
+                                /** @description Let them in. With exits scanned, `inside` means don't */
+                                admit: boolean;
                                 counts: {
                                     tickets: number;
                                     inToday: number;
@@ -29046,6 +29062,8 @@ export interface paths {
                                 /** @description Every ticket type is free */
                                 free: boolean;
                                 soldOut: boolean;
+                                /** @description Tickets (or teams) left across every type */
+                                left: number;
                                 description: string | null;
                                 venue: {
                                     name: string;
@@ -29264,6 +29282,8 @@ export interface paths {
                                 /** @description Every ticket type is free */
                                 free: boolean;
                                 soldOut: boolean;
+                                /** @description Tickets (or teams) left across every type */
+                                left: number;
                                 description: string | null;
                                 venue: {
                                     name: string;
@@ -29438,6 +29458,8 @@ export interface paths {
                                 /** @description Every ticket type is free */
                                 free: boolean;
                                 soldOut: boolean;
+                                /** @description Tickets (or teams) left across every type */
+                                left: number;
                                 description: string | null;
                                 venue: {
                                     name: string;
@@ -29706,6 +29728,8 @@ export interface paths {
                                 /** @description Every ticket type is free */
                                 free: boolean;
                                 soldOut: boolean;
+                                /** @description Tickets (or teams) left across every type */
+                                left: number;
                                 description: string | null;
                                 venue: {
                                     name: string;
@@ -29881,6 +29905,8 @@ export interface paths {
                                 /** @description Every ticket type is free */
                                 free: boolean;
                                 soldOut: boolean;
+                                /** @description Tickets (or teams) left across every type */
+                                left: number;
                                 description: string | null;
                                 venue: {
                                     name: string;
@@ -30060,6 +30086,8 @@ export interface paths {
                                 /** @description Every ticket type is free */
                                 free: boolean;
                                 soldOut: boolean;
+                                /** @description Tickets (or teams) left across every type */
+                                left: number;
                                 description: string | null;
                                 venue: {
                                     name: string;
@@ -30246,6 +30274,8 @@ export interface paths {
                                 /** @description Every ticket type is free */
                                 free: boolean;
                                 soldOut: boolean;
+                                /** @description Tickets (or teams) left across every type */
+                                left: number;
                                 description: string | null;
                                 venue: {
                                     name: string;
@@ -55417,6 +55447,1305 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/events/desk/{id}/gate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Set the event's gates, and whether people are scanned out and may come back. Its organiser only.
+         * @description Replaces the list: keep a gate's id to rename it. A gate with staff assigned can't be removed until they're moved.
+         */
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        gates: {
+                            /** @description Keep it to rename a gate */
+                            id?: string;
+                            name: string;
+                        }[];
+                        exits: boolean;
+                        reentry: boolean;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                gates: {
+                                    id: string;
+                                    name: string;
+                                }[];
+                                /** @description People are scanned out too, and a second entry while inside is refused */
+                                exits: boolean;
+                                /** @description With exits: people who left can come back in */
+                                reentry: boolean;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/events/desk/{id}/staff": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The event's staff, with who is on duty and what each scanned */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                person: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    username: string | null;
+                                    avatar: string | null;
+                                };
+                                status: "invited" | "active";
+                                permissions: ("scan.entry" | "scan.exit" | "counts" | "guests" | "sales" | "refunds" | "staff")[];
+                                gateId: string | null;
+                                from: string | null;
+                                until: string | null;
+                                /** @description Something they were given works only once they're verified */
+                                needsVerification: boolean;
+                                /** @description Their phone asked for this event in the last 3 minutes */
+                                signedIn: boolean;
+                                dutySince: string | null;
+                                scans: {
+                                    let: number;
+                                    out: number;
+                                    duplicates: number;
+                                    refused: number;
+                                };
+                                /** @description You may change or remove them */
+                                canChange: boolean;
+                            }[];
+                            meta: {
+                                requestId: string;
+                                nextCursor: string | null;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        /**
+         * Add someone to the event by their username
+         * @description They get an invite and can do nothing until they accept. Someone on the staff can give only what they have themselves.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        username: string;
+                        permissions: ("scan.entry" | "scan.exit" | "counts" | "guests" | "sales" | "refunds" | "staff")[];
+                        /** @description The gate you're at. Someone assigned to a gate always scans there */
+                        gateId?: string | null;
+                        /** @description Their access starts then; null for at once */
+                        from?: string | null;
+                        /** @description Their access ends then; null for never */
+                        until?: string | null;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                person: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    username: string | null;
+                                    avatar: string | null;
+                                };
+                                status: "invited" | "active";
+                                permissions: ("scan.entry" | "scan.exit" | "counts" | "guests" | "sales" | "refunds" | "staff")[];
+                                gateId: string | null;
+                                from: string | null;
+                                until: string | null;
+                                /** @description Something they were given works only once they're verified */
+                                needsVerification: boolean;
+                                /** @description Their phone asked for this event in the last 3 minutes */
+                                signedIn: boolean;
+                                dutySince: string | null;
+                                scans: {
+                                    let: number;
+                                    out: number;
+                                    duplicates: number;
+                                    refused: number;
+                                };
+                                /** @description You may change or remove them */
+                                canChange: boolean;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/events/desk/{id}/staff/{staffId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Remove someone from the event, or cancel their invite. Their access ends at once. */
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                    /** @description MongoDB ObjectId as hex */
+                    staffId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @enum {boolean} */
+                                done: true;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        options?: never;
+        head?: never;
+        /**
+         * Change what someone may do, their gate or their times
+         * @description Send only what changes. It applies to their next scan.
+         */
+        patch: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                    /** @description MongoDB ObjectId as hex */
+                    staffId: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        permissions?: ("scan.entry" | "scan.exit" | "counts" | "guests" | "sales" | "refunds" | "staff")[];
+                        /** @description The gate you're at. Someone assigned to a gate always scans there */
+                        gateId?: string | null;
+                        /** @description Their access starts then; null for at once */
+                        from?: string | null;
+                        /** @description Their access ends then; null for never */
+                        until?: string | null;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                person: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    username: string | null;
+                                    avatar: string | null;
+                                };
+                                status: "invited" | "active";
+                                permissions: ("scan.entry" | "scan.exit" | "counts" | "guests" | "sales" | "refunds" | "staff")[];
+                                gateId: string | null;
+                                from: string | null;
+                                until: string | null;
+                                /** @description Something they were given works only once they're verified */
+                                needsVerification: boolean;
+                                /** @description Their phone asked for this event in the last 3 minutes */
+                                signedIn: boolean;
+                                dutySince: string | null;
+                                scans: {
+                                    let: number;
+                                    out: number;
+                                    duplicates: number;
+                                    refused: number;
+                                };
+                                /** @description You may change or remove them */
+                                canChange: boolean;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        trace?: never;
+    };
+    "/v1/events/desk/{id}/staff/history": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Who changed whose access, newest first
+         * @description The latest 100 changes.
+         */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                /** Format: date-time */
+                                at: string;
+                                by: string;
+                                person: string;
+                                /** @description A sentence, ready to show */
+                                what: string;
+                            }[];
+                            meta: {
+                                requestId: string;
+                                nextCursor: string | null;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/events/desk/invites": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Events you're invited to work at */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                event: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    title: string;
+                                    /** Format: date-time */
+                                    startsAt: string;
+                                    /** Format: date-time */
+                                    endsAt: string;
+                                    venueName: string | null;
+                                    by: string;
+                                };
+                                permissions: ("scan.entry" | "scan.exit" | "counts" | "guests" | "sales" | "refunds" | "staff")[];
+                                gate: string | null;
+                                from: string | null;
+                                until: string | null;
+                            }[];
+                            meta: {
+                                requestId: string;
+                                nextCursor: string | null;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/events/desk/invites/{inviteId}/accept": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Join the event's staff */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    inviteId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @enum {boolean} */
+                                done: true;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/events/desk/invites/{inviteId}/decline": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Turn the invite down */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    inviteId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @enum {boolean} */
+                                done: true;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/events/desk/{id}/duty": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Start or end your shift
+         * @description For people added to this event. The organiser sees who is on duty at each gate.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        on: boolean;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @enum {boolean} */
+                                done: true;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/events/desk/{id}/leave": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Leave the event's staff */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @enum {boolean} */
+                                done: true;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/events/desk/{id}/live": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The gates now: entries, exits and how many are inside
+         * @description Inside is counted across the whole venue, because people can leave by another gate. Refused and repeated scans never change it.
+         */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** Format: date-time */
+                                at: string;
+                                day: string;
+                                exits: boolean;
+                                totals: {
+                                    first: number;
+                                    reentries: number;
+                                    exits: number;
+                                    duplicates: number;
+                                    refused: number;
+                                    /** @description First entries + re-entries − exits, across the whole venue */
+                                    inside: number;
+                                    tickets: number;
+                                };
+                                gates: {
+                                    /** @description Null: scanned without picking a gate */
+                                    id: string | null;
+                                    name: string;
+                                    first: number;
+                                    reentries: number;
+                                    exits: number;
+                                    duplicates: number;
+                                    refused: number;
+                                    staff: {
+                                        assigned: number;
+                                        signedIn: number;
+                                        onDuty: number;
+                                    };
+                                    lastSyncAt: string | null;
+                                    /** @description Someone is on duty there but nothing was heard for 10 minutes */
+                                    delayed: boolean;
+                                }[];
+                                /** @description Let in on two phones while offline; look at them in the guest list */
+                                doubles: number;
+                                /** @description The event is over and these were never scanned out */
+                                notOut: number;
+                                /** @description A device is behind, a ticket was let in twice, or exits were missed, so inside is an estimate */
+                                estimate: boolean;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/events/desk/{id}/scans": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Every scan, newest first, let in or not
+         * @description Filter by who scanned, the gate or what happened.
+         */
+        get: {
+            parameters: {
+                query?: {
+                    cursor?: string;
+                    limit?: number;
+                    /** @description MongoDB ObjectId as hex */
+                    by?: string;
+                    gateId?: string;
+                    kind?: "entry" | "reentry" | "exit" | "duplicate" | "refused";
+                };
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                /** Format: date-time */
+                                at: string;
+                                kind: "entry" | "reentry" | "exit" | "duplicate" | "refused";
+                                name: string | null;
+                                gate: string | null;
+                                by: string;
+                                reason: string | null;
+                                manual: boolean;
+                                offline: boolean;
+                            }[];
+                            meta: {
+                                requestId: string;
+                                nextCursor: string | null;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/events/desk/{id}/sales": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The money collected for the event, to look at */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description Confirmed */
+                                bookings: number;
+                                tickets: number;
+                                /** @description Amount in paise */
+                                collected: number;
+                                /** @description Amount in paise */
+                                refunded: number;
+                                /** @description Paise. The organiser's part of what's collected, after Ruxstar's commission */
+                                share: number;
+                                tiers: {
+                                    id: string;
+                                    name: string;
+                                    /** @description Amount in paise */
+                                    price: number;
+                                    sold: number;
+                                }[];
+                                /** @description The money went to the organiser, so nothing can be refunded here */
+                                released: boolean;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/events/desk/{id}/bookings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Bookings to refund, newest first */
+        get: {
+            parameters: {
+                query?: {
+                    cursor?: string;
+                    limit?: number;
+                    /** @description A booking number, a ticket's six letters or a phone number */
+                    q?: string;
+                };
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                orderNo: number;
+                                status: "confirmed" | "cancelled";
+                                /** @description Amount in paise */
+                                total: number;
+                                /** @description Amount in paise */
+                                refunded: number;
+                                reason: string | null;
+                                tickets: {
+                                    name: string;
+                                    /** @description The last four digits only */
+                                    phone: string;
+                                    tier: string;
+                                    in: boolean;
+                                }[];
+                                canRefund: boolean;
+                                /** Format: date-time */
+                                createdAt: string;
+                            }[];
+                            meta: {
+                                requestId: string;
+                                nextCursor: string | null;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/events/desk/{id}/bookings/{orderId}/refund": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Cancel one booking and refund it in full
+         * @description Platform fee included. Its tickets stop working, the seats go back on sale and the customer is told why. Only until the event ends, when its money goes to the organiser. A free booking is only cancelled.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                    /** @description MongoDB ObjectId as hex */
+                    orderId: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** @description The customer is told */
+                        reason: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                orderNo: number;
+                                status: "confirmed" | "cancelled";
+                                /** @description Amount in paise */
+                                total: number;
+                                /** @description Amount in paise */
+                                refunded: number;
+                                reason: string | null;
+                                tickets: {
+                                    name: string;
+                                    /** @description The last four digits only */
+                                    phone: string;
+                                    tier: string;
+                                    in: boolean;
+                                }[];
+                                canRefund: boolean;
+                                /** Format: date-time */
+                                createdAt: string;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/events/desk/": {
         parameters: {
             query?: never;
@@ -55426,7 +56755,7 @@ export interface paths {
         };
         /**
          * Events you can check people in at, soonest first
-         * @description Your own events, those of businesses where you're on the team with “Scan tickets”, and those of communities where you're an admin or poster. Online events have nothing to scan.
+         * @description Your own events, those of businesses where you're on the team with “Scan tickets”, those of communities where you're an admin or poster, and events you were added to as staff. Online events have nothing to scan.
          */
         get: {
             parameters: {
@@ -55491,6 +56820,29 @@ export interface paths {
                                 };
                                 canSeeGuests: boolean;
                                 role: "owner" | "team";
+                                /** @description What you may do at this event */
+                                can: ("scan.entry" | "scan.exit" | "counts" | "guests" | "sales" | "refunds" | "staff")[];
+                                gate: {
+                                    gates: {
+                                        id: string;
+                                        name: string;
+                                    }[];
+                                    /** @description People are scanned out too, and a second entry while inside is refused */
+                                    exits: boolean;
+                                    /** @description With exits: people who left can come back in */
+                                    reentry: boolean;
+                                };
+                                /** @description Your place when you were added to this event only; null for its organiser and the business's team */
+                                mine: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    /** @description The only gate you can scan at; null for any */
+                                    gateId: string | null;
+                                    from: string | null;
+                                    until: string | null;
+                                    /** @description On duty since; null when off */
+                                    dutySince: string | null;
+                                } | null;
                             }[];
                             meta: {
                                 requestId: string;
@@ -55604,6 +56956,29 @@ export interface paths {
                                 };
                                 canSeeGuests: boolean;
                                 role: "owner" | "team";
+                                /** @description What you may do at this event */
+                                can: ("scan.entry" | "scan.exit" | "counts" | "guests" | "sales" | "refunds" | "staff")[];
+                                gate: {
+                                    gates: {
+                                        id: string;
+                                        name: string;
+                                    }[];
+                                    /** @description People are scanned out too, and a second entry while inside is refused */
+                                    exits: boolean;
+                                    /** @description With exits: people who left can come back in */
+                                    reentry: boolean;
+                                };
+                                /** @description Your place when you were added to this event only; null for its organiser and the business's team */
+                                mine: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    /** @description The only gate you can scan at; null for any */
+                                    gateId: string | null;
+                                    from: string | null;
+                                    until: string | null;
+                                    /** @description On duty since; null when off */
+                                    dutySince: string | null;
+                                } | null;
                             };
                             meta: {
                                 requestId: string;
@@ -55664,6 +57039,8 @@ export interface paths {
                     "application/json": {
                         /** @description What the camera read */
                         qr: string;
+                        /** @description The gate you're at. Someone assigned to a gate always scans there */
+                        gateId?: string | null;
                     };
                 };
             };
@@ -55688,6 +57065,97 @@ export interface paths {
                                 } | null;
                                 /** @description With inside: when they first came in today */
                                 firstAt: string | null;
+                                message: string;
+                                /** @description Let them in. With exits scanned, `inside` means don't */
+                                admit: boolean;
+                                counts: {
+                                    tickets: number;
+                                    inToday: number;
+                                };
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/events/desk/{id}/scan-out": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Record someone leaving
+         * @description Only for events whose organiser turned exits on.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** @description What the camera read */
+                        qr: string;
+                        /** @description The gate you're at. Someone assigned to a gate always scans there */
+                        gateId?: string | null;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                result: "ok" | "not_inside" | "wrong_event" | "unknown";
+                                ticket: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    tier: string;
+                                    team: string | null;
+                                    code: string;
+                                } | null;
                                 message: string;
                                 counts: {
                                     tickets: number;
@@ -55770,6 +57238,8 @@ export interface paths {
                                 phone: string;
                                 status: "awaiting_payment" | "valid" | "cancelled";
                                 inToday: string | null;
+                                /** @description In now, as far as the gates know */
+                                inside: boolean;
                             }[];
                             meta: {
                                 requestId: string;
@@ -55831,7 +57301,14 @@ export interface paths {
                 };
                 cookie?: never;
             };
-            requestBody?: never;
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** @description The gate you're at. Someone assigned to a gate always scans there */
+                        gateId?: string | null;
+                    } | null;
+                };
+            };
             responses: {
                 /** @description Default Response */
                 200: {
@@ -55853,6 +57330,94 @@ export interface paths {
                                 } | null;
                                 /** @description With inside: when they first came in today */
                                 firstAt: string | null;
+                                message: string;
+                                /** @description Let them in. With exits scanned, `inside` means don't */
+                                admit: boolean;
+                                counts: {
+                                    tickets: number;
+                                    inToday: number;
+                                };
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/events/desk/{id}/tickets/{ticketId}/check-out": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Record someone leaving, by hand */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                    /** @description MongoDB ObjectId as hex */
+                    ticketId: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** @description The gate you're at. Someone assigned to a gate always scans there */
+                        gateId?: string | null;
+                    } | null;
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                result: "ok" | "not_inside" | "wrong_event" | "unknown";
+                                ticket: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    tier: string;
+                                    team: string | null;
+                                    code: string;
+                                } | null;
                                 message: string;
                                 counts: {
                                     tickets: number;
@@ -55927,6 +57492,16 @@ export interface paths {
                                 day: string;
                                 /** Format: date-time */
                                 at: string;
+                                gate: {
+                                    gates: {
+                                        id: string;
+                                        name: string;
+                                    }[];
+                                    /** @description People are scanned out too, and a second entry while inside is refused */
+                                    exits: boolean;
+                                    /** @description With exits: people who left can come back in */
+                                    reentry: boolean;
+                                };
                                 tickets: {
                                     /** @description SHA-256 of the QR text, hex */
                                     h: string;
@@ -55944,6 +57519,8 @@ export interface paths {
                                     s: "v" | "x";
                                     /** @description When they first came in today */
                                     i: string | null;
+                                    /** @description They left and are outside now */
+                                    o: boolean;
                                 }[];
                             };
                             meta: {
@@ -56014,6 +57591,10 @@ export interface paths {
                             manual: boolean;
                             /** @description This phone showed green: it thought they were coming in for the first time today */
                             fresh: boolean;
+                            /** @default entry */
+                            kind?: "entry" | "exit";
+                            /** @description The gate you're at. Someone assigned to a gate always scans there */
+                            gateId?: string | null;
                         }[];
                     };
                 };
@@ -56090,7 +57671,8 @@ export interface paths {
                 query?: {
                     cursor?: string;
                     limit?: number;
-                    view?: "all" | "arrived" | "not_arrived";
+                    /** @description inside: in now, for events that scan exits. doubles: let in as new on two phones while offline */
+                    view?: "all" | "arrived" | "not_arrived" | "inside" | "doubles";
                 };
                 header?: never;
                 path: {
@@ -56121,6 +57703,8 @@ export interface paths {
                                 manual: boolean;
                                 /** @description Let in as new on two phones while offline */
                                 clash: boolean;
+                                /** @description In now, as far as the gates know */
+                                inside: boolean;
                             }[];
                             meta: {
                                 requestId: string;
@@ -56673,6 +58257,13 @@ export interface paths {
                     kind?: "show" | "sports" | "meetup";
                     /** @description Words in the title or the organiser's name */
                     q?: string;
+                    /** @description MongoDB ObjectId as hex */
+                    institutionId?: string;
+                    /** @description On this day or later, in India */
+                    from?: string;
+                    /** @description On this day or earlier, in India */
+                    to?: string;
+                    price?: "free" | "paid";
                 };
                 header?: never;
                 path?: never;
@@ -56738,6 +58329,8 @@ export interface paths {
                                 /** @description Every ticket type is free */
                                 free: boolean;
                                 soldOut: boolean;
+                                /** @description Tickets (or teams) left across every type */
+                                left: number;
                             }[];
                             meta: {
                                 requestId: string;
@@ -56769,6 +58362,259 @@ export interface paths {
         put?: never;
         post?: never;
         delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/events/colleges": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Colleges with public events coming up, for the filter
+         * @description No sign-in needed.
+         */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                name: string;
+                                city: string;
+                            }[];
+                            meta: {
+                                requestId: string;
+                                nextCursor: string | null;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/events/alerts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Cities you asked to hear about new events in */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                city: string;
+                            }[];
+                            meta: {
+                                requestId: string;
+                                nextCursor: string | null;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        /**
+         * Hear about new events in a city
+         * @description One notification when an event there goes on sale. Up to 5 cities. Asking again for the same city changes nothing.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        city: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                city: string;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/events/alerts/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Stop alerts for a city */
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @enum {boolean} */
+                                done: true;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
         options?: never;
         head?: never;
         patch?: never;
@@ -56855,6 +58701,8 @@ export interface paths {
                                 /** @description Every ticket type is free */
                                 free: boolean;
                                 soldOut: boolean;
+                                /** @description Tickets (or teams) left across every type */
+                                left: number;
                                 description: string | null;
                                 venue: {
                                     name: string;
@@ -57079,6 +58927,8 @@ export interface paths {
                             name: string;
                             /** @description 10 digits */
                             phone: string;
+                            /** @description Share the ticket with this person on Ruxstar once it's booked */
+                            username?: string;
                             answers?: {
                                 id: string;
                                 answer: string;
@@ -57207,7 +59057,14 @@ export interface paths {
                                         status: "awaiting_payment" | "valid" | "cancelled";
                                         /** @description The latest entry */
                                         checkedInAt: string | null;
+                                        /** @description Who the buyer shared it with */
+                                        sharedWith: {
+                                            name: string;
+                                            username: string | null;
+                                        } | null;
                                     }[];
+                                    /** @description Set when someone else bought it and shared a ticket with you: only your tickets are listed, prices are 0 and only they can cancel */
+                                    sharedBy: string | null;
                                     /** @description GST invoices and credit notes for it, oldest first. Open one with its invoice routes. */
                                     invoices?: {
                                         /** @description MongoDB ObjectId as hex */
@@ -57542,7 +59399,14 @@ export interface paths {
                                     status: "awaiting_payment" | "valid" | "cancelled";
                                     /** @description The latest entry */
                                     checkedInAt: string | null;
+                                    /** @description Who the buyer shared it with */
+                                    sharedWith: {
+                                        name: string;
+                                        username: string | null;
+                                    } | null;
                                 }[];
+                                /** @description Set when someone else bought it and shared a ticket with you: only your tickets are listed, prices are 0 and only they can cancel */
+                                sharedBy: string | null;
                                 /** @description GST invoices and credit notes for it, oldest first. Open one with its invoice routes. */
                                 invoices?: {
                                     /** @description MongoDB ObjectId as hex */
@@ -57734,7 +59598,14 @@ export interface paths {
                                     status: "awaiting_payment" | "valid" | "cancelled";
                                     /** @description The latest entry */
                                     checkedInAt: string | null;
+                                    /** @description Who the buyer shared it with */
+                                    sharedWith: {
+                                        name: string;
+                                        username: string | null;
+                                    } | null;
                                 }[];
+                                /** @description Set when someone else bought it and shared a ticket with you: only your tickets are listed, prices are 0 and only they can cancel */
+                                sharedBy: string | null;
                                 /** @description GST invoices and credit notes for it, oldest first. Open one with its invoice routes. */
                                 invoices?: {
                                     /** @description MongoDB ObjectId as hex */
@@ -57789,6 +59660,396 @@ export interface paths {
         put?: never;
         post?: never;
         delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/events/orders/{id}/tickets/{ticketId}/share": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Share one of your tickets with someone by their username
+         * @description They're told, and see the ticket and its QR code in their tickets. You see it too, and only you can cancel. Sharing again moves it to the new person.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                    /** @description MongoDB ObjectId as hex */
+                    ticketId: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        username: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                orderNo: number;
+                                status: "awaiting_payment" | "confirmed" | "cancelled";
+                                event: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    title: string;
+                                    /** Format: date-time */
+                                    startsAt: string;
+                                    /** Format: date-time */
+                                    endsAt: string;
+                                    venueName: string | null;
+                                    address: string | null;
+                                    city: string | null;
+                                    online: boolean;
+                                    onlineLink: string | null;
+                                    photo: {
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                    } | null;
+                                    cancelled: boolean;
+                                };
+                                /** @description The events business running it. Null on a community's event: see `host` */
+                                business: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                } | null;
+                                /** @description Who runs it, to show “by …”: an events business, or a community (its admins and posters) */
+                                host: {
+                                    kind: "business" | "community";
+                                    business: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                    } | null;
+                                    community: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        slug: string;
+                                        kind: "general" | "college" | "club";
+                                        /** @description The institution of a college community or club, which gets the ticket money */
+                                        institutionId: string | null;
+                                    } | null;
+                                };
+                                lines: {
+                                    tierId: string;
+                                    name: string;
+                                    quantity: number;
+                                    /** @description Amount in paise */
+                                    unitPrice: number;
+                                }[];
+                                team: string | null;
+                                price: {
+                                    /** @description Amount in paise */
+                                    items: number;
+                                    /** @description Amount in paise */
+                                    platformFee: number;
+                                    /** @description Amount in paise */
+                                    total: number;
+                                    /** @description Amount in paise */
+                                    discount?: number;
+                                };
+                                coupon?: {
+                                    code: string;
+                                    /** @description Who pays for the discount: Ruxstar, or the vendor out of their share */
+                                    fundedBy: "ruxstar" | "vendor";
+                                    /** @description "Ruxstar offer" or "Shop offer" */
+                                    label: string;
+                                } | null;
+                                refund: {
+                                    /** @description Amount in paise */
+                                    amount: number;
+                                    status: "pending" | "done";
+                                    reason: string | null;
+                                } | null;
+                                reason: string | null;
+                                canCancel: boolean;
+                                /** @description Cancel before this for a full refund */
+                                cancelUntil: string | null;
+                                /** @description Unpaid orders give their seats back after this */
+                                payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
+                                tickets: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    phone: string | null;
+                                    tier: string;
+                                    team: string | null;
+                                    /** @description Six letters the gate can type in instead of scanning */
+                                    code: string;
+                                    qr: string | null;
+                                    status: "awaiting_payment" | "valid" | "cancelled";
+                                    /** @description The latest entry */
+                                    checkedInAt: string | null;
+                                    /** @description Who the buyer shared it with */
+                                    sharedWith: {
+                                        name: string;
+                                        username: string | null;
+                                    } | null;
+                                }[];
+                                /** @description Set when someone else bought it and shared a ticket with you: only your tickets are listed, prices are 0 and only they can cancel */
+                                sharedBy: string | null;
+                                /** @description GST invoices and credit notes for it, oldest first. Open one with its invoice routes. */
+                                invoices?: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    /** @description tax_invoice: a sale with GST. bill_of_supply: a sale without GST, when the seller has no GSTIN. credit_note: money refunded against an invoice. */
+                                    kind: "tax_invoice" | "bill_of_supply" | "credit_note";
+                                    number: string;
+                                    /** @description Whose document it is: the business's, or Ruxstar's */
+                                    issuer: "vendor" | "ruxstar";
+                                    /** @description supply: what was bought. fee: Ruxstar's platform fee. */
+                                    role: "supply" | "fee";
+                                    /** @description Amount in paise */
+                                    total: number;
+                                    /** @description Credit notes: the refund behind it */
+                                    refundId: string | null;
+                                    /** Format: date-time */
+                                    issuedAt: string;
+                                }[];
+                                /** @description The order is open for a review now (write or change it), and Ruxstar hasn't removed one */
+                                canReview?: boolean;
+                                /** @description The last moment to write or change the review; null when it can't be reviewed now */
+                                reviewUntil?: string | null;
+                                /** Format: date-time */
+                                createdAt: string;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        /**
+         * Stop sharing a ticket
+         * @description It leaves their tickets.
+         */
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                    /** @description MongoDB ObjectId as hex */
+                    ticketId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                orderNo: number;
+                                status: "awaiting_payment" | "confirmed" | "cancelled";
+                                event: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    title: string;
+                                    /** Format: date-time */
+                                    startsAt: string;
+                                    /** Format: date-time */
+                                    endsAt: string;
+                                    venueName: string | null;
+                                    address: string | null;
+                                    city: string | null;
+                                    online: boolean;
+                                    onlineLink: string | null;
+                                    photo: {
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                    } | null;
+                                    cancelled: boolean;
+                                };
+                                /** @description The events business running it. Null on a community's event: see `host` */
+                                business: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                } | null;
+                                /** @description Who runs it, to show “by …”: an events business, or a community (its admins and posters) */
+                                host: {
+                                    kind: "business" | "community";
+                                    business: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                    } | null;
+                                    community: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        slug: string;
+                                        kind: "general" | "college" | "club";
+                                        /** @description The institution of a college community or club, which gets the ticket money */
+                                        institutionId: string | null;
+                                    } | null;
+                                };
+                                lines: {
+                                    tierId: string;
+                                    name: string;
+                                    quantity: number;
+                                    /** @description Amount in paise */
+                                    unitPrice: number;
+                                }[];
+                                team: string | null;
+                                price: {
+                                    /** @description Amount in paise */
+                                    items: number;
+                                    /** @description Amount in paise */
+                                    platformFee: number;
+                                    /** @description Amount in paise */
+                                    total: number;
+                                    /** @description Amount in paise */
+                                    discount?: number;
+                                };
+                                coupon?: {
+                                    code: string;
+                                    /** @description Who pays for the discount: Ruxstar, or the vendor out of their share */
+                                    fundedBy: "ruxstar" | "vendor";
+                                    /** @description "Ruxstar offer" or "Shop offer" */
+                                    label: string;
+                                } | null;
+                                refund: {
+                                    /** @description Amount in paise */
+                                    amount: number;
+                                    status: "pending" | "done";
+                                    reason: string | null;
+                                } | null;
+                                reason: string | null;
+                                canCancel: boolean;
+                                /** @description Cancel before this for a full refund */
+                                cancelUntil: string | null;
+                                /** @description Unpaid orders give their seats back after this */
+                                payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
+                                tickets: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    phone: string | null;
+                                    tier: string;
+                                    team: string | null;
+                                    /** @description Six letters the gate can type in instead of scanning */
+                                    code: string;
+                                    qr: string | null;
+                                    status: "awaiting_payment" | "valid" | "cancelled";
+                                    /** @description The latest entry */
+                                    checkedInAt: string | null;
+                                    /** @description Who the buyer shared it with */
+                                    sharedWith: {
+                                        name: string;
+                                        username: string | null;
+                                    } | null;
+                                }[];
+                                /** @description Set when someone else bought it and shared a ticket with you: only your tickets are listed, prices are 0 and only they can cancel */
+                                sharedBy: string | null;
+                                /** @description GST invoices and credit notes for it, oldest first. Open one with its invoice routes. */
+                                invoices?: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    /** @description tax_invoice: a sale with GST. bill_of_supply: a sale without GST, when the seller has no GSTIN. credit_note: money refunded against an invoice. */
+                                    kind: "tax_invoice" | "bill_of_supply" | "credit_note";
+                                    number: string;
+                                    /** @description Whose document it is: the business's, or Ruxstar's */
+                                    issuer: "vendor" | "ruxstar";
+                                    /** @description supply: what was bought. fee: Ruxstar's platform fee. */
+                                    role: "supply" | "fee";
+                                    /** @description Amount in paise */
+                                    total: number;
+                                    /** @description Credit notes: the refund behind it */
+                                    refundId: string | null;
+                                    /** Format: date-time */
+                                    issuedAt: string;
+                                }[];
+                                /** @description The order is open for a review now (write or change it), and Ruxstar hasn't removed one */
+                                canReview?: boolean;
+                                /** @description The last moment to write or change the review; null when it can't be reviewed now */
+                                reviewUntil?: string | null;
+                                /** Format: date-time */
+                                createdAt: string;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
         options?: never;
         head?: never;
         patch?: never;
@@ -57998,7 +60259,14 @@ export interface paths {
                                     status: "awaiting_payment" | "valid" | "cancelled";
                                     /** @description The latest entry */
                                     checkedInAt: string | null;
+                                    /** @description Who the buyer shared it with */
+                                    sharedWith: {
+                                        name: string;
+                                        username: string | null;
+                                    } | null;
                                 }[];
+                                /** @description Set when someone else bought it and shared a ticket with you: only your tickets are listed, prices are 0 and only they can cancel */
+                                sharedBy: string | null;
                                 /** @description GST invoices and credit notes for it, oldest first. Open one with its invoice routes. */
                                 invoices?: {
                                     /** @description MongoDB ObjectId as hex */
@@ -124350,6 +126618,8 @@ export interface paths {
                                 /** @description Every ticket type is free */
                                 free: boolean;
                                 soldOut: boolean;
+                                /** @description Tickets (or teams) left across every type */
+                                left: number;
                                 description: string | null;
                                 venue: {
                                     name: string;
@@ -124527,6 +126797,8 @@ export interface paths {
                                 /** @description Every ticket type is free */
                                 free: boolean;
                                 soldOut: boolean;
+                                /** @description Tickets (or teams) left across every type */
+                                left: number;
                                 description: string | null;
                                 venue: {
                                     name: string;
@@ -124715,6 +126987,8 @@ export interface paths {
                                 /** @description Every ticket type is free */
                                 free: boolean;
                                 soldOut: boolean;
+                                /** @description Tickets (or teams) left across every type */
+                                left: number;
                                 description: string | null;
                                 venue: {
                                     name: string;

@@ -526,3 +526,17 @@
     transition: none;
   }
 }
+
+.passes[data-list] {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.duty {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}

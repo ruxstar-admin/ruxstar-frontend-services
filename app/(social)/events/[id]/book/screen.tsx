@@ -50,12 +50,15 @@ function PersonCard({
   heading,
   questions,
   errors,
+  mine,
   onChange,
 }: {
   person: PersonDraft;
   heading: string;
   questions: EventQuestion[];
   errors: Record<string, string>;
+  /** The buyer's own ticket, which needs no sharing. */
+  mine: boolean;
   onChange: (next: PersonDraft) => void;
 }) {
   return (
@@ -73,6 +76,20 @@ function PersonCard({
         hint="For their ticket. Only the organiser sees it."
         error={errors.phone}
       />
+      {!mine && (
+        <Input
+          label="Ruxstar username (optional)"
+          value={person.username}
+          onChange={(e) => onChange({ ...person, username: e.target.value })}
+          maxLength={21}
+          autoComplete="off"
+          autoCapitalize="none"
+          spellCheck={false}
+          prefix="@"
+          hint="They’re told, and the ticket shows in their account too."
+          error={errors.username}
+        />
+      )}
       {questions.map((q) => (
         <Input
           key={q.id}
@@ -236,7 +253,11 @@ function Booking({ event, waitlistId }: { event: EventDetail; waitlistId?: strin
                   <span className={styles.tierText}>
                     <span className={styles.tierName}>{t.name}</span>
                     <span className={order.small}>{t.price === 0 ? "Free" : money(t.price)}</span>
-                    {!offer && !t.soldOut && t.left <= FEW_LEFT && <span className={styles.seats} data-low>{`Only ${t.left} left`}</span>}
+                    {!offer && !t.soldOut && (
+                      <span className={styles.seats} data-low={t.left <= FEW_LEFT || undefined}>
+                        {t.left <= FEW_LEFT ? `Only ${t.left} left` : `${t.left} left`}
+                      </span>
+                    )}
                     {!offer && t.soldOut && <span className={styles.seats} data-out>Sold out</span>}
                   </span>
                   {!off && (
@@ -259,6 +280,7 @@ function Booking({ event, waitlistId }: { event: EventDetail; waitlistId?: strin
               heading={team ? `Player ${i + 1}${i === 0 ? " · captain" : ""}` : `Ticket ${i + 1} · ${event.tiers.find((t) => t.id === p.tierId)?.name ?? ""}`}
               questions={event.questions}
               errors={shown ? errors[i]! : {}}
+              mine={i === 0}
               onChange={(next) => setPeople((all) => all.map((x) => (x.key === next.key ? next : x)))}
             />
           ))}
@@ -299,7 +321,7 @@ function Booking({ event, waitlistId }: { event: EventDetail; waitlistId?: strin
             <h2 className={order.overline}>{team ? "Players" : "Tickets for"}</h2>
             <ul className={styles.qList}>
               {people.map((p) => (
-                <li key={p.key}>{p.name.trim()}</li>
+                <li key={p.key}>{`${p.name.trim()}${p.username.trim() ? ` · shared with @${p.username.trim().replace(/^@/, "")}` : ""}`}</li>
               ))}
             </ul>
           </section>

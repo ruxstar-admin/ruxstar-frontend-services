@@ -277,7 +277,7 @@ function EventView({
               <span className={styles.tierText}>
                 <span className={styles.tierName}>{t.name}</span>
                 <span className={styles.seats} data-out={t.soldOut || undefined} data-low={(!t.soldOut && t.left <= FEW_LEFT) || undefined}>
-                  {t.soldOut ? "Sold out" : t.left <= FEW_LEFT ? `Only ${t.left} left` : "Available"}
+                  {t.soldOut ? "Sold out" : t.left <= FEW_LEFT ? `Only ${t.left} left` : `${t.left} left`}
                 </span>
               </span>
               <span className={shop.price}>{t.price === 0 ? "Free" : `${money(t.price)}${event.team ? " / team" : ""}`}</span>

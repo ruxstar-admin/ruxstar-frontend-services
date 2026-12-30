@@ -9,6 +9,7 @@ import { formError } from "@/lib/api/account";
 import { keepIdempotencyKey, newIdempotencyKey } from "@/lib/api/client";
 import type { EventVisibility } from "@/lib/api/community-events";
 import { eventRules, type EventKind, type EventRules, type VendorEvent } from "@/lib/api/events";
+import { VenuePin } from "./VenuePin";
 import { organiserOf, type EventHost, type Organiser } from "./organiser";
 import { money } from "@/lib/api/shops";
 import {
@@ -246,6 +247,7 @@ function Form({ rules, event, organiser }: { rules: EventRules; event?: VendorEv
                 <Input label="Venue" value={draft.venueName} onChange={(e) => set("venueName", e.target.value)} maxLength={100} placeholder="e.g. Shilpakala Vedika" error={err("venueName")} />
                 <Input label="Address" value={draft.address} onChange={(e) => set("address", e.target.value)} maxLength={200} placeholder="Street, area" error={err("address")} />
                 <Input label="City" value={draft.city} onChange={(e) => set("city", e.target.value)} maxLength={60} autoComplete="address-level2" error={err("city")} />
+                <VenuePin point={draft.point} onPin={(point, city) => setDraft((d) => ({ ...d, point, city: d.city || (city ?? "") }))} />
               </>
             )}
           </>

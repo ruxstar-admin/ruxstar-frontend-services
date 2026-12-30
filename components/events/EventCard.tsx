@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { Icon } from "@/components/ui";
 import type { EventCard as Card } from "@/lib/api/events";
 import { coverGradient, initialOf } from "@/lib/api/shops";
-import { dayText, hostName, KIND_LABEL, placeLine, priceLine, timeText } from "@/lib/events";
+import { dayText, FEW_LEFT, hostName, KIND_LABEL, placeLine, priceLine, timeText } from "@/lib/events";
 import shop from "@/components/shop/shop.module.css";
 import styles from "./events.module.css";
 
@@ -80,6 +80,7 @@ export function EventCard({ event, eager, index, href }: { event: Card; eager?: 
             <Icon name={event.team ? "users" : "ticket"} size={14} />
             {KIND_LABEL[event.kind]}
           </span>
+          {!event.soldOut && event.left <= FEW_LEFT && <span className={styles.seats} data-low>{`Only ${event.left} left`}</span>}
           <span className={styles.cardPrice} data-free={event.free || undefined}>
             {price}
           </span>

@@ -3,7 +3,8 @@
 import { useRef, useState } from "react";
 import { Button, Icon, Tag } from "@/components/ui";
 import { QrCode } from "@/components/kyc/QrCode";
-import type { TicketView } from "@/lib/api/events";
+import { ShareWithPerson } from "./ShareWithPerson";
+import type { TicketOrder, TicketView } from "@/lib/api/events";
 import { dayText, TICKET_STATUS, timeText } from "@/lib/events";
 import order from "@/components/shop/order.module.css";
 import styles from "./events.module.css";
@@ -53,7 +54,22 @@ function download(blob: Blob, fileName: string) {
  * One person's ticket: their QR code and six letters, big enough to scan off a screen at the gate. Share sends the
  * QR as a picture where the browser can; otherwise it downloads, so whoever it's for can show it from their phone.
  */
-export function TicketPass({ ticket, title, startsAt, index, total }: { ticket: TicketView; title: string; startsAt: string; index: number; total: number }) {
+export function TicketPass({
+  ticket,
+  title,
+  startsAt,
+  index,
+  total,
+  sharing,
+}: {
+  ticket: TicketView;
+  title: string;
+  startsAt: string;
+  index: number;
+  total: number;
+  /** For the buyer while the ticket works: giving it to someone by username. */
+  sharing?: { orderId: string; onChanged: (order: TicketOrder) => void };
+}) {
   const box = useRef<HTMLDivElement>(null);
   const [busy, setBusy] = useState(false);
   const status = TICKET_STATUS[ticket.status];
@@ -112,6 +128,7 @@ export function TicketPass({ ticket, title, startsAt, index, total }: { ticket: 
           </Button>
         </div>
       )}
+      {sharing && ticket.status === "valid" && <ShareWithPerson ticket={ticket} orderId={sharing.orderId} onChanged={sharing.onChanged} />}
     </article>
   );
 }

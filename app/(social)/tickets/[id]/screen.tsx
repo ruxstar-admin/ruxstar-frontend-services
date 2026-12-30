@@ -89,6 +89,12 @@ function OrderView({ booking, fresh, onChanged }: { booking: TicketOrder; fresh:
         <Tag tone={status.tone}>{status.label}</Tag>
       </div>
 
+      {booking.sharedBy && (
+        <div className={order.news}>
+          <strong>{`From ${booking.sharedBy}`}</strong>
+          <p className={order.small}>Show the QR code at the gate. Only the person who booked can cancel it.</p>
+        </div>
+      )}
       {unpaid && !booking.paymentPending && booking.payBy && (
         <div className={order.news}>
           <strong>Not paid yet</strong>
@@ -148,7 +154,15 @@ function OrderView({ booking, fresh, onChanged }: { booking: TicketOrder; fresh:
       {showsPasses && (
         <div className={styles.passes}>
           {booking.tickets.map((t, i) => (
-            <TicketPass key={t.id} ticket={t} title={event.title} startsAt={event.startsAt} index={i} total={booking.tickets.length} />
+            <TicketPass
+              key={t.id}
+              ticket={t}
+              title={event.title}
+              startsAt={event.startsAt}
+              index={i}
+              total={booking.tickets.length}
+              sharing={booking.sharedBy || booking.status !== "confirmed" || event.cancelled ? undefined : { orderId: booking.id, onChanged }}
+            />
           ))}
         </div>
       )}
@@ -156,11 +170,13 @@ function OrderView({ booking, fresh, onChanged }: { booking: TicketOrder; fresh:
       <div className={order.panel}>
         <span className={order.faint}>{`Booking #${booking.orderNo}`}</span>
         <span>{booking.team ? `${booking.team} · ${booking.tickets.length} players` : linesText(booking.lines)}</span>
-        <span>
+        {!booking.sharedBy && (
+          <span>
           {total
             ? `${money(total)}${unpaid ? " to pay" : ""}${booking.price.platformFee ? `, including a ${money(booking.price.platformFee)} fee` : ""}`
             : "Free"}
-        </span>
+          </span>
+        )}
         {!!booking.price.discount && (
           <span className={order.small}>{`${money(booking.price.discount)} off${booking.coupon ? ` with ${booking.coupon.code} · ${offerWord(booking.coupon.fundedBy, "events")}` : ""}`}</span>
         )}

@@ -197,6 +197,9 @@ function Dashboard({
         {!draft && <Row href={organiser.bookingsHref(event.id)} icon="users" title={community ? "Attendees" : "Bookings"} subtitle="Who booked, their answers, and who came in" />}
         {open && <Row href={organiser.editHref(event.id)} icon="edit" title="Edit details" subtitle="Name, time, venue, ticket types and questions" />}
         {!draft && community && <Row href={`/events/${event.id}`} icon="share" title="Its event page" subtitle="What people see when they book" />}
+        {event.status === "live" && <Row href={`/gate/${event.id}/staff`} icon="users" title="Staff" subtitle="Add people for this event and tick what they can do" />}
+        {event.status === "live" && !event.online && <Row href={`/gate/${event.id}/live`} icon="clock" title="Live gates" subtitle="Who came in, who left and how many are inside now" />}
+        {!draft && <Row href={`/gate/${event.id}/sales`} icon="receipt" title="Sales and refunds" subtitle="Money collected, and refunding a booking" />}
         {event.status === "live" && !event.online && event.business && (
           <Row href={`/vendor/businesses/${event.business.id}/team`} icon="shield" title="Gate keepers" subtitle="Invite people who only scan tickets" />
         )}

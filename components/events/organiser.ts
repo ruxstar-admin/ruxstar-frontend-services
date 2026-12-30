@@ -85,7 +85,7 @@ function communityOrganiser(communityId: string): Organiser {
     eventHref: (id) => `${root}/${id}`,
     editHref: (id) => `${root}/${id}/edit`,
     bookingsHref: (id) => `${root}/${id}/attendees`,
-    checkInHref: (id) => `${root}/${id}/checkin`,
+    checkInHref: (id) => `/gate/${id}`,
   };
 }
 

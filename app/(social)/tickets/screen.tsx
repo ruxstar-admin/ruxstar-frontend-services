@@ -32,7 +32,7 @@ function OrderRow({ booking }: { booking: TicketOrder }) {
       <span className={order.rowText}>
         <span className={order.rowTitle}>{booking.event.title}</span>
         <span className={order.small}>{`${dayText(booking.event.startsAt)}, ${timeText(booking.event.startsAt)} · ${booking.event.online ? "Online" : (booking.event.venueName ?? "")}`}</span>
-        <span className={order.faint}>{count === 1 ? "1 ticket" : `${count} tickets`}</span>
+        <span className={order.faint}>{`${count === 1 ? "1 ticket" : `${count} tickets`}${booking.sharedBy ? ` · from ${booking.sharedBy}` : ""}`}</span>
       </span>
       {(booking.status !== "confirmed" || booking.event.cancelled) && (
         <Tag tone={booking.event.cancelled ? "danger" : status.tone}>{booking.event.cancelled ? "Event cancelled" : status.label}</Tag>

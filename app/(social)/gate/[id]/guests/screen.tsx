@@ -5,8 +5,9 @@ import { Button, ButtonLink, Icon, Segmented, Skeleton, Tag } from "@/components
 import { Empty } from "@/components/social/PostList";
 import { useOnSignedOut } from "@/components/social/session";
 import { useNearEnd, usePages } from "@/components/social/use-pages";
+import { useLoad } from "@/components/vendor/use-load";
 import { formError } from "@/lib/api/account";
-import { guestList, type Guest, type GuestsView } from "@/lib/api/events";
+import { getDeskEvent, guestList, type Guest, type GuestsView } from "@/lib/api/events";
 import { timeText } from "@/lib/events";
 import social from "@/components/social/social.module.css";
 import order from "@/components/shop/order.module.css";
@@ -18,7 +19,9 @@ const VIEWS = [
   { value: "all", label: "Everyone" },
 ] as const;
 
-function GuestRow({ guest }: { guest: Guest }) {
+const VIEW_LABEL: Record<GuestsView, string> = { not_arrived: "Everyone’s here", arrived: "No one in yet today", all: "No tickets yet", inside: "No one inside now", doubles: "Nothing to check" };
+
+function GuestRow({ guest, exits }: { guest: Guest; exits: boolean }) {
   return (
     <li className={styles.tierRow}>
       <span className={styles.tierText}>
@@ -31,7 +34,7 @@ function GuestRow({ guest }: { guest: Guest }) {
           </span>
         )}
       </span>
-      {guest.inToday ? <Tag tone="success">In</Tag> : null}
+      {guest.inToday ? exits && !guest.inside ? <Tag tone="neutral">Left</Tag> : <Tag tone="success">In</Tag> : null}
       {guest.phone && (
         <a className={styles.textLink} href={`tel:${guest.phone}`} aria-label={`Call ${guest.name}`}>
           Call
@@ -41,7 +44,7 @@ function GuestRow({ guest }: { guest: Guest }) {
   );
 }
 
-function List({ eventId, view }: { eventId: string; view: GuestsView }) {
+function List({ eventId, view, exits }: { eventId: string; view: GuestsView; exits: boolean }) {
   const onSignedOut = useOnSignedOut();
   const { items, loading, loadingMore, hasMore, error, more, reload } = usePages((cursor) => guestList(eventId, view, cursor));
   const sentinel = useNearEnd(more, hasMore && !error);
@@ -70,13 +73,13 @@ function List({ eventId, view }: { eventId: string; view: GuestsView }) {
     );
   }
   if (items.length === 0) {
-    return <Empty title={view === "not_arrived" ? "Everyone’s here" : view === "arrived" ? "No one in yet today" : "No tickets yet"} />;
+    return <Empty title={VIEW_LABEL[view]} />;
   }
   return (
     <>
       <ul className={styles.tiers}>
         {items.map((g) => (
-          <GuestRow key={g.id} guest={g} />
+          <GuestRow key={g.id} guest={g} exits={exits} />
         ))}
       </ul>
       {hasMore && <div ref={sentinel} className={social.sentinel} aria-hidden />}
@@ -86,8 +89,15 @@ function List({ eventId, view }: { eventId: string; view: GuestsView }) {
 }
 
 /** Who has a ticket and who has come in today, for the owner and team allowed to see it. Same as the app. */
-export function GuestListScreen({ id }: { id: string }) {
-  const [view, setView] = useState<GuestsView>("not_arrived");
+export function GuestListScreen({ id, doubles }: { id: string; doubles: boolean }) {
+  const [view, setView] = useState<GuestsView>(doubles ? "doubles" : "not_arrived");
+  const { data: event } = useLoad(() => getDeskEvent(id), id);
+  const exits = event?.gate.exits ?? false;
+  const views: { value: GuestsView; label: string }[] = [
+    ...VIEWS,
+    ...(exits ? [{ value: "inside" as const, label: "Inside now" }] : []),
+    ...(doubles ? [{ value: "doubles" as const, label: "Used on two phones" }] : []),
+  ];
   return (
     <div className={order.page}>
       <div>
@@ -96,8 +106,8 @@ export function GuestListScreen({ id }: { id: string }) {
         </ButtonLink>
       </div>
       <h1 className={order.title}>Guest list</h1>
-      <Segmented label="Which guests" options={VIEWS} value={view} onChange={setView} />
-      <List key={view} eventId={id} view={view} />
+      <Segmented label="Which guests" options={views} value={view} onChange={setView} />
+      <List key={view} eventId={id} view={view} exits={exits} />
     </div>
   );
 }
