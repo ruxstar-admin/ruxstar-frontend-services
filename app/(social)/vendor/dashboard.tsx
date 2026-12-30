@@ -1,11 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { ButtonLink, Icon } from "@/components/ui";
+import { ButtonLink, Icon, Tag } from "@/components/ui";
+import { FilterRow, FilterSelect } from "@/components/shop/FilterSelect";
+import { useBusinessChoice } from "@/components/vendor/business-choice";
 import { Failed, Loading } from "@/components/vendor/parts";
 import { useLoad } from "@/components/vendor/use-load";
-import { money } from "@/lib/api/shops";
-import { canOpen, listOf, MISSING_LABEL, myBusinesses, vendorPayments } from "@/lib/api/vendor";
+import { MODULE_LABEL, money } from "@/lib/api/shops";
+import { canOpen, listOf, MISSING_LABEL, myBusinesses, statusOf, vendorPayments } from "@/lib/api/vendor";
 import { COUPON_MODULES, COUPON_WHERE, couponBusinesses } from "@/lib/coupons";
 import styles from "@/components/vendor/vendor.module.css";
 
@@ -22,11 +24,14 @@ function Stat({ value, label }: { value: string; label: string }) {
 export function VendorDashboard() {
   const businesses = useLoad(myBusinesses);
   const payments = useLoad(vendorPayments);
+  const [business, choose] = useBusinessChoice(businesses.data);
 
   if (businesses.error && !businesses.data) return <Failed error={businesses.error} onRetry={businesses.reload} />;
   if (!businesses.data) return <Loading rows={2} />;
 
-  const list = businesses.data;
+  const all = businesses.data;
+  const chosen = all.find((b) => b.id === business);
+  const list = chosen ? [chosen] : all;
   const drafts = list.filter((b) => b.status === "draft" && !b.suspension);
   const openable = list.filter(canOpen);
   const open = openable.filter((b) => b.open).length;
@@ -35,15 +40,38 @@ export function VendorDashboard() {
     <div className={styles.page}>
       <h1 className={styles.title}>Dashboard</h1>
 
+      {all.length > 1 && (
+        <FilterRow label="Which business">
+          <FilterSelect
+            label="Business"
+            value={business ?? ""}
+            options={[{ value: "", label: "All businesses" }, ...all.map((b) => ({ value: b.id, label: b.name }))]}
+            onChange={(id) => choose(id || undefined)}
+          />
+        </FilterRow>
+      )}
+
       {list.length ? (
         <>
-          <div className={styles.card}>
-            <dl className={styles.stats}>
-              <Stat value={String(open)} label="Open" />
-              <Stat value={String(openable.length - open)} label="Closed" />
-              <Stat value={String(drafts.length)} label="Drafts" />
-            </dl>
-          </div>
+          {chosen ? (
+            <Link href={`/vendor/businesses/${chosen.id}`} className={styles.card}>
+              <span className={styles.cardHead}>
+                {chosen.name}
+                <Icon name="chevron-right" size={18} />
+              </span>
+              <span className={styles.rowLine}>
+                <Tag tone={statusOf(chosen).tone}>{statusOf(chosen).label}</Tag> {MODULE_LABEL[chosen.module]}
+              </span>
+            </Link>
+          ) : (
+            <div className={styles.card}>
+              <dl className={styles.stats}>
+                <Stat value={String(open)} label="Open" />
+                <Stat value={String(openable.length - open)} label="Closed" />
+                <Stat value={String(drafts.length)} label="Drafts" />
+              </dl>
+            </div>
+          )}
 
           {drafts.length > 0 && (
             <>
@@ -78,7 +106,7 @@ export function VendorDashboard() {
       {payments.data && (
         <Link href="/vendor/payments" className={styles.card}>
           <span className={styles.cardHead}>
-            Payments
+            {chosen ? "Payments, all businesses" : "Payments"}
             <Icon name="chevron-right" size={18} />
           </span>
           <dl className={styles.stats}>
