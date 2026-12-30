@@ -312,7 +312,6 @@ export default async function Home() {
           <div className={`${styles.wrap} ${styles.work}`}>
             <div className={`${styles.panel} ${styles.panelGrow}`} data-reveal>
               <h2 className={styles.h2}>Grow with Ruxstar</h2>
-              <p className={styles.panelBig}>0% commission at launch.</p>
               <p className={styles.panelText}>One app to run your business: bookings and orders, your team, and payouts.</p>
               <ul className={styles.checks}>
                 <li>
