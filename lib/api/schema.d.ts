@@ -130554,10 +130554,16 @@ export interface paths {
                                 /** @description Admins have every permission and manage staff */
                                 admin: boolean;
                                 title: string | null;
-                                permissions: ("kyc.view" | "kyc.review" | "reports.view" | "reports.act" | "users.view" | "users.manage" | "modules.view" | "modules.manage" | "businesses.view" | "businesses.manage" | "orders.view" | "orders.manage" | "payouts.view" | "payouts.manage" | "coupons.view" | "coupons.manage" | "support.view" | "support.manage" | "audit.view" | "institutions.view" | "institutions.manage")[];
+                                permissions: ("kyc.view" | "kyc.review" | "reports.view" | "reports.act" | "users.view" | "users.manage" | "modules.view" | "modules.manage" | "businesses.view" | "businesses.manage" | "orders.view" | "orders.manage" | "payouts.view" | "payouts.manage" | "coupons.view" | "coupons.manage" | "support.view" | "support.manage" | "audit.view" | "institutions.view" | "institutions.manage" | "approvals.decide")[];
+                                /** @description A department head: sees and looks after the staff below them */
+                                leads: boolean;
+                                /** @description They work on these modules only. Empty: every module */
+                                onlyModules: string[];
+                                /** @description They work on businesses in these cities only, lower case. Empty: all of India */
+                                onlyCities: string[];
                                 /** @description Every permission staff can be given */
                                 catalog: {
-                                    key: "kyc.view" | "kyc.review" | "reports.view" | "reports.act" | "users.view" | "users.manage" | "modules.view" | "modules.manage" | "businesses.view" | "businesses.manage" | "orders.view" | "orders.manage" | "payouts.view" | "payouts.manage" | "coupons.view" | "coupons.manage" | "support.view" | "support.manage" | "audit.view" | "institutions.view" | "institutions.manage";
+                                    key: "kyc.view" | "kyc.review" | "reports.view" | "reports.act" | "users.view" | "users.manage" | "modules.view" | "modules.manage" | "businesses.view" | "businesses.manage" | "orders.view" | "orders.manage" | "payouts.view" | "payouts.manage" | "coupons.view" | "coupons.manage" | "support.view" | "support.manage" | "audit.view" | "institutions.view" | "institutions.manage" | "approvals.decide";
                                     label: string;
                                 }[];
                             };
@@ -138640,7 +138646,7 @@ export interface paths {
                                 openReports: number;
                                 staff: {
                                     title: string;
-                                    permissions: ("kyc.view" | "kyc.review" | "reports.view" | "reports.act" | "users.view" | "users.manage" | "modules.view" | "modules.manage" | "businesses.view" | "businesses.manage" | "orders.view" | "orders.manage" | "payouts.view" | "payouts.manage" | "coupons.view" | "coupons.manage" | "support.view" | "support.manage" | "audit.view" | "institutions.view" | "institutions.manage")[];
+                                    permissions: ("kyc.view" | "kyc.review" | "reports.view" | "reports.act" | "users.view" | "users.manage" | "modules.view" | "modules.manage" | "businesses.view" | "businesses.manage" | "orders.view" | "orders.manage" | "payouts.view" | "payouts.manage" | "coupons.view" | "coupons.manage" | "support.view" | "support.manage" | "audit.view" | "institutions.view" | "institutions.manage" | "approvals.decide")[];
                                     status: "active" | "revoked";
                                 } | null;
                             };
@@ -138762,7 +138768,7 @@ export interface paths {
                                 openReports: number;
                                 staff: {
                                     title: string;
-                                    permissions: ("kyc.view" | "kyc.review" | "reports.view" | "reports.act" | "users.view" | "users.manage" | "modules.view" | "modules.manage" | "businesses.view" | "businesses.manage" | "orders.view" | "orders.manage" | "payouts.view" | "payouts.manage" | "coupons.view" | "coupons.manage" | "support.view" | "support.manage" | "audit.view" | "institutions.view" | "institutions.manage")[];
+                                    permissions: ("kyc.view" | "kyc.review" | "reports.view" | "reports.act" | "users.view" | "users.manage" | "modules.view" | "modules.manage" | "businesses.view" | "businesses.manage" | "orders.view" | "orders.manage" | "payouts.view" | "payouts.manage" | "coupons.view" | "coupons.manage" | "support.view" | "support.manage" | "audit.view" | "institutions.view" | "institutions.manage" | "approvals.decide")[];
                                     status: "active" | "revoked";
                                 } | null;
                             };
@@ -138872,7 +138878,7 @@ export interface paths {
                                 openReports: number;
                                 staff: {
                                     title: string;
-                                    permissions: ("kyc.view" | "kyc.review" | "reports.view" | "reports.act" | "users.view" | "users.manage" | "modules.view" | "modules.manage" | "businesses.view" | "businesses.manage" | "orders.view" | "orders.manage" | "payouts.view" | "payouts.manage" | "coupons.view" | "coupons.manage" | "support.view" | "support.manage" | "audit.view" | "institutions.view" | "institutions.manage")[];
+                                    permissions: ("kyc.view" | "kyc.review" | "reports.view" | "reports.act" | "users.view" | "users.manage" | "modules.view" | "modules.manage" | "businesses.view" | "businesses.manage" | "orders.view" | "orders.manage" | "payouts.view" | "payouts.manage" | "coupons.view" | "coupons.manage" | "support.view" | "support.manage" | "audit.view" | "institutions.view" | "institutions.manage" | "approvals.decide")[];
                                     status: "active" | "revoked";
                                 } | null;
                             };
@@ -138982,7 +138988,7 @@ export interface paths {
                                 openReports: number;
                                 staff: {
                                     title: string;
-                                    permissions: ("kyc.view" | "kyc.review" | "reports.view" | "reports.act" | "users.view" | "users.manage" | "modules.view" | "modules.manage" | "businesses.view" | "businesses.manage" | "orders.view" | "orders.manage" | "payouts.view" | "payouts.manage" | "coupons.view" | "coupons.manage" | "support.view" | "support.manage" | "audit.view" | "institutions.view" | "institutions.manage")[];
+                                    permissions: ("kyc.view" | "kyc.review" | "reports.view" | "reports.act" | "users.view" | "users.manage" | "modules.view" | "modules.manage" | "businesses.view" | "businesses.manage" | "orders.view" | "orders.manage" | "payouts.view" | "payouts.manage" | "coupons.view" | "coupons.manage" | "support.view" | "support.manage" | "audit.view" | "institutions.view" | "institutions.manage" | "approvals.decide")[];
                                     status: "active" | "revoked";
                                 } | null;
                             };
@@ -139025,7 +139031,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Ruxstar staff, active first */
+        /**
+         * Ruxstar staff, active first
+         * @description A department head sees only the people below them.
+         */
         get: {
             parameters: {
                 query?: never;
@@ -139052,7 +139061,18 @@ export interface paths {
                                     avatarUrl: string | null;
                                 };
                                 title: string;
-                                permissions: ("kyc.view" | "kyc.review" | "reports.view" | "reports.act" | "users.view" | "users.manage" | "modules.view" | "modules.manage" | "businesses.view" | "businesses.manage" | "orders.view" | "orders.manage" | "payouts.view" | "payouts.manage" | "coupons.view" | "coupons.manage" | "support.view" | "support.manage" | "audit.view" | "institutions.view" | "institutions.manage")[];
+                                permissions: ("kyc.view" | "kyc.review" | "reports.view" | "reports.act" | "users.view" | "users.manage" | "modules.view" | "modules.manage" | "businesses.view" | "businesses.manage" | "orders.view" | "orders.manage" | "payouts.view" | "payouts.manage" | "coupons.view" | "coupons.manage" | "support.view" | "support.manage" | "audit.view" | "institutions.view" | "institutions.manage" | "approvals.decide")[];
+                                manager: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                } | null;
+                                /** @description A department head: looks after the staff below them */
+                                leads: boolean;
+                                /** @description Empty: every module */
+                                onlyModules: string[];
+                                /** @description Lower case. Empty: all of India */
+                                onlyCities: string[];
                                 status: "active" | "revoked";
                                 /** Format: date-time */
                                 grantedAt: string;
@@ -139104,7 +139124,7 @@ export interface paths {
         get?: never;
         /**
          * Make someone Ruxstar staff, or change their title and permissions
-         * @description Also brings back staff who were removed.
+         * @description Also brings back staff who were removed. A department head can give only access they have, to people below them.
          */
         put: {
             parameters: {
@@ -139121,7 +139141,14 @@ export interface paths {
                     "application/json": {
                         /** @description For example Support lead */
                         title: string;
-                        permissions: ("kyc.view" | "kyc.review" | "reports.view" | "reports.act" | "users.view" | "users.manage" | "modules.view" | "modules.manage" | "businesses.view" | "businesses.manage" | "orders.view" | "orders.manage" | "payouts.view" | "payouts.manage" | "coupons.view" | "coupons.manage" | "support.view" | "support.manage" | "audit.view" | "institutions.view" | "institutions.manage")[];
+                        permissions: ("kyc.view" | "kyc.review" | "reports.view" | "reports.act" | "users.view" | "users.manage" | "modules.view" | "modules.manage" | "businesses.view" | "businesses.manage" | "orders.view" | "orders.manage" | "payouts.view" | "payouts.manage" | "coupons.view" | "coupons.manage" | "support.view" | "support.manage" | "audit.view" | "institutions.view" | "institutions.manage" | "approvals.decide")[];
+                        managerId?: string | null;
+                        /** @description Admins only. Left out: stays as it is */
+                        leads?: boolean;
+                        /** @description Empty: every module. Left out: stays as it is */
+                        onlyModules?: ("pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "grocery" | "gigs" | "salon" | "clinic" | "halls" | "gym")[];
+                        /** @description Empty: all of India. Left out: stays as it is */
+                        onlyCities?: string[];
                     };
                 };
             };
@@ -139143,7 +139170,18 @@ export interface paths {
                                     avatarUrl: string | null;
                                 };
                                 title: string;
-                                permissions: ("kyc.view" | "kyc.review" | "reports.view" | "reports.act" | "users.view" | "users.manage" | "modules.view" | "modules.manage" | "businesses.view" | "businesses.manage" | "orders.view" | "orders.manage" | "payouts.view" | "payouts.manage" | "coupons.view" | "coupons.manage" | "support.view" | "support.manage" | "audit.view" | "institutions.view" | "institutions.manage")[];
+                                permissions: ("kyc.view" | "kyc.review" | "reports.view" | "reports.act" | "users.view" | "users.manage" | "modules.view" | "modules.manage" | "businesses.view" | "businesses.manage" | "orders.view" | "orders.manage" | "payouts.view" | "payouts.manage" | "coupons.view" | "coupons.manage" | "support.view" | "support.manage" | "audit.view" | "institutions.view" | "institutions.manage" | "approvals.decide")[];
+                                manager: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                } | null;
+                                /** @description A department head: looks after the staff below them */
+                                leads: boolean;
+                                /** @description Empty: every module */
+                                onlyModules: string[];
+                                /** @description Lower case. Empty: all of India */
+                                onlyCities: string[];
                                 status: "active" | "revoked";
                                 /** Format: date-time */
                                 grantedAt: string;
@@ -139179,7 +139217,7 @@ export interface paths {
         post?: never;
         /**
          * Remove someone from Ruxstar staff
-         * @description They lose console access at once. Their account stays as it is.
+         * @description They lose console access at once. Their account stays as it is. Anyone reporting to them moves to their manager.
          */
         delete: {
             parameters: {
@@ -139210,7 +139248,18 @@ export interface paths {
                                     avatarUrl: string | null;
                                 };
                                 title: string;
-                                permissions: ("kyc.view" | "kyc.review" | "reports.view" | "reports.act" | "users.view" | "users.manage" | "modules.view" | "modules.manage" | "businesses.view" | "businesses.manage" | "orders.view" | "orders.manage" | "payouts.view" | "payouts.manage" | "coupons.view" | "coupons.manage" | "support.view" | "support.manage" | "audit.view" | "institutions.view" | "institutions.manage")[];
+                                permissions: ("kyc.view" | "kyc.review" | "reports.view" | "reports.act" | "users.view" | "users.manage" | "modules.view" | "modules.manage" | "businesses.view" | "businesses.manage" | "orders.view" | "orders.manage" | "payouts.view" | "payouts.manage" | "coupons.view" | "coupons.manage" | "support.view" | "support.manage" | "audit.view" | "institutions.view" | "institutions.manage" | "approvals.decide")[];
+                                manager: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                } | null;
+                                /** @description A department head: looks after the staff below them */
+                                leads: boolean;
+                                /** @description Empty: every module */
+                                onlyModules: string[];
+                                /** @description Lower case. Empty: all of India */
+                                onlyCities: string[];
                                 status: "active" | "revoked";
                                 /** Format: date-time */
                                 grantedAt: string;
@@ -157546,6 +157595,75 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/ruxstar/audit/export": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The audit log as a CSV file, with the same filters
+         * @description Up to 5,000 entries; pick a shorter period for more. The download itself is recorded.
+         */
+        get: {
+            parameters: {
+                query?: {
+                    cursor?: string;
+                    limit?: number;
+                    module?: string;
+                    /** @description For example kyc.approve */
+                    action?: string;
+                    /** @description MongoDB ObjectId as hex */
+                    actor?: string;
+                    /** @description The id of what was changed */
+                    target?: string;
+                    from?: string;
+                    to?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description CSV */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/csv": string;
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/ruxstar/modules/{module}/testers": {
         parameters: {
             query?: never;
@@ -158133,6 +158251,638 @@ export interface paths {
         };
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/ruxstar/approvals": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Sensitive changes waiting for a second person, or already decided
+         * @description Admins and staff who approve see everyone's within their access; others see the ones they asked for.
+         */
+        get: {
+            parameters: {
+                query?: {
+                    cursor?: string;
+                    limit?: number;
+                    status?: "pending" | "approved" | "rejected";
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                kind: "module" | "staff" | "release";
+                                /** @description What it changes, in words */
+                                label: string;
+                                module: string;
+                                changes: {
+                                    field: string;
+                                    from: unknown;
+                                    to: unknown;
+                                }[];
+                                reason: string;
+                                status: "pending" | "approved" | "rejected";
+                                askedBy: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                /** Format: date-time */
+                                askedAt: string;
+                                decidedBy: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                } | null;
+                                decidedAt: string | null;
+                                note: string | null;
+                                /** @description You may approve or reject it. Never true for your own */
+                                canDecide: boolean;
+                            }[];
+                            meta: {
+                                requestId: string;
+                                nextCursor: string | null;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        /**
+         * Ask a second person to approve a sensitive change
+         * @description Nothing changes until they approve. Used after a save answers APPROVAL_NEEDED.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** @enum {string} */
+                        kind: "module";
+                        target: string;
+                        change: {
+                            live?: boolean;
+                            signupsOpen?: boolean;
+                            commissionBps?: number;
+                            /** @description Paise, up to ₹500 */
+                            platformFee?: number;
+                            /** @description Ledger (vendors) or delivery (partners) only. Paise taken from each withdrawal, up to ₹100 */
+                            payoutFee?: number;
+                            /** @description Ledger (vendors) or delivery (partners) only. Paise, at least ₹1 more than the payout fee */
+                            minPayout?: number;
+                            deliveryEnabled?: boolean;
+                            /** @description Business modules only. Live businesses without a GSTIN stay live. */
+                            gstinRequired?: boolean;
+                            /** @description What a Ruxstar delivery partner is paid for one trip, out of the shop's share */
+                            riderRate?: {
+                                /** @description Paise for the first `includedKm` */
+                                base: number;
+                                includedKm: number;
+                                /** @description Paise for each km after */
+                                perKm: number;
+                            };
+                            shopFeeMax?: {
+                                base: number;
+                                perKm: number;
+                            };
+                            offerMinutes?: number;
+                            /** @description Delivery only. Off stops new courier bookings; those made go on */
+                            couriers?: boolean;
+                            /** @description Delivery only. Replaces the list: couriers that get no new parcels. Parcels they have go on */
+                            pausedCouriers?: {
+                                courier: string;
+                                /** @description A city or 6-digit pincode; null for everywhere */
+                                area: string | null;
+                            }[];
+                            /** @description Delivery only. Replaces the list: cities or 6-digit pincodes. Empty stops Ruxstar delivery everywhere */
+                            areas?: string[];
+                            /** @description Events only. Send only what changes. */
+                            eventRules?: {
+                                /** @description Customers can cancel for a full refund until this many hours before the start */
+                                refundHours?: number;
+                                /** @description How long someone offered a seat from the waitlist has to pay */
+                                waitlistHours?: number;
+                                maxTicketTypes?: number;
+                                /** @description Questions an organiser can ask each ticket holder */
+                                maxQuestions?: number;
+                            };
+                            /** @description Coaching only. Send only what changes. */
+                            coachingRules?: {
+                                /** @description The share of classes a student must attend for a certificate, unless a course sets its own */
+                                certificatePercent?: number;
+                                /** @description A batch short of its minimum this many hours before the first class is cancelled and refunded */
+                                minimumHours?: number;
+                                maxBatchSize?: number;
+                                /** @description Classes in one batch, extra ones included */
+                                maxClasses?: number;
+                                /** @description Batches running or to come in one course */
+                                maxBatches?: number;
+                                /** @description Paise, the most a demo class can cost */
+                                maxDemoFee?: number;
+                                /** @description Demo students in one class */
+                                maxDemoSeats?: number;
+                                /** @description An online class's link shows this many minutes before it starts */
+                                joinMinutes?: number;
+                            };
+                            /** @description Turf only. Send only what changes. A ground outside new refund limits is held to them from its next booking; bookings made keep their rule. */
+                            turfRules?: {
+                                /** @description New grounds' default: a full refund when the customer cancels this many hours or more before the slot */
+                                refundFullHours?: number;
+                                /** @description New grounds' default: `halfPercent` back from this many hours until the full-refund hours. At most `refundFullHours` */
+                                refundHalfHours?: number;
+                                /** @description The share refunded in the middle tier */
+                                halfPercent?: number;
+                                /** @description Owners pick their full-refund hours between this and `maxFullHours` */
+                                minFullHours?: number;
+                                maxFullHours?: number;
+                                /** @description A weekly repeat books this many weeks at most, the first included */
+                                maxRepeatWeeks?: number;
+                                /** @description Unpaid slots are held this long for the checkout */
+                                holdMinutes?: number;
+                                /** @description Slot lengths, in minutes, a court can use */
+                                slotLengths?: (30 | 60 | 90)[];
+                                /** @description Back-to-back slots in one booking */
+                                maxSlots?: number;
+                                /** @description How far ahead the first slot can be */
+                                bookAheadDays?: number;
+                                /** @description Grounds per business */
+                                maxGrounds?: number;
+                                /** @description Courts per ground */
+                                maxCourts?: number;
+                                /** @description Add-ons per court */
+                                maxAddOns?: number;
+                            };
+                            /** @description Stays only. Send only what changes. A property outside new refund limits is held to them from its next reservation; reservations made keep their rule. */
+                            staysRules?: {
+                                /** @description A full refund when the customer cancels at least this many days before move-in. Properties can only be stricter */
+                                refundDays?: number;
+                                /** @description The most days a property's stricter refund rule can ask for. At least `refundDays` */
+                                maxRefundDays?: number;
+                                /** @description After the owner marks "Moved in", the tenant can object for this long; the owner's money waits until then */
+                                objectionHours?: number;
+                                /** @description PG and co-living: months paid with a reservation, the first included */
+                                maxMonths?: number;
+                                /** @description Hostels: nights in one reservation */
+                                maxNights?: number;
+                                /** @description Unpaid reservations hold their beds this long for the checkout */
+                                holdMinutes?: number;
+                                /** @description How far ahead move-in can be */
+                                bookAheadDays?: number;
+                                /** @description Properties per business */
+                                maxProperties?: number;
+                                /** @description Rooms per property */
+                                maxRooms?: number;
+                                /** @description Beds per room */
+                                maxBeds?: number;
+                            };
+                            /** @description Local shops only. Send only what changes. Orders made keep their return days. */
+                            shopRules?: {
+                                /** @description Shops that take returns take them for this many days after delivery. Orders made keep their days */
+                                returnDays?: number;
+                                /** @description Option dimensions on one product, such as size and colour */
+                                maxOptions?: number;
+                                /** @description The shop's money is released this long after delivery, or when the return window ends if that is later */
+                                releaseHours?: number;
+                                /** @description An unpaid order's checkout works this long. Stock is only taken when it's paid */
+                                holdMinutes?: number;
+                                /** @description A paid order the shop hasn't accepted in this long is cancelled and fully refunded */
+                                acceptHours?: number;
+                                /** @description Products per shop */
+                                maxProducts?: number;
+                                /** @description Variants (option combinations) on one product */
+                                maxVariants?: number;
+                                /** @description Values of one option */
+                                maxValues?: number;
+                                /** @description Lines in one order */
+                                maxLines?: number;
+                                /** @description Of one variant in one order */
+                                maxQuantity?: number;
+                            };
+                            /** @description Groceries only. Send only what changes. Orders made keep their return days and slots. */
+                            groceryRules?: {
+                                /** @description Stores that take returns take non-perishable items back for this many days after delivery. Perishables never */
+                                returnDays?: number;
+                                /** @description The store's money is released this long after delivery, or when the return window ends if that is later */
+                                releaseHours?: number;
+                                /** @description An unpaid order's checkout, and its delivery slot place, last this long */
+                                holdMinutes?: number;
+                                /** @description A paid order the store hasn't accepted in this long is cancelled and fully refunded */
+                                acceptHours?: number;
+                                /** @description Products per store */
+                                maxProducts?: number;
+                                /** @description Pack sizes on one product, such as 500 g and 1 kg */
+                                maxPacks?: number;
+                                /** @description Lines in one order */
+                                maxLines?: number;
+                                /** @description Of one pack in one order */
+                                maxQuantity?: number;
+                                /** @description Delivery slots can be picked today and this many days in all */
+                                slotDays?: number;
+                                /** @description Delivery slots a store sets in its week */
+                                maxSlots?: number;
+                            };
+                            /** @description Freelancers only. Send only what changes. Orders made keep their package, price and days; gigs outside new limits keep selling until edited. */
+                            gigsRules?: {
+                                /** @description A delivered order the customer hasn't answered is completed this many days after delivery */
+                                autoCompleteDays?: number;
+                                /** @description A paid order the freelancer hasn't accepted in this long is cancelled and fully refunded */
+                                acceptHours?: number;
+                                /** @description A custom offer can be paid for this many days after it is sent */
+                                quoteDays?: number;
+                                /** @description Megabytes of files in one delivery, and in the files a customer attaches at checkout. Never more than 25 */
+                                deliveryMaxMb?: number;
+                                /** @description Files on an order are deleted this many days after it is completed or cancelled. The order and its messages stay */
+                                fileDays?: number;
+                                /** @description Gigs per freelancer, drafts included */
+                                maxGigs?: number;
+                                /** @description Packages on one gig: Basic, then Standard, then Premium */
+                                maxPackages?: number;
+                                /** @description Paise, the least a package or custom offer can cost */
+                                minPrice?: number;
+                                /** @description Paise, the most a package or custom offer can cost. At least `minPrice` */
+                                maxPrice?: number;
+                                /** @description The fewest delivery days a package or custom offer can have */
+                                minDays?: number;
+                                /** @description The most delivery days. At least `minDays` */
+                                maxDays?: number;
+                                /** @description The most revisions a package or custom offer can include */
+                                maxRevisions?: number;
+                                /** @description Photos and links on a freelancer's portfolio, together. A portfolio already over it keeps its items but can't add more */
+                                maxPortfolio?: number;
+                                /** @description Photos on one gig; publishing needs one. A gig already over it keeps its photos but can't add more */
+                                maxGigPhotos?: number;
+                                /** @description Questions a gig asks the customer. A gig already over it keeps selling, and must fit when it is next edited */
+                                maxQuestions?: number;
+                                /** @description Files on one order's brief or one delivery */
+                                maxFiles?: number;
+                                /** @description Links in one delivery */
+                                maxLinks?: number;
+                                /** @description Characters in one answer to a gig's question. Orders made keep their answers */
+                                maxAnswer?: number;
+                                /** @description File kinds, by extension, that customers and freelancers can upload. Files uploaded already stay */
+                                fileTypes?: ("pdf" | "jpg" | "jpeg" | "png" | "gif" | "webp" | "heic" | "psd" | "ai" | "eps" | "mp4" | "mov" | "webm" | "mp3" | "wav" | "m4a" | "zip" | "txt" | "csv" | "doc" | "docx" | "xls" | "xlsx" | "ppt" | "pptx" | "ttf" | "otf")[];
+                                /** @description Every category, hidden ones too. When changing, send the full list: a key already used can be renamed or hidden but not removed */
+                                categories?: {
+                                    /** @description Stays the same for ever; gigs, orders and GST items use it */
+                                    key: string;
+                                    label: string;
+                                    /** @description Hidden categories can't be picked for new gigs, and aren't offered as a filter. Gigs already in one stay */
+                                    hidden: boolean;
+                                }[];
+                            };
+                            /** @description Salons only. Send only what changes. A salon outside new refund limits is held to them from its next appointment; appointments made keep their rule. */
+                            salonRules?: {
+                                /** @description New places' default: a full refund when the customer cancels this many hours or more before the appointment */
+                                refundFullHours?: number;
+                                /** @description New places' default: `halfPercent` back from this many hours until the full-refund hours. At most `refundFullHours` */
+                                refundHalfHours?: number;
+                                /** @description The share refunded in the middle tier */
+                                halfPercent?: number;
+                                /** @description Owners pick their full-refund hours between this and `maxFullHours` */
+                                minFullHours?: number;
+                                maxFullHours?: number;
+                                /** @description An unpaid appointment holds the staff member's time this long for the checkout */
+                                holdMinutes?: number;
+                                /** @description How far ahead an appointment can be */
+                                bookAheadDays?: number;
+                                /** @description The soonest an appointment can start, in minutes from now */
+                                leadMinutes?: number;
+                                /** @description Services in one appointment, done back to back */
+                                maxServicesPerBooking?: number;
+                                /** @description The longest gap a place can keep after each appointment */
+                                maxBufferMinutes?: number;
+                                /** @description Places per business */
+                                maxPlaces?: number;
+                                /** @description Services per place */
+                                maxServices?: number;
+                                /** @description Staff per place */
+                                maxStaff?: number;
+                            };
+                            /** @description Clinics only. Send only what changes. A clinic outside new refund limits is held to them from its next appointment; appointments made keep their rule. */
+                            clinicRules?: {
+                                /** @description New places' default: a full refund when the customer cancels this many hours or more before the appointment */
+                                refundFullHours?: number;
+                                /** @description New places' default: `halfPercent` back from this many hours until the full-refund hours. At most `refundFullHours` */
+                                refundHalfHours?: number;
+                                /** @description The share refunded in the middle tier */
+                                halfPercent?: number;
+                                /** @description Owners pick their full-refund hours between this and `maxFullHours` */
+                                minFullHours?: number;
+                                maxFullHours?: number;
+                                /** @description An unpaid appointment holds the staff member's time this long for the checkout */
+                                holdMinutes?: number;
+                                /** @description How far ahead an appointment can be */
+                                bookAheadDays?: number;
+                                /** @description The soonest an appointment can start, in minutes from now */
+                                leadMinutes?: number;
+                                /** @description Services in one appointment, done back to back */
+                                maxServicesPerBooking?: number;
+                                /** @description The longest gap a place can keep after each appointment */
+                                maxBufferMinutes?: number;
+                                /** @description Places per business */
+                                maxPlaces?: number;
+                                /** @description Services per place */
+                                maxServices?: number;
+                                /** @description Staff per place */
+                                maxStaff?: number;
+                            };
+                            /** @description Function halls only. Send only what changes. A venue outside new limits is held to them from its next booking; bookings made keep their terms. */
+                            hallsRules?: {
+                                /** @description New venues' default: the share of a booking paid online up front, the platform fee on top */
+                                advancePercent?: number;
+                                /** @description Owners pick their advance between this and `maxAdvancePercent` */
+                                minAdvancePercent?: number;
+                                maxAdvancePercent?: number;
+                                /** @description New venues' default: the balance is due this many days before the event; sooner events are paid in full up front */
+                                balanceDueDays?: number;
+                                /** @description Owners pick their balance due days between this and `maxBalanceDueDays` */
+                                minBalanceDueDays?: number;
+                                maxBalanceDueDays?: number;
+                                /** @description New venues' default: a full refund when the customer cancels this many days or more before the event */
+                                refundFullDays?: number;
+                                /** @description New venues' default: `halfPercent` back from this many days until the full-refund days. At most `refundFullDays` */
+                                refundHalfDays?: number;
+                                /** @description The share refunded in the middle tier */
+                                halfPercent?: number;
+                                /** @description Owners pick their full-refund days between this and `maxFullDays` */
+                                minFullDays?: number;
+                                maxFullDays?: number;
+                                /** @description An unpaid booking holds the hall this long for the checkout of the advance */
+                                holdMinutes?: number;
+                                /** @description How far ahead an event can be booked */
+                                bookAheadDays?: number;
+                                /** @description Venues per business */
+                                maxVenues?: number;
+                                /** @description Halls per venue */
+                                maxHalls?: number;
+                                /** @description Packages per venue */
+                                maxPackages?: number;
+                                /** @description Add-ons per venue */
+                                maxAddOns?: number;
+                            };
+                            /** @description Gyms only. Send only what changes. Memberships bought keep their plan's freeze days; plans outside new limits keep selling until edited. */
+                            gymRules?: {
+                                /** @description An unpaid membership waits this long for the checkout */
+                                holdMinutes?: number;
+                                /** @description How far ahead a membership can start, in days from today */
+                                startAheadDays?: number;
+                                /** @description A freeze starts at least this many days from today */
+                                freezeLeadDays?: number;
+                                /** @description The most freeze days a gym can give with one plan */
+                                maxFreezeDays?: number;
+                                /** @description The longest a trial can be */
+                                maxTrialDays?: number;
+                                /** @description Members of month plans hear this many days before their membership ends; they also hear once it has ended */
+                                reminderDays?: number[];
+                                /** @description Gyms per business */
+                                maxGyms?: number;
+                                /** @description Trainers per gym */
+                                maxTrainers?: number;
+                            };
+                        };
+                        /** @description Why it is needed. The second person sees it */
+                        reason: string;
+                    } | {
+                        /** @enum {string} */
+                        kind: "staff";
+                        /** @description MongoDB ObjectId as hex */
+                        target: string;
+                        change: {
+                            /** @description For example Support lead */
+                            title: string;
+                            permissions: ("kyc.view" | "kyc.review" | "reports.view" | "reports.act" | "users.view" | "users.manage" | "modules.view" | "modules.manage" | "businesses.view" | "businesses.manage" | "orders.view" | "orders.manage" | "payouts.view" | "payouts.manage" | "coupons.view" | "coupons.manage" | "support.view" | "support.manage" | "audit.view" | "institutions.view" | "institutions.manage" | "approvals.decide")[];
+                            managerId?: string | null;
+                            /** @description Admins only. Left out: stays as it is */
+                            leads?: boolean;
+                            /** @description Empty: every module. Left out: stays as it is */
+                            onlyModules?: ("pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "grocery" | "gigs" | "salon" | "clinic" | "halls" | "gym")[];
+                            /** @description Empty: all of India. Left out: stays as it is */
+                            onlyCities?: string[];
+                        };
+                        /** @description Why it is needed. The second person sees it */
+                        reason: string;
+                    } | {
+                        /** @enum {string} */
+                        kind: "release";
+                        /** @description MongoDB ObjectId as hex */
+                        target: string;
+                        /** @description Why it is needed. The second person sees it */
+                        reason: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                kind: "module" | "staff" | "release";
+                                /** @description What it changes, in words */
+                                label: string;
+                                module: string;
+                                changes: {
+                                    field: string;
+                                    from: unknown;
+                                    to: unknown;
+                                }[];
+                                reason: string;
+                                status: "pending" | "approved" | "rejected";
+                                askedBy: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                /** Format: date-time */
+                                askedAt: string;
+                                decidedBy: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                } | null;
+                                decidedAt: string | null;
+                                note: string | null;
+                                /** @description You may approve or reject it. Never true for your own */
+                                canDecide: boolean;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/ruxstar/approvals/{id}/decide": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Approve or reject a sensitive change
+         * @description Approving makes the change at once. Rejecting leaves everything as it is. Nobody decides their own.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        approve: boolean;
+                        /** @description Needed when rejecting */
+                        note?: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                kind: "module" | "staff" | "release";
+                                /** @description What it changes, in words */
+                                label: string;
+                                module: string;
+                                changes: {
+                                    field: string;
+                                    from: unknown;
+                                    to: unknown;
+                                }[];
+                                reason: string;
+                                status: "pending" | "approved" | "rejected";
+                                askedBy: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                /** Format: date-time */
+                                askedAt: string;
+                                decidedBy: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                } | null;
+                                decidedAt: string | null;
+                                note: string | null;
+                                /** @description You may approve or reject it. Never true for your own */
+                                canDecide: boolean;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
         delete?: never;
         options?: never;
         head?: never;
@@ -158849,7 +159599,7 @@ export interface components {
     schemas: {
         Error: {
             error: {
-                code: "VALIDATION_FAILED" | "BAD_REQUEST" | "CLIENT_HEADER_REQUIRED" | "IDEMPOTENCY_KEY_REQUIRED" | "UNAUTHENTICATED" | "FORBIDDEN" | "KYC_REQUIRED" | "NOT_FOUND" | "CONFLICT" | "IDEMPOTENCY_IN_PROGRESS" | "PAYLOAD_TOO_LARGE" | "UNSUPPORTED_MEDIA_TYPE" | "IDEMPOTENCY_KEY_REUSED" | "UPGRADE_REQUIRED" | "RATE_LIMITED" | "INTERNAL" | "MODULE_OFF" | "NOT_READY" | "PHONE_TAKEN" | "USERNAME_TAKEN" | "COMMUNITY_NAME_TAKEN" | "OTP_INVALID" | "OTP_EXPIRED" | "OTP_LIMIT" | "VERIFICATION_INVALID" | "INVALID_CREDENTIALS" | "ACCOUNT_LOCKED" | "PASSWORD_REUSED" | "SMS_UNAVAILABLE" | "LOCATION_UNAVAILABLE" | "EMAIL_TAKEN" | "EMAIL_UNAVAILABLE" | "PHOTO_INVALID" | "PHOTO_UNAVAILABLE" | "ACCOUNT_ON_HOLD" | "KYC_CHECK_FAILED" | "KYC_STEP_ORDER" | "KYC_LOCKED" | "KYC_UNAVAILABLE" | "SIGNUPS_CLOSED" | "BUSINESS_INCOMPLETE" | "BUSINESS_SUSPENDED" | "PAYOUTS_UNAVAILABLE" | "PAYOUT_METHOD_REQUIRED" | "PAYOUT_TOO_SMALL" | "PAYOUT_IN_PROGRESS" | "FILE_INVALID" | "FILES_UNAVAILABLE" | "ORDER_INVALID" | "SHOP_CLOSED" | "COUPON_INVALID" | "ORDER_STATE" | "DROP_CODE_INVALID" | "JOB_TAKEN" | "REPORT_CLOSED" | "PAYMENTS_UNAVAILABLE" | "PAYMENT_PENDING" | "CHAT_REQUEST_PENDING" | "CHAT_GROUP_FULL";
+                code: "VALIDATION_FAILED" | "BAD_REQUEST" | "CLIENT_HEADER_REQUIRED" | "IDEMPOTENCY_KEY_REQUIRED" | "UNAUTHENTICATED" | "FORBIDDEN" | "KYC_REQUIRED" | "NOT_FOUND" | "APPROVAL_NEEDED" | "CONFLICT" | "IDEMPOTENCY_IN_PROGRESS" | "PAYLOAD_TOO_LARGE" | "UNSUPPORTED_MEDIA_TYPE" | "IDEMPOTENCY_KEY_REUSED" | "UPGRADE_REQUIRED" | "RATE_LIMITED" | "INTERNAL" | "MODULE_OFF" | "NOT_READY" | "PHONE_TAKEN" | "USERNAME_TAKEN" | "COMMUNITY_NAME_TAKEN" | "OTP_INVALID" | "OTP_EXPIRED" | "OTP_LIMIT" | "VERIFICATION_INVALID" | "INVALID_CREDENTIALS" | "ACCOUNT_LOCKED" | "PASSWORD_REUSED" | "SMS_UNAVAILABLE" | "LOCATION_UNAVAILABLE" | "EMAIL_TAKEN" | "EMAIL_UNAVAILABLE" | "PHOTO_INVALID" | "PHOTO_UNAVAILABLE" | "ACCOUNT_ON_HOLD" | "KYC_CHECK_FAILED" | "KYC_STEP_ORDER" | "KYC_LOCKED" | "KYC_UNAVAILABLE" | "SIGNUPS_CLOSED" | "BUSINESS_INCOMPLETE" | "BUSINESS_SUSPENDED" | "PAYOUTS_UNAVAILABLE" | "PAYOUT_METHOD_REQUIRED" | "PAYOUT_TOO_SMALL" | "PAYOUT_IN_PROGRESS" | "FILE_INVALID" | "FILES_UNAVAILABLE" | "ORDER_INVALID" | "SHOP_CLOSED" | "COUPON_INVALID" | "ORDER_STATE" | "DROP_CODE_INVALID" | "JOB_TAKEN" | "REPORT_CLOSED" | "PAYMENTS_UNAVAILABLE" | "PAYMENT_PENDING" | "CHAT_REQUEST_PENDING" | "CHAT_GROUP_FULL";
                 message: string;
                 details: ({
                     path?: string;
