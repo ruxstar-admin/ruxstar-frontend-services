@@ -42,7 +42,10 @@ function AddRule({ onAdded }: { onAdded: () => void }) {
   const [percent, setPercent] = useState("");
   const [active, setActive] = useState(true);
   const [note, setNote] = useState("");
+  const [from, setFrom] = useState("");
+  const [to, setTo] = useState("");
   const [busy, setBusy] = useState(false);
+  const windowOk = !from || !to || new Date(from) < new Date(to);
   const hint = scope === "module" ? null : VALUE_HINT[scope];
   const typed = value.trim();
   const valueOk = scope === "module" ? (RULE_MODULES as readonly string[]).includes(typed) : !!hint?.ok(typed);
@@ -50,12 +53,22 @@ function AddRule({ onAdded }: { onAdded: () => void }) {
   const add = async () => {
     setBusy(true);
     try {
-      const added = await addShareRule({ scope, value: typed, percent: Number(percent), active, ...(note.trim() ? { note: note.trim() } : {}) });
+      const added = await addShareRule({
+        scope,
+        value: typed,
+        percent: Number(percent),
+        active,
+        ...(note.trim() ? { note: note.trim() } : {}),
+        ...(from ? { effectiveFrom: new Date(from).toISOString() } : {}),
+        ...(to ? { effectiveTo: new Date(to).toISOString() } : {}),
+      });
       onAdded();
       setValue("");
       setPercent("");
       setActive(true);
       setNote("");
+      setFrom("");
+      setTo("");
       toast(`${SCOPE_LABEL[added.scope]} rule added. Shares released from now on use it.`, "success");
     } catch (err) {
       if (!onSignedOut(err)) toast(formError(err).message, "danger");
@@ -114,9 +127,11 @@ function AddRule({ onAdded }: { onAdded: () => void }) {
       <Switch checked={active} onChange={setActive} description={active ? "Used from now on." : "Saved, but skipped until you switch it on."}>
         On
       </Switch>
+      <Input label="In force from (optional)" type="datetime-local" value={from} onChange={(e) => setFrom(e.target.value)} />
+      <Input label="In force until (optional)" type="datetime-local" value={to} error={windowOk ? undefined : "The start has to be before the end."} onChange={(e) => setTo(e.target.value)} />
       <TextArea label="Note (optional, for the Ruxstar team)" value={note} max={RULE_NOTE_MAX} onChange={setNote} />
       <div>
-        <Button loading={busy} disabled={!valueOk || !percentOk(percent)} onClick={() => void add()}>
+        <Button loading={busy} disabled={!valueOk || !percentOk(percent) || !windowOk} onClick={() => void add()}>
           Add rule
         </Button>
       </div>

@@ -15,6 +15,24 @@ import { exact } from "@/lib/time";
 
 export const percentOk = (text: string) => /^\d{1,3}$/.test(text.trim()) && Number(text) <= 100;
 
+type Dated = { effectiveFrom?: string | null; effectiveTo?: string | null };
+
+const localValue = (iso?: string | null) => {
+  if (!iso) return "";
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return "";
+  const p = (n: number) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`;
+};
+
+const toIso = (value: string) => (value ? new Date(value).toISOString() : null);
+
+const windowText = (from?: string | null, to?: string | null) => {
+  if (!from && !to) return "Any time";
+  if (from && to) return `${date(from)} – ${date(to)}`;
+  return from ? `From ${date(from)}` : `Until ${date(to ?? "")}`;
+};
+
 /** What the rule matches, in words: "Gyms", "Hyderabad", "500032" or the business's name. */
 export function matchOf(r: Pick<ShareRule, "scope" | "value" | "label" | "business">) {
   if (r.scope === "module") return moduleLabel(r.value);
@@ -28,11 +46,19 @@ function Editor({ r, onSaved, onCancel }: { r: ShareRuleDetail; onSaved: (r: Sha
   const [percent, setPercent] = useState(String(r.percent));
   const [active, setActive] = useState(r.active);
   const [note, setNote] = useState(r.note ?? "");
+  const dated = r as ShareRuleDetail & Dated;
+  const [from, setFrom] = useState(localValue(dated.effectiveFrom));
+  const [to, setTo] = useState(localValue(dated.effectiveTo));
   const [busy, setBusy] = useState(false);
+  const fromIso = toIso(from);
+  const toIsoValue = toIso(to);
+  const windowOk = !fromIso || !toIsoValue || fromIso < toIsoValue;
   const body: RulePatch = {
     ...(percentOk(percent) && Number(percent) !== r.percent ? { percent: Number(percent) } : {}),
     ...(active !== r.active ? { active } : {}),
     ...(note.trim() !== (r.note ?? "") ? { note: note.trim() || null } : {}),
+    ...(from !== localValue(dated.effectiveFrom) ? { effectiveFrom: fromIso } : {}),
+    ...(to !== localValue(dated.effectiveTo) ? { effectiveTo: toIsoValue } : {}),
   };
   const changed = Object.keys(body).length > 0;
 
@@ -66,11 +92,13 @@ function Editor({ r, onSaved, onCancel }: { r: ShareRuleDetail; onSaved: (r: Sha
         On
       </Switch>
       <TextArea label="Note (for the Ruxstar team)" value={note} max={RULE_NOTE_MAX} onChange={setNote} />
+      <Input label="In force from (optional)" type="datetime-local" value={from} onChange={(e) => setFrom(e.target.value)} />
+      <Input label="In force until (optional)" type="datetime-local" value={to} error={windowOk ? undefined : "The start has to be before the end."} onChange={(e) => setTo(e.target.value)} />
       <div className={styles.actions}>
         <Button variant="ghost" disabled={busy} onClick={onCancel}>
           Cancel
         </Button>
-        <Button loading={busy} disabled={!changed || !percentOk(percent)} onClick={() => void save()}>
+        <Button loading={busy} disabled={!changed || !percentOk(percent) || !windowOk} onClick={() => void save()}>
           Save
         </Button>
       </div>
@@ -111,6 +139,7 @@ export function RuleDetail({ id, onChanged }: { id: string; onChanged?: (r: Shar
         <Fact label="Matches" value={`${SCOPE_LABEL[r.scope]}: ${matchOf(r)}`} />
         {r.business && <Fact label="Business" value={<Link href={`/admin/businesses/${r.business.id}`}>{r.business.name} ›</Link>} />}
         <Fact label="Share" value={`${r.percent}% of Ruxstar's commission`} />
+        <Fact label="In force" value={windowText((r as ShareRuleDetail & Dated).effectiveFrom, (r as ShareRuleDetail & Dated).effectiveTo)} />
         <Fact label="State" value={r.removed ? "Removed" : r.active ? "On" : "Off"} warn={r.removed || !r.active} />
         <Fact label="Version" value={`${r.version}, by ${r.by.name} on ${date(r.updatedAt)}`} />
         {r.note && <Fact label="Note" value={r.note} />}
@@ -161,7 +190,7 @@ export function RuleDetail({ id, onChanged }: { id: string; onChanged?: (r: Shar
                   {`Version ${v.version}: ${v.percent}%`} {!v.active && <Tag>Off</Tag>} {!v.endedAt && !r.removed && <Tag tone="success">Current</Tag>}
                 </span>
                 <span className={`${styles.muted} ${styles.line}`} title={exact(v.at)}>
-                  {[`${v.by.name}, ${date(v.at)}`, v.endedAt && `until ${date(v.endedAt)}`, v.note].filter(Boolean).join(" · ")}
+                  {[`${v.by.name}, ${date(v.at)}`, v.endedAt && `until ${date(v.endedAt)}`, windowText((v as typeof v & Dated).effectiveFrom, (v as typeof v & Dated).effectiveTo), v.note].filter((part) => part && part !== "Any time").join(" · ")}
                 </span>
               </span>
             </li>
