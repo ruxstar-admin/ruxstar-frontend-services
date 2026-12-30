@@ -3,7 +3,8 @@
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { Button, ButtonLink, Icon, type IconName } from "@/components/ui";
+import { Button, ButtonLink, Icon } from "@/components/ui";
+import { CategoryGrid } from "@/components/discover/CategoryGrid";
 import { Empty } from "@/components/social/PostList";
 import { useMe, useOnSignedOut } from "@/components/social/session";
 import { useNearEnd, usePages } from "@/components/social/use-pages";
@@ -178,13 +179,11 @@ function Results({ filters }: { filters: ShopFilters }) {
   );
 }
 
-function Shortcut({ href, icon, label, spoken }: { href: string; icon: IconName; label: string; spoken: string }) {
+/** One of your own lists. Words only: the icons belong to the categories below. */
+function Shortcut({ href, label, spoken }: { href: string; label: string; spoken: string }) {
   return (
     <Link href={href} className={styles.shortcut} aria-label={spoken}>
-      <span className={styles.shortcutIcon}>
-        <Icon name={icon} size={20} />
-      </span>
-      <span className={styles.shortcutLabel}>{label}</span>
+      {label}
     </Link>
   );
 }
@@ -280,24 +279,24 @@ export function DiscoverScreen({ initialCategory = null }: { initialCategory?: B
       <h1 className="sr-only">Discover</h1>
       {!guest && me !== null && (
         <nav className={styles.shortcuts} aria-label="Your bookings and orders">
-          {isLive("events") && <Shortcut href="/tickets" icon="ticket" label="Tickets" spoken="Your tickets" />}
-          {isLive("coaching") && <Shortcut href="/classes" icon="book" label="Classes" spoken="Your classes" />}
-          {isLive("turf") && <Shortcut href="/bookings" icon="ball" label="Grounds" spoken="Your ground bookings" />}
-          {isLive("stays") && <Shortcut href="/reservations" icon="home" label="Stays" spoken="Your stays" />}
+          <span className={styles.shortcutsTitle}>Yours</span>
+          {isLive("events") && <Shortcut href="/tickets" label="Tickets" spoken="Your tickets" />}
+          {isLive("coaching") && <Shortcut href="/classes" label="Classes" spoken="Your classes" />}
+          {isLive("turf") && <Shortcut href="/bookings" label="Grounds" spoken="Your ground bookings" />}
+          {isLive("stays") && <Shortcut href="/reservations" label="Stays" spoken="Your stays" />}
           {(isLive("salon") || isLive("clinic")) && (
-            <Shortcut href={isLive("salon") ? "/appointments" : "/appointments?module=clinic"} icon="calendar" label="Appointments" spoken="Your appointments" />
+            <Shortcut href={isLive("salon") ? "/appointments" : "/appointments?module=clinic"} label="Appointments" spoken="Your appointments" />
           )}
-          {isLive("halls") && <Shortcut href="/hall-bookings" icon="hall" label="Halls" spoken="Your hall bookings" />}
-          {isLive("gym") && <Shortcut href="/gym-memberships" icon="dumbbell" label="Gym" spoken="Your gym memberships" />}
-          {shown === "shop" && <Shortcut href="/cart" icon="bag" label="Cart" spoken="Your cart" />}
-          {shown === "grocery" && <Shortcut href="/grocery/cart" icon="bag" label="Cart" spoken="Your grocery cart" />}
+          {isLive("halls") && <Shortcut href="/hall-bookings" label="Halls" spoken="Your hall bookings" />}
+          {isLive("gym") && <Shortcut href="/gym-memberships" label="Gym" spoken="Your gym memberships" />}
+          {shown === "shop" && <Shortcut href="/cart" label="Cart" spoken="Your cart" />}
+          {shown === "grocery" && <Shortcut href="/grocery/cart" label="Cart" spoken="Your grocery cart" />}
           <Shortcut
             href={shown === "shop" ? "/orders?tab=shops" : shown === "grocery" ? "/orders?tab=grocery" : shown === "gigs" ? "/orders?tab=freelance" : "/orders"}
-            icon="receipt"
             label="Orders"
             spoken={shown === "gigs" ? "Your freelance orders" : shown === "grocery" ? "Your grocery orders" : "Your orders"}
           />
-          <Shortcut href="/payments" icon="wallet" label="Payments" spoken="Your payments" />
+          <Shortcut href="/payments" label="Payments" spoken="Your payments" />
         </nav>
       )}
       <label className={social.searchBox}>
@@ -374,7 +373,10 @@ export function DiscoverScreen({ initialCategory = null }: { initialCategory?: B
           <Results key={`${q}|${product}`} filters={filters} />
         </>
       ) : categories ? (
-        <AllBusinesses key={q} modules={browsable} beta={beta} q={q} onPick={pickCategory} />
+        <>
+          <CategoryGrid modules={known.filter((c) => c.live).map((c) => c.module)} beta={beta} onPick={pickCategory} />
+          <AllBusinesses key={q} modules={browsable} beta={beta} q={q} onPick={pickCategory} />
+        </>
       ) : catalogError ? (
         <div className={social.failed} role="alert">
           <p>{formError(catalogError).message}</p>
