@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { Button, ButtonLink, Segmented } from "@/components/ui";
 import { Empty } from "@/components/social/PostList";
 import { useOnSignedOut } from "@/components/social/session";
@@ -8,6 +8,8 @@ import { useNearEnd, usePages } from "@/components/social/use-pages";
 import { SkeletonRows } from "@/app/(social)/notifications/screen";
 import { OrderRow } from "@/components/shop/OrderParts";
 import { StoreOrderRow } from "@/components/store/StoreOrderRow";
+import { DateRange, dayParam, reversed, type Days } from "@/components/vendor/DateRange";
+import { useFilters } from "@/components/vendor/use-filters";
 import { useBusinessChoice } from "@/components/vendor/business-choice";
 import { useLoad } from "@/components/vendor/use-load";
 import { formError } from "@/lib/api/account";
@@ -51,9 +53,9 @@ function SaleRow({ sale }: { sale: Sale }) {
   );
 }
 
-function SalesList({ view, business }: { view: ShopOrderView; business?: string }) {
+function SalesList({ view, business, from, to }: { view: ShopOrderView; business?: string } & Days) {
   const onSignedOut = useOnSignedOut();
-  const { items, loading, loadingMore, hasMore, error, more, reload } = usePages((cursor) => allSales({ view, business }, cursor));
+  const { items, loading, loadingMore, hasMore, error, more, reload } = usePages((cursor) => allSales({ view, business, from, to }, cursor));
   const sentinel = useNearEnd(more, hasMore && !error);
 
   useEffect(() => {
@@ -74,7 +76,7 @@ function SalesList({ view, business }: { view: ShopOrderView; business?: string 
   if (items.length === 0) {
     return (
       <Empty title={EMPTY[view].title}>
-        <p>{EMPTY[view].message}</p>
+        <p>{from || to ? "Nothing was ordered on these dates. Change or clear them to see more." : EMPTY[view].message}</p>
       </Empty>
     );
   }
@@ -91,7 +93,9 @@ function SalesList({ view, business }: { view: ShopOrderView; business?: string 
 
 /** Paid orders to every shop you run, each marked with its shop: new ones to accept, ones being made, and past ones. Same as the app's vendor Orders tab. */
 export function SalesScreen() {
-  const [view, setView] = useState<ShopOrderView>("new");
+  const [params, setFilters] = useFilters();
+  const view = VIEWS.find((v) => v.value === params.get("view"))?.value ?? "new";
+  const days = { from: dayParam(params.get("from")), to: dayParam(params.get("to")) };
   const { data: businesses } = useLoad(myBusinesses);
   const [business, setBusiness] = useBusinessChoice(businesses);
   const booked = businesses?.find((b) => b.id === business && !SELLS.has(b.module));
@@ -99,7 +103,7 @@ export function SalesScreen() {
   return (
     <div className={vendor.page}>
       <h1 className={vendor.title}>Orders</h1>
-      <Segmented options={VIEWS} value={view} onChange={setView} label="Which orders" />
+      <Segmented options={VIEWS} value={view} onChange={(next) => setFilters({ view: next })} label="Which orders" />
       {(shops.length > 1 || booked) && (
         <div className={vendor.chips} role="group" aria-label="Which business">
           {[{ id: undefined, name: "All businesses" }, ...shops].map((b) => (
@@ -109,13 +113,14 @@ export function SalesScreen() {
           ))}
         </div>
       )}
+      {!booked && <DateRange {...days} onChange={({ from, to }) => setFilters({ from, to })} />}
       {booked ? (
         <Empty title={`${booked.name} takes bookings, not orders`}>
           <p>Open it to see its bookings, or pick a shop above.</p>
           <ButtonLink href={`/vendor/businesses/${booked.id}`}>{`Open ${booked.name}`}</ButtonLink>
         </Empty>
-      ) : (
-        <SalesList key={`${view}:${business ?? "all"}`} view={view} business={business} />
+      ) : reversed(days) ? null : (
+        <SalesList key={`${view}:${business ?? "all"}:${days.from}:${days.to}`} view={view} business={business} {...days} />
       )}
     </div>
   );
