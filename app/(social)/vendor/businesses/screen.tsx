@@ -5,6 +5,7 @@ import { useState } from "react";
 import { BetaTag, Button, ButtonLink, Icon, Tag } from "@/components/ui";
 import { Empty } from "@/components/social/PostList";
 import { useOnSignedOut } from "@/components/social/session";
+import { useBusinessChoice } from "@/components/vendor/business-choice";
 import { useFilters } from "@/components/vendor/use-filters";
 import { Back, Cover, Failed, Loading, Toggle } from "@/components/vendor/parts";
 import { useLoad } from "@/components/vendor/use-load";
@@ -12,6 +13,7 @@ import { formError } from "@/lib/api/account";
 import { betaModules, MODULE_LABEL } from "@/lib/api/shops";
 import { canOpen, inStatus, myBusinesses, setBusinessOpen, statusOf, vendorCatalog, type Business } from "@/lib/api/vendor";
 import { ResumeSignup } from "@/components/vendor/ResumeSignup";
+import { businessLinks, moreBusinessLinks } from "@/lib/vendor-links";
 import { setupLine } from "@/lib/vendor-setup";
 import styles from "@/components/vendor/vendor.module.css";
 
@@ -29,7 +31,42 @@ function subtitleOf(b: Business) {
   return [MODULE_LABEL[b.module], b.location?.city].filter(Boolean).join(" · ");
 }
 
-/** Every business as a card, each with its own Open switch, and Add business at the top. Same as the app. */
+/** A business's shortcuts: what it sells and its orders, the rest under More. A draft goes on with its setup. */
+function CardLinks({ b, onOrders }: { b: Business; onOrders: () => void }) {
+  if (b.status === "draft") {
+    return (
+      <div className={styles.businessLinks}>
+        <Link href={`/vendor/businesses/${b.id}`} aria-label={`Resume setup of ${b.name}`}>
+          Resume setup
+        </Link>
+      </div>
+    );
+  }
+  return (
+    <>
+      <div className={styles.businessLinks}>
+        {businessLinks(b).map((l) => (
+          // Print orders share one list, so it opens on this shop.
+          <Link key={l.label} href={l.href} aria-label={`${l.label} of ${b.name}`} onClick={l.href === "/vendor/orders" ? onOrders : undefined}>
+            {l.label}
+          </Link>
+        ))}
+      </div>
+      <details className={styles.businessMore}>
+        <summary aria-label={`More for ${b.name}`}>More</summary>
+        <div className={styles.businessLinks}>
+          {moreBusinessLinks(b).map((l) => (
+            <Link key={l.label} href={l.href} aria-label={`${l.label} of ${b.name}`}>
+              {l.label}
+            </Link>
+          ))}
+        </div>
+      </details>
+    </>
+  );
+}
+
+/** Every business as a card, each with its own Open switch and shortcuts, and Add business at the top. Same as the app. */
 export function BusinessesScreen() {
   const onSignedOut = useOnSignedOut();
   const { data, error, reload, setData } = useLoad(myBusinesses);
@@ -38,6 +75,7 @@ export function BusinessesScreen() {
   const [busy, setBusy] = useState<Set<string>>(new Set());
   const [failure, setFailure] = useState<string | null>(null);
   const [params, setFilters] = useFilters();
+  const [, chooseBusiness] = useBusinessChoice(data);
   const filter = STATUSES.find((s) => s.status === params.get("status"));
 
   if (error && !data) return <Failed error={error} onRetry={reload} />;
@@ -115,9 +153,11 @@ export function BusinessesScreen() {
                 <Link href={`/vendor/businesses/${b.id}`} aria-label={`${b.name}, ${status.label}`}>
                   <span className={styles.businessCover}>
                     <Cover business={b} />
-                    <span className={styles.businessBadge}>
-                      <Tag tone={status.tone}>{status.label}</Tag>
-                    </span>
+                    {!switchable && (
+                      <span className={styles.businessBadge}>
+                        <Tag tone={status.tone}>{status.label}</Tag>
+                      </span>
+                    )}
                   </span>
                   <span className={styles.businessBody}>
                     <span className={styles.businessName}>
@@ -127,6 +167,7 @@ export function BusinessesScreen() {
                     <span className={styles.rowLine}>{subtitleOf(b)}</span>
                   </span>
                 </Link>
+                <CardLinks b={b} onOrders={() => chooseBusiness(b.id)} />
                 {switchable && (
                   <div className={styles.businessToggle}>
                     <span data-open={b.open || undefined}>{b.open ? "Open" : "Closed"}</span>
