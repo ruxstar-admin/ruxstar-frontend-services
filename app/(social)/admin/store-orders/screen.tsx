@@ -21,9 +21,9 @@ const viewsOf = (word: string): { value: View; label: string }[] => [
   { value: "cancelled", label: "Cancelled" },
 ];
 
-const filterOf = (view: View, shop?: string): ConsoleOrderFilters => ({
+const filterOf = (view: View, shop?: string, when?: "today" | "week" | "open"): ConsoleOrderFilters => ({
   ...(shop ? { shop } : {}),
-  ...(view === "open" ? { status: "paid" } : view === "cancelled" ? { status: "cancelled" } : {}),
+  ...(when ? { when } : view === "open" ? { status: "paid" } : view === "cancelled" ? { status: "cancelled" } : {}),
   ...(view === "returns" ? { returns: "open" } : view === "rejected" ? { returns: "rejected" } : {}),
 });
 
@@ -64,9 +64,9 @@ function Results({ filter, module }: { filter: ConsoleOrderFilters; module: Stor
 }
 
 /** Local shop or grocery orders, newest first: new ones waiting for a store, returns that hold a store's money, and returns a store turned down. */
-export function StoreOrdersScreen({ shop, openReturns, module = "shop" }: { shop?: string; openReturns?: boolean; module?: StoreModule }) {
+export function StoreOrdersScreen({ shop, openReturns, when, module = "shop" }: { shop?: string; openReturns?: boolean; when?: "today" | "week" | "open"; module?: StoreModule }) {
   const [view, setView] = useState<View>(openReturns ? "returns" : "all");
-  const filter = filterOf(view, shop);
+  const filter = filterOf(view, shop, when);
   const kind = STORE_KIND[module];
   const grocery = module === "grocery";
 
@@ -87,7 +87,8 @@ export function StoreOrdersScreen({ shop, openReturns, module = "shop" }: { shop
         <div className={styles.toolbar}>
           <Segmented label="Show" options={viewsOf(kind.word)} value={view} onChange={setView} />
         </div>
-        <Results key={`${view}:${shop ?? ""}`} filter={filter} module={module} />
+        {when && <p className={styles.note}>{when === "open" ? "Orders still under way." : when === "today" ? "Placed today." : "Placed this week."}</p>}
+        <Results key={`${view}:${shop ?? ""}:${when ?? ""}`} filter={filter} module={module} />
       </div>
     </Needs>
   );

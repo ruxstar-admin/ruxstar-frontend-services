@@ -535,6 +535,7 @@ export interface ConsoleOrderFilters {
   shop?: string;
   status?: StoreOrderStatus;
   returns?: "open" | "rejected";
+  when?: "today" | "week" | "open";
 }
 
 type Ok<R> = R extends { responses: infer Rs } ? Rs[keyof Rs & (200 | 201)] : never;

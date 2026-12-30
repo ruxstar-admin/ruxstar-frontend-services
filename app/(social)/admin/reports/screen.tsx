@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Needs, useCan } from "@/components/admin/AdminFrame";
 import { Failed, Fact, MoreFailed, ReasonForm, Rows, date, styles } from "@/components/admin/parts";
@@ -322,11 +323,22 @@ const SUBJECTS: { value: Subject; label: string }[] = [
 ];
 
 function Reports() {
+  const router = useRouter();
+  const pathname = usePathname();
+  const params = useSearchParams();
   const canReports = useCan("reports.view");
   const canOrders = useCan("orders.view");
   const subjects = SUBJECTS.filter((s) => (s.value === "orders" ? canOrders : canReports));
-  const [subject, setSubject] = useState<Subject>(canReports ? "posts" : "orders");
+  const asked = params.get("subject");
+  const subject: Subject = subjects.some((s) => s.value === asked) ? (asked as Subject) : subjects[0]?.value ?? "posts";
   const [status, setStatus] = useState<ReportStatus>("open");
+  const setSubject = (next: Subject) => {
+    const query = new URLSearchParams(params);
+    if (next === "posts") query.delete("subject");
+    else query.set("subject", next);
+    const text = query.toString();
+    router.replace(text ? `${pathname}?${text}` : pathname, { scroll: false });
+  };
   return (
     <div className={styles.page}>
       <div className={styles.head}>

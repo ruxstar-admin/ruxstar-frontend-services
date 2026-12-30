@@ -125,6 +125,7 @@ export function SupportQueueScreen() {
   const topic: SupportCategory | "" = isCategory(topicParam) ? topicParam : "";
   const whoParam = params.get("assignee");
   const who: Who = whoParam === "me" || whoParam === "none" ? whoParam : "";
+  const overdue = params.get("overdue") === "1";
   const q = (params.get("q") ?? "").trim();
   const [text, setText] = useState(q);
 
@@ -159,8 +160,8 @@ export function SupportQueueScreen() {
     return () => clearTimeout(t);
   }, [text, q, setParams]);
 
-  const filter: QueueFilter = { status, ...(q ? { q } : {}), ...(who ? { assignee: who } : {}), ...(topic ? { category: topic } : {}) };
-  const filtered = !!(q || who || topic || status !== "open");
+  const filter: QueueFilter = { status: overdue ? "open" : status, ...(q ? { q } : {}), ...(who ? { assignee: who } : {}), ...(topic ? { category: topic } : {}), ...(overdue ? { overdue: true } : {}) };
+  const filtered = !!(q || who || topic || overdue || status !== "open");
 
   return (
     <Needs need="support.view">
@@ -197,8 +198,8 @@ export function SupportQueueScreen() {
               id={ids.status}
               className={styles.filterControl}
               data-set={status !== "open" ? true : undefined}
-              value={status}
-              onChange={(e) => setParams({ status: e.target.value === "open" ? "" : e.target.value })}
+              value={overdue ? "open" : status}
+              onChange={(e) => setParams({ status: e.target.value === "open" ? "" : e.target.value, overdue: "" })}
             >
               {STATUSES.map((s) => (
                 <option key={s.value} value={s.value}>
@@ -232,6 +233,21 @@ export function SupportQueueScreen() {
               ))}
             </select>
           </div>
+          <div className={styles.filter}>
+            <label className={styles.filterLabel} htmlFor={`${ids.who}-due`}>
+              Reply-by
+            </label>
+            <select
+              id={`${ids.who}-due`}
+              className={styles.filterControl}
+              data-set={overdue ? true : undefined}
+              value={overdue ? "1" : ""}
+              onChange={(e) => setParams({ overdue: e.target.value, ...(e.target.value ? { status: "" } : {}) })}
+            >
+              <option value="">Any</option>
+              <option value="1">Past reply-by</option>
+            </select>
+          </div>
           {filtered && (
             <button
               type="button"
@@ -245,7 +261,7 @@ export function SupportQueueScreen() {
             </button>
           )}
         </div>
-        <Results key={`${q}|${status}|${who}|${topic}`} filter={filter} />
+        <Results key={`${q}|${status}|${who}|${topic}|${overdue}`} filter={filter} />
       </div>
     </Needs>
   );

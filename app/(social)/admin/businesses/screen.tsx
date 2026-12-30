@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import { Needs } from "@/components/admin/AdminFrame";
 import { Failed, MoreFailed, Rows, styles } from "@/components/admin/parts";
@@ -68,10 +69,24 @@ function Results({ filter }: { filter: BusinessFilter }) {
 }
 
 export function BusinessesScreen() {
+  const router = useRouter();
+  const pathname = usePathname();
+  const params = useSearchParams();
   const [text, setText] = useState("");
   const [q, setQ] = useState("");
-  const [state, setState] = useState<State>("all");
-  const [module, setModule] = useState<Business["module"] | "">("");
+  const stateParam = params.get("state");
+  const state: State = STATES.some((item) => item.value === stateParam) ? (stateParam as State) : "all";
+  const moduleParam = params.get("module");
+  const module: Business["module"] | "" = MODULES.includes(moduleParam as Business["module"]) ? (moduleParam as Business["module"]) : "";
+  const setQuery = (changes: Record<string, string>) => {
+    const next = new URLSearchParams(params);
+    for (const [key, value] of Object.entries(changes)) {
+      if (value && value !== "all") next.set(key, value);
+      else next.delete(key);
+    }
+    const query = next.toString();
+    router.replace(query ? `${pathname}?${query}` : pathname, { scroll: false });
+  };
 
   useEffect(() => {
     const t = setTimeout(() => setQ(text.trim()), 300);
@@ -94,7 +109,7 @@ export function BusinessesScreen() {
             maxLength={80}
             autoComplete="off"
           />
-          <select className={styles.select} aria-label="Module" value={module} onChange={(e) => setModule(e.target.value as Business["module"] | "")}>
+          <select className={styles.select} aria-label="Module" value={module} onChange={(e) => setQuery({ module: e.target.value })}>
             <option value="">Every module</option>
             {MODULES.map((m) => (
               <option key={m} value={m}>
@@ -102,7 +117,7 @@ export function BusinessesScreen() {
               </option>
             ))}
           </select>
-          <Segmented label="State" options={STATES} value={state} onChange={setState} />
+          <Segmented label="State" options={STATES} value={state} onChange={(value) => setQuery({ state: value })} />
         </div>
         <Results key={`${state}:${module}:${q}`} filter={filter} />
       </div>

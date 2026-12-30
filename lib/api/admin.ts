@@ -90,15 +90,34 @@ export type StaffPayout = Json<"/v1/ruxstar/payouts", "get">["data"][number];
 export type PayoutStatus = StaffPayout["status"];
 export type HeldOrder = Json<"/v1/ruxstar/held-orders", "get">["data"][number];
 
-export const listPayouts = async (status: PayoutStatus, cursor?: string) =>
-  toPage(await signedIn(() => unwrap(api.GET("/v1/ruxstar/payouts", { params: { query: { status, cursor } } }))));
+export const listPayouts = async (status: PayoutStatus, cursor?: string, paidSince?: "month") =>
+  toPage(await signedIn(() => unwrap(api.GET("/v1/ruxstar/payouts", { params: { query: { status, ...(paidSince ? { paidSince } : {}), cursor } } }))));
 
 /** Asks Cashfree now; it is sent again only if Cashfree never got it. */
 export const checkPayout = async (id: string) =>
   (await signedIn(() => unwrap(api.POST("/v1/ruxstar/payouts/{id}/check", { params: { path: { id } } })))).data;
 
-export const heldOrders = async (orderNo: number | undefined, cursor?: string) =>
-  toPage(await signedIn(() => unwrap(api.GET("/v1/ruxstar/held-orders", { params: { query: { ...(orderNo ? { orderNo } : {}), cursor } } }))));
+const HELD_MODULES = ["pod", "events", "coaching", "stays", "turf", "shop", "grocery", "gigs", "salon", "clinic", "halls", "gym"] as const;
+type HeldModule = (typeof HELD_MODULES)[number];
+const heldModule = (value?: string): HeldModule | undefined => (value && (HELD_MODULES as readonly string[]).includes(value) ? (value as HeldModule) : undefined);
+
+export const heldOrders = async (orderNo: number | undefined, cursor?: string, balances?: { module?: string }) => {
+  const module = heldModule(balances?.module);
+  return toPage(
+    await signedIn(() =>
+      unwrap(
+        api.GET("/v1/ruxstar/held-orders", {
+          params: { query: { ...(balances ? { balances: true, ...(module ? { module } : {}) } : {}), ...(orderNo ? { orderNo } : {}), cursor } },
+        }),
+      ),
+    ),
+  );
+};
+
+export type PodOrderRow = Json<"/v1/ruxstar/pod-orders", "get">["data"][number];
+
+export const podOrders = async (when: "today" | "week" | "open" | undefined, cursor?: string) =>
+  toPage(await signedIn(() => unwrap(api.GET("/v1/ruxstar/pod-orders", { params: { query: { ...(when ? { when } : {}), cursor } } }))));
 
 /** The reason goes to the audit log; the vendor is told it was released early. */
 export const releaseHeld = async (id: string, reason: string, key = newIdempotencyKey()) =>
@@ -208,10 +227,19 @@ export const updateCoupon = async (id: string, body: CouponPatch) =>
 
 // People.
 
-export const findUsers = async (q: string, status: UserStatus | undefined, cursor?: string) =>
+export const findUsers = async (
+  q: string,
+  status: UserStatus | undefined,
+  cursor?: string,
+  extra?: { verified?: boolean; joined?: "today" | "week" },
+) =>
   toPage(
     await signedIn(() =>
-      unwrap(api.GET("/v1/ruxstar/users", { params: { query: { ...(q.trim() ? { q: q.trim() } : {}), ...(status ? { status } : {}), cursor } } })),
+      unwrap(
+        api.GET("/v1/ruxstar/users", {
+          params: { query: { ...(q.trim() ? { q: q.trim() } : {}), ...(status ? { status } : {}), ...(extra?.verified ? { verified: true } : {}), ...(extra?.joined ? { joined: extra.joined } : {}), cursor } },
+        }),
+      ),
     ),
   );
 

@@ -16,14 +16,22 @@ export function ModuleFigures({ m, aside }: { m: ModuleStats; aside?: ReactNode 
   const { module, businesses: b, listings: l, orders: o, money: cash } = m;
   const list = MODULE_LIST[module];
   const orders = ORDERS_LABEL[module];
-  const ordersHref = module === "shop" ? "/admin/store-orders" : module === "grocery" ? "/admin/grocery-orders" : module === "gigs" ? "/admin/gig-orders" : undefined;
+  const ordersHref = (when: "today" | "week" | "open") => {
+    const query = when === "open" ? "when=open" : `when=${when}`;
+    if (module === "pod") return `/admin/pod-orders?${query}`;
+    if (module === "shop") return `/admin/store-orders?${query}`;
+    if (module === "grocery") return `/admin/grocery-orders?${query}`;
+    if (module === "gigs") return `/admin/gig-orders?${query}`;
+    return undefined;
+  };
+  const businessesHref = (state: "live" | "draft" | "suspended") => `/admin/businesses?module=${module}&state=${state}`;
   return (
     <Group title="Numbers" icon={MODULE_ICON[module]} tint="purple" aside={aside}>
       {b && (
         <>
-          <Metric href={list} label="Live businesses" value={count(b.live)} />
-          <Metric href={list} label="Drafts" value={count(b.drafts)} />
-          <Metric href={list} label="Taken down" value={count(b.takenDown)} />
+          <Metric href={businessesHref("live")} label="Live businesses" value={count(b.live)} />
+          <Metric href={businessesHref("draft")} label="Drafts" value={count(b.drafts)} />
+          <Metric href={businessesHref("suspended")} label="Taken down" value={count(b.takenDown)} />
         </>
       )}
       {l && (
@@ -34,9 +42,9 @@ export function ModuleFigures({ m, aside }: { m: ModuleStats; aside?: ReactNode 
       )}
       {o && (
         <>
-          <Metric href={ordersHref} label={`${orders} today`} value={count(o.today)} />
-          <Metric href={ordersHref} label={`${orders} this week`} value={count(o.thisWeek)} />
-          <Metric href={ordersHref} label={`${orders} under way`} value={count(o.open)} />
+          <Metric href={ordersHref("today")} label={`${orders} today`} value={count(o.today)} />
+          <Metric href={ordersHref("week")} label={`${orders} this week`} value={count(o.thisWeek)} />
+          <Metric href={ordersHref("open")} label={`${orders} under way`} value={count(o.open)} />
         </>
       )}
       {cash && (
@@ -46,7 +54,7 @@ export function ModuleFigures({ m, aside }: { m: ModuleStats; aside?: ReactNode 
           <Metric label="Collected this month" value={money(cash.collectedThisMonth)} />
           <Metric label="Refunded today" value={money(cash.refundsToday)} />
           <Metric label="Refunded this month" value={money(cash.refundsThisMonth)} />
-          <Metric href="/admin/payouts" label="Held for vendors" value={money(cash.held)} />
+          <Metric href={`/admin/payouts?tab=held&balances=1&module=${module}`} label="Held for vendors" value={money(cash.held)} />
         </>
       )}
     </Group>

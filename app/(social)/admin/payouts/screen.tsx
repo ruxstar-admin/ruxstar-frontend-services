@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Needs, useCan } from "@/components/admin/AdminFrame";
 import { Failed, Fact, MoreFailed, ReasonForm, Rows, styles } from "@/components/admin/parts";
@@ -77,11 +78,11 @@ function PayoutDetail({ payout, onChecked }: { payout: StaffPayout; onChecked: (
   );
 }
 
-function Payouts({ status }: { status: PayoutStatus }) {
+function Payouts({ status, paidSince }: { status: PayoutStatus; paidSince?: "month" }) {
   const toast = useToast();
   const onSignedOut = useOnSignedOut();
   const [open, setOpen] = useState<string | null>(null);
-  const load = useCallback((cursor?: string) => listPayouts(status, cursor), [status]);
+  const load = useCallback((cursor?: string) => listPayouts(status, cursor, status === "paid" ? paidSince : undefined), [status, paidSince]);
   const { items, setItems, loading, loadingMore, hasMore, error, moreFailed, more, reload } = usePages(load);
   const sentinel = useNearEnd(more, hasMore && !error);
 
@@ -92,7 +93,11 @@ function Payouts({ status }: { status: PayoutStatus }) {
   if (loading) return <Rows />;
   if (error && items.length === 0) return <Failed error={error} onRetry={reload} />;
   if (items.length === 0) {
-    return <p className={styles.empty}>{status === "pending" ? "Nothing on the way." : status === "failed" ? "No failed payouts." : "No payouts yet."}</p>;
+    return (
+      <p className={styles.empty}>
+        {status === "pending" ? "Nothing on the way." : status === "failed" ? "No failed payouts." : paidSince === "month" ? "Nothing paid this month." : "No payouts yet."}
+      </p>
+    );
   }
 
   return (
@@ -204,11 +209,11 @@ function HeldDetail({ order, onReleased }: { order: HeldOrder; onReleased: () =>
   );
 }
 
-function HeldList({ orderNo }: { orderNo: number | undefined }) {
+function HeldList({ orderNo, balances }: { orderNo: number | undefined; balances?: { module?: string } }) {
   const toast = useToast();
   const onSignedOut = useOnSignedOut();
   const [open, setOpen] = useState<string | null>(null);
-  const load = useCallback((cursor?: string) => heldOrders(orderNo, cursor), [orderNo]);
+  const load = useCallback((cursor?: string) => heldOrders(balances ? undefined : orderNo, cursor, balances), [orderNo, balances]);
   const { items, setItems, loading, loadingMore, hasMore, error, moreFailed, more, reload } = usePages(load);
   const sentinel = useNearEnd(more, hasMore && !error);
 
@@ -221,7 +226,7 @@ function HeldList({ orderNo }: { orderNo: number | undefined }) {
   if (items.length === 0) {
     return (
       <p className={styles.empty}>
-        {orderNo ? `Order #${orderNo} isn't on hold. It may not be delivered yet, or its share is already available.` : "Nothing on hold."}
+        {balances ? "Nothing is still held." : orderNo ? `Order #${orderNo} isn't on hold. It may not be delivered yet, or its share is already available.` : "Nothing on hold."}
       </p>
     );
   }
@@ -235,7 +240,7 @@ function HeldList({ orderNo }: { orderNo: number | undefined }) {
             <button type="button" className={styles.row} aria-expanded={expanded} onClick={() => setOpen(expanded ? null : o.id)}>
               <Avatar name={o.business?.name ?? o.vendor.name} size={44} />
               <span className={styles.whoRow}>
-                <span className={styles.name}>{`#${o.orderNo} · ${money(o.amount)}`}</span>
+                <span className={styles.name}>{`${balances || !o.orderNo ? o.vendor.name : `#${o.orderNo}`} · ${money(o.amount)}`}</span>
                 <span className={`${styles.muted} ${styles.line}`}>
                   {`${o.business?.name ?? "Shop"} · ${o.problemOpen ? "problem reported" : `available ${exact(o.releaseAt)}`}`}
                 </span>
@@ -243,7 +248,7 @@ function HeldList({ orderNo }: { orderNo: number | undefined }) {
               <Tag tone={o.problemOpen ? "warning" : "neutral"}>{o.problemOpen ? "Problem" : "On hold"}</Tag>
               <Icon name="chevron-down" size={20} className={styles.chevron} />
             </button>
-            {expanded && (
+            {expanded && !balances && (
               <HeldDetail
                 order={o}
                 onReleased={() => {
@@ -263,7 +268,7 @@ function HeldList({ orderNo }: { orderNo: number | undefined }) {
   );
 }
 
-function Held() {
+function Held({ balances }: { balances?: { module?: string } }) {
   const [text, setText] = useState("");
   const [orderNo, setOrderNo] = useState<number | undefined>();
   useEffect(() => {
@@ -273,24 +278,45 @@ function Held() {
 
   return (
     <>
-      <div className={styles.toolbar}>
-        <Input
-          label="Find an order"
-          placeholder="Order number"
-          inputMode="numeric"
-          value={text}
-          onChange={(e) => setText(e.target.value.replace(/\D/g, "").slice(0, 9))}
-          autoComplete="off"
-        />
-      </div>
-      <HeldList key={orderNo ?? "all"} orderNo={orderNo} />
+      {balances ? (
+        <p className={styles.note}>Pending balances. These add up to the held total{balances.module ? " for this module" : ""}.</p>
+      ) : (
+        <div className={styles.toolbar}>
+          <Input
+            label="Find an order"
+            placeholder="Order number"
+            inputMode="numeric"
+            value={text}
+            onChange={(e) => setText(e.target.value.replace(/\D/g, "").slice(0, 9))}
+            autoComplete="off"
+          />
+        </div>
+      )}
+      <HeldList key={`${orderNo ?? "all"}:${balances?.module ?? ""}:${balances ? "balances" : "orders"}`} orderNo={orderNo} balances={balances} />
     </>
   );
 }
 
 /** Vendors' and delivery partners' withdrawals by status, and order shares still on hold that the team can release early. Same as the app. */
+const isTab = (value: string | null): value is Tab => TABS.some((tab) => tab.value === value);
+
 export function PayoutsScreen() {
-  const [tab, setTab] = useState<Tab>("pending");
+  const router = useRouter();
+  const pathname = usePathname();
+  const params = useSearchParams();
+  const tab: Tab = isTab(params.get("tab")) ? (params.get("tab") as Tab) : "pending";
+  const paidSince = tab === "paid" && params.get("paidSince") === "month" ? "month" : undefined;
+  const balances = tab === "held" && params.get("balances") === "1" ? { module: params.get("module") || undefined } : undefined;
+  const setTab = (next: Tab) => {
+    const query = new URLSearchParams(params);
+    query.set("tab", next);
+    if (next !== "paid") query.delete("paidSince");
+    if (next !== "held") {
+      query.delete("balances");
+      query.delete("module");
+    }
+    router.replace(`${pathname}?${query}`, { scroll: false });
+  };
   return (
     <Needs need="payouts.view">
       <div className={styles.page}>
@@ -298,7 +324,8 @@ export function PayoutsScreen() {
           <h1 className={styles.title}>Payouts</h1>
           <Segmented label="Show" options={TABS} value={tab} onChange={setTab} />
         </div>
-        {tab === "held" ? <Held /> : <Payouts key={tab} status={tab} />}
+        {paidSince && <p className={styles.note}>Paid since the 1st of this month, India time.</p>}
+        {tab === "held" ? <Held balances={balances} /> : <Payouts key={`${tab}:${paidSince ?? ""}`} status={tab} paidSince={paidSince} />}
       </div>
     </Needs>
   );

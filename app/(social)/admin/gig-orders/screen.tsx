@@ -59,7 +59,7 @@ function Results({ query }: { query: ConsoleGigOrdersQuery }) {
 }
 
 /** Every freelance order, or one freelancer's, by status, order number or words; problems wait here for a decision. */
-export function GigOrdersScreen({ freelancer, label, status: initial }: { freelancer?: string; label?: string; status?: string }) {
+export function GigOrdersScreen({ freelancer, label, status: initial, when }: { freelancer?: string; label?: string; status?: string; when?: "today" | "week" | "open" }) {
   const [text, setText] = useState("");
   const [q, setQ] = useState("");
   const [status, setStatus] = useState<Status>(() => STATUSES.find((s) => s.value === initial)?.value ?? "all");
@@ -69,7 +69,10 @@ export function GigOrdersScreen({ freelancer, label, status: initial }: { freela
     return () => clearTimeout(t);
   }, [text]);
 
-  const query = useMemo<ConsoleGigOrdersQuery>(() => ({ ...(freelancer ? { freelancer } : {}), ...(q ? { q } : {}), ...(status === "all" ? {} : { status }) }), [freelancer, q, status]);
+  const query = useMemo<ConsoleGigOrdersQuery>(
+    () => ({ ...(freelancer ? { freelancer } : {}), ...(q ? { q } : {}), ...(status === "all" ? {} : { status }), ...(when ? { when } : {}) }),
+    [freelancer, q, status, when],
+  );
 
   return (
     <Needs need="orders.view">

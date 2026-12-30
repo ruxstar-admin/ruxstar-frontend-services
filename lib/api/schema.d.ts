@@ -116685,7 +116685,7 @@ export interface paths {
         };
         /**
          * Vendors' and delivery partners' withdrawals, newest first
-         * @description `pending` is on the way, `failed` came back to the payee's balance, `paid` reached their account. `payee` says whose it is.
+         * @description `pending` is on the way, `failed` came back to the payee's balance, `paid` reached their account. `payee` says whose it is. `paidSince=month` is the dashboard's paid-this-month total.
          */
         get: {
             parameters: {
@@ -116693,6 +116693,8 @@ export interface paths {
                     cursor?: string;
                     limit?: number;
                     status?: "pending" | "failed" | "paid";
+                    /** @description With `status=paid`: `month` is since the 1st 00:00 India time (the dashboard's paid-this-month total), or a date-time the payout was paid at or after */
+                    paidSince?: "month" | string;
                 };
                 header?: never;
                 path?: never;
@@ -116877,15 +116879,19 @@ export interface paths {
         };
         /**
          * Delivered orders whose share is still on hold, latest release date first
-         * @description Print orders wait 48 hours after delivery, and while a reported problem is open. A Ruxstar partner's pay for the delivery waits 48 hours too, and longer only while a report that it never arrived is open.
+         * @description Without `balances`, print orders wait 48 hours after delivery, and while a reported problem is open. A Ruxstar partner's pay for the delivery waits 48 hours too, and longer only while a report that it never arrived is open. With `balances`, each row is one sale's pending vendor and partner balance, and the amounts add up to the dashboard held total for that module, or for every module.
          */
         get: {
             parameters: {
                 query?: {
                     cursor?: string;
                     limit?: number;
-                    /** @description Find one order by its number */
+                    /** @description Find one order by its number. Ignored when `balances` is set. */
                     orderNo?: number;
+                    /** @description Pending vendor and partner balances, one row per sale, across every module. Their amounts add up to the dashboard's held total. `module` limits that list. Without this, the list is delivered print orders still on hold. */
+                    balances?: boolean;
+                    /** @description pod is print on demand. turf is sports grounds and courts booked by the slot. shop is local shops that deliver in their city. grocery is grocery stores that deliver in slots or as soon as possible. gigs is a freelancer's profile, made with POST /v1/gigs/me rather than here. salon is salons and spas, clinic is clinics and hospitals; both are booked by appointment. halls is function halls and banquets, booked by the date and session. gym is gyms and fitness centres, sold as memberships */
+                    module?: "pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "grocery" | "gigs" | "salon" | "clinic" | "halls" | "gym";
                 };
                 header?: never;
                 path?: never;
@@ -121255,6 +121261,81 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/ruxstar/pod-orders": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Print orders, newest first
+         * @description `when` matches the print module's dashboard: placed today, placed this week, or still under way.
+         */
+        get: {
+            parameters: {
+                query?: {
+                    cursor?: string;
+                    limit?: number;
+                    /** @description `today` and `week` are paid or free orders placed since midnight or Monday in India. `open` is orders still being printed or delivered. Same counts as the dashboard. */
+                    when?: "today" | "week" | "open";
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                orderNo: number;
+                                status: string;
+                                /** Format: date-time */
+                                createdAt: string;
+                            }[];
+                            meta: {
+                                requestId: string;
+                                nextCursor: string | null;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/ruxstar/coupons": {
         parameters: {
             query?: never;
@@ -121614,7 +121695,7 @@ export interface paths {
         };
         /**
          * Find people
-         * @description Newest first. Without `status`, deleted accounts are left out.
+         * @description Newest first. Without `status`, deleted accounts are left out. `verified` and `joined` are the dashboard's people tiles.
          */
         get: {
             parameters: {
@@ -121624,6 +121705,10 @@ export interface paths {
                     /** @description Phone digits, @username, a name, a card number like RUX-1A2B-3C4D, or an id */
                     q?: string;
                     status?: "active" | "locked" | "deleted";
+                    /** @description Only accounts whose base verification is approved. Deleted accounts stay out unless `status` is `deleted`. */
+                    verified?: boolean;
+                    /** @description Joined since midnight, or since Monday, in India time. Same windows as the dashboard. */
+                    joined?: "today" | "week";
                 };
                 header?: never;
                 path?: never;
@@ -123409,7 +123494,7 @@ export interface paths {
         };
         /**
          * Help tickets, latest activity first
-         * @description `status` defaults to open (waiting for Ruxstar). `assignee` is `me` or `none`; `q` finds a ticket by number.
+         * @description `status` defaults to open (waiting for Ruxstar). `assignee` is `me` or `none`; `q` finds a ticket by number. `overdue` is open tickets past their reply-by time.
          */
         get: {
             parameters: {
@@ -123423,6 +123508,8 @@ export interface paths {
                     assignee?: "me" | "none";
                     /** @description A ticket number, with or without RX- */
                     q?: string;
+                    /** @description Open tickets past their reply-by time. The same count as the dashboard's past-reply-by tile. */
+                    overdue?: boolean;
                 };
                 header?: never;
                 path?: never;
@@ -128128,6 +128215,8 @@ export interface paths {
                     status?: "awaiting_payment" | "paid" | "accepted" | "packed" | "out_for_delivery" | "ready_for_pickup" | "delivered" | "cancelled";
                     /** @description open: requested or approved. rejected: the shop turned it down; Ruxstar can still approve */
                     returns?: "open" | "rejected";
+                    /** @description `today` and `week` are paid or free orders placed since midnight or Monday in India. `open` is orders still with the shop or on the way. Same counts as the dashboard. */
+                    when?: "today" | "week" | "open";
                 };
                 header?: never;
                 path?: never;
@@ -130249,6 +130338,8 @@ export interface paths {
                     status?: "awaiting_payment" | "paid" | "accepted" | "packed" | "out_for_delivery" | "ready_for_pickup" | "delivered" | "cancelled";
                     /** @description open: requested or approved. rejected: the shop turned it down; Ruxstar can still approve */
                     returns?: "open" | "rejected";
+                    /** @description `today` and `week` are paid or free orders placed since midnight or Monday in India. `open` is orders still with the shop or on the way. Same counts as the dashboard. */
+                    when?: "today" | "week" | "open";
                 };
                 header?: never;
                 path?: never;
@@ -132549,6 +132640,8 @@ export interface paths {
                     freelancer?: string;
                     /** @description An order number, or words in the title */
                     q?: string;
+                    /** @description `today` and `week` are paid orders placed since midnight or Monday in India. `open` is orders not yet completed or cancelled. Same counts as the dashboard. A `status` replaces `open`. */
+                    when?: "today" | "week" | "open";
                 };
                 header?: never;
                 path?: never;
@@ -135452,6 +135545,10 @@ export interface paths {
                                 } | null;
                                 percent: number;
                                 active: boolean;
+                                /** @description Counts from this moment when a share is booked. Null: no start. */
+                                effectiveFrom: string | null;
+                                /** @description Stops counting at this moment. Shares already booked are left as they are. */
+                                effectiveTo: string | null;
                                 note: string | null;
                                 removed: boolean;
                                 by: {
@@ -135496,7 +135593,7 @@ export interface paths {
         put?: never;
         /**
          * Add a share rule: the share of Ruxstar's commission on purchases from a module, a business, or a state, city or pincode
-         * @description Applies to every institution's share of commission released from now on, instead of its own share, when it is the most specific active rule that matches: business, pincode, city, state, then module. Location is the selling business's; businesses without a pincode match only state and city rules. 0% shares nothing on matching purchases. One rule per scope and value. Audited.
+         * @description Applies to every institution's share of commission released from now on, instead of its own share, when it is the most specific active rule that matches: business, pincode, city, state, then module. Location is the selling business's; businesses without a pincode match only state and city rules. 0% shares nothing on matching purchases. Optional effective dates limit when a release uses this version; a share already booked keeps its percent. One rule per scope and value. Audited.
          */
         post: {
             parameters: {
@@ -135516,6 +135613,10 @@ export interface paths {
                         percent: number;
                         /** @description An inactive rule is skipped. Defaults to true. */
                         active?: boolean;
+                        /** @description This version counts from this moment, at the release a share is booked. Null or omitted: no start. */
+                        effectiveFrom?: string | null;
+                        /** @description This version stops counting at this moment. A share booked earlier keeps its percent. Null or omitted: no end. */
+                        effectiveTo?: string | null;
                         /** @description Why, for the Ruxstar team */
                         note?: string;
                     };
@@ -135549,6 +135650,10 @@ export interface paths {
                                 } | null;
                                 percent: number;
                                 active: boolean;
+                                /** @description Counts from this moment when a share is booked. Null: no start. */
+                                effectiveFrom: string | null;
+                                /** @description Stops counting at this moment. Shares already booked are left as they are. */
+                                effectiveTo: string | null;
                                 note: string | null;
                                 removed: boolean;
                                 by: {
@@ -135567,6 +135672,8 @@ export interface paths {
                                     version: number;
                                     percent: number;
                                     active: boolean;
+                                    effectiveFrom: string | null;
+                                    effectiveTo: string | null;
                                     note: string | null;
                                     by: {
                                         /** @description MongoDB ObjectId as hex */
@@ -135660,6 +135767,10 @@ export interface paths {
                                 } | null;
                                 percent: number;
                                 active: boolean;
+                                /** @description Counts from this moment when a share is booked. Null: no start. */
+                                effectiveFrom: string | null;
+                                /** @description Stops counting at this moment. Shares already booked are left as they are. */
+                                effectiveTo: string | null;
                                 note: string | null;
                                 removed: boolean;
                                 by: {
@@ -135678,6 +135789,8 @@ export interface paths {
                                     version: number;
                                     percent: number;
                                     active: boolean;
+                                    effectiveFrom: string | null;
+                                    effectiveTo: string | null;
                                     note: string | null;
                                     by: {
                                         /** @description MongoDB ObjectId as hex */
@@ -135763,6 +135876,10 @@ export interface paths {
                                 } | null;
                                 percent: number;
                                 active: boolean;
+                                /** @description Counts from this moment when a share is booked. Null: no start. */
+                                effectiveFrom: string | null;
+                                /** @description Stops counting at this moment. Shares already booked are left as they are. */
+                                effectiveTo: string | null;
                                 note: string | null;
                                 removed: boolean;
                                 by: {
@@ -135781,6 +135898,8 @@ export interface paths {
                                     version: number;
                                     percent: number;
                                     active: boolean;
+                                    effectiveFrom: string | null;
+                                    effectiveTo: string | null;
                                     note: string | null;
                                     by: {
                                         /** @description MongoDB ObjectId as hex */
@@ -135824,8 +135943,8 @@ export interface paths {
         options?: never;
         head?: never;
         /**
-         * Change a share rule's percent, switch it on or off, or change its note
-         * @description Saves a new version and keeps the one before. Commission released before the change keeps the version that was in force. Audited.
+         * Change a share rule's percent, dates, switch it on or off, or change its note
+         * @description Saves a new version and keeps the one before. A share keeps the percent in force when it was booked, which is the release. Audited.
          */
         patch: {
             parameters: {
@@ -135843,6 +135962,8 @@ export interface paths {
                         /** @description Of Ruxstar's commission, never the platform fee. 0 shares nothing on matching purchases. */
                         percent?: number;
                         active?: boolean;
+                        effectiveFrom?: string | null;
+                        effectiveTo?: string | null;
                         note?: string | null;
                     };
                 };
@@ -135875,6 +135996,10 @@ export interface paths {
                                 } | null;
                                 percent: number;
                                 active: boolean;
+                                /** @description Counts from this moment when a share is booked. Null: no start. */
+                                effectiveFrom: string | null;
+                                /** @description Stops counting at this moment. Shares already booked are left as they are. */
+                                effectiveTo: string | null;
                                 note: string | null;
                                 removed: boolean;
                                 by: {
@@ -135893,6 +136018,8 @@ export interface paths {
                                     version: number;
                                     percent: number;
                                     active: boolean;
+                                    effectiveFrom: string | null;
+                                    effectiveTo: string | null;
                                     note: string | null;
                                     by: {
                                         /** @description MongoDB ObjectId as hex */

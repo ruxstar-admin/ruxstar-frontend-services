@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import { Needs } from "@/components/admin/AdminFrame";
 import { Failed, MoreFailed, Rows, styles } from "@/components/admin/parts";
@@ -21,9 +22,12 @@ const FILTERS: { value: Filter; label: string }[] = [
   { value: "deleted", label: "Deleted" },
 ];
 
-function Results({ q, filter }: { q: string; filter: Filter }) {
+function Results({ q, filter, verified, joined }: { q: string; filter: Filter; verified: boolean; joined?: "today" | "week" }) {
   const onSignedOut = useOnSignedOut();
-  const load = useCallback((cursor?: string) => findUsers(q, filter === "all" ? undefined : filter, cursor), [q, filter]);
+  const load = useCallback(
+    (cursor?: string) => findUsers(q, filter === "all" ? undefined : filter, cursor, { ...(verified ? { verified: true } : {}), ...(joined ? { joined } : {}) }),
+    [q, filter, verified, joined],
+  );
   const { items, loading, loadingMore, hasMore, error, moreFailed, more, reload } = usePages<UserRow>(load);
   const sentinel = useNearEnd(more, hasMore && !error);
 
@@ -66,10 +70,32 @@ function Results({ q, filter }: { q: string; filter: Filter }) {
   );
 }
 
+const JOINED = [
+  { value: "", label: "Any time" },
+  { value: "today", label: "Joined today" },
+  { value: "week", label: "Joined this week" },
+] as const;
+
 export function UsersScreen() {
+  const router = useRouter();
+  const pathname = usePathname();
+  const params = useSearchParams();
   const [text, setText] = useState("");
   const [q, setQ] = useState("");
-  const [filter, setFilter] = useState<Filter>("all");
+  const statusParam = params.get("status");
+  const filter: Filter = FILTERS.some((item) => item.value === statusParam) ? (statusParam as Filter) : "all";
+  const verified = params.get("verified") === "1";
+  const joinedParam = params.get("joined");
+  const joined = joinedParam === "today" || joinedParam === "week" ? joinedParam : undefined;
+  const setQuery = (changes: Record<string, string>) => {
+    const next = new URLSearchParams(params);
+    for (const [key, value] of Object.entries(changes)) {
+      if (value) next.set(key, value);
+      else next.delete(key);
+    }
+    const query = next.toString();
+    router.replace(query ? `${pathname}?${query}` : pathname, { scroll: false });
+  };
 
   useEffect(() => {
     const t = setTimeout(() => setQ(text.trim()), 300);
@@ -90,9 +116,19 @@ export function UsersScreen() {
             maxLength={80}
             autoComplete="off"
           />
-          <Segmented label="Status" options={FILTERS} value={filter} onChange={setFilter} />
+          <Segmented label="Status" options={FILTERS} value={filter} onChange={(value) => setQuery({ status: value === "all" ? "" : value })} />
+          <Segmented
+            label="Verified"
+            options={[
+              { value: "", label: "Anyone" },
+              { value: "1", label: "Verified" },
+            ]}
+            value={verified ? "1" : ""}
+            onChange={(value) => setQuery({ verified: value })}
+          />
+          <Segmented label="Joined" options={JOINED} value={joined ?? ""} onChange={(value) => setQuery({ joined: value })} />
         </div>
-        <Results key={`${filter}:${q}`} q={q} filter={filter} />
+        <Results key={`${filter}:${verified}:${joined ?? ""}:${q}`} q={q} filter={filter} verified={verified} joined={joined} />
       </div>
     </Needs>
   );
