@@ -11,12 +11,14 @@ import { PriceLine } from "@/components/stays/pieces";
 import { CartLines } from "@/components/store/CartLines";
 import { CARTS, useCart, type Cart } from "@/components/store/cart";
 import { SlotPicker } from "@/components/store/grocery";
+import { chooseMethod, useMethod } from "@/components/store/method";
+import { MethodChoice } from "@/components/store/MethodChoice";
 import { formError, getMe } from "@/lib/api/account";
 import { ApiError, keepIdempotencyKey, newIdempotencyKey } from "@/lib/api/client";
 import { myOrders } from "@/lib/api/orders";
 import { money } from "@/lib/api/shops";
-import { STORE_API, type DeliveryAddress, type Method, type Quote, type SlotChoice, type StoreDetail } from "@/lib/api/store";
-import { deliveryAreaLine, feeLine, plural, STORE_KIND, type StoreModule } from "@/lib/store";
+import { STORE_API, type DeliveryAddress, type Quote, type SlotChoice, type StoreDetail } from "@/lib/api/store";
+import { plural, STORE_KIND, type StoreModule } from "@/lib/store";
 import shopStyles from "@/components/shop/shop.module.css";
 import styles from "@/components/shop/order.module.css";
 import store from "@/components/store/store.module.css";
@@ -25,38 +27,6 @@ import events from "@/components/events/events.module.css";
 const QUOTE_DELAY_MS = 350;
 const digits = (text: string, max: number) => text.replace(/\D/g, "").slice(0, max);
 
-function MethodChoice({ shop, method, onChange, word }: { shop: StoreDetail; method: Method; onChange: (m: Method) => void; word: string }) {
-  const { setup } = shop;
-  const choices: { key: Method; title: string; detail: string; icon: "truck" | "store" }[] = [
-    ...(setup.delivery
-      ? [
-          {
-            key: "delivery" as const,
-            title: "Delivery",
-            detail: `${feeLine(setup.deliveryFee)} · ${deliveryAreaLine(setup, shop.city)}. The ${word}’s team or a Ruxstar partner brings it.`,
-            icon: "truck" as const,
-          },
-        ]
-      : []),
-    ...(setup.pickup ? [{ key: "pickup" as const, title: `Pick up from the ${word}`, detail: `Free · ${shop.address}`, icon: "store" as const }] : []),
-  ];
-  return (
-    <fieldset className={store.methods}>
-      <legend className={styles.overline}>How you get it</legend>
-      {choices.map((c) => (
-        <label key={c.key} className={store.method} data-on={method === c.key || undefined}>
-          <input type="radio" name="method" value={c.key} checked={method === c.key} onChange={() => onChange(c.key)} />
-          <Icon name={c.icon} size={20} />
-          <span className={store.methodText}>
-            <strong>{c.title}</strong>
-            <span className={styles.small}>{c.detail}</span>
-          </span>
-        </label>
-      ))}
-    </fieldset>
-  );
-}
-
 /** A window that filled up while the customer was paying: they pick another. */
 const slotTaken = (err: unknown) => err instanceof ApiError && err.code === "CONFLICT" && err.details.some((d) => d.path?.startsWith("body/slot"));
 
@@ -64,7 +34,7 @@ function CheckoutForm({ cart, shop, module }: { cart: Cart; shop: StoreDetail; m
   const kind = STORE_KIND[module];
   const api = STORE_API[module];
   const grocery = module === "grocery";
-  const [method, setMethod] = useState<Method>(shop.setup.delivery ? "delivery" : "pickup");
+  const method = useMethod(shop.id, shop.setup);
   const [address, setAddress] = useState<DeliveryAddress>({ name: "", phone: "", line: "", landmark: "", city: shop.city, pincode: "", point: null });
   /** The pin was set here, not carried over from an earlier order. */
   const [pinned, setPinned] = useState(false);
@@ -215,7 +185,7 @@ function CheckoutForm({ cart, shop, module }: { cart: Cart; shop: StoreDetail; m
         <CartLines items={cart.items} stock={stock} module={module} />
       </section>
 
-      <MethodChoice shop={shop} method={method} onChange={setMethod} word={kind.word} />
+      <MethodChoice shop={shop} method={method} onChange={(m) => chooseMethod(shop.id, m)} word={kind.word} />
 
       {needsSlot && (
         <section className={styles.section}>

@@ -4,16 +4,19 @@ import { coverGradient, initialOf, money } from "@/lib/api/shops";
 import { ratingShort } from "@/lib/api/reviews";
 import type { ProductCard, StoreCard as Card, StorePhoto } from "@/lib/api/store-types";
 import { discountPercent, methodsLine, PERISHABLE_LABEL, STORE_KIND, storeTypeLabel, type StoreModule } from "@/lib/store";
+import { DietMark } from "./DietMark";
+import { QuickAdd } from "./QuickAdd";
 import shop from "@/components/shop/shop.module.css";
 import events from "@/components/events/events.module.css";
 import styles from "./store.module.css";
 
 /** The sale price, the MRP struck through when it is higher, and how much that is off. */
-export function PriceTag({ price, mrp, from, large }: { price: number; mrp: number | null; from?: boolean; large?: boolean }) {
+export function PriceTag({ price, mrp, from, large, unit }: { price: number; mrp: number | null; from?: boolean; large?: boolean; unit?: string }) {
   const off = discountPercent(price, mrp);
   return (
     <span className={styles.price} data-large={large || undefined}>
       <strong>{`${from ? "From " : ""}${money(price)}`}</strong>
+      {unit && <span className={styles.unit}>{`/ ${unit}`}</span>}
       {off > 0 && (
         <>
           <s aria-label={`MRP ${money(mrp!)}`}>{money(mrp!)}</s>
@@ -37,30 +40,37 @@ export function ProductPhoto({ photo, title, eager, className = styles.square, o
   );
 }
 
-/** A product in a store's grid: photo, title, the price with the MRP struck, "Sold out", and "Fresh" for perishable groceries. */
+/** A product in a store's grid, added to the cart right there: photo, title, the price with the MRP struck, "Sold out", and "Fresh" for perishable groceries. */
 export function ProductTile({ product, eager }: { product: ProductCard; eager?: boolean }) {
   const many = product.mrpFrom !== null && product.mrpFrom < product.priceFrom;
+  const kind = product.grocery ? "grocery" : "shop";
   return (
-    <Link href={STORE_KIND[product.grocery ? "grocery" : "shop"].product(product.id)} className={styles.tile}>
-      <span className={styles.square} data-out={!product.inStock || undefined}>
-        {product.photo ? (
-          <img src={product.photo.url} width={product.photo.width} height={product.photo.height} alt="" loading={eager ? "eager" : "lazy"} decoding="async" />
-        ) : (
-          <Icon name="bag" size={36} />
-        )}
-        {product.grocery?.perishable && <span className={styles.fresh}>{PERISHABLE_LABEL}</span>}
-        {!product.inStock && <span className={styles.badge}>Sold out</span>}
-      </span>
-      <span className={styles.tileBody}>
-        <span className={styles.tileTitle}>{product.title}</span>
-        <PriceTag price={product.priceFrom} mrp={many ? null : product.mrpFrom} />
-        {product.rating.count > 0 && (
-          <span className={shop.faint}>
-            <Icon name="star" size={12} filled /> {ratingShort(product.rating)}
+    <div className={styles.tile}>
+      <Link href={STORE_KIND[kind].product(product.id)} className={styles.tileLink}>
+        <span className={styles.square} data-out={!product.inStock || undefined}>
+          {product.photo ? (
+            <img src={product.photo.url} width={product.photo.width} height={product.photo.height} alt="" loading={eager ? "eager" : "lazy"} decoding="async" />
+          ) : (
+            <Icon name="bag" size={36} />
+          )}
+          {product.grocery?.perishable && <span className={styles.fresh}>{PERISHABLE_LABEL}</span>}
+          {!product.inStock && <span className={styles.badge}>Sold out</span>}
+        </span>
+        <span className={styles.tileBody}>
+          <span className={styles.tileTitle}>
+            {product.diet && <DietMark diet={product.diet} />}
+            {product.title}
           </span>
-        )}
-      </span>
-    </Link>
+          <PriceTag price={product.priceFrom} mrp={many ? null : product.mrpFrom} unit={product.unit} />
+          {product.rating.count > 0 && (
+            <span className={shop.faint}>
+              <Icon name="star" size={12} filled /> {ratingShort(product.rating)}
+            </span>
+          )}
+        </span>
+      </Link>
+      <QuickAdd product={product} module={kind} />
+    </div>
   );
 }
 

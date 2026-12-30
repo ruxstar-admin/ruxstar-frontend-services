@@ -9,10 +9,11 @@ import { useNearEnd, usePages } from "@/components/social/use-pages";
 import { FilterRow, FilterSelect } from "@/components/shop/FilterSelect";
 import { ShopCardSkeleton } from "@/components/shop/ShopCard";
 import { formError } from "@/lib/api/account";
-import { STORE_API, type ProductFilters, type StoreFilters } from "@/lib/api/store";
+import { STORE_API, type Diet, type ProductFilters, type StoreFilters } from "@/lib/api/store";
 import { GROCERY_TYPE_LABEL, STORE_TYPE_LABEL, type StoreModule } from "@/lib/store";
 import { useGroceryCategories } from "./grocery";
 import { ProductTile, StoreCard } from "./cards";
+import { DIET_LABEL, DIETS } from "./DietMark";
 import social from "@/components/social/social.module.css";
 import { useKept } from "@/lib/kept";
 import styles from "@/components/shop/shop.module.css";
@@ -128,6 +129,7 @@ function Products({ filters }: { filters: ProductFilters }) {
 export default function StoreResults({ q, city, onClear, module = "shop" }: ResultsProps & { module?: StoreModule }) {
   const [type, setType] = useKept(`${module}.type`, "");
   const [aisle, setAisle] = useKept(`${module}.aisle`, "");
+  const [diet, setDiet] = useKept<Diet | "">(`${module}.diet`, "");
   const categories = useGroceryCategories(module === "grocery");
 
   const words = WORDS[module];
@@ -144,6 +146,14 @@ export default function StoreResults({ q, city, onClear, module = "shop" }: Resu
             options={[{ value: "", label: "Stores" }, ...(categories ?? []).map((c) => ({ value: c.key, label: c.label }))]}
           />
         )}
+        {aisle && (
+          <FilterSelect
+            label="Veg or non-veg"
+            value={diet}
+            onChange={setDiet}
+            options={[{ value: "", label: "Any food" }, ...DIETS.map((d) => ({ value: d, label: DIET_LABEL[d] }))]}
+          />
+        )}
         {!aisle && (
           <FilterSelect
             label={words.kind}
@@ -154,7 +164,7 @@ export default function StoreResults({ q, city, onClear, module = "shop" }: Resu
         )}
       </FilterRow>
       {aisle ? (
-        <Products key={`${where.q ?? ""}|${aisle}|${where.city ?? ""}`} filters={{ ...where, category: aisle, inStock: true }} />
+        <Products key={`${where.q ?? ""}|${aisle}|${diet}|${where.city ?? ""}`} filters={{ ...where, category: aisle, inStock: true, ...(diet ? { diet } : {}) }} />
       ) : (
         <Cards
           key={`${module}|${filters.q ?? ""}|${type}|${filters.city ?? ""}`}

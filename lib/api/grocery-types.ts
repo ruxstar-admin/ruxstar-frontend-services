@@ -19,6 +19,7 @@ import type {
   PackUnit,
   Placed,
   PlaceInput,
+  ProductAboutInput,
   ProductCard,
   ProductDetail,
   ProductFilters,
@@ -119,7 +120,7 @@ export interface PackInput {
   stock: number;
   sku?: string | null;
 }
-export interface GroceryProductInput {
+export interface GroceryProductInput extends ProductAboutInput {
   title: string;
   description?: string | null;
   category: string;

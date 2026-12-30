@@ -7,35 +7,39 @@ import { Empty } from "@/components/social/PostList";
 import { PriceLine } from "@/components/stays/pieces";
 import { CartLines } from "@/components/store/CartLines";
 import { CARTS, cartCount, useCart } from "@/components/store/cart";
+import { chooseMethod, useMethod } from "@/components/store/method";
+import { MethodChoice } from "@/components/store/MethodChoice";
 import { money } from "@/lib/api/shops";
-import { STORE_API } from "@/lib/api/store";
+import { STORE_API, type StoreDetail } from "@/lib/api/store";
 import { plural, STORE_KIND, type StoreModule } from "@/lib/store";
 import shop from "@/components/shop/shop.module.css";
 import order from "@/components/shop/order.module.css";
 import events from "@/components/events/events.module.css";
 
-/** A grocery store's smallest order, so the cart can say what's missing before checkout. Null until it's known. */
-function useMinOrder(module: StoreModule, storeId: string | undefined): number | null {
-  const [min, setMin] = useState<{ id: string; amount: number } | null>(null);
+/** The cart's store, for its delivery, pickup and smallest order. Null until it's known. */
+function useStore(module: StoreModule, storeId: string | undefined): StoreDetail | null {
+  const [store, setStore] = useState<StoreDetail | null>(null);
   useEffect(() => {
-    if (module !== "grocery" || !storeId) return;
+    if (!storeId) return;
     let live = true;
     STORE_API[module].getStore(storeId).then(
-      (s) => live && setMin({ id: storeId, amount: s.setup.minOrder }),
+      (s) => live && setStore(s),
       () => {},
     );
     return () => {
       live = false;
     };
   }, [module, storeId]);
-  return min && min.id === storeId ? min.amount : null;
+  return store && store.id === storeId ? store : null;
 }
 
 /** The cart on this device: one store's items, quantities and what they come to. Checkout prices them again. */
 export function CartScreen({ module = "shop" }: { module?: StoreModule }) {
   const kind = STORE_KIND[module];
   const cart = useCart(module);
-  const minOrder = useMinOrder(module, cart?.shop.id);
+  const from = useStore(module, cart?.shop.id);
+  const minOrder = module === "grocery" ? (from?.setup.minOrder ?? null) : null;
+  const method = useMethod(cart?.shop.id ?? "", from?.setup ?? null);
 
   if (cart === undefined)
     return (
@@ -82,13 +86,19 @@ export function CartScreen({ module = "shop" }: { module?: StoreModule }) {
         <CartLines items={cart.items} module={module} />
       </section>
 
+      {from && (from.setup.delivery || from.setup.pickup) && <MethodChoice shop={from} method={method} onChange={(m) => chooseMethod(from.id, m)} word={kind.word} />}
+
       <section className={order.section} aria-label="Total">
         <dl className={order.prices}>
           {mrp > items && <PriceLine label="MRP" amount={mrp} />}
           {mrp > items && <PriceLine label="You save" amount={mrp - items} minus />}
           <PriceLine label={`Items (${plural(count, "item")})`} amount={items} strong />
         </dl>
-        <p className={order.faint}>Delivery, fees and offers are added at checkout, where prices and stock are checked again.</p>
+        <p className={order.faint}>
+          {method === "pickup"
+            ? "No delivery fee: you collect it. Other fees and offers are added at checkout, where prices and stock are checked again."
+            : "Delivery, fees and offers are added at checkout, where prices and stock are checked again."}
+        </p>
       </section>
 
       {short > 0 && (

@@ -10,7 +10,7 @@ import { useStoreDesk } from "@/components/store/desk";
 import { GroceryProductForm } from "@/components/store/GroceryProductForm";
 import { ProductForm } from "@/components/store/ProductForm";
 import { newIdempotencyKey } from "@/lib/api/client";
-import { createGroceryProduct, createProduct, groceryRules, STORE_API, setProductPhoto, storeRules, type GroceryRules, type StoreRules, type VendorProduct } from "@/lib/api/store";
+import { createGroceryProduct, createProduct, groceryRules, STORE_API, storeRules, type GroceryRules, type StoreRules, type VendorProduct } from "@/lib/api/store";
 import { STORE_KIND, type StoreModule } from "@/lib/store";
 import vendor from "@/components/vendor/vendor.module.css";
 
@@ -19,7 +19,7 @@ type Rules = { module: "shop"; rules: StoreRules } | { module: "grocery"; rules:
 const loadRules = async (module: StoreModule): Promise<Rules> =>
   module === "grocery" ? { module, rules: await groceryRules() } : { module, rules: await storeRules() };
 
-/** The owner adds a product: its words, options and variant table (or a grocery product's aisle and packs), and a photo. */
+/** The owner adds a product: its words, options and variant table (or a grocery product's aisle and packs), and photos. */
 export function NewProductScreen({ id, module = "shop" }: { id: string; module?: StoreModule }) {
   const router = useRouter();
   const { stores, store } = useStoreDesk(id, module);
@@ -40,10 +40,10 @@ export function NewProductScreen({ id, module = "shop" }: { id: string; module?:
   if (rules.error && !rules.data) return <Failed error={rules.error} onRetry={rules.reload} />;
   if (!rules.data || !stores.data) return <Loading rows={6} />;
 
-  const made = async (product: VendorProduct, photo: Blob | null) => {
+  const made = async (product: VendorProduct, photos: Blob[]) => {
     key.current = newIdempotencyKey();
-    // The product is made; a photo that fails can be added again from its page.
-    if (photo) await (module === "grocery" ? STORE_API.grocery.setProductPhoto : setProductPhoto)(product.id, photo).catch(() => undefined);
+    // The product is made; a photo that fails can be added again from its page. One at a time keeps their order.
+    for (const photo of photos) await STORE_API[module].addProductPhoto(product.id, photo).catch(() => undefined);
     router.replace(list);
   };
   const r = rules.data;
@@ -52,9 +52,9 @@ export function NewProductScreen({ id, module = "shop" }: { id: string; module?:
       <Back href={list}>Products</Back>
       <h1 className={vendor.title}>Add a product</h1>
       {r.module === "grocery" ? (
-        <GroceryProductForm product={null} rules={r.rules} canPhoto onSave={async (body, _changed, photo) => made(await createGroceryProduct(id, body, key.current), photo)} />
+        <GroceryProductForm product={null} rules={r.rules} canPhoto onSave={async (body, _changed, photos) => made(await createGroceryProduct(id, body, key.current), photos)} />
       ) : (
-        <ProductForm product={null} rules={r.rules} canPhoto onSave={async (body, _changed, photo) => made(await createProduct(id, body, key.current), photo)} />
+        <ProductForm product={null} rules={r.rules} canPhoto onSave={async (body, _changed, photos) => made(await createProduct(id, body, key.current), photos)} />
       )}
     </div>
   );

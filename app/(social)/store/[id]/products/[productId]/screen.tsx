@@ -52,7 +52,7 @@ async function loadProduct(module: StoreModule, shopId: string, productId: strin
   }
 }
 
-/** One product for the owner and the team who may change products: the form and its variants or packs; the photo and deleting are the owner's. */
+/** One product for the owner and the team who may change products: the form and its variants or packs; the photos and deleting are the owner's. */
 export function EditProductScreen({ id, productId, module = "shop" }: { id: string; productId: string; module?: StoreModule }) {
   const router = useRouter();
   const { stores, store, can } = useStoreDesk(id, module);
@@ -97,9 +97,11 @@ export function EditProductScreen({ id, productId, module = "shop" }: { id: stri
   if (!product.data || !rules.data || !stores.data) return <Loading rows={6} />;
   const p = product.data;
   const r = rules.data;
-  const onPhoto = owner
-    ? async (file: Blob | null) => {
-        product.setData(file ? await api.setProductPhoto(p.id, file) : await api.removeProductPhoto(p.id));
+  const photoActions = owner
+    ? {
+        add: async (file: Blob) => product.setData(await api.addProductPhoto(p.id, file)),
+        main: async (photoId: string) => product.setData(await api.makeMainPhoto(p.id, photoId)),
+        remove: async (photoId: string) => product.setData(await api.removeOnePhoto(p.id, photoId)),
       }
     : undefined;
   const onDelete = owner
@@ -123,7 +125,7 @@ export function EditProductScreen({ id, productId, module = "shop" }: { id: stri
             await deskUpdateGroceryProduct(p.id, patch);
             router.push(list);
           }}
-          onPhoto={onPhoto}
+          photoActions={photoActions}
           onDelete={onDelete}
         />
       ) : (
@@ -132,11 +134,12 @@ export function EditProductScreen({ id, productId, module = "shop" }: { id: stri
           rules={r.rules}
           canPhoto={owner}
           onSave={async (body, changedTable) => {
-            const words: ProductPatch = { title: body.title, description: body.description, hsn: body.hsn, gstRateBps: body.gstRateBps, status: body.status };
-            await deskUpdateProduct(p.id, changedTable ? body : words);
+            const { options: _options, variants: _variants, ...words } = body;
+            const patch: ProductPatch = changedTable ? body : words;
+            await deskUpdateProduct(p.id, patch);
             router.push(list);
           }}
-          onPhoto={onPhoto}
+          photoActions={photoActions}
           onDelete={onDelete}
         />
       )}

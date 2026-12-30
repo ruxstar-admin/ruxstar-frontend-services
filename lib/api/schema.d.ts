@@ -28187,6 +28187,8 @@ export interface paths {
                                         category?: string;
                                         /** @description Grocery only: fresh or perishable, so it can't be returned */
                                         perishable?: boolean;
+                                        /** @description The shop doesn't take this item back */
+                                        noReturn?: boolean;
                                         /** @description Grocery only: the store didn't have it when packing, and it was refunded */
                                         unavailable?: boolean;
                                     }[];
@@ -38382,6 +38384,37 @@ export interface paths {
                                     /** @description Fresh or perishable: it can't be returned */
                                     perishable: boolean;
                                 };
+                                /** @description Vegetarian, has egg, or non-vegetarian */
+                                diet?: "veg" | "egg" | "non_veg";
+                                /** @description What the price is for, such as kg */
+                                unit?: string;
+                                /** @description Every size or pack sold, to add it to the cart from a list */
+                                choices?: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    variantId: string;
+                                    options: {
+                                        name: string;
+                                        value: string;
+                                    }[];
+                                    /** @description Amount in paise */
+                                    price: number;
+                                    mrp: number | null;
+                                    stock: number;
+                                }[];
+                                /** @description Every photo, the main one first; up to 4 */
+                                photos?: {
+                                    id: string;
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                }[];
+                                ingredients?: string[];
+                                specs?: {
+                                    name: string;
+                                    value: string;
+                                }[];
+                                disclaimer?: string | null;
+                                noReturns?: boolean;
                                 description: string | null;
                                 /** @description Up to the rules' `maxOptions` */
                                 options: {
@@ -38410,6 +38443,13 @@ export interface paths {
                                         unit: "g" | "kg" | "ml" | "l" | "pc";
                                         /** @description Such as 500 g, 1 kg, 1 L or Pack of 6 */
                                         label: string;
+                                    };
+                                    /** @description Grocery only: the price for one kg, litre or piece, to compare packs */
+                                    perUnit?: {
+                                        /** @description Amount in paise */
+                                        amount: number;
+                                        /** @description kg, L or piece */
+                                        per: string;
                                     };
                                 }[];
                                 /** @description hidden: the shop took it off sale. removed: Ruxstar took it down */
@@ -38499,6 +38539,17 @@ export interface paths {
                         gstRateBps?: number | null;
                         /** @description Default live */
                         status?: "live" | "hidden";
+                        diet?: ("veg" | "egg" | "non_veg") | null;
+                        ingredients?: string[];
+                        /** @description Such as Length: 40 cm */
+                        specs?: {
+                            name: string;
+                            value: string;
+                        }[];
+                        disclaimer?: string | null;
+                        unit?: ("piece" | "kg" | "g" | "litre" | "kilolitre" | "ml" | "pack" | "box" | "dozen" | "pair" | "set" | "metre" | "sq ft") | null;
+                        /** @description This product can't be returned, whatever the shop's rule */
+                        noReturns?: boolean;
                     };
                 };
             };
@@ -38544,6 +38595,37 @@ export interface paths {
                                     /** @description Fresh or perishable: it can't be returned */
                                     perishable: boolean;
                                 };
+                                /** @description Vegetarian, has egg, or non-vegetarian */
+                                diet?: "veg" | "egg" | "non_veg";
+                                /** @description What the price is for, such as kg */
+                                unit?: string;
+                                /** @description Every size or pack sold, to add it to the cart from a list */
+                                choices?: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    variantId: string;
+                                    options: {
+                                        name: string;
+                                        value: string;
+                                    }[];
+                                    /** @description Amount in paise */
+                                    price: number;
+                                    mrp: number | null;
+                                    stock: number;
+                                }[];
+                                /** @description Every photo, the main one first; up to 4 */
+                                photos?: {
+                                    id: string;
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                }[];
+                                ingredients?: string[];
+                                specs?: {
+                                    name: string;
+                                    value: string;
+                                }[];
+                                disclaimer?: string | null;
+                                noReturns?: boolean;
                                 description: string | null;
                                 /** @description Up to the rules' `maxOptions` */
                                 options: {
@@ -38572,6 +38654,13 @@ export interface paths {
                                         unit: "g" | "kg" | "ml" | "l" | "pc";
                                         /** @description Such as 500 g, 1 kg, 1 L or Pack of 6 */
                                         label: string;
+                                    };
+                                    /** @description Grocery only: the price for one kg, litre or piece, to compare packs */
+                                    perUnit?: {
+                                        /** @description Amount in paise */
+                                        amount: number;
+                                        /** @description kg, L or piece */
+                                        per: string;
                                     };
                                 }[];
                                 /** @description hidden: the shop took it off sale. removed: Ruxstar took it down */
@@ -38686,6 +38775,37 @@ export interface paths {
                                     /** @description Fresh or perishable: it can't be returned */
                                     perishable: boolean;
                                 };
+                                /** @description Vegetarian, has egg, or non-vegetarian */
+                                diet?: "veg" | "egg" | "non_veg";
+                                /** @description What the price is for, such as kg */
+                                unit?: string;
+                                /** @description Every size or pack sold, to add it to the cart from a list */
+                                choices?: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    variantId: string;
+                                    options: {
+                                        name: string;
+                                        value: string;
+                                    }[];
+                                    /** @description Amount in paise */
+                                    price: number;
+                                    mrp: number | null;
+                                    stock: number;
+                                }[];
+                                /** @description Every photo, the main one first; up to 4 */
+                                photos?: {
+                                    id: string;
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                }[];
+                                ingredients?: string[];
+                                specs?: {
+                                    name: string;
+                                    value: string;
+                                }[];
+                                disclaimer?: string | null;
+                                noReturns?: boolean;
                                 description: string | null;
                                 /** @description Up to the rules' `maxOptions` */
                                 options: {
@@ -38714,6 +38834,13 @@ export interface paths {
                                         unit: "g" | "kg" | "ml" | "l" | "pc";
                                         /** @description Such as 500 g, 1 kg, 1 L or Pack of 6 */
                                         label: string;
+                                    };
+                                    /** @description Grocery only: the price for one kg, litre or piece, to compare packs */
+                                    perUnit?: {
+                                        /** @description Amount in paise */
+                                        amount: number;
+                                        /** @description kg, L or piece */
+                                        per: string;
                                     };
                                 }[];
                                 /** @description hidden: the shop took it off sale. removed: Ruxstar took it down */
@@ -38859,6 +38986,17 @@ export interface paths {
                         gstRateBps?: number | null;
                         /** @description Default live */
                         status?: "live" | "hidden";
+                        diet?: ("veg" | "egg" | "non_veg") | null;
+                        ingredients?: string[];
+                        /** @description Such as Length: 40 cm */
+                        specs?: {
+                            name: string;
+                            value: string;
+                        }[];
+                        disclaimer?: string | null;
+                        unit?: ("piece" | "kg" | "g" | "litre" | "kilolitre" | "ml" | "pack" | "box" | "dozen" | "pair" | "set" | "metre" | "sq ft") | null;
+                        /** @description This product can't be returned, whatever the shop's rule */
+                        noReturns?: boolean;
                     };
                 };
             };
@@ -38904,6 +39042,37 @@ export interface paths {
                                     /** @description Fresh or perishable: it can't be returned */
                                     perishable: boolean;
                                 };
+                                /** @description Vegetarian, has egg, or non-vegetarian */
+                                diet?: "veg" | "egg" | "non_veg";
+                                /** @description What the price is for, such as kg */
+                                unit?: string;
+                                /** @description Every size or pack sold, to add it to the cart from a list */
+                                choices?: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    variantId: string;
+                                    options: {
+                                        name: string;
+                                        value: string;
+                                    }[];
+                                    /** @description Amount in paise */
+                                    price: number;
+                                    mrp: number | null;
+                                    stock: number;
+                                }[];
+                                /** @description Every photo, the main one first; up to 4 */
+                                photos?: {
+                                    id: string;
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                }[];
+                                ingredients?: string[];
+                                specs?: {
+                                    name: string;
+                                    value: string;
+                                }[];
+                                disclaimer?: string | null;
+                                noReturns?: boolean;
                                 description: string | null;
                                 /** @description Up to the rules' `maxOptions` */
                                 options: {
@@ -38932,6 +39101,13 @@ export interface paths {
                                         unit: "g" | "kg" | "ml" | "l" | "pc";
                                         /** @description Such as 500 g, 1 kg, 1 L or Pack of 6 */
                                         label: string;
+                                    };
+                                    /** @description Grocery only: the price for one kg, litre or piece, to compare packs */
+                                    perUnit?: {
+                                        /** @description Amount in paise */
+                                        amount: number;
+                                        /** @description kg, L or piece */
+                                        per: string;
                                     };
                                 }[];
                                 /** @description hidden: the shop took it off sale. removed: Ruxstar took it down */
@@ -38979,6 +39155,557 @@ export interface paths {
                 };
             };
         };
+        trace?: never;
+    };
+    "/v1/vendor/products/{id}/photos": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Add a photo of the product
+         * @description Send the image itself with Content-Type image/jpeg, image/png or image/webp, up to 8 MB. Up to 4 photos; the first is the main one.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                title: string;
+                                photo: {
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                } | null;
+                                business: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                city: string;
+                                /** @description Amount in paise */
+                                priceFrom: number;
+                                /** @description The MRP of the cheapest variant */
+                                mrpFrom: number | null;
+                                /** @description Some variant has stock */
+                                inStock: boolean;
+                                /** @description Live reviews */
+                                rating: {
+                                    /** @description To one decimal; null until there are 3 reviews */
+                                    average: number | null;
+                                    count: number;
+                                };
+                                /** @description Grocery products only */
+                                grocery?: {
+                                    /** @description A key of the grocery categories */
+                                    category: string;
+                                    /** @description Fresh or perishable: it can't be returned */
+                                    perishable: boolean;
+                                };
+                                /** @description Vegetarian, has egg, or non-vegetarian */
+                                diet?: "veg" | "egg" | "non_veg";
+                                /** @description What the price is for, such as kg */
+                                unit?: string;
+                                /** @description Every size or pack sold, to add it to the cart from a list */
+                                choices?: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    variantId: string;
+                                    options: {
+                                        name: string;
+                                        value: string;
+                                    }[];
+                                    /** @description Amount in paise */
+                                    price: number;
+                                    mrp: number | null;
+                                    stock: number;
+                                }[];
+                                /** @description Every photo, the main one first; up to 4 */
+                                photos?: {
+                                    id: string;
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                }[];
+                                ingredients?: string[];
+                                specs?: {
+                                    name: string;
+                                    value: string;
+                                }[];
+                                disclaimer?: string | null;
+                                noReturns?: boolean;
+                                description: string | null;
+                                /** @description Up to the rules' `maxOptions` */
+                                options: {
+                                    /** @description Such as Size or Colour */
+                                    name: string;
+                                    /** @description In the shop's order */
+                                    values: string[];
+                                }[];
+                                /** @description One per combination sold; a combination missing here isn't sold */
+                                variants: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    /** @description One per option, in the options' order; empty without options */
+                                    values: string[];
+                                    /** @description Amount in paise */
+                                    price: number;
+                                    /** @description The printed MRP, when given; at least the price */
+                                    mrp: number | null;
+                                    /** @description Left to sell; stock only goes down when an order is paid */
+                                    stock: number;
+                                    sku: string | null;
+                                    /** @description Grocery only: the fixed pack this variant is sold in */
+                                    pack?: {
+                                        quantity: number;
+                                        /** @description Grams, kilograms, millilitres, litres, or pieces (a pack of so many) */
+                                        unit: "g" | "kg" | "ml" | "l" | "pc";
+                                        /** @description Such as 500 g, 1 kg, 1 L or Pack of 6 */
+                                        label: string;
+                                    };
+                                    /** @description Grocery only: the price for one kg, litre or piece, to compare packs */
+                                    perUnit?: {
+                                        /** @description Amount in paise */
+                                        amount: number;
+                                        /** @description kg, L or piece */
+                                        per: string;
+                                    };
+                                }[];
+                                /** @description hidden: the shop took it off sale. removed: Ruxstar took it down */
+                                status: "live" | "hidden" | "removed";
+                                canOrder: boolean;
+                                whyNot: string | null;
+                                returnRule: string;
+                                delivery: boolean;
+                                pickup: boolean;
+                                hsn: string | null;
+                                gstRateBps: number | null;
+                                removal: {
+                                    reason: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
+                                /** Format: date-time */
+                                createdAt: string;
+                                /** Format: date-time */
+                                updatedAt: string;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/vendor/products/{id}/photos/{photoId}/main": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Make a photo the product's main one */
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                    photoId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                title: string;
+                                photo: {
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                } | null;
+                                business: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                city: string;
+                                /** @description Amount in paise */
+                                priceFrom: number;
+                                /** @description The MRP of the cheapest variant */
+                                mrpFrom: number | null;
+                                /** @description Some variant has stock */
+                                inStock: boolean;
+                                /** @description Live reviews */
+                                rating: {
+                                    /** @description To one decimal; null until there are 3 reviews */
+                                    average: number | null;
+                                    count: number;
+                                };
+                                /** @description Grocery products only */
+                                grocery?: {
+                                    /** @description A key of the grocery categories */
+                                    category: string;
+                                    /** @description Fresh or perishable: it can't be returned */
+                                    perishable: boolean;
+                                };
+                                /** @description Vegetarian, has egg, or non-vegetarian */
+                                diet?: "veg" | "egg" | "non_veg";
+                                /** @description What the price is for, such as kg */
+                                unit?: string;
+                                /** @description Every size or pack sold, to add it to the cart from a list */
+                                choices?: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    variantId: string;
+                                    options: {
+                                        name: string;
+                                        value: string;
+                                    }[];
+                                    /** @description Amount in paise */
+                                    price: number;
+                                    mrp: number | null;
+                                    stock: number;
+                                }[];
+                                /** @description Every photo, the main one first; up to 4 */
+                                photos?: {
+                                    id: string;
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                }[];
+                                ingredients?: string[];
+                                specs?: {
+                                    name: string;
+                                    value: string;
+                                }[];
+                                disclaimer?: string | null;
+                                noReturns?: boolean;
+                                description: string | null;
+                                /** @description Up to the rules' `maxOptions` */
+                                options: {
+                                    /** @description Such as Size or Colour */
+                                    name: string;
+                                    /** @description In the shop's order */
+                                    values: string[];
+                                }[];
+                                /** @description One per combination sold; a combination missing here isn't sold */
+                                variants: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    /** @description One per option, in the options' order; empty without options */
+                                    values: string[];
+                                    /** @description Amount in paise */
+                                    price: number;
+                                    /** @description The printed MRP, when given; at least the price */
+                                    mrp: number | null;
+                                    /** @description Left to sell; stock only goes down when an order is paid */
+                                    stock: number;
+                                    sku: string | null;
+                                    /** @description Grocery only: the fixed pack this variant is sold in */
+                                    pack?: {
+                                        quantity: number;
+                                        /** @description Grams, kilograms, millilitres, litres, or pieces (a pack of so many) */
+                                        unit: "g" | "kg" | "ml" | "l" | "pc";
+                                        /** @description Such as 500 g, 1 kg, 1 L or Pack of 6 */
+                                        label: string;
+                                    };
+                                    /** @description Grocery only: the price for one kg, litre or piece, to compare packs */
+                                    perUnit?: {
+                                        /** @description Amount in paise */
+                                        amount: number;
+                                        /** @description kg, L or piece */
+                                        per: string;
+                                    };
+                                }[];
+                                /** @description hidden: the shop took it off sale. removed: Ruxstar took it down */
+                                status: "live" | "hidden" | "removed";
+                                canOrder: boolean;
+                                whyNot: string | null;
+                                returnRule: string;
+                                delivery: boolean;
+                                pickup: boolean;
+                                hsn: string | null;
+                                gstRateBps: number | null;
+                                removal: {
+                                    reason: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
+                                /** Format: date-time */
+                                createdAt: string;
+                                /** Format: date-time */
+                                updatedAt: string;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/vendor/products/{id}/photos/{photoId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Remove one of the product's photos */
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                    photoId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                title: string;
+                                photo: {
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                } | null;
+                                business: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                city: string;
+                                /** @description Amount in paise */
+                                priceFrom: number;
+                                /** @description The MRP of the cheapest variant */
+                                mrpFrom: number | null;
+                                /** @description Some variant has stock */
+                                inStock: boolean;
+                                /** @description Live reviews */
+                                rating: {
+                                    /** @description To one decimal; null until there are 3 reviews */
+                                    average: number | null;
+                                    count: number;
+                                };
+                                /** @description Grocery products only */
+                                grocery?: {
+                                    /** @description A key of the grocery categories */
+                                    category: string;
+                                    /** @description Fresh or perishable: it can't be returned */
+                                    perishable: boolean;
+                                };
+                                /** @description Vegetarian, has egg, or non-vegetarian */
+                                diet?: "veg" | "egg" | "non_veg";
+                                /** @description What the price is for, such as kg */
+                                unit?: string;
+                                /** @description Every size or pack sold, to add it to the cart from a list */
+                                choices?: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    variantId: string;
+                                    options: {
+                                        name: string;
+                                        value: string;
+                                    }[];
+                                    /** @description Amount in paise */
+                                    price: number;
+                                    mrp: number | null;
+                                    stock: number;
+                                }[];
+                                /** @description Every photo, the main one first; up to 4 */
+                                photos?: {
+                                    id: string;
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                }[];
+                                ingredients?: string[];
+                                specs?: {
+                                    name: string;
+                                    value: string;
+                                }[];
+                                disclaimer?: string | null;
+                                noReturns?: boolean;
+                                description: string | null;
+                                /** @description Up to the rules' `maxOptions` */
+                                options: {
+                                    /** @description Such as Size or Colour */
+                                    name: string;
+                                    /** @description In the shop's order */
+                                    values: string[];
+                                }[];
+                                /** @description One per combination sold; a combination missing here isn't sold */
+                                variants: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    /** @description One per option, in the options' order; empty without options */
+                                    values: string[];
+                                    /** @description Amount in paise */
+                                    price: number;
+                                    /** @description The printed MRP, when given; at least the price */
+                                    mrp: number | null;
+                                    /** @description Left to sell; stock only goes down when an order is paid */
+                                    stock: number;
+                                    sku: string | null;
+                                    /** @description Grocery only: the fixed pack this variant is sold in */
+                                    pack?: {
+                                        quantity: number;
+                                        /** @description Grams, kilograms, millilitres, litres, or pieces (a pack of so many) */
+                                        unit: "g" | "kg" | "ml" | "l" | "pc";
+                                        /** @description Such as 500 g, 1 kg, 1 L or Pack of 6 */
+                                        label: string;
+                                    };
+                                    /** @description Grocery only: the price for one kg, litre or piece, to compare packs */
+                                    perUnit?: {
+                                        /** @description Amount in paise */
+                                        amount: number;
+                                        /** @description kg, L or piece */
+                                        per: string;
+                                    };
+                                }[];
+                                /** @description hidden: the shop took it off sale. removed: Ruxstar took it down */
+                                status: "live" | "hidden" | "removed";
+                                canOrder: boolean;
+                                whyNot: string | null;
+                                returnRule: string;
+                                delivery: boolean;
+                                pickup: boolean;
+                                hsn: string | null;
+                                gstRateBps: number | null;
+                                removal: {
+                                    reason: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
+                                /** Format: date-time */
+                                createdAt: string;
+                                /** Format: date-time */
+                                updatedAt: string;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/v1/vendor/products/{id}/photo": {
@@ -39046,6 +39773,37 @@ export interface paths {
                                     /** @description Fresh or perishable: it can't be returned */
                                     perishable: boolean;
                                 };
+                                /** @description Vegetarian, has egg, or non-vegetarian */
+                                diet?: "veg" | "egg" | "non_veg";
+                                /** @description What the price is for, such as kg */
+                                unit?: string;
+                                /** @description Every size or pack sold, to add it to the cart from a list */
+                                choices?: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    variantId: string;
+                                    options: {
+                                        name: string;
+                                        value: string;
+                                    }[];
+                                    /** @description Amount in paise */
+                                    price: number;
+                                    mrp: number | null;
+                                    stock: number;
+                                }[];
+                                /** @description Every photo, the main one first; up to 4 */
+                                photos?: {
+                                    id: string;
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                }[];
+                                ingredients?: string[];
+                                specs?: {
+                                    name: string;
+                                    value: string;
+                                }[];
+                                disclaimer?: string | null;
+                                noReturns?: boolean;
                                 description: string | null;
                                 /** @description Up to the rules' `maxOptions` */
                                 options: {
@@ -39074,6 +39832,13 @@ export interface paths {
                                         unit: "g" | "kg" | "ml" | "l" | "pc";
                                         /** @description Such as 500 g, 1 kg, 1 L or Pack of 6 */
                                         label: string;
+                                    };
+                                    /** @description Grocery only: the price for one kg, litre or piece, to compare packs */
+                                    perUnit?: {
+                                        /** @description Amount in paise */
+                                        amount: number;
+                                        /** @description kg, L or piece */
+                                        per: string;
                                     };
                                 }[];
                                 /** @description hidden: the shop took it off sale. removed: Ruxstar took it down */
@@ -39176,6 +39941,37 @@ export interface paths {
                                     /** @description Fresh or perishable: it can't be returned */
                                     perishable: boolean;
                                 };
+                                /** @description Vegetarian, has egg, or non-vegetarian */
+                                diet?: "veg" | "egg" | "non_veg";
+                                /** @description What the price is for, such as kg */
+                                unit?: string;
+                                /** @description Every size or pack sold, to add it to the cart from a list */
+                                choices?: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    variantId: string;
+                                    options: {
+                                        name: string;
+                                        value: string;
+                                    }[];
+                                    /** @description Amount in paise */
+                                    price: number;
+                                    mrp: number | null;
+                                    stock: number;
+                                }[];
+                                /** @description Every photo, the main one first; up to 4 */
+                                photos?: {
+                                    id: string;
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                }[];
+                                ingredients?: string[];
+                                specs?: {
+                                    name: string;
+                                    value: string;
+                                }[];
+                                disclaimer?: string | null;
+                                noReturns?: boolean;
                                 description: string | null;
                                 /** @description Up to the rules' `maxOptions` */
                                 options: {
@@ -39204,6 +40000,13 @@ export interface paths {
                                         unit: "g" | "kg" | "ml" | "l" | "pc";
                                         /** @description Such as 500 g, 1 kg, 1 L or Pack of 6 */
                                         label: string;
+                                    };
+                                    /** @description Grocery only: the price for one kg, litre or piece, to compare packs */
+                                    perUnit?: {
+                                        /** @description Amount in paise */
+                                        amount: number;
+                                        /** @description kg, L or piece */
+                                        per: string;
                                     };
                                 }[];
                                 /** @description hidden: the shop took it off sale. removed: Ruxstar took it down */
@@ -39583,6 +40386,37 @@ export interface paths {
                                     /** @description Fresh or perishable: it can't be returned */
                                     perishable: boolean;
                                 };
+                                /** @description Vegetarian, has egg, or non-vegetarian */
+                                diet?: "veg" | "egg" | "non_veg";
+                                /** @description What the price is for, such as kg */
+                                unit?: string;
+                                /** @description Every size or pack sold, to add it to the cart from a list */
+                                choices?: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    variantId: string;
+                                    options: {
+                                        name: string;
+                                        value: string;
+                                    }[];
+                                    /** @description Amount in paise */
+                                    price: number;
+                                    mrp: number | null;
+                                    stock: number;
+                                }[];
+                                /** @description Every photo, the main one first; up to 4 */
+                                photos?: {
+                                    id: string;
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                }[];
+                                ingredients?: string[];
+                                specs?: {
+                                    name: string;
+                                    value: string;
+                                }[];
+                                disclaimer?: string | null;
+                                noReturns?: boolean;
                                 description: string | null;
                                 /** @description Up to the rules' `maxOptions` */
                                 options: {
@@ -39611,6 +40445,13 @@ export interface paths {
                                         unit: "g" | "kg" | "ml" | "l" | "pc";
                                         /** @description Such as 500 g, 1 kg, 1 L or Pack of 6 */
                                         label: string;
+                                    };
+                                    /** @description Grocery only: the price for one kg, litre or piece, to compare packs */
+                                    perUnit?: {
+                                        /** @description Amount in paise */
+                                        amount: number;
+                                        /** @description kg, L or piece */
+                                        per: string;
                                     };
                                 }[];
                                 /** @description hidden: the shop took it off sale. removed: Ruxstar took it down */
@@ -39699,6 +40540,17 @@ export interface paths {
                         gstRateBps?: number | null;
                         /** @description Default live */
                         status?: "live" | "hidden";
+                        diet?: ("veg" | "egg" | "non_veg") | null;
+                        ingredients?: string[];
+                        /** @description Such as Length: 40 cm */
+                        specs?: {
+                            name: string;
+                            value: string;
+                        }[];
+                        disclaimer?: string | null;
+                        unit?: ("piece" | "kg" | "g" | "litre" | "kilolitre" | "ml" | "pack" | "box" | "dozen" | "pair" | "set" | "metre" | "sq ft") | null;
+                        /** @description This product can't be returned, whatever the shop's rule */
+                        noReturns?: boolean;
                     };
                 };
             };
@@ -39744,6 +40596,37 @@ export interface paths {
                                     /** @description Fresh or perishable: it can't be returned */
                                     perishable: boolean;
                                 };
+                                /** @description Vegetarian, has egg, or non-vegetarian */
+                                diet?: "veg" | "egg" | "non_veg";
+                                /** @description What the price is for, such as kg */
+                                unit?: string;
+                                /** @description Every size or pack sold, to add it to the cart from a list */
+                                choices?: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    variantId: string;
+                                    options: {
+                                        name: string;
+                                        value: string;
+                                    }[];
+                                    /** @description Amount in paise */
+                                    price: number;
+                                    mrp: number | null;
+                                    stock: number;
+                                }[];
+                                /** @description Every photo, the main one first; up to 4 */
+                                photos?: {
+                                    id: string;
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                }[];
+                                ingredients?: string[];
+                                specs?: {
+                                    name: string;
+                                    value: string;
+                                }[];
+                                disclaimer?: string | null;
+                                noReturns?: boolean;
                                 description: string | null;
                                 /** @description Up to the rules' `maxOptions` */
                                 options: {
@@ -39772,6 +40655,13 @@ export interface paths {
                                         unit: "g" | "kg" | "ml" | "l" | "pc";
                                         /** @description Such as 500 g, 1 kg, 1 L or Pack of 6 */
                                         label: string;
+                                    };
+                                    /** @description Grocery only: the price for one kg, litre or piece, to compare packs */
+                                    perUnit?: {
+                                        /** @description Amount in paise */
+                                        amount: number;
+                                        /** @description kg, L or piece */
+                                        per: string;
                                     };
                                 }[];
                                 /** @description hidden: the shop took it off sale. removed: Ruxstar took it down */
@@ -39886,6 +40776,37 @@ export interface paths {
                                     /** @description Fresh or perishable: it can't be returned */
                                     perishable: boolean;
                                 };
+                                /** @description Vegetarian, has egg, or non-vegetarian */
+                                diet?: "veg" | "egg" | "non_veg";
+                                /** @description What the price is for, such as kg */
+                                unit?: string;
+                                /** @description Every size or pack sold, to add it to the cart from a list */
+                                choices?: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    variantId: string;
+                                    options: {
+                                        name: string;
+                                        value: string;
+                                    }[];
+                                    /** @description Amount in paise */
+                                    price: number;
+                                    mrp: number | null;
+                                    stock: number;
+                                }[];
+                                /** @description Every photo, the main one first; up to 4 */
+                                photos?: {
+                                    id: string;
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                }[];
+                                ingredients?: string[];
+                                specs?: {
+                                    name: string;
+                                    value: string;
+                                }[];
+                                disclaimer?: string | null;
+                                noReturns?: boolean;
                                 description: string | null;
                                 /** @description Up to the rules' `maxOptions` */
                                 options: {
@@ -39914,6 +40835,13 @@ export interface paths {
                                         unit: "g" | "kg" | "ml" | "l" | "pc";
                                         /** @description Such as 500 g, 1 kg, 1 L or Pack of 6 */
                                         label: string;
+                                    };
+                                    /** @description Grocery only: the price for one kg, litre or piece, to compare packs */
+                                    perUnit?: {
+                                        /** @description Amount in paise */
+                                        amount: number;
+                                        /** @description kg, L or piece */
+                                        per: string;
                                     };
                                 }[];
                                 /** @description hidden: the shop took it off sale. removed: Ruxstar took it down */
@@ -40058,6 +40986,17 @@ export interface paths {
                         gstRateBps?: number | null;
                         /** @description Default live */
                         status?: "live" | "hidden";
+                        diet?: ("veg" | "egg" | "non_veg") | null;
+                        ingredients?: string[];
+                        /** @description Such as Length: 40 cm */
+                        specs?: {
+                            name: string;
+                            value: string;
+                        }[];
+                        disclaimer?: string | null;
+                        unit?: ("piece" | "kg" | "g" | "litre" | "kilolitre" | "ml" | "pack" | "box" | "dozen" | "pair" | "set" | "metre" | "sq ft") | null;
+                        /** @description This product can't be returned, whatever the shop's rule */
+                        noReturns?: boolean;
                     };
                 };
             };
@@ -40103,6 +41042,37 @@ export interface paths {
                                     /** @description Fresh or perishable: it can't be returned */
                                     perishable: boolean;
                                 };
+                                /** @description Vegetarian, has egg, or non-vegetarian */
+                                diet?: "veg" | "egg" | "non_veg";
+                                /** @description What the price is for, such as kg */
+                                unit?: string;
+                                /** @description Every size or pack sold, to add it to the cart from a list */
+                                choices?: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    variantId: string;
+                                    options: {
+                                        name: string;
+                                        value: string;
+                                    }[];
+                                    /** @description Amount in paise */
+                                    price: number;
+                                    mrp: number | null;
+                                    stock: number;
+                                }[];
+                                /** @description Every photo, the main one first; up to 4 */
+                                photos?: {
+                                    id: string;
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                }[];
+                                ingredients?: string[];
+                                specs?: {
+                                    name: string;
+                                    value: string;
+                                }[];
+                                disclaimer?: string | null;
+                                noReturns?: boolean;
                                 description: string | null;
                                 /** @description Up to the rules' `maxOptions` */
                                 options: {
@@ -40131,6 +41101,13 @@ export interface paths {
                                         unit: "g" | "kg" | "ml" | "l" | "pc";
                                         /** @description Such as 500 g, 1 kg, 1 L or Pack of 6 */
                                         label: string;
+                                    };
+                                    /** @description Grocery only: the price for one kg, litre or piece, to compare packs */
+                                    perUnit?: {
+                                        /** @description Amount in paise */
+                                        amount: number;
+                                        /** @description kg, L or piece */
+                                        per: string;
                                     };
                                 }[];
                                 /** @description hidden: the shop took it off sale. removed: Ruxstar took it down */
@@ -40178,6 +41155,557 @@ export interface paths {
                 };
             };
         };
+        trace?: never;
+    };
+    "/v1/vendor/grocery/products/{id}/photos": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Add a photo of the product
+         * @description Send the image itself with Content-Type image/jpeg, image/png or image/webp, up to 8 MB. Up to 4 photos; the first is the main one.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                title: string;
+                                photo: {
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                } | null;
+                                business: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                city: string;
+                                /** @description Amount in paise */
+                                priceFrom: number;
+                                /** @description The MRP of the cheapest variant */
+                                mrpFrom: number | null;
+                                /** @description Some variant has stock */
+                                inStock: boolean;
+                                /** @description Live reviews */
+                                rating: {
+                                    /** @description To one decimal; null until there are 3 reviews */
+                                    average: number | null;
+                                    count: number;
+                                };
+                                /** @description Grocery products only */
+                                grocery?: {
+                                    /** @description A key of the grocery categories */
+                                    category: string;
+                                    /** @description Fresh or perishable: it can't be returned */
+                                    perishable: boolean;
+                                };
+                                /** @description Vegetarian, has egg, or non-vegetarian */
+                                diet?: "veg" | "egg" | "non_veg";
+                                /** @description What the price is for, such as kg */
+                                unit?: string;
+                                /** @description Every size or pack sold, to add it to the cart from a list */
+                                choices?: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    variantId: string;
+                                    options: {
+                                        name: string;
+                                        value: string;
+                                    }[];
+                                    /** @description Amount in paise */
+                                    price: number;
+                                    mrp: number | null;
+                                    stock: number;
+                                }[];
+                                /** @description Every photo, the main one first; up to 4 */
+                                photos?: {
+                                    id: string;
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                }[];
+                                ingredients?: string[];
+                                specs?: {
+                                    name: string;
+                                    value: string;
+                                }[];
+                                disclaimer?: string | null;
+                                noReturns?: boolean;
+                                description: string | null;
+                                /** @description Up to the rules' `maxOptions` */
+                                options: {
+                                    /** @description Such as Size or Colour */
+                                    name: string;
+                                    /** @description In the shop's order */
+                                    values: string[];
+                                }[];
+                                /** @description One per combination sold; a combination missing here isn't sold */
+                                variants: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    /** @description One per option, in the options' order; empty without options */
+                                    values: string[];
+                                    /** @description Amount in paise */
+                                    price: number;
+                                    /** @description The printed MRP, when given; at least the price */
+                                    mrp: number | null;
+                                    /** @description Left to sell; stock only goes down when an order is paid */
+                                    stock: number;
+                                    sku: string | null;
+                                    /** @description Grocery only: the fixed pack this variant is sold in */
+                                    pack?: {
+                                        quantity: number;
+                                        /** @description Grams, kilograms, millilitres, litres, or pieces (a pack of so many) */
+                                        unit: "g" | "kg" | "ml" | "l" | "pc";
+                                        /** @description Such as 500 g, 1 kg, 1 L or Pack of 6 */
+                                        label: string;
+                                    };
+                                    /** @description Grocery only: the price for one kg, litre or piece, to compare packs */
+                                    perUnit?: {
+                                        /** @description Amount in paise */
+                                        amount: number;
+                                        /** @description kg, L or piece */
+                                        per: string;
+                                    };
+                                }[];
+                                /** @description hidden: the shop took it off sale. removed: Ruxstar took it down */
+                                status: "live" | "hidden" | "removed";
+                                canOrder: boolean;
+                                whyNot: string | null;
+                                returnRule: string;
+                                delivery: boolean;
+                                pickup: boolean;
+                                hsn: string | null;
+                                gstRateBps: number | null;
+                                removal: {
+                                    reason: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
+                                /** Format: date-time */
+                                createdAt: string;
+                                /** Format: date-time */
+                                updatedAt: string;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/vendor/grocery/products/{id}/photos/{photoId}/main": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Make a photo the product's main one */
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                    photoId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                title: string;
+                                photo: {
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                } | null;
+                                business: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                city: string;
+                                /** @description Amount in paise */
+                                priceFrom: number;
+                                /** @description The MRP of the cheapest variant */
+                                mrpFrom: number | null;
+                                /** @description Some variant has stock */
+                                inStock: boolean;
+                                /** @description Live reviews */
+                                rating: {
+                                    /** @description To one decimal; null until there are 3 reviews */
+                                    average: number | null;
+                                    count: number;
+                                };
+                                /** @description Grocery products only */
+                                grocery?: {
+                                    /** @description A key of the grocery categories */
+                                    category: string;
+                                    /** @description Fresh or perishable: it can't be returned */
+                                    perishable: boolean;
+                                };
+                                /** @description Vegetarian, has egg, or non-vegetarian */
+                                diet?: "veg" | "egg" | "non_veg";
+                                /** @description What the price is for, such as kg */
+                                unit?: string;
+                                /** @description Every size or pack sold, to add it to the cart from a list */
+                                choices?: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    variantId: string;
+                                    options: {
+                                        name: string;
+                                        value: string;
+                                    }[];
+                                    /** @description Amount in paise */
+                                    price: number;
+                                    mrp: number | null;
+                                    stock: number;
+                                }[];
+                                /** @description Every photo, the main one first; up to 4 */
+                                photos?: {
+                                    id: string;
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                }[];
+                                ingredients?: string[];
+                                specs?: {
+                                    name: string;
+                                    value: string;
+                                }[];
+                                disclaimer?: string | null;
+                                noReturns?: boolean;
+                                description: string | null;
+                                /** @description Up to the rules' `maxOptions` */
+                                options: {
+                                    /** @description Such as Size or Colour */
+                                    name: string;
+                                    /** @description In the shop's order */
+                                    values: string[];
+                                }[];
+                                /** @description One per combination sold; a combination missing here isn't sold */
+                                variants: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    /** @description One per option, in the options' order; empty without options */
+                                    values: string[];
+                                    /** @description Amount in paise */
+                                    price: number;
+                                    /** @description The printed MRP, when given; at least the price */
+                                    mrp: number | null;
+                                    /** @description Left to sell; stock only goes down when an order is paid */
+                                    stock: number;
+                                    sku: string | null;
+                                    /** @description Grocery only: the fixed pack this variant is sold in */
+                                    pack?: {
+                                        quantity: number;
+                                        /** @description Grams, kilograms, millilitres, litres, or pieces (a pack of so many) */
+                                        unit: "g" | "kg" | "ml" | "l" | "pc";
+                                        /** @description Such as 500 g, 1 kg, 1 L or Pack of 6 */
+                                        label: string;
+                                    };
+                                    /** @description Grocery only: the price for one kg, litre or piece, to compare packs */
+                                    perUnit?: {
+                                        /** @description Amount in paise */
+                                        amount: number;
+                                        /** @description kg, L or piece */
+                                        per: string;
+                                    };
+                                }[];
+                                /** @description hidden: the shop took it off sale. removed: Ruxstar took it down */
+                                status: "live" | "hidden" | "removed";
+                                canOrder: boolean;
+                                whyNot: string | null;
+                                returnRule: string;
+                                delivery: boolean;
+                                pickup: boolean;
+                                hsn: string | null;
+                                gstRateBps: number | null;
+                                removal: {
+                                    reason: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
+                                /** Format: date-time */
+                                createdAt: string;
+                                /** Format: date-time */
+                                updatedAt: string;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/vendor/grocery/products/{id}/photos/{photoId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Remove one of the product's photos */
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                    photoId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                title: string;
+                                photo: {
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                } | null;
+                                business: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                city: string;
+                                /** @description Amount in paise */
+                                priceFrom: number;
+                                /** @description The MRP of the cheapest variant */
+                                mrpFrom: number | null;
+                                /** @description Some variant has stock */
+                                inStock: boolean;
+                                /** @description Live reviews */
+                                rating: {
+                                    /** @description To one decimal; null until there are 3 reviews */
+                                    average: number | null;
+                                    count: number;
+                                };
+                                /** @description Grocery products only */
+                                grocery?: {
+                                    /** @description A key of the grocery categories */
+                                    category: string;
+                                    /** @description Fresh or perishable: it can't be returned */
+                                    perishable: boolean;
+                                };
+                                /** @description Vegetarian, has egg, or non-vegetarian */
+                                diet?: "veg" | "egg" | "non_veg";
+                                /** @description What the price is for, such as kg */
+                                unit?: string;
+                                /** @description Every size or pack sold, to add it to the cart from a list */
+                                choices?: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    variantId: string;
+                                    options: {
+                                        name: string;
+                                        value: string;
+                                    }[];
+                                    /** @description Amount in paise */
+                                    price: number;
+                                    mrp: number | null;
+                                    stock: number;
+                                }[];
+                                /** @description Every photo, the main one first; up to 4 */
+                                photos?: {
+                                    id: string;
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                }[];
+                                ingredients?: string[];
+                                specs?: {
+                                    name: string;
+                                    value: string;
+                                }[];
+                                disclaimer?: string | null;
+                                noReturns?: boolean;
+                                description: string | null;
+                                /** @description Up to the rules' `maxOptions` */
+                                options: {
+                                    /** @description Such as Size or Colour */
+                                    name: string;
+                                    /** @description In the shop's order */
+                                    values: string[];
+                                }[];
+                                /** @description One per combination sold; a combination missing here isn't sold */
+                                variants: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    /** @description One per option, in the options' order; empty without options */
+                                    values: string[];
+                                    /** @description Amount in paise */
+                                    price: number;
+                                    /** @description The printed MRP, when given; at least the price */
+                                    mrp: number | null;
+                                    /** @description Left to sell; stock only goes down when an order is paid */
+                                    stock: number;
+                                    sku: string | null;
+                                    /** @description Grocery only: the fixed pack this variant is sold in */
+                                    pack?: {
+                                        quantity: number;
+                                        /** @description Grams, kilograms, millilitres, litres, or pieces (a pack of so many) */
+                                        unit: "g" | "kg" | "ml" | "l" | "pc";
+                                        /** @description Such as 500 g, 1 kg, 1 L or Pack of 6 */
+                                        label: string;
+                                    };
+                                    /** @description Grocery only: the price for one kg, litre or piece, to compare packs */
+                                    perUnit?: {
+                                        /** @description Amount in paise */
+                                        amount: number;
+                                        /** @description kg, L or piece */
+                                        per: string;
+                                    };
+                                }[];
+                                /** @description hidden: the shop took it off sale. removed: Ruxstar took it down */
+                                status: "live" | "hidden" | "removed";
+                                canOrder: boolean;
+                                whyNot: string | null;
+                                returnRule: string;
+                                delivery: boolean;
+                                pickup: boolean;
+                                hsn: string | null;
+                                gstRateBps: number | null;
+                                removal: {
+                                    reason: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                } | null;
+                                /** Format: date-time */
+                                createdAt: string;
+                                /** Format: date-time */
+                                updatedAt: string;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/v1/vendor/grocery/products/{id}/photo": {
@@ -40245,6 +41773,37 @@ export interface paths {
                                     /** @description Fresh or perishable: it can't be returned */
                                     perishable: boolean;
                                 };
+                                /** @description Vegetarian, has egg, or non-vegetarian */
+                                diet?: "veg" | "egg" | "non_veg";
+                                /** @description What the price is for, such as kg */
+                                unit?: string;
+                                /** @description Every size or pack sold, to add it to the cart from a list */
+                                choices?: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    variantId: string;
+                                    options: {
+                                        name: string;
+                                        value: string;
+                                    }[];
+                                    /** @description Amount in paise */
+                                    price: number;
+                                    mrp: number | null;
+                                    stock: number;
+                                }[];
+                                /** @description Every photo, the main one first; up to 4 */
+                                photos?: {
+                                    id: string;
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                }[];
+                                ingredients?: string[];
+                                specs?: {
+                                    name: string;
+                                    value: string;
+                                }[];
+                                disclaimer?: string | null;
+                                noReturns?: boolean;
                                 description: string | null;
                                 /** @description Up to the rules' `maxOptions` */
                                 options: {
@@ -40273,6 +41832,13 @@ export interface paths {
                                         unit: "g" | "kg" | "ml" | "l" | "pc";
                                         /** @description Such as 500 g, 1 kg, 1 L or Pack of 6 */
                                         label: string;
+                                    };
+                                    /** @description Grocery only: the price for one kg, litre or piece, to compare packs */
+                                    perUnit?: {
+                                        /** @description Amount in paise */
+                                        amount: number;
+                                        /** @description kg, L or piece */
+                                        per: string;
                                     };
                                 }[];
                                 /** @description hidden: the shop took it off sale. removed: Ruxstar took it down */
@@ -40375,6 +41941,37 @@ export interface paths {
                                     /** @description Fresh or perishable: it can't be returned */
                                     perishable: boolean;
                                 };
+                                /** @description Vegetarian, has egg, or non-vegetarian */
+                                diet?: "veg" | "egg" | "non_veg";
+                                /** @description What the price is for, such as kg */
+                                unit?: string;
+                                /** @description Every size or pack sold, to add it to the cart from a list */
+                                choices?: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    variantId: string;
+                                    options: {
+                                        name: string;
+                                        value: string;
+                                    }[];
+                                    /** @description Amount in paise */
+                                    price: number;
+                                    mrp: number | null;
+                                    stock: number;
+                                }[];
+                                /** @description Every photo, the main one first; up to 4 */
+                                photos?: {
+                                    id: string;
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                }[];
+                                ingredients?: string[];
+                                specs?: {
+                                    name: string;
+                                    value: string;
+                                }[];
+                                disclaimer?: string | null;
+                                noReturns?: boolean;
                                 description: string | null;
                                 /** @description Up to the rules' `maxOptions` */
                                 options: {
@@ -40403,6 +42000,13 @@ export interface paths {
                                         unit: "g" | "kg" | "ml" | "l" | "pc";
                                         /** @description Such as 500 g, 1 kg, 1 L or Pack of 6 */
                                         label: string;
+                                    };
+                                    /** @description Grocery only: the price for one kg, litre or piece, to compare packs */
+                                    perUnit?: {
+                                        /** @description Amount in paise */
+                                        amount: number;
+                                        /** @description kg, L or piece */
+                                        per: string;
                                     };
                                 }[];
                                 /** @description hidden: the shop took it off sale. removed: Ruxstar took it down */
@@ -75299,6 +76903,8 @@ export interface paths {
                                     category?: string;
                                     /** @description Grocery only: fresh or perishable, so it can't be returned */
                                     perishable?: boolean;
+                                    /** @description The shop doesn't take this item back */
+                                    noReturn?: boolean;
                                     /** @description Grocery only: the store didn't have it when packing, and it was refunded */
                                     unavailable?: boolean;
                                 }[];
@@ -75628,6 +77234,8 @@ export interface paths {
                                     category?: string;
                                     /** @description Grocery only: fresh or perishable, so it can't be returned */
                                     perishable?: boolean;
+                                    /** @description The shop doesn't take this item back */
+                                    noReturn?: boolean;
                                     /** @description Grocery only: the store didn't have it when packing, and it was refunded */
                                     unavailable?: boolean;
                                 }[];
@@ -75973,6 +77581,8 @@ export interface paths {
                                     category?: string;
                                     /** @description Grocery only: fresh or perishable, so it can't be returned */
                                     perishable?: boolean;
+                                    /** @description The shop doesn't take this item back */
+                                    noReturn?: boolean;
                                     /** @description Grocery only: the store didn't have it when packing, and it was refunded */
                                     unavailable?: boolean;
                                 }[];
@@ -76308,6 +77918,8 @@ export interface paths {
                                     category?: string;
                                     /** @description Grocery only: fresh or perishable, so it can't be returned */
                                     perishable?: boolean;
+                                    /** @description The shop doesn't take this item back */
+                                    noReturn?: boolean;
                                     /** @description Grocery only: the store didn't have it when packing, and it was refunded */
                                     unavailable?: boolean;
                                 }[];
@@ -76727,6 +78339,8 @@ export interface paths {
                                     category?: string;
                                     /** @description Grocery only: fresh or perishable, so it can't be returned */
                                     perishable?: boolean;
+                                    /** @description The shop doesn't take this item back */
+                                    noReturn?: boolean;
                                     /** @description Grocery only: the store didn't have it when packing, and it was refunded */
                                     unavailable?: boolean;
                                 }[];
@@ -77040,6 +78654,8 @@ export interface paths {
                                     category?: string;
                                     /** @description Grocery only: fresh or perishable, so it can't be returned */
                                     perishable?: boolean;
+                                    /** @description The shop doesn't take this item back */
+                                    noReturn?: boolean;
                                     /** @description Grocery only: the store didn't have it when packing, and it was refunded */
                                     unavailable?: boolean;
                                 }[];
@@ -77375,6 +78991,8 @@ export interface paths {
                                     category?: string;
                                     /** @description Grocery only: fresh or perishable, so it can't be returned */
                                     perishable?: boolean;
+                                    /** @description The shop doesn't take this item back */
+                                    noReturn?: boolean;
                                     /** @description Grocery only: the store didn't have it when packing, and it was refunded */
                                     unavailable?: boolean;
                                 }[];
@@ -77780,6 +79398,8 @@ export interface paths {
                                     category?: string;
                                     /** @description Grocery only: fresh or perishable, so it can't be returned */
                                     perishable?: boolean;
+                                    /** @description The shop doesn't take this item back */
+                                    noReturn?: boolean;
                                     /** @description Grocery only: the store didn't have it when packing, and it was refunded */
                                     unavailable?: boolean;
                                 }[];
@@ -78114,6 +79734,37 @@ export interface paths {
                                     /** @description Fresh or perishable: it can't be returned */
                                     perishable: boolean;
                                 };
+                                /** @description Vegetarian, has egg, or non-vegetarian */
+                                diet?: "veg" | "egg" | "non_veg";
+                                /** @description What the price is for, such as kg */
+                                unit?: string;
+                                /** @description Every size or pack sold, to add it to the cart from a list */
+                                choices?: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    variantId: string;
+                                    options: {
+                                        name: string;
+                                        value: string;
+                                    }[];
+                                    /** @description Amount in paise */
+                                    price: number;
+                                    mrp: number | null;
+                                    stock: number;
+                                }[];
+                                /** @description Every photo, the main one first; up to 4 */
+                                photos?: {
+                                    id: string;
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                }[];
+                                ingredients?: string[];
+                                specs?: {
+                                    name: string;
+                                    value: string;
+                                }[];
+                                disclaimer?: string | null;
+                                noReturns?: boolean;
                                 description: string | null;
                                 /** @description Up to the rules' `maxOptions` */
                                 options: {
@@ -78142,6 +79793,13 @@ export interface paths {
                                         unit: "g" | "kg" | "ml" | "l" | "pc";
                                         /** @description Such as 500 g, 1 kg, 1 L or Pack of 6 */
                                         label: string;
+                                    };
+                                    /** @description Grocery only: the price for one kg, litre or piece, to compare packs */
+                                    perUnit?: {
+                                        /** @description Amount in paise */
+                                        amount: number;
+                                        /** @description kg, L or piece */
+                                        per: string;
                                     };
                                 }[];
                                 /** @description hidden: the shop took it off sale. removed: Ruxstar took it down */
@@ -78252,6 +79910,17 @@ export interface paths {
                         gstRateBps?: number | null;
                         /** @description Default live */
                         status?: "live" | "hidden";
+                        diet?: ("veg" | "egg" | "non_veg") | null;
+                        ingredients?: string[];
+                        /** @description Such as Length: 40 cm */
+                        specs?: {
+                            name: string;
+                            value: string;
+                        }[];
+                        disclaimer?: string | null;
+                        unit?: ("piece" | "kg" | "g" | "litre" | "kilolitre" | "ml" | "pack" | "box" | "dozen" | "pair" | "set" | "metre" | "sq ft") | null;
+                        /** @description This product can't be returned, whatever the shop's rule */
+                        noReturns?: boolean;
                     };
                 };
             };
@@ -78297,6 +79966,37 @@ export interface paths {
                                     /** @description Fresh or perishable: it can't be returned */
                                     perishable: boolean;
                                 };
+                                /** @description Vegetarian, has egg, or non-vegetarian */
+                                diet?: "veg" | "egg" | "non_veg";
+                                /** @description What the price is for, such as kg */
+                                unit?: string;
+                                /** @description Every size or pack sold, to add it to the cart from a list */
+                                choices?: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    variantId: string;
+                                    options: {
+                                        name: string;
+                                        value: string;
+                                    }[];
+                                    /** @description Amount in paise */
+                                    price: number;
+                                    mrp: number | null;
+                                    stock: number;
+                                }[];
+                                /** @description Every photo, the main one first; up to 4 */
+                                photos?: {
+                                    id: string;
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                }[];
+                                ingredients?: string[];
+                                specs?: {
+                                    name: string;
+                                    value: string;
+                                }[];
+                                disclaimer?: string | null;
+                                noReturns?: boolean;
                                 description: string | null;
                                 /** @description Up to the rules' `maxOptions` */
                                 options: {
@@ -78325,6 +80025,13 @@ export interface paths {
                                         unit: "g" | "kg" | "ml" | "l" | "pc";
                                         /** @description Such as 500 g, 1 kg, 1 L or Pack of 6 */
                                         label: string;
+                                    };
+                                    /** @description Grocery only: the price for one kg, litre or piece, to compare packs */
+                                    perUnit?: {
+                                        /** @description Amount in paise */
+                                        amount: number;
+                                        /** @description kg, L or piece */
+                                        per: string;
                                     };
                                 }[];
                                 /** @description hidden: the shop took it off sale. removed: Ruxstar took it down */
@@ -78451,6 +80158,37 @@ export interface paths {
                                     /** @description Fresh or perishable: it can't be returned */
                                     perishable: boolean;
                                 };
+                                /** @description Vegetarian, has egg, or non-vegetarian */
+                                diet?: "veg" | "egg" | "non_veg";
+                                /** @description What the price is for, such as kg */
+                                unit?: string;
+                                /** @description Every size or pack sold, to add it to the cart from a list */
+                                choices?: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    variantId: string;
+                                    options: {
+                                        name: string;
+                                        value: string;
+                                    }[];
+                                    /** @description Amount in paise */
+                                    price: number;
+                                    mrp: number | null;
+                                    stock: number;
+                                }[];
+                                /** @description Every photo, the main one first; up to 4 */
+                                photos?: {
+                                    id: string;
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                }[];
+                                ingredients?: string[];
+                                specs?: {
+                                    name: string;
+                                    value: string;
+                                }[];
+                                disclaimer?: string | null;
+                                noReturns?: boolean;
                                 description: string | null;
                                 /** @description Up to the rules' `maxOptions` */
                                 options: {
@@ -78479,6 +80217,13 @@ export interface paths {
                                         unit: "g" | "kg" | "ml" | "l" | "pc";
                                         /** @description Such as 500 g, 1 kg, 1 L or Pack of 6 */
                                         label: string;
+                                    };
+                                    /** @description Grocery only: the price for one kg, litre or piece, to compare packs */
+                                    perUnit?: {
+                                        /** @description Amount in paise */
+                                        amount: number;
+                                        /** @description kg, L or piece */
+                                        per: string;
                                     };
                                 }[];
                                 /** @description hidden: the shop took it off sale. removed: Ruxstar took it down */
@@ -78733,6 +80478,8 @@ export interface paths {
                     /** @description Words in the product's title */
                     q?: string;
                     inStock?: boolean;
+                    /** @description Vegetarian, has egg, or non-vegetarian */
+                    diet?: "veg" | "egg" | "non_veg";
                 };
                 header?: never;
                 path?: never;
@@ -78781,6 +80528,23 @@ export interface paths {
                                     /** @description Fresh or perishable: it can't be returned */
                                     perishable: boolean;
                                 };
+                                /** @description Vegetarian, has egg, or non-vegetarian */
+                                diet?: "veg" | "egg" | "non_veg";
+                                /** @description What the price is for, such as kg */
+                                unit?: string;
+                                /** @description Every size or pack sold, to add it to the cart from a list */
+                                choices?: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    variantId: string;
+                                    options: {
+                                        name: string;
+                                        value: string;
+                                    }[];
+                                    /** @description Amount in paise */
+                                    price: number;
+                                    mrp: number | null;
+                                    stock: number;
+                                }[];
                             }[];
                             meta: {
                                 requestId: string;
@@ -78881,6 +80645,37 @@ export interface paths {
                                     /** @description Fresh or perishable: it can't be returned */
                                     perishable: boolean;
                                 };
+                                /** @description Vegetarian, has egg, or non-vegetarian */
+                                diet?: "veg" | "egg" | "non_veg";
+                                /** @description What the price is for, such as kg */
+                                unit?: string;
+                                /** @description Every size or pack sold, to add it to the cart from a list */
+                                choices?: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    variantId: string;
+                                    options: {
+                                        name: string;
+                                        value: string;
+                                    }[];
+                                    /** @description Amount in paise */
+                                    price: number;
+                                    mrp: number | null;
+                                    stock: number;
+                                }[];
+                                /** @description Every photo, the main one first; up to 4 */
+                                photos?: {
+                                    id: string;
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                }[];
+                                ingredients?: string[];
+                                specs?: {
+                                    name: string;
+                                    value: string;
+                                }[];
+                                disclaimer?: string | null;
+                                noReturns?: boolean;
                                 description: string | null;
                                 /** @description Up to the rules' `maxOptions` */
                                 options: {
@@ -78909,6 +80704,13 @@ export interface paths {
                                         unit: "g" | "kg" | "ml" | "l" | "pc";
                                         /** @description Such as 500 g, 1 kg, 1 L or Pack of 6 */
                                         label: string;
+                                    };
+                                    /** @description Grocery only: the price for one kg, litre or piece, to compare packs */
+                                    perUnit?: {
+                                        /** @description Amount in paise */
+                                        amount: number;
+                                        /** @description kg, L or piece */
+                                        per: string;
                                     };
                                 }[];
                                 /** @description hidden: the shop took it off sale. removed: Ruxstar took it down */
@@ -79122,6 +80924,8 @@ export interface paths {
                                     category?: string;
                                     /** @description Grocery only: fresh or perishable, so it can't be returned */
                                     perishable?: boolean;
+                                    /** @description The shop doesn't take this item back */
+                                    noReturn?: boolean;
                                     /** @description Grocery only: the store didn't have it when packing, and it was refunded */
                                     unavailable?: boolean;
                                 }[];
@@ -79319,6 +81123,7 @@ export interface paths {
                                 canCancel: boolean;
                                 /** @description Delivered, the shop takes returns and the window is open */
                                 canReturn: boolean;
+                                whyNoReturn?: string | null;
                                 /** @description Each product in the order, reviewed on its own once delivered */
                                 reviewable: {
                                     /** @description MongoDB ObjectId as hex */
@@ -79433,6 +81238,8 @@ export interface paths {
                                     category?: string;
                                     /** @description Grocery only: fresh or perishable, so it can't be returned */
                                     perishable?: boolean;
+                                    /** @description The shop doesn't take this item back */
+                                    noReturn?: boolean;
                                     /** @description Grocery only: the store didn't have it when packing, and it was refunded */
                                     unavailable?: boolean;
                                 }[];
@@ -79630,6 +81437,7 @@ export interface paths {
                                 canCancel: boolean;
                                 /** @description Delivered, the shop takes returns and the window is open */
                                 canReturn: boolean;
+                                whyNoReturn?: string | null;
                                 /** @description Each product in the order, reviewed on its own once delivered */
                                 reviewable: {
                                     /** @description MongoDB ObjectId as hex */
@@ -79822,6 +81630,8 @@ export interface paths {
                                     category?: string;
                                     /** @description Grocery only: fresh or perishable, so it can't be returned */
                                     perishable?: boolean;
+                                    /** @description The shop doesn't take this item back */
+                                    noReturn?: boolean;
                                     /** @description Grocery only: the store didn't have it when packing, and it was refunded */
                                     unavailable?: boolean;
                                 }[];
@@ -80019,6 +81829,7 @@ export interface paths {
                                 canCancel: boolean;
                                 /** @description Delivered, the shop takes returns and the window is open */
                                 canReturn: boolean;
+                                whyNoReturn?: string | null;
                                 /** @description Each product in the order, reviewed on its own once delivered */
                                 reviewable: {
                                     /** @description MongoDB ObjectId as hex */
@@ -80139,6 +81950,8 @@ export interface paths {
                                     category?: string;
                                     /** @description Grocery only: fresh or perishable, so it can't be returned */
                                     perishable?: boolean;
+                                    /** @description The shop doesn't take this item back */
+                                    noReturn?: boolean;
                                     /** @description Grocery only: the store didn't have it when packing, and it was refunded */
                                     unavailable?: boolean;
                                 }[];
@@ -80336,6 +82149,7 @@ export interface paths {
                                 canCancel: boolean;
                                 /** @description Delivered, the shop takes returns and the window is open */
                                 canReturn: boolean;
+                                whyNoReturn?: string | null;
                                 /** @description Each product in the order, reviewed on its own once delivered */
                                 reviewable: {
                                     /** @description MongoDB ObjectId as hex */
@@ -80463,6 +82277,8 @@ export interface paths {
                                     category?: string;
                                     /** @description Grocery only: fresh or perishable, so it can't be returned */
                                     perishable?: boolean;
+                                    /** @description The shop doesn't take this item back */
+                                    noReturn?: boolean;
                                     /** @description Grocery only: the store didn't have it when packing, and it was refunded */
                                     unavailable?: boolean;
                                 }[];
@@ -80660,6 +82476,7 @@ export interface paths {
                                 canCancel: boolean;
                                 /** @description Delivered, the shop takes returns and the window is open */
                                 canReturn: boolean;
+                                whyNoReturn?: string | null;
                                 /** @description Each product in the order, reviewed on its own once delivered */
                                 reviewable: {
                                     /** @description MongoDB ObjectId as hex */
@@ -81410,6 +83227,8 @@ export interface paths {
                                         category?: string;
                                         /** @description Grocery only: fresh or perishable, so it can't be returned */
                                         perishable?: boolean;
+                                        /** @description The shop doesn't take this item back */
+                                        noReturn?: boolean;
                                         /** @description Grocery only: the store didn't have it when packing, and it was refunded */
                                         unavailable?: boolean;
                                     }[];
@@ -81607,6 +83426,7 @@ export interface paths {
                                     canCancel: boolean;
                                     /** @description Delivered, the shop takes returns and the window is open */
                                     canReturn: boolean;
+                                    whyNoReturn?: string | null;
                                     /** @description Each product in the order, reviewed on its own once delivered */
                                     reviewable: {
                                         /** @description MongoDB ObjectId as hex */
@@ -81934,6 +83754,17 @@ export interface paths {
                         gstRateBps?: number | null;
                         /** @description Default live */
                         status?: "live" | "hidden";
+                        diet?: ("veg" | "egg" | "non_veg") | null;
+                        ingredients?: string[];
+                        /** @description Such as Length: 40 cm */
+                        specs?: {
+                            name: string;
+                            value: string;
+                        }[];
+                        disclaimer?: string | null;
+                        unit?: ("piece" | "kg" | "g" | "litre" | "kilolitre" | "ml" | "pack" | "box" | "dozen" | "pair" | "set" | "metre" | "sq ft") | null;
+                        /** @description This product can't be returned, whatever the shop's rule */
+                        noReturns?: boolean;
                     };
                 };
             };
@@ -81979,6 +83810,37 @@ export interface paths {
                                     /** @description Fresh or perishable: it can't be returned */
                                     perishable: boolean;
                                 };
+                                /** @description Vegetarian, has egg, or non-vegetarian */
+                                diet?: "veg" | "egg" | "non_veg";
+                                /** @description What the price is for, such as kg */
+                                unit?: string;
+                                /** @description Every size or pack sold, to add it to the cart from a list */
+                                choices?: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    variantId: string;
+                                    options: {
+                                        name: string;
+                                        value: string;
+                                    }[];
+                                    /** @description Amount in paise */
+                                    price: number;
+                                    mrp: number | null;
+                                    stock: number;
+                                }[];
+                                /** @description Every photo, the main one first; up to 4 */
+                                photos?: {
+                                    id: string;
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                }[];
+                                ingredients?: string[];
+                                specs?: {
+                                    name: string;
+                                    value: string;
+                                }[];
+                                disclaimer?: string | null;
+                                noReturns?: boolean;
                                 description: string | null;
                                 /** @description Up to the rules' `maxOptions` */
                                 options: {
@@ -82007,6 +83869,13 @@ export interface paths {
                                         unit: "g" | "kg" | "ml" | "l" | "pc";
                                         /** @description Such as 500 g, 1 kg, 1 L or Pack of 6 */
                                         label: string;
+                                    };
+                                    /** @description Grocery only: the price for one kg, litre or piece, to compare packs */
+                                    perUnit?: {
+                                        /** @description Amount in paise */
+                                        amount: number;
+                                        /** @description kg, L or piece */
+                                        per: string;
                                     };
                                 }[];
                                 /** @description hidden: the shop took it off sale. removed: Ruxstar took it down */
@@ -82201,6 +84070,8 @@ export interface paths {
                                     category?: string;
                                     /** @description Grocery only: fresh or perishable, so it can't be returned */
                                     perishable?: boolean;
+                                    /** @description The shop doesn't take this item back */
+                                    noReturn?: boolean;
                                     /** @description Grocery only: the store didn't have it when packing, and it was refunded */
                                     unavailable?: boolean;
                                 }[];
@@ -82530,6 +84401,8 @@ export interface paths {
                                     category?: string;
                                     /** @description Grocery only: fresh or perishable, so it can't be returned */
                                     perishable?: boolean;
+                                    /** @description The shop doesn't take this item back */
+                                    noReturn?: boolean;
                                     /** @description Grocery only: the store didn't have it when packing, and it was refunded */
                                     unavailable?: boolean;
                                 }[];
@@ -82875,6 +84748,8 @@ export interface paths {
                                     category?: string;
                                     /** @description Grocery only: fresh or perishable, so it can't be returned */
                                     perishable?: boolean;
+                                    /** @description The shop doesn't take this item back */
+                                    noReturn?: boolean;
                                     /** @description Grocery only: the store didn't have it when packing, and it was refunded */
                                     unavailable?: boolean;
                                 }[];
@@ -83210,6 +85085,8 @@ export interface paths {
                                     category?: string;
                                     /** @description Grocery only: fresh or perishable, so it can't be returned */
                                     perishable?: boolean;
+                                    /** @description The shop doesn't take this item back */
+                                    noReturn?: boolean;
                                     /** @description Grocery only: the store didn't have it when packing, and it was refunded */
                                     unavailable?: boolean;
                                 }[];
@@ -83547,6 +85424,8 @@ export interface paths {
                                     category?: string;
                                     /** @description Grocery only: fresh or perishable, so it can't be returned */
                                     perishable?: boolean;
+                                    /** @description The shop doesn't take this item back */
+                                    noReturn?: boolean;
                                     /** @description Grocery only: the store didn't have it when packing, and it was refunded */
                                     unavailable?: boolean;
                                 }[];
@@ -83966,6 +85845,8 @@ export interface paths {
                                     category?: string;
                                     /** @description Grocery only: fresh or perishable, so it can't be returned */
                                     perishable?: boolean;
+                                    /** @description The shop doesn't take this item back */
+                                    noReturn?: boolean;
                                     /** @description Grocery only: the store didn't have it when packing, and it was refunded */
                                     unavailable?: boolean;
                                 }[];
@@ -84279,6 +86160,8 @@ export interface paths {
                                     category?: string;
                                     /** @description Grocery only: fresh or perishable, so it can't be returned */
                                     perishable?: boolean;
+                                    /** @description The shop doesn't take this item back */
+                                    noReturn?: boolean;
                                     /** @description Grocery only: the store didn't have it when packing, and it was refunded */
                                     unavailable?: boolean;
                                 }[];
@@ -84614,6 +86497,8 @@ export interface paths {
                                     category?: string;
                                     /** @description Grocery only: fresh or perishable, so it can't be returned */
                                     perishable?: boolean;
+                                    /** @description The shop doesn't take this item back */
+                                    noReturn?: boolean;
                                     /** @description Grocery only: the store didn't have it when packing, and it was refunded */
                                     unavailable?: boolean;
                                 }[];
@@ -85019,6 +86904,8 @@ export interface paths {
                                     category?: string;
                                     /** @description Grocery only: fresh or perishable, so it can't be returned */
                                     perishable?: boolean;
+                                    /** @description The shop doesn't take this item back */
+                                    noReturn?: boolean;
                                     /** @description Grocery only: the store didn't have it when packing, and it was refunded */
                                     unavailable?: boolean;
                                 }[];
@@ -85353,6 +87240,37 @@ export interface paths {
                                     /** @description Fresh or perishable: it can't be returned */
                                     perishable: boolean;
                                 };
+                                /** @description Vegetarian, has egg, or non-vegetarian */
+                                diet?: "veg" | "egg" | "non_veg";
+                                /** @description What the price is for, such as kg */
+                                unit?: string;
+                                /** @description Every size or pack sold, to add it to the cart from a list */
+                                choices?: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    variantId: string;
+                                    options: {
+                                        name: string;
+                                        value: string;
+                                    }[];
+                                    /** @description Amount in paise */
+                                    price: number;
+                                    mrp: number | null;
+                                    stock: number;
+                                }[];
+                                /** @description Every photo, the main one first; up to 4 */
+                                photos?: {
+                                    id: string;
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                }[];
+                                ingredients?: string[];
+                                specs?: {
+                                    name: string;
+                                    value: string;
+                                }[];
+                                disclaimer?: string | null;
+                                noReturns?: boolean;
                                 description: string | null;
                                 /** @description Up to the rules' `maxOptions` */
                                 options: {
@@ -85381,6 +87299,13 @@ export interface paths {
                                         unit: "g" | "kg" | "ml" | "l" | "pc";
                                         /** @description Such as 500 g, 1 kg, 1 L or Pack of 6 */
                                         label: string;
+                                    };
+                                    /** @description Grocery only: the price for one kg, litre or piece, to compare packs */
+                                    perUnit?: {
+                                        /** @description Amount in paise */
+                                        amount: number;
+                                        /** @description kg, L or piece */
+                                        per: string;
                                     };
                                 }[];
                                 /** @description hidden: the shop took it off sale. removed: Ruxstar took it down */
@@ -85514,6 +87439,37 @@ export interface paths {
                                     /** @description Fresh or perishable: it can't be returned */
                                     perishable: boolean;
                                 };
+                                /** @description Vegetarian, has egg, or non-vegetarian */
+                                diet?: "veg" | "egg" | "non_veg";
+                                /** @description What the price is for, such as kg */
+                                unit?: string;
+                                /** @description Every size or pack sold, to add it to the cart from a list */
+                                choices?: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    variantId: string;
+                                    options: {
+                                        name: string;
+                                        value: string;
+                                    }[];
+                                    /** @description Amount in paise */
+                                    price: number;
+                                    mrp: number | null;
+                                    stock: number;
+                                }[];
+                                /** @description Every photo, the main one first; up to 4 */
+                                photos?: {
+                                    id: string;
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                }[];
+                                ingredients?: string[];
+                                specs?: {
+                                    name: string;
+                                    value: string;
+                                }[];
+                                disclaimer?: string | null;
+                                noReturns?: boolean;
                                 description: string | null;
                                 /** @description Up to the rules' `maxOptions` */
                                 options: {
@@ -85542,6 +87498,13 @@ export interface paths {
                                         unit: "g" | "kg" | "ml" | "l" | "pc";
                                         /** @description Such as 500 g, 1 kg, 1 L or Pack of 6 */
                                         label: string;
+                                    };
+                                    /** @description Grocery only: the price for one kg, litre or piece, to compare packs */
+                                    perUnit?: {
+                                        /** @description Amount in paise */
+                                        amount: number;
+                                        /** @description kg, L or piece */
+                                        per: string;
                                     };
                                 }[];
                                 /** @description hidden: the shop took it off sale. removed: Ruxstar took it down */
@@ -85716,6 +87679,83 @@ export interface paths {
                             meta: {
                                 requestId: string;
                                 nextCursor: string | null;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/grocery/starters": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Ready-made lists of sweets, bakery items and groceries, to fill in a new product
+         * @description No sign-in needed. Local shops use it too. The seller checks the details and adds the price and stock.
+         */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                groups: {
+                                    key: string;
+                                    label: string;
+                                    items: {
+                                        title: string;
+                                        category: string;
+                                        perishable: boolean;
+                                        /** @description Vegetarian, has egg, or non-vegetarian */
+                                        diet: "veg" | "egg" | "non_veg";
+                                        ingredients: string[];
+                                    }[];
+                                }[];
+                                /** @description Common ingredients, to pick from */
+                                ingredients: string[];
+                            };
+                            meta: {
+                                requestId: string;
                             };
                         };
                     };
@@ -85952,6 +87992,8 @@ export interface paths {
                     /** @description Words in the product's title */
                     q?: string;
                     inStock?: boolean;
+                    /** @description Vegetarian, has egg, or non-vegetarian */
+                    diet?: "veg" | "egg" | "non_veg";
                     /** @description A key from GET /v1/grocery/categories */
                     category?: string;
                 };
@@ -86002,6 +88044,23 @@ export interface paths {
                                     /** @description Fresh or perishable: it can't be returned */
                                     perishable: boolean;
                                 };
+                                /** @description Vegetarian, has egg, or non-vegetarian */
+                                diet?: "veg" | "egg" | "non_veg";
+                                /** @description What the price is for, such as kg */
+                                unit?: string;
+                                /** @description Every size or pack sold, to add it to the cart from a list */
+                                choices?: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    variantId: string;
+                                    options: {
+                                        name: string;
+                                        value: string;
+                                    }[];
+                                    /** @description Amount in paise */
+                                    price: number;
+                                    mrp: number | null;
+                                    stock: number;
+                                }[];
                             }[];
                             meta: {
                                 requestId: string;
@@ -86102,6 +88161,37 @@ export interface paths {
                                     /** @description Fresh or perishable: it can't be returned */
                                     perishable: boolean;
                                 };
+                                /** @description Vegetarian, has egg, or non-vegetarian */
+                                diet?: "veg" | "egg" | "non_veg";
+                                /** @description What the price is for, such as kg */
+                                unit?: string;
+                                /** @description Every size or pack sold, to add it to the cart from a list */
+                                choices?: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    variantId: string;
+                                    options: {
+                                        name: string;
+                                        value: string;
+                                    }[];
+                                    /** @description Amount in paise */
+                                    price: number;
+                                    mrp: number | null;
+                                    stock: number;
+                                }[];
+                                /** @description Every photo, the main one first; up to 4 */
+                                photos?: {
+                                    id: string;
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                }[];
+                                ingredients?: string[];
+                                specs?: {
+                                    name: string;
+                                    value: string;
+                                }[];
+                                disclaimer?: string | null;
+                                noReturns?: boolean;
                                 description: string | null;
                                 /** @description Up to the rules' `maxOptions` */
                                 options: {
@@ -86130,6 +88220,13 @@ export interface paths {
                                         unit: "g" | "kg" | "ml" | "l" | "pc";
                                         /** @description Such as 500 g, 1 kg, 1 L or Pack of 6 */
                                         label: string;
+                                    };
+                                    /** @description Grocery only: the price for one kg, litre or piece, to compare packs */
+                                    perUnit?: {
+                                        /** @description Amount in paise */
+                                        amount: number;
+                                        /** @description kg, L or piece */
+                                        per: string;
                                     };
                                 }[];
                                 /** @description hidden: the shop took it off sale. removed: Ruxstar took it down */
@@ -86343,6 +88440,8 @@ export interface paths {
                                     category?: string;
                                     /** @description Grocery only: fresh or perishable, so it can't be returned */
                                     perishable?: boolean;
+                                    /** @description The shop doesn't take this item back */
+                                    noReturn?: boolean;
                                     /** @description Grocery only: the store didn't have it when packing, and it was refunded */
                                     unavailable?: boolean;
                                 }[];
@@ -86540,6 +88639,7 @@ export interface paths {
                                 canCancel: boolean;
                                 /** @description Delivered, the shop takes returns and the window is open */
                                 canReturn: boolean;
+                                whyNoReturn?: string | null;
                                 /** @description Each product in the order, reviewed on its own once delivered */
                                 reviewable: {
                                     /** @description MongoDB ObjectId as hex */
@@ -86654,6 +88754,8 @@ export interface paths {
                                     category?: string;
                                     /** @description Grocery only: fresh or perishable, so it can't be returned */
                                     perishable?: boolean;
+                                    /** @description The shop doesn't take this item back */
+                                    noReturn?: boolean;
                                     /** @description Grocery only: the store didn't have it when packing, and it was refunded */
                                     unavailable?: boolean;
                                 }[];
@@ -86851,6 +88953,7 @@ export interface paths {
                                 canCancel: boolean;
                                 /** @description Delivered, the shop takes returns and the window is open */
                                 canReturn: boolean;
+                                whyNoReturn?: string | null;
                                 /** @description Each product in the order, reviewed on its own once delivered */
                                 reviewable: {
                                     /** @description MongoDB ObjectId as hex */
@@ -87043,6 +89146,8 @@ export interface paths {
                                     category?: string;
                                     /** @description Grocery only: fresh or perishable, so it can't be returned */
                                     perishable?: boolean;
+                                    /** @description The shop doesn't take this item back */
+                                    noReturn?: boolean;
                                     /** @description Grocery only: the store didn't have it when packing, and it was refunded */
                                     unavailable?: boolean;
                                 }[];
@@ -87240,6 +89345,7 @@ export interface paths {
                                 canCancel: boolean;
                                 /** @description Delivered, the shop takes returns and the window is open */
                                 canReturn: boolean;
+                                whyNoReturn?: string | null;
                                 /** @description Each product in the order, reviewed on its own once delivered */
                                 reviewable: {
                                     /** @description MongoDB ObjectId as hex */
@@ -87360,6 +89466,8 @@ export interface paths {
                                     category?: string;
                                     /** @description Grocery only: fresh or perishable, so it can't be returned */
                                     perishable?: boolean;
+                                    /** @description The shop doesn't take this item back */
+                                    noReturn?: boolean;
                                     /** @description Grocery only: the store didn't have it when packing, and it was refunded */
                                     unavailable?: boolean;
                                 }[];
@@ -87557,6 +89665,7 @@ export interface paths {
                                 canCancel: boolean;
                                 /** @description Delivered, the shop takes returns and the window is open */
                                 canReturn: boolean;
+                                whyNoReturn?: string | null;
                                 /** @description Each product in the order, reviewed on its own once delivered */
                                 reviewable: {
                                     /** @description MongoDB ObjectId as hex */
@@ -87684,6 +89793,8 @@ export interface paths {
                                     category?: string;
                                     /** @description Grocery only: fresh or perishable, so it can't be returned */
                                     perishable?: boolean;
+                                    /** @description The shop doesn't take this item back */
+                                    noReturn?: boolean;
                                     /** @description Grocery only: the store didn't have it when packing, and it was refunded */
                                     unavailable?: boolean;
                                 }[];
@@ -87881,6 +89992,7 @@ export interface paths {
                                 canCancel: boolean;
                                 /** @description Delivered, the shop takes returns and the window is open */
                                 canReturn: boolean;
+                                whyNoReturn?: string | null;
                                 /** @description Each product in the order, reviewed on its own once delivered */
                                 reviewable: {
                                     /** @description MongoDB ObjectId as hex */
@@ -88642,6 +90754,8 @@ export interface paths {
                                         category?: string;
                                         /** @description Grocery only: fresh or perishable, so it can't be returned */
                                         perishable?: boolean;
+                                        /** @description The shop doesn't take this item back */
+                                        noReturn?: boolean;
                                         /** @description Grocery only: the store didn't have it when packing, and it was refunded */
                                         unavailable?: boolean;
                                     }[];
@@ -88839,6 +90953,7 @@ export interface paths {
                                     canCancel: boolean;
                                     /** @description Delivered, the shop takes returns and the window is open */
                                     canReturn: boolean;
+                                    whyNoReturn?: string | null;
                                     /** @description Each product in the order, reviewed on its own once delivered */
                                     reviewable: {
                                         /** @description MongoDB ObjectId as hex */
@@ -131152,6 +133267,37 @@ export interface paths {
                                     /** @description Fresh or perishable: it can't be returned */
                                     perishable: boolean;
                                 };
+                                /** @description Vegetarian, has egg, or non-vegetarian */
+                                diet?: "veg" | "egg" | "non_veg";
+                                /** @description What the price is for, such as kg */
+                                unit?: string;
+                                /** @description Every size or pack sold, to add it to the cart from a list */
+                                choices?: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    variantId: string;
+                                    options: {
+                                        name: string;
+                                        value: string;
+                                    }[];
+                                    /** @description Amount in paise */
+                                    price: number;
+                                    mrp: number | null;
+                                    stock: number;
+                                }[];
+                                /** @description Every photo, the main one first; up to 4 */
+                                photos?: {
+                                    id: string;
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                }[];
+                                ingredients?: string[];
+                                specs?: {
+                                    name: string;
+                                    value: string;
+                                }[];
+                                disclaimer?: string | null;
+                                noReturns?: boolean;
                                 description: string | null;
                                 /** @description Up to the rules' `maxOptions` */
                                 options: {
@@ -131180,6 +133326,13 @@ export interface paths {
                                         unit: "g" | "kg" | "ml" | "l" | "pc";
                                         /** @description Such as 500 g, 1 kg, 1 L or Pack of 6 */
                                         label: string;
+                                    };
+                                    /** @description Grocery only: the price for one kg, litre or piece, to compare packs */
+                                    perUnit?: {
+                                        /** @description Amount in paise */
+                                        amount: number;
+                                        /** @description kg, L or piece */
+                                        per: string;
                                     };
                                 }[];
                                 /** @description hidden: the shop took it off sale. removed: Ruxstar took it down */
@@ -131299,6 +133452,37 @@ export interface paths {
                                     /** @description Fresh or perishable: it can't be returned */
                                     perishable: boolean;
                                 };
+                                /** @description Vegetarian, has egg, or non-vegetarian */
+                                diet?: "veg" | "egg" | "non_veg";
+                                /** @description What the price is for, such as kg */
+                                unit?: string;
+                                /** @description Every size or pack sold, to add it to the cart from a list */
+                                choices?: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    variantId: string;
+                                    options: {
+                                        name: string;
+                                        value: string;
+                                    }[];
+                                    /** @description Amount in paise */
+                                    price: number;
+                                    mrp: number | null;
+                                    stock: number;
+                                }[];
+                                /** @description Every photo, the main one first; up to 4 */
+                                photos?: {
+                                    id: string;
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                }[];
+                                ingredients?: string[];
+                                specs?: {
+                                    name: string;
+                                    value: string;
+                                }[];
+                                disclaimer?: string | null;
+                                noReturns?: boolean;
                                 description: string | null;
                                 /** @description Up to the rules' `maxOptions` */
                                 options: {
@@ -131327,6 +133511,13 @@ export interface paths {
                                         unit: "g" | "kg" | "ml" | "l" | "pc";
                                         /** @description Such as 500 g, 1 kg, 1 L or Pack of 6 */
                                         label: string;
+                                    };
+                                    /** @description Grocery only: the price for one kg, litre or piece, to compare packs */
+                                    perUnit?: {
+                                        /** @description Amount in paise */
+                                        amount: number;
+                                        /** @description kg, L or piece */
+                                        per: string;
                                     };
                                 }[];
                                 /** @description hidden: the shop took it off sale. removed: Ruxstar took it down */
@@ -131457,6 +133648,37 @@ export interface paths {
                                     /** @description Fresh or perishable: it can't be returned */
                                     perishable: boolean;
                                 };
+                                /** @description Vegetarian, has egg, or non-vegetarian */
+                                diet?: "veg" | "egg" | "non_veg";
+                                /** @description What the price is for, such as kg */
+                                unit?: string;
+                                /** @description Every size or pack sold, to add it to the cart from a list */
+                                choices?: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    variantId: string;
+                                    options: {
+                                        name: string;
+                                        value: string;
+                                    }[];
+                                    /** @description Amount in paise */
+                                    price: number;
+                                    mrp: number | null;
+                                    stock: number;
+                                }[];
+                                /** @description Every photo, the main one first; up to 4 */
+                                photos?: {
+                                    id: string;
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                }[];
+                                ingredients?: string[];
+                                specs?: {
+                                    name: string;
+                                    value: string;
+                                }[];
+                                disclaimer?: string | null;
+                                noReturns?: boolean;
                                 description: string | null;
                                 /** @description Up to the rules' `maxOptions` */
                                 options: {
@@ -131485,6 +133707,13 @@ export interface paths {
                                         unit: "g" | "kg" | "ml" | "l" | "pc";
                                         /** @description Such as 500 g, 1 kg, 1 L or Pack of 6 */
                                         label: string;
+                                    };
+                                    /** @description Grocery only: the price for one kg, litre or piece, to compare packs */
+                                    perUnit?: {
+                                        /** @description Amount in paise */
+                                        amount: number;
+                                        /** @description kg, L or piece */
+                                        per: string;
                                     };
                                 }[];
                                 /** @description hidden: the shop took it off sale. removed: Ruxstar took it down */
@@ -131827,6 +134056,8 @@ export interface paths {
                                     category?: string;
                                     /** @description Grocery only: fresh or perishable, so it can't be returned */
                                     perishable?: boolean;
+                                    /** @description The shop doesn't take this item back */
+                                    noReturn?: boolean;
                                     /** @description Grocery only: the store didn't have it when packing, and it was refunded */
                                     unavailable?: boolean;
                                 }[];
@@ -132158,6 +134389,8 @@ export interface paths {
                                     category?: string;
                                     /** @description Grocery only: fresh or perishable, so it can't be returned */
                                     perishable?: boolean;
+                                    /** @description The shop doesn't take this item back */
+                                    noReturn?: boolean;
                                     /** @description Grocery only: the store didn't have it when packing, and it was refunded */
                                     unavailable?: boolean;
                                 }[];
@@ -132500,6 +134733,8 @@ export interface paths {
                                     category?: string;
                                     /** @description Grocery only: fresh or perishable, so it can't be returned */
                                     perishable?: boolean;
+                                    /** @description The shop doesn't take this item back */
+                                    noReturn?: boolean;
                                     /** @description Grocery only: the store didn't have it when packing, and it was refunded */
                                     unavailable?: boolean;
                                 }[];
@@ -132913,6 +135148,8 @@ export interface paths {
                                     category?: string;
                                     /** @description Grocery only: fresh or perishable, so it can't be returned */
                                     perishable?: boolean;
+                                    /** @description The shop doesn't take this item back */
+                                    noReturn?: boolean;
                                     /** @description Grocery only: the store didn't have it when packing, and it was refunded */
                                     unavailable?: boolean;
                                 }[];
@@ -133488,6 +135725,37 @@ export interface paths {
                                     /** @description Fresh or perishable: it can't be returned */
                                     perishable: boolean;
                                 };
+                                /** @description Vegetarian, has egg, or non-vegetarian */
+                                diet?: "veg" | "egg" | "non_veg";
+                                /** @description What the price is for, such as kg */
+                                unit?: string;
+                                /** @description Every size or pack sold, to add it to the cart from a list */
+                                choices?: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    variantId: string;
+                                    options: {
+                                        name: string;
+                                        value: string;
+                                    }[];
+                                    /** @description Amount in paise */
+                                    price: number;
+                                    mrp: number | null;
+                                    stock: number;
+                                }[];
+                                /** @description Every photo, the main one first; up to 4 */
+                                photos?: {
+                                    id: string;
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                }[];
+                                ingredients?: string[];
+                                specs?: {
+                                    name: string;
+                                    value: string;
+                                }[];
+                                disclaimer?: string | null;
+                                noReturns?: boolean;
                                 description: string | null;
                                 /** @description Up to the rules' `maxOptions` */
                                 options: {
@@ -133516,6 +135784,13 @@ export interface paths {
                                         unit: "g" | "kg" | "ml" | "l" | "pc";
                                         /** @description Such as 500 g, 1 kg, 1 L or Pack of 6 */
                                         label: string;
+                                    };
+                                    /** @description Grocery only: the price for one kg, litre or piece, to compare packs */
+                                    perUnit?: {
+                                        /** @description Amount in paise */
+                                        amount: number;
+                                        /** @description kg, L or piece */
+                                        per: string;
                                     };
                                 }[];
                                 /** @description hidden: the shop took it off sale. removed: Ruxstar took it down */
@@ -133635,6 +135910,37 @@ export interface paths {
                                     /** @description Fresh or perishable: it can't be returned */
                                     perishable: boolean;
                                 };
+                                /** @description Vegetarian, has egg, or non-vegetarian */
+                                diet?: "veg" | "egg" | "non_veg";
+                                /** @description What the price is for, such as kg */
+                                unit?: string;
+                                /** @description Every size or pack sold, to add it to the cart from a list */
+                                choices?: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    variantId: string;
+                                    options: {
+                                        name: string;
+                                        value: string;
+                                    }[];
+                                    /** @description Amount in paise */
+                                    price: number;
+                                    mrp: number | null;
+                                    stock: number;
+                                }[];
+                                /** @description Every photo, the main one first; up to 4 */
+                                photos?: {
+                                    id: string;
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                }[];
+                                ingredients?: string[];
+                                specs?: {
+                                    name: string;
+                                    value: string;
+                                }[];
+                                disclaimer?: string | null;
+                                noReturns?: boolean;
                                 description: string | null;
                                 /** @description Up to the rules' `maxOptions` */
                                 options: {
@@ -133663,6 +135969,13 @@ export interface paths {
                                         unit: "g" | "kg" | "ml" | "l" | "pc";
                                         /** @description Such as 500 g, 1 kg, 1 L or Pack of 6 */
                                         label: string;
+                                    };
+                                    /** @description Grocery only: the price for one kg, litre or piece, to compare packs */
+                                    perUnit?: {
+                                        /** @description Amount in paise */
+                                        amount: number;
+                                        /** @description kg, L or piece */
+                                        per: string;
                                     };
                                 }[];
                                 /** @description hidden: the shop took it off sale. removed: Ruxstar took it down */
@@ -133793,6 +136106,37 @@ export interface paths {
                                     /** @description Fresh or perishable: it can't be returned */
                                     perishable: boolean;
                                 };
+                                /** @description Vegetarian, has egg, or non-vegetarian */
+                                diet?: "veg" | "egg" | "non_veg";
+                                /** @description What the price is for, such as kg */
+                                unit?: string;
+                                /** @description Every size or pack sold, to add it to the cart from a list */
+                                choices?: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    variantId: string;
+                                    options: {
+                                        name: string;
+                                        value: string;
+                                    }[];
+                                    /** @description Amount in paise */
+                                    price: number;
+                                    mrp: number | null;
+                                    stock: number;
+                                }[];
+                                /** @description Every photo, the main one first; up to 4 */
+                                photos?: {
+                                    id: string;
+                                    url: string;
+                                    width: number;
+                                    height: number;
+                                }[];
+                                ingredients?: string[];
+                                specs?: {
+                                    name: string;
+                                    value: string;
+                                }[];
+                                disclaimer?: string | null;
+                                noReturns?: boolean;
                                 description: string | null;
                                 /** @description Up to the rules' `maxOptions` */
                                 options: {
@@ -133821,6 +136165,13 @@ export interface paths {
                                         unit: "g" | "kg" | "ml" | "l" | "pc";
                                         /** @description Such as 500 g, 1 kg, 1 L or Pack of 6 */
                                         label: string;
+                                    };
+                                    /** @description Grocery only: the price for one kg, litre or piece, to compare packs */
+                                    perUnit?: {
+                                        /** @description Amount in paise */
+                                        amount: number;
+                                        /** @description kg, L or piece */
+                                        per: string;
                                     };
                                 }[];
                                 /** @description hidden: the shop took it off sale. removed: Ruxstar took it down */
@@ -133950,6 +136301,8 @@ export interface paths {
                                     category?: string;
                                     /** @description Grocery only: fresh or perishable, so it can't be returned */
                                     perishable?: boolean;
+                                    /** @description The shop doesn't take this item back */
+                                    noReturn?: boolean;
                                     /** @description Grocery only: the store didn't have it when packing, and it was refunded */
                                     unavailable?: boolean;
                                 }[];
@@ -134281,6 +136634,8 @@ export interface paths {
                                     category?: string;
                                     /** @description Grocery only: fresh or perishable, so it can't be returned */
                                     perishable?: boolean;
+                                    /** @description The shop doesn't take this item back */
+                                    noReturn?: boolean;
                                     /** @description Grocery only: the store didn't have it when packing, and it was refunded */
                                     unavailable?: boolean;
                                 }[];
@@ -134623,6 +136978,8 @@ export interface paths {
                                     category?: string;
                                     /** @description Grocery only: fresh or perishable, so it can't be returned */
                                     perishable?: boolean;
+                                    /** @description The shop doesn't take this item back */
+                                    noReturn?: boolean;
                                     /** @description Grocery only: the store didn't have it when packing, and it was refunded */
                                     unavailable?: boolean;
                                 }[];
@@ -135036,6 +137393,8 @@ export interface paths {
                                     category?: string;
                                     /** @description Grocery only: fresh or perishable, so it can't be returned */
                                     perishable?: boolean;
+                                    /** @description The shop doesn't take this item back */
+                                    noReturn?: boolean;
                                     /** @description Grocery only: the store didn't have it when packing, and it was refunded */
                                     unavailable?: boolean;
                                 }[];

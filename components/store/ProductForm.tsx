@@ -1,13 +1,13 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { Button, Icon, Input, Switch } from "@/components/ui";
 import { Select, TextArea } from "@/components/vendor/parts";
 import { formError } from "@/lib/api/account";
-import { ApiError } from "@/lib/api/client";
 import type { ProductInput, ProductOption, StoreRules, VendorProduct, VariantInput } from "@/lib/api/store";
 import { paiseOfText, rupeesOf, variantKey } from "@/lib/store";
-import { shrinkPhoto } from "@/lib/photo";
+import { aboutBody, aboutProblem, aboutState, ProductAbout, SELL_UNITS, StarterPicker, type Starter } from "./ProductAbout";
+import { ProductPhotos, type PendingPhoto, type PhotoActions } from "./ProductPhotos";
 import order from "@/components/shop/order.module.css";
 import vendor from "@/components/vendor/vendor.module.css";
 import styles from "./store.module.css";
@@ -19,7 +19,6 @@ const VALUE_MAX = 40;
 export const SKU_MAX = 40;
 export const MAX_PRICE = 1_00_000_00;
 export const MAX_STOCK = 100_000;
-const PHOTO_SIDE = 1200;
 export const GST_RATES = ["Ruxstar’s rate", "0%", "5%", "12%", "18%", "28%"];
 
 export const gstText = (bps: number | null | undefined) => (bps === null || bps === undefined ? GST_RATES[0]! : `${bps / 100}%`);
@@ -34,106 +33,9 @@ interface Row {
 }
 const EMPTY_ROW: Row = { on: true, price: "", mrp: "", stock: "", sku: "" };
 
+const NO_UNIT = "The whole item";
 export const digits = (text: string, max = 6) => text.replace(/\D/g, "").slice(0, max);
 export const rupees = (text: string) => text.replace(/[^0-9.]/g, "").replace(/(\.\d{0,2}).*$/, "$1").slice(0, 9);
-
-export type PendingPhoto = { blob: Blob; url: string };
-
-/**
- * A product's one photo. Once the product exists `onPhoto` saves it at once; before that it waits in `pending` and is
- * uploaded after the product is made.
- */
-export function ProductPhoto({
-  product,
-  canPhoto,
-  pending,
-  onPending,
-  onPhoto,
-  onFailure,
-  where,
-}: {
-  product: VendorProduct | null;
-  canPhoto: boolean;
-  pending: PendingPhoto | null;
-  onPending: (next: PendingPhoto | null) => void;
-  onPhoto?: (file: Blob | null) => Promise<void>;
-  onFailure: (message: string | null) => void;
-  /** "shop", "store": where customers see it. */
-  where: string;
-}) {
-  const [busy, setBusy] = useState(false);
-  const fileInput = useRef<HTMLInputElement>(null);
-
-  const pick = async (file: File | undefined) => {
-    if (!file) return;
-    onFailure(null);
-    try {
-      const blob = await shrinkPhoto(file, PHOTO_SIDE, 1);
-      if (product && onPhoto) {
-        setBusy(true);
-        await onPhoto(blob);
-      } else {
-        if (pending) URL.revokeObjectURL(pending.url);
-        onPending({ blob, url: URL.createObjectURL(blob) });
-      }
-    } catch (err) {
-      onFailure(err instanceof ApiError ? formError(err).message : "That file is not a photo we can read.");
-    } finally {
-      setBusy(false);
-    }
-  };
-  const drop = async () => {
-    if (product && onPhoto) {
-      setBusy(true);
-      try {
-        await onPhoto(null);
-      } catch (err) {
-        onFailure(formError(err).message);
-      } finally {
-        setBusy(false);
-      }
-    } else {
-      if (pending) URL.revokeObjectURL(pending.url);
-      onPending(null);
-    }
-  };
-
-  const shown = pending?.url ?? product?.photo?.url ?? null;
-  return (
-    <>
-      <h2 className={vendor.overline}>Photo</h2>
-      <div className={vendor.inline}>
-        <span className={styles.photoPick}>{shown ? <img src={shown} width={96} height={96} alt="Product photo" /> : <Icon name="image" size={28} />}</span>
-        {canPhoto ? (
-          <span className={order.actions}>
-            <Button variant="secondary" loading={busy} icon={<Icon name="camera" size={16} />} onClick={() => fileInput.current?.click()}>
-              {shown ? "Change photo" : "Add a photo"}
-            </Button>
-            {shown && (
-              <Button variant="ghost" disabled={busy} onClick={() => void drop()}>
-                Remove
-              </Button>
-            )}
-            <input
-              ref={fileInput}
-              type="file"
-              accept="image/*"
-              hidden
-              onChange={(e) => {
-                const file = e.target.files?.[0];
-                e.target.value = "";
-                void pick(file);
-              }}
-            />
-          </span>
-        ) : (
-          <span className={order.faint}>The owner adds the photo.</span>
-        )}
-      </div>
-      <p className={order.faint}>{`One square photo, cropped from the middle. Customers see it on the ${where} and the product page.`}</p>
-    </>
-  );
-}
 
 /** Every combination of the options' values, in order: Size × Colour gives S Red, S Blue, M Red… Without options, one empty row. */
 function combos(options: ProductOption[]): string[][] {
@@ -196,6 +98,7 @@ function OptionEditor({
           label={`Option ${index + 1}`}
           value={option.name}
           maxLength={NAME_MAX}
+          list="option-names"
           placeholder={index === 0 ? "Size" : "Colour"}
           onChange={(e) => onChange({ ...option, name: e.target.value })}
           error={nameTaken ? "Each option needs its own name" : undefined}
@@ -248,19 +151,19 @@ function OptionEditor({
 export interface ProductFormProps {
   product: VendorProduct | null;
   rules: StoreRules;
-  /** The owner adds and removes the photo; the team can't. */
+  /** The owner adds and removes the photos; the team can't. */
   canPhoto: boolean;
-  /** Saves the words, options and table; for a new product, `photo` is uploaded after it's made. */
-  onSave: (body: ProductInput, changedTable: boolean, photo: Blob | null) => Promise<void>;
-  onPhoto?: (file: Blob | null) => Promise<void>;
+  /** Saves the words, options and table; for a new product, `photos` are uploaded after it's made. */
+  onSave: (body: ProductInput, changedTable: boolean, photos: Blob[]) => Promise<void>;
+  photoActions?: PhotoActions;
   onDelete?: () => Promise<void>;
 }
 
 /**
  * A product and its variant table: up to two options (Size, Colour), each combination its own row with price, MRP, stock
- * and SKU, bulk-set across rows. Same fields as the app; one photo.
+ * and SKU, bulk-set across rows. Same fields as the app.
  */
-export function ProductForm({ product, rules, canPhoto, onSave, onPhoto, onDelete }: ProductFormProps) {
+export function ProductForm({ product, rules, canPhoto, onSave, photoActions, onDelete }: ProductFormProps) {
   const [title, setTitle] = useState(product?.title ?? "");
   const [description, setDescription] = useState(product?.description ?? "");
   const [options, setOptions] = useState<ProductOption[]>(product?.options ?? []);
@@ -273,7 +176,8 @@ export function ProductForm({ product, rules, canPhoto, onSave, onPhoto, onDelet
   const [hsn, setHsn] = useState(product?.hsn ?? "");
   const [gst, setGst] = useState(gstText(product?.gstRateBps));
   const [bulk, setBulk] = useState({ price: "", mrp: "", stock: "" });
-  const [photo, setPhoto] = useState<PendingPhoto | null>(null);
+  const [photos, setPhotos] = useState<PendingPhoto[]>([]);
+  const [about, setAbout] = useState(() => aboutState(product, false));
   const [checked, setChecked] = useState(false);
   const [saving, setSaving] = useState(false);
   const [deleting, setDeleting] = useState<"ask" | "busy" | null>(null);
@@ -311,7 +215,12 @@ export function ProductForm({ product, rules, canPhoto, onSave, onPhoto, onDelet
   const problems = onRows.map((v) => rowProblem(rowAt(v)));
   const titleProblem = title.trim().length < 2 ? "Give it a name of at least 2 letters" : null;
   const hsnProblem = hsn && !/^\d{4,8}$/.test(hsn) ? "4 to 8 digits" : null;
-  const ok = !titleProblem && !optionProblem && !tooMany && onRows.length > 0 && problems.every((p) => !p) && !hsnProblem;
+  const detailProblem = aboutProblem(about);
+  const fill = (item: Starter) => {
+    setTitle(item.title);
+    setAbout((now) => ({ ...now, food: true, diet: item.diet, ingredients: item.ingredients }));
+  };
+  const ok = !detailProblem && !titleProblem && !optionProblem && !tooMany && onRows.length > 0 && problems.every((p) => !p) && !hsnProblem;
 
   const body = (): ProductInput => {
     const variants: VariantInput[] = onRows.map((values) => {
@@ -332,6 +241,7 @@ export function ProductForm({ product, rules, canPhoto, onSave, onPhoto, onDelet
       hsn: hsn || null,
       gstRateBps: gstBps(gst),
       status: live ? "live" : "hidden",
+      ...aboutBody(about),
     };
   };
 
@@ -346,7 +256,7 @@ export function ProductForm({ product, rules, canPhoto, onSave, onPhoto, onDelet
     const after = JSON.stringify([next.options, next.variants.map((v) => [v.values ?? [], v.price, v.mrp ?? null, v.stock, v.sku ?? null])]);
     setSaving(true);
     try {
-      await onSave(next, !product || before !== after, photo?.blob ?? null);
+      await onSave(next, !product || before !== after, photos.map((p) => p.blob));
     } catch (err) {
       setFailure(formError(err).message);
     } finally {
@@ -386,14 +296,16 @@ export function ProductForm({ product, rules, canPhoto, onSave, onPhoto, onDelet
         </p>
       )}
 
-      <ProductPhoto product={product} canPhoto={canPhoto} pending={photo} onPending={setPhoto} onPhoto={onPhoto} onFailure={setFailure} where="shop" />
+      <ProductPhotos product={product} canPhoto={canPhoto} pending={photos} onPending={setPhotos} actions={photoActions} onFailure={setFailure} where="shop" />
 
       <h2 className={vendor.overline}>About it</h2>
+      {!product && <StarterPicker onPick={fill} />}
       <Input label="Name" value={title} maxLength={TITLE_MAX} onChange={(e) => setTitle(e.target.value)} error={show(titleProblem)} placeholder="Cotton kurta" />
       <TextArea label="Description (optional)" value={description} onChange={setDescription} max={DESCRIPTION_MAX} placeholder="Material, fit, what’s in the box…" />
+      <ProductAbout value={about} onChange={setAbout} problem={show(detailProblem)} />
 
       <h2 className={vendor.overline}>Options</h2>
-      <p className={order.small}>Add Size, Colour or both when it comes in more than one. Each combination gets its own price, MRP and stock.</p>
+      <p className={order.small}>Add Size, Weight, Volume, Length or Colour when it comes in more than one. Each combination gets its own price, MRP and stock.</p>
       {options.map((o, i) => (
         <OptionEditor
           key={i}
@@ -405,6 +317,11 @@ export function ProductForm({ product, rules, canPhoto, onSave, onPhoto, onDelet
           onRemove={() => setOptions((now) => now.filter((_, j) => j !== i))}
         />
       ))}
+      <datalist id="option-names">
+        {["Size", "Weight", "Volume", "Colour", "Length", "Height", "Breadth", "Pack"].map((n) => (
+          <option key={n} value={n} />
+        ))}
+      </datalist>
       {options.length < rules.maxOptions && (
         <div>
           <Button variant="secondary" icon={<Icon name="plus" size={16} />} onClick={() => setOptions((now) => [...now, { name: "", values: [] }])}>
@@ -419,6 +336,13 @@ export function ProductForm({ product, rules, canPhoto, onSave, onPhoto, onDelet
       )}
 
       <h2 className={vendor.overline}>{usable.length ? "Variants" : "Price and stock"}</h2>
+      <Select
+        label="The price is for"
+        value={about.unit ? `1 ${about.unit}` : NO_UNIT}
+        options={[NO_UNIT, ...SELL_UNITS.map((u) => `1 ${u}`)]}
+        placeholder="Choose"
+        onChange={(text) => setAbout((now) => ({ ...now, unit: SELL_UNITS.find((u) => `1 ${u}` === text) ?? null }))}
+      />
       {table.length > 1 && (
         <div className={styles.bulk} role="group" aria-label="Set for every variant on sale">
           <Input label="Price for all (₹)" value={bulk.price} inputMode="decimal" onChange={(e) => setBulk((b) => ({ ...b, price: rupees(e.target.value) }))} />

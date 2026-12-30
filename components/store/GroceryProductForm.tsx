@@ -16,12 +16,12 @@ import {
   gstText,
   MAX_PRICE,
   MAX_STOCK,
-  ProductPhoto,
   rupees,
   SKU_MAX,
   TITLE_MAX,
-  type PendingPhoto,
 } from "./ProductForm";
+import { aboutBody, aboutProblem, aboutState, ProductAbout, StarterPicker, type Starter } from "./ProductAbout";
+import { ProductPhotos, type PendingPhoto, type PhotoActions } from "./ProductPhotos";
 import order from "@/components/shop/order.module.css";
 import vendor from "@/components/vendor/vendor.module.css";
 import styles from "./store.module.css";
@@ -90,16 +90,16 @@ const packsKey = (packs: PackInput[]) => JSON.stringify(packs.map((p) => [p.quan
 export interface GroceryProductFormProps {
   product: VendorProduct | null;
   rules: GroceryRules;
-  /** The owner adds and removes the photo; the team can't. */
+  /** The owner adds and removes the photos; the team can't. */
   canPhoto: boolean;
-  /** Saves the product; `changedPacks` says whether the packs need sending. For a new product, `photo` is uploaded after it's made. */
-  onSave: (body: GroceryProductInput, changedPacks: boolean, photo: Blob | null) => Promise<void>;
-  onPhoto?: (file: Blob | null) => Promise<void>;
+  /** Saves the product; `changedPacks` says whether the packs need sending. For a new product, `photos` are uploaded after it's made. */
+  onSave: (body: GroceryProductInput, changedPacks: boolean, photos: Blob[]) => Promise<void>;
+  photoActions?: PhotoActions;
   onDelete?: () => Promise<void>;
 }
 
-/** A grocery product: its aisle, whether it's fresh food, and each pack size sold with its price, MRP and stock. One photo. */
-export function GroceryProductForm({ product, rules, canPhoto, onSave, onPhoto, onDelete }: GroceryProductFormProps) {
+/** A grocery product: its aisle, whether it's fresh food, and each pack size sold with its price, MRP and stock. */
+export function GroceryProductForm({ product, rules, canPhoto, onSave, photoActions, onDelete }: GroceryProductFormProps) {
   const categories = useGroceryCategories();
   const [title, setTitle] = useState(product?.title ?? "");
   const [description, setDescription] = useState(product?.description ?? "");
@@ -109,7 +109,8 @@ export function GroceryProductForm({ product, rules, canPhoto, onSave, onPhoto, 
   const [live, setLive] = useState(product ? product.status === "live" : true);
   const [hsn, setHsn] = useState(product?.hsn ?? "");
   const [gst, setGst] = useState(gstText(product?.gstRateBps));
-  const [photo, setPhoto] = useState<PendingPhoto | null>(null);
+  const [photos, setPhotos] = useState<PendingPhoto[]>([]);
+  const [about, setAbout] = useState(() => aboutState(product, true));
   const [checked, setChecked] = useState(false);
   const [saving, setSaving] = useState(false);
   const [deleting, setDeleting] = useState<"ask" | "busy" | null>(null);
@@ -124,7 +125,14 @@ export function GroceryProductForm({ product, rules, canPhoto, onSave, onPhoto, 
   const titleProblem = title.trim().length < 2 ? "Give it a name of at least 2 letters" : null;
   const categoryProblem = category ? null : "Choose the aisle it goes in";
   const hsnProblem = hsn && !/^\d{4,8}$/.test(hsn) ? "4 to 8 digits" : null;
-  const ok = !titleProblem && !categoryProblem && !hsnProblem && !sameSize && !tooMany && packs.length > 0 && problems.every((p) => !p);
+  const detailProblem = aboutProblem(about);
+  const fill = (item: Starter) => {
+    setTitle(item.title);
+    if (categories?.some((c) => c.key === item.category)) setCategory(item.category);
+    setPerishable(item.perishable);
+    setAbout((now) => ({ ...now, diet: item.diet, ingredients: item.ingredients }));
+  };
+  const ok = !detailProblem && !titleProblem && !categoryProblem && !hsnProblem && !sameSize && !tooMany && packs.length > 0 && problems.every((p) => !p);
   const show = (message: string | null) => (checked ? (message ?? undefined) : undefined);
 
   const save = async () => {
@@ -140,11 +148,12 @@ export function GroceryProductForm({ product, rules, canPhoto, onSave, onPhoto, 
       hsn: hsn || null,
       gstRateBps: gstBps(gst),
       status: live ? "live" : "hidden",
+      ...aboutBody(about),
     };
     const before = product ? packsKey(packsOf(product).filter((r) => !packProblem(r)).map(packInput)) : "";
     setSaving(true);
     try {
-      await onSave(body, !product || before !== packsKey(body.packs), photo?.blob ?? null);
+      await onSave(body, !product || before !== packsKey(body.packs), photos.map((p) => p.blob));
     } catch (err) {
       setFailure(formError(err).message);
     } finally {
@@ -181,9 +190,10 @@ export function GroceryProductForm({ product, rules, canPhoto, onSave, onPhoto, 
         </p>
       )}
 
-      <ProductPhoto product={product} canPhoto={canPhoto} pending={photo} onPending={setPhoto} onPhoto={onPhoto} onFailure={setFailure} where="store" />
+      <ProductPhotos product={product} canPhoto={canPhoto} pending={photos} onPending={setPhotos} actions={photoActions} onFailure={setFailure} where="store" />
 
       <h2 className={vendor.overline}>About it</h2>
+      {!product && categories && <StarterPicker onPick={fill} />}
       <Input label="Name" value={title} maxLength={TITLE_MAX} onChange={(e) => setTitle(e.target.value)} error={show(titleProblem)} placeholder="Toned milk" />
       <TextArea label="Description (optional)" value={description} onChange={setDescription} max={DESCRIPTION_MAX} placeholder="Brand, variety, how it’s packed…" />
       <label className={vendor.field}>
@@ -219,6 +229,7 @@ export function GroceryProductForm({ product, rules, canPhoto, onSave, onPhoto, 
           Fresh or perishable
         </Switch>
       </div>
+      <ProductAbout value={about} onChange={setAbout} always problem={show(detailProblem)} />
 
       <h2 className={vendor.overline}>Packs</h2>
       <p className={order.small}>Each size you sell, such as 500 g and 1 kg, with its own price, MRP and stock.</p>

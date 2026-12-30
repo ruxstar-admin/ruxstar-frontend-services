@@ -32,6 +32,7 @@ import {
   STORE_KIND,
   type StoreModule,
 } from "@/lib/store";
+import { contactSupport } from "@/lib/support";
 import { RateDelivery } from "@/components/reviews/RateDelivery";
 import shop from "@/components/shop/shop.module.css";
 import order from "@/components/shop/order.module.css";
@@ -56,8 +57,8 @@ function refundPreview(o: StoreOrder, picked: Map<string, number>, reason: Retur
   return { value, trip, amount: value - discount - trip };
 }
 
-/** Fresh groceries, and lines the store didn't have and refunded, can't go back. */
-const returnable = (o: StoreOrder) => o.lines.filter((l) => !l.perishable && !l.unavailable);
+/** Fresh groceries, items the shop doesn't take back, and lines the store didn't have and refunded, can't go back. */
+const returnable = (o: StoreOrder) => o.lines.filter((l) => !l.perishable && !l.noReturn && !l.unavailable);
 
 function ReturnForm({
   o,
@@ -103,7 +104,7 @@ function ReturnForm({
               : `Bring it back to the ${word}; nothing comes off the refund.`}
         </p>
       )}
-      {lines.length < o.lines.length && <p className={order.faint}>Fresh items, and items the store didn’t have, can’t be returned.</p>}
+      {lines.length < o.lines.length && <p className={order.faint}>The other items can’t be returned: they’re fresh, sold without returns, or weren’t in stock.</p>}
 
       {lines.length > 1 || (lines[0]?.quantity ?? 0) > 1 ? (
         <ul className={styles.stockList}>
@@ -312,6 +313,19 @@ function OrderView({ o, fresh, onChanged, module }: { o: StoreOrder; fresh: bool
             {o.returnUntil ? `Return items · ${leftText(o.returnUntil, now)}` : "Return items"}
           </Button>
         ))}
+
+      {!o.canReturn && o.whyNoReturn && (
+        <div className={order.news}>
+          <strong>This order can’t be returned</strong>
+          <p className={order.small}>{o.whyNoReturn}</p>
+          <p className={order.small}>
+            {"Did something arrive damaged or wrong? "}
+            <Link href={contactSupport("refunds", { type: "payment", id: o.id, label: `Order #${o.orderNo}` })} className={events.textLink}>
+              Tell Ruxstar support
+            </Link>
+          </p>
+        </div>
+      )}
 
       <section className={order.section}>
         <h2 className={order.overline}>Items</h2>

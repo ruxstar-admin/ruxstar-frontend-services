@@ -133,8 +133,38 @@ export interface Variant {
   sku: string | null;
   /** Grocery: the pack this variant is. */
   pack?: Pack;
+  /** Grocery: the price of one kg, litre or piece, to compare packs. */
+  perUnit?: { amount: number; per: string };
+}
+export type Diet = "veg" | "egg" | "non_veg";
+/** One size or pack on a product's card, to add it from a list. */
+export interface ProductChoice {
+  variantId: string;
+  options: ChosenOption[];
+  price: number;
+  mrp: number | null;
+  stock: number;
+}
+export interface Spec {
+  name: string;
+  value: string;
+}
+export type SellUnit = "piece" | "kg" | "g" | "litre" | "kilolitre" | "ml" | "pack" | "box" | "dozen" | "pair" | "set" | "metre" | "sq ft";
+/** What it's made of and how it's sold, as the product forms send it. */
+export interface ProductAboutInput {
+  diet?: Diet | null;
+  ingredients?: string[];
+  specs?: Spec[];
+  disclaimer?: string | null;
+  unit?: SellUnit | null;
+  /** This product can't be returned, whatever the shop's rule. */
+  noReturns?: boolean;
 }
 export interface ProductCard {
+  diet?: Diet;
+  /** What the price is for, such as kg. */
+  unit?: string;
+  choices?: ProductChoice[];
   id: string;
   title: string;
   photo: StorePhoto | null;
@@ -154,8 +184,15 @@ export interface ProductFilters {
   inStock?: boolean;
   /** Grocery only: an aisle's key. */
   category?: string;
+  diet?: Diet;
 }
 export interface ProductDetail extends ProductCard {
+  /** Every photo, the main one first; up to 4. */
+  photos?: ({ id: string } & StorePhoto)[];
+  ingredients?: string[];
+  specs?: Spec[];
+  disclaimer?: string | null;
+  noReturns?: boolean;
   description: string | null;
   options: ProductOption[];
   /** One per combination sold; a combination missing here isn't sold. */
@@ -270,6 +307,8 @@ export interface OrderLine {
   /** Grocery: the aisle and whether it's perishable, so it can't be returned. */
   category?: string;
   perishable?: boolean;
+  /** The shop doesn't take this item back. */
+  noReturn?: boolean;
   /** Grocery: the store didn't have it and refunded it. */
   unavailable?: boolean;
 }
@@ -378,6 +417,8 @@ export interface StoreOrder extends OrderFields {
   canCancel: boolean;
   /** Delivered, the shop takes returns and the window is open. */
   canReturn: boolean;
+  /** Delivered, and why it can't be returned. */
+  whyNoReturn?: string | null;
   reviewable: ReviewableProduct[];
   /** How the delivery itself went. */
   deliveryRating?: { stars: number; text: string | null } | null;
@@ -464,7 +505,7 @@ export interface VariantInput {
   stock: number;
   sku?: string | null;
 }
-export interface ProductInput {
+export interface ProductInput extends ProductAboutInput {
   title: string;
   description?: string | null;
   options?: ProductOption[];

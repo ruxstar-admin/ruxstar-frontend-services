@@ -9,13 +9,16 @@ import { usePages } from "@/components/social/use-pages";
 import { Fact } from "@/components/stays/pieces";
 import { ProductTile } from "@/components/store/cards";
 import { cartCount, useCart } from "@/components/store/cart";
+import { DietChips } from "@/components/store/DietMark";
 import { AisleChips, GroceryFacts } from "@/components/store/grocery";
+import { chooseMethod, useMethod } from "@/components/store/method";
+import { MethodChoice } from "@/components/store/MethodChoice";
 import { formError } from "@/lib/api/account";
 import { ApiError } from "@/lib/api/client";
 import { ratingLine } from "@/lib/api/reviews";
 import { coverGradient, initialOf, money } from "@/lib/api/shops";
 import type { Page } from "@/lib/api/social";
-import { STORE_API, type ProductCard, type StoreDetail } from "@/lib/api/store";
+import { STORE_API, type Diet, type ProductCard, type StoreDetail } from "@/lib/api/store";
 import { deliveryAreaLine, directionsUrl, feeLine, methodsLine, plural, STORE_KIND, storeTypeLabel, type StoreModule } from "@/lib/store";
 import social from "@/components/social/social.module.css";
 import shop from "@/components/shop/shop.module.css";
@@ -26,10 +29,10 @@ import styles from "@/components/store/store.module.css";
 const DEBOUNCE_MS = 300;
 const PAGE_SIZE = 24;
 
-function Products({ storeId, q, aisle, initial, module }: { storeId: string; q: string; aisle: string; initial?: Page<ProductCard>; module: StoreModule }) {
+function Products({ storeId, q, aisle, diet, initial, module }: { storeId: string; q: string; aisle: string; diet: Diet | ""; initial?: Page<ProductCard>; module: StoreModule }) {
   const load = useCallback(
-    (cursor?: string) => STORE_API[module].listProducts({ shop: storeId, ...(q ? { q } : {}), ...(aisle ? { category: aisle } : {}) }, cursor, PAGE_SIZE),
-    [storeId, q, aisle, module],
+    (cursor?: string) => STORE_API[module].listProducts({ shop: storeId, ...(q ? { q } : {}), ...(aisle ? { category: aisle } : {}), ...(diet ? { diet } : {}) }, cursor, PAGE_SIZE),
+    [storeId, q, aisle, diet, module],
   );
   const { items, loading, loadingMore, hasMore, moreFailed, error, more, reload } = usePages(load, initial);
   if (loading) {
@@ -52,7 +55,7 @@ function Products({ storeId, q, aisle, initial, module }: { storeId: string; q: 
     );
   }
   if (!items.length) {
-    return <p className={order.small}>{q ? "Nothing here matches. Try another word." : aisle ? "Nothing in this aisle yet." : "No products yet. Check back soon."}</p>;
+    return <p className={order.small}>{q ? "Nothing here matches. Try another word." : diet ? "Nothing here is marked that way. Try Any food." : aisle ? "Nothing in this aisle yet." : "No products yet. Check back soon."}</p>;
   }
   return (
     <>
@@ -86,6 +89,9 @@ function StoreView({ store, products, module }: { store: StoreDetail; products: 
   const [text, setText] = useState("");
   const [q, setQ] = useState("");
   const [aisle, setAisle] = useState("");
+  const [diet, setDiet] = useState<Diet | "">("");
+  const method = useMethod(store.id, store.setup);
+  const food = module === "grocery" || store.type === "bakery" || store.type === "grocery" || store.type === "general_store";
   const { setup } = store;
   const photos = store.photos;
   const inCart = cart?.shop.id === store.id ? cartCount(cart) : 0;
@@ -157,6 +163,8 @@ function StoreView({ store, products, module }: { store: StoreDetail; products: 
         </section>
       )}
 
+      {setup.delivery && setup.pickup && <MethodChoice shop={store} method={method} onChange={(m) => chooseMethod(store.id, m)} word={kind.word} />}
+
       <section className={order.section}>
         <div className={styles.searchRow}>
           <h2 className={order.overline}>{`Products · ${store.products}`}</h2>
@@ -177,7 +185,8 @@ function StoreView({ store, products, module }: { store: StoreDetail; products: 
           </label>
         )}
         {module === "grocery" && store.products > 0 && <AisleChips value={aisle} onChange={setAisle} />}
-        <Products key={`${q}|${aisle}`} storeId={store.id} q={q} aisle={aisle} module={module} initial={!q && !aisle && products ? products : undefined} />
+        {food && store.products > 0 && <DietChips value={diet} onChange={setDiet} />}
+        <Products key={`${q}|${aisle}|${diet}`} storeId={store.id} q={q} aisle={aisle} diet={diet} module={module} initial={!q && !aisle && !diet && products ? products : undefined} />
       </section>
 
       {inCart > 0 && (

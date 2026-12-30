@@ -12,6 +12,7 @@ import type {
   UnavailableInput,
 } from "./grocery-types";
 import type { Parcel } from "./orders";
+import type { paths } from "./schema";
 import type { MyReview, Review } from "./reviews";
 import type { Page } from "./social";
 import type {
@@ -239,6 +240,13 @@ function storeApi(module: StoreModule) {
 
     removeProductPhoto: (id: string) => one<VendorProduct>("DELETE", `${vendor}/products/${enc(id)}/photo`),
 
+    /** Adds one of up to 4 photos; the first is the main one. */
+    addProductPhoto: (id: string, file: Blob) => one<VendorProduct>("POST", `${vendor}/products/${enc(id)}/photos`, { file }),
+
+    makeMainPhoto: (id: string, photoId: string) => one<VendorProduct>("PUT", `${vendor}/products/${enc(id)}/photos/${enc(photoId)}/main`),
+
+    removeOnePhoto: (id: string, photoId: string) => one<VendorProduct>("DELETE", `${vendor}/products/${enc(id)}/photos/${enc(photoId)}`),
+
     // The desk: the owner, and team members with the module's permissions.
 
     deskStores: async () => (await list<DeskStore>(`${at}/desk/stores`)).items,
@@ -377,6 +385,10 @@ export const updateBanned = (bannedKey: string, body: { name?: string; words?: s
 // Grocery stores only: delivery windows, aisles, packs, and lines the store didn't have.
 
 export const groceryRules = () => one<GroceryRulesView>("GET", "/v1/grocery/rules");
+
+export type ProductStarters = paths["/v1/grocery/starters"]["get"]["responses"]["200"]["content"]["application/json"]["data"];
+/** Ready-made sweets, bakery items and groceries, and common ingredients, to fill in a new product. */
+export const productStarters = () => one<ProductStarters>("GET", "/v1/grocery/starters");
 
 export const groceryCategories = async () => (await list<GroceryCategory>("/v1/grocery/categories")).items;
 

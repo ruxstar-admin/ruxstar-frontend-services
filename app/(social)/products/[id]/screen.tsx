@@ -8,6 +8,7 @@ import { useMe } from "@/components/social/session";
 import { ListingReviews } from "@/components/reviews/ListingReviews";
 import { Fact, Stepper } from "@/components/stays/pieces";
 import { PriceTag, ProductPhoto } from "@/components/store/cards";
+import { DietMark } from "@/components/store/DietMark";
 import { CARTS, cartCount, MAX_QUANTITY, useCart } from "@/components/store/cart";
 import { aisleLabel, useGroceryCategories } from "@/components/store/grocery";
 import { formError } from "@/lib/api/account";
@@ -16,6 +17,7 @@ import { ratingLine, type Review } from "@/lib/api/reviews";
 import type { Page } from "@/lib/api/social";
 import { STORE_API, type ProductDetail } from "@/lib/api/store";
 import { findVariant, methodsLine, PERISHABLE_NOTE, plural, STORE_KIND, stockLine, valueInStock, valueSold, variantOptions, type StoreModule } from "@/lib/store";
+import { money } from "@/lib/api/shops";
 import shop from "@/components/shop/shop.module.css";
 import order from "@/components/shop/order.module.css";
 import events from "@/components/events/events.module.css";
@@ -67,6 +69,29 @@ function VariantPicker({ product, picked, onPick }: { product: ProductDetail; pi
         </fieldset>
       ))}
     </>
+  );
+}
+
+/** The product's photos: one large, and the others to tap. */
+function Photos({ product }: { product: ProductDetail }) {
+  const photos = product.photos ?? [];
+  const [at, setAt] = useState(0);
+  const shown = photos[at] ?? photos[0] ?? product.photo;
+  return (
+    <div className={styles.photos}>
+      <ProductPhoto photo={shown} title={product.title} eager className={styles.photo} out={!product.inStock} />
+      {photos.length > 1 && (
+        <ul className={styles.thumbs} aria-label="Photos">
+          {photos.map((p, i) => (
+            <li key={p.id}>
+              <button type="button" className={styles.thumbPick} aria-label={`Photo ${i + 1} of ${photos.length}`} aria-pressed={i === at} onClick={() => setAt(i)}>
+                <img src={p.url} width={64} height={64} alt="" loading="lazy" decoding="async" />
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
   );
 }
 
@@ -128,11 +153,13 @@ function ProductView({ product, reviews, module }: { product: ProductDetail; rev
         <Icon name="arrow-left" size={16} /> {product.business.name}
       </Link>
       <div className={styles.productTop}>
-        <ProductPhoto photo={product.photo} title={product.title} eager className={styles.photo} out={!product.inStock} />
+        <Photos product={product} />
         <div className={styles.picker}>
           <h1 className={events.eventTitle}>{product.title}</h1>
+          {product.diet && <DietMark diet={product.diet} word />}
           {product.rating.count > 0 && <p className={order.small}>{ratingLine(product.rating)}</p>}
-          {variant ? <PriceTag price={variant.price} mrp={variant.mrp} large /> : <PriceTag price={product.priceFrom} mrp={product.mrpFrom} from large />}
+          {variant ? <PriceTag price={variant.price} mrp={variant.mrp} large unit={product.unit} /> : <PriceTag price={product.priceFrom} mrp={product.mrpFrom} from large unit={product.unit} />}
+          {variant?.perUnit && <span className={order.faint}>{`${money(variant.perUnit.amount)} / ${variant.perUnit.per}`}</span>}
           {variant?.mrp && variant.mrp > variant.price && <span className={order.faint}>Inclusive of all taxes</span>}
           {left && <span className={stock > 0 ? styles.low : order.error}>{left}</span>}
 
@@ -200,6 +227,34 @@ function ProductView({ product, reviews, module }: { product: ProductDetail; rev
         <section className={order.section}>
           <h2 className={order.overline}>About this product</h2>
           <p className={shop.text}>{product.description}</p>
+        </section>
+      )}
+
+      {!!product.ingredients?.length && (
+        <section className={order.section}>
+          <h2 className={order.overline}>Ingredients</h2>
+          <p className={shop.text}>{product.ingredients.join(", ")}</p>
+        </section>
+      )}
+
+      {!!product.specs?.length && (
+        <section className={order.section}>
+          <h2 className={order.overline}>Details</h2>
+          <dl className={styles.specs}>
+            {product.specs.map((s) => (
+              <div key={s.name}>
+                <dt>{s.name}</dt>
+                <dd>{s.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )}
+
+      {product.disclaimer && (
+        <section className={order.section}>
+          <h2 className={order.overline}>Disclaimer</h2>
+          <p className={order.small}>{product.disclaimer}</p>
         </section>
       )}
 
