@@ -7,7 +7,7 @@ import { dayName, shortMoney, ticksFor, xOf, yOf } from "@/lib/vendor-money";
 import styles from "./earnings.module.css";
 
 const HEIGHT = 180;
-const LEFT = 52;
+const LEFT = 64;
 const PAD = 8;
 
 const SERIES = [
