@@ -102,12 +102,12 @@ type HeldModule = (typeof HELD_MODULES)[number];
 const heldModule = (value?: string): HeldModule | undefined => (value && (HELD_MODULES as readonly string[]).includes(value) ? (value as HeldModule) : undefined);
 
 export const heldOrders = async (orderNo: number | undefined, cursor?: string, balances?: { module?: string }) => {
-  const module = heldModule(balances?.module);
+  const only = heldModule(balances?.module);
   return toPage(
     await signedIn(() =>
       unwrap(
         api.GET("/v1/ruxstar/held-orders", {
-          params: { query: { ...(balances ? { balances: true, ...(module ? { module } : {}) } : {}), ...(orderNo ? { orderNo } : {}), cursor } },
+          params: { query: { ...(balances ? { balances: true, ...(only ? { module: only } : {}) } : {}), ...(orderNo ? { orderNo } : {}), cursor } },
         }),
       ),
     ),
