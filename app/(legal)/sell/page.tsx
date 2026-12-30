@@ -36,7 +36,7 @@ export default async function SellPage() {
       <h1 className={styles.title}>Sell on Ruxstar</h1>
       <p className={styles.lede}>Take orders and bookings online, see every payment, and get paid to your bank. Here is who can sell, what you need and what it costs.</p>
       <p>
-        <ButtonLink href="/signup?next=%2Fvendor%2Fbusinesses%2Fnew" size="lg">
+        <ButtonLink href="/signup?next=%2Fvendor%2Fbusinesses%2Fnew" size="lg" data-button>
           Create an account
         </ButtonLink>
       </p>
@@ -73,8 +73,8 @@ export default async function SellPage() {
         <li>Signing up and listing are free.</li>
         <li>
           Ruxstar keeps a commission from each sale.
-          {terms ? ` For print shops it is ${terms.commissionBps / 100}% of your price now.` : ""} For other kinds of business, <Link href="/contact">ask us</Link> for the rate before
-          you start. Each sale in your portal shows what we kept.
+          {terms ? ` For print shops it is ${terms.commissionBps / 100}% of your price now. For other kinds of business, ` : " "}
+          <Link href="/contact">{terms ? "ask us" : "Ask us"}</Link> for the rate before you start. Each sale in your portal shows what we kept.
         </li>
         {terms && <li>{`You can withdraw from ${rupees(terms.minPayout)}. Each withdrawal costs ${rupees(terms.payoutFee)}.`}</li>}
         <li>Customers may pay Ruxstar a small platform fee on top of your price. It isn&apos;t taken from you.</li>

@@ -58,7 +58,8 @@
 }
 
 .article h2 + p,
-.article h2 + ul {
+.article h2 + ul,
+.article h2 + ol {
   margin-top: var(--space-3);
 }
 
@@ -76,7 +77,7 @@
   padding-left: 1.25em;
 }
 
-.article a {
+.article a:not([data-button]) {
   color: var(--ink);
   font-weight: 600;
   text-decoration: underline dotted;
