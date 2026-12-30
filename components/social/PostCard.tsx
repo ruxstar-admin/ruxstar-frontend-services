@@ -11,9 +11,12 @@ import { deletePost, editPost, POST_TEXT_MAX, REPORT_REASONS, reportPost, setAnn
 import { listingOf } from "@/lib/listings";
 import { ago, compact, exact } from "@/lib/time";
 import { Mentions } from "./Mentions";
+import { OfferLine } from "./OfferLine";
 import { PostPhotos } from "./PostPhotos";
+import { PostResults } from "./PostResults";
 import { PostText } from "./PostText";
 import { useMe, useOnSignedOut, useSignInFirst } from "./session";
+import { useSeen } from "./use-seen";
 import styles from "./PostCard.module.css";
 
 interface PostCardProps {
@@ -296,6 +299,7 @@ export const PostCard = memo(function PostCard({ post, onChange, onRemove, eager
   const [sharing, setSharing] = useState(false);
   const { author } = post;
   const listing = post.business && listingOf(post.business);
+  const seen = useSeen(post.business && !post.mine ? post.id : null);
 
   const toggle = async (kind: "like" | "save") => {
     if (me === null) return signInFirst();
@@ -338,7 +342,7 @@ export const PostCard = memo(function PostCard({ post, onChange, onRemove, eager
   };
 
   return (
-    <article className={styles.card} aria-labelledby={`post-${post.id}`}>
+    <article ref={seen} className={styles.card} aria-labelledby={`post-${post.id}`}>
       <header className={styles.head}>
         <Link href={`/u/${author.username}`} className={styles.author}>
           <Avatar name={author.name} url={author.avatarUrl} size={44} />
@@ -410,7 +414,7 @@ export const PostCard = memo(function PostCard({ post, onChange, onRemove, eager
               <span>{post.business.name}</span>
             </span>
           )}
-          {post.business.orderable ? (
+          {post.offer ? null : post.business.orderable ? (
             <ButtonLink href={`/b/${post.business.id}/order`} icon={<Icon name="print" size={18} />}>
               Order
             </ButtonLink>
@@ -423,6 +427,9 @@ export const PostCard = memo(function PostCard({ post, onChange, onRemove, eager
           )}
         </div>
       )}
+
+      {post.business && post.offer && <OfferLine key={post.offer.id} post={post} offer={post.offer} />}
+      {post.business && post.mine && <PostResults postId={post.id} />}
 
       {post.event && (
         <div className={styles.business}>

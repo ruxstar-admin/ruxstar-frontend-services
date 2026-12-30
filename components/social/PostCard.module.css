@@ -350,3 +350,189 @@ a.businessName:hover span {
 .community:hover {
   text-decoration: underline;
 }
+
+.offer,
+.results,
+.tagged,
+.tagPicker,
+.shop {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.offer,
+.tagged,
+.tagPicker {
+  padding: var(--space-3);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+}
+
+.offerItem {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  min-width: 0;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.offerPhoto {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  overflow: hidden;
+  color: var(--ink-3);
+  background: var(--raised);
+  border-radius: var(--radius-control);
+}
+
+.offerPhoto img,
+.shopPhoto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.offerText {
+  display: grid;
+  flex: 1;
+  gap: 2px;
+  min-width: 0;
+  font: 500 14px/20px var(--font);
+  overflow-wrap: anywhere;
+}
+
+.offerNote,
+.results p,
+.tagPicker p,
+.shop p {
+  margin: 0;
+  font: 500 13px/18px var(--font);
+  color: var(--ink-3);
+}
+
+.offerWhy {
+  color: var(--warning);
+}
+
+.offerButtons,
+.buy,
+.shopBar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.offerButtons {
+  justify-content: flex-end;
+}
+
+.buy select {
+  flex: 1 1 140px;
+}
+
+.offerCart > div {
+  padding: 0;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.facts dt {
+  font: 500 13px/18px var(--font);
+  color: var(--ink-3);
+}
+
+.facts dd {
+  margin: 0;
+  font: 600 18px/24px var(--font);
+}
+
+.tagPicker summary {
+  min-height: 24px;
+  font: 600 14px/24px var(--font);
+  cursor: pointer;
+}
+
+.tagPicker ul {
+  max-height: 260px;
+  padding: 0;
+  margin: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.tagPicker li button {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  justify-content: space-between;
+  width: 100%;
+  min-height: 44px;
+  padding: var(--space-2);
+  font: 500 14px/20px var(--font);
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  border-radius: var(--radius-control);
+}
+
+.tagPicker li button:hover {
+  background: var(--raised);
+}
+
+.tagRemove {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  color: var(--ink-3);
+  cursor: pointer;
+  background: none;
+  border: 0;
+}
+
+.shop {
+  padding: var(--space-4) 0;
+}
+
+.shop h2 {
+  margin: 0;
+  font: 600 16px/24px var(--font);
+}
+
+.shopBar input {
+  flex: 1 1 180px;
+}
+
+.shopItem {
+  display: grid;
+  gap: 4px;
+  align-content: start;
+  padding-bottom: var(--space-3);
+  font: 500 14px/20px var(--font);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.shopPhoto {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  overflow: hidden;
+  color: var(--ink-3);
+  background: var(--raised);
+  border-radius: var(--radius-card);
+}

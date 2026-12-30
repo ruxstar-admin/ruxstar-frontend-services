@@ -5075,6 +5075,309 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/social/businesses/{id}/offers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * What a business sells now, up to 60, the newest first
+         * @description No sign-in needed. Empty while the business is closed to customers. Events are linked with `eventId`, so an organiser has none.
+         */
+        get: {
+            parameters: {
+                query?: {
+                    q?: string;
+                };
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                items: {
+                                    /** @description The item: a product, course, property, ground, gig, venue, gym or service id; for a print shop, the product's key */
+                                    id: string;
+                                    /** @description MongoDB ObjectId as hex */
+                                    page: string;
+                                    title: string;
+                                    photo: {
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                    } | null;
+                                    /** @description The lowest price now */
+                                    price: number | null;
+                                    mrp: number | null;
+                                    per: "page" | "unit" | "month" | "night" | "slot" | "session" | null;
+                                    /** @description Live reviews */
+                                    rating: {
+                                        /** @description To one decimal; null until there are 3 reviews */
+                                        average: number | null;
+                                        count: number;
+                                    };
+                                    available: boolean;
+                                    /** @description Why it can't be bought or booked now */
+                                    whyNot: string | null;
+                                    /** @description The buttons that work for it */
+                                    actions: ("buy" | "cart" | "customize" | "enroll" | "demo" | "rooms" | "slot" | "hire" | "book" | "dates" | "join")[];
+                                    /** @description Local shops and groceries: the product's card, with its choices */
+                                    product: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        title: string;
+                                        photo: {
+                                            url: string;
+                                            width: number;
+                                            height: number;
+                                        } | null;
+                                        business: {
+                                            /** @description MongoDB ObjectId as hex */
+                                            id: string;
+                                            name: string;
+                                        };
+                                        city: string;
+                                        /** @description Amount in paise */
+                                        priceFrom: number;
+                                        /** @description The MRP of the cheapest variant */
+                                        mrpFrom: number | null;
+                                        /** @description Some variant has stock */
+                                        inStock: boolean;
+                                        /** @description Live reviews */
+                                        rating: {
+                                            /** @description To one decimal; null until there are 3 reviews */
+                                            average: number | null;
+                                            count: number;
+                                        };
+                                        /** @description Grocery products only */
+                                        grocery?: {
+                                            /** @description A key of the grocery categories */
+                                            category: string;
+                                            /** @description Fresh or perishable: it can't be returned */
+                                            perishable: boolean;
+                                        };
+                                        /** @description Vegetarian, has egg, or non-vegetarian */
+                                        diet?: "veg" | "egg" | "non_veg";
+                                        /** @description What the price is for, such as kg */
+                                        unit?: string;
+                                        /** @description Every size or pack sold, to add it to the cart from a list */
+                                        choices?: {
+                                            /** @description MongoDB ObjectId as hex */
+                                            variantId: string;
+                                            options: {
+                                                name: string;
+                                                value: string;
+                                            }[];
+                                            /** @description Amount in paise */
+                                            price: number;
+                                            mrp: number | null;
+                                            stock: number;
+                                        }[];
+                                    } | null;
+                                }[];
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/social/posts/seen": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Count that business posts were seen, or that their item or shop was opened
+         * @description No sign-in needed. `device` is the random code made for this device. The author's own aren't counted, nor are personal posts.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        device: string;
+                        /** @description The post was seen, its item was opened, or its shop was */
+                        what: "view" | "product" | "shop";
+                        posts: string[];
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @enum {boolean} */
+                                done: true;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/social/posts/{id}/stats": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * What one of your business posts led to
+         * @description For the owner, and team members with "Post as the business".
+         */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /**
+                                 * Format: date-time
+                                 * @description When the post went up, or when Ruxstar started counting, if later
+                                 */
+                                since: string;
+                                /** @description People or devices that saw it */
+                                views: number;
+                                productClicks: number;
+                                shopVisits: number;
+                                /** @description Orders and bookings at this business within 7 days of the customer opening it from this post. Each counts once, for the last post they opened; refunded in full, not at all */
+                                orders: number;
+                                /** @description Amount in paise */
+                                earned: number;
+                                /** @description Customers who bought, as a percent of the people who opened the item or shop. Null before anyone did */
+                                conversion: number | null;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/social/chats": {
         parameters: {
             query?: never;
@@ -21892,6 +22195,89 @@ export interface paths {
                                     startsAt: string;
                                     status: "open" | "sold_out" | "ended" | "cancelled";
                                 } | null;
+                                /** @description What the business sells that it is about, at today's price and stock. Null when there is none, or it's no longer sold */
+                                offer?: {
+                                    /** @description The item: a product, course, property, ground, gig, venue, gym or service id; for a print shop, the product's key */
+                                    id: string;
+                                    /** @description MongoDB ObjectId as hex */
+                                    page: string;
+                                    title: string;
+                                    photo: {
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                    } | null;
+                                    /** @description The lowest price now */
+                                    price: number | null;
+                                    mrp: number | null;
+                                    per: "page" | "unit" | "month" | "night" | "slot" | "session" | null;
+                                    /** @description Live reviews */
+                                    rating: {
+                                        /** @description To one decimal; null until there are 3 reviews */
+                                        average: number | null;
+                                        count: number;
+                                    };
+                                    available: boolean;
+                                    /** @description Why it can't be bought or booked now */
+                                    whyNot: string | null;
+                                    /** @description The buttons that work for it */
+                                    actions: ("buy" | "cart" | "customize" | "enroll" | "demo" | "rooms" | "slot" | "hire" | "book" | "dates" | "join")[];
+                                    /** @description Local shops and groceries: the product's card, with its choices */
+                                    product: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        title: string;
+                                        photo: {
+                                            url: string;
+                                            width: number;
+                                            height: number;
+                                        } | null;
+                                        business: {
+                                            /** @description MongoDB ObjectId as hex */
+                                            id: string;
+                                            name: string;
+                                        };
+                                        city: string;
+                                        /** @description Amount in paise */
+                                        priceFrom: number;
+                                        /** @description The MRP of the cheapest variant */
+                                        mrpFrom: number | null;
+                                        /** @description Some variant has stock */
+                                        inStock: boolean;
+                                        /** @description Live reviews */
+                                        rating: {
+                                            /** @description To one decimal; null until there are 3 reviews */
+                                            average: number | null;
+                                            count: number;
+                                        };
+                                        /** @description Grocery products only */
+                                        grocery?: {
+                                            /** @description A key of the grocery categories */
+                                            category: string;
+                                            /** @description Fresh or perishable: it can't be returned */
+                                            perishable: boolean;
+                                        };
+                                        /** @description Vegetarian, has egg, or non-vegetarian */
+                                        diet?: "veg" | "egg" | "non_veg";
+                                        /** @description What the price is for, such as kg */
+                                        unit?: string;
+                                        /** @description Every size or pack sold, to add it to the cart from a list */
+                                        choices?: {
+                                            /** @description MongoDB ObjectId as hex */
+                                            variantId: string;
+                                            options: {
+                                                name: string;
+                                                value: string;
+                                            }[];
+                                            /** @description Amount in paise */
+                                            price: number;
+                                            mrp: number | null;
+                                            stock: number;
+                                        }[];
+                                    } | null;
+                                    /** @description The one button a post shows for its item */
+                                    action: "buy" | "cart" | "customize" | "enroll" | "demo" | "rooms" | "slot" | "hire" | "book" | "dates" | "join";
+                                } | null;
                             }[];
                             meta: {
                                 requestId: string;
@@ -22029,6 +22415,89 @@ export interface paths {
                                     startsAt: string;
                                     status: "open" | "sold_out" | "ended" | "cancelled";
                                 } | null;
+                                /** @description What the business sells that it is about, at today's price and stock. Null when there is none, or it's no longer sold */
+                                offer?: {
+                                    /** @description The item: a product, course, property, ground, gig, venue, gym or service id; for a print shop, the product's key */
+                                    id: string;
+                                    /** @description MongoDB ObjectId as hex */
+                                    page: string;
+                                    title: string;
+                                    photo: {
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                    } | null;
+                                    /** @description The lowest price now */
+                                    price: number | null;
+                                    mrp: number | null;
+                                    per: "page" | "unit" | "month" | "night" | "slot" | "session" | null;
+                                    /** @description Live reviews */
+                                    rating: {
+                                        /** @description To one decimal; null until there are 3 reviews */
+                                        average: number | null;
+                                        count: number;
+                                    };
+                                    available: boolean;
+                                    /** @description Why it can't be bought or booked now */
+                                    whyNot: string | null;
+                                    /** @description The buttons that work for it */
+                                    actions: ("buy" | "cart" | "customize" | "enroll" | "demo" | "rooms" | "slot" | "hire" | "book" | "dates" | "join")[];
+                                    /** @description Local shops and groceries: the product's card, with its choices */
+                                    product: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        title: string;
+                                        photo: {
+                                            url: string;
+                                            width: number;
+                                            height: number;
+                                        } | null;
+                                        business: {
+                                            /** @description MongoDB ObjectId as hex */
+                                            id: string;
+                                            name: string;
+                                        };
+                                        city: string;
+                                        /** @description Amount in paise */
+                                        priceFrom: number;
+                                        /** @description The MRP of the cheapest variant */
+                                        mrpFrom: number | null;
+                                        /** @description Some variant has stock */
+                                        inStock: boolean;
+                                        /** @description Live reviews */
+                                        rating: {
+                                            /** @description To one decimal; null until there are 3 reviews */
+                                            average: number | null;
+                                            count: number;
+                                        };
+                                        /** @description Grocery products only */
+                                        grocery?: {
+                                            /** @description A key of the grocery categories */
+                                            category: string;
+                                            /** @description Fresh or perishable: it can't be returned */
+                                            perishable: boolean;
+                                        };
+                                        /** @description Vegetarian, has egg, or non-vegetarian */
+                                        diet?: "veg" | "egg" | "non_veg";
+                                        /** @description What the price is for, such as kg */
+                                        unit?: string;
+                                        /** @description Every size or pack sold, to add it to the cart from a list */
+                                        choices?: {
+                                            /** @description MongoDB ObjectId as hex */
+                                            variantId: string;
+                                            options: {
+                                                name: string;
+                                                value: string;
+                                            }[];
+                                            /** @description Amount in paise */
+                                            price: number;
+                                            mrp: number | null;
+                                            stock: number;
+                                        }[];
+                                    } | null;
+                                    /** @description The one button a post shows for its item */
+                                    action: "buy" | "cart" | "customize" | "enroll" | "demo" | "rooms" | "slot" | "hire" | "book" | "dates" | "join";
+                                } | null;
                             }[];
                             meta: {
                                 requestId: string;
@@ -22165,6 +22634,89 @@ export interface paths {
                                     /** Format: date-time */
                                     startsAt: string;
                                     status: "open" | "sold_out" | "ended" | "cancelled";
+                                } | null;
+                                /** @description What the business sells that it is about, at today's price and stock. Null when there is none, or it's no longer sold */
+                                offer?: {
+                                    /** @description The item: a product, course, property, ground, gig, venue, gym or service id; for a print shop, the product's key */
+                                    id: string;
+                                    /** @description MongoDB ObjectId as hex */
+                                    page: string;
+                                    title: string;
+                                    photo: {
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                    } | null;
+                                    /** @description The lowest price now */
+                                    price: number | null;
+                                    mrp: number | null;
+                                    per: "page" | "unit" | "month" | "night" | "slot" | "session" | null;
+                                    /** @description Live reviews */
+                                    rating: {
+                                        /** @description To one decimal; null until there are 3 reviews */
+                                        average: number | null;
+                                        count: number;
+                                    };
+                                    available: boolean;
+                                    /** @description Why it can't be bought or booked now */
+                                    whyNot: string | null;
+                                    /** @description The buttons that work for it */
+                                    actions: ("buy" | "cart" | "customize" | "enroll" | "demo" | "rooms" | "slot" | "hire" | "book" | "dates" | "join")[];
+                                    /** @description Local shops and groceries: the product's card, with its choices */
+                                    product: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        title: string;
+                                        photo: {
+                                            url: string;
+                                            width: number;
+                                            height: number;
+                                        } | null;
+                                        business: {
+                                            /** @description MongoDB ObjectId as hex */
+                                            id: string;
+                                            name: string;
+                                        };
+                                        city: string;
+                                        /** @description Amount in paise */
+                                        priceFrom: number;
+                                        /** @description The MRP of the cheapest variant */
+                                        mrpFrom: number | null;
+                                        /** @description Some variant has stock */
+                                        inStock: boolean;
+                                        /** @description Live reviews */
+                                        rating: {
+                                            /** @description To one decimal; null until there are 3 reviews */
+                                            average: number | null;
+                                            count: number;
+                                        };
+                                        /** @description Grocery products only */
+                                        grocery?: {
+                                            /** @description A key of the grocery categories */
+                                            category: string;
+                                            /** @description Fresh or perishable: it can't be returned */
+                                            perishable: boolean;
+                                        };
+                                        /** @description Vegetarian, has egg, or non-vegetarian */
+                                        diet?: "veg" | "egg" | "non_veg";
+                                        /** @description What the price is for, such as kg */
+                                        unit?: string;
+                                        /** @description Every size or pack sold, to add it to the cart from a list */
+                                        choices?: {
+                                            /** @description MongoDB ObjectId as hex */
+                                            variantId: string;
+                                            options: {
+                                                name: string;
+                                                value: string;
+                                            }[];
+                                            /** @description Amount in paise */
+                                            price: number;
+                                            mrp: number | null;
+                                            stock: number;
+                                        }[];
+                                    } | null;
+                                    /** @description The one button a post shows for its item */
+                                    action: "buy" | "cart" | "customize" | "enroll" | "demo" | "rooms" | "slot" | "hire" | "book" | "dates" | "join";
                                 } | null;
                             }[];
                             meta: {
@@ -22306,10 +22858,169 @@ export interface paths {
                                     startsAt: string;
                                     status: "open" | "sold_out" | "ended" | "cancelled";
                                 } | null;
+                                /** @description What the business sells that it is about, at today's price and stock. Null when there is none, or it's no longer sold */
+                                offer?: {
+                                    /** @description The item: a product, course, property, ground, gig, venue, gym or service id; for a print shop, the product's key */
+                                    id: string;
+                                    /** @description MongoDB ObjectId as hex */
+                                    page: string;
+                                    title: string;
+                                    photo: {
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                    } | null;
+                                    /** @description The lowest price now */
+                                    price: number | null;
+                                    mrp: number | null;
+                                    per: "page" | "unit" | "month" | "night" | "slot" | "session" | null;
+                                    /** @description Live reviews */
+                                    rating: {
+                                        /** @description To one decimal; null until there are 3 reviews */
+                                        average: number | null;
+                                        count: number;
+                                    };
+                                    available: boolean;
+                                    /** @description Why it can't be bought or booked now */
+                                    whyNot: string | null;
+                                    /** @description The buttons that work for it */
+                                    actions: ("buy" | "cart" | "customize" | "enroll" | "demo" | "rooms" | "slot" | "hire" | "book" | "dates" | "join")[];
+                                    /** @description Local shops and groceries: the product's card, with its choices */
+                                    product: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        title: string;
+                                        photo: {
+                                            url: string;
+                                            width: number;
+                                            height: number;
+                                        } | null;
+                                        business: {
+                                            /** @description MongoDB ObjectId as hex */
+                                            id: string;
+                                            name: string;
+                                        };
+                                        city: string;
+                                        /** @description Amount in paise */
+                                        priceFrom: number;
+                                        /** @description The MRP of the cheapest variant */
+                                        mrpFrom: number | null;
+                                        /** @description Some variant has stock */
+                                        inStock: boolean;
+                                        /** @description Live reviews */
+                                        rating: {
+                                            /** @description To one decimal; null until there are 3 reviews */
+                                            average: number | null;
+                                            count: number;
+                                        };
+                                        /** @description Grocery products only */
+                                        grocery?: {
+                                            /** @description A key of the grocery categories */
+                                            category: string;
+                                            /** @description Fresh or perishable: it can't be returned */
+                                            perishable: boolean;
+                                        };
+                                        /** @description Vegetarian, has egg, or non-vegetarian */
+                                        diet?: "veg" | "egg" | "non_veg";
+                                        /** @description What the price is for, such as kg */
+                                        unit?: string;
+                                        /** @description Every size or pack sold, to add it to the cart from a list */
+                                        choices?: {
+                                            /** @description MongoDB ObjectId as hex */
+                                            variantId: string;
+                                            options: {
+                                                name: string;
+                                                value: string;
+                                            }[];
+                                            /** @description Amount in paise */
+                                            price: number;
+                                            mrp: number | null;
+                                            stock: number;
+                                        }[];
+                                    } | null;
+                                    /** @description The one button a post shows for its item */
+                                    action: "buy" | "cart" | "customize" | "enroll" | "demo" | "rooms" | "slot" | "hire" | "book" | "dates" | "join";
+                                } | null;
                             }[];
                             meta: {
                                 requestId: string;
                                 nextCursor: string | null;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/social/users/{ref}/businesses": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Someone's businesses that are open to customers, the oldest first
+         * @description No sign-in needed. For the Business tab of a profile: what each sells is at GET /businesses/{id}/offers.
+         */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description A username, or a user id */
+                    ref: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                items: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    module: "pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "grocery" | "gigs" | "salon" | "clinic" | "halls" | "gym";
+                                    /** @description A live print shop: show Order, which opens its order page */
+                                    orderable: boolean;
+                                    /** @description The id of its public page in its module (the ground, course, gym and so on), while people can open it. Null when it is closed, or has more than one page. */
+                                    listing: string | null;
+                                }[];
+                            };
+                            meta: {
+                                requestId: string;
                             };
                         };
                     };
@@ -22436,6 +23147,89 @@ export interface paths {
                                     /** Format: date-time */
                                     startsAt: string;
                                     status: "open" | "sold_out" | "ended" | "cancelled";
+                                } | null;
+                                /** @description What the business sells that it is about, at today's price and stock. Null when there is none, or it's no longer sold */
+                                offer?: {
+                                    /** @description The item: a product, course, property, ground, gig, venue, gym or service id; for a print shop, the product's key */
+                                    id: string;
+                                    /** @description MongoDB ObjectId as hex */
+                                    page: string;
+                                    title: string;
+                                    photo: {
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                    } | null;
+                                    /** @description The lowest price now */
+                                    price: number | null;
+                                    mrp: number | null;
+                                    per: "page" | "unit" | "month" | "night" | "slot" | "session" | null;
+                                    /** @description Live reviews */
+                                    rating: {
+                                        /** @description To one decimal; null until there are 3 reviews */
+                                        average: number | null;
+                                        count: number;
+                                    };
+                                    available: boolean;
+                                    /** @description Why it can't be bought or booked now */
+                                    whyNot: string | null;
+                                    /** @description The buttons that work for it */
+                                    actions: ("buy" | "cart" | "customize" | "enroll" | "demo" | "rooms" | "slot" | "hire" | "book" | "dates" | "join")[];
+                                    /** @description Local shops and groceries: the product's card, with its choices */
+                                    product: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        title: string;
+                                        photo: {
+                                            url: string;
+                                            width: number;
+                                            height: number;
+                                        } | null;
+                                        business: {
+                                            /** @description MongoDB ObjectId as hex */
+                                            id: string;
+                                            name: string;
+                                        };
+                                        city: string;
+                                        /** @description Amount in paise */
+                                        priceFrom: number;
+                                        /** @description The MRP of the cheapest variant */
+                                        mrpFrom: number | null;
+                                        /** @description Some variant has stock */
+                                        inStock: boolean;
+                                        /** @description Live reviews */
+                                        rating: {
+                                            /** @description To one decimal; null until there are 3 reviews */
+                                            average: number | null;
+                                            count: number;
+                                        };
+                                        /** @description Grocery products only */
+                                        grocery?: {
+                                            /** @description A key of the grocery categories */
+                                            category: string;
+                                            /** @description Fresh or perishable: it can't be returned */
+                                            perishable: boolean;
+                                        };
+                                        /** @description Vegetarian, has egg, or non-vegetarian */
+                                        diet?: "veg" | "egg" | "non_veg";
+                                        /** @description What the price is for, such as kg */
+                                        unit?: string;
+                                        /** @description Every size or pack sold, to add it to the cart from a list */
+                                        choices?: {
+                                            /** @description MongoDB ObjectId as hex */
+                                            variantId: string;
+                                            options: {
+                                                name: string;
+                                                value: string;
+                                            }[];
+                                            /** @description Amount in paise */
+                                            price: number;
+                                            mrp: number | null;
+                                            stock: number;
+                                        }[];
+                                    } | null;
+                                    /** @description The one button a post shows for its item */
+                                    action: "buy" | "cart" | "customize" | "enroll" | "demo" | "rooms" | "slot" | "hire" | "book" | "dates" | "join";
                                 } | null;
                             }[];
                             meta: {
@@ -22570,6 +23364,89 @@ export interface paths {
                                     /** Format: date-time */
                                     startsAt: string;
                                     status: "open" | "sold_out" | "ended" | "cancelled";
+                                } | null;
+                                /** @description What the business sells that it is about, at today's price and stock. Null when there is none, or it's no longer sold */
+                                offer?: {
+                                    /** @description The item: a product, course, property, ground, gig, venue, gym or service id; for a print shop, the product's key */
+                                    id: string;
+                                    /** @description MongoDB ObjectId as hex */
+                                    page: string;
+                                    title: string;
+                                    photo: {
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                    } | null;
+                                    /** @description The lowest price now */
+                                    price: number | null;
+                                    mrp: number | null;
+                                    per: "page" | "unit" | "month" | "night" | "slot" | "session" | null;
+                                    /** @description Live reviews */
+                                    rating: {
+                                        /** @description To one decimal; null until there are 3 reviews */
+                                        average: number | null;
+                                        count: number;
+                                    };
+                                    available: boolean;
+                                    /** @description Why it can't be bought or booked now */
+                                    whyNot: string | null;
+                                    /** @description The buttons that work for it */
+                                    actions: ("buy" | "cart" | "customize" | "enroll" | "demo" | "rooms" | "slot" | "hire" | "book" | "dates" | "join")[];
+                                    /** @description Local shops and groceries: the product's card, with its choices */
+                                    product: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        title: string;
+                                        photo: {
+                                            url: string;
+                                            width: number;
+                                            height: number;
+                                        } | null;
+                                        business: {
+                                            /** @description MongoDB ObjectId as hex */
+                                            id: string;
+                                            name: string;
+                                        };
+                                        city: string;
+                                        /** @description Amount in paise */
+                                        priceFrom: number;
+                                        /** @description The MRP of the cheapest variant */
+                                        mrpFrom: number | null;
+                                        /** @description Some variant has stock */
+                                        inStock: boolean;
+                                        /** @description Live reviews */
+                                        rating: {
+                                            /** @description To one decimal; null until there are 3 reviews */
+                                            average: number | null;
+                                            count: number;
+                                        };
+                                        /** @description Grocery products only */
+                                        grocery?: {
+                                            /** @description A key of the grocery categories */
+                                            category: string;
+                                            /** @description Fresh or perishable: it can't be returned */
+                                            perishable: boolean;
+                                        };
+                                        /** @description Vegetarian, has egg, or non-vegetarian */
+                                        diet?: "veg" | "egg" | "non_veg";
+                                        /** @description What the price is for, such as kg */
+                                        unit?: string;
+                                        /** @description Every size or pack sold, to add it to the cart from a list */
+                                        choices?: {
+                                            /** @description MongoDB ObjectId as hex */
+                                            variantId: string;
+                                            options: {
+                                                name: string;
+                                                value: string;
+                                            }[];
+                                            /** @description Amount in paise */
+                                            price: number;
+                                            mrp: number | null;
+                                            stock: number;
+                                        }[];
+                                    } | null;
+                                    /** @description The one button a post shows for its item */
+                                    action: "buy" | "cart" | "customize" | "enroll" | "demo" | "rooms" | "slot" | "hire" | "book" | "dates" | "join";
                                 } | null;
                             };
                             meta: {
@@ -22751,6 +23628,89 @@ export interface paths {
                                     startsAt: string;
                                     status: "open" | "sold_out" | "ended" | "cancelled";
                                 } | null;
+                                /** @description What the business sells that it is about, at today's price and stock. Null when there is none, or it's no longer sold */
+                                offer?: {
+                                    /** @description The item: a product, course, property, ground, gig, venue, gym or service id; for a print shop, the product's key */
+                                    id: string;
+                                    /** @description MongoDB ObjectId as hex */
+                                    page: string;
+                                    title: string;
+                                    photo: {
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                    } | null;
+                                    /** @description The lowest price now */
+                                    price: number | null;
+                                    mrp: number | null;
+                                    per: "page" | "unit" | "month" | "night" | "slot" | "session" | null;
+                                    /** @description Live reviews */
+                                    rating: {
+                                        /** @description To one decimal; null until there are 3 reviews */
+                                        average: number | null;
+                                        count: number;
+                                    };
+                                    available: boolean;
+                                    /** @description Why it can't be bought or booked now */
+                                    whyNot: string | null;
+                                    /** @description The buttons that work for it */
+                                    actions: ("buy" | "cart" | "customize" | "enroll" | "demo" | "rooms" | "slot" | "hire" | "book" | "dates" | "join")[];
+                                    /** @description Local shops and groceries: the product's card, with its choices */
+                                    product: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        title: string;
+                                        photo: {
+                                            url: string;
+                                            width: number;
+                                            height: number;
+                                        } | null;
+                                        business: {
+                                            /** @description MongoDB ObjectId as hex */
+                                            id: string;
+                                            name: string;
+                                        };
+                                        city: string;
+                                        /** @description Amount in paise */
+                                        priceFrom: number;
+                                        /** @description The MRP of the cheapest variant */
+                                        mrpFrom: number | null;
+                                        /** @description Some variant has stock */
+                                        inStock: boolean;
+                                        /** @description Live reviews */
+                                        rating: {
+                                            /** @description To one decimal; null until there are 3 reviews */
+                                            average: number | null;
+                                            count: number;
+                                        };
+                                        /** @description Grocery products only */
+                                        grocery?: {
+                                            /** @description A key of the grocery categories */
+                                            category: string;
+                                            /** @description Fresh or perishable: it can't be returned */
+                                            perishable: boolean;
+                                        };
+                                        /** @description Vegetarian, has egg, or non-vegetarian */
+                                        diet?: "veg" | "egg" | "non_veg";
+                                        /** @description What the price is for, such as kg */
+                                        unit?: string;
+                                        /** @description Every size or pack sold, to add it to the cart from a list */
+                                        choices?: {
+                                            /** @description MongoDB ObjectId as hex */
+                                            variantId: string;
+                                            options: {
+                                                name: string;
+                                                value: string;
+                                            }[];
+                                            /** @description Amount in paise */
+                                            price: number;
+                                            mrp: number | null;
+                                            stock: number;
+                                        }[];
+                                    } | null;
+                                    /** @description The one button a post shows for its item */
+                                    action: "buy" | "cart" | "customize" | "enroll" | "demo" | "rooms" | "slot" | "hire" | "book" | "dates" | "join";
+                                } | null;
                             };
                             meta: {
                                 requestId: string;
@@ -22888,6 +23848,11 @@ export interface paths {
                         visibility?: "public" | "members";
                         /** @description MongoDB ObjectId as hex */
                         eventId?: string;
+                        tag?: {
+                            id: string;
+                            /** @description The one button a post shows for its item */
+                            action: "buy" | "cart" | "customize" | "enroll" | "demo" | "rooms" | "slot" | "hire" | "book" | "dates" | "join";
+                        };
                         /** @description Community posts only, by its admins (a club's heads in a club): an announcement, which its members are told about */
                         announcement?: boolean;
                     };
@@ -22968,6 +23933,89 @@ export interface paths {
                                     /** Format: date-time */
                                     startsAt: string;
                                     status: "open" | "sold_out" | "ended" | "cancelled";
+                                } | null;
+                                /** @description What the business sells that it is about, at today's price and stock. Null when there is none, or it's no longer sold */
+                                offer?: {
+                                    /** @description The item: a product, course, property, ground, gig, venue, gym or service id; for a print shop, the product's key */
+                                    id: string;
+                                    /** @description MongoDB ObjectId as hex */
+                                    page: string;
+                                    title: string;
+                                    photo: {
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                    } | null;
+                                    /** @description The lowest price now */
+                                    price: number | null;
+                                    mrp: number | null;
+                                    per: "page" | "unit" | "month" | "night" | "slot" | "session" | null;
+                                    /** @description Live reviews */
+                                    rating: {
+                                        /** @description To one decimal; null until there are 3 reviews */
+                                        average: number | null;
+                                        count: number;
+                                    };
+                                    available: boolean;
+                                    /** @description Why it can't be bought or booked now */
+                                    whyNot: string | null;
+                                    /** @description The buttons that work for it */
+                                    actions: ("buy" | "cart" | "customize" | "enroll" | "demo" | "rooms" | "slot" | "hire" | "book" | "dates" | "join")[];
+                                    /** @description Local shops and groceries: the product's card, with its choices */
+                                    product: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        title: string;
+                                        photo: {
+                                            url: string;
+                                            width: number;
+                                            height: number;
+                                        } | null;
+                                        business: {
+                                            /** @description MongoDB ObjectId as hex */
+                                            id: string;
+                                            name: string;
+                                        };
+                                        city: string;
+                                        /** @description Amount in paise */
+                                        priceFrom: number;
+                                        /** @description The MRP of the cheapest variant */
+                                        mrpFrom: number | null;
+                                        /** @description Some variant has stock */
+                                        inStock: boolean;
+                                        /** @description Live reviews */
+                                        rating: {
+                                            /** @description To one decimal; null until there are 3 reviews */
+                                            average: number | null;
+                                            count: number;
+                                        };
+                                        /** @description Grocery products only */
+                                        grocery?: {
+                                            /** @description A key of the grocery categories */
+                                            category: string;
+                                            /** @description Fresh or perishable: it can't be returned */
+                                            perishable: boolean;
+                                        };
+                                        /** @description Vegetarian, has egg, or non-vegetarian */
+                                        diet?: "veg" | "egg" | "non_veg";
+                                        /** @description What the price is for, such as kg */
+                                        unit?: string;
+                                        /** @description Every size or pack sold, to add it to the cart from a list */
+                                        choices?: {
+                                            /** @description MongoDB ObjectId as hex */
+                                            variantId: string;
+                                            options: {
+                                                name: string;
+                                                value: string;
+                                            }[];
+                                            /** @description Amount in paise */
+                                            price: number;
+                                            mrp: number | null;
+                                            stock: number;
+                                        }[];
+                                    } | null;
+                                    /** @description The one button a post shows for its item */
+                                    action: "buy" | "cart" | "customize" | "enroll" | "demo" | "rooms" | "slot" | "hire" | "book" | "dates" | "join";
                                 } | null;
                             };
                             meta: {
@@ -23327,6 +24375,89 @@ export interface paths {
                                     startsAt: string;
                                     status: "open" | "sold_out" | "ended" | "cancelled";
                                 } | null;
+                                /** @description What the business sells that it is about, at today's price and stock. Null when there is none, or it's no longer sold */
+                                offer?: {
+                                    /** @description The item: a product, course, property, ground, gig, venue, gym or service id; for a print shop, the product's key */
+                                    id: string;
+                                    /** @description MongoDB ObjectId as hex */
+                                    page: string;
+                                    title: string;
+                                    photo: {
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                    } | null;
+                                    /** @description The lowest price now */
+                                    price: number | null;
+                                    mrp: number | null;
+                                    per: "page" | "unit" | "month" | "night" | "slot" | "session" | null;
+                                    /** @description Live reviews */
+                                    rating: {
+                                        /** @description To one decimal; null until there are 3 reviews */
+                                        average: number | null;
+                                        count: number;
+                                    };
+                                    available: boolean;
+                                    /** @description Why it can't be bought or booked now */
+                                    whyNot: string | null;
+                                    /** @description The buttons that work for it */
+                                    actions: ("buy" | "cart" | "customize" | "enroll" | "demo" | "rooms" | "slot" | "hire" | "book" | "dates" | "join")[];
+                                    /** @description Local shops and groceries: the product's card, with its choices */
+                                    product: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        title: string;
+                                        photo: {
+                                            url: string;
+                                            width: number;
+                                            height: number;
+                                        } | null;
+                                        business: {
+                                            /** @description MongoDB ObjectId as hex */
+                                            id: string;
+                                            name: string;
+                                        };
+                                        city: string;
+                                        /** @description Amount in paise */
+                                        priceFrom: number;
+                                        /** @description The MRP of the cheapest variant */
+                                        mrpFrom: number | null;
+                                        /** @description Some variant has stock */
+                                        inStock: boolean;
+                                        /** @description Live reviews */
+                                        rating: {
+                                            /** @description To one decimal; null until there are 3 reviews */
+                                            average: number | null;
+                                            count: number;
+                                        };
+                                        /** @description Grocery products only */
+                                        grocery?: {
+                                            /** @description A key of the grocery categories */
+                                            category: string;
+                                            /** @description Fresh or perishable: it can't be returned */
+                                            perishable: boolean;
+                                        };
+                                        /** @description Vegetarian, has egg, or non-vegetarian */
+                                        diet?: "veg" | "egg" | "non_veg";
+                                        /** @description What the price is for, such as kg */
+                                        unit?: string;
+                                        /** @description Every size or pack sold, to add it to the cart from a list */
+                                        choices?: {
+                                            /** @description MongoDB ObjectId as hex */
+                                            variantId: string;
+                                            options: {
+                                                name: string;
+                                                value: string;
+                                            }[];
+                                            /** @description Amount in paise */
+                                            price: number;
+                                            mrp: number | null;
+                                            stock: number;
+                                        }[];
+                                    } | null;
+                                    /** @description The one button a post shows for its item */
+                                    action: "buy" | "cart" | "customize" | "enroll" | "demo" | "rooms" | "slot" | "hire" | "book" | "dates" | "join";
+                                } | null;
                             };
                             meta: {
                                 requestId: string;
@@ -23445,6 +24576,89 @@ export interface paths {
                                     /** Format: date-time */
                                     startsAt: string;
                                     status: "open" | "sold_out" | "ended" | "cancelled";
+                                } | null;
+                                /** @description What the business sells that it is about, at today's price and stock. Null when there is none, or it's no longer sold */
+                                offer?: {
+                                    /** @description The item: a product, course, property, ground, gig, venue, gym or service id; for a print shop, the product's key */
+                                    id: string;
+                                    /** @description MongoDB ObjectId as hex */
+                                    page: string;
+                                    title: string;
+                                    photo: {
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                    } | null;
+                                    /** @description The lowest price now */
+                                    price: number | null;
+                                    mrp: number | null;
+                                    per: "page" | "unit" | "month" | "night" | "slot" | "session" | null;
+                                    /** @description Live reviews */
+                                    rating: {
+                                        /** @description To one decimal; null until there are 3 reviews */
+                                        average: number | null;
+                                        count: number;
+                                    };
+                                    available: boolean;
+                                    /** @description Why it can't be bought or booked now */
+                                    whyNot: string | null;
+                                    /** @description The buttons that work for it */
+                                    actions: ("buy" | "cart" | "customize" | "enroll" | "demo" | "rooms" | "slot" | "hire" | "book" | "dates" | "join")[];
+                                    /** @description Local shops and groceries: the product's card, with its choices */
+                                    product: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        title: string;
+                                        photo: {
+                                            url: string;
+                                            width: number;
+                                            height: number;
+                                        } | null;
+                                        business: {
+                                            /** @description MongoDB ObjectId as hex */
+                                            id: string;
+                                            name: string;
+                                        };
+                                        city: string;
+                                        /** @description Amount in paise */
+                                        priceFrom: number;
+                                        /** @description The MRP of the cheapest variant */
+                                        mrpFrom: number | null;
+                                        /** @description Some variant has stock */
+                                        inStock: boolean;
+                                        /** @description Live reviews */
+                                        rating: {
+                                            /** @description To one decimal; null until there are 3 reviews */
+                                            average: number | null;
+                                            count: number;
+                                        };
+                                        /** @description Grocery products only */
+                                        grocery?: {
+                                            /** @description A key of the grocery categories */
+                                            category: string;
+                                            /** @description Fresh or perishable: it can't be returned */
+                                            perishable: boolean;
+                                        };
+                                        /** @description Vegetarian, has egg, or non-vegetarian */
+                                        diet?: "veg" | "egg" | "non_veg";
+                                        /** @description What the price is for, such as kg */
+                                        unit?: string;
+                                        /** @description Every size or pack sold, to add it to the cart from a list */
+                                        choices?: {
+                                            /** @description MongoDB ObjectId as hex */
+                                            variantId: string;
+                                            options: {
+                                                name: string;
+                                                value: string;
+                                            }[];
+                                            /** @description Amount in paise */
+                                            price: number;
+                                            mrp: number | null;
+                                            stock: number;
+                                        }[];
+                                    } | null;
+                                    /** @description The one button a post shows for its item */
+                                    action: "buy" | "cart" | "customize" | "enroll" | "demo" | "rooms" | "slot" | "hire" | "book" | "dates" | "join";
                                 } | null;
                             };
                             meta: {

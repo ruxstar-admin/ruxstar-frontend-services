@@ -10,6 +10,10 @@ type Json<P extends keyof paths, M extends keyof paths[P]> = paths[P][M] extends
 
 export type Post = Json<"/v1/social/posts/{id}", "get">["data"];
 export type Photo = Post["media"][number];
+export type PostOffer = NonNullable<Post["offer"]>;
+export type OfferAction = PostOffer["action"];
+/** Something a business sells now. */
+export type Offer = Json<"/v1/social/businesses/{id}/offers", "get">["data"]["items"][number];
 export type Comment = Json<"/v1/social/posts/{id}/comments", "get">["data"][number];
 export type Notification = Json<"/v1/notifications/", "get">["data"][number];
 export type PostKind = Post["kind"];
@@ -71,6 +75,17 @@ export const PROFILE_PAGE = 24;
 export const userPosts = async (ref: string, kind: PostKind, cursor?: string, business?: string) =>
   toPage(await unwrap(api.GET("/v1/social/users/{ref}/posts", { params: { path: { ref }, query: { kind, cursor, business, limit: PROFILE_PAGE } } })));
 
+/** Someone's businesses that are open to customers. */
+export const userBusinesses = async (ref: string) =>
+  (await unwrap(api.GET("/v1/social/users/{ref}/businesses", { params: { path: { ref } } }))).data.items;
+
+/** What a business sells now, up to 60, the newest first. */
+export const businessOffers = async (businessId: string, q?: string) =>
+  (await unwrap(api.GET("/v1/social/businesses/{id}/offers", { params: { path: { id: businessId }, query: { q: q || undefined } } }))).data.items;
+
+/** What one of your business posts led to. */
+export const postStats = async (postId: string) => (await signedIn(() => unwrap(api.GET("/v1/social/posts/{id}/stats", id(postId))))).data;
+
 export const savedPosts = async (cursor?: string) =>
   toPage(await signedIn(() => unwrap(api.GET("/v1/social/saved", { params: { query: { cursor } } }))));
 
@@ -105,6 +120,8 @@ export const createPost = async (body: {
   announcement?: boolean;
   /** An open event of that business or community: the post links to it. */
   eventId?: string;
+  /** What the business sells that the post is about, and its button. */
+  tag?: { id: string; action: OfferAction };
 }) =>
   (await signedIn(() => unwrap(api.POST("/v1/social/posts", { body })))).data;
 

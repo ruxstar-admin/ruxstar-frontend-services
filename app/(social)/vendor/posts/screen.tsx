@@ -75,7 +75,7 @@ export function VendorPostsScreen({ business }: { business?: string }) {
           </span>
         </div>
       )}
-      <BusinessComposer key={organiser ?? "any"} organiser={organiser} me={me} kind="business" businessId={at?.id} destination={at?.name} locked={draft || !businesses.data} onPosted={() => setPosted((n) => n + 1)} />
+      <BusinessComposer key={organiser ?? "any"} organiser={organiser} taggable={!!at && at.module !== "events"} me={me} kind="business" businessId={at?.id} destination={at?.name} locked={draft || !businesses.data} onPosted={() => setPosted((n) => n + 1)} />
       <h2 className={styles.overline}>{from ? `Posts from ${list.find((b) => b.id === from)?.name}` : "Posts from all your businesses"}</h2>
       {list.length > 1 && (
         <div className={styles.chips} role="group" aria-label="Show posts from">

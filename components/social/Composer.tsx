@@ -8,6 +8,7 @@ import { createPost, POST_PHOTO_SIDE, POST_PHOTOS_MAX, POST_TEXT_MAX, uploadPhot
 import { shrinkPhoto } from "@/lib/photo";
 import { Mentions } from "./Mentions";
 import { useOnSignedOut } from "./session";
+import { TagPicker, type PickedTag } from "./TagPicker";
 import vendor from "@/components/vendor/vendor.module.css";
 import styles from "./social.module.css";
 
@@ -58,6 +59,7 @@ export function Composer({
   locked = false,
   community,
   events = [],
+  taggable = false,
   onPosted,
 }: {
   me: User;
@@ -71,6 +73,8 @@ export function Composer({
   community?: { id: string; name: string; admin?: boolean };
   /** Its open events, any of which the post can link to. */
   events?: { id: string; title: string }[];
+  /** The business sells things a post can be about. */
+  taggable?: boolean;
   onPosted: (post: Post) => void;
 }) {
   const toast = useToast();
@@ -79,6 +83,8 @@ export function Composer({
   const [membersOnly, setMembersOnly] = useState(false);
   const [announce, setAnnounce] = useState(false);
   const [eventId, setEventId] = useState("");
+  const [tagged, setTagged] = useState<(PickedTag & { businessId: string }) | null>(null);
+  const tag = taggable && tagged?.businessId === businessId ? tagged : null;
   const [drafts, setDrafts] = useState<Draft[]>([]);
   const [shape, setShape] = useState<Shape>("original");
   const [selected, setSelected] = useState<string | null>(null);
@@ -225,6 +231,7 @@ export function Composer({
         ...(community && membersOnly ? { visibility: "members" as const } : {}),
         ...(community?.admin && announce ? { announcement: true } : {}),
         ...(events.some((e) => e.id === eventId) ? { eventId } : {}),
+        ...(tag ? { tag: { id: tag.offer.id, action: tag.action } } : {}),
       });
       onPosted(post);
       setText("");
@@ -233,6 +240,7 @@ export function Composer({
       setMembersOnly(false);
       setAnnounce(false);
       setEventId("");
+      setTagged(null);
       toast(post.announcement ? "Posted. Its members are told." : "Posted.", "success");
     } catch (err) {
       if (!onSignedOut(err)) toast(formError(err).message, "danger");
@@ -384,6 +392,12 @@ export function Composer({
               </option>
             ))}
           </select>
+        )}
+        {taggable && businessId && !locked && (
+          <>
+            {tagged && !tag && <p role="status">{`${tagged.offer.title} belongs to another business, so it isn't on this post.`}</p>}
+            <TagPicker key={businessId} businessId={businessId} business={destination} value={tag} onChange={(t) => setTagged(t && { ...t, businessId })} />
+          </>
         )}
         {community && (
           <div className={styles.composerOptions}>

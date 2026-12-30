@@ -6,6 +6,7 @@ import { MyPassport } from "@/components/passport/MyPassport";
 import { SharedPassport, useSharedPassport } from "@/components/passport/SharedPassport";
 import { PostGrid } from "@/components/social/PostGrid";
 import { Empty } from "@/components/social/PostList";
+import { ProfileShop } from "@/components/social/ProfileShop";
 import { useMe } from "@/components/social/session";
 import { usePages } from "@/components/social/use-pages";
 import { userPosts, type Page, type Post, type PostKind } from "@/lib/api/social";
@@ -23,7 +24,7 @@ const onHash = (changed: () => void) => {
   window.addEventListener("hashchange", changed);
   return () => window.removeEventListener("hashchange", changed);
 };
-/** `#passport` and `#journey` open the Passport tab straight away. */
+/** `#passport` and `#journey` open the Passport tab straight away, and `#business` the Business tab. */
 const useHash = () => useSyncExternalStore(onHash, () => window.location.hash, () => "");
 
 function Tab({ ownerId, username, kind, initial, mine }: { ownerId: string; username: string; kind: PostKind; initial?: Page<Post>; mine: boolean }) {
@@ -69,7 +70,7 @@ export function ProfilePosts({ ownerId, username, vendor, initial }: { ownerId: 
   const shared = useSharedPassport(ownerId, me !== undefined && !mine);
   const [picked, setKind] = useState<ProfileTab | null>(null);
   const tabs = TABS.filter((t) => t.value === "personal" || (t.value === "business" ? vendor : mine || shared));
-  const wanted = picked ?? (hash === "#passport" || hash === "#journey" ? "passport" : "personal");
+  const wanted = picked ?? (hash === "#passport" || hash === "#journey" ? "passport" : hash === "#business" ? "business" : "personal");
   const kind = tabs.some((t) => t.value === wanted) ? wanted : "personal";
 
   // Arrow keys move between tabs and pick one, as in any tab list; Tab moves on to the posts.
@@ -105,6 +106,7 @@ export function ProfilePosts({ ownerId, username, vendor, initial }: { ownerId: 
       </div>
       <div id="profile-posts" role="tabpanel" aria-labelledby={`tab-${kind}`}>
         {/* The server's first page is cached for a short while, so your own grid loads fresh to show what you just posted. */}
+        {kind === "business" && <ProfileShop ownerId={ownerId} />}
         {kind !== "passport" ? (
           <Tab
             key={`${kind}-${mine}`}

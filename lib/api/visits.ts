@@ -22,6 +22,15 @@ function visitor(): string {
   return device;
 }
 
+/** Counts that business posts were seen, or that their item or shop was opened from them. Never fails. */
+export async function countPosts(what: "view" | "product" | "shop", posts: string[]): Promise<void> {
+  try {
+    await api.POST("/v1/social/posts/seen", { body: { device: visitor(), what, posts } });
+  } catch {
+    // Not counted.
+  }
+}
+
 /** Counts one opening of a business's public page. Never fails: a missed count must not disturb the page. */
 export async function countVisit(businessId: string): Promise<void> {
   try {
