@@ -33695,6 +33695,8 @@ export interface paths {
                                     fee: number;
                                     free: boolean;
                                 } | null;
+                                /** @description With `lat` and `lng`: how far away, in a straight line */
+                                distanceKm?: number;
                                 description: string | null;
                                 venue: {
                                     name: string;
@@ -33898,6 +33900,8 @@ export interface paths {
                                     fee: number;
                                     free: boolean;
                                 } | null;
+                                /** @description With `lat` and `lng`: how far away, in a straight line */
+                                distanceKm?: number;
                                 description: string | null;
                                 venue: {
                                     name: string;
@@ -34079,6 +34083,8 @@ export interface paths {
                                     fee: number;
                                     free: boolean;
                                 } | null;
+                                /** @description With `lat` and `lng`: how far away, in a straight line */
+                                distanceKm?: number;
                                 description: string | null;
                                 venue: {
                                     name: string;
@@ -34334,6 +34340,8 @@ export interface paths {
                                     fee: number;
                                     free: boolean;
                                 } | null;
+                                /** @description With `lat` and `lng`: how far away, in a straight line */
+                                distanceKm?: number;
                                 description: string | null;
                                 venue: {
                                     name: string;
@@ -34516,6 +34524,8 @@ export interface paths {
                                     fee: number;
                                     free: boolean;
                                 } | null;
+                                /** @description With `lat` and `lng`: how far away, in a straight line */
+                                distanceKm?: number;
                                 description: string | null;
                                 venue: {
                                     name: string;
@@ -34702,6 +34712,8 @@ export interface paths {
                                     fee: number;
                                     free: boolean;
                                 } | null;
+                                /** @description With `lat` and `lng`: how far away, in a straight line */
+                                distanceKm?: number;
                                 description: string | null;
                                 venue: {
                                     name: string;
@@ -34921,6 +34933,8 @@ export interface paths {
                                     fee: number;
                                     free: boolean;
                                 } | null;
+                                /** @description With `lat` and `lng`: how far away, in a straight line */
+                                distanceKm?: number;
                                 description: string | null;
                                 venue: {
                                     name: string;
@@ -35108,6 +35122,8 @@ export interface paths {
                                     fee: number;
                                     free: boolean;
                                 } | null;
+                                /** @description With `lat` and `lng`: how far away, in a straight line */
+                                distanceKm?: number;
                                 description: string | null;
                                 venue: {
                                     name: string;
@@ -35312,6 +35328,8 @@ export interface paths {
                                     fee: number;
                                     free: boolean;
                                 } | null;
+                                /** @description With `lat` and `lng`: how far away, in a straight line */
+                                distanceKm?: number;
                                 description: string | null;
                                 venue: {
                                     name: string;
@@ -35501,6 +35519,8 @@ export interface paths {
                                     fee: number;
                                     free: boolean;
                                 } | null;
+                                /** @description With `lat` and `lng`: how far away, in a straight line */
+                                distanceKm?: number;
                                 description: string | null;
                                 venue: {
                                     name: string;
@@ -35812,6 +35832,8 @@ export interface paths {
                                         name: string;
                                     }[];
                                     slotMinutes: number;
+                                    /** @description Minutes kept free after every slot; 0 for none */
+                                    gapMinutes: number;
                                     hours: {
                                         /** @description 0 Sunday, 1 Monday … 6 Saturday */
                                         day: number;
@@ -36005,6 +36027,8 @@ export interface paths {
                                         name: string;
                                     }[];
                                     slotMinutes: number;
+                                    /** @description Minutes kept free after every slot; 0 for none */
+                                    gapMinutes: number;
                                     hours: {
                                         /** @description 0 Sunday, 1 Monday … 6 Saturday */
                                         day: number;
@@ -36182,6 +36206,8 @@ export interface paths {
                                         name: string;
                                     }[];
                                     slotMinutes: number;
+                                    /** @description Minutes kept free after every slot; 0 for none */
+                                    gapMinutes: number;
                                     hours: {
                                         /** @description 0 Sunday, 1 Monday … 6 Saturday */
                                         day: number;
@@ -36430,6 +36456,8 @@ export interface paths {
                                         name: string;
                                     }[];
                                     slotMinutes: number;
+                                    /** @description Minutes kept free after every slot; 0 for none */
+                                    gapMinutes: number;
                                     hours: {
                                         /** @description 0 Sunday, 1 Monday … 6 Saturday */
                                         day: number;
@@ -36608,6 +36636,8 @@ export interface paths {
                                         name: string;
                                     }[];
                                     slotMinutes: number;
+                                    /** @description Minutes kept free after every slot; 0 for none */
+                                    gapMinutes: number;
                                     hours: {
                                         /** @description 0 Sunday, 1 Monday … 6 Saturday */
                                         day: number;
@@ -36792,6 +36822,8 @@ export interface paths {
                                         name: string;
                                     }[];
                                     slotMinutes: number;
+                                    /** @description Minutes kept free after every slot; 0 for none */
+                                    gapMinutes: number;
                                     hours: {
                                         /** @description 0 Sunday, 1 Monday … 6 Saturday */
                                         day: number;
@@ -36973,6 +37005,8 @@ export interface paths {
                                         name: string;
                                     }[];
                                     slotMinutes: number;
+                                    /** @description Minutes kept free after every slot; 0 for none */
+                                    gapMinutes: number;
                                     hours: {
                                         /** @description 0 Sunday, 1 Monday … 6 Saturday */
                                         day: number;
@@ -37099,6 +37133,8 @@ export interface paths {
                         sports: string[];
                         /** @description Minutes. One of the rules' `slotLengths` */
                         slotMinutes: 30 | 60 | 90;
+                        /** @description Minutes kept free after every slot, for cleaning and changing over */
+                        gapMinutes?: 0 | 10 | 15 | 30;
                         /** @description One entry per open weekday; leave a day out to close it */
                         hours: {
                             /** @description 0 Sunday, 1 Monday … 6 Saturday */
@@ -37199,6 +37235,8 @@ export interface paths {
                                         name: string;
                                     }[];
                                     slotMinutes: number;
+                                    /** @description Minutes kept free after every slot; 0 for none */
+                                    gapMinutes: number;
                                     hours: {
                                         /** @description 0 Sunday, 1 Monday … 6 Saturday */
                                         day: number;
@@ -37382,6 +37420,8 @@ export interface paths {
                                         name: string;
                                     }[];
                                     slotMinutes: number;
+                                    /** @description Minutes kept free after every slot; 0 for none */
+                                    gapMinutes: number;
                                     hours: {
                                         /** @description 0 Sunday, 1 Monday … 6 Saturday */
                                         day: number;
@@ -37476,7 +37516,7 @@ export interface paths {
         head?: never;
         /**
          * Change a court: name, sports, hours, slot length, prices, add-ons, or pause it
-         * @description New hours or slot length must keep every booked and blocked slot still to come; the slot that wouldn't fit comes back as a CONFLICT. Bookings already made keep their prices. Pausing stops new bookings; existing ones stay.
+         * @description New hours, slot length or cleaning gap must keep every booked and blocked slot still to come; the slot that wouldn't fit comes back as a CONFLICT. Bookings already made keep their prices. Pausing stops new bookings; existing ones stay.
          */
         patch: {
             parameters: {
@@ -37495,6 +37535,8 @@ export interface paths {
                         sports?: string[];
                         /** @description Minutes. One of the rules' `slotLengths` */
                         slotMinutes?: 30 | 60 | 90;
+                        /** @description Minutes kept free after every slot, for cleaning and changing over */
+                        gapMinutes?: 0 | 10 | 15 | 30;
                         /** @description One entry per open weekday; leave a day out to close it */
                         hours?: {
                             /** @description 0 Sunday, 1 Monday … 6 Saturday */
@@ -37595,6 +37637,8 @@ export interface paths {
                                         name: string;
                                     }[];
                                     slotMinutes: number;
+                                    /** @description Minutes kept free after every slot; 0 for none */
+                                    gapMinutes: number;
                                     hours: {
                                         /** @description 0 Sunday, 1 Monday … 6 Saturday */
                                         day: number;
@@ -49478,6 +49522,13 @@ export interface paths {
                                     /** @description The payment terms in a sentence */
                                     text: string;
                                 };
+                                /** @description Added to every booking; null: included in the hall's price */
+                                charges: {
+                                    electricity: number | null;
+                                    cleaning: number | null;
+                                };
+                                /** @description Refundable: paid with the last payment, back 48 hours after the event unless Ruxstar agrees there was damage */
+                                deposit: number | null;
                                 refunds: {
                                     fullDays: number;
                                     halfDays: number;
@@ -49575,6 +49626,13 @@ export interface paths {
                             /** @description The partial refund (the rules' `halfPercent`) from this many days until `fullDays`. At most `fullDays`; equal means none */
                             halfDays: number;
                         };
+                        /** @description Added to every booking from now on. Null: included in the hall's price */
+                        charges?: {
+                            electricity: number | null;
+                            cleaning: number | null;
+                        };
+                        /** @description Refundable, held against damage. Null for none. Bookings already made keep theirs */
+                        deposit?: number | null;
                     };
                 };
             };
@@ -49710,6 +49768,13 @@ export interface paths {
                                     /** @description The payment terms in a sentence */
                                     text: string;
                                 };
+                                /** @description Added to every booking; null: included in the hall's price */
+                                charges: {
+                                    electricity: number | null;
+                                    cleaning: number | null;
+                                };
+                                /** @description Refundable: paid with the last payment, back 48 hours after the event unless Ruxstar agrees there was damage */
+                                deposit: number | null;
                                 refunds: {
                                     fullDays: number;
                                     halfDays: number;
@@ -49922,6 +49987,13 @@ export interface paths {
                                     /** @description The payment terms in a sentence */
                                     text: string;
                                 };
+                                /** @description Added to every booking; null: included in the hall's price */
+                                charges: {
+                                    electricity: number | null;
+                                    cleaning: number | null;
+                                };
+                                /** @description Refundable: paid with the last payment, back 48 hours after the event unless Ruxstar agrees there was damage */
+                                deposit: number | null;
                                 refunds: {
                                     fullDays: number;
                                     halfDays: number;
@@ -50074,6 +50146,13 @@ export interface paths {
                             /** @description The partial refund (the rules' `halfPercent`) from this many days until `fullDays`. At most `fullDays`; equal means none */
                             halfDays: number;
                         };
+                        /** @description Added to every booking from now on. Null: included in the hall's price */
+                        charges?: {
+                            electricity: number | null;
+                            cleaning: number | null;
+                        };
+                        /** @description Refundable, held against damage. Null for none. Bookings already made keep theirs */
+                        deposit?: number | null;
                     };
                 };
             };
@@ -50209,6 +50288,13 @@ export interface paths {
                                     /** @description The payment terms in a sentence */
                                     text: string;
                                 };
+                                /** @description Added to every booking; null: included in the hall's price */
+                                charges: {
+                                    electricity: number | null;
+                                    cleaning: number | null;
+                                };
+                                /** @description Refundable: paid with the last payment, back 48 hours after the event unless Ruxstar agrees there was damage */
+                                deposit: number | null;
                                 refunds: {
                                     fullDays: number;
                                     halfDays: number;
@@ -50422,6 +50508,13 @@ export interface paths {
                                     /** @description The payment terms in a sentence */
                                     text: string;
                                 };
+                                /** @description Added to every booking; null: included in the hall's price */
+                                charges: {
+                                    electricity: number | null;
+                                    cleaning: number | null;
+                                };
+                                /** @description Refundable: paid with the last payment, back 48 hours after the event unless Ruxstar agrees there was damage */
+                                deposit: number | null;
                                 refunds: {
                                     fullDays: number;
                                     halfDays: number;
@@ -50641,6 +50734,13 @@ export interface paths {
                                     /** @description The payment terms in a sentence */
                                     text: string;
                                 };
+                                /** @description Added to every booking; null: included in the hall's price */
+                                charges: {
+                                    electricity: number | null;
+                                    cleaning: number | null;
+                                };
+                                /** @description Refundable: paid with the last payment, back 48 hours after the event unless Ruxstar agrees there was damage */
+                                deposit: number | null;
                                 refunds: {
                                     fullDays: number;
                                     halfDays: number;
@@ -50857,6 +50957,13 @@ export interface paths {
                                     /** @description The payment terms in a sentence */
                                     text: string;
                                 };
+                                /** @description Added to every booking; null: included in the hall's price */
+                                charges: {
+                                    electricity: number | null;
+                                    cleaning: number | null;
+                                };
+                                /** @description Refundable: paid with the last payment, back 48 hours after the event unless Ruxstar agrees there was damage */
+                                deposit: number | null;
                                 refunds: {
                                     fullDays: number;
                                     halfDays: number;
@@ -51098,6 +51205,13 @@ export interface paths {
                                     /** @description The payment terms in a sentence */
                                     text: string;
                                 };
+                                /** @description Added to every booking; null: included in the hall's price */
+                                charges: {
+                                    electricity: number | null;
+                                    cleaning: number | null;
+                                };
+                                /** @description Refundable: paid with the last payment, back 48 hours after the event unless Ruxstar agrees there was damage */
+                                deposit: number | null;
                                 refunds: {
                                     fullDays: number;
                                     halfDays: number;
@@ -51316,6 +51430,13 @@ export interface paths {
                                     /** @description The payment terms in a sentence */
                                     text: string;
                                 };
+                                /** @description Added to every booking; null: included in the hall's price */
+                                charges: {
+                                    electricity: number | null;
+                                    cleaning: number | null;
+                                };
+                                /** @description Refundable: paid with the last payment, back 48 hours after the event unless Ruxstar agrees there was damage */
+                                deposit: number | null;
                                 refunds: {
                                     fullDays: number;
                                     halfDays: number;
@@ -51544,6 +51665,13 @@ export interface paths {
                                     /** @description The payment terms in a sentence */
                                     text: string;
                                 };
+                                /** @description Added to every booking; null: included in the hall's price */
+                                charges: {
+                                    electricity: number | null;
+                                    cleaning: number | null;
+                                };
+                                /** @description Refundable: paid with the last payment, back 48 hours after the event unless Ruxstar agrees there was damage */
+                                deposit: number | null;
                                 refunds: {
                                     fullDays: number;
                                     halfDays: number;
@@ -51757,6 +51885,13 @@ export interface paths {
                                     /** @description The payment terms in a sentence */
                                     text: string;
                                 };
+                                /** @description Added to every booking; null: included in the hall's price */
+                                charges: {
+                                    electricity: number | null;
+                                    cleaning: number | null;
+                                };
+                                /** @description Refundable: paid with the last payment, back 48 hours after the event unless Ruxstar agrees there was damage */
+                                deposit: number | null;
                                 refunds: {
                                     fullDays: number;
                                     halfDays: number;
@@ -51973,6 +52108,13 @@ export interface paths {
                                     /** @description The payment terms in a sentence */
                                     text: string;
                                 };
+                                /** @description Added to every booking; null: included in the hall's price */
+                                charges: {
+                                    electricity: number | null;
+                                    cleaning: number | null;
+                                };
+                                /** @description Refundable: paid with the last payment, back 48 hours after the event unless Ruxstar agrees there was damage */
+                                deposit: number | null;
                                 refunds: {
                                     fullDays: number;
                                     halfDays: number;
@@ -52217,6 +52359,13 @@ export interface paths {
                                     /** @description The payment terms in a sentence */
                                     text: string;
                                 };
+                                /** @description Added to every booking; null: included in the hall's price */
+                                charges: {
+                                    electricity: number | null;
+                                    cleaning: number | null;
+                                };
+                                /** @description Refundable: paid with the last payment, back 48 hours after the event unless Ruxstar agrees there was damage */
+                                deposit: number | null;
                                 refunds: {
                                     fullDays: number;
                                     halfDays: number;
@@ -52435,6 +52584,13 @@ export interface paths {
                                     /** @description The payment terms in a sentence */
                                     text: string;
                                 };
+                                /** @description Added to every booking; null: included in the hall's price */
+                                charges: {
+                                    electricity: number | null;
+                                    cleaning: number | null;
+                                };
+                                /** @description Refundable: paid with the last payment, back 48 hours after the event unless Ruxstar agrees there was damage */
+                                deposit: number | null;
                                 refunds: {
                                     fullDays: number;
                                     halfDays: number;
@@ -52667,6 +52823,13 @@ export interface paths {
                                     /** @description The payment terms in a sentence */
                                     text: string;
                                 };
+                                /** @description Added to every booking; null: included in the hall's price */
+                                charges: {
+                                    electricity: number | null;
+                                    cleaning: number | null;
+                                };
+                                /** @description Refundable: paid with the last payment, back 48 hours after the event unless Ruxstar agrees there was damage */
+                                deposit: number | null;
                                 refunds: {
                                     fullDays: number;
                                     halfDays: number;
@@ -52891,6 +53054,13 @@ export interface paths {
                                     /** @description The payment terms in a sentence */
                                     text: string;
                                 };
+                                /** @description Added to every booking; null: included in the hall's price */
+                                charges: {
+                                    electricity: number | null;
+                                    cleaning: number | null;
+                                };
+                                /** @description Refundable: paid with the last payment, back 48 hours after the event unless Ruxstar agrees there was damage */
+                                deposit: number | null;
                                 refunds: {
                                     fullDays: number;
                                     halfDays: number;
@@ -53109,6 +53279,13 @@ export interface paths {
                                     /** @description The payment terms in a sentence */
                                     text: string;
                                 };
+                                /** @description Added to every booking; null: included in the hall's price */
+                                charges: {
+                                    electricity: number | null;
+                                    cleaning: number | null;
+                                };
+                                /** @description Refundable: paid with the last payment, back 48 hours after the event unless Ruxstar agrees there was damage */
+                                deposit: number | null;
                                 refunds: {
                                     fullDays: number;
                                     halfDays: number;
@@ -53324,6 +53501,13 @@ export interface paths {
                                     /** @description The payment terms in a sentence */
                                     text: string;
                                 };
+                                /** @description Added to every booking; null: included in the hall's price */
+                                charges: {
+                                    electricity: number | null;
+                                    cleaning: number | null;
+                                };
+                                /** @description Refundable: paid with the last payment, back 48 hours after the event unless Ruxstar agrees there was damage */
+                                deposit: number | null;
                                 refunds: {
                                     fullDays: number;
                                     halfDays: number;
@@ -68834,6 +69018,12 @@ export interface paths {
                     online?: boolean;
                     /** @description Words in the title or the institute's name */
                     q?: string;
+                    /** @description true: courses with a batch to come that meets only on Saturdays and Sundays */
+                    weekend?: boolean;
+                    /** @description With `lng`: in-person courses near this point, nearest first, in one page */
+                    lat?: number;
+                    lng?: number;
+                    radiusKm?: number;
                 };
                 header?: never;
                 path?: never;
@@ -68882,6 +69072,8 @@ export interface paths {
                                     fee: number;
                                     free: boolean;
                                 } | null;
+                                /** @description With `lat` and `lng`: how far away, in a straight line */
+                                distanceKm?: number;
                             }[];
                             meta: {
                                 requestId: string;
@@ -70255,6 +70447,8 @@ export interface paths {
                                     fee: number;
                                     free: boolean;
                                 } | null;
+                                /** @description With `lat` and `lng`: how far away, in a straight line */
+                                distanceKm?: number;
                                 description: string | null;
                                 venue: {
                                     name: string;
@@ -79091,6 +79285,8 @@ export interface paths {
                                         name: string;
                                     }[];
                                     slotMinutes: number;
+                                    /** @description Minutes kept free after every slot; 0 for none */
+                                    gapMinutes: number;
                                     hours: {
                                         /** @description 0 Sunday, 1 Monday … 6 Saturday */
                                         day: number;
@@ -79262,6 +79458,12 @@ export interface paths {
                                     name: string;
                                 } | null;
                                 slotMinutes: number;
+                                /** @description The booking this one plays on after. Each is paid for and cancelled on its own */
+                                extends: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    orderNo: number;
+                                } | null;
                                 addOns: {
                                     id: string;
                                     name: string;
@@ -79460,6 +79662,12 @@ export interface paths {
                                     name: string;
                                 } | null;
                                 slotMinutes: number;
+                                /** @description The booking this one plays on after. Each is paid for and cancelled on its own */
+                                extends: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    orderNo: number;
+                                } | null;
                                 addOns: {
                                     id: string;
                                     name: string;
@@ -79668,6 +79876,12 @@ export interface paths {
                                     name: string;
                                 } | null;
                                 slotMinutes: number;
+                                /** @description The booking this one plays on after. Each is paid for and cancelled on its own */
+                                extends: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    orderNo: number;
+                                } | null;
                                 addOns: {
                                     id: string;
                                     name: string;
@@ -79872,6 +80086,12 @@ export interface paths {
                                     name: string;
                                 } | null;
                                 slotMinutes: number;
+                                /** @description The booking this one plays on after. Each is paid for and cancelled on its own */
+                                extends: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    orderNo: number;
+                                } | null;
                                 addOns: {
                                     id: string;
                                     name: string;
@@ -80749,6 +80969,12 @@ export interface paths {
                                     name: string;
                                 } | null;
                                 slotMinutes: number;
+                                /** @description The booking this one plays on after. Each is paid for and cancelled on its own */
+                                extends: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    orderNo: number;
+                                } | null;
                                 addOns: {
                                     id: string;
                                     name: string;
@@ -80963,6 +81189,12 @@ export interface paths {
                                     name: string;
                                 } | null;
                                 slotMinutes: number;
+                                /** @description The booking this one plays on after. Each is paid for and cancelled on its own */
+                                extends: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    orderNo: number;
+                                } | null;
                                 addOns: {
                                     id: string;
                                     name: string;
@@ -81101,6 +81333,319 @@ export interface paths {
         };
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/turf/orders/{id}/extension": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Whether a paid booking can be made longer: the next slot, its price and the refund rule, or why not */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description The slot right after the booking, free now */
+                                slot: {
+                                    /** Format: date-time */
+                                    startAt: string;
+                                    /** Format: date-time */
+                                    endAt: string;
+                                    start: string;
+                                    end: string;
+                                    /** @description Amount in paise */
+                                    price: number;
+                                } | null;
+                                /** @description Amount in paise */
+                                platformFee: number;
+                                /** @description Amount in paise */
+                                total: number;
+                                refundRule: string;
+                                why: string | null;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/turf/orders/{id}/extend": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Play longer: book the slot right after a paid booking
+         * @description A booking of its own, linked to the first: paid now, with its own refund rule. The slot is held while you pay; if someone else has it, a CONFLICT.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** Format: date-time */
+                        startAt: string;
+                        /** @description Paise the customer agreed to. A different price comes back as a CONFLICT */
+                        expectedTotal: number;
+                        /** @description Where the checkout page sends the customer afterwards */
+                        returnTo: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                booking: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    orderNo: number;
+                                    status: "awaiting_payment" | "confirmed" | "cancelled";
+                                    ground: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        address: string;
+                                        city: string;
+                                        point: {
+                                            lat: number;
+                                            lng: number;
+                                        } | null;
+                                        photo: {
+                                            id: string;
+                                            url: string;
+                                            width: number;
+                                            height: number;
+                                        } | null;
+                                        /** @description Taken down by Ruxstar */
+                                        removed: boolean;
+                                    };
+                                    court: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                    };
+                                    business: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                    };
+                                    sport: {
+                                        key: string;
+                                        name: string;
+                                    } | null;
+                                    slotMinutes: number;
+                                    /** @description The booking this one plays on after. Each is paid for and cancelled on its own */
+                                    extends: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        orderNo: number;
+                                    } | null;
+                                    addOns: {
+                                        id: string;
+                                        name: string;
+                                        /** @description Amount in paise */
+                                        price: number;
+                                        /** @description booking: once per booking (per date of a repeat). slot: for each slot */
+                                        per: "booking" | "slot";
+                                        quantity: number;
+                                    }[];
+                                    weeks: number;
+                                    occurrences: {
+                                        /** @description 1 for the first date, 2 the week after, … */
+                                        n: number;
+                                        /** Format: date-time */
+                                        startAt: string;
+                                        /** Format: date-time */
+                                        endAt: string;
+                                        slots: {
+                                            /** Format: date-time */
+                                            startAt: string;
+                                            /** Format: date-time */
+                                            endAt: string;
+                                            /** @description Amount in paise */
+                                            price: number;
+                                            peak: boolean;
+                                        }[];
+                                        /** @description Amount in paise */
+                                        items: number;
+                                        /** @description Amount in paise */
+                                        paid: number;
+                                        status: "booked" | "cancelled";
+                                        /** @description Cancelled: what came back */
+                                        refund: {
+                                            percent: number;
+                                            /** @description Amount in paise */
+                                            amount: number;
+                                        } | null;
+                                        cancelledBy: ("customer" | "ground" | "ruxstar") | null;
+                                        cancelReason: string | null;
+                                        arrival: ("arrived" | "no_show") | null;
+                                        canCancel: boolean;
+                                        /** @description What cancelling it now gives back */
+                                        refundIfCancelled: {
+                                            percent: number;
+                                            /** @description Amount in paise */
+                                            amount: number;
+                                        } | null;
+                                    }[];
+                                    /** Format: date-time */
+                                    firstAt: string;
+                                    /** Format: date-time */
+                                    lastEndsAt: string;
+                                    price: {
+                                        /** @description Amount in paise */
+                                        items: number;
+                                        /** @description Amount in paise */
+                                        discount: number;
+                                        /** @description Amount in paise */
+                                        platformFee: number;
+                                        /** @description Amount in paise */
+                                        total: number;
+                                    };
+                                    coupon: {
+                                        code: string;
+                                        /** @description Who pays for the discount: Ruxstar, or the vendor out of their share */
+                                        fundedBy: "ruxstar" | "vendor";
+                                        /** @description "Ruxstar offer" or "Shop offer" */
+                                        label: string;
+                                    } | null;
+                                    refundRule: string;
+                                    refunds: {
+                                        /** @description Amount in paise */
+                                        amount: number;
+                                        status: "pending" | "done";
+                                        reason: string;
+                                        /** Format: date-time */
+                                        at: string;
+                                    }[];
+                                    reason: string | null;
+                                    /** @description Unpaid, the slots go back after this */
+                                    payBy: string | null;
+                                    /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                    paymentPending: boolean;
+                                    /** Format: date-time */
+                                    createdAt: string;
+                                    /** @description Some date can be cancelled now, or it is unpaid */
+                                    canCancel: boolean;
+                                    /** @description GST invoices and credit notes for it, oldest first. Open one with its invoice routes. */
+                                    invoices?: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        /** @description tax_invoice: a sale with GST. bill_of_supply: a sale without GST, when the seller has no GSTIN. credit_note: money refunded against an invoice. */
+                                        kind: "tax_invoice" | "bill_of_supply" | "credit_note";
+                                        number: string;
+                                        /** @description Whose document it is: the business's, or Ruxstar's */
+                                        issuer: "vendor" | "ruxstar";
+                                        /** @description supply: what was bought. fee: Ruxstar's platform fee. */
+                                        role: "supply" | "fee";
+                                        /** @description Amount in paise */
+                                        total: number;
+                                        /** @description Credit notes: the refund behind it */
+                                        refundId: string | null;
+                                        /** Format: date-time */
+                                        issuedAt: string;
+                                    }[];
+                                    /** @description The order is open for a review now (write or change it), and Ruxstar hasn't removed one */
+                                    canReview?: boolean;
+                                    /** @description The last moment to write or change the review; null when it can't be reviewed now */
+                                    reviewUntil?: string | null;
+                                };
+                                checkoutUrl: string;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
         delete?: never;
         options?: never;
         head?: never;
@@ -81257,6 +81802,12 @@ export interface paths {
                                     name: string;
                                 } | null;
                                 slotMinutes: number;
+                                /** @description The booking this one plays on after. Each is paid for and cancelled on its own */
+                                extends: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    orderNo: number;
+                                } | null;
                                 addOns: {
                                     id: string;
                                     name: string;
@@ -81438,6 +81989,7 @@ export interface paths {
                                     id: string;
                                     name: string;
                                     slotMinutes: number;
+                                    gapMinutes: number;
                                     /** @description paused: shown but not bookable */
                                     status: "live" | "paused";
                                 };
@@ -81696,6 +82248,12 @@ export interface paths {
                                         name: string;
                                     } | null;
                                     slotMinutes: number;
+                                    /** @description The booking this one plays on after. Each is paid for and cancelled on its own */
+                                    extends: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        orderNo: number;
+                                    } | null;
                                     addOns: {
                                         id: string;
                                         name: string;
@@ -81925,6 +82483,8 @@ export interface paths {
                                         name: string;
                                     }[];
                                     slotMinutes: number;
+                                    /** @description Minutes kept free after every slot; 0 for none */
+                                    gapMinutes: number;
                                     hours: {
                                         /** @description 0 Sunday, 1 Monday … 6 Saturday */
                                         day: number;
@@ -112915,6 +113475,31 @@ export interface paths {
                                     price: number;
                                     basis: ("event" | "session") | null;
                                 }[];
+                                /** @description What the venue adds to every booking, as booked */
+                                charges: {
+                                    kind: "electricity" | "cleaning";
+                                    /** @description Amount in paise */
+                                    price: number;
+                                }[];
+                                /** @description The refundable deposit, apart from the price and from `payment.paid`; in `payment.due` while it's to be paid */
+                                deposit: {
+                                    /** @description Amount in paise */
+                                    amount: number;
+                                    /** @description due: paid with the last payment. held: back by itself on `returnAt`. claimed: the venue reported damage and Ruxstar decides. returned: settled */
+                                    state: "due" | "held" | "claimed" | "returned";
+                                    paidAt: string | null;
+                                    returnAt: string | null;
+                                    claim: {
+                                        /** @description Amount in paise */
+                                        amount: number;
+                                        reason: string;
+                                        /** Format: date-time */
+                                        at: string;
+                                    } | null;
+                                    /** @description Paise the venue was given of it for damage */
+                                    kept: number;
+                                    note: string | null;
+                                } | null;
                                 note: string | null;
                                 price: {
                                     /** @description Amount in paise */
@@ -112925,6 +113510,8 @@ export interface paths {
                                     addOns: number;
                                     /** @description Amount in paise */
                                     services: number;
+                                    /** @description Amount in paise */
+                                    charges: number;
                                     /** @description Amount in paise */
                                     items: number;
                                     /** @description Amount in paise */
@@ -112995,6 +113582,8 @@ export interface paths {
                                 vendorShare: number;
                                 /** @description Paid, not cancelled, and not over */
                                 canCancel: boolean;
+                                /** @description The event is over and the deposit hasn't gone back: damage can be reported */
+                                canClaimDeposit: boolean;
                                 /** @description The balance is overdue: cancelling refunds what the customer would get cancelling today */
                                 canCancelUnpaid: boolean;
                             }[];
@@ -113141,6 +113730,31 @@ export interface paths {
                                     price: number;
                                     basis: ("event" | "session") | null;
                                 }[];
+                                /** @description What the venue adds to every booking, as booked */
+                                charges: {
+                                    kind: "electricity" | "cleaning";
+                                    /** @description Amount in paise */
+                                    price: number;
+                                }[];
+                                /** @description The refundable deposit, apart from the price and from `payment.paid`; in `payment.due` while it's to be paid */
+                                deposit: {
+                                    /** @description Amount in paise */
+                                    amount: number;
+                                    /** @description due: paid with the last payment. held: back by itself on `returnAt`. claimed: the venue reported damage and Ruxstar decides. returned: settled */
+                                    state: "due" | "held" | "claimed" | "returned";
+                                    paidAt: string | null;
+                                    returnAt: string | null;
+                                    claim: {
+                                        /** @description Amount in paise */
+                                        amount: number;
+                                        reason: string;
+                                        /** Format: date-time */
+                                        at: string;
+                                    } | null;
+                                    /** @description Paise the venue was given of it for damage */
+                                    kept: number;
+                                    note: string | null;
+                                } | null;
                                 note: string | null;
                                 price: {
                                     /** @description Amount in paise */
@@ -113151,6 +113765,8 @@ export interface paths {
                                     addOns: number;
                                     /** @description Amount in paise */
                                     services: number;
+                                    /** @description Amount in paise */
+                                    charges: number;
                                     /** @description Amount in paise */
                                     items: number;
                                     /** @description Amount in paise */
@@ -113221,6 +113837,8 @@ export interface paths {
                                 vendorShare: number;
                                 /** @description Paid, not cancelled, and not over */
                                 canCancel: boolean;
+                                /** @description The event is over and the deposit hasn't gone back: damage can be reported */
+                                canClaimDeposit: boolean;
                                 /** @description The balance is overdue: cancelling refunds what the customer would get cancelling today */
                                 canCancelUnpaid: boolean;
                             };
@@ -113375,6 +113993,31 @@ export interface paths {
                                     price: number;
                                     basis: ("event" | "session") | null;
                                 }[];
+                                /** @description What the venue adds to every booking, as booked */
+                                charges: {
+                                    kind: "electricity" | "cleaning";
+                                    /** @description Amount in paise */
+                                    price: number;
+                                }[];
+                                /** @description The refundable deposit, apart from the price and from `payment.paid`; in `payment.due` while it's to be paid */
+                                deposit: {
+                                    /** @description Amount in paise */
+                                    amount: number;
+                                    /** @description due: paid with the last payment. held: back by itself on `returnAt`. claimed: the venue reported damage and Ruxstar decides. returned: settled */
+                                    state: "due" | "held" | "claimed" | "returned";
+                                    paidAt: string | null;
+                                    returnAt: string | null;
+                                    claim: {
+                                        /** @description Amount in paise */
+                                        amount: number;
+                                        reason: string;
+                                        /** Format: date-time */
+                                        at: string;
+                                    } | null;
+                                    /** @description Paise the venue was given of it for damage */
+                                    kept: number;
+                                    note: string | null;
+                                } | null;
                                 note: string | null;
                                 price: {
                                     /** @description Amount in paise */
@@ -113385,6 +114028,8 @@ export interface paths {
                                     addOns: number;
                                     /** @description Amount in paise */
                                     services: number;
+                                    /** @description Amount in paise */
+                                    charges: number;
                                     /** @description Amount in paise */
                                     items: number;
                                     /** @description Amount in paise */
@@ -113455,6 +114100,271 @@ export interface paths {
                                 vendorShare: number;
                                 /** @description Paid, not cancelled, and not over */
                                 canCancel: boolean;
+                                /** @description The event is over and the deposit hasn't gone back: damage can be reported */
+                                canClaimDeposit: boolean;
+                                /** @description The balance is overdue: cancelling refunds what the customer would get cancelling today */
+                                canCancelUnpaid: boolean;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/halls/desk/orders/{id}/deposit-claim": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Report damage, to keep some or all of the deposit
+         * @description Once, in the 48 hours after the event. The customer is told, and Ruxstar decides what you keep; the rest goes back. Team members need halls.cancel.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** @description Paise to keep, at most the deposit */
+                        amount: number;
+                        /** @description What was damaged. The customer and Ruxstar see it */
+                        reason: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                orderNo: number;
+                                status: "awaiting_payment" | "confirmed" | "cancelled";
+                                venue: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    address: string;
+                                    city: string;
+                                    point: {
+                                        lat: number;
+                                        lng: number;
+                                    } | null;
+                                    photo: {
+                                        id: string;
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                    } | null;
+                                    /** @description Taken down by Ruxstar */
+                                    removed: boolean;
+                                };
+                                hall: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                business: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                /**
+                                 * Format: date
+                                 * @description YYYY-MM-DD, in India
+                                 */
+                                date: string;
+                                /** @description morning takes the first half of the day, evening the second, full_day both */
+                                session: "morning" | "evening" | "full_day";
+                                /** @description HH:MM in India */
+                                start: string;
+                                end: string;
+                                /** Format: date-time */
+                                startAt: string;
+                                /** Format: date-time */
+                                endAt: string;
+                                guests: number | null;
+                                /** @description As booked; null for the hall alone */
+                                package: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    /** @description catering is priced by the plate */
+                                    kind: "hall_only" | "catering";
+                                    name: string;
+                                    food: ("veg" | "non_veg" | "both") | null;
+                                    platePrice: number | null;
+                                    plates: number;
+                                    menu: string | null;
+                                } | null;
+                                addOns: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    /** @description Amount in paise */
+                                    price: number;
+                                }[];
+                                /** @description As booked. `outside`: the customer brings their own, and `price` is the venue's royalty (0: free), separate from that provider's bill */
+                                services: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    by: "venue" | "outside";
+                                    /** @description Amount in paise */
+                                    price: number;
+                                    basis: ("event" | "session") | null;
+                                }[];
+                                /** @description What the venue adds to every booking, as booked */
+                                charges: {
+                                    kind: "electricity" | "cleaning";
+                                    /** @description Amount in paise */
+                                    price: number;
+                                }[];
+                                /** @description The refundable deposit, apart from the price and from `payment.paid`; in `payment.due` while it's to be paid */
+                                deposit: {
+                                    /** @description Amount in paise */
+                                    amount: number;
+                                    /** @description due: paid with the last payment. held: back by itself on `returnAt`. claimed: the venue reported damage and Ruxstar decides. returned: settled */
+                                    state: "due" | "held" | "claimed" | "returned";
+                                    paidAt: string | null;
+                                    returnAt: string | null;
+                                    claim: {
+                                        /** @description Amount in paise */
+                                        amount: number;
+                                        reason: string;
+                                        /** Format: date-time */
+                                        at: string;
+                                    } | null;
+                                    /** @description Paise the venue was given of it for damage */
+                                    kept: number;
+                                    note: string | null;
+                                } | null;
+                                note: string | null;
+                                price: {
+                                    /** @description Amount in paise */
+                                    hall: number;
+                                    /** @description Amount in paise */
+                                    catering: number;
+                                    /** @description Amount in paise */
+                                    addOns: number;
+                                    /** @description Amount in paise */
+                                    services: number;
+                                    /** @description Amount in paise */
+                                    charges: number;
+                                    /** @description Amount in paise */
+                                    items: number;
+                                    /** @description Amount in paise */
+                                    discount: number;
+                                    /** @description Amount in paise */
+                                    platformFee: number;
+                                    /** @description Amount in paise */
+                                    total: number;
+                                };
+                                coupon: {
+                                    code: string;
+                                    /** @description Who pays for the discount: Ruxstar, or the vendor out of their share */
+                                    fundedBy: "ruxstar" | "vendor";
+                                    /** @description "Ruxstar offer" or "Shop offer" */
+                                    label: string;
+                                } | null;
+                                payment: {
+                                    /** @description Amount in paise */
+                                    advance: number;
+                                    /** @description Amount in paise */
+                                    balance: number;
+                                    /** @description Amount in paise */
+                                    paid: number;
+                                    /** @description Amount in paise */
+                                    due: number;
+                                    /** @description When the balance must be paid by; null when it's all paid up front */
+                                    balanceDueAt: string | null;
+                                    /** @description The balance wasn't paid by then: the venue may cancel, refunding what cancelling that day gives back */
+                                    overdue: boolean;
+                                };
+                                /** @description Every checkout started; paid ones have `paidAt` */
+                                payments: {
+                                    kind: "advance" | "balance" | "full";
+                                    /** @description Amount in paise */
+                                    amount: number;
+                                    paidAt: string | null;
+                                }[];
+                                refundRule: string;
+                                /** @description Cancelled: what came back, as a share of what was paid */
+                                refund: {
+                                    percent: number;
+                                    /** @description Amount in paise */
+                                    amount: number;
+                                } | null;
+                                cancelledBy: ("customer" | "venue" | "ruxstar") | null;
+                                /** @description The venue cancelled it because the balance wasn't paid */
+                                unpaidBalance: boolean;
+                                refunds: {
+                                    /** @description Amount in paise */
+                                    amount: number;
+                                    status: "pending" | "done";
+                                    reason: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                }[];
+                                reason: string | null;
+                                /** @description Unpaid, the hall goes back after this */
+                                payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
+                                /** Format: date-time */
+                                createdAt: string;
+                                customer: {
+                                    name: string;
+                                    phone: string | null;
+                                };
+                                /** @description Amount in paise */
+                                vendorShare: number;
+                                /** @description Paid, not cancelled, and not over */
+                                canCancel: boolean;
+                                /** @description The event is over and the deposit hasn't gone back: damage can be reported */
+                                canClaimDeposit: boolean;
                                 /** @description The balance is overdue: cancelling refunds what the customer would get cancelling today */
                                 canCancelUnpaid: boolean;
                             };
@@ -113607,6 +114517,31 @@ export interface paths {
                                     price: number;
                                     basis: ("event" | "session") | null;
                                 }[];
+                                /** @description What the venue adds to every booking, as booked */
+                                charges: {
+                                    kind: "electricity" | "cleaning";
+                                    /** @description Amount in paise */
+                                    price: number;
+                                }[];
+                                /** @description The refundable deposit, apart from the price and from `payment.paid`; in `payment.due` while it's to be paid */
+                                deposit: {
+                                    /** @description Amount in paise */
+                                    amount: number;
+                                    /** @description due: paid with the last payment. held: back by itself on `returnAt`. claimed: the venue reported damage and Ruxstar decides. returned: settled */
+                                    state: "due" | "held" | "claimed" | "returned";
+                                    paidAt: string | null;
+                                    returnAt: string | null;
+                                    claim: {
+                                        /** @description Amount in paise */
+                                        amount: number;
+                                        reason: string;
+                                        /** Format: date-time */
+                                        at: string;
+                                    } | null;
+                                    /** @description Paise the venue was given of it for damage */
+                                    kept: number;
+                                    note: string | null;
+                                } | null;
                                 note: string | null;
                                 price: {
                                     /** @description Amount in paise */
@@ -113617,6 +114552,8 @@ export interface paths {
                                     addOns: number;
                                     /** @description Amount in paise */
                                     services: number;
+                                    /** @description Amount in paise */
+                                    charges: number;
                                     /** @description Amount in paise */
                                     items: number;
                                     /** @description Amount in paise */
@@ -113687,6 +114624,8 @@ export interface paths {
                                 vendorShare: number;
                                 /** @description Paid, not cancelled, and not over */
                                 canCancel: boolean;
+                                /** @description The event is over and the deposit hasn't gone back: damage can be reported */
+                                canClaimDeposit: boolean;
                                 /** @description The balance is overdue: cancelling refunds what the customer would get cancelling today */
                                 canCancelUnpaid: boolean;
                             };
@@ -114601,6 +115540,12 @@ export interface paths {
                     maxPrice?: number;
                     /** @description YYYY-MM-DD, in India */
                     date?: string;
+                    /** @description true: venues with parking */
+                    parking?: boolean;
+                    /** @description true: air-conditioned venues */
+                    ac?: boolean;
+                    /** @description true: venues with a catering package */
+                    catering?: boolean;
                 };
                 header?: never;
                 path?: never;
@@ -114786,6 +115731,31 @@ export interface paths {
                                     price: number;
                                     basis: ("event" | "session") | null;
                                 }[];
+                                /** @description What the venue adds to every booking, as booked */
+                                charges: {
+                                    kind: "electricity" | "cleaning";
+                                    /** @description Amount in paise */
+                                    price: number;
+                                }[];
+                                /** @description The refundable deposit, apart from the price and from `payment.paid`; in `payment.due` while it's to be paid */
+                                deposit: {
+                                    /** @description Amount in paise */
+                                    amount: number;
+                                    /** @description due: paid with the last payment. held: back by itself on `returnAt`. claimed: the venue reported damage and Ruxstar decides. returned: settled */
+                                    state: "due" | "held" | "claimed" | "returned";
+                                    paidAt: string | null;
+                                    returnAt: string | null;
+                                    claim: {
+                                        /** @description Amount in paise */
+                                        amount: number;
+                                        reason: string;
+                                        /** Format: date-time */
+                                        at: string;
+                                    } | null;
+                                    /** @description Paise the venue was given of it for damage */
+                                    kept: number;
+                                    note: string | null;
+                                } | null;
                                 note: string | null;
                                 price: {
                                     /** @description Amount in paise */
@@ -114796,6 +115766,8 @@ export interface paths {
                                     addOns: number;
                                     /** @description Amount in paise */
                                     services: number;
+                                    /** @description Amount in paise */
+                                    charges: number;
                                     /** @description Amount in paise */
                                     items: number;
                                     /** @description Amount in paise */
@@ -115034,6 +116006,31 @@ export interface paths {
                                     price: number;
                                     basis: ("event" | "session") | null;
                                 }[];
+                                /** @description What the venue adds to every booking, as booked */
+                                charges: {
+                                    kind: "electricity" | "cleaning";
+                                    /** @description Amount in paise */
+                                    price: number;
+                                }[];
+                                /** @description The refundable deposit, apart from the price and from `payment.paid`; in `payment.due` while it's to be paid */
+                                deposit: {
+                                    /** @description Amount in paise */
+                                    amount: number;
+                                    /** @description due: paid with the last payment. held: back by itself on `returnAt`. claimed: the venue reported damage and Ruxstar decides. returned: settled */
+                                    state: "due" | "held" | "claimed" | "returned";
+                                    paidAt: string | null;
+                                    returnAt: string | null;
+                                    claim: {
+                                        /** @description Amount in paise */
+                                        amount: number;
+                                        reason: string;
+                                        /** Format: date-time */
+                                        at: string;
+                                    } | null;
+                                    /** @description Paise the venue was given of it for damage */
+                                    kept: number;
+                                    note: string | null;
+                                } | null;
                                 note: string | null;
                                 price: {
                                     /** @description Amount in paise */
@@ -115044,6 +116041,8 @@ export interface paths {
                                     addOns: number;
                                     /** @description Amount in paise */
                                     services: number;
+                                    /** @description Amount in paise */
+                                    charges: number;
                                     /** @description Amount in paise */
                                     items: number;
                                     /** @description Amount in paise */
@@ -115434,6 +116433,31 @@ export interface paths {
                                     price: number;
                                     basis: ("event" | "session") | null;
                                 }[];
+                                /** @description What the venue adds to every booking, as booked */
+                                charges: {
+                                    kind: "electricity" | "cleaning";
+                                    /** @description Amount in paise */
+                                    price: number;
+                                }[];
+                                /** @description The refundable deposit, apart from the price and from `payment.paid`; in `payment.due` while it's to be paid */
+                                deposit: {
+                                    /** @description Amount in paise */
+                                    amount: number;
+                                    /** @description due: paid with the last payment. held: back by itself on `returnAt`. claimed: the venue reported damage and Ruxstar decides. returned: settled */
+                                    state: "due" | "held" | "claimed" | "returned";
+                                    paidAt: string | null;
+                                    returnAt: string | null;
+                                    claim: {
+                                        /** @description Amount in paise */
+                                        amount: number;
+                                        reason: string;
+                                        /** Format: date-time */
+                                        at: string;
+                                    } | null;
+                                    /** @description Paise the venue was given of it for damage */
+                                    kept: number;
+                                    note: string | null;
+                                } | null;
                                 note: string | null;
                                 price: {
                                     /** @description Amount in paise */
@@ -115444,6 +116468,8 @@ export interface paths {
                                     addOns: number;
                                     /** @description Amount in paise */
                                     services: number;
+                                    /** @description Amount in paise */
+                                    charges: number;
                                     /** @description Amount in paise */
                                     items: number;
                                     /** @description Amount in paise */
@@ -116119,6 +117145,31 @@ export interface paths {
                                         price: number;
                                         basis: ("event" | "session") | null;
                                     }[];
+                                    /** @description What the venue adds to every booking, as booked */
+                                    charges: {
+                                        kind: "electricity" | "cleaning";
+                                        /** @description Amount in paise */
+                                        price: number;
+                                    }[];
+                                    /** @description The refundable deposit, apart from the price and from `payment.paid`; in `payment.due` while it's to be paid */
+                                    deposit: {
+                                        /** @description Amount in paise */
+                                        amount: number;
+                                        /** @description due: paid with the last payment. held: back by itself on `returnAt`. claimed: the venue reported damage and Ruxstar decides. returned: settled */
+                                        state: "due" | "held" | "claimed" | "returned";
+                                        paidAt: string | null;
+                                        returnAt: string | null;
+                                        claim: {
+                                            /** @description Amount in paise */
+                                            amount: number;
+                                            reason: string;
+                                            /** Format: date-time */
+                                            at: string;
+                                        } | null;
+                                        /** @description Paise the venue was given of it for damage */
+                                        kept: number;
+                                        note: string | null;
+                                    } | null;
                                     note: string | null;
                                     price: {
                                         /** @description Amount in paise */
@@ -116129,6 +117180,8 @@ export interface paths {
                                         addOns: number;
                                         /** @description Amount in paise */
                                         services: number;
+                                        /** @description Amount in paise */
+                                        charges: number;
                                         /** @description Amount in paise */
                                         items: number;
                                         /** @description Amount in paise */
@@ -116531,6 +117584,13 @@ export interface paths {
                                     /** @description The payment terms in a sentence */
                                     text: string;
                                 };
+                                /** @description Added to every booking; null: included in the hall's price */
+                                charges: {
+                                    electricity: number | null;
+                                    cleaning: number | null;
+                                };
+                                /** @description Refundable: paid with the last payment, back 48 hours after the event unless Ruxstar agrees there was damage */
+                                deposit: number | null;
                                 refunds: {
                                     fullDays: number;
                                     halfDays: number;
@@ -116727,6 +117787,11 @@ export interface paths {
                                     id: string;
                                     name: string;
                                 };
+                                /** @description Paid at the gym, not on Ruxstar: `price` is 0 and there are no Ruxstar invoices */
+                                offline: {
+                                    paid: number | null;
+                                    method: ("cash" | "upi" | "card") | null;
+                                } | null;
                                 plan: {
                                     /** @description month_1, month_3, month_6 and month_12 run by the calendar from the start date; day_pass is one day; trial is a few days, once per member and gym */
                                     kind: "month_1" | "month_3" | "month_6" | "month_12" | "day_pass" | "trial";
@@ -116863,7 +117928,213 @@ export interface paths {
             };
         };
         put?: never;
-        post?: never;
+        /**
+         * Add a member who paid at the gym
+         * @description They get the same pass, check-ins, freezes and reminders. No money goes through Ruxstar, so there's no commission, payout or Ruxstar invoice, and no review. Team members need gym.members.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        name: string;
+                        /** @description The member's. If they have, or later make, a Ruxstar account with it, the membership and pass show there */
+                        phone: string;
+                        /** @description month_1, month_3, month_6 and month_12 run by the calendar from the start date; day_pass is one day; trial is a few days, once per member and gym */
+                        plan: "month_1" | "month_3" | "month_6" | "month_12" | "day_pass" | "trial";
+                        /** @description Can be in the past, while the membership isn't over */
+                        startDate: string;
+                        paid?: number | null;
+                        method?: ("cash" | "upi" | "card") | null;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                orderNo: number;
+                                status: "awaiting_payment" | "confirmed" | "cancelled";
+                                /** @description Where it stands today: paid and not started (upcoming), running (active), running but frozen today, over (expired), cancelled with or without money back */
+                                state: "awaiting_payment" | "upcoming" | "active" | "frozen" | "expired" | "cancelled" | "refunded";
+                                gym: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    address: string;
+                                    city: string;
+                                    point: {
+                                        lat: number;
+                                        lng: number;
+                                    } | null;
+                                    photo: {
+                                        id: string;
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                    } | null;
+                                    /** @description Suspended by Ruxstar */
+                                    suspended: boolean;
+                                };
+                                business: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                /** @description Paid at the gym, not on Ruxstar: `price` is 0 and there are no Ruxstar invoices */
+                                offline: {
+                                    paid: number | null;
+                                    method: ("cash" | "upi" | "card") | null;
+                                } | null;
+                                plan: {
+                                    /** @description month_1, month_3, month_6 and month_12 run by the calendar from the start date; day_pass is one day; trial is a few days, once per member and gym */
+                                    kind: "month_1" | "month_3" | "month_6" | "month_12" | "day_pass" | "trial";
+                                    label: string;
+                                    /** @description Amount in paise */
+                                    price: number;
+                                    freezeDays: number;
+                                    days: number;
+                                };
+                                /**
+                                 * Format: date
+                                 * @description YYYY-MM-DD, in India
+                                 */
+                                startDate: string;
+                                /**
+                                 * Format: date
+                                 * @description YYYY-MM-DD, in India
+                                 */
+                                endDate: string;
+                                /** Format: date-time */
+                                startAt: string;
+                                /** Format: date-time */
+                                endAt: string;
+                                price: {
+                                    /** @description Amount in paise */
+                                    items: number;
+                                    /** @description Amount in paise */
+                                    discount: number;
+                                    /** @description Amount in paise */
+                                    platformFee: number;
+                                    /** @description Amount in paise */
+                                    total: number;
+                                };
+                                coupon: {
+                                    code: string;
+                                    /** @description Who pays for the discount: Ruxstar, or the vendor out of their share */
+                                    fundedBy: "ruxstar" | "vendor";
+                                    /** @description "Ruxstar offer" or "Shop offer" */
+                                    label: string;
+                                } | null;
+                                freezes: {
+                                    /**
+                                     * Format: date
+                                     * @description YYYY-MM-DD, in India
+                                     */
+                                    from: string;
+                                    /**
+                                     * Format: date
+                                     * @description YYYY-MM-DD, in India
+                                     */
+                                    to: string;
+                                    /** @description Days frozen; the end moved back this much */
+                                    days: number;
+                                    /** @description The member came back before `to` was planned */
+                                    endedEarly: boolean;
+                                }[];
+                                freezeDaysLeft: number;
+                                /** @description Days checked in */
+                                visits: number;
+                                lastVisitAt: string | null;
+                                /** @description The trainer the member trains with, and when */
+                                trainer?: {
+                                    id: string;
+                                    name: string;
+                                    /** @description Every day, on some weekdays, or on one date a month */
+                                    every: "day" | "week" | "month";
+                                    days: number[];
+                                    time: string;
+                                    /** @description "Mon, Wed at 7:00 am" */
+                                    when: string;
+                                    /** @description Who picked it last */
+                                    by: "customer" | "gym";
+                                } | null;
+                                /** @description Paid and not over, at a gym that lists trainers */
+                                canSetTrainer?: boolean;
+                                /** @description Cancelled: what came back */
+                                refund: {
+                                    /** @description Amount in paise */
+                                    amount: number;
+                                } | null;
+                                cancelledBy: ("customer" | "gym" | "ruxstar") | null;
+                                refunds: {
+                                    /** @description Amount in paise */
+                                    amount: number;
+                                    status: "pending" | "done";
+                                    reason: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                }[];
+                                reason: string | null;
+                                /** @description Unpaid, it is dropped after this */
+                                payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
+                                /** Format: date-time */
+                                createdAt: string;
+                                customer: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    phone: string | null;
+                                };
+                                /** @description Amount in paise */
+                                vendorShare: number;
+                                /** @description Paid and not started yet */
+                                canCancel: boolean;
+                                checkedInToday: boolean;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
         delete?: never;
         options?: never;
         head?: never;
@@ -116931,6 +118202,11 @@ export interface paths {
                                     id: string;
                                     name: string;
                                 };
+                                /** @description Paid at the gym, not on Ruxstar: `price` is 0 and there are no Ruxstar invoices */
+                                offline: {
+                                    paid: number | null;
+                                    method: ("cash" | "upi" | "card") | null;
+                                } | null;
                                 plan: {
                                     /** @description month_1, month_3, month_6 and month_12 run by the calendar from the start date; day_pass is one day; trial is a few days, once per member and gym */
                                     kind: "month_1" | "month_3" | "month_6" | "month_12" | "day_pass" | "trial";
@@ -117401,6 +118677,11 @@ export interface paths {
                                     id: string;
                                     name: string;
                                 };
+                                /** @description Paid at the gym, not on Ruxstar: `price` is 0 and there are no Ruxstar invoices */
+                                offline: {
+                                    paid: number | null;
+                                    method: ("cash" | "upi" | "card") | null;
+                                } | null;
                                 plan: {
                                     /** @description month_1, month_3, month_6 and month_12 run by the calendar from the start date; day_pass is one day; trial is a few days, once per member and gym */
                                     kind: "month_1" | "month_3" | "month_6" | "month_12" | "day_pass" | "trial";
@@ -117611,6 +118892,11 @@ export interface paths {
                                     id: string;
                                     name: string;
                                 };
+                                /** @description Paid at the gym, not on Ruxstar: `price` is 0 and there are no Ruxstar invoices */
+                                offline: {
+                                    paid: number | null;
+                                    method: ("cash" | "upi" | "card") | null;
+                                } | null;
                                 plan: {
                                     /** @description month_1, month_3, month_6 and month_12 run by the calendar from the start date; day_pass is one day; trial is a few days, once per member and gym */
                                     kind: "month_1" | "month_3" | "month_6" | "month_12" | "day_pass" | "trial";
@@ -118574,6 +119860,11 @@ export interface paths {
                                     id: string;
                                     name: string;
                                 };
+                                /** @description Paid at the gym, not on Ruxstar: `price` is 0 and there are no Ruxstar invoices */
+                                offline: {
+                                    paid: number | null;
+                                    method: ("cash" | "upi" | "card") | null;
+                                } | null;
                                 plan: {
                                     /** @description month_1, month_3, month_6 and month_12 run by the calendar from the start date; day_pass is one day; trial is a few days, once per member and gym */
                                     kind: "month_1" | "month_3" | "month_6" | "month_12" | "day_pass" | "trial";
@@ -118795,6 +120086,11 @@ export interface paths {
                                     id: string;
                                     name: string;
                                 };
+                                /** @description Paid at the gym, not on Ruxstar: `price` is 0 and there are no Ruxstar invoices */
+                                offline: {
+                                    paid: number | null;
+                                    method: ("cash" | "upi" | "card") | null;
+                                } | null;
                                 plan: {
                                     /** @description month_1, month_3, month_6 and month_12 run by the calendar from the start date; day_pass is one day; trial is a few days, once per member and gym */
                                     kind: "month_1" | "month_3" | "month_6" | "month_12" | "day_pass" | "trial";
@@ -119094,6 +120390,11 @@ export interface paths {
                                     id: string;
                                     name: string;
                                 };
+                                /** @description Paid at the gym, not on Ruxstar: `price` is 0 and there are no Ruxstar invoices */
+                                offline: {
+                                    paid: number | null;
+                                    method: ("cash" | "upi" | "card") | null;
+                                } | null;
                                 plan: {
                                     /** @description month_1, month_3, month_6 and month_12 run by the calendar from the start date; day_pass is one day; trial is a few days, once per member and gym */
                                     kind: "month_1" | "month_3" | "month_6" | "month_12" | "day_pass" | "trial";
@@ -119330,6 +120631,11 @@ export interface paths {
                                     id: string;
                                     name: string;
                                 };
+                                /** @description Paid at the gym, not on Ruxstar: `price` is 0 and there are no Ruxstar invoices */
+                                offline: {
+                                    paid: number | null;
+                                    method: ("cash" | "upi" | "card") | null;
+                                } | null;
                                 plan: {
                                     /** @description month_1, month_3, month_6 and month_12 run by the calendar from the start date; day_pass is one day; trial is a few days, once per member and gym */
                                     kind: "month_1" | "month_3" | "month_6" | "month_12" | "day_pass" | "trial";
@@ -119562,6 +120868,11 @@ export interface paths {
                                     id: string;
                                     name: string;
                                 };
+                                /** @description Paid at the gym, not on Ruxstar: `price` is 0 and there are no Ruxstar invoices */
+                                offline: {
+                                    paid: number | null;
+                                    method: ("cash" | "upi" | "card") | null;
+                                } | null;
                                 plan: {
                                     /** @description month_1, month_3, month_6 and month_12 run by the calendar from the start date; day_pass is one day; trial is a few days, once per member and gym */
                                     kind: "month_1" | "month_3" | "month_6" | "month_12" | "day_pass" | "trial";
@@ -119782,6 +121093,11 @@ export interface paths {
                                     id: string;
                                     name: string;
                                 };
+                                /** @description Paid at the gym, not on Ruxstar: `price` is 0 and there are no Ruxstar invoices */
+                                offline: {
+                                    paid: number | null;
+                                    method: ("cash" | "upi" | "card") | null;
+                                } | null;
                                 plan: {
                                     /** @description month_1, month_3, month_6 and month_12 run by the calendar from the start date; day_pass is one day; trial is a few days, once per member and gym */
                                     kind: "month_1" | "month_3" | "month_6" | "month_12" | "day_pass" | "trial";
@@ -120278,6 +121594,11 @@ export interface paths {
                                         id: string;
                                         name: string;
                                     };
+                                    /** @description Paid at the gym, not on Ruxstar: `price` is 0 and there are no Ruxstar invoices */
+                                    offline: {
+                                        paid: number | null;
+                                        method: ("cash" | "upi" | "card") | null;
+                                    } | null;
                                     plan: {
                                         /** @description month_1, month_3, month_6 and month_12 run by the calendar from the start date; day_pass is one day; trial is a few days, once per member and gym */
                                         kind: "month_1" | "month_3" | "month_6" | "month_12" | "day_pass" | "trial";
@@ -140016,6 +141337,8 @@ export interface paths {
                                     fee: number;
                                     free: boolean;
                                 } | null;
+                                /** @description With `lat` and `lng`: how far away, in a straight line */
+                                distanceKm?: number;
                                 description: string | null;
                                 venue: {
                                     name: string;
@@ -140200,6 +141523,8 @@ export interface paths {
                                     fee: number;
                                     free: boolean;
                                 } | null;
+                                /** @description With `lat` and `lng`: how far away, in a straight line */
+                                distanceKm?: number;
                                 description: string | null;
                                 venue: {
                                     name: string;
@@ -140395,6 +141720,8 @@ export interface paths {
                                     fee: number;
                                     free: boolean;
                                 } | null;
+                                /** @description With `lat` and `lng`: how far away, in a straight line */
+                                distanceKm?: number;
                                 description: string | null;
                                 venue: {
                                     name: string;
@@ -140702,6 +142029,8 @@ export interface paths {
                                             name: string;
                                         }[];
                                         slotMinutes: number;
+                                        /** @description Minutes kept free after every slot; 0 for none */
+                                        gapMinutes: number;
                                         hours: {
                                             /** @description 0 Sunday, 1 Monday … 6 Saturday */
                                             day: number;
@@ -140900,6 +142229,8 @@ export interface paths {
                                             name: string;
                                         }[];
                                         slotMinutes: number;
+                                        /** @description Minutes kept free after every slot; 0 for none */
+                                        gapMinutes: number;
                                         hours: {
                                             /** @description 0 Sunday, 1 Monday … 6 Saturday */
                                             day: number;
@@ -153783,6 +155114,13 @@ export interface paths {
                                         /** @description The payment terms in a sentence */
                                         text: string;
                                     };
+                                    /** @description Added to every booking; null: included in the hall's price */
+                                    charges: {
+                                        electricity: number | null;
+                                        cleaning: number | null;
+                                    };
+                                    /** @description Refundable: paid with the last payment, back 48 hours after the event unless Ruxstar agrees there was damage */
+                                    deposit: number | null;
                                     refunds: {
                                         fullDays: number;
                                         halfDays: number;
@@ -153846,6 +155184,223 @@ export interface paths {
         };
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/ruxstar/halls/deposits": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Hall deposits a venue asked to keep for damage: waiting for a decision, or decided */
+        get: {
+            parameters: {
+                query?: {
+                    /** @description open: waiting for a decision, oldest first */
+                    view?: "open" | "decided";
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                orderNo: number;
+                                venue: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                hall: string;
+                                business: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                customer: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                /** Format: date-time */
+                                endAt: string;
+                                deposit: {
+                                    /** @description Amount in paise */
+                                    amount: number;
+                                    /** @description due: paid with the last payment. held: back by itself on `returnAt`. claimed: the venue reported damage and Ruxstar decides. returned: settled */
+                                    state: "due" | "held" | "claimed" | "returned";
+                                    paidAt: string | null;
+                                    returnAt: string | null;
+                                    claim: {
+                                        /** @description Amount in paise */
+                                        amount: number;
+                                        reason: string;
+                                        /** Format: date-time */
+                                        at: string;
+                                    } | null;
+                                    /** @description Paise the venue was given of it for damage */
+                                    kept: number;
+                                    note: string | null;
+                                };
+                            }[];
+                            meta: {
+                                requestId: string;
+                                nextCursor: string | null;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/ruxstar/halls/deposits/{id}/decide": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Decide a damaged hall's deposit: what the venue keeps, the rest refunded to the customer
+         * @description Once. The venue's part goes to its available balance, with no commission. Both sides are told, with your note.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** @description Paise the venue keeps, at most what it asked for; 0 gives it all back */
+                        keep: number;
+                        /** @description Why. The customer and the venue see it */
+                        note: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                orderNo: number;
+                                venue: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                hall: string;
+                                business: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                customer: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                /** Format: date-time */
+                                endAt: string;
+                                deposit: {
+                                    /** @description Amount in paise */
+                                    amount: number;
+                                    /** @description due: paid with the last payment. held: back by itself on `returnAt`. claimed: the venue reported damage and Ruxstar decides. returned: settled */
+                                    state: "due" | "held" | "claimed" | "returned";
+                                    paidAt: string | null;
+                                    returnAt: string | null;
+                                    claim: {
+                                        /** @description Amount in paise */
+                                        amount: number;
+                                        reason: string;
+                                        /** Format: date-time */
+                                        at: string;
+                                    } | null;
+                                    /** @description Paise the venue was given of it for damage */
+                                    kept: number;
+                                    note: string | null;
+                                };
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
         delete?: never;
         options?: never;
         head?: never;
@@ -154016,6 +155571,13 @@ export interface paths {
                                         /** @description The payment terms in a sentence */
                                         text: string;
                                     };
+                                    /** @description Added to every booking; null: included in the hall's price */
+                                    charges: {
+                                        electricity: number | null;
+                                        cleaning: number | null;
+                                    };
+                                    /** @description Refundable: paid with the last payment, back 48 hours after the event unless Ruxstar agrees there was damage */
+                                    deposit: number | null;
                                     refunds: {
                                         fullDays: number;
                                         halfDays: number;
