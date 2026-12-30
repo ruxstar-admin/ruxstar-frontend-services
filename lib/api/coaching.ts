@@ -112,6 +112,10 @@ export const batchOffers = (batchId: string, code?: string) => one<Offers>("GET"
 export const enrol = (batchId: string, body: { student: { childId: string | null }; coupon?: string; returnTo: string }, key: string) =>
   one<Placed>("POST", `/v1/coaching/batches/${enc(batchId)}/enrol`, { body, key });
 
+/** Joins a full batch's waitlist, or with null asks to hear when the course takes students again. Asking twice changes nothing. */
+export const waitFor = (courseId: string, batchId: string | null, on: boolean) =>
+  one<{ waiting: boolean }>("POST", `/v1/coaching/${enc(courseId)}/wait${on ? "" : "/stop"}`, { body: { batchId } });
+
 export const bookDemo = (courseId: string, body: { sessionId: string; student: { childId: string | null }; returnTo: string }, key: string) =>
   one<Placed>("POST", `/v1/coaching/${enc(courseId)}/demo`, { body, key });
 

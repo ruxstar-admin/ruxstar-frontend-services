@@ -11,11 +11,11 @@ import { WeekDays } from "@/components/coaching/parts";
 import { ListingReviews } from "@/components/reviews/ListingReviews";
 import { formError, isSignedOut } from "@/lib/api/account";
 import { ApiError } from "@/lib/api/client";
-import { getCourse, type BatchView, type CourseDetail, type PublicCourse } from "@/lib/api/coaching";
+import { getCourse, waitFor, type BatchView, type CourseDetail, type PublicCourse } from "@/lib/api/coaching";
 import { ratingLine, type Review } from "@/lib/api/reviews";
 import { money } from "@/lib/api/shops";
 import type { Page } from "@/lib/api/social";
-import { BATCH_STATUS, CATEGORY_LABEL, MODE_LABEL, demoLine, feeLine, feeText } from "@/lib/coaching";
+import { BATCH_STATUS, CATEGORY_LABEL, compareRows, MODE_LABEL, demoLine, feeLine, feeText } from "@/lib/coaching";
 import { dayLabel, dayText, mapsUrl, timeText } from "@/lib/events";
 import shop from "@/components/shop/shop.module.css";
 import order from "@/components/shop/order.module.css";
@@ -37,7 +37,79 @@ function Fact({ icon, title, detail }: { icon: "calendar" | "map-pin" | "play" |
   );
 }
 
-function BatchCard({ batch, courseId, canEnrol }: { batch: BatchView; courseId: string; canEnrol: boolean }) {
+/** Joins or leaves a full batch's waitlist, or with no batch, the course's alert. Signed out, it asks them to sign in first. */
+function WaitButton({ course, batchId, onChange }: { course: PublicCourse; batchId: string | null; onChange: () => Promise<void> }) {
+  const me = useMe();
+  const signIn = useSignInFirst();
+  const [busy, setBusy] = useState(false);
+  const [failure, setFailure] = useState<string | null>(null);
+  const on = !!me && !!course.waiting && (batchId ? course.waiting.batches.includes(batchId) : course.waiting.course);
+  const label = batchId ? (on ? "Leave the waitlist" : "Join the waitlist") : on ? "Stop the alert" : "Tell me when a batch opens";
+  const press = async () => {
+    if (!me) return signIn();
+    setBusy(true);
+    setFailure(null);
+    try {
+      await waitFor(course.id, batchId, !on);
+    } catch (err) {
+      setFailure(formError(err).message);
+    }
+    await onChange();
+    setBusy(false);
+  };
+  return (
+    <span className={styles.wait}>
+      <Button variant={batchId || on ? "secondary" : "primary"} loading={busy} onClick={() => void press()}>
+        {label}
+      </Button>
+      {failure ? (
+        <span className={order.error} role="alert">
+          {failure}
+        </span>
+      ) : (
+        on && (
+          <span className={order.faint} role="status">
+            {batchId ? "We’ll alert you once when a place opens. It isn’t held for you." : "We’ll alert you once when it takes students."}
+          </span>
+        )
+      )}
+    </span>
+  );
+}
+
+/** The batches side by side: fee, mode, days, start, teacher and seats. */
+function CompareBatches({ course, batches }: { course: PublicCourse; batches: BatchView[] }) {
+  const facts = batches.map((b) => compareRows(course, b));
+  return (
+    <div className={styles.compare} role="region" aria-label="Compare batches" tabIndex={0}>
+      <table>
+        <thead>
+          <tr>
+            <td />
+            {batches.map((b) => (
+              <th key={b.id} scope="col">
+                {b.name}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {facts[0]!.map((row, i) => (
+            <tr key={row.label}>
+              <th scope="row">{row.label}</th>
+              {batches.map((b, j) => (
+                <td key={b.id}>{facts[j]![i]!.value}</td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+function BatchCard({ batch, course, canEnrol, onWait }: { batch: BatchView; course: PublicCourse; canEnrol: boolean; onWait: () => Promise<void> }) {
+  const courseId = course.id;
   const status = BATCH_STATUS[batch.status];
   const open = batch.status === "open";
   return (
@@ -68,12 +140,14 @@ function BatchCard({ batch, courseId, canEnrol }: { batch: BatchView; courseId: 
             {batch.fee ? `Enrol · ${money(batch.fee)}` : "Enrol for free"}
           </ButtonLink>
         )}
+        {batch.status === "full" && course.waiting?.canWait && <WaitButton course={course} batchId={batch.id} onChange={onWait} />}
       </div>
     </li>
   );
 }
 
-function CourseView({ course, mine, signedOut, reviews }: { course: PublicCourse; mine: CourseDetail | null; signedOut: boolean; reviews: Page<Review> | null }) {
+function CourseView({ course, mine, signedOut, reviews, reload }: { course: PublicCourse; mine: CourseDetail | null; signedOut: boolean; reviews: Page<Review> | null; reload: () => Promise<void> }) {
+  const [comparing, setComparing] = useState(false);
   useVisit(course.business.id);
   const signIn = useSignInFirst();
   const myOrders = (mine?.myOrders ?? []).filter((o) => o.status !== "cancelled");
@@ -85,6 +159,7 @@ function CourseView({ course, mine, signedOut, reviews }: { course: PublicCourse
 
   const action = (() => {
     if (course.status !== "live") return null;
+    if (course.waiting?.canWait && !course.batches.some((b) => b.status === "open" && b.seatsLeft > 0)) return <WaitButton course={course} batchId={null} onChange={reload} />;
     if (signedOut) return <Button onClick={signIn}>Sign in to enrol</Button>;
     if (!mine) return null;
     if (!canEnrol) return <Button disabled>{course.whyNot ?? "Not taking students"}</Button>;
@@ -194,10 +269,20 @@ function CourseView({ course, mine, signedOut, reviews }: { course: PublicCourse
 
       <section className={order.section}>
         <h2 className={order.overline}>Batches</h2>
+        {shown.length > 1 && (
+          <>
+            <div>
+              <Button variant="secondary" aria-expanded={comparing} onClick={() => setComparing(!comparing)}>
+                {comparing ? "Hide the comparison" : "Compare batches"}
+              </Button>
+            </div>
+            {comparing && <CompareBatches course={course} batches={shown} />}
+          </>
+        )}
         {shown.length ? (
           <ul className={styles.choices}>
             {shown.map((b) => (
-              <BatchCard key={b.id} batch={b} courseId={course.id} canEnrol={canEnrol} />
+              <BatchCard key={b.id} batch={b} course={course} canEnrol={canEnrol} onWait={reload} />
             ))}
           </ul>
         ) : (
@@ -269,7 +354,7 @@ export function CourseScreen({ id, initial, reviews }: { id: string; initial: Pu
 
   const signedOut = me === null || isSignedOut(error);
   const course = full ?? initial;
-  if (course) return <CourseView course={course} mine={me ? full : null} signedOut={signedOut} reviews={reviews} />;
+  if (course) return <CourseView course={course} mine={me ? full : null} signedOut={signedOut} reviews={reviews} reload={load} />;
   if (error) {
     const gone = error instanceof ApiError && error.status === 404;
     return (

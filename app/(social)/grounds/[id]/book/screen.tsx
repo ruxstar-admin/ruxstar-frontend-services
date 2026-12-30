@@ -18,6 +18,7 @@ import {
   addOnsCost,
   closedWeekdays,
   DAY_LONG,
+  durationText,
   dayShort,
   GROUND_CANCELS,
   keepSelection,
@@ -73,7 +74,7 @@ function useRepeatCheck(courtId: string, day: string, starts: string[], weeks: n
   return result?.key === key ? { checking: false, dates: result.dates } : { checking: true, dates: [] as Check[] };
 }
 
-function Booking({ ground, rules, initialCourt, initialDay }: { ground: GroundDetail; rules: TurfRulesView; initialCourt?: string; initialDay?: string }) {
+function Booking({ ground, rules, initialCourt, initialDay, onStale }: { ground: GroundDetail; rules: TurfRulesView; initialCourt?: string; initialDay?: string; onStale: () => void }) {
   const router = useRouter();
   const me = useMe();
   const courts = ground.courtList.filter((c) => c.status === "live");
@@ -89,6 +90,8 @@ function Booking({ ground, rules, initialCourt, initialDay }: { ground: GroundDe
   const [weekCount, setWeekCount] = useState(Math.min(4, rules.maxRepeatWeeks));
   const [stage, setStage] = useState<"pick" | "pay">("pick");
   const [note, setNote] = useState<string | null>(null);
+  /** The price when they went to pay. If it moves after that, they confirm the new one first. */
+  const [agreed, setAgreed] = useState<number | null>(null);
   const [failure, setFailure] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const attempt = useRef<{ sig: string; key: string } | null>(null);
@@ -124,6 +127,9 @@ function Booking({ ground, rules, initialCourt, initialDay }: { ground: GroundDe
   const coupon = useOffers((code) => bookingOffers(court.id, { ...body, ...(code ? { code } : {}) }), stage === "pay" && summary.count ? sig : null);
   const discount = Math.min(coupon.discount, items);
   const total = items - discount + ground.platformFee;
+  const sportName = court.sports.find((s) => s.key === sport)?.name;
+  const facts = [sportName, court.name, durationText(summary.count * court.slotMinutes)].filter(Boolean).join(" · ");
+  const priceMoved = stage === "pay" && agreed !== null && agreed !== items;
 
   const reset = () => {
     setChosen([]);
@@ -160,6 +166,7 @@ function Booking({ ground, rules, initialCourt, initialDay }: { ground: GroundDe
       return;
     }
     setStage("pay");
+    setAgreed(items);
     setFailure(null);
     window.scrollTo({ top: 0 });
   };
@@ -175,6 +182,7 @@ function Booking({ ground, rules, initialCourt, initialDay }: { ground: GroundDe
           ...body,
           ...(sport && court.sports.length > 1 ? { sport } : {}),
           ...(discount && coupon.applied ? { coupon: coupon.applied.code } : {}),
+          expectedTotal: total,
           returnTo: `${window.location.origin}/bookings`,
         },
         attempt.current.key,
@@ -187,6 +195,7 @@ function Booking({ ground, rules, initialCourt, initialDay }: { ground: GroundDe
       if (!keepIdempotencyKey(err)) attempt.current = null;
       if (err instanceof ApiError && err.code === "CONFLICT") {
         daySlots.reload();
+        onStale();
         setStage("pick");
       }
       setBusy(false);
@@ -345,7 +354,8 @@ function Booking({ ground, rules, initialCourt, initialDay }: { ground: GroundDe
             ‹ Change slots
           </button>
           <div className={order.panel}>
-            <strong>{`${court.name} · ${summary.text}`}</strong>
+            <strong>{summary.text}</strong>
+            <span className={order.small}>{facts}</span>
             <span className={order.small}>{weeks > 1 ? `Every ${weekday} for ${weeksText(weeks)}, from ${dayShort(day)}` : dayShort(day)}</span>
             {picks.length > 0 && <span className={order.faint}>{picks.map((p) => `${p.quantity} × ${court.addOns.find((a) => a.id === p.id)?.name}`).join(", ")}</span>}
             <dl className={order.prices}>
@@ -377,6 +387,11 @@ function Booking({ ground, rules, initialCourt, initialDay }: { ground: GroundDe
         </>
       )}
 
+      {priceMoved && (
+        <p className={order.error} role="alert">
+          {`The price changed from ${money(agreed)} to ${money(items)} before fees. Confirm the new price to go on.`}
+        </p>
+      )}
       {failure && (
         <p className={order.error} role="alert">
           {failure}
@@ -386,12 +401,14 @@ function Booking({ ground, rules, initialCourt, initialDay }: { ground: GroundDe
       <div className={shop.orderBar}>
         <span className={shop.orderText}>
           <strong>{summary.count ? `${summary.text} · ${money(stage === "pay" ? total : items)}` : "Pick a slot to book"}</strong>
-          <span className={order.faint}>{weeks > 1 ? `${weeksText(weeks)} · every ${weekday}` : dayShort(day)}</span>
+          <span className={order.faint}>{[weeks > 1 ? `${weeksText(weeks)} · every ${weekday}` : dayShort(day), summary.count ? facts : null].filter(Boolean).join(" · ")}</span>
         </span>
         {stage === "pick" ? (
           <Button disabled={!summary.count || !repeatOk} onClick={toPay}>
             Pay
           </Button>
+        ) : priceMoved ? (
+          <Button onClick={() => setAgreed(items)}>Confirm new price</Button>
         ) : (
           <Button loading={busy} disabled={coupon.pricing || !summary.count || !repeatOk} onClick={() => void place()}>
             {coupon.pricing ? "Working out the price…" : `Pay ${money(total)}`}
@@ -419,7 +436,7 @@ export function BookScreen({ id, courtId, date }: { id: string; courtId?: string
         </Empty>
       );
     }
-    return <Booking ground={g} rules={rules.data} initialCourt={courtId} initialDay={date} />;
+    return <Booking ground={g} rules={rules.data} initialCourt={courtId} initialDay={date} onStale={ground.reload} />;
   }
   if (error) {
     return (

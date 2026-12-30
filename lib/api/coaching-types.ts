@@ -67,6 +67,8 @@ export interface CourseCard {
   /** The lowest fee of a batch open for enrolment. */
   feeFrom: number | null;
   openBatches: number;
+  /** full: batches to come but no places. closed: no batch to come. */
+  availability?: "open" | "full" | "closed";
   nextStart: string | null;
   demo: { fee: number; free: boolean } | null;
 }
@@ -123,6 +125,8 @@ export interface CourseDetail extends CourseCard {
   demoTaken: Student[];
   /** The institute's rating across all its reviews; `average` is null until there are 3. */
   rating?: { average: number | null; count: number };
+  /** The alert and waitlists you asked for. `canWait` when the course offers them. */
+  waiting?: { canWait: boolean; course: boolean; batches: string[] };
 }
 
 export interface ClassView {

@@ -115,6 +115,8 @@ export interface GroundCard {
   amenities: Amenity[];
   /** The lowest base price of a bookable court. */
   priceFrom: number | null;
+  /** How long a slot at that price is. */
+  priceMinutes?: number;
   /** Bookable courts. */
   courts: number;
 }
@@ -174,6 +176,8 @@ export interface BookInput {
   addOns?: AddOnPick[];
   weeks?: number;
   coupon?: string;
+  /** The total the customer agreed to; if the price is different now, nothing is booked. */
+  expectedTotal?: number;
   returnTo: string;
 }
 export interface OffersInput {

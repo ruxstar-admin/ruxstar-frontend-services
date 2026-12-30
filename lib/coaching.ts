@@ -1,16 +1,19 @@
 import type { TagTone } from "@/components/ui";
 import type {
   BatchStatus,
+  BatchView,
   CoachingKind,
   CoachingOrderStatus,
   CourseCard,
   CourseCategory,
+  CourseDetail,
   CourseMode,
   CourseStatus,
   DeskClass,
   Slot,
   Student,
 } from "@/lib/api/coaching";
+import { dayText } from "@/lib/events";
 import { money } from "@/lib/api/shops";
 
 export const CATEGORY_LABEL: Record<CourseCategory, string> = {
@@ -177,3 +180,23 @@ export function markLine(cls: Pick<DeskClass, "status" | "marked" | "present" | 
 /** "6 of 8 classes · 75%". */
 export const attendanceLine = (a: { attended: number; held: number; percent?: number }) =>
   a.held ? `${a.attended} of ${a.held} ${a.held === 1 ? "class" : "classes"} · ${a.percent ?? Math.round((a.attended * 100) / a.held)}%` : "No classes yet";
+
+/** Whether a course can be joined now, for its card. Null when the API didn't say. */
+export const AVAILABILITY: Record<NonNullable<CourseCard["availability"]>, string> = {
+  open: "Taking students",
+  full: "Full · waitlist open",
+  closed: "No batches open · get an alert",
+};
+
+/** One batch's facts for comparing batches side by side, in this order. */
+export function compareRows(course: Pick<CourseDetail, "mode">, batch: BatchView): { label: string; value: string }[] {
+  return [
+    { label: "Fee", value: feeText(batch.fee) },
+    { label: "Mode", value: MODE_LABEL[course.mode] },
+    { label: "Days and time", value: batch.schedule },
+    { label: "Starts", value: dayText(batch.firstAt) },
+    { label: "Classes", value: String(batch.classes) },
+    { label: "Teacher", value: batch.coaches.map((c) => c.name).join(", ") || "Not named yet" },
+    { label: "Seats left", value: batch.status === "open" ? `${batch.seatsLeft} of ${batch.capacity}` : BATCH_STATUS[batch.status].label },
+  ];
+}

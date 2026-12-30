@@ -52,7 +52,7 @@ export function GroundCard({ ground, eager, index }: { ground: Card; eager?: boo
             <Icon name="map-pin" size={14} />
             {ground.city}
           </span>
-          <span className={events.cardPrice}>{priceFromText(ground.priceFrom)}</span>
+          <span className={events.cardPrice}>{priceFromText(ground.priceFrom, ground.priceMinutes)}</span>
         </span>
       </div>
     </Link>

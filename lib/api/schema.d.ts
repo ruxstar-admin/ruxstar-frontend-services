@@ -32991,6 +32991,8 @@ export interface paths {
                                 feeFrom: number | null;
                                 /** @description Batches taking enrolments now */
                                 openBatches: number;
+                                /** @description open: a batch has a place. full: batches to come, no places. closed: no batch to come */
+                                availability?: "open" | "full" | "closed";
                                 /** @description The soonest first class of an open batch */
                                 nextStart: string | null;
                                 /** @description Null when the course has no demo class */
@@ -33192,6 +33194,8 @@ export interface paths {
                                 feeFrom: number | null;
                                 /** @description Batches taking enrolments now */
                                 openBatches: number;
+                                /** @description open: a batch has a place. full: batches to come, no places. closed: no batch to come */
+                                availability?: "open" | "full" | "closed";
                                 /** @description The soonest first class of an open batch */
                                 nextStart: string | null;
                                 /** @description Null when the course has no demo class */
@@ -33371,6 +33375,8 @@ export interface paths {
                                 feeFrom: number | null;
                                 /** @description Batches taking enrolments now */
                                 openBatches: number;
+                                /** @description open: a batch has a place. full: batches to come, no places. closed: no batch to come */
+                                availability?: "open" | "full" | "closed";
                                 /** @description The soonest first class of an open batch */
                                 nextStart: string | null;
                                 /** @description Null when the course has no demo class */
@@ -33624,6 +33630,8 @@ export interface paths {
                                 feeFrom: number | null;
                                 /** @description Batches taking enrolments now */
                                 openBatches: number;
+                                /** @description open: a batch has a place. full: batches to come, no places. closed: no batch to come */
+                                availability?: "open" | "full" | "closed";
                                 /** @description The soonest first class of an open batch */
                                 nextStart: string | null;
                                 /** @description Null when the course has no demo class */
@@ -33804,6 +33812,8 @@ export interface paths {
                                 feeFrom: number | null;
                                 /** @description Batches taking enrolments now */
                                 openBatches: number;
+                                /** @description open: a batch has a place. full: batches to come, no places. closed: no batch to come */
+                                availability?: "open" | "full" | "closed";
                                 /** @description The soonest first class of an open batch */
                                 nextStart: string | null;
                                 /** @description Null when the course has no demo class */
@@ -33988,6 +33998,8 @@ export interface paths {
                                 feeFrom: number | null;
                                 /** @description Batches taking enrolments now */
                                 openBatches: number;
+                                /** @description open: a batch has a place. full: batches to come, no places. closed: no batch to come */
+                                availability?: "open" | "full" | "closed";
                                 /** @description The soonest first class of an open batch */
                                 nextStart: string | null;
                                 /** @description Null when the course has no demo class */
@@ -34205,6 +34217,8 @@ export interface paths {
                                 feeFrom: number | null;
                                 /** @description Batches taking enrolments now */
                                 openBatches: number;
+                                /** @description open: a batch has a place. full: batches to come, no places. closed: no batch to come */
+                                availability?: "open" | "full" | "closed";
                                 /** @description The soonest first class of an open batch */
                                 nextStart: string | null;
                                 /** @description Null when the course has no demo class */
@@ -34390,6 +34404,8 @@ export interface paths {
                                 feeFrom: number | null;
                                 /** @description Batches taking enrolments now */
                                 openBatches: number;
+                                /** @description open: a batch has a place. full: batches to come, no places. closed: no batch to come */
+                                availability?: "open" | "full" | "closed";
                                 /** @description The soonest first class of an open batch */
                                 nextStart: string | null;
                                 /** @description Null when the course has no demo class */
@@ -34592,6 +34608,8 @@ export interface paths {
                                 feeFrom: number | null;
                                 /** @description Batches taking enrolments now */
                                 openBatches: number;
+                                /** @description open: a batch has a place. full: batches to come, no places. closed: no batch to come */
+                                availability?: "open" | "full" | "closed";
                                 /** @description The soonest first class of an open batch */
                                 nextStart: string | null;
                                 /** @description Null when the course has no demo class */
@@ -34779,6 +34797,8 @@ export interface paths {
                                 feeFrom: number | null;
                                 /** @description Batches taking enrolments now */
                                 openBatches: number;
+                                /** @description open: a batch has a place. full: batches to come, no places. closed: no batch to come */
+                                availability?: "open" | "full" | "closed";
                                 /** @description The soonest first class of an open batch */
                                 nextStart: string | null;
                                 /** @description Null when the course has no demo class */
@@ -35069,6 +35089,8 @@ export interface paths {
                                 amenities: ("parking" | "washrooms" | "changing_rooms" | "showers" | "drinking_water" | "floodlights" | "seating" | "cafe" | "first_aid" | "equipment" | "lockers" | "wifi")[];
                                 /** @description The lowest base price of a bookable court */
                                 priceFrom: number | null;
+                                /** @description How long a slot at `priceFrom` is */
+                                priceMinutes?: number;
                                 /** @description Bookable courts */
                                 courts: number;
                                 description: string | null;
@@ -35260,6 +35282,8 @@ export interface paths {
                                 amenities: ("parking" | "washrooms" | "changing_rooms" | "showers" | "drinking_water" | "floodlights" | "seating" | "cafe" | "first_aid" | "equipment" | "lockers" | "wifi")[];
                                 /** @description The lowest base price of a bookable court */
                                 priceFrom: number | null;
+                                /** @description How long a slot at `priceFrom` is */
+                                priceMinutes?: number;
                                 /** @description Bookable courts */
                                 courts: number;
                                 description: string | null;
@@ -35435,6 +35459,8 @@ export interface paths {
                                 amenities: ("parking" | "washrooms" | "changing_rooms" | "showers" | "drinking_water" | "floodlights" | "seating" | "cafe" | "first_aid" | "equipment" | "lockers" | "wifi")[];
                                 /** @description The lowest base price of a bookable court */
                                 priceFrom: number | null;
+                                /** @description How long a slot at `priceFrom` is */
+                                priceMinutes?: number;
                                 /** @description Bookable courts */
                                 courts: number;
                                 description: string | null;
@@ -35681,6 +35707,8 @@ export interface paths {
                                 amenities: ("parking" | "washrooms" | "changing_rooms" | "showers" | "drinking_water" | "floodlights" | "seating" | "cafe" | "first_aid" | "equipment" | "lockers" | "wifi")[];
                                 /** @description The lowest base price of a bookable court */
                                 priceFrom: number | null;
+                                /** @description How long a slot at `priceFrom` is */
+                                priceMinutes?: number;
                                 /** @description Bookable courts */
                                 courts: number;
                                 description: string | null;
@@ -35857,6 +35885,8 @@ export interface paths {
                                 amenities: ("parking" | "washrooms" | "changing_rooms" | "showers" | "drinking_water" | "floodlights" | "seating" | "cafe" | "first_aid" | "equipment" | "lockers" | "wifi")[];
                                 /** @description The lowest base price of a bookable court */
                                 priceFrom: number | null;
+                                /** @description How long a slot at `priceFrom` is */
+                                priceMinutes?: number;
                                 /** @description Bookable courts */
                                 courts: number;
                                 description: string | null;
@@ -36039,6 +36069,8 @@ export interface paths {
                                 amenities: ("parking" | "washrooms" | "changing_rooms" | "showers" | "drinking_water" | "floodlights" | "seating" | "cafe" | "first_aid" | "equipment" | "lockers" | "wifi")[];
                                 /** @description The lowest base price of a bookable court */
                                 priceFrom: number | null;
+                                /** @description How long a slot at `priceFrom` is */
+                                priceMinutes?: number;
                                 /** @description Bookable courts */
                                 courts: number;
                                 description: string | null;
@@ -36218,6 +36250,8 @@ export interface paths {
                                 amenities: ("parking" | "washrooms" | "changing_rooms" | "showers" | "drinking_water" | "floodlights" | "seating" | "cafe" | "first_aid" | "equipment" | "lockers" | "wifi")[];
                                 /** @description The lowest base price of a bookable court */
                                 priceFrom: number | null;
+                                /** @description How long a slot at `priceFrom` is */
+                                priceMinutes?: number;
                                 /** @description Bookable courts */
                                 courts: number;
                                 description: string | null;
@@ -36442,6 +36476,8 @@ export interface paths {
                                 amenities: ("parking" | "washrooms" | "changing_rooms" | "showers" | "drinking_water" | "floodlights" | "seating" | "cafe" | "first_aid" | "equipment" | "lockers" | "wifi")[];
                                 /** @description The lowest base price of a bookable court */
                                 priceFrom: number | null;
+                                /** @description How long a slot at `priceFrom` is */
+                                priceMinutes?: number;
                                 /** @description Bookable courts */
                                 courts: number;
                                 description: string | null;
@@ -36623,6 +36659,8 @@ export interface paths {
                                 amenities: ("parking" | "washrooms" | "changing_rooms" | "showers" | "drinking_water" | "floodlights" | "seating" | "cafe" | "first_aid" | "equipment" | "lockers" | "wifi")[];
                                 /** @description The lowest base price of a bookable court */
                                 priceFrom: number | null;
+                                /** @description How long a slot at `priceFrom` is */
+                                priceMinutes?: number;
                                 /** @description Bookable courts */
                                 courts: number;
                                 description: string | null;
@@ -36834,6 +36872,8 @@ export interface paths {
                                 amenities: ("parking" | "washrooms" | "changing_rooms" | "showers" | "drinking_water" | "floodlights" | "seating" | "cafe" | "first_aid" | "equipment" | "lockers" | "wifi")[];
                                 /** @description The lowest base price of a bookable court */
                                 priceFrom: number | null;
+                                /** @description How long a slot at `priceFrom` is */
+                                priceMinutes?: number;
                                 /** @description Bookable courts */
                                 courts: number;
                                 description: string | null;
@@ -66404,7 +66444,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Courses taking students, newest first
+         * Courses, the ones with a free place first, then newest first
          * @description No sign-in needed. With `city`, courses taught there and online ones (unless `online` is false). Courses with no batch open show `openBatches` 0. Empty while Ruxstar has coaching switched off.
          */
         get: {
@@ -66458,6 +66498,8 @@ export interface paths {
                                 feeFrom: number | null;
                                 /** @description Batches taking enrolments now */
                                 openBatches: number;
+                                /** @description open: a batch has a place. full: batches to come, no places. closed: no batch to come */
+                                availability?: "open" | "full" | "closed";
                                 /** @description The soonest first class of an open batch */
                                 nextStart: string | null;
                                 /** @description Null when the course has no demo class */
@@ -67829,6 +67871,8 @@ export interface paths {
                                 feeFrom: number | null;
                                 /** @description Batches taking enrolments now */
                                 openBatches: number;
+                                /** @description open: a batch has a place. full: batches to come, no places. closed: no batch to come */
+                                availability?: "open" | "full" | "closed";
                                 /** @description The soonest first class of an open batch */
                                 nextStart: string | null;
                                 /** @description Null when the course has no demo class */
@@ -67849,7 +67893,7 @@ export interface paths {
                                 } | null;
                                 /** @description Attend at least this share of classes for the certificate */
                                 certificatePercent: number;
-                                /** @description Open and running first, soonest first */
+                                /** @description With places first, soonest first, then full, then running */
                                 batches: {
                                     /** @description MongoDB ObjectId as hex */
                                     id: string;
@@ -67938,6 +67982,14 @@ export interface paths {
                                     average: number | null;
                                     count: number;
                                 };
+                                waiting?: {
+                                    /** @description Alerts and waitlists are on for this course */
+                                    canWait: boolean;
+                                    /** @description You asked to hear when it takes students again */
+                                    course: boolean;
+                                    /** @description Full batches whose waitlist you're on */
+                                    batches: string[];
+                                };
                             };
                             meta: {
                                 requestId: string;
@@ -67967,6 +68019,151 @@ export interface paths {
         };
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/coaching/{id}/wait": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Join a full batch's waitlist, or hear when the course opens a batch
+         * @description You get one alert when a place opens. It isn't held for you. Asking again changes nothing.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** @description A full batch, or null for the course to open any batch */
+                        batchId: string | null;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                waiting: boolean;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/coaching/{id}/wait/stop": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Leave a waitlist, or stop the course's alert */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** @description A full batch, or null for the course to open any batch */
+                        batchId: string | null;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                waiting: boolean;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
         delete?: never;
         options?: never;
         head?: never;
@@ -75029,6 +75226,8 @@ export interface paths {
                                 amenities: ("parking" | "washrooms" | "changing_rooms" | "showers" | "drinking_water" | "floodlights" | "seating" | "cafe" | "first_aid" | "equipment" | "lockers" | "wifi")[];
                                 /** @description The lowest base price of a bookable court */
                                 priceFrom: number | null;
+                                /** @description How long a slot at `priceFrom` is */
+                                priceMinutes?: number;
                                 /** @description Bookable courts */
                                 courts: number;
                                 description: string | null;
@@ -76603,6 +76802,8 @@ export interface paths {
                                 amenities: ("parking" | "washrooms" | "changing_rooms" | "showers" | "drinking_water" | "floodlights" | "seating" | "cafe" | "first_aid" | "equipment" | "lockers" | "wifi")[];
                                 /** @description The lowest base price of a bookable court */
                                 priceFrom: number | null;
+                                /** @description How long a slot at `priceFrom` is */
+                                priceMinutes?: number;
                                 /** @description Bookable courts */
                                 courts: number;
                             }[];
@@ -77604,6 +77805,8 @@ export interface paths {
                          */
                         weeks?: number;
                         coupon?: string;
+                        /** @description Paise the customer agreed to. A different price now is a CONFLICT, and nothing is booked */
+                        expectedTotal?: number;
                         /** @description Where the checkout page sends the customer afterwards: this site, or the app's own link. `order=<id>` is added. */
                         returnTo: string;
                     };
@@ -77856,6 +78059,8 @@ export interface paths {
                                 amenities: ("parking" | "washrooms" | "changing_rooms" | "showers" | "drinking_water" | "floodlights" | "seating" | "cafe" | "first_aid" | "equipment" | "lockers" | "wifi")[];
                                 /** @description The lowest base price of a bookable court */
                                 priceFrom: number | null;
+                                /** @description How long a slot at `priceFrom` is */
+                                priceMinutes?: number;
                                 /** @description Bookable courts */
                                 courts: number;
                                 description: string | null;
@@ -131737,6 +131942,8 @@ export interface paths {
                                 feeFrom: number | null;
                                 /** @description Batches taking enrolments now */
                                 openBatches: number;
+                                /** @description open: a batch has a place. full: batches to come, no places. closed: no batch to come */
+                                availability?: "open" | "full" | "closed";
                                 /** @description The soonest first class of an open batch */
                                 nextStart: string | null;
                                 /** @description Null when the course has no demo class */
@@ -131919,6 +132126,8 @@ export interface paths {
                                 feeFrom: number | null;
                                 /** @description Batches taking enrolments now */
                                 openBatches: number;
+                                /** @description open: a batch has a place. full: batches to come, no places. closed: no batch to come */
+                                availability?: "open" | "full" | "closed";
                                 /** @description The soonest first class of an open batch */
                                 nextStart: string | null;
                                 /** @description Null when the course has no demo class */
@@ -132112,6 +132321,8 @@ export interface paths {
                                 feeFrom: number | null;
                                 /** @description Batches taking enrolments now */
                                 openBatches: number;
+                                /** @description open: a batch has a place. full: batches to come, no places. closed: no batch to come */
+                                availability?: "open" | "full" | "closed";
                                 /** @description The soonest first class of an open batch */
                                 nextStart: string | null;
                                 /** @description Null when the course has no demo class */
@@ -132295,6 +132506,8 @@ export interface paths {
                                 amenities: ("parking" | "washrooms" | "changing_rooms" | "showers" | "drinking_water" | "floodlights" | "seating" | "cafe" | "first_aid" | "equipment" | "lockers" | "wifi")[];
                                 /** @description The lowest base price of a bookable court */
                                 priceFrom: number | null;
+                                /** @description How long a slot at `priceFrom` is */
+                                priceMinutes?: number;
                                 /** @description Bookable courts */
                                 courts: number;
                                 status: "draft" | "live" | "removed";
@@ -132396,6 +132609,8 @@ export interface paths {
                                     amenities: ("parking" | "washrooms" | "changing_rooms" | "showers" | "drinking_water" | "floodlights" | "seating" | "cafe" | "first_aid" | "equipment" | "lockers" | "wifi")[];
                                     /** @description The lowest base price of a bookable court */
                                     priceFrom: number | null;
+                                    /** @description How long a slot at `priceFrom` is */
+                                    priceMinutes?: number;
                                     /** @description Bookable courts */
                                     courts: number;
                                     description: string | null;
@@ -132592,6 +132807,8 @@ export interface paths {
                                     amenities: ("parking" | "washrooms" | "changing_rooms" | "showers" | "drinking_water" | "floodlights" | "seating" | "cafe" | "first_aid" | "equipment" | "lockers" | "wifi")[];
                                     /** @description The lowest base price of a bookable court */
                                     priceFrom: number | null;
+                                    /** @description How long a slot at `priceFrom` is */
+                                    priceMinutes?: number;
                                     /** @description Bookable courts */
                                     courts: number;
                                     description: string | null;

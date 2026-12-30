@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { Icon } from "@/components/ui";
 import type { CourseCard as Card, Photo } from "@/lib/api/coaching";
 import { coverGradient, initialOf } from "@/lib/api/shops";
-import { CATEGORY_LABEL, demoLine, feeLine, placeLine } from "@/lib/coaching";
+import { AVAILABILITY, CATEGORY_LABEL, demoLine, feeLine, placeLine } from "@/lib/coaching";
 import shop from "@/components/shop/shop.module.css";
 import events from "@/components/events/events.module.css";
 import styles from "./coaching.module.css";
@@ -43,7 +43,7 @@ export function CourseCard({ course, eager, index }: { course: Card; eager?: boo
   const demo = demoLine(course);
   return (
     <Link href={`/courses/${course.id}`} className={shop.card} style={{ animationDelay: `${Math.min(index, 8) * 30}ms` }}>
-      <CoursePhoto photo={course.photo} title={course.title} eager={eager} dimmed={course.openBatches === 0}>
+      <CoursePhoto photo={course.photo} title={course.title} eager={eager} dimmed={course.availability ? course.availability !== "open" : course.openBatches === 0}>
         {demo && (
           <span className={events.overlay}>
             <span />
@@ -54,6 +54,11 @@ export function CourseCard({ course, eager, index }: { course: Card; eager?: boo
       <div className={shop.cardBody}>
         <span className={events.cardTitle}>{course.title}</span>
         <span className={shop.meta}>{`${CATEGORY_LABEL[course.category]} · ${course.business.name}`}</span>
+        {course.availability && (
+          <span className={styles.availability} data-open={course.availability === "open" || undefined}>
+            {AVAILABILITY[course.availability]}
+          </span>
+        )}
         <span className={events.cardFacts}>
           <span>
             <Icon name={course.mode === "online" ? "play" : "map-pin"} size={14} />

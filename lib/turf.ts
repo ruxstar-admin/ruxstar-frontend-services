@@ -267,7 +267,8 @@ export const GROUND_CANCELS = "If the ground cancels, you get everything back.";
 // Prices.
 
 /** "From ₹600 a slot". */
-export const priceFromText = (priceFrom: number | null) => (priceFrom === null ? "Not taking bookings" : `From ${money(priceFrom)} a slot`);
+export const priceFromText = (priceFrom: number | null, minutes?: number) =>
+  priceFrom === null ? "Not taking bookings" : `From ${money(priceFrom)} ${minutes ? `for ${durationText(minutes)}` : "a slot"}`;
 
 /** "₹800 · weekends ₹1,000 · peak from ₹1,200" for one court, per slot. */
 export function pricesText(prices: Prices, slotMinutes: number): string {
@@ -326,3 +327,12 @@ export const nextDate = <O extends { status: string; endAt: string }>(b: { occur
 
 /** "1 week", "4 weeks". */
 export const weeksText = (n: number) => `${n} week${n === 1 ? "" : "s"}`;
+
+/** "1 hour", "1½ hours", "45 min" for however long a booking runs. */
+export function durationText(minutes: number): string {
+  if (minutes < 60) return `${minutes} min`;
+  const hours = Math.floor(minutes / 60);
+  const rest = minutes % 60;
+  if (rest === 30) return `${hours}½ hours`;
+  return `${hours} ${hours === 1 ? "hour" : "hours"}${rest ? ` ${rest} min` : ""}`;
+}
