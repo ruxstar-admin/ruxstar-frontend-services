@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useState, type ComponentProps } from "react";
 import { Icon } from "@/components/ui";
 import { Composer } from "@/components/social/Composer";
 import { PostGrid } from "@/components/social/PostGrid";
@@ -9,6 +9,8 @@ import { Empty } from "@/components/social/PostList";
 import { useMe } from "@/components/social/session";
 import { usePages } from "@/components/social/use-pages";
 import { useLoad } from "@/components/vendor/use-load";
+import { openEvents } from "@/lib/post-events";
+import { businessEvents } from "@/lib/api/events";
 import { userPosts } from "@/lib/api/social";
 import { myBusinesses } from "@/lib/api/vendor";
 import styles from "@/components/vendor/vendor.module.css";
@@ -28,6 +30,12 @@ function BusinessPosts({ ownerId, business }: { ownerId: string; business?: stri
   );
 }
 
+/** With the business's open events to link, when it is an organiser. */
+function BusinessComposer({ organiser, ...rest }: { organiser?: string } & ComponentProps<typeof Composer>) {
+  const events = useLoad(async () => (organiser ? (await businessEvents(organiser)).items : []), organiser);
+  return <Composer events={openEvents(events.data ?? [])} {...rest} />;
+}
+
 /**
  * Post as one of your businesses, and every business post so far (your profile's Business tab), each with its business and time.
  * A draft can't post until it is published. Same as the app.
@@ -43,6 +51,7 @@ export function VendorPostsScreen({ business }: { business?: string }) {
   const list = businesses.data ?? [];
   const at = list.find((b) => b.id === (picked ?? business)) ?? list.find((b) => b.status !== "draft") ?? list[0];
   const draft = at?.status === "draft";
+  const organiser = at?.module === "events" && !draft ? at.id : undefined;
 
   return (
     <div className={styles.page}>
@@ -66,7 +75,7 @@ export function VendorPostsScreen({ business }: { business?: string }) {
           </span>
         </div>
       )}
-      <Composer me={me} kind="business" businessId={at?.id} destination={at?.name} locked={draft || !businesses.data} onPosted={() => setPosted((n) => n + 1)} />
+      <BusinessComposer key={organiser ?? "any"} organiser={organiser} me={me} kind="business" businessId={at?.id} destination={at?.name} locked={draft || !businesses.data} onPosted={() => setPosted((n) => n + 1)} />
       <h2 className={styles.overline}>{from ? `Posts from ${list.find((b) => b.id === from)?.name}` : "Posts from all your businesses"}</h2>
       {list.length > 1 && (
         <div className={styles.chips} role="group" aria-label="Show posts from">

@@ -92,7 +92,7 @@ export const uploadPhoto = async (photo: Blob) => (await signedIn(() => unwrap(p
 
 /**
  * `businessId` names which of the vendor's businesses a business post is for. `communityId` posts into a community,
- * where only its admins and granted posters may post; it shows only there. `visibility` and `announcement` are for
+ * where only its admins and granted posters may post; it shows there and in its members' feeds. `visibility` and `announcement` are for
  * community posts only, and only its admins (a club's heads) announce, which tells its members.
  */
 export const createPost = async (body: {
@@ -103,6 +103,8 @@ export const createPost = async (body: {
   communityId?: string;
   visibility?: PostVisibility;
   announcement?: boolean;
+  /** An open event of that business or community: the post links to it. */
+  eventId?: string;
 }) =>
   (await signedIn(() => unwrap(api.POST("/v1/social/posts", { body })))).data;
 
@@ -126,8 +128,9 @@ export const setLike = async (postId: string, on: boolean) =>
 export const setSave = async (postId: string, on: boolean) =>
   (await signedIn(() => unwrap(on ? api.PUT("/v1/social/posts/{id}/save", id(postId)) : api.DELETE("/v1/social/posts/{id}/save", id(postId))))).data;
 
-export const reportPost = (postId: string, reason: ReportReason) =>
-  signedIn(() => unwrap(api.POST("/v1/social/posts/{id}/report", { ...id(postId), body: { reason } })));
+/** Answers the report's reference, to quote to support. */
+export const reportPost = async (postId: string, reason: ReportReason) =>
+  (await signedIn(() => unwrap(api.POST("/v1/social/posts/{id}/report", { ...id(postId), body: { reason } })))).data.reference;
 
 export const comments = async (postId: string, cursor?: string) =>
   toPage(await unwrap(api.GET("/v1/social/posts/{id}/comments", { params: { path: { id: postId }, query: { cursor } } })));
@@ -147,6 +150,13 @@ export const unreadCount = async () => (await signedIn(() => unwrap(api.GET("/v1
 
 export const markRead = (notificationId?: string) =>
   signedIn(() => unwrap(api.POST("/v1/notifications/read", { body: notificationId ? { id: notificationId } : {} })));
+
+export type AlertPreferences = Json<"/v1/notifications/preferences", "get">["data"];
+/** The kinds of phone alert someone can turn off. Orders are always on. */
+export type AlertKind = Exclude<keyof AlertPreferences, "orders">;
+export const alertPreferences = async () => (await signedIn(() => unwrap(api.GET("/v1/notifications/preferences")))).data;
+export const setAlert = async (kind: AlertKind, on: boolean) =>
+  (await signedIn(() => unwrap(api.PATCH("/v1/notifications/preferences", { body: { [kind]: on } })))).data;
 
 const ref = (value: string) => ({ params: { path: { ref: value } } });
 
@@ -169,8 +179,9 @@ export const setBlock = async (userId: string, on: boolean) =>
 
 export const blocked = async (cursor?: string) => toPage(await signedIn(() => unwrap(api.GET("/v1/social/blocks", { params: { query: { cursor } } }))));
 
-export const reportUser = (userId: string, reason: UserReportReason) =>
-  signedIn(() => unwrap(api.POST("/v1/social/users/{id}/report", { ...id(userId), body: { reason } })));
+/** Answers the report's reference, to quote to support. */
+export const reportUser = async (userId: string, reason: UserReportReason) =>
+  (await signedIn(() => unwrap(api.POST("/v1/social/users/{id}/report", { ...id(userId), body: { reason } })))).data.reference;
 
 /** Without `q`, the newest members. Never includes you. */
 export const findPeople = async (q?: string) =>

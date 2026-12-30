@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ChatAvatar } from "@/components/chat/ChatAvatar";
-import { MyCommunities } from "@/components/communities/MyCommunities";
 import { VerifiedTick } from "@/components/kyc/VerifiedTick";
 import { Empty } from "@/components/social/PostList";
 import { useOnSignedOut } from "@/components/social/session";
@@ -28,9 +27,8 @@ interface List {
 
 /**
  * One box of chats, newest message first. Refreshes every 15 seconds while in view, keeping pages already scrolled to.
- * Not `active` while another tab is shown, so it stops polling.
  */
-function useChatList(box: ChatBox, active: boolean) {
+function useChatList(box: ChatBox) {
   const onSignedOut = useOnSignedOut();
   const [list, setList] = useState<List | null>(null);
   const [error, setError] = useState<unknown>(null);
@@ -55,7 +53,6 @@ function useChatList(box: ChatBox, active: boolean) {
   }, [box, onSignedOut]);
 
   useEffect(() => {
-    if (!active) return;
     held.current = 0;
     refresh();
     const timer = setInterval(refresh, REFRESH_MS);
@@ -64,7 +61,7 @@ function useChatList(box: ChatBox, active: boolean) {
       clearInterval(timer);
       document.removeEventListener("visibilitychange", refresh);
     };
-  }, [refresh, active]);
+  }, [refresh]);
 
   const current = list?.box === box ? list : null;
 
@@ -131,11 +128,10 @@ function ChatRow({ chat: c }: { chat: Chat }) {
   );
 }
 
-/** Your chats, message requests from people you don't follow, and the communities you are in. */
+/** Your chats, and message requests from people you don't follow. */
 export function MessagesScreen() {
-  const [tab, setTab] = useState<ChatBox | "communities">("chats");
-  const box: ChatBox = tab === "requests" ? "requests" : "chats";
-  const { list, error, more, loadMore, refresh, requests } = useChatList(box, tab !== "communities");
+  const [box, setBox] = useState<ChatBox>("chats");
+  const { list, error, more, loadMore, refresh, requests } = useChatList(box);
   const sentinel = useNearEnd(loadMore, !!list?.cursor);
 
   return (
@@ -152,16 +148,13 @@ export function MessagesScreen() {
           options={[
             { value: "chats", label: "Chats" },
             { value: "requests", label: requests > 0 ? `Requests (${requests})` : "Requests" },
-            { value: "communities", label: "Communities" },
           ]}
-          value={tab}
-          onChange={setTab}
+          value={box}
+          onChange={setBox}
         />
       </div>
 
-      {tab === "communities" ? (
-        <MyCommunities />
-      ) : !list ? (
+      {!list ? (
         error ? (
           <div className={styles.failed} role="alert">
             <p>{formError(error).message}</p>

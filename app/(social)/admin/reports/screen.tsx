@@ -57,6 +57,7 @@ function Detail({ c, onDone }: { c: ReportCase; onDone: (c: ReportCase, verb: st
     <div className={styles.detail}>
       <dl className={styles.facts}>
         <Fact label="Reports" value={String(c.reports)} />
+        {c.references.length > 0 && <Fact label="Report numbers" value={c.references.join(", ")} />}
         <Fact label="First reported" value={date(c.firstAt)} />
         <Fact label="Last reported" value={date(c.lastAt)} />
         {post && <Fact label="Posted" value={date(post.createdAt)} />}
@@ -219,6 +220,7 @@ function PersonDetail({ c, onDone }: { c: PersonCase; onDone: (c: PersonCase) =>
     <div className={styles.detail}>
       <dl className={styles.facts}>
         <Fact label="Reports" value={String(c.reports)} />
+        {c.references.length > 0 && <Fact label="Report numbers" value={c.references.join(", ")} />}
         <Fact label="First reported" value={date(c.firstAt)} />
         <Fact label="Last reported" value={date(c.lastAt)} />
         {c.user && (

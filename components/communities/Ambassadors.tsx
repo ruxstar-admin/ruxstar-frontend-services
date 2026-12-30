@@ -42,7 +42,7 @@ function ApplyForm({ community: c, onSent, onCancel }: { community: Community; o
     setBusy(true);
     try {
       const sent = await applyAmbassador(c.college!.institutionId, { position, pitch: pitch.trim() });
-      toast("Sent. Its representatives can back you, and Ruxstar decides.", "success");
+      toast("Sent. The college's representatives decide.", "success");
       onSent(sent);
     } catch (err) {
       if (!onSignedOut(err)) toast(formError(err).message, "danger");

@@ -11,9 +11,8 @@ import { Button, Icon, Segmented, Skeleton, Tag, useToast } from "@/components/u
 import { formError } from "@/lib/api/account";
 import {
   AMBASSADOR_STATUS,
-  approveAmbassador,
   consoleAmbassadors,
-  decideAmbassador,
+  consoleRemoveAmbassador,
   POSITION_LABEL,
   type AmbassadorStatus,
   type ConsoleAmbassador,
@@ -21,7 +20,7 @@ import {
 import { ago, exact } from "@/lib/time";
 
 const TABS: { value: AmbassadorStatus; label: string }[] = [
-  { value: "applied", label: "To decide" },
+  { value: "applied", label: "Waiting" },
   { value: "approved", label: "Ambassadors" },
   { value: "rejected", label: "Turned down" },
   { value: "removed", label: "Removed" },
@@ -33,28 +32,21 @@ function Detail({ a, onChanged }: { a: ConsoleAmbassador; onChanged: (next: Cons
   const toast = useToast();
   const onSignedOut = useOnSignedOut();
   const canManage = useCan("institutions.manage");
-  const [asking, setAsking] = useState<"reject" | "remove" | null>(null);
-  const [busy, setBusy] = useState<"approve" | "reject" | "remove" | null>(null);
+  const [asking, setAsking] = useState(false);
+  const [busy, setBusy] = useState(false);
 
-  const run = async (action: "approve" | "reject" | "remove", reason = "") => {
-    setBusy(action);
+  const remove = async (reason: string) => {
+    setBusy(true);
     try {
-      const next = action === "approve" ? await approveAmbassador(a.id) : await decideAmbassador(a.id, action, reason);
-      setAsking(null);
+      const next = await consoleRemoveAmbassador(a.id, reason);
+      setAsking(false);
       // The list rows carry the institution; the answers don't.
       onChanged({ ...a, ...next });
-      toast(
-        action === "approve"
-          ? `${a.user.name} is ${a.institution.name}'s ${POSITION_LABEL[a.position].toLowerCase()} now, and was told.`
-          : action === "reject"
-            ? `Turned down. ${a.user.name} was told why and can apply again.`
-            : `${a.user.name} is no longer an ambassador, and was told why.`,
-        "success",
-      );
+      toast(`${a.user.name} is no longer an ambassador, and was told why.`, "success");
     } catch (err) {
       if (!onSignedOut(err)) toast(formError(err).message, "danger");
     } finally {
-      setBusy(null);
+      setBusy(false);
     }
   };
 
@@ -65,6 +57,7 @@ function Detail({ a, onChanged }: { a: ConsoleAmbassador; onChanged: (next: Cons
         <Fact label="Position" value={POSITION_LABEL[a.position]} />
         <Fact label="Applied" value={date(a.createdAt)} />
         {a.decidedAt && <Fact label="Decided" value={date(a.decidedAt)} />}
+        {a.termEndsAt && <Fact label="Term ends" value={date(a.termEndsAt)} />}
         {a.endedAt && <Fact label="Ended" value={date(a.endedAt)} />}
         <Fact label="Account" value={<Link href={`/admin/users/${a.user.id}`}>{`${a.user.username ? `@${a.user.username}` : a.user.name} ›`}</Link>} />
         <Fact
@@ -74,39 +67,35 @@ function Detail({ a, onChanged }: { a: ConsoleAmbassador; onChanged: (next: Cons
         />
       </dl>
 
-      <section className={styles.group}>
-        <h3 className={styles.subtitle}>Their pitch</h3>
-        <p className={styles.text}>{a.pitch}</p>
-      </section>
+      {a.pitch && (
+        <section className={styles.group}>
+          <h3 className={styles.subtitle}>Their pitch</h3>
+          <p className={styles.text}>{a.pitch}</p>
+        </section>
+      )}
 
       {a.reason && <p className={styles.muted}>{`Reason they saw: ${a.reason}`}</p>}
 
+      {a.status === "applied" && <p className={styles.muted}>The college&apos;s representatives decide this one.</p>}
+
       {canManage &&
+        a.status === "approved" &&
         (asking ? (
           <ReasonForm
-            prompt={asking === "reject" ? "Why not? They will see this and can apply again." : "Why are you removing them? They will see this."}
-            placeholder={asking === "reject" ? "For example: we need someone in their final year." : "For example: they haven't posted in months."}
-            confirm={asking === "reject" ? "Turn down" : "Remove"}
-            busy={busy === asking}
-            onCancel={() => setAsking(null)}
-            onSubmit={(reason) => run(asking, reason)}
+            prompt="Why are you removing them? They will see this."
+            placeholder="For example: they haven't posted in months."
+            confirm="Remove"
+            busy={busy}
+            onCancel={() => setAsking(false)}
+            onSubmit={(reason) => void remove(reason)}
           />
-        ) : a.status === "applied" ? (
+        ) : (
           <div className={styles.actions}>
-            <Button variant="secondary" disabled={!!busy} onClick={() => setAsking("reject")}>
-              Turn down
-            </Button>
-            <Button loading={busy === "approve"} disabled={!!busy} icon={<Icon name="check" size={18} />} onClick={() => void run("approve")}>
-              Approve
-            </Button>
-          </div>
-        ) : a.status === "approved" ? (
-          <div className={styles.actions}>
-            <Button variant="danger" disabled={!!busy} onClick={() => setAsking("remove")}>
+            <Button variant="danger" onClick={() => setAsking(true)}>
               Remove from position
             </Button>
           </div>
-        ) : null)}
+        ))}
     </div>
   );
 }
@@ -176,8 +165,8 @@ export function AmbassadorsScreen({ institutionId }: { institutionId?: string })
           <Segmented label="Show" options={TABS} value={status} onChange={setStatus} />
         </div>
         <p className={styles.muted}>
-          One ambassador per position at each college, and one position each. Linked students apply; the college&apos;s representatives back the
-          ones they trust. Event leads and content creators can post in the college community and run its events.
+          One ambassador per position at each college, and one position each. The college&apos;s representatives pick them and set
+          their term. Event leads and content creators can post in the college community and run its events.
         </p>
         {institutionId && (
           <p className={styles.muted}>

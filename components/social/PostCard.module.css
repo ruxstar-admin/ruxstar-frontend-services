@@ -335,3 +335,18 @@ a.businessName:hover span {
     animation: none;
   }
 }
+
+/* The community a post was made in. */
+.community {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  justify-self: start;
+  font: 600 14px/20px var(--font);
+  color: var(--accent-soft);
+  text-decoration: none;
+}
+
+.community:hover {
+  text-decoration: underline;
+}

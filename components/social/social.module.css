@@ -777,3 +777,45 @@ a.row:hover {
     top: 72px;
   }
 }
+
+/* People suggested while an @name is typed. */
+.mentions {
+  display: grid;
+  width: 100%;
+  margin: 0;
+  padding: var(--space-1);
+  list-style: none;
+  background: var(--raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+}
+
+.mention {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--size-touch);
+  padding: 0 var(--space-2);
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.mention[aria-selected="true"],
+.mention:hover {
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+}
+
+.mentionName {
+  overflow: hidden;
+  font: 600 15px/20px var(--font);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mentionUser {
+  overflow: hidden;
+  font: var(--type-small);
+  color: var(--ink-2);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

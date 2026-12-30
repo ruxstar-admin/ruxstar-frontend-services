@@ -21,7 +21,7 @@ const toPage = <T>(envelope: { data: T[]; meta: { nextCursor?: string | null } }
 const keyed = (key: string) => ({ headers: { "Idempotency-Key": key } });
 const inst = (id: string) => ({ params: { path: { id } } });
 
-// Campus ambassadors: a college's linked students apply for a position, its representatives back them, Ruxstar decides.
+// Campus ambassadors: a college's linked students apply for a position, or its representatives pick them, for a term.
 
 export type AmbassadorApplication = Ok<"/v1/social/institutions/{id}/ambassadors/apply", "post">["data"];
 export type AmbassadorPosition = AmbassadorApplication["position"];
@@ -42,7 +42,7 @@ export const POSITIONS: { value: AmbassadorPosition; label: string; line: string
 export const POSITION_LABEL = Object.fromEntries(POSITIONS.map((p) => [p.value, p.label])) as Record<AmbassadorPosition, string>;
 
 export const AMBASSADOR_STATUS: Record<AmbassadorStatus, { label: string; tone: TagTone }> = {
-  applied: { label: "Waiting for Ruxstar", tone: "warning" },
+  applied: { label: "Waiting for the college", tone: "warning" },
   approved: { label: "Ambassador", tone: "success" },
   rejected: { label: "Turned down", tone: "danger" },
   withdrawn: { label: "Withdrawn", tone: "neutral" },
@@ -82,7 +82,7 @@ export const ambassadorApplications = async (institutionId: string, status: Amba
     ),
   );
 
-/** Backs an open application for Ruxstar to see. Verified representatives only. */
+/** Backs an open application for the other representatives to see. Verified representatives only. */
 export const endorseAmbassador = (institutionId: string, applicationId: string) =>
   withActionKey("ambassador-endorse", { institutionId, applicationId }, async (key) =>
     (
@@ -97,27 +97,56 @@ export const endorseAmbassador = (institutionId: string, applicationId: string) 
     ).data,
   );
 
+const application = (institutionId: string, applicationId: string) => ({ params: { path: { id: institutionId, applicationId } } });
+
+/** Approves an application until the last day of the term (YYYY-MM-DD). Verified representatives only, as are the next three. */
+export const approveAmbassador = (institutionId: string, applicationId: string, until: string) =>
+  withActionKey("ambassador-approve", { applicationId, until }, async (key) =>
+    (
+      await signedIn(() =>
+        unwrap(
+          api.POST("/v1/social/institutions/{id}/ambassador-applications/{applicationId}/approve", { ...application(institutionId, applicationId), body: { until }, ...keyed(key) }),
+        ),
+      )
+    ).data,
+  );
+
+/** Turns an application down, or removes an ambassador, with the reason they see. */
+export const endAmbassador = (institutionId: string, applicationId: string, action: "reject" | "remove", reason: string) =>
+  withActionKey(`ambassador-${action}`, { applicationId, reason }, async (key) => {
+    const init = { ...application(institutionId, applicationId), body: { reason }, ...keyed(key) };
+    return (
+      await signedIn(() =>
+        unwrap(
+          action === "reject"
+            ? api.POST("/v1/social/institutions/{id}/ambassador-applications/{applicationId}/reject", init)
+            : api.POST("/v1/social/institutions/{id}/ambassador-applications/{applicationId}/remove", init),
+        ),
+      )
+    ).data;
+  });
+
+export const setAmbassadorTerm = async (institutionId: string, applicationId: string, until: string) =>
+  (
+    await signedIn(() =>
+      unwrap(api.PUT("/v1/social/institutions/{id}/ambassador-applications/{applicationId}/term", { ...application(institutionId, applicationId), body: { until } })),
+    )
+  ).data;
+
+/** Picks a linked student without an application. */
+export const pickAmbassador = (institutionId: string, body: { userId: string; position: AmbassadorPosition; until: string }) =>
+  withActionKey("ambassador-pick", { institutionId, body }, async (key) =>
+    (await signedIn(() => unwrap(api.POST("/v1/social/institutions/{id}/ambassadors", { ...inst(institutionId), body, ...keyed(key) })))).data,
+  );
+
 /** The console: open applications by default. */
 export const consoleAmbassadors = async (filters: { status?: AmbassadorStatus; institutionId?: string }, cursor?: string) =>
   toPage(await signedIn(() => unwrap(api.GET("/v1/ruxstar/ambassadors", { params: { query: { ...filters, cursor } } }))));
 
-export const approveAmbassador = (id: string) =>
-  withActionKey("console-ambassador-approve", id, async (key) =>
-    (await signedIn(() => unwrap(api.POST("/v1/ruxstar/ambassadors/{id}/approve", { ...inst(id), ...keyed(key) })))).data,
-  );
-
-/** Turning an application down, or removing someone from their position, with the reason they see. */
-export const decideAmbassador = (id: string, action: "reject" | "remove", reason: string) =>
-  withActionKey(`console-ambassador-${action}`, { id, reason }, async (key) =>
-    (
-      await signedIn(() =>
-        unwrap(
-          action === "reject"
-            ? api.POST("/v1/ruxstar/ambassadors/{id}/reject", { ...inst(id), body: { reason }, ...keyed(key) })
-            : api.POST("/v1/ruxstar/ambassadors/{id}/remove", { ...inst(id), body: { reason }, ...keyed(key) }),
-        ),
-      )
-    ).data,
+/** Ruxstar can remove someone from their position, with the reason they see. The college decides applications. */
+export const consoleRemoveAmbassador = (id: string, reason: string) =>
+  withActionKey("console-ambassador-remove", { id, reason }, async (key) =>
+    (await signedIn(() => unwrap(api.POST("/v1/ruxstar/ambassadors/{id}/remove", { ...inst(id), body: { reason }, ...keyed(key) })))).data,
   );
 
 // Welcome kits: Ruxstar prepares one when it verifies a college, its representatives approve it, which posts its announcement.

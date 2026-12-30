@@ -46,7 +46,7 @@ function Waiting() {
   );
 }
 
-/** The Communities box on Messages: the ones you are in, what you are waiting on, and ways to find or start one. */
+/** The Communities tab of the feed: the ones you are in, what you are waiting on, and ways to find or start one. */
 export function MyCommunities() {
   const onSignedOut = useOnSignedOut();
   const pages = usePages((cursor) => myCommunities(cursor));

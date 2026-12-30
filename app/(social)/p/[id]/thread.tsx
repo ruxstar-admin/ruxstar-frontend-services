@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Avatar } from "@/components/profile/Avatar";
 import { Button, Icon, useToast } from "@/components/ui";
+import { Mentions } from "@/components/social/Mentions";
 import { PostCard } from "@/components/social/PostCard";
 import { PostText } from "@/components/social/PostText";
 import { useBack } from "@/components/social/Shell";
@@ -43,6 +44,7 @@ function CommentItem({ comment, canDelete, onSaved, onDelete }: CommentItemProps
   const [mode, setMode] = useState<"view" | "edit" | "delete">("view");
   const [text, setText] = useState(comment.text);
   const [saving, setSaving] = useState(false);
+  const field = useRef<HTMLTextAreaElement>(null);
 
   const cancel = () => {
     setText(comment.text);
@@ -85,6 +87,7 @@ function CommentItem({ comment, canDelete, onSaved, onDelete }: CommentItemProps
             }}
           >
             <textarea
+              ref={field}
               className={styles.commentInput}
               value={text}
               onChange={(e) => setText(e.target.value)}
@@ -100,6 +103,7 @@ function CommentItem({ comment, canDelete, onSaved, onDelete }: CommentItemProps
               rows={2}
               autoFocus
             />
+            <Mentions field={field} value={text} onChange={setText} />
             <div className={styles.commentEditActions}>
               <Counter length={text.length} />
               <Button variant="ghost" onClick={cancel}>
@@ -241,6 +245,7 @@ export function PostThread({ initial }: { initial: Post }) {
             <Button type="submit" loading={sending} disabled={!draft.trim()}>
               Post
             </Button>
+            <Mentions field={input} value={draft} onChange={setDraft} />
           </form>
         ) : (
           me === null && (

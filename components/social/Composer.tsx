@@ -6,7 +6,9 @@ import { Button, Icon, Segmented, Switch, useToast } from "@/components/ui";
 import { formError, type User } from "@/lib/api/account";
 import { createPost, POST_PHOTO_SIDE, POST_PHOTOS_MAX, POST_TEXT_MAX, uploadPhoto, type Post, type PostKind } from "@/lib/api/social";
 import { shrinkPhoto } from "@/lib/photo";
+import { Mentions } from "./Mentions";
 import { useOnSignedOut } from "./session";
+import vendor from "@/components/vendor/vendor.module.css";
 import styles from "./social.module.css";
 
 const SHAPES = [
@@ -55,6 +57,7 @@ export function Composer({
   destination,
   locked = false,
   community,
+  events = [],
   onPosted,
 }: {
   me: User;
@@ -64,8 +67,10 @@ export function Composer({
   destination?: string;
   /** Post stays off, for a business that can't post yet; what was written is kept. */
   locked?: boolean;
-  /** Posts into this community, the only place it then shows. `admin`: may post it as an announcement. */
+  /** Posts into this community: it shows there and in its members' feeds. `admin`: may post it as an announcement. */
   community?: { id: string; name: string; admin?: boolean };
+  /** Its open events, any of which the post can link to. */
+  events?: { id: string; title: string }[];
   onPosted: (post: Post) => void;
 }) {
   const toast = useToast();
@@ -73,6 +78,7 @@ export function Composer({
   const [text, setText] = useState("");
   const [membersOnly, setMembersOnly] = useState(false);
   const [announce, setAnnounce] = useState(false);
+  const [eventId, setEventId] = useState("");
   const [drafts, setDrafts] = useState<Draft[]>([]);
   const [shape, setShape] = useState<Shape>("original");
   const [selected, setSelected] = useState<string | null>(null);
@@ -218,6 +224,7 @@ export function Composer({
         ...(community ? { communityId: community.id } : {}),
         ...(community && membersOnly ? { visibility: "members" as const } : {}),
         ...(community?.admin && announce ? { announcement: true } : {}),
+        ...(events.some((e) => e.id === eventId) ? { eventId } : {}),
       });
       onPosted(post);
       setText("");
@@ -225,6 +232,7 @@ export function Composer({
       setShape("original");
       setMembersOnly(false);
       setAnnounce(false);
+      setEventId("");
       toast(post.announcement ? "Posted. Its members are told." : "Posted.", "success");
     } catch (err) {
       if (!onSignedOut(err)) toast(formError(err).message, "danger");
@@ -366,6 +374,17 @@ export function Composer({
           onPaste={onPaste}
           onKeyDown={(e) => (e.metaKey || e.ctrlKey) && e.key === "Enter" && submit()}
         />
+        <Mentions field={textArea} value={text} onChange={setText} />
+        {events.length > 0 && (
+          <select className={vendor.select} aria-label="Link an event (optional)" value={eventId} onChange={(e) => setEventId(e.target.value)}>
+            <option value="">Link an event (optional)</option>
+            {events.map((e) => (
+              <option key={e.id} value={e.id}>
+                {e.title}
+              </option>
+            ))}
+          </select>
+        )}
         {community && (
           <div className={styles.composerOptions}>
             <Switch checked={membersOnly} onChange={setMembersOnly} description="Only people in the community see it.">

@@ -4914,6 +4914,8 @@ export interface paths {
                             data: {
                                 /** @enum {boolean} */
                                 done: true;
+                                /** @description For example RP-1A2B3C4D */
+                                reference: string;
                             };
                             meta: {
                                 requestId: string;
@@ -8104,6 +8106,8 @@ export interface paths {
                                     /** @description `coaching` is a coaching institute; `other` any other place of learning */
                                     type: "school" | "college" | "university" | "coaching" | "other";
                                     city: string;
+                                    address: string;
+                                    website: string | null;
                                     /** @description `pending` waits for Ruxstar. Only `verified` institutions are public, take students and earn a share. */
                                     status: "pending" | "verified" | "rejected" | "suspended";
                                     logo: {
@@ -8154,6 +8158,14 @@ export interface paths {
                                         username: string | null;
                                         avatarUrl: string | null;
                                     };
+                                }[];
+                                /** @description Who runs a club, longest first, up to 6. Empty for other kinds. */
+                                admins: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    username: string | null;
+                                    avatarUrl: string | null;
                                 }[];
                                 /** Format: date-time */
                                 createdAt: string;
@@ -8240,6 +8252,8 @@ export interface paths {
                                     /** @description `coaching` is a coaching institute; `other` any other place of learning */
                                     type: "school" | "college" | "university" | "coaching" | "other";
                                     city: string;
+                                    address: string;
+                                    website: string | null;
                                     /** @description `pending` waits for Ruxstar. Only `verified` institutions are public, take students and earn a share. */
                                     status: "pending" | "verified" | "rejected" | "suspended";
                                     logo: {
@@ -8290,6 +8304,14 @@ export interface paths {
                                         username: string | null;
                                         avatarUrl: string | null;
                                     };
+                                }[];
+                                /** @description Who runs a club, longest first, up to 6. Empty for other kinds. */
+                                admins: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    username: string | null;
+                                    avatarUrl: string | null;
                                 }[];
                                 /** Format: date-time */
                                 createdAt: string;
@@ -8380,6 +8402,8 @@ export interface paths {
                                     /** @description `coaching` is a coaching institute; `other` any other place of learning */
                                     type: "school" | "college" | "university" | "coaching" | "other";
                                     city: string;
+                                    address: string;
+                                    website: string | null;
                                     /** @description `pending` waits for Ruxstar. Only `verified` institutions are public, take students and earn a share. */
                                     status: "pending" | "verified" | "rejected" | "suspended";
                                     logo: {
@@ -8430,6 +8454,14 @@ export interface paths {
                                         username: string | null;
                                         avatarUrl: string | null;
                                     };
+                                }[];
+                                /** @description Who runs a club, longest first, up to 6. Empty for other kinds. */
+                                admins: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    username: string | null;
+                                    avatarUrl: string | null;
                                 }[];
                                 /** Format: date-time */
                                 createdAt: string;
@@ -8523,6 +8555,8 @@ export interface paths {
                                     /** @description `coaching` is a coaching institute; `other` any other place of learning */
                                     type: "school" | "college" | "university" | "coaching" | "other";
                                     city: string;
+                                    address: string;
+                                    website: string | null;
                                     /** @description `pending` waits for Ruxstar. Only `verified` institutions are public, take students and earn a share. */
                                     status: "pending" | "verified" | "rejected" | "suspended";
                                     logo: {
@@ -8573,6 +8607,14 @@ export interface paths {
                                         username: string | null;
                                         avatarUrl: string | null;
                                     };
+                                }[];
+                                /** @description Who runs a club, longest first, up to 6. Empty for other kinds. */
+                                admins: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    username: string | null;
+                                    avatarUrl: string | null;
                                 }[];
                                 /** Format: date-time */
                                 createdAt: string;
@@ -8665,6 +8707,8 @@ export interface paths {
                                     /** @description `coaching` is a coaching institute; `other` any other place of learning */
                                     type: "school" | "college" | "university" | "coaching" | "other";
                                     city: string;
+                                    address: string;
+                                    website: string | null;
                                     /** @description `pending` waits for Ruxstar. Only `verified` institutions are public, take students and earn a share. */
                                     status: "pending" | "verified" | "rejected" | "suspended";
                                     logo: {
@@ -8715,6 +8759,14 @@ export interface paths {
                                         username: string | null;
                                         avatarUrl: string | null;
                                     };
+                                }[];
+                                /** @description Who runs a club, longest first, up to 6. Empty for other kinds. */
+                                admins: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    username: string | null;
+                                    avatarUrl: string | null;
                                 }[];
                                 /** Format: date-time */
                                 createdAt: string;
@@ -8826,6 +8878,8 @@ export interface paths {
                                     /** @description `coaching` is a coaching institute; `other` any other place of learning */
                                     type: "school" | "college" | "university" | "coaching" | "other";
                                     city: string;
+                                    address: string;
+                                    website: string | null;
                                     /** @description `pending` waits for Ruxstar. Only `verified` institutions are public, take students and earn a share. */
                                     status: "pending" | "verified" | "rejected" | "suspended";
                                     logo: {
@@ -8876,6 +8930,14 @@ export interface paths {
                                         username: string | null;
                                         avatarUrl: string | null;
                                     };
+                                }[];
+                                /** @description Who runs a club, longest first, up to 6. Empty for other kinds. */
+                                admins: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    username: string | null;
+                                    avatarUrl: string | null;
                                 }[];
                                 /** Format: date-time */
                                 createdAt: string;
@@ -8973,6 +9035,8 @@ export interface paths {
                                     /** @description `coaching` is a coaching institute; `other` any other place of learning */
                                     type: "school" | "college" | "university" | "coaching" | "other";
                                     city: string;
+                                    address: string;
+                                    website: string | null;
                                     /** @description `pending` waits for Ruxstar. Only `verified` institutions are public, take students and earn a share. */
                                     status: "pending" | "verified" | "rejected" | "suspended";
                                     logo: {
@@ -9023,6 +9087,14 @@ export interface paths {
                                         username: string | null;
                                         avatarUrl: string | null;
                                     };
+                                }[];
+                                /** @description Who runs a club, longest first, up to 6. Empty for other kinds. */
+                                admins: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    username: string | null;
+                                    avatarUrl: string | null;
                                 }[];
                                 /** Format: date-time */
                                 createdAt: string;
@@ -9343,6 +9415,8 @@ export interface paths {
                                     /** @description `coaching` is a coaching institute; `other` any other place of learning */
                                     type: "school" | "college" | "university" | "coaching" | "other";
                                     city: string;
+                                    address: string;
+                                    website: string | null;
                                     /** @description `pending` waits for Ruxstar. Only `verified` institutions are public, take students and earn a share. */
                                     status: "pending" | "verified" | "rejected" | "suspended";
                                     logo: {
@@ -9393,6 +9467,14 @@ export interface paths {
                                         username: string | null;
                                         avatarUrl: string | null;
                                     };
+                                }[];
+                                /** @description Who runs a club, longest first, up to 6. Empty for other kinds. */
+                                admins: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    username: string | null;
+                                    avatarUrl: string | null;
                                 }[];
                                 /** Format: date-time */
                                 createdAt: string;
@@ -9482,6 +9564,8 @@ export interface paths {
                                     /** @description `coaching` is a coaching institute; `other` any other place of learning */
                                     type: "school" | "college" | "university" | "coaching" | "other";
                                     city: string;
+                                    address: string;
+                                    website: string | null;
                                     /** @description `pending` waits for Ruxstar. Only `verified` institutions are public, take students and earn a share. */
                                     status: "pending" | "verified" | "rejected" | "suspended";
                                     logo: {
@@ -9532,6 +9616,14 @@ export interface paths {
                                         username: string | null;
                                         avatarUrl: string | null;
                                     };
+                                }[];
+                                /** @description Who runs a club, longest first, up to 6. Empty for other kinds. */
+                                admins: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    username: string | null;
+                                    avatarUrl: string | null;
                                 }[];
                                 /** Format: date-time */
                                 createdAt: string;
@@ -12376,6 +12468,8 @@ export interface paths {
                                     /** @description `coaching` is a coaching institute; `other` any other place of learning */
                                     type: "school" | "college" | "university" | "coaching" | "other";
                                     city: string;
+                                    address: string;
+                                    website: string | null;
                                     /** @description `pending` waits for Ruxstar. Only `verified` institutions are public, take students and earn a share. */
                                     status: "pending" | "verified" | "rejected" | "suspended";
                                     logo: {
@@ -12426,6 +12520,14 @@ export interface paths {
                                         username: string | null;
                                         avatarUrl: string | null;
                                     };
+                                }[];
+                                /** @description Who runs a club, longest first, up to 6. Empty for other kinds. */
+                                admins: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    username: string | null;
+                                    avatarUrl: string | null;
                                 }[];
                                 /** Format: date-time */
                                 createdAt: string;
@@ -12515,6 +12617,8 @@ export interface paths {
                                     /** @description `coaching` is a coaching institute; `other` any other place of learning */
                                     type: "school" | "college" | "university" | "coaching" | "other";
                                     city: string;
+                                    address: string;
+                                    website: string | null;
                                     /** @description `pending` waits for Ruxstar. Only `verified` institutions are public, take students and earn a share. */
                                     status: "pending" | "verified" | "rejected" | "suspended";
                                     logo: {
@@ -12565,6 +12669,14 @@ export interface paths {
                                         username: string | null;
                                         avatarUrl: string | null;
                                     };
+                                }[];
+                                /** @description Who runs a club, longest first, up to 6. Empty for other kinds. */
+                                admins: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    username: string | null;
+                                    avatarUrl: string | null;
                                 }[];
                                 /** Format: date-time */
                                 createdAt: string;
@@ -15601,7 +15713,102 @@ export interface paths {
             };
         };
         put?: never;
-        post?: never;
+        /**
+         * Pick a linked student as an ambassador, for a term. Verified representatives only.
+         * @description No application needed; an open one of theirs is closed. Audited; they are told.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** @description MongoDB ObjectId as hex */
+                        userId: string;
+                        /** @description One ambassador per position at each college. `event_lead` and `content_creator` can post in its college community and run its events. */
+                        position: "campus_lead" | "community_lead" | "content_creator" | "business_lead" | "event_lead";
+                        /** @description The last day of their term, YYYY-MM-DD: after today, within 3 years */
+                        until: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                /** @description One ambassador per position at each college. `event_lead` and `content_creator` can post in its college community and run its events. */
+                                position: "campus_lead" | "community_lead" | "content_creator" | "business_lead" | "event_lead";
+                                user: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    username: string | null;
+                                    avatarUrl: string | null;
+                                };
+                                pitch: string;
+                                /** @description `applied` waits for the college. `approved`: in the position. `withdrawn` by the student, `removed` by the college or Ruxstar, `ended` when their term or student link ended */
+                                status: "applied" | "approved" | "rejected" | "withdrawn" | "removed" | "ended";
+                                /** @description The college's representatives who back it */
+                                endorsements: {
+                                    user: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        username: string | null;
+                                        avatarUrl: string | null;
+                                    };
+                                    /** Format: date-time */
+                                    at: string;
+                                }[];
+                                /** @description Why it was turned down, or why they were removed */
+                                reason: string | null;
+                                decidedAt: string | null;
+                                /** @description When their term ends. Null when no end was set. */
+                                termEndsAt: string | null;
+                                endedAt: string | null;
+                                /** Format: date-time */
+                                createdAt: string;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
         delete?: never;
         options?: never;
         head?: never;
@@ -15619,7 +15826,7 @@ export interface paths {
         put?: never;
         /**
          * Apply to be one of the institution's campus ambassadors. Its linked students only.
-         * @description One open application at a time, for a position no one holds. Its verified representatives see it and can back it; Ruxstar approves or turns it down. An event lead or content creator can post in its college community and run its events.
+         * @description One open application at a time, for a position no one holds. Its verified representatives approve it with a term, or turn it down. An event lead or content creator can post in its college community and run its events.
          */
         post: {
             parameters: {
@@ -15636,7 +15843,7 @@ export interface paths {
                     "application/json": {
                         /** @description One ambassador per position at each college. `event_lead` and `content_creator` can post in its college community and run its events. */
                         position: "campus_lead" | "community_lead" | "content_creator" | "business_lead" | "event_lead";
-                        /** @description Why you, in a few lines. The college's representatives and Ruxstar read it. */
+                        /** @description Why you, in a few lines. The college's representatives read it. */
                         pitch: string;
                     };
                 };
@@ -15662,7 +15869,7 @@ export interface paths {
                                     avatarUrl: string | null;
                                 };
                                 pitch: string;
-                                /** @description `applied` waits for Ruxstar. `approved`: in the position. `withdrawn` by the student, `removed` by Ruxstar, `ended` when their student link ended */
+                                /** @description `applied` waits for the college. `approved`: in the position. `withdrawn` by the student, `removed` by the college or Ruxstar, `ended` when their term or student link ended */
                                 status: "applied" | "approved" | "rejected" | "withdrawn" | "removed" | "ended";
                                 /** @description The college's representatives who back it */
                                 endorsements: {
@@ -15676,9 +15883,11 @@ export interface paths {
                                     /** Format: date-time */
                                     at: string;
                                 }[];
-                                /** @description Why Ruxstar turned it down or removed them */
+                                /** @description Why it was turned down, or why they were removed */
                                 reason: string | null;
                                 decidedAt: string | null;
+                                /** @description When their term ends. Null when no end was set. */
+                                termEndsAt: string | null;
                                 endedAt: string | null;
                                 /** Format: date-time */
                                 createdAt: string;
@@ -15722,7 +15931,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Your ambassador applications at the institution, newest first, with Ruxstar's answers */
+        /** Your ambassador applications at the institution, newest first, with the college's answers */
         get: {
             parameters: {
                 query?: never;
@@ -15755,7 +15964,7 @@ export interface paths {
                                     avatarUrl: string | null;
                                 };
                                 pitch: string;
-                                /** @description `applied` waits for Ruxstar. `approved`: in the position. `withdrawn` by the student, `removed` by Ruxstar, `ended` when their student link ended */
+                                /** @description `applied` waits for the college. `approved`: in the position. `withdrawn` by the student, `removed` by the college or Ruxstar, `ended` when their term or student link ended */
                                 status: "applied" | "approved" | "rejected" | "withdrawn" | "removed" | "ended";
                                 /** @description The college's representatives who back it */
                                 endorsements: {
@@ -15769,9 +15978,11 @@ export interface paths {
                                     /** Format: date-time */
                                     at: string;
                                 }[];
-                                /** @description Why Ruxstar turned it down or removed them */
+                                /** @description Why it was turned down, or why they were removed */
                                 reason: string | null;
                                 decidedAt: string | null;
+                                /** @description When their term ends. Null when no end was set. */
+                                termEndsAt: string | null;
                                 endedAt: string | null;
                                 /** Format: date-time */
                                 createdAt: string;
@@ -15853,7 +16064,7 @@ export interface paths {
                                     avatarUrl: string | null;
                                 };
                                 pitch: string;
-                                /** @description `applied` waits for Ruxstar. `approved`: in the position. `withdrawn` by the student, `removed` by Ruxstar, `ended` when their student link ended */
+                                /** @description `applied` waits for the college. `approved`: in the position. `withdrawn` by the student, `removed` by the college or Ruxstar, `ended` when their term or student link ended */
                                 status: "applied" | "approved" | "rejected" | "withdrawn" | "removed" | "ended";
                                 /** @description The college's representatives who back it */
                                 endorsements: {
@@ -15867,9 +16078,11 @@ export interface paths {
                                     /** Format: date-time */
                                     at: string;
                                 }[];
-                                /** @description Why Ruxstar turned it down or removed them */
+                                /** @description Why it was turned down, or why they were removed */
                                 reason: string | null;
                                 decidedAt: string | null;
+                                /** @description When their term ends. Null when no end was set. */
+                                termEndsAt: string | null;
                                 endedAt: string | null;
                                 /** Format: date-time */
                                 createdAt: string;
@@ -15919,7 +16132,7 @@ export interface paths {
                 query?: {
                     cursor?: string;
                     limit?: number;
-                    /** @description `applied` waits for Ruxstar. `approved`: in the position. `withdrawn` by the student, `removed` by Ruxstar, `ended` when their student link ended */
+                    /** @description `applied` waits for the college. `approved`: in the position. `withdrawn` by the student, `removed` by the college or Ruxstar, `ended` when their term or student link ended */
                     status?: "applied" | "approved" | "rejected" | "withdrawn" | "removed" | "ended";
                 };
                 header?: never;
@@ -15951,7 +16164,7 @@ export interface paths {
                                     avatarUrl: string | null;
                                 };
                                 pitch: string;
-                                /** @description `applied` waits for Ruxstar. `approved`: in the position. `withdrawn` by the student, `removed` by Ruxstar, `ended` when their student link ended */
+                                /** @description `applied` waits for the college. `approved`: in the position. `withdrawn` by the student, `removed` by the college or Ruxstar, `ended` when their term or student link ended */
                                 status: "applied" | "approved" | "rejected" | "withdrawn" | "removed" | "ended";
                                 /** @description The college's representatives who back it */
                                 endorsements: {
@@ -15965,9 +16178,11 @@ export interface paths {
                                     /** Format: date-time */
                                     at: string;
                                 }[];
-                                /** @description Why Ruxstar turned it down or removed them */
+                                /** @description Why it was turned down, or why they were removed */
                                 reason: string | null;
                                 decidedAt: string | null;
+                                /** @description When their term ends. Null when no end was set. */
+                                termEndsAt: string | null;
                                 endedAt: string | null;
                                 /** Format: date-time */
                                 createdAt: string;
@@ -16017,8 +16232,8 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * Back an open ambassador application, for Ruxstar to see. Verified representatives only.
-         * @description Backing it again changes nothing. Ruxstar decides either way.
+         * Back an open ambassador application, for the other representatives to see. Verified representatives only.
+         * @description Backing it again changes nothing.
          */
         post: {
             parameters: {
@@ -16054,7 +16269,7 @@ export interface paths {
                                     avatarUrl: string | null;
                                 };
                                 pitch: string;
-                                /** @description `applied` waits for Ruxstar. `approved`: in the position. `withdrawn` by the student, `removed` by Ruxstar, `ended` when their student link ended */
+                                /** @description `applied` waits for the college. `approved`: in the position. `withdrawn` by the student, `removed` by the college or Ruxstar, `ended` when their term or student link ended */
                                 status: "applied" | "approved" | "rejected" | "withdrawn" | "removed" | "ended";
                                 /** @description The college's representatives who back it */
                                 endorsements: {
@@ -16068,9 +16283,11 @@ export interface paths {
                                     /** Format: date-time */
                                     at: string;
                                 }[];
-                                /** @description Why Ruxstar turned it down or removed them */
+                                /** @description Why it was turned down, or why they were removed */
                                 reason: string | null;
                                 decidedAt: string | null;
+                                /** @description When their term ends. Null when no end was set. */
+                                termEndsAt: string | null;
                                 endedAt: string | null;
                                 /** Format: date-time */
                                 createdAt: string;
@@ -16101,6 +16318,439 @@ export interface paths {
                 };
             };
         };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/social/institutions/{id}/ambassador-applications/{applicationId}/approve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Approve an ambassador application for a term. Verified representatives only.
+         * @description Only while they are a linked student and no one holds the position. An event lead or content creator becomes a poster in the college community until the term ends. Audited; they are told.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                    /** @description MongoDB ObjectId as hex */
+                    applicationId: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** @description The last day of their term, YYYY-MM-DD: after today, within 3 years */
+                        until: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                /** @description One ambassador per position at each college. `event_lead` and `content_creator` can post in its college community and run its events. */
+                                position: "campus_lead" | "community_lead" | "content_creator" | "business_lead" | "event_lead";
+                                user: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    username: string | null;
+                                    avatarUrl: string | null;
+                                };
+                                pitch: string;
+                                /** @description `applied` waits for the college. `approved`: in the position. `withdrawn` by the student, `removed` by the college or Ruxstar, `ended` when their term or student link ended */
+                                status: "applied" | "approved" | "rejected" | "withdrawn" | "removed" | "ended";
+                                /** @description The college's representatives who back it */
+                                endorsements: {
+                                    user: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        username: string | null;
+                                        avatarUrl: string | null;
+                                    };
+                                    /** Format: date-time */
+                                    at: string;
+                                }[];
+                                /** @description Why it was turned down, or why they were removed */
+                                reason: string | null;
+                                decidedAt: string | null;
+                                /** @description When their term ends. Null when no end was set. */
+                                termEndsAt: string | null;
+                                endedAt: string | null;
+                                /** Format: date-time */
+                                createdAt: string;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/social/institutions/{id}/ambassador-applications/{applicationId}/reject": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Turn down an ambassador application, with the reason they see. Verified representatives only.
+         * @description They can apply again. Audited.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                    /** @description MongoDB ObjectId as hex */
+                    applicationId: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** @description Shown to the person, so be clear */
+                        reason: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                /** @description One ambassador per position at each college. `event_lead` and `content_creator` can post in its college community and run its events. */
+                                position: "campus_lead" | "community_lead" | "content_creator" | "business_lead" | "event_lead";
+                                user: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    username: string | null;
+                                    avatarUrl: string | null;
+                                };
+                                pitch: string;
+                                /** @description `applied` waits for the college. `approved`: in the position. `withdrawn` by the student, `removed` by the college or Ruxstar, `ended` when their term or student link ended */
+                                status: "applied" | "approved" | "rejected" | "withdrawn" | "removed" | "ended";
+                                /** @description The college's representatives who back it */
+                                endorsements: {
+                                    user: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        username: string | null;
+                                        avatarUrl: string | null;
+                                    };
+                                    /** Format: date-time */
+                                    at: string;
+                                }[];
+                                /** @description Why it was turned down, or why they were removed */
+                                reason: string | null;
+                                decidedAt: string | null;
+                                /** @description When their term ends. Null when no end was set. */
+                                termEndsAt: string | null;
+                                endedAt: string | null;
+                                /** Format: date-time */
+                                createdAt: string;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/social/institutions/{id}/ambassador-applications/{applicationId}/remove": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Remove an ambassador from their position, with the reason they see. Verified representatives only.
+         * @description They can apply again. Audited.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                    /** @description MongoDB ObjectId as hex */
+                    applicationId: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** @description Shown to the person, so be clear */
+                        reason: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                /** @description One ambassador per position at each college. `event_lead` and `content_creator` can post in its college community and run its events. */
+                                position: "campus_lead" | "community_lead" | "content_creator" | "business_lead" | "event_lead";
+                                user: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    username: string | null;
+                                    avatarUrl: string | null;
+                                };
+                                pitch: string;
+                                /** @description `applied` waits for the college. `approved`: in the position. `withdrawn` by the student, `removed` by the college or Ruxstar, `ended` when their term or student link ended */
+                                status: "applied" | "approved" | "rejected" | "withdrawn" | "removed" | "ended";
+                                /** @description The college's representatives who back it */
+                                endorsements: {
+                                    user: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        username: string | null;
+                                        avatarUrl: string | null;
+                                    };
+                                    /** Format: date-time */
+                                    at: string;
+                                }[];
+                                /** @description Why it was turned down, or why they were removed */
+                                reason: string | null;
+                                decidedAt: string | null;
+                                /** @description When their term ends. Null when no end was set. */
+                                termEndsAt: string | null;
+                                endedAt: string | null;
+                                /** Format: date-time */
+                                createdAt: string;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/social/institutions/{id}/ambassador-applications/{applicationId}/term": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Change when an ambassador's term ends. Verified representatives only. */
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                    /** @description MongoDB ObjectId as hex */
+                    applicationId: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** @description The last day of their term, YYYY-MM-DD: after today, within 3 years */
+                        until: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                /** @description One ambassador per position at each college. `event_lead` and `content_creator` can post in its college community and run its events. */
+                                position: "campus_lead" | "community_lead" | "content_creator" | "business_lead" | "event_lead";
+                                user: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    username: string | null;
+                                    avatarUrl: string | null;
+                                };
+                                pitch: string;
+                                /** @description `applied` waits for the college. `approved`: in the position. `withdrawn` by the student, `removed` by the college or Ruxstar, `ended` when their term or student link ended */
+                                status: "applied" | "approved" | "rejected" | "withdrawn" | "removed" | "ended";
+                                /** @description The college's representatives who back it */
+                                endorsements: {
+                                    user: {
+                                        /** @description MongoDB ObjectId as hex */
+                                        id: string;
+                                        name: string;
+                                        username: string | null;
+                                        avatarUrl: string | null;
+                                    };
+                                    /** Format: date-time */
+                                    at: string;
+                                }[];
+                                /** @description Why it was turned down, or why they were removed */
+                                reason: string | null;
+                                decidedAt: string | null;
+                                /** @description When their term ends. Null when no end was set. */
+                                termEndsAt: string | null;
+                                endedAt: string | null;
+                                /** Format: date-time */
+                                createdAt: string;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -21026,7 +21676,7 @@ export interface paths {
         };
         /**
          * The feed: For you, or Following
-         * @description `for_you` (the default) is the last week's posts ranked by likes and comments, newer first, with people you follow boosted; older posts follow, newest first. `following` is posts by people you follow, and yours, newest first. Both leave out anyone you blocked or who blocked you.
+         * @description `for_you` (the default) is the last week's posts ranked by likes and comments, newer first, with people you follow boosted; older posts follow, newest first. `following` is posts by people you follow, and yours, newest first. Both include the posts of communities you are a member of (`community` names it), and leave out anyone you blocked or who blocked you.
          */
         get: {
             parameters: {
@@ -21070,6 +21720,8 @@ export interface paths {
                                     module: "pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "grocery" | "gigs" | "salon" | "clinic" | "halls" | "gym";
                                     /** @description A live print shop: show Order, which opens its order page */
                                     orderable: boolean;
+                                    /** @description The id of its public page in its module (the ground, course, gym and so on), while people can open it. Null when it is closed, or has more than one page. */
+                                    listing: string | null;
                                 } | null;
                                 text: string;
                                 media: {
@@ -21099,6 +21751,21 @@ export interface paths {
                                 visibility: "public" | "members";
                                 /** @description Marked as an announcement by its community's admins */
                                 announcement: boolean;
+                                /** @description The community it was posted in, to show whose post it is */
+                                community: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                } | null;
+                                /** @description The event it is about. Only an `open` one can be booked. Null when there is none, or the reader can't see it. */
+                                event: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    title: string;
+                                    /** Format: date-time */
+                                    startsAt: string;
+                                    status: "open" | "sold_out" | "ended" | "cancelled";
+                                } | null;
                             }[];
                             meta: {
                                 requestId: string;
@@ -21190,6 +21857,8 @@ export interface paths {
                                     module: "pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "grocery" | "gigs" | "salon" | "clinic" | "halls" | "gym";
                                     /** @description A live print shop: show Order, which opens its order page */
                                     orderable: boolean;
+                                    /** @description The id of its public page in its module (the ground, course, gym and so on), while people can open it. Null when it is closed, or has more than one page. */
+                                    listing: string | null;
                                 } | null;
                                 text: string;
                                 media: {
@@ -21219,6 +21888,21 @@ export interface paths {
                                 visibility: "public" | "members";
                                 /** @description Marked as an announcement by its community's admins */
                                 announcement: boolean;
+                                /** @description The community it was posted in, to show whose post it is */
+                                community: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                } | null;
+                                /** @description The event it is about. Only an `open` one can be booked. Null when there is none, or the reader can't see it. */
+                                event: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    title: string;
+                                    /** Format: date-time */
+                                    startsAt: string;
+                                    status: "open" | "sold_out" | "ended" | "cancelled";
+                                } | null;
                             }[];
                             meta: {
                                 requestId: string;
@@ -21310,6 +21994,8 @@ export interface paths {
                                     module: "pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "grocery" | "gigs" | "salon" | "clinic" | "halls" | "gym";
                                     /** @description A live print shop: show Order, which opens its order page */
                                     orderable: boolean;
+                                    /** @description The id of its public page in its module (the ground, course, gym and so on), while people can open it. Null when it is closed, or has more than one page. */
+                                    listing: string | null;
                                 } | null;
                                 text: string;
                                 media: {
@@ -21339,6 +22025,21 @@ export interface paths {
                                 visibility: "public" | "members";
                                 /** @description Marked as an announcement by its community's admins */
                                 announcement: boolean;
+                                /** @description The community it was posted in, to show whose post it is */
+                                community: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                } | null;
+                                /** @description The event it is about. Only an `open` one can be booked. Null when there is none, or the reader can't see it. */
+                                event: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    title: string;
+                                    /** Format: date-time */
+                                    startsAt: string;
+                                    status: "open" | "sold_out" | "ended" | "cancelled";
+                                } | null;
                             }[];
                             meta: {
                                 requestId: string;
@@ -21433,6 +22134,8 @@ export interface paths {
                                     module: "pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "grocery" | "gigs" | "salon" | "clinic" | "halls" | "gym";
                                     /** @description A live print shop: show Order, which opens its order page */
                                     orderable: boolean;
+                                    /** @description The id of its public page in its module (the ground, course, gym and so on), while people can open it. Null when it is closed, or has more than one page. */
+                                    listing: string | null;
                                 } | null;
                                 text: string;
                                 media: {
@@ -21462,6 +22165,21 @@ export interface paths {
                                 visibility: "public" | "members";
                                 /** @description Marked as an announcement by its community's admins */
                                 announcement: boolean;
+                                /** @description The community it was posted in, to show whose post it is */
+                                community: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                } | null;
+                                /** @description The event it is about. Only an `open` one can be booked. Null when there is none, or the reader can't see it. */
+                                event: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    title: string;
+                                    /** Format: date-time */
+                                    startsAt: string;
+                                    status: "open" | "sold_out" | "ended" | "cancelled";
+                                } | null;
                             }[];
                             meta: {
                                 requestId: string;
@@ -21547,6 +22265,8 @@ export interface paths {
                                     module: "pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "grocery" | "gigs" | "salon" | "clinic" | "halls" | "gym";
                                     /** @description A live print shop: show Order, which opens its order page */
                                     orderable: boolean;
+                                    /** @description The id of its public page in its module (the ground, course, gym and so on), while people can open it. Null when it is closed, or has more than one page. */
+                                    listing: string | null;
                                 } | null;
                                 text: string;
                                 media: {
@@ -21576,6 +22296,21 @@ export interface paths {
                                 visibility: "public" | "members";
                                 /** @description Marked as an announcement by its community's admins */
                                 announcement: boolean;
+                                /** @description The community it was posted in, to show whose post it is */
+                                community: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                } | null;
+                                /** @description The event it is about. Only an `open` one can be booked. Null when there is none, or the reader can't see it. */
+                                event: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    title: string;
+                                    /** Format: date-time */
+                                    startsAt: string;
+                                    status: "open" | "sold_out" | "ended" | "cancelled";
+                                } | null;
                             }[];
                             meta: {
                                 requestId: string;
@@ -21664,6 +22399,8 @@ export interface paths {
                                     module: "pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "grocery" | "gigs" | "salon" | "clinic" | "halls" | "gym";
                                     /** @description A live print shop: show Order, which opens its order page */
                                     orderable: boolean;
+                                    /** @description The id of its public page in its module (the ground, course, gym and so on), while people can open it. Null when it is closed, or has more than one page. */
+                                    listing: string | null;
                                 } | null;
                                 text: string;
                                 media: {
@@ -21693,6 +22430,21 @@ export interface paths {
                                 visibility: "public" | "members";
                                 /** @description Marked as an announcement by its community's admins */
                                 announcement: boolean;
+                                /** @description The community it was posted in, to show whose post it is */
+                                community: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                } | null;
+                                /** @description The event it is about. Only an `open` one can be booked. Null when there is none, or the reader can't see it. */
+                                event: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    title: string;
+                                    /** Format: date-time */
+                                    startsAt: string;
+                                    status: "open" | "sold_out" | "ended" | "cancelled";
+                                } | null;
                             };
                             meta: {
                                 requestId: string;
@@ -21827,6 +22579,8 @@ export interface paths {
                                     module: "pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "grocery" | "gigs" | "salon" | "clinic" | "halls" | "gym";
                                     /** @description A live print shop: show Order, which opens its order page */
                                     orderable: boolean;
+                                    /** @description The id of its public page in its module (the ground, course, gym and so on), while people can open it. Null when it is closed, or has more than one page. */
+                                    listing: string | null;
                                 } | null;
                                 text: string;
                                 media: {
@@ -21856,6 +22610,21 @@ export interface paths {
                                 visibility: "public" | "members";
                                 /** @description Marked as an announcement by its community's admins */
                                 announcement: boolean;
+                                /** @description The community it was posted in, to show whose post it is */
+                                community: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                } | null;
+                                /** @description The event it is about. Only an `open` one can be booked. Null when there is none, or the reader can't see it. */
+                                event: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    title: string;
+                                    /** Format: date-time */
+                                    startsAt: string;
+                                    status: "open" | "sold_out" | "ended" | "cancelled";
+                                } | null;
                             };
                             meta: {
                                 requestId: string;
@@ -21991,6 +22760,8 @@ export interface paths {
                         communityId?: string;
                         /** @description public: anyone can read it. members: only its community's current members, not people waiting to join; leaving or being removed takes it away at once, from its author too. Only posts in a community can be members-only */
                         visibility?: "public" | "members";
+                        /** @description MongoDB ObjectId as hex */
+                        eventId?: string;
                         /** @description Community posts only, by its admins (a club's heads in a club): an announcement, which its members are told about */
                         announcement?: boolean;
                     };
@@ -22026,6 +22797,8 @@ export interface paths {
                                     module: "pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "grocery" | "gigs" | "salon" | "clinic" | "halls" | "gym";
                                     /** @description A live print shop: show Order, which opens its order page */
                                     orderable: boolean;
+                                    /** @description The id of its public page in its module (the ground, course, gym and so on), while people can open it. Null when it is closed, or has more than one page. */
+                                    listing: string | null;
                                 } | null;
                                 text: string;
                                 media: {
@@ -22055,6 +22828,21 @@ export interface paths {
                                 visibility: "public" | "members";
                                 /** @description Marked as an announcement by its community's admins */
                                 announcement: boolean;
+                                /** @description The community it was posted in, to show whose post it is */
+                                community: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                } | null;
+                                /** @description The event it is about. Only an `open` one can be booked. Null when there is none, or the reader can't see it. */
+                                event: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    title: string;
+                                    /** Format: date-time */
+                                    startsAt: string;
+                                    status: "open" | "sold_out" | "ended" | "cancelled";
+                                } | null;
                             };
                             meta: {
                                 requestId: string;
@@ -22367,6 +23155,8 @@ export interface paths {
                                     module: "pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "grocery" | "gigs" | "salon" | "clinic" | "halls" | "gym";
                                     /** @description A live print shop: show Order, which opens its order page */
                                     orderable: boolean;
+                                    /** @description The id of its public page in its module (the ground, course, gym and so on), while people can open it. Null when it is closed, or has more than one page. */
+                                    listing: string | null;
                                 } | null;
                                 text: string;
                                 media: {
@@ -22396,6 +23186,21 @@ export interface paths {
                                 visibility: "public" | "members";
                                 /** @description Marked as an announcement by its community's admins */
                                 announcement: boolean;
+                                /** @description The community it was posted in, to show whose post it is */
+                                community: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                } | null;
+                                /** @description The event it is about. Only an `open` one can be booked. Null when there is none, or the reader can't see it. */
+                                event: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    title: string;
+                                    /** Format: date-time */
+                                    startsAt: string;
+                                    status: "open" | "sold_out" | "ended" | "cancelled";
+                                } | null;
                             };
                             meta: {
                                 requestId: string;
@@ -22469,6 +23274,8 @@ export interface paths {
                                     module: "pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "grocery" | "gigs" | "salon" | "clinic" | "halls" | "gym";
                                     /** @description A live print shop: show Order, which opens its order page */
                                     orderable: boolean;
+                                    /** @description The id of its public page in its module (the ground, course, gym and so on), while people can open it. Null when it is closed, or has more than one page. */
+                                    listing: string | null;
                                 } | null;
                                 text: string;
                                 media: {
@@ -22498,6 +23305,21 @@ export interface paths {
                                 visibility: "public" | "members";
                                 /** @description Marked as an announcement by its community's admins */
                                 announcement: boolean;
+                                /** @description The community it was posted in, to show whose post it is */
+                                community: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                } | null;
+                                /** @description The event it is about. Only an `open` one can be booked. Null when there is none, or the reader can't see it. */
+                                event: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    title: string;
+                                    /** Format: date-time */
+                                    startsAt: string;
+                                    status: "open" | "sold_out" | "ended" | "cancelled";
+                                } | null;
                             };
                             meta: {
                                 requestId: string;
@@ -22839,7 +23661,7 @@ export interface paths {
         put?: never;
         /**
          * Report a post to Ruxstar
-         * @description Reporting the same post again changes nothing.
+         * @description Reporting the same post again changes nothing and answers the same reference. The author is never told who reported it.
          */
         post: {
             parameters: {
@@ -22869,6 +23691,8 @@ export interface paths {
                             data: {
                                 /** @enum {boolean} */
                                 done: true;
+                                /** @description For example RP-1A2B3C4D */
+                                reference: string;
                             };
                             meta: {
                                 requestId: string;
@@ -22900,6 +23724,146 @@ export interface paths {
         options?: never;
         head?: never;
         patch?: never;
+        trace?: never;
+    };
+    "/v1/notifications/preferences": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Which phone alerts you get
+         * @description Turning a kind off stops its alerts on your phones only: everything still shows in the app.
+         */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description Announcements and news from your communities and clubs */
+                                community: boolean;
+                                /** @description New messages */
+                                messages: boolean;
+                                /** @description New posts and offers from people and shops you follow */
+                                offers: boolean;
+                                /**
+                                 * @description Orders, bookings, payments and account notices. Always on.
+                                 * @enum {boolean}
+                                 */
+                                orders: true;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Turn a kind of phone alert on or off */
+        patch: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** @description Announcements and news from your communities and clubs */
+                        community?: boolean;
+                        /** @description New messages */
+                        messages?: boolean;
+                        /** @description New posts and offers from people and shops you follow */
+                        offers?: boolean;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description Announcements and news from your communities and clubs */
+                                community: boolean;
+                                /** @description New messages */
+                                messages: boolean;
+                                /** @description New posts and offers from people and shops you follow */
+                                offers: boolean;
+                                /**
+                                 * @description Orders, bookings, payments and account notices. Always on.
+                                 * @enum {boolean}
+                                 */
+                                orders: true;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
         trace?: never;
     };
     "/v1/notifications/": {
@@ -117113,6 +118077,8 @@ export interface paths {
                                 } | null;
                                 status: "open" | "closed";
                                 reports: number;
+                                /** @description What each reporter was given to quote, for example RP-1A2B3C4D. Up to 20. */
+                                references: string[];
                                 reasons: {
                                     spam: number;
                                     fake: number;
@@ -117226,6 +118192,8 @@ export interface paths {
                                 } | null;
                                 status: "open" | "closed";
                                 reports: number;
+                                /** @description What each reporter was given to quote, for example RP-1A2B3C4D. Up to 20. */
+                                references: string[];
                                 reasons: {
                                     spam: number;
                                     fake: number;
@@ -117343,6 +118311,8 @@ export interface paths {
                                 } | null;
                                 status: "open" | "closed";
                                 reports: number;
+                                /** @description What each reporter was given to quote, for example RP-1A2B3C4D. Up to 20. */
+                                references: string[];
                                 reasons: {
                                     spam: number;
                                     fake: number;
@@ -117433,6 +118403,8 @@ export interface paths {
                                 } | null;
                                 status: "open" | "closed";
                                 reports: number;
+                                /** @description What each reporter was given to quote, for example RP-1A2B3C4D. Up to 20. */
+                                references: string[];
                                 reasons: {
                                     spam: number;
                                     fake: number;
@@ -117529,6 +118501,8 @@ export interface paths {
                                 } | null;
                                 status: "open" | "closed";
                                 reports: number;
+                                /** @description What each reporter was given to quote, for example RP-1A2B3C4D. Up to 20. */
+                                references: string[];
                                 reasons: {
                                     spam: number;
                                     fake: number;
@@ -138368,7 +139342,7 @@ export interface paths {
                 query?: {
                     cursor?: string;
                     limit?: number;
-                    /** @description `applied` waits for Ruxstar. `approved`: in the position. `withdrawn` by the student, `removed` by Ruxstar, `ended` when their student link ended */
+                    /** @description `applied` waits for the college. `approved`: in the position. `withdrawn` by the student, `removed` by the college or Ruxstar, `ended` when their term or student link ended */
                     status?: "applied" | "approved" | "rejected" | "withdrawn" | "removed" | "ended";
                     /** @description MongoDB ObjectId as hex */
                     institutionId?: string;
@@ -138399,7 +139373,7 @@ export interface paths {
                                     avatarUrl: string | null;
                                 };
                                 pitch: string;
-                                /** @description `applied` waits for Ruxstar. `approved`: in the position. `withdrawn` by the student, `removed` by Ruxstar, `ended` when their student link ended */
+                                /** @description `applied` waits for the college. `approved`: in the position. `withdrawn` by the student, `removed` by the college or Ruxstar, `ended` when their term or student link ended */
                                 status: "applied" | "approved" | "rejected" | "withdrawn" | "removed" | "ended";
                                 /** @description The college's representatives who back it */
                                 endorsements: {
@@ -138413,9 +139387,11 @@ export interface paths {
                                     /** Format: date-time */
                                     at: string;
                                 }[];
-                                /** @description Why Ruxstar turned it down or removed them */
+                                /** @description Why it was turned down, or why they were removed */
                                 reason: string | null;
                                 decidedAt: string | null;
+                                /** @description When their term ends. Null when no end was set. */
+                                termEndsAt: string | null;
                                 endedAt: string | null;
                                 /** Format: date-time */
                                 createdAt: string;
@@ -138470,8 +139446,9 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * Approve an ambassador application: they take the position
-         * @description Only while they are a linked student and no one holds the position. An event lead or content creator becomes a poster in the college community. Audited; they are told.
+         * No longer Ruxstar's to decide: always CONFLICT
+         * @deprecated
+         * @description The college's verified representatives approve and turn down applications.
          */
         post: {
             parameters: {
@@ -138505,7 +139482,7 @@ export interface paths {
                                     avatarUrl: string | null;
                                 };
                                 pitch: string;
-                                /** @description `applied` waits for Ruxstar. `approved`: in the position. `withdrawn` by the student, `removed` by Ruxstar, `ended` when their student link ended */
+                                /** @description `applied` waits for the college. `approved`: in the position. `withdrawn` by the student, `removed` by the college or Ruxstar, `ended` when their term or student link ended */
                                 status: "applied" | "approved" | "rejected" | "withdrawn" | "removed" | "ended";
                                 /** @description The college's representatives who back it */
                                 endorsements: {
@@ -138519,9 +139496,11 @@ export interface paths {
                                     /** Format: date-time */
                                     at: string;
                                 }[];
-                                /** @description Why Ruxstar turned it down or removed them */
+                                /** @description Why it was turned down, or why they were removed */
                                 reason: string | null;
                                 decidedAt: string | null;
+                                /** @description When their term ends. Null when no end was set. */
+                                termEndsAt: string | null;
                                 endedAt: string | null;
                                 /** Format: date-time */
                                 createdAt: string;
@@ -138573,8 +139552,9 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * Turn down an ambassador application, with the reason they see
-         * @description They can apply again. Audited.
+         * No longer Ruxstar's to decide: always CONFLICT
+         * @deprecated
+         * @description The college's verified representatives approve and turn down applications.
          */
         post: {
             parameters: {
@@ -138615,7 +139595,7 @@ export interface paths {
                                     avatarUrl: string | null;
                                 };
                                 pitch: string;
-                                /** @description `applied` waits for Ruxstar. `approved`: in the position. `withdrawn` by the student, `removed` by Ruxstar, `ended` when their student link ended */
+                                /** @description `applied` waits for the college. `approved`: in the position. `withdrawn` by the student, `removed` by the college or Ruxstar, `ended` when their term or student link ended */
                                 status: "applied" | "approved" | "rejected" | "withdrawn" | "removed" | "ended";
                                 /** @description The college's representatives who back it */
                                 endorsements: {
@@ -138629,9 +139609,11 @@ export interface paths {
                                     /** Format: date-time */
                                     at: string;
                                 }[];
-                                /** @description Why Ruxstar turned it down or removed them */
+                                /** @description Why it was turned down, or why they were removed */
                                 reason: string | null;
                                 decidedAt: string | null;
+                                /** @description When their term ends. Null when no end was set. */
+                                termEndsAt: string | null;
                                 endedAt: string | null;
                                 /** Format: date-time */
                                 createdAt: string;
@@ -138725,7 +139707,7 @@ export interface paths {
                                     avatarUrl: string | null;
                                 };
                                 pitch: string;
-                                /** @description `applied` waits for Ruxstar. `approved`: in the position. `withdrawn` by the student, `removed` by Ruxstar, `ended` when their student link ended */
+                                /** @description `applied` waits for the college. `approved`: in the position. `withdrawn` by the student, `removed` by the college or Ruxstar, `ended` when their term or student link ended */
                                 status: "applied" | "approved" | "rejected" | "withdrawn" | "removed" | "ended";
                                 /** @description The college's representatives who back it */
                                 endorsements: {
@@ -138739,9 +139721,11 @@ export interface paths {
                                     /** Format: date-time */
                                     at: string;
                                 }[];
-                                /** @description Why Ruxstar turned it down or removed them */
+                                /** @description Why it was turned down, or why they were removed */
                                 reason: string | null;
                                 decidedAt: string | null;
+                                /** @description When their term ends. Null when no end was set. */
+                                termEndsAt: string | null;
                                 endedAt: string | null;
                                 /** Format: date-time */
                                 createdAt: string;

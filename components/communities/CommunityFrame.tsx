@@ -3,11 +3,13 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
+import { Avatar } from "@/components/profile/Avatar";
 import { Empty } from "@/components/social/PostList";
 import { useMe, useOnSignedOut, useSignInFirst } from "@/components/social/session";
 import { JoinForm, joinInput } from "@/components/institutions/JoinForm";
 import { Button, ButtonLink, Icon, Skeleton, Tag, useToast } from "@/components/ui";
 import { formError } from "@/lib/api/account";
+import { POSITION_LABEL } from "@/lib/api/colleges";
 import { canPost, getCommunity, joinCommunity, leaveCommunity, ROLE_LABEL, type Community } from "@/lib/api/communities";
 import { manageHref, placeWord, plural, REP_LABEL } from "@/lib/institutions";
 import { ago, exact } from "@/lib/time";
@@ -96,6 +98,27 @@ function Standing({ community: c }: { community: Community }) {
   return null;
 }
 
+/** The faces of a college or club, right under its profile. */
+function RunBy({ title, people }: { title: string; people: { user: Community["admins"][number]; role: string }[] }) {
+  if (!people.length) return null;
+  return (
+    <section aria-label={title}>
+      <h2 className={social.section}>{title}</h2>
+      <ul className={styles.faces}>
+        {people.map(({ user, role }) => (
+          <li key={`${user.id}-${role}`}>
+            <Link href={`/u/${user.username ?? user.id}`} className={styles.face}>
+              <Avatar name={user.name} url={user.avatarUrl} size={52} />
+              <span className={styles.faceName}>{user.name}</span>
+              <span className={styles.line}>{role}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 function Header({ community: c, setCommunity }: { community: Community; setCommunity: (c: Community) => void }) {
   const me = useMe();
   const router = useRouter();
@@ -160,7 +183,7 @@ function Header({ community: c, setCommunity }: { community: Community; setCommu
       // No members left: it closed.
       if (!college && after.memberCount === 0) {
         toast(`${c.name} is closed.`, "success");
-        router.push("/messages");
+        router.push("/feed?tab=communities");
       } else {
         // A college's answer may still show the old link; read it again.
         setCommunity(college ? await getCommunity(c.id) : after);
@@ -190,6 +213,13 @@ function Header({ community: c, setCommunity }: { community: Community; setCommu
           </Link>
           {college && ` · ${plural(college.clubCount, "club")}`}
         </span>
+        {college && (
+          <span className={styles.line}>
+            <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${c.name}, ${college.address}`)}`} target="_blank" rel="noopener noreferrer">
+              {college.address}
+            </a>
+          </span>
+        )}
         <div className={styles.tags}>
           {held && <Tag tone="danger">On hold</Tag>}
           {c.myRole && <Tag tone={c.myRole === "member" ? "neutral" : "solid"}>{isCollegeAdmin(c) ? "Representative" : ROLE_LABEL[c.myRole]}</Tag>}
@@ -227,6 +257,11 @@ function Header({ community: c, setCommunity }: { community: Community; setCommu
         {c.myRole && !canPost(c.myRole) && <p className={styles.note}>Only its admins and the people they let post can post here.</p>}
         {c.kind === "club" && c.myRole === null && <p className={styles.note}>Only its college’s students and representatives can join.</p>}
       </header>
+
+      <RunBy
+        title={c.kind === "club" ? "Club admins" : "Campus ambassadors"}
+        people={c.kind === "club" ? c.admins.map((user) => ({ user, role: "Admin" })) : c.ambassadors.map((a) => ({ user: a.user, role: POSITION_LABEL[a.position] }))}
+      />
 
       <Standing community={c} />
 

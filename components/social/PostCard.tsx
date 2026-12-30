@@ -7,8 +7,10 @@ import { VerifiedTick } from "@/components/kyc/VerifiedTick";
 import { Avatar } from "@/components/profile/Avatar";
 import { Button, ButtonLink, Icon, Switch, Tag, useToast } from "@/components/ui";
 import { formError } from "@/lib/api/account";
-import { deletePost, editPost, POST_TEXT_MAX, REPORT_REASONS, reportPost, setAnnouncement, setLike, setSave, type Post } from "@/lib/api/social";
+import { deletePost, editPost, POST_TEXT_MAX, REPORT_REASONS, reportPost, setAnnouncement, setLike, setSave, type Post, type ReportReason } from "@/lib/api/social";
+import { listingOf } from "@/lib/listings";
 import { ago, compact, exact } from "@/lib/time";
+import { Mentions } from "./Mentions";
 import { PostPhotos } from "./PostPhotos";
 import { PostText } from "./PostText";
 import { useMe, useOnSignedOut, useSignInFirst } from "./session";
@@ -28,7 +30,9 @@ interface PostCardProps {
   canAnnounce?: boolean;
 }
 
-type MenuView = "main" | "delete" | "report";
+const EVENT_STATUS = { sold_out: "Sold out", ended: "Event over", cancelled: "Cancelled" } as const;
+
+type MenuView = "main" | "delete" | "report" | "reported";
 
 function Menu({
   post,
@@ -49,6 +53,7 @@ function Menu({
   const onSignedOut = useOnSignedOut();
   const [open, setOpen] = useState(false);
   const [view, setView] = useState<MenuView>("main");
+  const [reference, setReference] = useState("");
   const [busy, setBusy] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
@@ -94,6 +99,18 @@ function Menu({
       await action();
       done();
       setOpen(false);
+    } catch (err) {
+      if (!onSignedOut(err)) toast(formError(err).message, "danger");
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const report = async (reason: ReportReason) => {
+    setBusy(true);
+    try {
+      setReference(await reportPost(post.id, reason));
+      setView("reported");
     } catch (err) {
       if (!onSignedOut(err)) toast(formError(err).message, "danger");
     } finally {
@@ -175,6 +192,20 @@ function Menu({
               </div>
             </div>
           )}
+          {view === "reported" && (
+            <div className={styles.confirm}>
+              <p>
+                <strong>Thanks. We will take a look.</strong>
+                <br />
+                {`Your report number is ${reference}. The author isn't told who reported it.`}
+              </p>
+              <div className={styles.confirmActions}>
+                <Button variant="secondary" onClick={() => setOpen(false)}>
+                  Done
+                </Button>
+              </div>
+            </div>
+          )}
           {view === "report" && (
             <>
               <p className={styles.menuHead}>Why are you reporting this?</p>
@@ -185,7 +216,7 @@ function Menu({
                   role="menuitem"
                   className={styles.menuItem}
                   disabled={busy}
-                  onClick={() => run(() => reportPost(post.id, r.value), () => toast("Thanks. We will take a look.", "success"))}
+                  onClick={() => void report(r.value)}
                 >
                   {r.label}
                 </button>
@@ -204,6 +235,7 @@ function Editor({ post, onDone }: { post: Post; onDone: (post?: Post) => void })
   const [text, setText] = useState(post.text);
   const [membersOnly, setMembersOnly] = useState(post.visibility === "members");
   const [saving, setSaving] = useState(false);
+  const field = useRef<HTMLTextAreaElement>(null);
   // Same as the app: photos can't be changed here, so an edit always keeps some text.
   const empty = !text.trim();
   const visibility = membersOnly ? "members" : "public";
@@ -224,6 +256,7 @@ function Editor({ post, onDone }: { post: Post; onDone: (post?: Post) => void })
   return (
     <div className={styles.editor}>
       <textarea
+        ref={field}
         className={styles.editText}
         value={text}
         maxLength={POST_TEXT_MAX}
@@ -233,6 +266,7 @@ function Editor({ post, onDone }: { post: Post; onDone: (post?: Post) => void })
         autoFocus
         rows={3}
       />
+      <Mentions field={field} value={text} onChange={setText} />
       {post.communityId && (
         <Switch checked={membersOnly} onChange={setMembersOnly} description="Only people in the community see it.">
           Members only
@@ -261,6 +295,7 @@ export const PostCard = memo(function PostCard({ post, onChange, onRemove, eager
   const [popping, setPopping] = useState(false);
   const [sharing, setSharing] = useState(false);
   const { author } = post;
+  const listing = post.business && listingOf(post.business);
 
   const toggle = async (kind: "like" | "save") => {
     if (me === null) return signInFirst();
@@ -327,6 +362,12 @@ export const PostCard = memo(function PostCard({ post, onChange, onRemove, eager
         {me && <Menu post={post} onEdit={() => setEditing(true)} onChange={onChange} onRemove={onRemove} canRemove={canRemove} canAnnounce={canAnnounce} />}
       </header>
 
+      {post.community && (
+        <Link href={`/communities/${post.community.id}`} className={styles.community}>
+          <Icon name="users" size={16} /> {post.community.name}
+        </Link>
+      )}
+
       {(post.announcement || post.visibility === "members") && (
         <div className={styles.badges}>
           {post.announcement && (
@@ -358,8 +399,8 @@ export const PostCard = memo(function PostCard({ post, onChange, onRemove, eager
 
       {post.business && (
         <div className={styles.business}>
-          {post.business.module === "pod" ? (
-            <Link href={`/b/${post.business.id}`} className={styles.businessName}>
+          {listing ? (
+            <Link href={listing.href} className={styles.businessName}>
               <Icon name="store" size={18} />
               <span>{post.business.name}</span>
             </Link>
@@ -369,10 +410,30 @@ export const PostCard = memo(function PostCard({ post, onChange, onRemove, eager
               <span>{post.business.name}</span>
             </span>
           )}
-          {post.business.orderable && (
+          {post.business.orderable ? (
             <ButtonLink href={`/b/${post.business.id}/order`} icon={<Icon name="print" size={18} />}>
               Order
             </ButtonLink>
+          ) : (
+            listing && !post.event && (
+              <ButtonLink href={listing.href} variant="secondary">
+                {listing.action}
+              </ButtonLink>
+            )
+          )}
+        </div>
+      )}
+
+      {post.event && (
+        <div className={styles.business}>
+          <Link href={`/events/${post.event.id}`} className={styles.businessName}>
+            <Icon name="calendar" size={18} />
+            <span>{post.event.title}</span>
+          </Link>
+          {post.event.status === "open" ? (
+            <ButtonLink href={`/events/${post.event.id}`}>Get tickets</ButtonLink>
+          ) : (
+            <Tag tone={post.event.status === "cancelled" ? "danger" : "neutral"}>{EVENT_STATUS[post.event.status]}</Tag>
           )}
         </div>
       )}

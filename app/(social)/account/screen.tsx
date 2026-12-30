@@ -18,6 +18,7 @@ import {
 } from "@/lib/api/account";
 import { contactSupport } from "@/lib/support";
 import { loadGigsRules, loadMyFreelancer } from "@/components/gigs/use-gigs";
+import { AlertsPanel } from "./alerts";
 import { CertificatesPanel } from "./certificates";
 import { DeletePanel } from "./delete";
 import { PasswordPanel } from "./password";
@@ -389,6 +390,12 @@ export function AccountScreen() {
                   Show activity status
                 </Switch>
               </div>
+            </Setting>
+          )}
+
+          {user && (
+            <Setting id="alerts" title="Phone alerts" description="What the Ruxstar app may alert you about. Everything still shows under Alerts.">
+              <AlertsPanel onSignedOut={toSignIn} />
             </Setting>
           )}
 

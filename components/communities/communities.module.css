@@ -171,3 +171,35 @@
     outline-offset: 2px;
   }
 }
+
+/* Ambassadors or club admins, in a row that scrolls sideways on phones. */
+.faces {
+  display: flex;
+  gap: var(--space-3);
+  margin: 0;
+  padding: var(--space-1) 0 var(--space-3);
+  overflow-x: auto;
+  list-style: none;
+}
+
+.face {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  width: 112px;
+  text-align: center;
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.faceName {
+  overflow: hidden;
+  width: 100%;
+  font: 600 14px/20px var(--font);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.face:hover .faceName {
+  text-decoration: underline;
+}

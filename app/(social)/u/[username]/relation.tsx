@@ -147,10 +147,11 @@ function MoreMenu() {
     }
   };
 
+  const [reference, setReference] = useState("");
   const report = async (reason: (typeof USER_REPORT_REASONS)[number]["value"]) => {
     setBusy(true);
     try {
-      await reportUser(ownerId, reason);
+      setReference(await reportUser(ownerId, reason));
       setView("reported");
     } catch (err) {
       if (!onSignedOut(err)) toast(formError(err).message, "danger");
@@ -232,7 +233,7 @@ function MoreMenu() {
               <p>
                 <strong>Thanks for telling us</strong>
                 <br />
-                The Ruxstar team will take a look.
+                {`The Ruxstar team will take a look. Your report number is ${reference}. ${name} isn't told who reported them.`}
               </p>
               <div className={menu.confirmActions}>
                 {!blocked && (
