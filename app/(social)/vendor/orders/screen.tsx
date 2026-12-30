@@ -1,13 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Button, Segmented } from "@/components/ui";
+import { Button, ButtonLink, Segmented } from "@/components/ui";
 import { Empty } from "@/components/social/PostList";
 import { useOnSignedOut } from "@/components/social/session";
 import { useNearEnd, usePages } from "@/components/social/use-pages";
 import { SkeletonRows } from "@/app/(social)/notifications/screen";
 import { OrderRow } from "@/components/shop/OrderParts";
 import { StoreOrderRow } from "@/components/store/StoreOrderRow";
+import { useBusinessChoice } from "@/components/vendor/business-choice";
 import { useLoad } from "@/components/vendor/use-load";
 import { formError } from "@/lib/api/account";
 import { allSales, SHOP_STATUS_LABEL, type Sale, type ShopOrderView } from "@/lib/api/orders";
@@ -91,14 +92,15 @@ function SalesList({ view, business }: { view: ShopOrderView; business?: string 
 /** Paid orders to every shop you run, each marked with its shop: new ones to accept, ones being made, and past ones. Same as the app's vendor Orders tab. */
 export function SalesScreen() {
   const [view, setView] = useState<ShopOrderView>("new");
-  const [business, setBusiness] = useState<string | undefined>();
   const { data: businesses } = useLoad(myBusinesses);
+  const [business, setBusiness] = useBusinessChoice(businesses);
+  const booked = businesses?.find((b) => b.id === business && !SELLS.has(b.module));
   const shops = (businesses ?? []).filter((b) => SELLS.has(b.module));
   return (
     <div className={vendor.page}>
       <h1 className={vendor.title}>Orders</h1>
       <Segmented options={VIEWS} value={view} onChange={setView} label="Which orders" />
-      {shops.length > 1 && (
+      {(shops.length > 1 || booked) && (
         <div className={vendor.chips} role="group" aria-label="Which business">
           {[{ id: undefined, name: "All businesses" }, ...shops].map((b) => (
             <button key={b.id ?? "all"} type="button" className={vendor.chip} aria-pressed={business === b.id} onClick={() => setBusiness(b.id)}>
@@ -107,7 +109,14 @@ export function SalesScreen() {
           ))}
         </div>
       )}
-      <SalesList key={`${view}:${business ?? "all"}`} view={view} business={business} />
+      {booked ? (
+        <Empty title={`${booked.name} takes bookings, not orders`}>
+          <p>Open it to see its bookings, or pick a shop above.</p>
+          <ButtonLink href={`/vendor/businesses/${booked.id}`}>{`Open ${booked.name}`}</ButtonLink>
+        </Empty>
+      ) : (
+        <SalesList key={`${view}:${business ?? "all"}`} view={view} business={business} />
+      )}
     </div>
   );
 }
