@@ -7,7 +7,7 @@ import { Empty } from "@/components/social/PostList";
 import { Back } from "@/components/vendor/parts";
 import { useLoad } from "@/components/vendor/use-load";
 import { deskBack, useApptDesk } from "@/components/appointments/desk";
-import { segmentKey, segmentsOf, Timeline, type Segment } from "@/components/appointments/Timeline";
+import { personOfRow, seatRows, segmentKey, segmentsOf, Timeline, type Segment } from "@/components/appointments/Timeline";
 import { Legend } from "@/components/turf/booking";
 import { useActionKey } from "@/components/turf/desk";
 import { formError } from "@/lib/api/account";
@@ -250,7 +250,8 @@ export function ApptBoardScreen({ module, id, date: initialDate }: { module: App
   const [selection, setSelection] = useState<Selection | null>(null);
   const [message, setMessage] = useState<string | null>(null);
   const loaded = useLoad(() => placeBoard(module, id, date), `${id}:${date}`);
-  const board = loaded.data?.date === date ? loaded.data : null;
+  const loadedBoard = loaded.data?.date === date ? loaded.data : null;
+  const board = useMemo(() => (loadedBoard ? { ...loadedBoard, staff: seatRows(loadedBoard.staff) } : null), [loadedBoard]);
   const { reload } = loaded;
   const back = deskBack(module, place, id);
   const today = istToday();
@@ -301,7 +302,7 @@ export function ApptBoardScreen({ module, id, date: initialDate }: { module: App
   const isSelected = (staffId: string, segment: Segment) => selection?.staffId === staffId && selection.keys.includes(segmentKey(segment));
 
   const at = selection && board ? board.staff.findIndex((p) => p.id === selection.staffId) : -1;
-  const person = at >= 0 ? board!.staff[at]! : undefined;
+  const person = at >= 0 ? loadedBoard!.staff.find((p) => p.id === personOfRow(board!.staff[at]!.id)) : undefined;
   const picked = person ? rows[at]!.filter((s) => s.kind === selection!.kind && selection!.keys.includes(segmentKey(s))) : [];
 
   const done = (text: string) => {

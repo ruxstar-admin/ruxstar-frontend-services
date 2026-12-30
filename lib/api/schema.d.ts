@@ -43432,6 +43432,8 @@ export interface paths {
                                         /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
                                         close: string;
                                     }[];
+                                    /** @description Customers at the same time, such as chairs or cabins */
+                                    seats?: number;
                                     /** @description paused: shown but not bookable */
                                     status: "live" | "paused";
                                 }[];
@@ -43442,6 +43444,10 @@ export interface paths {
                                 };
                                 /** @description The refund rule in one sentence, for above the Pay button */
                                 refundRule: string;
+                                /** @description Customers can change the time once, up to this many hours before. Null: never */
+                                changeHours?: (12 | 24) | null;
+                                /** @description The rule for changing the time, in one sentence */
+                                changeRule?: string | null;
                                 /** @description Amount in paise */
                                 platformFee: number;
                                 status: "draft" | "live" | "removed";
@@ -43539,6 +43545,8 @@ export interface paths {
                             /** @description The partial refund (the rules' `halfPercent`) from this many hours until `fullHours`. At most `fullHours`; equal means none */
                             halfHours: number;
                         };
+                        /** @description Customers can change the time once, up to this many hours before. Null: never */
+                        changeHours?: (12 | 24) | null;
                         audience?: ("women" | "men" | "unisex") | null;
                         registration?: string | null;
                     };
@@ -43644,6 +43652,8 @@ export interface paths {
                                         /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
                                         close: string;
                                     }[];
+                                    /** @description Customers at the same time, such as chairs or cabins */
+                                    seats?: number;
                                     /** @description paused: shown but not bookable */
                                     status: "live" | "paused";
                                 }[];
@@ -43654,6 +43664,10 @@ export interface paths {
                                 };
                                 /** @description The refund rule in one sentence, for above the Pay button */
                                 refundRule: string;
+                                /** @description Customers can change the time once, up to this many hours before. Null: never */
+                                changeHours?: (12 | 24) | null;
+                                /** @description The rule for changing the time, in one sentence */
+                                changeRule?: string | null;
                                 /** @description Amount in paise */
                                 platformFee: number;
                                 status: "draft" | "live" | "removed";
@@ -43827,6 +43841,8 @@ export interface paths {
                                         /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
                                         close: string;
                                     }[];
+                                    /** @description Customers at the same time, such as chairs or cabins */
+                                    seats?: number;
                                     /** @description paused: shown but not bookable */
                                     status: "live" | "paused";
                                 }[];
@@ -43837,6 +43853,10 @@ export interface paths {
                                 };
                                 /** @description The refund rule in one sentence, for above the Pay button */
                                 refundRule: string;
+                                /** @description Customers can change the time once, up to this many hours before. Null: never */
+                                changeHours?: (12 | 24) | null;
+                                /** @description The rule for changing the time, in one sentence */
+                                changeRule?: string | null;
                                 /** @description Amount in paise */
                                 platformFee: number;
                                 status: "draft" | "live" | "removed";
@@ -43989,6 +44009,8 @@ export interface paths {
                             /** @description The partial refund (the rules' `halfPercent`) from this many hours until `fullHours`. At most `fullHours`; equal means none */
                             halfHours: number;
                         };
+                        /** @description Customers can change the time once, up to this many hours before. Null: never */
+                        changeHours?: (12 | 24) | null;
                         audience?: ("women" | "men" | "unisex") | null;
                         registration?: string | null;
                     };
@@ -44094,6 +44116,8 @@ export interface paths {
                                         /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
                                         close: string;
                                     }[];
+                                    /** @description Customers at the same time, such as chairs or cabins */
+                                    seats?: number;
                                     /** @description paused: shown but not bookable */
                                     status: "live" | "paused";
                                 }[];
@@ -44104,6 +44128,10 @@ export interface paths {
                                 };
                                 /** @description The refund rule in one sentence, for above the Pay button */
                                 refundRule: string;
+                                /** @description Customers can change the time once, up to this many hours before. Null: never */
+                                changeHours?: (12 | 24) | null;
+                                /** @description The rule for changing the time, in one sentence */
+                                changeRule?: string | null;
                                 /** @description Amount in paise */
                                 platformFee: number;
                                 status: "draft" | "live" | "removed";
@@ -44278,6 +44306,8 @@ export interface paths {
                                         /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
                                         close: string;
                                     }[];
+                                    /** @description Customers at the same time, such as chairs or cabins */
+                                    seats?: number;
                                     /** @description paused: shown but not bookable */
                                     status: "live" | "paused";
                                 }[];
@@ -44288,6 +44318,10 @@ export interface paths {
                                 };
                                 /** @description The refund rule in one sentence, for above the Pay button */
                                 refundRule: string;
+                                /** @description Customers can change the time once, up to this many hours before. Null: never */
+                                changeHours?: (12 | 24) | null;
+                                /** @description The rule for changing the time, in one sentence */
+                                changeRule?: string | null;
                                 /** @description Amount in paise */
                                 platformFee: number;
                                 status: "draft" | "live" | "removed";
@@ -44468,6 +44502,8 @@ export interface paths {
                                         /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
                                         close: string;
                                     }[];
+                                    /** @description Customers at the same time, such as chairs or cabins */
+                                    seats?: number;
                                     /** @description paused: shown but not bookable */
                                     status: "live" | "paused";
                                 }[];
@@ -44478,6 +44514,10 @@ export interface paths {
                                 };
                                 /** @description The refund rule in one sentence, for above the Pay button */
                                 refundRule: string;
+                                /** @description Customers can change the time once, up to this many hours before. Null: never */
+                                changeHours?: (12 | 24) | null;
+                                /** @description The rule for changing the time, in one sentence */
+                                changeRule?: string | null;
                                 /** @description Amount in paise */
                                 platformFee: number;
                                 status: "draft" | "live" | "removed";
@@ -44655,6 +44695,8 @@ export interface paths {
                                         /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
                                         close: string;
                                     }[];
+                                    /** @description Customers at the same time, such as chairs or cabins */
+                                    seats?: number;
                                     /** @description paused: shown but not bookable */
                                     status: "live" | "paused";
                                 }[];
@@ -44665,6 +44707,10 @@ export interface paths {
                                 };
                                 /** @description The refund rule in one sentence, for above the Pay button */
                                 refundRule: string;
+                                /** @description Customers can change the time once, up to this many hours before. Null: never */
+                                changeHours?: (12 | 24) | null;
+                                /** @description The rule for changing the time, in one sentence */
+                                changeRule?: string | null;
                                 /** @description Amount in paise */
                                 platformFee: number;
                                 status: "draft" | "live" | "removed";
@@ -44757,6 +44803,8 @@ export interface paths {
                             /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
                             close: string;
                         }[];
+                        /** @description Customers at the same time, such as chairs or cabins */
+                        seats?: number;
                         /** @description paused: shown but not bookable */
                         status?: "live" | "paused";
                     };
@@ -44862,6 +44910,8 @@ export interface paths {
                                         /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
                                         close: string;
                                     }[];
+                                    /** @description Customers at the same time, such as chairs or cabins */
+                                    seats?: number;
                                     /** @description paused: shown but not bookable */
                                     status: "live" | "paused";
                                 }[];
@@ -44872,6 +44922,10 @@ export interface paths {
                                 };
                                 /** @description The refund rule in one sentence, for above the Pay button */
                                 refundRule: string;
+                                /** @description Customers can change the time once, up to this many hours before. Null: never */
+                                changeHours?: (12 | 24) | null;
+                                /** @description The rule for changing the time, in one sentence */
+                                changeRule?: string | null;
                                 /** @description Amount in paise */
                                 platformFee: number;
                                 status: "draft" | "live" | "removed";
@@ -45051,6 +45105,8 @@ export interface paths {
                                         /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
                                         close: string;
                                     }[];
+                                    /** @description Customers at the same time, such as chairs or cabins */
+                                    seats?: number;
                                     /** @description paused: shown but not bookable */
                                     status: "live" | "paused";
                                 }[];
@@ -45061,6 +45117,10 @@ export interface paths {
                                 };
                                 /** @description The refund rule in one sentence, for above the Pay button */
                                 refundRule: string;
+                                /** @description Customers can change the time once, up to this many hours before. Null: never */
+                                changeHours?: (12 | 24) | null;
+                                /** @description The rule for changing the time, in one sentence */
+                                changeRule?: string | null;
                                 /** @description Amount in paise */
                                 platformFee: number;
                                 status: "draft" | "live" | "removed";
@@ -45140,6 +45200,8 @@ export interface paths {
                             /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
                             close: string;
                         }[];
+                        /** @description Customers at the same time, such as chairs or cabins */
+                        seats?: number;
                         /** @description paused: shown but not bookable */
                         status?: "live" | "paused";
                     };
@@ -45245,6 +45307,8 @@ export interface paths {
                                         /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
                                         close: string;
                                     }[];
+                                    /** @description Customers at the same time, such as chairs or cabins */
+                                    seats?: number;
                                     /** @description paused: shown but not bookable */
                                     status: "live" | "paused";
                                 }[];
@@ -45255,6 +45319,10 @@ export interface paths {
                                 };
                                 /** @description The refund rule in one sentence, for above the Pay button */
                                 refundRule: string;
+                                /** @description Customers can change the time once, up to this many hours before. Null: never */
+                                changeHours?: (12 | 24) | null;
+                                /** @description The rule for changing the time, in one sentence */
+                                changeRule?: string | null;
                                 /** @description Amount in paise */
                                 platformFee: number;
                                 status: "draft" | "live" | "removed";
@@ -45446,6 +45514,8 @@ export interface paths {
                                         /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
                                         close: string;
                                     }[];
+                                    /** @description Customers at the same time, such as chairs or cabins */
+                                    seats?: number;
                                     /** @description paused: shown but not bookable */
                                     status: "live" | "paused";
                                 }[];
@@ -45456,6 +45526,10 @@ export interface paths {
                                 };
                                 /** @description The refund rule in one sentence, for above the Pay button */
                                 refundRule: string;
+                                /** @description Customers can change the time once, up to this many hours before. Null: never */
+                                changeHours?: (12 | 24) | null;
+                                /** @description The rule for changing the time, in one sentence */
+                                changeRule?: string | null;
                                 /** @description Amount in paise */
                                 platformFee: number;
                                 status: "draft" | "live" | "removed";
@@ -45635,6 +45709,8 @@ export interface paths {
                                         /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
                                         close: string;
                                     }[];
+                                    /** @description Customers at the same time, such as chairs or cabins */
+                                    seats?: number;
                                     /** @description paused: shown but not bookable */
                                     status: "live" | "paused";
                                 }[];
@@ -45645,6 +45721,10 @@ export interface paths {
                                 };
                                 /** @description The refund rule in one sentence, for above the Pay button */
                                 refundRule: string;
+                                /** @description Customers can change the time once, up to this many hours before. Null: never */
+                                changeHours?: (12 | 24) | null;
+                                /** @description The rule for changing the time, in one sentence */
+                                changeRule?: string | null;
                                 /** @description Amount in paise */
                                 platformFee: number;
                                 status: "draft" | "live" | "removed";
@@ -45827,6 +45907,8 @@ export interface paths {
                                         /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
                                         close: string;
                                     }[];
+                                    /** @description Customers at the same time, such as chairs or cabins */
+                                    seats?: number;
                                     /** @description paused: shown but not bookable */
                                     status: "live" | "paused";
                                 }[];
@@ -45837,6 +45919,10 @@ export interface paths {
                                 };
                                 /** @description The refund rule in one sentence, for above the Pay button */
                                 refundRule: string;
+                                /** @description Customers can change the time once, up to this many hours before. Null: never */
+                                changeHours?: (12 | 24) | null;
+                                /** @description The rule for changing the time, in one sentence */
+                                changeRule?: string | null;
                                 /** @description Amount in paise */
                                 platformFee: number;
                                 status: "draft" | "live" | "removed";
@@ -46006,6 +46092,8 @@ export interface paths {
                                         /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
                                         close: string;
                                     }[];
+                                    /** @description Customers at the same time, such as chairs or cabins */
+                                    seats?: number;
                                     /** @description paused: shown but not bookable */
                                     status: "live" | "paused";
                                 }[];
@@ -46016,6 +46104,10 @@ export interface paths {
                                 };
                                 /** @description The refund rule in one sentence, for above the Pay button */
                                 refundRule: string;
+                                /** @description Customers can change the time once, up to this many hours before. Null: never */
+                                changeHours?: (12 | 24) | null;
+                                /** @description The rule for changing the time, in one sentence */
+                                changeRule?: string | null;
                                 /** @description Amount in paise */
                                 platformFee: number;
                                 status: "draft" | "live" | "removed";
@@ -46113,6 +46205,8 @@ export interface paths {
                             /** @description The partial refund (the rules' `halfPercent`) from this many hours until `fullHours`. At most `fullHours`; equal means none */
                             halfHours: number;
                         };
+                        /** @description Customers can change the time once, up to this many hours before. Null: never */
+                        changeHours?: (12 | 24) | null;
                         audience?: ("women" | "men" | "unisex") | null;
                         registration?: string | null;
                     };
@@ -46218,6 +46312,8 @@ export interface paths {
                                         /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
                                         close: string;
                                     }[];
+                                    /** @description Customers at the same time, such as chairs or cabins */
+                                    seats?: number;
                                     /** @description paused: shown but not bookable */
                                     status: "live" | "paused";
                                 }[];
@@ -46228,6 +46324,10 @@ export interface paths {
                                 };
                                 /** @description The refund rule in one sentence, for above the Pay button */
                                 refundRule: string;
+                                /** @description Customers can change the time once, up to this many hours before. Null: never */
+                                changeHours?: (12 | 24) | null;
+                                /** @description The rule for changing the time, in one sentence */
+                                changeRule?: string | null;
                                 /** @description Amount in paise */
                                 platformFee: number;
                                 status: "draft" | "live" | "removed";
@@ -46401,6 +46501,8 @@ export interface paths {
                                         /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
                                         close: string;
                                     }[];
+                                    /** @description Customers at the same time, such as chairs or cabins */
+                                    seats?: number;
                                     /** @description paused: shown but not bookable */
                                     status: "live" | "paused";
                                 }[];
@@ -46411,6 +46513,10 @@ export interface paths {
                                 };
                                 /** @description The refund rule in one sentence, for above the Pay button */
                                 refundRule: string;
+                                /** @description Customers can change the time once, up to this many hours before. Null: never */
+                                changeHours?: (12 | 24) | null;
+                                /** @description The rule for changing the time, in one sentence */
+                                changeRule?: string | null;
                                 /** @description Amount in paise */
                                 platformFee: number;
                                 status: "draft" | "live" | "removed";
@@ -46563,6 +46669,8 @@ export interface paths {
                             /** @description The partial refund (the rules' `halfPercent`) from this many hours until `fullHours`. At most `fullHours`; equal means none */
                             halfHours: number;
                         };
+                        /** @description Customers can change the time once, up to this many hours before. Null: never */
+                        changeHours?: (12 | 24) | null;
                         audience?: ("women" | "men" | "unisex") | null;
                         registration?: string | null;
                     };
@@ -46668,6 +46776,8 @@ export interface paths {
                                         /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
                                         close: string;
                                     }[];
+                                    /** @description Customers at the same time, such as chairs or cabins */
+                                    seats?: number;
                                     /** @description paused: shown but not bookable */
                                     status: "live" | "paused";
                                 }[];
@@ -46678,6 +46788,10 @@ export interface paths {
                                 };
                                 /** @description The refund rule in one sentence, for above the Pay button */
                                 refundRule: string;
+                                /** @description Customers can change the time once, up to this many hours before. Null: never */
+                                changeHours?: (12 | 24) | null;
+                                /** @description The rule for changing the time, in one sentence */
+                                changeRule?: string | null;
                                 /** @description Amount in paise */
                                 platformFee: number;
                                 status: "draft" | "live" | "removed";
@@ -46852,6 +46966,8 @@ export interface paths {
                                         /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
                                         close: string;
                                     }[];
+                                    /** @description Customers at the same time, such as chairs or cabins */
+                                    seats?: number;
                                     /** @description paused: shown but not bookable */
                                     status: "live" | "paused";
                                 }[];
@@ -46862,6 +46978,10 @@ export interface paths {
                                 };
                                 /** @description The refund rule in one sentence, for above the Pay button */
                                 refundRule: string;
+                                /** @description Customers can change the time once, up to this many hours before. Null: never */
+                                changeHours?: (12 | 24) | null;
+                                /** @description The rule for changing the time, in one sentence */
+                                changeRule?: string | null;
                                 /** @description Amount in paise */
                                 platformFee: number;
                                 status: "draft" | "live" | "removed";
@@ -47042,6 +47162,8 @@ export interface paths {
                                         /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
                                         close: string;
                                     }[];
+                                    /** @description Customers at the same time, such as chairs or cabins */
+                                    seats?: number;
                                     /** @description paused: shown but not bookable */
                                     status: "live" | "paused";
                                 }[];
@@ -47052,6 +47174,10 @@ export interface paths {
                                 };
                                 /** @description The refund rule in one sentence, for above the Pay button */
                                 refundRule: string;
+                                /** @description Customers can change the time once, up to this many hours before. Null: never */
+                                changeHours?: (12 | 24) | null;
+                                /** @description The rule for changing the time, in one sentence */
+                                changeRule?: string | null;
                                 /** @description Amount in paise */
                                 platformFee: number;
                                 status: "draft" | "live" | "removed";
@@ -47229,6 +47355,8 @@ export interface paths {
                                         /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
                                         close: string;
                                     }[];
+                                    /** @description Customers at the same time, such as chairs or cabins */
+                                    seats?: number;
                                     /** @description paused: shown but not bookable */
                                     status: "live" | "paused";
                                 }[];
@@ -47239,6 +47367,10 @@ export interface paths {
                                 };
                                 /** @description The refund rule in one sentence, for above the Pay button */
                                 refundRule: string;
+                                /** @description Customers can change the time once, up to this many hours before. Null: never */
+                                changeHours?: (12 | 24) | null;
+                                /** @description The rule for changing the time, in one sentence */
+                                changeRule?: string | null;
                                 /** @description Amount in paise */
                                 platformFee: number;
                                 status: "draft" | "live" | "removed";
@@ -47331,6 +47463,8 @@ export interface paths {
                             /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
                             close: string;
                         }[];
+                        /** @description Customers at the same time, such as chairs or cabins */
+                        seats?: number;
                         /** @description paused: shown but not bookable */
                         status?: "live" | "paused";
                     };
@@ -47436,6 +47570,8 @@ export interface paths {
                                         /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
                                         close: string;
                                     }[];
+                                    /** @description Customers at the same time, such as chairs or cabins */
+                                    seats?: number;
                                     /** @description paused: shown but not bookable */
                                     status: "live" | "paused";
                                 }[];
@@ -47446,6 +47582,10 @@ export interface paths {
                                 };
                                 /** @description The refund rule in one sentence, for above the Pay button */
                                 refundRule: string;
+                                /** @description Customers can change the time once, up to this many hours before. Null: never */
+                                changeHours?: (12 | 24) | null;
+                                /** @description The rule for changing the time, in one sentence */
+                                changeRule?: string | null;
                                 /** @description Amount in paise */
                                 platformFee: number;
                                 status: "draft" | "live" | "removed";
@@ -47625,6 +47765,8 @@ export interface paths {
                                         /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
                                         close: string;
                                     }[];
+                                    /** @description Customers at the same time, such as chairs or cabins */
+                                    seats?: number;
                                     /** @description paused: shown but not bookable */
                                     status: "live" | "paused";
                                 }[];
@@ -47635,6 +47777,10 @@ export interface paths {
                                 };
                                 /** @description The refund rule in one sentence, for above the Pay button */
                                 refundRule: string;
+                                /** @description Customers can change the time once, up to this many hours before. Null: never */
+                                changeHours?: (12 | 24) | null;
+                                /** @description The rule for changing the time, in one sentence */
+                                changeRule?: string | null;
                                 /** @description Amount in paise */
                                 platformFee: number;
                                 status: "draft" | "live" | "removed";
@@ -47714,6 +47860,8 @@ export interface paths {
                             /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
                             close: string;
                         }[];
+                        /** @description Customers at the same time, such as chairs or cabins */
+                        seats?: number;
                         /** @description paused: shown but not bookable */
                         status?: "live" | "paused";
                     };
@@ -47819,6 +47967,8 @@ export interface paths {
                                         /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
                                         close: string;
                                     }[];
+                                    /** @description Customers at the same time, such as chairs or cabins */
+                                    seats?: number;
                                     /** @description paused: shown but not bookable */
                                     status: "live" | "paused";
                                 }[];
@@ -47829,6 +47979,10 @@ export interface paths {
                                 };
                                 /** @description The refund rule in one sentence, for above the Pay button */
                                 refundRule: string;
+                                /** @description Customers can change the time once, up to this many hours before. Null: never */
+                                changeHours?: (12 | 24) | null;
+                                /** @description The rule for changing the time, in one sentence */
+                                changeRule?: string | null;
                                 /** @description Amount in paise */
                                 platformFee: number;
                                 status: "draft" | "live" | "removed";
@@ -48020,6 +48174,8 @@ export interface paths {
                                         /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
                                         close: string;
                                     }[];
+                                    /** @description Customers at the same time, such as chairs or cabins */
+                                    seats?: number;
                                     /** @description paused: shown but not bookable */
                                     status: "live" | "paused";
                                 }[];
@@ -48030,6 +48186,10 @@ export interface paths {
                                 };
                                 /** @description The refund rule in one sentence, for above the Pay button */
                                 refundRule: string;
+                                /** @description Customers can change the time once, up to this many hours before. Null: never */
+                                changeHours?: (12 | 24) | null;
+                                /** @description The rule for changing the time, in one sentence */
+                                changeRule?: string | null;
                                 /** @description Amount in paise */
                                 platformFee: number;
                                 status: "draft" | "live" | "removed";
@@ -48209,6 +48369,8 @@ export interface paths {
                                         /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
                                         close: string;
                                     }[];
+                                    /** @description Customers at the same time, such as chairs or cabins */
+                                    seats?: number;
                                     /** @description paused: shown but not bookable */
                                     status: "live" | "paused";
                                 }[];
@@ -48219,6 +48381,10 @@ export interface paths {
                                 };
                                 /** @description The refund rule in one sentence, for above the Pay button */
                                 refundRule: string;
+                                /** @description Customers can change the time once, up to this many hours before. Null: never */
+                                changeHours?: (12 | 24) | null;
+                                /** @description The rule for changing the time, in one sentence */
+                                changeRule?: string | null;
                                 /** @description Amount in paise */
                                 platformFee: number;
                                 status: "draft" | "live" | "removed";
@@ -48401,6 +48567,8 @@ export interface paths {
                                         /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
                                         close: string;
                                     }[];
+                                    /** @description Customers at the same time, such as chairs or cabins */
+                                    seats?: number;
                                     /** @description paused: shown but not bookable */
                                     status: "live" | "paused";
                                 }[];
@@ -48411,6 +48579,10 @@ export interface paths {
                                 };
                                 /** @description The refund rule in one sentence, for above the Pay button */
                                 refundRule: string;
+                                /** @description Customers can change the time once, up to this many hours before. Null: never */
+                                changeHours?: (12 | 24) | null;
+                                /** @description The rule for changing the time, in one sentence */
+                                changeRule?: string | null;
                                 /** @description Amount in paise */
                                 platformFee: number;
                                 status: "draft" | "live" | "removed";
@@ -99849,6 +100021,8 @@ export interface paths {
                                     title: string | null;
                                     /** @description paused: shown but not bookable */
                                     status: "live" | "paused";
+                                    /** @description Customers at the same time, such as chairs or cabins */
+                                    seats?: number;
                                     /** @description Null on their day off */
                                     window: {
                                         open: string;
@@ -99879,6 +100053,8 @@ export interface paths {
                                         heldUntil: string;
                                         /** @description Unpaid, the time goes back after this */
                                         payBy: string | null;
+                                        /** @description Which of the person's places it has, from 1 */
+                                        seat?: number;
                                         patient: {
                                             name: string;
                                             age: number;
@@ -100226,6 +100402,8 @@ export interface paths {
                                 payBy: string | null;
                                 /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
                                 paymentPending: boolean;
+                                /** @description The customer changed the time; when it was before */
+                                movedFrom?: string | null;
                                 /** Format: date-time */
                                 createdAt: string;
                                 customer: {
@@ -100404,6 +100582,8 @@ export interface paths {
                                 payBy: string | null;
                                 /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
                                 paymentPending: boolean;
+                                /** @description The customer changed the time; when it was before */
+                                movedFrom?: string | null;
                                 /** Format: date-time */
                                 createdAt: string;
                                 customer: {
@@ -100590,6 +100770,8 @@ export interface paths {
                                 payBy: string | null;
                                 /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
                                 paymentPending: boolean;
+                                /** @description The customer changed the time; when it was before */
+                                movedFrom?: string | null;
                                 /** Format: date-time */
                                 createdAt: string;
                                 customer: {
@@ -100773,6 +100955,8 @@ export interface paths {
                                 payBy: string | null;
                                 /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
                                 paymentPending: boolean;
+                                /** @description The customer changed the time; when it was before */
+                                movedFrom?: string | null;
                                 /** Format: date-time */
                                 createdAt: string;
                                 customer: {
@@ -101637,8 +101821,19 @@ export interface paths {
                                 payBy: string | null;
                                 /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
                                 paymentPending: boolean;
+                                /** @description The customer changed the time; when it was before */
+                                movedFrom?: string | null;
                                 /** Format: date-time */
                                 createdAt: string;
+                                /** @description The customer's one change of time */
+                                change?: {
+                                    allowed: boolean;
+                                    /** @description The last moment to change it */
+                                    until: string | null;
+                                    used: boolean;
+                                    /** @description Whether they can, or why not */
+                                    note: string;
+                                };
                                 /** @description It hasn't started, or it is unpaid */
                                 canCancel: boolean;
                                 /** @description What cancelling it now gives back */
@@ -101837,8 +102032,19 @@ export interface paths {
                                 payBy: string | null;
                                 /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
                                 paymentPending: boolean;
+                                /** @description The customer changed the time; when it was before */
+                                movedFrom?: string | null;
                                 /** Format: date-time */
                                 createdAt: string;
+                                /** @description The customer's one change of time */
+                                change?: {
+                                    allowed: boolean;
+                                    /** @description The last moment to change it */
+                                    until: string | null;
+                                    used: boolean;
+                                    /** @description Whether they can, or why not */
+                                    note: string;
+                                };
                                 /** @description It hasn't started, or it is unpaid */
                                 canCancel: boolean;
                                 /** @description What cancelling it now gives back */
@@ -102115,8 +102321,338 @@ export interface paths {
                                 payBy: string | null;
                                 /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
                                 paymentPending: boolean;
+                                /** @description The customer changed the time; when it was before */
+                                movedFrom?: string | null;
                                 /** Format: date-time */
                                 createdAt: string;
+                                /** @description The customer's one change of time */
+                                change?: {
+                                    allowed: boolean;
+                                    /** @description The last moment to change it */
+                                    until: string | null;
+                                    used: boolean;
+                                    /** @description Whether they can, or why not */
+                                    note: string;
+                                };
+                                /** @description It hasn't started, or it is unpaid */
+                                canCancel: boolean;
+                                /** @description What cancelling it now gives back */
+                                refundIfCancelled: {
+                                    percent: number;
+                                    /** @description Amount in paise */
+                                    amount: number;
+                                } | null;
+                                /** @description GST invoices and credit notes for it, oldest first. Open one with its invoice routes. */
+                                invoices?: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    /** @description tax_invoice: a sale with GST. bill_of_supply: a sale without GST, when the seller has no GSTIN. credit_note: money refunded against an invoice. */
+                                    kind: "tax_invoice" | "bill_of_supply" | "credit_note";
+                                    number: string;
+                                    /** @description Whose document it is: the business's, or Ruxstar's */
+                                    issuer: "vendor" | "ruxstar";
+                                    /** @description supply: what was bought. fee: Ruxstar's platform fee. */
+                                    role: "supply" | "fee";
+                                    /** @description Amount in paise */
+                                    total: number;
+                                    /** @description Credit notes: the refund behind it */
+                                    refundId: string | null;
+                                    /** Format: date-time */
+                                    issuedAt: string;
+                                }[];
+                                /** @description The order is open for a review now (write or change it), and Ruxstar hasn't removed one */
+                                canReview?: boolean;
+                                /** @description The last moment to write or change the review; null when it can't be reviewed now */
+                                reviewUntil?: string | null;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/salon/orders/{id}/times": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Start times an appointment can move to on a day, with the same person and services
+         * @description Its own time counts as free. Today in India when `date` is left out. See the appointment's `change` for whether it can move.
+         */
+        get: {
+            parameters: {
+                query?: {
+                    /** @description YYYY-MM-DD, in India */
+                    date?: string;
+                };
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /**
+                                 * Format: date
+                                 * @description YYYY-MM-DD, in India
+                                 */
+                                date: string;
+                                /** @description The services back to back */
+                                minutes: number;
+                                /** @description Amount in paise */
+                                items: number;
+                                /** @description False when nobody who does these services works that day */
+                                open: boolean;
+                                /** @description Within how far ahead appointments go, and the place is taking bookings */
+                                bookable: boolean;
+                                /** @description Who can do every one of the services */
+                                staff: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    title: string | null;
+                                }[];
+                                /** @description Start times from the soonest allowed, in order */
+                                times: {
+                                    /** Format: date-time */
+                                    startAt: string;
+                                    /** Format: date-time */
+                                    endAt: string;
+                                    /** @description HH:MM in India */
+                                    start: string;
+                                    end: string;
+                                    free: boolean;
+                                    /** @description Who is free then; with `staffId`, just them */
+                                    staffIds: string[];
+                                }[];
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/salon/orders/{id}/move": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Change a paid appointment's time, once
+         * @description Same person, services and price, by the rule it was booked under (see `change`). A time someone else has is a CONFLICT and changes nothing.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** Format: date-time */
+                        startAt: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                orderNo: number;
+                                module: "salon" | "clinic";
+                                status: "awaiting_payment" | "confirmed" | "cancelled";
+                                place: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    address: string;
+                                    city: string;
+                                    point: {
+                                        lat: number;
+                                        lng: number;
+                                    } | null;
+                                    photo: {
+                                        id: string;
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                    } | null;
+                                    /** @description Taken down by Ruxstar */
+                                    removed: boolean;
+                                };
+                                staff: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    title: string | null;
+                                };
+                                /** @description The customer let the place pick whoever was free */
+                                anyStaff: boolean;
+                                business: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                services: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    category: {
+                                        key: string;
+                                        name: string;
+                                    };
+                                    minutes: number;
+                                    /** @description Amount in paise */
+                                    price: number;
+                                }[];
+                                minutes: number;
+                                /** Format: date-time */
+                                startAt: string;
+                                /** Format: date-time */
+                                endAt: string;
+                                note: string | null;
+                                patient: {
+                                    name: string;
+                                    age: number;
+                                    gender: "female" | "male" | "other";
+                                    forSelf: boolean;
+                                    reason: string | null;
+                                } | null;
+                                price: {
+                                    /** @description Amount in paise */
+                                    items: number;
+                                    /** @description Amount in paise */
+                                    discount: number;
+                                    /** @description Amount in paise */
+                                    platformFee: number;
+                                    /** @description Amount in paise */
+                                    total: number;
+                                };
+                                coupon: {
+                                    code: string;
+                                    /** @description Who pays for the discount: Ruxstar, or the vendor out of their share */
+                                    fundedBy: "ruxstar" | "vendor";
+                                    /** @description "Ruxstar offer" or "Shop offer" */
+                                    label: string;
+                                } | null;
+                                refundRule: string;
+                                /** @description Cancelled: what came back */
+                                refund: {
+                                    percent: number;
+                                    /** @description Amount in paise */
+                                    amount: number;
+                                } | null;
+                                cancelledBy: ("customer" | "place" | "ruxstar") | null;
+                                refunds: {
+                                    /** @description Amount in paise */
+                                    amount: number;
+                                    status: "pending" | "done";
+                                    reason: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                }[];
+                                arrival: ("arrived" | "no_show") | null;
+                                reason: string | null;
+                                /** @description Unpaid, the time goes back after this */
+                                payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
+                                /** @description The customer changed the time; when it was before */
+                                movedFrom?: string | null;
+                                /** Format: date-time */
+                                createdAt: string;
+                                /** @description The customer's one change of time */
+                                change?: {
+                                    allowed: boolean;
+                                    /** @description The last moment to change it */
+                                    until: string | null;
+                                    used: boolean;
+                                    /** @description Whether they can, or why not */
+                                    note: string;
+                                };
                                 /** @description It hasn't started, or it is unpaid */
                                 canCancel: boolean;
                                 /** @description What cancelling it now gives back */
@@ -102537,8 +103073,19 @@ export interface paths {
                                     payBy: string | null;
                                     /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
                                     paymentPending: boolean;
+                                    /** @description The customer changed the time; when it was before */
+                                    movedFrom?: string | null;
                                     /** Format: date-time */
                                     createdAt: string;
+                                    /** @description The customer's one change of time */
+                                    change?: {
+                                        allowed: boolean;
+                                        /** @description The last moment to change it */
+                                        until: string | null;
+                                        used: boolean;
+                                        /** @description Whether they can, or why not */
+                                        note: string;
+                                    };
                                     /** @description It hasn't started, or it is unpaid */
                                     canCancel: boolean;
                                     /** @description What cancelling it now gives back */
@@ -102726,6 +103273,8 @@ export interface paths {
                                         /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
                                         close: string;
                                     }[];
+                                    /** @description Customers at the same time, such as chairs or cabins */
+                                    seats?: number;
                                     /** @description paused: shown but not bookable */
                                     status: "live" | "paused";
                                 }[];
@@ -102736,6 +103285,10 @@ export interface paths {
                                 };
                                 /** @description The refund rule in one sentence, for above the Pay button */
                                 refundRule: string;
+                                /** @description Customers can change the time once, up to this many hours before. Null: never */
+                                changeHours?: (12 | 24) | null;
+                                /** @description The rule for changing the time, in one sentence */
+                                changeRule?: string | null;
                                 /** @description Amount in paise */
                                 platformFee: number;
                                 status: "draft" | "live" | "removed";
@@ -102911,6 +103464,8 @@ export interface paths {
                                     title: string | null;
                                     /** @description paused: shown but not bookable */
                                     status: "live" | "paused";
+                                    /** @description Customers at the same time, such as chairs or cabins */
+                                    seats?: number;
                                     /** @description Null on their day off */
                                     window: {
                                         open: string;
@@ -102941,6 +103496,8 @@ export interface paths {
                                         heldUntil: string;
                                         /** @description Unpaid, the time goes back after this */
                                         payBy: string | null;
+                                        /** @description Which of the person's places it has, from 1 */
+                                        seat?: number;
                                         patient: {
                                             name: string;
                                             age: number;
@@ -103288,6 +103845,8 @@ export interface paths {
                                 payBy: string | null;
                                 /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
                                 paymentPending: boolean;
+                                /** @description The customer changed the time; when it was before */
+                                movedFrom?: string | null;
                                 /** Format: date-time */
                                 createdAt: string;
                                 customer: {
@@ -103466,6 +104025,8 @@ export interface paths {
                                 payBy: string | null;
                                 /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
                                 paymentPending: boolean;
+                                /** @description The customer changed the time; when it was before */
+                                movedFrom?: string | null;
                                 /** Format: date-time */
                                 createdAt: string;
                                 customer: {
@@ -103652,6 +104213,8 @@ export interface paths {
                                 payBy: string | null;
                                 /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
                                 paymentPending: boolean;
+                                /** @description The customer changed the time; when it was before */
+                                movedFrom?: string | null;
                                 /** Format: date-time */
                                 createdAt: string;
                                 customer: {
@@ -103835,6 +104398,8 @@ export interface paths {
                                 payBy: string | null;
                                 /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
                                 paymentPending: boolean;
+                                /** @description The customer changed the time; when it was before */
+                                movedFrom?: string | null;
                                 /** Format: date-time */
                                 createdAt: string;
                                 customer: {
@@ -104699,8 +105264,19 @@ export interface paths {
                                 payBy: string | null;
                                 /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
                                 paymentPending: boolean;
+                                /** @description The customer changed the time; when it was before */
+                                movedFrom?: string | null;
                                 /** Format: date-time */
                                 createdAt: string;
+                                /** @description The customer's one change of time */
+                                change?: {
+                                    allowed: boolean;
+                                    /** @description The last moment to change it */
+                                    until: string | null;
+                                    used: boolean;
+                                    /** @description Whether they can, or why not */
+                                    note: string;
+                                };
                                 /** @description It hasn't started, or it is unpaid */
                                 canCancel: boolean;
                                 /** @description What cancelling it now gives back */
@@ -104899,8 +105475,19 @@ export interface paths {
                                 payBy: string | null;
                                 /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
                                 paymentPending: boolean;
+                                /** @description The customer changed the time; when it was before */
+                                movedFrom?: string | null;
                                 /** Format: date-time */
                                 createdAt: string;
+                                /** @description The customer's one change of time */
+                                change?: {
+                                    allowed: boolean;
+                                    /** @description The last moment to change it */
+                                    until: string | null;
+                                    used: boolean;
+                                    /** @description Whether they can, or why not */
+                                    note: string;
+                                };
                                 /** @description It hasn't started, or it is unpaid */
                                 canCancel: boolean;
                                 /** @description What cancelling it now gives back */
@@ -105177,8 +105764,338 @@ export interface paths {
                                 payBy: string | null;
                                 /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
                                 paymentPending: boolean;
+                                /** @description The customer changed the time; when it was before */
+                                movedFrom?: string | null;
                                 /** Format: date-time */
                                 createdAt: string;
+                                /** @description The customer's one change of time */
+                                change?: {
+                                    allowed: boolean;
+                                    /** @description The last moment to change it */
+                                    until: string | null;
+                                    used: boolean;
+                                    /** @description Whether they can, or why not */
+                                    note: string;
+                                };
+                                /** @description It hasn't started, or it is unpaid */
+                                canCancel: boolean;
+                                /** @description What cancelling it now gives back */
+                                refundIfCancelled: {
+                                    percent: number;
+                                    /** @description Amount in paise */
+                                    amount: number;
+                                } | null;
+                                /** @description GST invoices and credit notes for it, oldest first. Open one with its invoice routes. */
+                                invoices?: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    /** @description tax_invoice: a sale with GST. bill_of_supply: a sale without GST, when the seller has no GSTIN. credit_note: money refunded against an invoice. */
+                                    kind: "tax_invoice" | "bill_of_supply" | "credit_note";
+                                    number: string;
+                                    /** @description Whose document it is: the business's, or Ruxstar's */
+                                    issuer: "vendor" | "ruxstar";
+                                    /** @description supply: what was bought. fee: Ruxstar's platform fee. */
+                                    role: "supply" | "fee";
+                                    /** @description Amount in paise */
+                                    total: number;
+                                    /** @description Credit notes: the refund behind it */
+                                    refundId: string | null;
+                                    /** Format: date-time */
+                                    issuedAt: string;
+                                }[];
+                                /** @description The order is open for a review now (write or change it), and Ruxstar hasn't removed one */
+                                canReview?: boolean;
+                                /** @description The last moment to write or change the review; null when it can't be reviewed now */
+                                reviewUntil?: string | null;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/clinic/orders/{id}/times": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Start times an appointment can move to on a day, with the same person and services
+         * @description Its own time counts as free. Today in India when `date` is left out. See the appointment's `change` for whether it can move.
+         */
+        get: {
+            parameters: {
+                query?: {
+                    /** @description YYYY-MM-DD, in India */
+                    date?: string;
+                };
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /**
+                                 * Format: date
+                                 * @description YYYY-MM-DD, in India
+                                 */
+                                date: string;
+                                /** @description The services back to back */
+                                minutes: number;
+                                /** @description Amount in paise */
+                                items: number;
+                                /** @description False when nobody who does these services works that day */
+                                open: boolean;
+                                /** @description Within how far ahead appointments go, and the place is taking bookings */
+                                bookable: boolean;
+                                /** @description Who can do every one of the services */
+                                staff: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    title: string | null;
+                                }[];
+                                /** @description Start times from the soonest allowed, in order */
+                                times: {
+                                    /** Format: date-time */
+                                    startAt: string;
+                                    /** Format: date-time */
+                                    endAt: string;
+                                    /** @description HH:MM in India */
+                                    start: string;
+                                    end: string;
+                                    free: boolean;
+                                    /** @description Who is free then; with `staffId`, just them */
+                                    staffIds: string[];
+                                }[];
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/clinic/orders/{id}/move": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Change a paid appointment's time, once
+         * @description Same person, services and price, by the rule it was booked under (see `change`). A time someone else has is a CONFLICT and changes nothing.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** Format: date-time */
+                        startAt: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                orderNo: number;
+                                module: "salon" | "clinic";
+                                status: "awaiting_payment" | "confirmed" | "cancelled";
+                                place: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    address: string;
+                                    city: string;
+                                    point: {
+                                        lat: number;
+                                        lng: number;
+                                    } | null;
+                                    photo: {
+                                        id: string;
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                    } | null;
+                                    /** @description Taken down by Ruxstar */
+                                    removed: boolean;
+                                };
+                                staff: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    title: string | null;
+                                };
+                                /** @description The customer let the place pick whoever was free */
+                                anyStaff: boolean;
+                                business: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                services: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    category: {
+                                        key: string;
+                                        name: string;
+                                    };
+                                    minutes: number;
+                                    /** @description Amount in paise */
+                                    price: number;
+                                }[];
+                                minutes: number;
+                                /** Format: date-time */
+                                startAt: string;
+                                /** Format: date-time */
+                                endAt: string;
+                                note: string | null;
+                                patient: {
+                                    name: string;
+                                    age: number;
+                                    gender: "female" | "male" | "other";
+                                    forSelf: boolean;
+                                    reason: string | null;
+                                } | null;
+                                price: {
+                                    /** @description Amount in paise */
+                                    items: number;
+                                    /** @description Amount in paise */
+                                    discount: number;
+                                    /** @description Amount in paise */
+                                    platformFee: number;
+                                    /** @description Amount in paise */
+                                    total: number;
+                                };
+                                coupon: {
+                                    code: string;
+                                    /** @description Who pays for the discount: Ruxstar, or the vendor out of their share */
+                                    fundedBy: "ruxstar" | "vendor";
+                                    /** @description "Ruxstar offer" or "Shop offer" */
+                                    label: string;
+                                } | null;
+                                refundRule: string;
+                                /** @description Cancelled: what came back */
+                                refund: {
+                                    percent: number;
+                                    /** @description Amount in paise */
+                                    amount: number;
+                                } | null;
+                                cancelledBy: ("customer" | "place" | "ruxstar") | null;
+                                refunds: {
+                                    /** @description Amount in paise */
+                                    amount: number;
+                                    status: "pending" | "done";
+                                    reason: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                }[];
+                                arrival: ("arrived" | "no_show") | null;
+                                reason: string | null;
+                                /** @description Unpaid, the time goes back after this */
+                                payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
+                                /** @description The customer changed the time; when it was before */
+                                movedFrom?: string | null;
+                                /** Format: date-time */
+                                createdAt: string;
+                                /** @description The customer's one change of time */
+                                change?: {
+                                    allowed: boolean;
+                                    /** @description The last moment to change it */
+                                    until: string | null;
+                                    used: boolean;
+                                    /** @description Whether they can, or why not */
+                                    note: string;
+                                };
                                 /** @description It hasn't started, or it is unpaid */
                                 canCancel: boolean;
                                 /** @description What cancelling it now gives back */
@@ -105599,8 +106516,19 @@ export interface paths {
                                     payBy: string | null;
                                     /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
                                     paymentPending: boolean;
+                                    /** @description The customer changed the time; when it was before */
+                                    movedFrom?: string | null;
                                     /** Format: date-time */
                                     createdAt: string;
+                                    /** @description The customer's one change of time */
+                                    change?: {
+                                        allowed: boolean;
+                                        /** @description The last moment to change it */
+                                        until: string | null;
+                                        used: boolean;
+                                        /** @description Whether they can, or why not */
+                                        note: string;
+                                    };
                                     /** @description It hasn't started, or it is unpaid */
                                     canCancel: boolean;
                                     /** @description What cancelling it now gives back */
@@ -105788,6 +106716,8 @@ export interface paths {
                                         /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
                                         close: string;
                                     }[];
+                                    /** @description Customers at the same time, such as chairs or cabins */
+                                    seats?: number;
                                     /** @description paused: shown but not bookable */
                                     status: "live" | "paused";
                                 }[];
@@ -105798,6 +106728,10 @@ export interface paths {
                                 };
                                 /** @description The refund rule in one sentence, for above the Pay button */
                                 refundRule: string;
+                                /** @description Customers can change the time once, up to this many hours before. Null: never */
+                                changeHours?: (12 | 24) | null;
+                                /** @description The rule for changing the time, in one sentence */
+                                changeRule?: string | null;
                                 /** @description Amount in paise */
                                 platformFee: number;
                                 status: "draft" | "live" | "removed";
@@ -110088,6 +111022,21 @@ export interface paths {
                                 /** @description Days checked in */
                                 visits: number;
                                 lastVisitAt: string | null;
+                                /** @description The trainer the member trains with, and when */
+                                trainer?: {
+                                    id: string;
+                                    name: string;
+                                    /** @description Every day, on some weekdays, or on one date a month */
+                                    every: "day" | "week" | "month";
+                                    days: number[];
+                                    time: string;
+                                    /** @description "Mon, Wed at 7:00 am" */
+                                    when: string;
+                                    /** @description Who picked it last */
+                                    by: "customer" | "gym";
+                                } | null;
+                                /** @description Paid and not over, at a gym that lists trainers */
+                                canSetTrainer?: boolean;
                                 /** @description Cancelled: what came back */
                                 refund: {
                                     /** @description Amount in paise */
@@ -110277,6 +111226,21 @@ export interface paths {
                                 /** @description Days checked in */
                                 visits: number;
                                 lastVisitAt: string | null;
+                                /** @description The trainer the member trains with, and when */
+                                trainer?: {
+                                    id: string;
+                                    name: string;
+                                    /** @description Every day, on some weekdays, or on one date a month */
+                                    every: "day" | "week" | "month";
+                                    days: number[];
+                                    time: string;
+                                    /** @description "Mon, Wed at 7:00 am" */
+                                    when: string;
+                                    /** @description Who picked it last */
+                                    by: "customer" | "gym";
+                                } | null;
+                                /** @description Paid and not over, at a gym that lists trainers */
+                                canSetTrainer?: boolean;
                                 /** @description Cancelled: what came back */
                                 refund: {
                                     /** @description Amount in paise */
@@ -110593,6 +111557,225 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/gym/desk/orders/{id}/trainer": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Assign or change a member's trainer and training times
+         * @description The member is told. Team members need gym.checkin.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** @description Null to have none */
+                        trainer: {
+                            /** @description One of the gym's `trainers` */
+                            trainerId: string;
+                            /** @description Every day, on some weekdays, or on one date a month */
+                            every: "day" | "week" | "month";
+                            /** @description week: weekdays, 0 = Sunday. month: one date, 1 to 28. day: empty */
+                            days: number[];
+                            /** @description HH:MM in India, while the gym is open */
+                            time: string;
+                        } | null;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                orderNo: number;
+                                status: "awaiting_payment" | "confirmed" | "cancelled";
+                                /** @description Where it stands today: paid and not started (upcoming), running (active), running but frozen today, over (expired), cancelled with or without money back */
+                                state: "awaiting_payment" | "upcoming" | "active" | "frozen" | "expired" | "cancelled" | "refunded";
+                                gym: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    address: string;
+                                    city: string;
+                                    point: {
+                                        lat: number;
+                                        lng: number;
+                                    } | null;
+                                    photo: {
+                                        id: string;
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                    } | null;
+                                    /** @description Suspended by Ruxstar */
+                                    suspended: boolean;
+                                };
+                                business: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                plan: {
+                                    /** @description month_1, month_3, month_6 and month_12 run by the calendar from the start date; day_pass is one day; trial is a few days, once per member and gym */
+                                    kind: "month_1" | "month_3" | "month_6" | "month_12" | "day_pass" | "trial";
+                                    label: string;
+                                    /** @description Amount in paise */
+                                    price: number;
+                                    freezeDays: number;
+                                    days: number;
+                                };
+                                /**
+                                 * Format: date
+                                 * @description YYYY-MM-DD, in India
+                                 */
+                                startDate: string;
+                                /**
+                                 * Format: date
+                                 * @description YYYY-MM-DD, in India
+                                 */
+                                endDate: string;
+                                /** Format: date-time */
+                                startAt: string;
+                                /** Format: date-time */
+                                endAt: string;
+                                price: {
+                                    /** @description Amount in paise */
+                                    items: number;
+                                    /** @description Amount in paise */
+                                    discount: number;
+                                    /** @description Amount in paise */
+                                    platformFee: number;
+                                    /** @description Amount in paise */
+                                    total: number;
+                                };
+                                coupon: {
+                                    code: string;
+                                    /** @description Who pays for the discount: Ruxstar, or the vendor out of their share */
+                                    fundedBy: "ruxstar" | "vendor";
+                                    /** @description "Ruxstar offer" or "Shop offer" */
+                                    label: string;
+                                } | null;
+                                freezes: {
+                                    /**
+                                     * Format: date
+                                     * @description YYYY-MM-DD, in India
+                                     */
+                                    from: string;
+                                    /**
+                                     * Format: date
+                                     * @description YYYY-MM-DD, in India
+                                     */
+                                    to: string;
+                                    /** @description Days frozen; the end moved back this much */
+                                    days: number;
+                                    /** @description The member came back before `to` was planned */
+                                    endedEarly: boolean;
+                                }[];
+                                freezeDaysLeft: number;
+                                /** @description Days checked in */
+                                visits: number;
+                                lastVisitAt: string | null;
+                                /** @description The trainer the member trains with, and when */
+                                trainer?: {
+                                    id: string;
+                                    name: string;
+                                    /** @description Every day, on some weekdays, or on one date a month */
+                                    every: "day" | "week" | "month";
+                                    days: number[];
+                                    time: string;
+                                    /** @description "Mon, Wed at 7:00 am" */
+                                    when: string;
+                                    /** @description Who picked it last */
+                                    by: "customer" | "gym";
+                                } | null;
+                                /** @description Paid and not over, at a gym that lists trainers */
+                                canSetTrainer?: boolean;
+                                /** @description Cancelled: what came back */
+                                refund: {
+                                    /** @description Amount in paise */
+                                    amount: number;
+                                } | null;
+                                cancelledBy: ("customer" | "gym" | "ruxstar") | null;
+                                refunds: {
+                                    /** @description Amount in paise */
+                                    amount: number;
+                                    status: "pending" | "done";
+                                    reason: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                }[];
+                                reason: string | null;
+                                /** @description Unpaid, it is dropped after this */
+                                payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
+                                /** Format: date-time */
+                                createdAt: string;
+                                customer: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    phone: string | null;
+                                };
+                                /** @description Amount in paise */
+                                vendorShare: number;
+                                /** @description Paid and not started yet */
+                                canCancel: boolean;
+                                checkedInToday: boolean;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/gym/desk/orders/{id}/cancel": {
         parameters: {
             query?: never;
@@ -110723,6 +111906,21 @@ export interface paths {
                                 /** @description Days checked in */
                                 visits: number;
                                 lastVisitAt: string | null;
+                                /** @description The trainer the member trains with, and when */
+                                trainer?: {
+                                    id: string;
+                                    name: string;
+                                    /** @description Every day, on some weekdays, or on one date a month */
+                                    every: "day" | "week" | "month";
+                                    days: number[];
+                                    time: string;
+                                    /** @description "Mon, Wed at 7:00 am" */
+                                    when: string;
+                                    /** @description Who picked it last */
+                                    by: "customer" | "gym";
+                                } | null;
+                                /** @description Paid and not over, at a gym that lists trainers */
+                                canSetTrainer?: boolean;
                                 /** @description Cancelled: what came back */
                                 refund: {
                                     /** @description Amount in paise */
@@ -111671,6 +112869,21 @@ export interface paths {
                                 /** @description Days checked in */
                                 visits: number;
                                 lastVisitAt: string | null;
+                                /** @description The trainer the member trains with, and when */
+                                trainer?: {
+                                    id: string;
+                                    name: string;
+                                    /** @description Every day, on some weekdays, or on one date a month */
+                                    every: "day" | "week" | "month";
+                                    days: number[];
+                                    time: string;
+                                    /** @description "Mon, Wed at 7:00 am" */
+                                    when: string;
+                                    /** @description Who picked it last */
+                                    by: "customer" | "gym";
+                                } | null;
+                                /** @description Paid and not over, at a gym that lists trainers */
+                                canSetTrainer?: boolean;
                                 /** @description Cancelled: what came back */
                                 refund: {
                                     /** @description Amount in paise */
@@ -111877,6 +113090,21 @@ export interface paths {
                                 /** @description Days checked in */
                                 visits: number;
                                 lastVisitAt: string | null;
+                                /** @description The trainer the member trains with, and when */
+                                trainer?: {
+                                    id: string;
+                                    name: string;
+                                    /** @description Every day, on some weekdays, or on one date a month */
+                                    every: "day" | "week" | "month";
+                                    days: number[];
+                                    time: string;
+                                    /** @description "Mon, Wed at 7:00 am" */
+                                    when: string;
+                                    /** @description Who picked it last */
+                                    by: "customer" | "gym";
+                                } | null;
+                                /** @description Paid and not over, at a gym that lists trainers */
+                                canSetTrainer?: boolean;
                                 /** @description Cancelled: what came back */
                                 refund: {
                                     /** @description Amount in paise */
@@ -112161,6 +113389,257 @@ export interface paths {
                                 /** @description Days checked in */
                                 visits: number;
                                 lastVisitAt: string | null;
+                                /** @description The trainer the member trains with, and when */
+                                trainer?: {
+                                    id: string;
+                                    name: string;
+                                    /** @description Every day, on some weekdays, or on one date a month */
+                                    every: "day" | "week" | "month";
+                                    days: number[];
+                                    time: string;
+                                    /** @description "Mon, Wed at 7:00 am" */
+                                    when: string;
+                                    /** @description Who picked it last */
+                                    by: "customer" | "gym";
+                                } | null;
+                                /** @description Paid and not over, at a gym that lists trainers */
+                                canSetTrainer?: boolean;
+                                /** @description Cancelled: what came back */
+                                refund: {
+                                    /** @description Amount in paise */
+                                    amount: number;
+                                } | null;
+                                cancelledBy: ("customer" | "gym" | "ruxstar") | null;
+                                refunds: {
+                                    /** @description Amount in paise */
+                                    amount: number;
+                                    status: "pending" | "done";
+                                    reason: string;
+                                    /** Format: date-time */
+                                    at: string;
+                                }[];
+                                reason: string | null;
+                                /** @description Unpaid, it is dropped after this */
+                                payBy: string | null;
+                                /** @description The bank is still confirming the last payment. Don't offer to pay again; look again shortly */
+                                paymentPending: boolean;
+                                /** Format: date-time */
+                                createdAt: string;
+                                /** @description Unpaid, or paid and not started yet */
+                                canCancel: boolean;
+                                /** @description What cancelling it now gives back: everything but the platform fee */
+                                refundIfCancelled: number | null;
+                                /** @description Paid, not over, freeze days left, and nothing frozen yet */
+                                canFreeze: boolean;
+                                /** @description GST invoices and credit notes for it, oldest first. Open one with its invoice routes. */
+                                invoices?: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    /** @description tax_invoice: a sale with GST. bill_of_supply: a sale without GST, when the seller has no GSTIN. credit_note: money refunded against an invoice. */
+                                    kind: "tax_invoice" | "bill_of_supply" | "credit_note";
+                                    number: string;
+                                    /** @description Whose document it is: the business's, or Ruxstar's */
+                                    issuer: "vendor" | "ruxstar";
+                                    /** @description supply: what was bought. fee: Ruxstar's platform fee. */
+                                    role: "supply" | "fee";
+                                    /** @description Amount in paise */
+                                    total: number;
+                                    /** @description Credit notes: the refund behind it */
+                                    refundId: string | null;
+                                    /** Format: date-time */
+                                    issuedAt: string;
+                                }[];
+                                /** @description The order is open for a review now (write or change it), and Ruxstar hasn't removed one */
+                                canReview?: boolean;
+                                /** @description The last moment to write or change the review; null when it can't be reviewed now */
+                                reviewUntil?: string | null;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/gym/orders/{id}/trainer": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Pick, change or drop your trainer and training times
+         * @description Until the membership ends. The gym is told, and can change it too.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** @description Null to have none */
+                        trainer: {
+                            /** @description One of the gym's `trainers` */
+                            trainerId: string;
+                            /** @description Every day, on some weekdays, or on one date a month */
+                            every: "day" | "week" | "month";
+                            /** @description week: weekdays, 0 = Sunday. month: one date, 1 to 28. day: empty */
+                            days: number[];
+                            /** @description HH:MM in India, while the gym is open */
+                            time: string;
+                        } | null;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                orderNo: number;
+                                status: "awaiting_payment" | "confirmed" | "cancelled";
+                                /** @description Where it stands today: paid and not started (upcoming), running (active), running but frozen today, over (expired), cancelled with or without money back */
+                                state: "awaiting_payment" | "upcoming" | "active" | "frozen" | "expired" | "cancelled" | "refunded";
+                                gym: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    address: string;
+                                    city: string;
+                                    point: {
+                                        lat: number;
+                                        lng: number;
+                                    } | null;
+                                    photo: {
+                                        id: string;
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                    } | null;
+                                    /** @description Suspended by Ruxstar */
+                                    suspended: boolean;
+                                };
+                                business: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                };
+                                plan: {
+                                    /** @description month_1, month_3, month_6 and month_12 run by the calendar from the start date; day_pass is one day; trial is a few days, once per member and gym */
+                                    kind: "month_1" | "month_3" | "month_6" | "month_12" | "day_pass" | "trial";
+                                    label: string;
+                                    /** @description Amount in paise */
+                                    price: number;
+                                    freezeDays: number;
+                                    days: number;
+                                };
+                                /**
+                                 * Format: date
+                                 * @description YYYY-MM-DD, in India
+                                 */
+                                startDate: string;
+                                /**
+                                 * Format: date
+                                 * @description YYYY-MM-DD, in India
+                                 */
+                                endDate: string;
+                                /** Format: date-time */
+                                startAt: string;
+                                /** Format: date-time */
+                                endAt: string;
+                                price: {
+                                    /** @description Amount in paise */
+                                    items: number;
+                                    /** @description Amount in paise */
+                                    discount: number;
+                                    /** @description Amount in paise */
+                                    platformFee: number;
+                                    /** @description Amount in paise */
+                                    total: number;
+                                };
+                                coupon: {
+                                    code: string;
+                                    /** @description Who pays for the discount: Ruxstar, or the vendor out of their share */
+                                    fundedBy: "ruxstar" | "vendor";
+                                    /** @description "Ruxstar offer" or "Shop offer" */
+                                    label: string;
+                                } | null;
+                                freezes: {
+                                    /**
+                                     * Format: date
+                                     * @description YYYY-MM-DD, in India
+                                     */
+                                    from: string;
+                                    /**
+                                     * Format: date
+                                     * @description YYYY-MM-DD, in India
+                                     */
+                                    to: string;
+                                    /** @description Days frozen; the end moved back this much */
+                                    days: number;
+                                    /** @description The member came back before `to` was planned */
+                                    endedEarly: boolean;
+                                }[];
+                                freezeDaysLeft: number;
+                                /** @description Days checked in */
+                                visits: number;
+                                lastVisitAt: string | null;
+                                /** @description The trainer the member trains with, and when */
+                                trainer?: {
+                                    id: string;
+                                    name: string;
+                                    /** @description Every day, on some weekdays, or on one date a month */
+                                    every: "day" | "week" | "month";
+                                    days: number[];
+                                    time: string;
+                                    /** @description "Mon, Wed at 7:00 am" */
+                                    when: string;
+                                    /** @description Who picked it last */
+                                    by: "customer" | "gym";
+                                } | null;
+                                /** @description Paid and not over, at a gym that lists trainers */
+                                canSetTrainer?: boolean;
                                 /** @description Cancelled: what came back */
                                 refund: {
                                     /** @description Amount in paise */
@@ -112378,6 +113857,21 @@ export interface paths {
                                 /** @description Days checked in */
                                 visits: number;
                                 lastVisitAt: string | null;
+                                /** @description The trainer the member trains with, and when */
+                                trainer?: {
+                                    id: string;
+                                    name: string;
+                                    /** @description Every day, on some weekdays, or on one date a month */
+                                    every: "day" | "week" | "month";
+                                    days: number[];
+                                    time: string;
+                                    /** @description "Mon, Wed at 7:00 am" */
+                                    when: string;
+                                    /** @description Who picked it last */
+                                    by: "customer" | "gym";
+                                } | null;
+                                /** @description Paid and not over, at a gym that lists trainers */
+                                canSetTrainer?: boolean;
                                 /** @description Cancelled: what came back */
                                 refund: {
                                     /** @description Amount in paise */
@@ -112583,6 +114077,21 @@ export interface paths {
                                 /** @description Days checked in */
                                 visits: number;
                                 lastVisitAt: string | null;
+                                /** @description The trainer the member trains with, and when */
+                                trainer?: {
+                                    id: string;
+                                    name: string;
+                                    /** @description Every day, on some weekdays, or on one date a month */
+                                    every: "day" | "week" | "month";
+                                    days: number[];
+                                    time: string;
+                                    /** @description "Mon, Wed at 7:00 am" */
+                                    when: string;
+                                    /** @description Who picked it last */
+                                    by: "customer" | "gym";
+                                } | null;
+                                /** @description Paid and not over, at a gym that lists trainers */
+                                canSetTrainer?: boolean;
                                 /** @description Cancelled: what came back */
                                 refund: {
                                     /** @description Amount in paise */
@@ -112948,6 +114457,16 @@ export interface paths {
                          * @description YYYY-MM-DD, in India
                          */
                         startDate: string;
+                        trainer?: {
+                            /** @description One of the gym's `trainers` */
+                            trainerId: string;
+                            /** @description Every day, on some weekdays, or on one date a month */
+                            every: "day" | "week" | "month";
+                            /** @description week: weekdays, 0 = Sunday. month: one date, 1 to 28. day: empty */
+                            days: number[];
+                            /** @description HH:MM in India, while the gym is open */
+                            time: string;
+                        };
                         coupon?: string;
                         /** @description Where the checkout page sends the customer afterwards: this site, or the app's own link. `order=<id>` is added. */
                         returnTo: string;
@@ -113054,6 +114573,21 @@ export interface paths {
                                     /** @description Days checked in */
                                     visits: number;
                                     lastVisitAt: string | null;
+                                    /** @description The trainer the member trains with, and when */
+                                    trainer?: {
+                                        id: string;
+                                        name: string;
+                                        /** @description Every day, on some weekdays, or on one date a month */
+                                        every: "day" | "week" | "month";
+                                        days: number[];
+                                        time: string;
+                                        /** @description "Mon, Wed at 7:00 am" */
+                                        when: string;
+                                        /** @description Who picked it last */
+                                        by: "customer" | "gym";
+                                    } | null;
+                                    /** @description Paid and not over, at a gym that lists trainers */
+                                    canSetTrainer?: boolean;
                                     /** @description Cancelled: what came back */
                                     refund: {
                                         /** @description Amount in paise */
@@ -144626,6 +146160,8 @@ export interface paths {
                                             /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
                                             close: string;
                                         }[];
+                                        /** @description Customers at the same time, such as chairs or cabins */
+                                        seats?: number;
                                         /** @description paused: shown but not bookable */
                                         status: "live" | "paused";
                                     }[];
@@ -144636,6 +146172,10 @@ export interface paths {
                                     };
                                     /** @description The refund rule in one sentence, for above the Pay button */
                                     refundRule: string;
+                                    /** @description Customers can change the time once, up to this many hours before. Null: never */
+                                    changeHours?: (12 | 24) | null;
+                                    /** @description The rule for changing the time, in one sentence */
+                                    changeRule?: string | null;
                                     /** @description Amount in paise */
                                     platformFee: number;
                                     status: "draft" | "live" | "removed";
@@ -144830,6 +146370,8 @@ export interface paths {
                                             /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
                                             close: string;
                                         }[];
+                                        /** @description Customers at the same time, such as chairs or cabins */
+                                        seats?: number;
                                         /** @description paused: shown but not bookable */
                                         status: "live" | "paused";
                                     }[];
@@ -144840,6 +146382,10 @@ export interface paths {
                                     };
                                     /** @description The refund rule in one sentence, for above the Pay button */
                                     refundRule: string;
+                                    /** @description Customers can change the time once, up to this many hours before. Null: never */
+                                    changeHours?: (12 | 24) | null;
+                                    /** @description The rule for changing the time, in one sentence */
+                                    changeRule?: string | null;
                                     /** @description Amount in paise */
                                     platformFee: number;
                                     status: "draft" | "live" | "removed";
@@ -145125,6 +146671,8 @@ export interface paths {
                                             /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
                                             close: string;
                                         }[];
+                                        /** @description Customers at the same time, such as chairs or cabins */
+                                        seats?: number;
                                         /** @description paused: shown but not bookable */
                                         status: "live" | "paused";
                                     }[];
@@ -145135,6 +146683,10 @@ export interface paths {
                                     };
                                     /** @description The refund rule in one sentence, for above the Pay button */
                                     refundRule: string;
+                                    /** @description Customers can change the time once, up to this many hours before. Null: never */
+                                    changeHours?: (12 | 24) | null;
+                                    /** @description The rule for changing the time, in one sentence */
+                                    changeRule?: string | null;
                                     /** @description Amount in paise */
                                     platformFee: number;
                                     status: "draft" | "live" | "removed";
@@ -145329,6 +146881,8 @@ export interface paths {
                                             /** @description HH:MM in India, on a quarter hour. 24:00 is midnight at the end of the day */
                                             close: string;
                                         }[];
+                                        /** @description Customers at the same time, such as chairs or cabins */
+                                        seats?: number;
                                         /** @description paused: shown but not bookable */
                                         status: "live" | "paused";
                                     }[];
@@ -145339,6 +146893,10 @@ export interface paths {
                                     };
                                     /** @description The refund rule in one sentence, for above the Pay button */
                                     refundRule: string;
+                                    /** @description Customers can change the time once, up to this many hours before. Null: never */
+                                    changeHours?: (12 | 24) | null;
+                                    /** @description The rule for changing the time, in one sentence */
+                                    changeRule?: string | null;
                                     /** @description Amount in paise */
                                     platformFee: number;
                                     status: "draft" | "live" | "removed";

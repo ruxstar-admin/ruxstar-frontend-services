@@ -124,6 +124,13 @@ export const payAppointment = (module: ApptModule, id: string, returnTo: string)
 
 export const cancelAppointment = (module: ApptModule, id: string, key: string) => one<Appointment>("POST", `/v1/${module}/orders/${enc(id)}/cancel`, { body: {}, key });
 
+/** Start times this appointment can move to on a day: the same person and services. */
+export const moveTimes = (module: ApptModule, id: string, date: string) => one<Times>("GET", `/v1/${module}/orders/${enc(id)}/times`, { query: { date } });
+
+/** The one change of time. A time someone else has is a conflict, and nothing changes. */
+export const moveAppointment = (module: ApptModule, id: string, startAt: string, key: string) =>
+  one<Appointment>("POST", `/v1/${module}/orders/${enc(id)}/move`, { body: { startAt }, key });
+
 // The owner's setup.
 
 export const businessPlaces = (module: ApptModule, businessId: string, cursor?: string) =>

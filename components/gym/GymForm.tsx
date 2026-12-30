@@ -350,7 +350,7 @@ function Form({ rules, gym, businessId, at }: { rules: GymRulesView; gym?: Vendo
 
         <div className={vendor.field}>
           <span className={vendor.label}>Trainers (optional)</span>
-          <p className={vendor.faint}>Shown on the gym’s page in this order.</p>
+          <p className={vendor.faint}>Shown on the gym’s page in this order. Members can pick one, with training times, when they join.</p>
           <TrainerRows draft={draft} rules={rules} err={err} onChange={(trainers) => set("trainers", trainers)} />
           {err("trainers") && (
             <p className={vendor.error} role="alert">

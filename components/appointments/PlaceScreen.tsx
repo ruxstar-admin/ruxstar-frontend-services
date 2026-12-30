@@ -123,6 +123,7 @@ function PlaceView({ place, reviews }: { place: PlaceDetail; reviews: Page<Revie
         <Fact icon="clock" title="Open" detail={hoursText(place.hours)} />
         {place.registration && <Fact icon="verified" title="Registration" detail={place.registration} />}
         <Fact icon="shield" title="Cancelling" detail={place.refundRule} />
+        <Fact icon="calendar" title="Changing the time" detail={place.changeRule ?? `This ${words.place} doesn’t allow time changes.`} />
         {place.rating && place.rating.count > 0 && <Fact icon="star" title={ratingLine(place.rating)} detail={`Across ${place.business.name}’s ${words.places}`} />}
         <a className={events.textLink} href={directionsUrl({ name: place.name, address: place.venue.address, city: place.venue.city, point: place.venue.point })} target="_blank" rel="noreferrer">
           Get directions

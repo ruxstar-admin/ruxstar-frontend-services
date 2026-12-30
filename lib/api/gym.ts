@@ -1,6 +1,7 @@
 import { signedIn } from "./account";
 import { API_URL, ApiError, type ApiErrorBody } from "./client";
 import type {
+  TrainerPick,
   Checkin,
   CheckinResult,
   ConsoleGym,
@@ -115,6 +116,9 @@ export const cancelMembership = (id: string, reason: string | undefined, key: st
 
 export const freezeMembership = (id: string, body: FreezeInput, key: string) => one<Membership>("POST", `/v1/gym/orders/${enc(id)}/freeze`, { body, key });
 
+/** Null to have no trainer. The gym is told. */
+export const setMyTrainer = (id: string, trainer: TrainerPick | null, key: string) => one<Membership>("POST", `/v1/gym/orders/${enc(id)}/trainer`, { body: { trainer }, key });
+
 /** Ends the running freeze, or calls off one still to come. */
 export const unfreezeMembership = (id: string, key: string) => one<Membership>("POST", `/v1/gym/orders/${enc(id)}/unfreeze`, { key });
 
@@ -161,6 +165,10 @@ export const deskCheckins = (gymId: string, date: string | undefined, cursor?: s
 
 /** Only before it starts; the member gets everything back, platform fee included. */
 export const deskCancel = (id: string, reason: string, key: string) => one<DeskMembership>("POST", `/v1/gym/desk/orders/${enc(id)}/cancel`, { body: { reason }, key });
+
+/** The member is told. */
+export const deskSetTrainer = (id: string, trainer: TrainerPick | null, key: string) =>
+  one<DeskMembership>("POST", `/v1/gym/desk/orders/${enc(id)}/trainer`, { body: { trainer }, key });
 
 export const deskStats = (gymId: string) => one<DeskStats>("GET", `/v1/gym/desk/gyms/${enc(gymId)}/stats`);
 

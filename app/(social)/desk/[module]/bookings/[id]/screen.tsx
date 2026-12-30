@@ -13,7 +13,7 @@ import { ApiError } from "@/lib/api/client";
 import { money } from "@/lib/api/shops";
 import { deskAppointment, deskCancel, markArrival, type ApptModule, type DeskAppointment } from "@/lib/api/appointments";
 import { offerWord } from "@/lib/coupons";
-import { APPT_STATUS, capital, istParts, minutesText, patientText, whenText, WORDS } from "@/lib/appointments";
+import { APPT_STATUS, capital, dayShort, istParts, minutesText, patientText, timeText, whenText, WORDS } from "@/lib/appointments";
 import order from "@/components/shop/order.module.css";
 import events from "@/components/events/events.module.css";
 
@@ -122,6 +122,7 @@ function AppointmentView({
           <h1 className={order.title}>{item.customer.name}</h1>
           <p className={order.small}>{`${item.place.name} · ${item.anyStaff ? `${item.staff.name} (any ${words.staff})` : item.staff.name}`}</p>
           <p className={order.small}>{whenText(item.startAt, item.endAt)}</p>
+          {item.movedFrom && <p className={order.small}>{`The ${WORDS[module].customer} changed the time. It was ${dayShort(istParts(item.movedFrom).day)}, ${timeText(item.movedFrom)}.`}</p>}
         </div>
         <Tag tone={status.tone}>{status.label}</Tag>
       </div>

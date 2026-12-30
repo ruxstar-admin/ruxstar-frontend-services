@@ -6,11 +6,12 @@ import { Empty } from "@/components/social/PostList";
 import { Back, Failed, Loading, TextArea } from "@/components/vendor/parts";
 import { useLoad } from "@/components/vendor/use-load";
 import { useGymDesk } from "@/components/gym/desk";
+import { MemberTrainerSection } from "@/components/gym/TrainerPicker";
 import { PriceLine } from "@/components/turf/booking";
 import { useActionKey } from "@/components/turf/desk";
 import { formError } from "@/lib/api/account";
 import { ApiError } from "@/lib/api/client";
-import { deskCancel, deskCheckIn, deskMembership, type CheckinResult, type DeskMembership } from "@/lib/api/gym";
+import { deskCancel, deskCheckIn, deskMembership, deskSetTrainer, type CheckinResult, type DeskMembership } from "@/lib/api/gym";
 import { money } from "@/lib/api/shops";
 import { offerWord } from "@/lib/coupons";
 import { dayShort, daysLeftText, dayText, deskHref, istToday, openFreeze, plural, SCAN_OUTCOME, STATE_LABEL, timeText } from "@/lib/gym";
@@ -162,6 +163,17 @@ function MemberView({ item, onChanged, reload }: { item: DeskMembership; onChang
           <p className={order.small}>{r.status === "done" ? `${money(r.amount)} refunded to the member.` : `Refunding ${money(r.amount)} to the member…`}</p>
         </div>
       ))}
+
+      {item.status === "confirmed" && (
+        <MemberTrainerSection
+          desk
+          gymId={item.gym.id}
+          trainer={item.trainer ?? null}
+          canSet={!!item.canSetTrainer && can("gym.checkin")}
+          save={(pick, key) => deskSetTrainer(item.id, pick, key)}
+          onChanged={onChanged}
+        />
+      )}
 
       <section className={order.section}>
         <h2 className={order.overline}>Visits</h2>

@@ -93,6 +93,8 @@ export interface StaffView {
   about: string | null;
   /** When they work; only the part inside the place's hours can be booked. */
   hours: Hours[];
+  /** Customers at the same time. */
+  seats?: number;
   status: LiveOrPaused;
 }
 
@@ -139,6 +141,9 @@ export interface PlaceDetail extends PlaceCard {
   refunds: { fullHours: number; halfHours: number; halfPercent: number };
   /** The refund rule in one sentence. */
   refundRule: string;
+  /** Customers can change the time once, up to this many hours before. Null: never. */
+  changeHours?: 12 | 24 | null;
+  changeRule?: string | null;
   platformFee: number;
   status: PlaceStatus;
   canBook: boolean;
@@ -264,6 +269,8 @@ interface BookingFields {
   /** Unpaid, the time goes back after this. */
   payBy: string | null;
   paymentPending: boolean;
+  /** The customer changed the time; when it was before. */
+  movedFrom?: string | null;
   createdAt: string;
 }
 export interface Appointment extends BookingFields {
@@ -271,6 +278,8 @@ export interface Appointment extends BookingFields {
   canCancel: boolean;
   /** What cancelling it now gives back. */
   refundIfCancelled: Money | null;
+  /** The customer's one change of time. */
+  change?: { allowed: boolean; until: string | null; used: boolean; note: string };
   invoices?: InvoiceRef[];
   canReview?: boolean;
   reviewUntil?: string | null;
@@ -299,6 +308,7 @@ export interface PlaceInput {
   /** Kept free after each appointment, in quarter hours. */
   bufferMinutes?: number;
   refunds?: { fullHours: number; halfHours: number };
+  changeHours?: 12 | 24 | null;
   audience?: Audience | null;
   registration?: string | null;
 }
@@ -320,6 +330,8 @@ export interface StaffInput {
   about?: string | null;
   /** Leave a day out for a day off. */
   hours: Hours[];
+  /** Customers at the same time, 1 to 20. */
+  seats?: number;
   status?: LiveOrPaused;
 }
 export type StaffPatch = Partial<StaffInput>;
@@ -361,6 +373,8 @@ export interface BoardBooking {
   heldUntil: string;
   /** Unpaid, the time goes back after this. */
   payBy: string | null;
+  /** Which of the person's places it has, from 1. */
+  seat?: number;
   patient: { name: string; age: number; gender: Gender } | null;
 }
 export interface BoardBlock {
@@ -374,6 +388,8 @@ export interface BoardStaff {
   name: string;
   title: string | null;
   status: LiveOrPaused;
+  /** Customers at the same time. */
+  seats?: number;
   /** Null on their day off. */
   window: { open: string; close: string; startAt: string; endAt: string } | null;
   /** Paid ones, and unpaid ones someone is paying for now. */
@@ -441,6 +457,9 @@ export type ContractChecks = [
   Assert<Same<Appointment, Data<paths[`/v1/${M}/orders/{id}`]["get"]>>>,
   Assert<Same<{ checkoutUrl: string }, Data<paths[`/v1/${M}/orders/{id}/pay`]["post"]>>>,
   Assert<Same<Appointment, Data<paths[`/v1/${M}/orders/{id}/cancel`]["post"]>>>,
+  Assert<Same<Times, Data<paths[`/v1/${M}/orders/{id}/times`]["get"]>>>,
+  Assert<Same<Appointment, Data<paths[`/v1/${M}/orders/{id}/move`]["post"]>>>,
+  Assert<Same<{ startAt: string }, Body<paths[`/v1/${M}/orders/{id}/move`]["post"]>>>,
   Assert<Same<VendorPlace, Item<Data<paths[`/v1/vendor/${M}/businesses/{id}/places`]["get"]>>>>,
   Assert<Same<VendorPlace, Data<paths[`/v1/vendor/${M}/businesses/{id}/places`]["post"]>>>,
   Assert<Same<PlaceInput, Body<paths[`/v1/vendor/${M}/businesses/{id}/places`]["post"]>>>,

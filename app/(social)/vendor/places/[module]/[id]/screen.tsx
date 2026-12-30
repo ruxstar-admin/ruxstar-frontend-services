@@ -107,6 +107,7 @@ function Dashboard({
           <span className={vendor.muted}>{`${place.venue.address}, ${place.venue.city}`}</span>
           <span className={vendor.muted}>{hoursText(place.hours)}</span>
           <span className={vendor.muted}>{place.refundRule}</span>
+          <span className={vendor.muted}>{place.changeHours ? `${capital(words.customer)}s can change their time once, up to ${place.changeHours} hours before.` : "Time changes aren’t allowed."}</span>
         </div>
         <Tag tone={status.tone}>{status.label}</Tag>
       </div>
@@ -238,6 +239,7 @@ function Dashboard({
                   <span className={vendor.rowTitle}>{s.name}</span>
                   {s.title && <span className={vendor.rowLine}>{s.title}</span>}
                   <span className={vendor.rowLine}>{hoursText(s.hours)}</span>
+                  {(s.seats ?? 1) > 1 && <span className={vendor.rowLine}>{`${s.seats} ${words.customer}s at the same time`}</span>}
                 </span>
                 {s.status === "paused" && <Tag>Paused</Tag>}
                 <Icon name="chevron-right" size={18} />

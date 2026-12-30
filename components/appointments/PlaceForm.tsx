@@ -37,6 +37,7 @@ interface Draft {
   amenities: Amenity[];
   week: WeekDraft;
   bufferMinutes: number;
+  changeHours: 12 | 24 | null;
   fullHours: string;
   halfHours: string;
   audience: Audience | null;
@@ -64,6 +65,7 @@ function draftOf(module: ApptModule, rules: ApptRulesView, place?: VendorPlace, 
     amenities: place?.amenities ?? [],
     week: weekDraftOf(place?.hours, OPEN_HOURS[module]),
     bufferMinutes: place?.bufferMinutes ?? 0,
+    changeHours: place?.changeHours ?? null,
     fullHours: String(place?.refunds.fullHours ?? rules.refundFullHours),
     halfHours: String(place?.refunds.halfHours ?? rules.refundHalfHours),
     audience: place?.audience ?? null,
@@ -94,6 +96,7 @@ function inputOf(d: Draft, module: ApptModule): PlaceInput {
     amenities: d.amenities,
     hours: hoursOf(d.week),
     bufferMinutes: d.bufferMinutes,
+    changeHours: d.changeHours,
     refunds: { fullHours: Number(d.fullHours), halfHours: Number(d.halfHours) },
     ...(module === "salon" ? { audience: d.audience } : { registration: d.registration.trim() || null }),
   };
@@ -294,6 +297,21 @@ function Form({
             </p>
           )}
           {place && place.upcoming > 0 && <p className={vendor.faint}>Appointments already booked keep the refund rule they were booked with.</p>}
+        </div>
+
+        <div className={vendor.field}>
+          <span className={vendor.label}>{`Let ${words.customer}s change their time`}</span>
+          <Segmented
+            label="Time changes"
+            options={[
+              { value: "no", label: "Not allowed" },
+              { value: "12", label: "Up to 12 hours before" },
+              { value: "24", label: "Up to 24 hours before" },
+            ]}
+            value={draft.changeHours ? (String(draft.changeHours) as "12" | "24") : "no"}
+            onChange={(v) => set("changeHours", v === "no" ? null : v === "12" ? 12 : 24)}
+          />
+          <p className={vendor.faint}>{`Once per appointment, with the same ${words.staff}, ${words.services} and price. Appointments already booked keep the rule they were booked with.`}</p>
         </div>
 
         {failure && (

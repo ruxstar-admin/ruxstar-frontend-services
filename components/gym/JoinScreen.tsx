@@ -14,6 +14,8 @@ import { ApiError, keepIdempotencyKey, newIdempotencyKey } from "@/lib/api/clien
 import { getGym, gymRules, joinGym, joinOffers, type GymDetail, type GymRulesView, type PlanKind } from "@/lib/api/gym";
 import { money } from "@/lib/api/shops";
 import { addDays, dayShort, endDateOf, gymHref, istToday, joinHref, joinPrice, MAX_ORDER_TOTAL, planPriceText, plural } from "@/lib/gym";
+import { pickOf, trainerDraftFor } from "@/lib/gym-trainer";
+import { TrainerFields } from "./TrainerPicker";
 import shop from "@/components/shop/shop.module.css";
 import order from "@/components/shop/order.module.css";
 import events from "@/components/events/events.module.css";
@@ -28,6 +30,7 @@ function Joining({ gym, rules, initial, from }: { gym: GymDetail; rules: GymRule
   const [kind, setKind] = useState<PlanKind>(() => plans.find((p) => p.kind === initial)?.kind ?? plans[0]!.kind);
   const plan = plans.find((p) => p.kind === kind)!;
   const [start, setStart] = useState(() => (from && from > today ? from : today));
+  const [training, setTraining] = useState(() => trainerDraftFor(null));
   const [stage, setStage] = useState<"pick" | "pay">("pick");
   const [failure, setFailure] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -43,6 +46,9 @@ function Joining({ gym, rules, initial, from }: { gym: GymDetail; rules: GymRule
   const discount = Math.min(coupon.discount, plan.price);
   const price = joinPrice(plan.price, stage === "pay" ? discount : 0, gym.platformFee);
   const tooBig = price.total > MAX_ORDER_TOTAL;
+
+  const trainer = training.trainerId ? pickOf(training, gym.trainers, gym.hours) : null;
+  const trainerOk = !training.trainerId || !!trainer;
 
   const pickPlan = (next: PlanKind) => {
     setKind(next);
@@ -66,6 +72,7 @@ function Joining({ gym, rules, initial, from }: { gym: GymDetail; rules: GymRule
     const body = {
       plan: kind,
       startDate: start,
+      ...(trainer ? { trainer } : {}),
       ...(discount && coupon.applied ? { coupon: coupon.applied.code } : {}),
       returnTo: `${window.location.origin}/gym-memberships`,
     };
@@ -147,6 +154,14 @@ function Joining({ gym, rules, initial, from }: { gym: GymDetail; rules: GymRule
                   : "Renewing? Start the day after your current plan ends."}
             </p>
           </section>
+
+          {gym.trainers.length > 0 && (
+            <section className={order.section}>
+              <h2 className={order.overline}>Trainer (optional)</h2>
+              <TrainerFields gym={gym} draft={training} onChange={setTraining} none />
+              <p className={order.faint}>{trainerOk ? "You or the gym can change this later." : "Pick your days and a time to go on."}</p>
+            </section>
+          )}
         </>
       ) : (
         <>
@@ -214,7 +229,7 @@ function Joining({ gym, rules, initial, from }: { gym: GymDetail; rules: GymRule
           <span className={order.faint}>{startOk ? `From ${dayShort(start)}` : gym.city}</span>
         </span>
         {stage === "pick" ? (
-          <Button disabled={!startOk || tooBig} onClick={toPay}>
+          <Button disabled={!startOk || !trainerOk || tooBig} onClick={toPay}>
             Continue
           </Button>
         ) : (

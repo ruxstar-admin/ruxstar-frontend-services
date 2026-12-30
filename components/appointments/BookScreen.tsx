@@ -363,6 +363,10 @@ function Booking({ place, rules, initialServices, initialStaff, initialDay }: { 
             <Icon name="shield" size={18} />
             <span>{place.refundRule}</span>
           </div>
+          <div className={events.factRow}>
+            <Icon name="calendar" size={18} />
+            <span>{place.changeRule ?? `This ${words.place} doesn’t allow time changes after booking.`}</span>
+          </div>
           <p className={order.faint}>{`You’ll pay on Cashfree’s secure page. The time is held for ${rules.holdMinutes} minutes while you pay.`}</p>
         </>
       )}

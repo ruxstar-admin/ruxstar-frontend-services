@@ -27,6 +27,8 @@ import {
 import { money } from "@/lib/api/shops";
 import { offerWord } from "@/lib/coupons";
 import { addDays, dayShort, daysLeftText, dayText, directionsUrl, gymHref, istToday, joinHref, openFreeze, plural, STATE_LABEL, timeText } from "@/lib/gym";
+import { MemberTrainerSection } from "@/components/gym/TrainerPicker";
+import { setMyTrainer } from "@/lib/api/gym";
 import shop from "@/components/shop/shop.module.css";
 import order from "@/components/shop/order.module.css";
 import events from "@/components/events/events.module.css";
@@ -288,6 +290,10 @@ function MembershipView({ item, fresh, leadDays, onChanged, reload }: { item: Me
             </Button>
           </div>
         </div>
+      )}
+
+      {confirmed && (
+        <MemberTrainerSection gymId={item.gym.id} trainer={item.trainer ?? null} canSet={!!item.canSetTrainer} save={(pick, key) => setMyTrainer(item.id, pick, key)} onChanged={onChanged} />
       )}
 
       {confirmed && (

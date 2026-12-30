@@ -12,10 +12,11 @@ import { cancelAppointment, getAppointment, payAppointment, type Appointment, ty
 import { ApiError, keepIdempotencyKey, newIdempotencyKey } from "@/lib/api/client";
 import { money } from "@/lib/api/shops";
 import { offerWord } from "@/lib/coupons";
-import { APPT_STATUS, capital, directionsUrl, minutesText, patientText, placeHref, timeText, whenText, WORDS } from "@/lib/appointments";
+import { APPT_STATUS, capital, dayShort, directionsUrl, istParts, minutesText, patientText, placeHref, timeText, whenText, WORDS } from "@/lib/appointments";
 import shop from "@/components/shop/shop.module.css";
 import order from "@/components/shop/order.module.css";
 import events from "@/components/events/events.module.css";
+import { MoveBox } from "@/components/appointments/MoveBox";
 import { PendingPayment } from "@/components/shop/PendingPayment";
 
 /** While it waits for payment, each look also asks Cashfree whether it was paid. */
@@ -48,6 +49,7 @@ function cancelledLine(item: Appointment, place: string): string {
 function AppointmentView({ item, fresh, onChanged }: { item: Appointment; fresh: boolean; onChanged: (next: Appointment) => void }) {
   const [paying, setPaying] = useState(false);
   const [confirming, setConfirming] = useState(false);
+  const [moving, setMoving] = useState(false);
   const [cancelling, setCancelling] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [now, setNow] = useState(Date.now);
@@ -165,6 +167,25 @@ function AppointmentView({ item, fresh, onChanged }: { item: Appointment; fresh:
           Get directions
         </a>
       )}
+
+      {item.movedFrom && <p className={order.small}>{`You changed the time. It was ${dayShort(istParts(item.movedFrom).day)}, ${timeText(item.movedFrom)}.`}</p>}
+      {confirmed && item.change && (item.change.until || item.change.used) && Date.parse(item.startAt) > now && !moving && (
+        <div className={order.news}>
+          <strong>Need another time?</strong>
+          <p className={order.small}>
+            {item.change.allowed && item.change.until ? `You can change it once, until ${dayShort(istParts(item.change.until).day)}, ${timeText(item.change.until)} (India time).` : item.change.note}
+          </p>
+          {item.change.allowed && (
+            <div>
+              <Button variant="secondary" onClick={() => setMoving(true)}>
+                Change the time
+              </Button>
+            </div>
+          )}
+        </div>
+      )}
+      {confirmed && !!item.change && !item.change.until && !item.change.used && Date.parse(item.startAt) > now && <p className={order.faint}>{item.change.note}</p>}
+      {moving && <MoveBox item={item} onChanged={onChanged} onClose={() => setMoving(false)} />}
 
       {mayHaveReview(item, now) && (
         <Rate

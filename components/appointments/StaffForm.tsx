@@ -18,6 +18,7 @@ interface Draft {
   title: string;
   about: string;
   week: WeekDraft;
+  seats: string;
   live: boolean;
 }
 
@@ -33,6 +34,7 @@ function draftOf(place: VendorPlace, person?: StaffView): Draft {
     title: person?.title ?? "",
     about: person?.about ?? "",
     week: weekDraftOf(person?.hours ?? place.hours, { open: [], from: "10:00", to: "18:00" }),
+    seats: String(person?.seats ?? 1),
     live: person ? person.status === "live" : true,
   };
 }
@@ -40,6 +42,7 @@ function draftOf(place: VendorPlace, person?: StaffView): Draft {
 function errorsOf(d: Draft): Record<string, string> {
   const e: Record<string, string> = weekErrors(d.week);
   if (d.name.trim().length < 2) e.name = "At least 2 characters";
+  if (!/^\d+$/.test(d.seats) || Number(d.seats) < 1 || Number(d.seats) > 20) e.seats = "From 1 to 20";
   return e;
 }
 
@@ -48,6 +51,7 @@ const inputOf = (d: Draft): StaffInput => ({
   title: d.title.trim() || null,
   about: d.about.trim() || null,
   hours: hoursOf(d.week),
+  seats: Number(d.seats),
   status: d.live ? "live" : "paused",
 });
 
@@ -119,6 +123,15 @@ function Form({ place, person }: { place: VendorPlace; person?: StaffView }) {
         />
         <HoursFields label="Working hours" off="Day off" week={draft.week} errors={shownErrors} onChange={(week) => set("week", week)} />
         <p className={vendor.faint}>{`Only the part inside the ${words.place}’s open hours can be booked. Block time on the desk for a break or leave.`}</p>
+
+        <Input
+          label={`${capital(words.customer)}s at the same time`}
+          inputMode="numeric"
+          value={draft.seats}
+          onChange={(e) => set("seats", e.target.value.replace(/\D/g, "").slice(0, 2))}
+          hint={place.module === "salon" ? "Like 4 if 4 chairs or cabins can be used at once. Each time stays open until this many people book it." : "Usually 1. Each time stays open until this many people book it."}
+          error={shownErrors.seats}
+        />
 
         <div className={vendor.switches}>
           <Switch

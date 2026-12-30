@@ -19,6 +19,17 @@ export type Segment =
   | { kind: "block"; block: BoardBlock; start: string; end: string; past: boolean };
 type Look = "free" | "booked" | "arrived" | "held" | "blocked";
 
+/** Someone who sees several customers at once gets a row for each; blocked time is on every row. */
+export const seatRows = (staff: readonly BoardStaff[]): BoardStaff[] =>
+  staff.flatMap((p) => {
+    const seats = Math.max(p.seats ?? 1, ...p.bookings.map((b) => b.seat ?? 1));
+    if (seats === 1) return [p];
+    return Array.from({ length: seats }, (_, i) => ({ ...p, id: `${p.id}~${i + 1}`, name: `${p.name} · ${i + 1} of ${seats}`, bookings: p.bookings.filter((b) => (b.seat ?? 1) === i + 1) }));
+  });
+
+/** The person a row from `seatRows` belongs to. */
+export const personOfRow = (rowId: string) => rowId.split("~")[0]!;
+
 /** One person's day in order: each appointment and block as it is, and every free quarter hour of their window between them. */
 export function segmentsOf(person: BoardStaff, now: number): Segment[] {
   const taken: Segment[] = [
