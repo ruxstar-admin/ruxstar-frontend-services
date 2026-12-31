@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Needs, useCan } from "@/components/admin/AdminFrame";
 import { Failed, Fact, ReasonForm, date, styles } from "@/components/admin/parts";
+import { ClassAttendance } from "@/components/admin/ClassAttendance";
 import { CoursePhoto } from "@/components/coaching/CourseCard";
 import { useOnSignedOut } from "@/components/social/session";
 import { Button, ButtonLink, Card, Icon, Skeleton, Tag, useToast } from "@/components/ui";
@@ -161,6 +162,8 @@ export function CourseCaseScreen({ id }: { id: string }) {
                 </ul>
               </section>
             )}
+
+            {course.batches.length > 0 && <ClassAttendance courseId={course.id} />}
 
             {course.description && <p className={styles.text}>{course.description}</p>}
 

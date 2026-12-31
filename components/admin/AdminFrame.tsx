@@ -30,6 +30,7 @@ const GROUPS: { title: string | null; sections: Section[] }[] = [
       { href: "/admin/kyc", label: "Verification", icon: "verified", need: "kyc.view", closed: "city" },
       { href: "/admin/reports", label: "Reports", icon: "flag", need: ["reports.view", "orders.view"] },
       { href: "/admin/objections", label: "Tenant objections", icon: "alert", need: "orders.view", module: "stays" },
+      { href: "/admin/complaints", label: "Hostel complaints", icon: "flag", need: "orders.view", module: "stays" },
       { href: "/admin/support", label: "Help tickets", icon: "chat", need: "support.view", closed: "city" },
     ],
   },

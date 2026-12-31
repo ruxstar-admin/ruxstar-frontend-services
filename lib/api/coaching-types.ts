@@ -424,6 +424,18 @@ export interface DeskStudent {
 
 export type StaffCourseStatus = CourseStatus;
 
+/** A class that has started, for the console. */
+export interface ConsoleClass {
+  id: string;
+  batch: { id: string; name: string };
+  startsAt: string;
+  endsAt: string;
+  status: "held" | "cancelled";
+  marked: boolean;
+  present: number;
+  students: number;
+}
+
 type Ok<R> = R extends { responses: infer Rs } ? Rs[keyof Rs & (200 | 201)] : never;
 type Data<R> = Ok<R> extends { content: { "application/json": { data: infer D } } } ? D : never;
 type Body<R> = R extends { requestBody?: { content: { "application/json": infer B } } } ? B : never;
@@ -448,6 +460,7 @@ export type ContractChecks = [
   Assert<Same<Child, Item<Data<paths["/v1/coaching/children"]["get"]>>>>,
   Assert<Same<VendorCourse, Data<paths["/v1/vendor/courses/{id}"]["get"]>>>,
   Assert<Same<VendorCourse, Data<paths["/v1/ruxstar/coaching/courses/{id}"]["get"]>>>,
+  Assert<Same<ConsoleClass, Item<Data<paths["/v1/ruxstar/coaching/courses/{id}/classes"]["get"]>>>>,
   Assert<Same<StudentRow, Item<Data<paths["/v1/vendor/courses/{id}/students"]["get"]>>>>,
   Assert<Same<CourseInput, Body<paths["/v1/vendor/businesses/{id}/courses"]["post"]>>>,
   Assert<Same<BatchInput, Body<paths["/v1/vendor/courses/{id}/batches"]["post"]>>>,

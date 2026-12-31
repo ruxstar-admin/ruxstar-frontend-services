@@ -10,6 +10,7 @@ import { InvoiceLinks } from "@/components/invoices/InvoiceLinks";
 import { TextArea } from "@/components/vendor/parts";
 import { BookedBeds, RoomPrices } from "@/components/stays/BookedBeds";
 import { PriceLine, Timeline } from "@/components/stays/pieces";
+import { ReportProblem } from "@/components/stays/ReportProblem";
 import { formError } from "@/lib/api/account";
 import { ApiError, keepIdempotencyKey, newIdempotencyKey } from "@/lib/api/client";
 import { money } from "@/lib/api/shops";
@@ -231,6 +232,8 @@ function StayView({ item, fresh, onChanged }: { item: StayReservation; fresh: bo
           }}
         />
       )}
+
+      {item.movedInAt && !cancelled && <ReportProblem stay={item} />}
 
       <BookedBeds stay={item} onChanged={onChanged} />
 

@@ -7,6 +7,7 @@ import type {
   Certificate,
   Child,
   CoachingOrder,
+  ConsoleClass,
   CoachingRules,
   CourseCard,
   CourseDetail,
@@ -231,6 +232,9 @@ export const batchStudents = async (batchId: string) => (await list<DeskStudent>
 export const staffCourses = (filter: { status?: StaffCourseStatus; q?: string }, cursor?: string) => list<VendorCourse>("/v1/ruxstar/coaching/courses", { ...filter, cursor });
 
 export const getStaffCourse = (id: string) => one<VendorCourse>("GET", `/v1/ruxstar/coaching/courses/${enc(id)}`);
+
+/** Classes that have started, newest first. */
+export const staffClasses = (id: string, cursor?: string) => list<ConsoleClass>(`/v1/ruxstar/coaching/courses/${enc(id)}/classes`, { cursor });
 
 /** Cancels its batches and refunds every place not yet settled; the institute and students see the reason. */
 export const takeDownCourse = (id: string, reason: string, key: string) =>

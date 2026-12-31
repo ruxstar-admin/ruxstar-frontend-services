@@ -5,6 +5,9 @@ import type {
   Availability,
   AvailabilityQuery,
   Board,
+  Complaint,
+  ComplaintStatus,
+  ComplaintTopic,
   ConsoleFacility,
   ConsoleProperty,
   ConsolePropertyDetail,
@@ -139,6 +142,12 @@ export const objectStay = (id: string, reason: string, key: string) => one<StayR
 
 export const withdrawObjection = (id: string) => one<StayReservation>("DELETE", `/v1/stays/orders/${enc(id)}/objection`);
 
+/** Newest first. The property reads and answers them. */
+export const stayComplaints = async (id: string) => (await list<Complaint>(`/v1/stays/orders/${enc(id)}/complaints`)).items;
+
+export const raiseComplaint = (id: string, body: { topic: ComplaintTopic; text: string }, key: string) =>
+  one<Complaint>("POST", `/v1/stays/orders/${enc(id)}/complaints`, { body, key });
+
 /** Leave out `on` for the earliest day the notice period allows. */
 export const giveNotice = (id: string, on: string | undefined, key: string) =>
   one<StayReservation>("POST", `/v1/stays/orders/${enc(id)}/notice`, { body: on ? { on } : {}, key });
@@ -181,6 +190,13 @@ export const deskReservations = (propertyId: string, view: DeskReservationsView,
   list<DeskReservation>(`/v1/stays/desk/properties/${enc(propertyId)}/reservations`, { view, cursor });
 
 export const deskTenants = async (propertyId: string) => (await list<DeskReservation>(`/v1/stays/desk/properties/${enc(propertyId)}/tenants`)).items;
+
+export const deskComplaints = (propertyId: string, status: ComplaintStatus, cursor?: string) =>
+  list<Complaint>(`/v1/stays/desk/properties/${enc(propertyId)}/complaints`, { status, cursor });
+
+/** Once. The tenant is told what was done. */
+export const resolveComplaint = (id: string, reply: string, key: string) =>
+  one<Complaint>("POST", `/v1/stays/desk/complaints/${enc(id)}/resolve`, { body: { reply }, key });
 
 export const deskReservation = (id: string) => one<DeskReservation>("GET", `/v1/stays/desk/orders/${enc(id)}`);
 
@@ -235,6 +251,9 @@ export const updateFacility = (facilityKey: string, body: { name?: string; activ
 
 export const consoleObjections = (status: ObjectionStatus, cursor?: string, mine = false) =>
   list<ConsoleReservation>("/v1/ruxstar/stays/objections", { status, cursor, assignee: mine ? "me" : undefined });
+
+export const consoleComplaints = (status: ComplaintStatus, propertyId?: string, cursor?: string) =>
+  list<Complaint>("/v1/ruxstar/stays/complaints", { status, propertyId, cursor });
 
 /** release: pay the owner. refund: everything back to the tenant and the stay ends. Both sides read the note. */
 export const decideObjection = (id: string, body: { decision: "release" | "refund"; note: string }, key: string) =>

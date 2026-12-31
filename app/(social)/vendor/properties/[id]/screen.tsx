@@ -234,6 +234,7 @@ function Dashboard({ property, setProperty, reload, fresh }: { property: VendorP
         {!draft && <Row href={`/beds/${property.id}`} icon="grid" title="Bed map" subtitle="Every bed for the week: free, reserved or moved in. Mark beds full" />}
         {!draft && <Row href={`/beds/${property.id}/reservations`} icon="calendar" title="Reservations" subtitle="Who’s moving in, mark moved in, move-outs and cancelling" />}
         {!draft && <Row href={`/beds/${property.id}/tenants`} icon="users" title="Tenants" subtitle="Who lives here now, with phone numbers and notice" />}
+        {!draft && <Row href={`/beds/${property.id}/complaints`} icon="flag" title="Tenant problems" subtitle="Water, food, repairs and more: read them and answer" />}
         {!removed && <Row href={`/vendor/properties/${property.id}/edit`} icon="edit" title="Edit details" subtitle="Name, address, food, facilities, rules, deposit and nearby places" />}
         {!draft && <Row href={`/stays/${property.id}`} icon="home" title="See it as tenants do" subtitle="The public page with rooms and reviews" />}
         <Row href={`/vendor/businesses/${property.business.id}/team`} icon="shield" title="Wardens and staff" subtitle="Invite your team and choose what they can do" />

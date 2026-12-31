@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Needs, useCan } from "@/components/admin/AdminFrame";
 import { Failed, Fact, ReasonForm, date, styles } from "@/components/admin/parts";
+import { GroundOccupancy } from "@/components/admin/GroundOccupancy";
 import { GroundPhoto } from "@/components/turf/GroundCard";
 import { useOnSignedOut } from "@/components/social/session";
 import { Button, ButtonLink, Card, Icon, Skeleton, Tag, useToast } from "@/components/ui";
@@ -162,6 +163,8 @@ export function GroundCaseScreen({ id }: { id: string }) {
                 </ul>
               </section>
             )}
+
+            {ground.courtList.length > 0 && <GroundOccupancy groundId={ground.id} />}
 
             {ground.description && <p className={styles.text}>{ground.description}</p>}
 

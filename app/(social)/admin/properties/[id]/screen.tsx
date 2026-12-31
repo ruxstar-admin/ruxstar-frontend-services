@@ -192,6 +192,11 @@ export function PropertyCaseScreen({ id }: { id: string }) {
                   See it as tenants do
                 </ButtonLink>
               )}
+              {canOrders && (
+                <ButtonLink href={`/admin/complaints?propertyId=${property.id}`} variant="ghost" icon={<Icon name="flag" size={18} />}>
+                  Complaints from tenants
+                </ButtonLink>
+              )}
               {canOrders && r.objections > 0 && (
                 <ButtonLink href="/admin/objections" variant="ghost" icon={<Icon name="flag" size={18} />}>
                   Problems raised by tenants

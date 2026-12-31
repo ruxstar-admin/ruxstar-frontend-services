@@ -277,6 +277,7 @@ export function BedMapScreen({ id, from: initialFrom }: { id: string; from?: str
       <ul className={order.rows}>
         <DeskLink href={`/beds/${id}/reservations`} icon="calendar" title="Reservations" line="Moving in soon, staying and past, with each tenant’s details" />
         <DeskLink href={`/beds/${id}/tenants`} icon="users" title="Tenants" line="Who lives here now, by room, with phone numbers and notice" />
+        <DeskLink href={`/beds/${id}/complaints`} icon="flag" title="Tenant problems" line="Water, food, repairs and more: read them and answer" />
         {can("stays.listing") && <DeskLink href={`/beds/${id}/prices`} icon="wallet" title="Room prices" line="Change each room’s price by the month or night" />}
         {can("stays.listing") && !property?.owner && <DeskLink href={`/beds/${id}/listing`} icon="edit" title="Edit the listing" line="Food, facilities, rules, deposit and nearby places" />}
       </ul>

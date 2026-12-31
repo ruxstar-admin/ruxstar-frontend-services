@@ -458,6 +458,24 @@ export interface ConsoleReservation extends ReservationFields {
   releasedAt: string | null;
 }
 
+export type ComplaintTopic = "water" | "electricity" | "cleaning" | "food" | "internet" | "repairs" | "safety" | "other";
+export type ComplaintStatus = "open" | "resolved";
+/** A problem a tenant reported to the property while living there. */
+export interface Complaint {
+  id: string;
+  reservationId: string;
+  orderNo: number;
+  property: { id: string; name: string };
+  tenant: { id: string; name: string };
+  room: string;
+  topic: ComplaintTopic;
+  text: string;
+  status: ComplaintStatus;
+  reply: string | null;
+  at: string;
+  resolvedAt: string | null;
+}
+
 type Ok<R> = R extends { responses: infer Rs } ? Rs[keyof Rs & (200 | 201)] : never;
 type Data<R> = Ok<R> extends { content: { "application/json": { data: infer D } } } ? D : never;
 type Body<R> = R extends { requestBody?: { content: { "application/json": infer B } } } ? B : never;
@@ -518,6 +536,11 @@ export type ContractChecks = [
   Assert<Same<ConsoleProperty, Item<Data<paths["/v1/ruxstar/stays/properties"]["get"]>>>>,
   Assert<Same<ConsolePropertyDetail, Data<paths["/v1/ruxstar/stays/properties/{id}"]["get"]>>>,
   Assert<Same<{ property: VendorProperty; refunded: number }, Data<paths["/v1/ruxstar/stays/properties/{id}/take-down"]["post"]>>>,
+  Assert<Same<Complaint, Item<Data<paths["/v1/stays/orders/{id}/complaints"]["get"]>>>>,
+  Assert<Same<Complaint, Data<paths["/v1/stays/orders/{id}/complaints"]["post"]>>>,
+  Assert<Same<Complaint, Item<Data<paths["/v1/stays/desk/properties/{id}/complaints"]["get"]>>>>,
+  Assert<Same<Complaint, Data<paths["/v1/stays/desk/complaints/{id}/resolve"]["post"]>>>,
+  Assert<Same<Complaint, Item<Data<paths["/v1/ruxstar/stays/complaints"]["get"]>>>>,
   Assert<Same<ConsoleReservation, Item<Data<paths["/v1/ruxstar/stays/objections"]["get"]>>>>,
   Assert<Same<ConsoleReservation, Data<paths["/v1/ruxstar/stays/reservations/{id}/objection"]["post"]>>>,
   Assert<Same<ConsoleFacility, Item<Data<paths["/v1/ruxstar/stays/facilities"]["get"]>>>>,

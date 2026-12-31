@@ -411,6 +411,12 @@ export interface ConsoleSport {
   order: number;
 }
 
+/** Seven days of a ground's slots, for the console. */
+export interface Occupancy {
+  from: string;
+  days: { date: string; slots: number; booked: number; blocked: number; arrived: number; noShow: number }[];
+}
+
 type Ok<R> = R extends { responses: infer Rs } ? Rs[keyof Rs & (200 | 201)] : never;
 type Data<R> = Ok<R> extends { content: { "application/json": { data: infer D } } } ? D : never;
 type Body<R> = R extends { requestBody?: { content: { "application/json": infer B } } } ? B : never;
@@ -461,6 +467,7 @@ export type ContractChecks = [
   Assert<Same<DeskBooking, Data<paths["/v1/turf/desk/orders/{id}/cancel"]["post"]>>>,
   Assert<Same<DeskBooking, Data<paths["/v1/turf/desk/orders/{id}/arrival"]["post"]>>>,
   Assert<Same<ConsoleGround, Item<Data<paths["/v1/ruxstar/turf/grounds"]["get"]>>>>,
+  Assert<Same<Occupancy, Data<paths["/v1/ruxstar/turf/grounds/{id}/occupancy"]["get"]>>>,
   Assert<Same<ConsoleGroundDetail, Data<paths["/v1/ruxstar/turf/grounds/{id}"]["get"]>>>,
   Assert<Same<{ ground: VendorGround; refunded: number }, Data<paths["/v1/ruxstar/turf/grounds/{id}/take-down"]["post"]>>>,
   Assert<Same<ConsoleSport, Item<Data<paths["/v1/ruxstar/turf/sports"]["get"]>>>>,

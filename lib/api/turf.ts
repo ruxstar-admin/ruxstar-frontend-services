@@ -22,6 +22,7 @@ import type {
   GroundPatch,
   GroundStatus,
   MyBookingsView,
+  Occupancy,
   Offers,
   OffersInput,
   Placed,
@@ -188,6 +189,9 @@ export const markArrival = (id: string, body: { n: number; status: "arrived" | "
 export const consoleGrounds = (filters: { status?: GroundStatus; q?: string }, cursor?: string) => list<ConsoleGround>("/v1/ruxstar/turf/grounds", { ...filters, cursor });
 
 export const consoleGround = (id: string) => one<ConsoleGroundDetail>("GET", `/v1/ruxstar/turf/grounds/${enc(id)}`);
+
+/** Seven days from `from` (YYYY-MM-DD). */
+export const groundOccupancy = (id: string, from: string) => one<Occupancy>("GET", `/v1/ruxstar/turf/grounds/${enc(id)}/occupancy`, { query: { from } });
 
 /** Refunds every booking still to come in full; the owner and the customers are told the reason. */
 export const takeDownGround = (id: string, reason: string, key: string) =>
