@@ -161,7 +161,7 @@
 }
 
 .select {
-  max-width: 100%; /* a long option must not widen the page on a phone */
+  min-width: 0; /* a long option must not widen the page on a phone */
   min-height: 48px;
   padding: 0 var(--space-4);
   font: var(--type-body);
