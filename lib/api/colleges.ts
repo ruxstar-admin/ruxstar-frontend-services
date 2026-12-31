@@ -134,7 +134,7 @@ export const setAmbassadorTerm = async (institutionId: string, applicationId: st
   ).data;
 
 /** Picks a linked student without an application. */
-export const pickAmbassador = (institutionId: string, body: { userId: string; position: AmbassadorPosition; until: string }) =>
+export const pickAmbassador = (institutionId: string, body: { userId: string; position: AmbassadorPosition; until: string; replaces?: string }) =>
   withActionKey("ambassador-pick", { institutionId, body }, async (key) =>
     (await signedIn(() => unwrap(api.POST("/v1/social/institutions/{id}/ambassadors", { ...inst(institutionId), body, ...keyed(key) })))).data,
   );

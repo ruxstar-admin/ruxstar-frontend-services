@@ -67,21 +67,22 @@ function TermForm({ confirm, busy, from, onSubmit, onCancel }: { confirm: string
   );
 }
 
-/** Makes a linked student an ambassador without an application. */
-function PickForm({ institution, onDone, onCancel }: { institution: Institution; onDone: () => void; onCancel: () => void }) {
+/** Makes a linked student an ambassador without an application, or with `from` hands that ambassador's position to them. */
+function PickForm({ institution, from, onDone, onCancel }: { institution: Institution; from?: AmbassadorApplication; onDone: () => void; onCancel: () => void }) {
   const toast = useToast();
   const onSignedOut = useOnSignedOut();
   const [picked, setPicked] = useState<Picked[]>([]);
-  const [position, setPosition] = useState<AmbassadorPosition>("campus_lead");
+  const [position, setPosition] = useState<AmbassadorPosition>(from?.position ?? "campus_lead");
   const [busy, setBusy] = useState(false);
   const student = picked[0];
 
   const add = async (until: string) => {
     if (!student) return toast("Choose a student first.", "danger");
+    if (student.id === from?.user.id) return toast("They already hold it. Change their term instead.", "danger");
     setBusy(true);
     try {
-      await pickAmbassador(institution.id, { userId: student.id, position, until });
-      toast(`${student.name} is an ambassador now, and was told.`, "success");
+      await pickAmbassador(institution.id, { userId: student.id, position, until, ...(from ? { replaces: from.id } : {}) });
+      toast(from ? `${student.name} takes over from ${from.user.name}. Both were told.` : `${student.name} is an ambassador now, and was told.`, "success");
       onDone();
     } catch (err) {
       if (!onSignedOut(err)) toast(formError(err).message, "danger");
@@ -92,31 +93,34 @@ function PickForm({ institution, onDone, onCancel }: { institution: Institution;
 
   return (
     <section className={vendor.card}>
-      <h2 className={vendor.rowTitle}>Pick an ambassador</h2>
+      <h2 className={vendor.rowTitle}>{from ? `Hand over ${POSITION_LABEL[from.position].toLowerCase()}` : "Pick an ambassador"}</h2>
+      {from && <p className={vendor.faint}>{`${from.user.name}’s term ends now and the student you choose takes over right away.`}</p>}
       <StudentPicker institutionId={institution.id} status="active" picked={picked} max={1} onChange={setPicked} />
-      <div className={vendor.field}>
-        <label className={vendor.label} htmlFor="position">
-          Position
-        </label>
-        <select id="position" className={vendor.select} value={position} onChange={(e) => setPosition(e.target.value as AmbassadorPosition)}>
-          {POSITIONS.map((p) => (
-            <option key={p.value} value={p.value}>
-              {p.label}
-            </option>
-          ))}
-        </select>
-      </div>
-      <TermForm confirm="Make ambassador" busy={busy} onSubmit={(until) => void add(until)} onCancel={onCancel} />
+      {!from && (
+        <div className={vendor.field}>
+          <label className={vendor.label} htmlFor="position">
+            Position
+          </label>
+          <select id="position" className={vendor.select} value={position} onChange={(e) => setPosition(e.target.value as AmbassadorPosition)}>
+            {POSITIONS.map((p) => (
+              <option key={p.value} value={p.value}>
+                {p.label}
+              </option>
+            ))}
+          </select>
+        </div>
+      )}
+      <TermForm confirm={from ? "Hand over" : "Make ambassador"} busy={busy} onSubmit={(until) => void add(until)} onCancel={onCancel} />
     </section>
   );
 }
 
-function Application({ institution, application: a, onChange }: { institution: Institution; application: AmbassadorApplication; onChange: (a: AmbassadorApplication) => void }) {
+function Application({ institution, application: a, onChange, onHandedOver }: { institution: Institution; application: AmbassadorApplication; onChange: (a: AmbassadorApplication) => void; onHandedOver: () => void }) {
   const me = useMe();
   const toast = useToast();
   const onSignedOut = useOnSignedOut();
   const [busy, setBusy] = useState(false);
-  const [asking, setAsking] = useState<"approve" | "reject" | "remove" | "term" | null>(null);
+  const [asking, setAsking] = useState<"approve" | "reject" | "remove" | "term" | "handover" | null>(null);
   const verified = institution.status === "verified";
   const backed = a.endorsements.some((e) => e.user.id === me?.id);
   const status = AMBASSADOR_STATUS[a.status];
@@ -181,6 +185,7 @@ function Application({ institution, application: a, onChange }: { institution: I
           onSubmit={(until) => void decide(() => setAmbassadorTerm(institution.id, a.id, until), "Term changed.")}
         />
       )}
+      {asking === "handover" && <PickForm institution={institution} from={a} onCancel={() => setAsking(null)} onDone={onHandedOver} />}
       {(asking === "reject" || asking === "remove") && (
         <ReasonForm
           prompt={asking === "reject" ? "Why are you turning them down? They will see this." : "Why are you removing them? They will see this."}
@@ -218,6 +223,9 @@ function Application({ institution, application: a, onChange }: { institution: I
           <Button variant="secondary" disabled={!verified} onClick={() => setAsking("term")}>
             Change term
           </Button>
+          <Button variant="secondary" disabled={!verified} onClick={() => setAsking("handover")}>
+            Hand over
+          </Button>
           <Button variant="danger" disabled={!verified} onClick={() => setAsking("remove")}>
             Remove
           </Button>
@@ -245,7 +253,7 @@ function Applications({ institution, filter }: { institution: Institution; filte
     <>
       <ul className={styles.list}>
         {items.map((a) => (
-          <Application key={a.id} institution={institution} application={a} onChange={(next) => setItems((list) => list.map((x) => (x.id === next.id ? next : x)))} />
+          <Application key={a.id} institution={institution} application={a} onHandedOver={reload} onChange={(next) => setItems((list) => list.map((x) => (x.id === next.id ? next : x)))} />
         ))}
       </ul>
       {hasMore && (

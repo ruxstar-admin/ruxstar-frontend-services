@@ -253,6 +253,11 @@ function Header({ community: c, setCommunity }: { community: Community; setCommu
               Heads
             </ButtonLink>
           )}
+          {c.kind === "club" && (collegeRep || admin) && (
+            <ButtonLink href={`/communities/${c.id}/budget`} variant="secondary" icon={<Icon name="wallet" size={18} />}>
+              Budget
+            </ButtonLink>
+          )}
         </div>
         {c.myRole && !canPost(c.myRole) && <p className={styles.note}>Only its admins and the people they let post can post here.</p>}
         {c.kind === "club" && c.myRole === null && <p className={styles.note}>Only its college’s students and representatives can join.</p>}

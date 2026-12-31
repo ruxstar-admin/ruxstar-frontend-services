@@ -10655,6 +10655,302 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/social/communities/{id}/budget": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** A club's budget: what its college gave, what was spent and what is left. Its heads and its college's representatives only. */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description All the college gave, in paise */
+                                budget: number;
+                                spent: number;
+                                /** @description budget - spent; below zero when the club spent more */
+                                left: number;
+                                /** @description You are one of the college's verified representatives */
+                                canGive: boolean;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/social/communities/{id}/budget/entries": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The lines behind a club's budget, newest first */
+        get: {
+            parameters: {
+                query?: {
+                    cursor?: string;
+                    limit?: number;
+                };
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                kind: "budget" | "spent";
+                                amount: number;
+                                note: string;
+                                by: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    username: string | null;
+                                    avatarUrl: string | null;
+                                };
+                                /** Format: date-time */
+                                at: string;
+                                /** @description Yours, or you represent the college */
+                                canRemove: boolean;
+                            }[];
+                            meta: {
+                                requestId: string;
+                                nextCursor: string | null;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        /**
+         * Add to a club's budget (representatives), or write down what it spent (its heads too)
+         * @description Only a record: no money moves through Ruxstar. Spending more than is left is allowed and shows as below zero. Audited.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** @description `budget`: money the college gives the club. `spent`: money the club used. */
+                        kind: "budget" | "spent";
+                        /** @description Amount in paise */
+                        amount: number;
+                        /** @description What it is for */
+                        note: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description All the college gave, in paise */
+                                budget: number;
+                                spent: number;
+                                /** @description budget - spent; below zero when the club spent more */
+                                left: number;
+                                /** @description You are one of the college's verified representatives */
+                                canGive: boolean;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/social/communities/{id}/budget/entries/{entryId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Take a line off a club's budget: your own spending, or any line if you represent the college
+         * @description Audited. Taking it off again changes nothing.
+         */
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                    /** @description MongoDB ObjectId as hex */
+                    entryId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description All the college gave, in paise */
+                                budget: number;
+                                spent: number;
+                                /** @description budget - spent; below zero when the club spent more */
+                                left: number;
+                                /** @description You are one of the college's verified representatives */
+                                canGive: boolean;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/social/communities/{id}/events": {
         parameters: {
             query?: never;
@@ -16144,7 +16440,7 @@ export interface paths {
         put?: never;
         /**
          * Pick a linked student as an ambassador, for a term. Verified representatives only.
-         * @description No application needed; an open one of theirs is closed. Audited; they are told.
+         * @description No application needed; an open one of theirs is closed. With `replaces`, the position's ambassador hands over to them: one term ends as the other starts, or neither changes. Audited; both are told.
          */
         post: {
             parameters: {
@@ -16165,6 +16461,8 @@ export interface paths {
                         position: "campus_lead" | "community_lead" | "content_creator" | "business_lead" | "event_lead";
                         /** @description The last day of their term, YYYY-MM-DD: after today, within 3 years */
                         until: string;
+                        /** @description The ambassador they take over from, by application id: that term ends in the same step */
+                        replaces?: string;
                     };
                 };
             };

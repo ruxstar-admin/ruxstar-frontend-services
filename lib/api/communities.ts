@@ -19,6 +19,9 @@ export type Joined = Json<"/v1/social/communities/{id}/join", "post">["data"];
 /** A student's idea for a club in their college, which its representatives approve with a head or turn down. */
 export type ClubProposal = Json<"/v1/social/communities/{id}/club-proposals", "get">["data"][number];
 export type ProposalStatus = ClubProposal["status"];
+/** A club's money as its college writes it down. No money moves through Ruxstar. */
+export type ClubBudget = Json<"/v1/social/communities/{id}/budget", "get">["data"];
+export type ClubMoney = Json<"/v1/social/communities/{id}/budget/entries", "get">["data"][number];
 export type Ambassador = Community["ambassadors"][number];
 export const CLUB_HEADS_MAX = 5;
 /** Only read for a college community. */
@@ -161,6 +164,21 @@ export const clubHeads = async (clubId: string) => (await unwrap(api.GET("/v1/so
 /** A club's heads from now on, its admins: 1 to 5 of its college's linked students or verified representatives. Those representatives only. */
 export const setClubHeads = async (clubId: string, userIds: string[]) =>
   (await signedIn(() => unwrap(api.PUT("/v1/social/communities/{id}/heads", { ...id(clubId), body: { userIds } })))).data;
+
+/** Its heads and its college's verified representatives only. */
+export const clubBudget = async (clubId: string) => (await signedIn(() => unwrap(api.GET("/v1/social/communities/{id}/budget", id(clubId))))).data;
+
+export const clubMoney = async (clubId: string, cursor?: string) =>
+  toPage(await signedIn(() => unwrap(api.GET("/v1/social/communities/{id}/budget/entries", { params: { path: { id: clubId }, query: { cursor } } }))));
+
+/** `budget` for the college's representatives, `spent` for the club's heads too. */
+export const addClubMoney = (clubId: string, body: { kind: ClubMoney["kind"]; amount: number; note: string }) =>
+  withActionKey("club-money", { clubId, body }, async (key) =>
+    (await signedIn(() => unwrap(api.POST("/v1/social/communities/{id}/budget/entries", { ...id(clubId), body, ...keyed(key) })))).data,
+  );
+
+export const removeClubMoney = async (clubId: string, entryId: string) =>
+  (await signedIn(() => unwrap(api.DELETE("/v1/social/communities/{id}/budget/entries/{entryId}", { params: { path: { id: clubId, entryId } } })))).data;
 
 /** Admins only. A community always keeps one admin; a college's admins are its verified representatives. */
 export const setMemberRole = (communityId: string, userId: string, role: CommunityRole) =>
