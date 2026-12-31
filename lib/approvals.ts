@@ -23,6 +23,20 @@ const FIELD: Record<string, string> = {
   couriers: "Send parcels by courier",
   pausedCouriers: "Paused couriers",
   released: "Shop's share",
+  minOrder: "Smallest order",
+  startsAt: "Starts",
+  endsAt: "Ends",
+  limit: "Total uses",
+  perCustomer: "Uses per customer",
+  firstOrderOnly: "First order only",
+  listed: "Shown at checkout",
+  modules: "Works on",
+  budget: "Total budget",
+  cities: "Cities",
+  active: "Coupon",
+  phone: "Phone",
+  location: "Address",
+  serveAll: "Serves every city",
 };
 const rupees = (paise: unknown) => `₹${(Number(paise) / 100).toLocaleString("en-IN")}`;
 
@@ -35,6 +49,14 @@ export function fieldValue(field: string, value: unknown, names: { modules: Reco
   if (field === "onlyCities") return (value as string[] | null)?.length ? (value as string[]).map((c) => c.replace(/\b\w/g, (l) => l.toUpperCase())).join(", ") : "All of India";
   if (value === null || value === undefined) return "None";
   if (typeof value === "boolean") return value ? "On" : "Off";
+  if (field === "budget" || field === "minOrder") return rupees(value);
+  if (field === "startsAt" || field === "endsAt") return new Date(String(value)).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Kolkata" });
+  if (field === "modules") return (value as string[]).map((m) => names.modules[m] ?? m).join(", ");
+  if (field === "cities") return (value as string[]).map((c) => c.replace(/\b\w/g, (l) => l.toUpperCase())).join(", ") || "None chosen";
+  if (field === "location") {
+    const l = value as Record<string, string | null>;
+    return ["doorNo", "building", "street", "area", "city", "state", "pincode"].map((k) => l[k]).filter(Boolean).join(", ");
+  }
   if (field === "permissions") return (value as string[]).map((key) => names.catalog.find((p) => p.key === key)?.label ?? key).join(", ") || "None";
   if (field === "commissionBps") return `${Number(value) / 100}%`;
   if (field === "platformFee" || field === "payoutFee" || field === "minPayout") return rupees(value);
@@ -51,5 +73,9 @@ export function fieldValue(field: string, value: unknown, names: { modules: Reco
   return Array.isArray(value) ? value.join(", ") || "None" : String(value);
 }
 
+/** A new coupon's code and discount are in its title already. */
+export const shownChanges = <C extends { field: string }>(a: { kind: string; changes: C[] }) =>
+  a.kind === "coupon" ? a.changes.filter((c) => !["code", "kind", "value", "cap"].includes(c.field)) : a.changes;
+
 /** The API names a module by its key; people read its label. */
-export const approvalLabel = (a: { kind: string; label: string; module: string }, modules: Record<string, string>) => (a.kind === "module" ? `${modules[a.module] ?? a.module} settings` : a.label);
+export const approvalLabel = (a: { kind: string; label: string; module: string }, modules: Record<string, string>) => (a.kind === "module" ? `${modules[a.module] ?? a.module} settings` : a.kind === "business" ? `${a.label}: details` : a.label);

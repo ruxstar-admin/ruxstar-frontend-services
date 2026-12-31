@@ -25,6 +25,7 @@ import vendorStyles from "@/components/vendor/vendor.module.css";
 import { ago } from "@/lib/time";
 import { MODULE_LABEL } from "../../modules/labels";
 import { BusinessTag } from "../tags";
+import { CorrectDetails } from "./correct";
 
 const MISSING: Record<Business["missing"][number], string> = {
   photo: "a cover photo",
@@ -310,6 +311,17 @@ export function BusinessScreen({ id }: { id: string }) {
             </dl>
 
             {b.module === "pod" && <BusinessTeam businessId={b.id} />}
+
+            {catalog && (
+              <CorrectDetails
+                business={b}
+                catalog={catalog}
+                onSaved={(next) => {
+                  setCase(next);
+                  toast("Saved. The vendor has been told.", "success");
+                }}
+              />
+            )}
 
             <Actions
               c={c}

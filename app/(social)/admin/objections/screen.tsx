@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { Needs, useCan } from "@/components/admin/AdminFrame";
+import { CaseAssign, CaseTags, MineFilter, useCaseWork } from "@/components/admin/CaseWork";
 import { Failed, MoreFailed, Rows, styles } from "@/components/admin/parts";
 import { useOnSignedOut } from "@/components/social/session";
 import { useNearEnd, usePages } from "@/components/social/use-pages";
@@ -95,11 +96,12 @@ function Decide({ item, onDone }: { item: ConsoleReservation; onDone: (next: Con
   );
 }
 
-function Results({ status }: { status: ObjectionStatus }) {
+function Results({ status, mine }: { status: ObjectionStatus; mine: boolean }) {
   const onSignedOut = useOnSignedOut();
   const canDecide = useCan("orders.manage");
-  const load = useCallback((cursor?: string) => consoleObjections(status, cursor), [status]);
+  const load = useCallback((cursor?: string) => consoleObjections(status, cursor, mine), [status, mine]);
   const { items, setItems, loading, loadingMore, hasMore, error, moreFailed, more, reload } = usePages<ConsoleReservation>(load);
+  const cases = useCaseWork("objection", status === "open" ? items.map((r) => r.id) : []);
   const sentinel = useNearEnd(more, hasMore && !error);
 
   useEffect(() => {
@@ -108,7 +110,7 @@ function Results({ status }: { status: ObjectionStatus }) {
 
   if (loading) return <Rows count={4} height={120} />;
   if (error && items.length === 0) return <Failed error={error} onRetry={reload} />;
-  if (items.length === 0) return <p className={styles.empty}>{status === "open" ? "No open objections. When a tenant says something’s wrong after moving in, it shows up here." : "None yet."}</p>;
+  if (items.length === 0) return <p className={styles.empty}>{mine ? "Nothing is assigned to you." : status === "open" ? "No open objections. When a tenant says something’s wrong after moving in, it shows up here." : "None yet."}</p>;
 
   return (
     <ul className={styles.list}>
@@ -125,6 +127,7 @@ function Results({ status }: { status: ObjectionStatus }) {
               </span>
               {tag && (
                 <span className={styles.tags}>
+                  <CaseTags work={cases.known[r.id]} />
                   <Tag tone={tag.tone}>{tag.label}</Tag>
                 </span>
               )}
@@ -143,6 +146,7 @@ function Results({ status }: { status: ObjectionStatus }) {
                 Open the tenant
               </Link>
             </div>
+            {o?.status === "open" && <CaseAssign kind="objection" work={cases.known[r.id]} onChange={cases.set} />}
             {canDecide && o?.status === "open" && <Decide item={r} onDone={(next) => setItems((all) => all.filter((x) => x.id !== next.id))} />}
           </li>
         );
@@ -157,13 +161,16 @@ function Results({ status }: { status: ObjectionStatus }) {
 /** Tenants who said something was wrong after the owner marked them moved in: pay the owner, or refund the tenant and end the stay. */
 export function ObjectionsScreen() {
   const [status, setStatus] = useState<ObjectionStatus>("open");
+  const [picked, setMine] = useState(false);
+  const mine = picked && status === "open";
   return (
     <Needs need="orders.view">
       <div className={styles.page}>
         <h1 className={styles.title}>Tenant objections</h1>
         <p className={styles.muted}>The owner isn’t paid while an objection is open. Read both sides, then decide; the tenant and the owner both get your note.</p>
         <Segmented label="Status" options={STATUSES} value={status} onChange={setStatus} />
-        <Results key={status} status={status} />
+        {status === "open" && <MineFilter mine={picked} onChange={setMine} />}
+        <Results key={`${status}-${mine}`} status={status} mine={mine} />
       </div>
     </Needs>
   );

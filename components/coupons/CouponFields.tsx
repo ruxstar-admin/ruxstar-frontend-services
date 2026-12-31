@@ -20,6 +20,8 @@ interface CouponFieldsProps {
   canMoveStart: boolean;
   /** Vendors pick which of their businesses it works at. */
   shops?: { id: string; name: string }[];
+  /** Ruxstar pays for it: a total budget and the cities it works in. */
+  staff?: boolean;
 }
 
 function Group({ label, hint, error, children }: { label: string; hint?: string; error?: string; children: ReactNode }) {
@@ -33,7 +35,7 @@ function Group({ label, hint, error, children }: { label: string; hint?: string;
 }
 
 /** The coupon form's fields, same as the app. Amounts are typed in rupees; days are whole days in India time. */
-export function CouponFields({ draft, onChange, errors, creating, canMoveStart, shops }: CouponFieldsProps) {
+export function CouponFields({ draft, onChange, errors, creating, canMoveStart, shops, staff }: CouponFieldsProps) {
   const set = <K extends keyof CouponDraft>(key: K, value: CouponDraft[K]) => onChange({ ...draft, [key]: value });
   const percent = draft.kind === "percent";
   const today = todayKey();
@@ -146,6 +148,29 @@ export function CouponFields({ draft, onChange, errors, creating, canMoveStart, 
           error={errors.perCustomer}
         />
       </div>
+
+      {staff && (
+        <>
+          <Input
+            label="Total budget"
+            prefix="₹"
+            inputMode="decimal"
+            placeholder="No limit"
+            value={draft.budget}
+            onChange={(e) => set("budget", cleanAmount(e.target.value))}
+            hint="The most Ruxstar pays for it in all. It stops working when that runs out."
+            error={errors.budget}
+          />
+          <Input
+            label="Cities"
+            placeholder="Everywhere"
+            value={draft.cities}
+            onChange={(e) => set("cities", e.target.value)}
+            hint="Works at businesses in these cities only. Put commas between them."
+            error={errors.cities}
+          />
+        </>
+      )}
 
       <div className={styles.switches}>
         <Switch checked={draft.firstOrderOnly} onChange={(v) => set("firstOrderOnly", v)} description="For customers who haven't ordered before">

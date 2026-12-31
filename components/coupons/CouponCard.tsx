@@ -1,13 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { useOnSignedOut } from "@/components/social/session";
 import { Button, Icon, Tag, useToast } from "@/components/ui";
 import { formError } from "@/lib/api/account";
 import type { CouponPatch, ManagedCoupon } from "@/lib/api/admin";
 import { money } from "@/lib/api/shops";
-import { dayText, draftErrors, draftOf, everywhereLine, patchOf, perCustomerLine, shopsChanged, STATE, todayKey, usesLine } from "@/lib/coupons";
+import { cityNames, dayText, draftErrors, draftOf, everywhereLine, patchOf, perCustomerLine, shopsChanged, STATE, todayKey, usesLine } from "@/lib/coupons";
 import { contactSupport } from "@/lib/support";
 import { CouponFields } from "./CouponFields";
 import styles from "./coupons.module.css";
@@ -24,6 +24,9 @@ interface CouponCardProps {
   forTeam?: boolean;
   save: (patch: CouponPatch & { businessIds?: string[] }) => Promise<ManagedCoupon>;
   onSaved: (after: ManagedCoupon) => void;
+  /** Takes over a save this person can't make alone; `panel` then shows under the coupon. */
+  onBlocked?: (err: unknown, patch: CouponPatch) => boolean;
+  panel?: ReactNode;
 }
 
 function Fact({ label, value }: { label: string; value: string }) {
@@ -36,7 +39,7 @@ function Fact({ label, value }: { label: string; value: string }) {
 }
 
 /** One coupon: its code and state, everything about it when opened, and changing it. Same as the app. */
-export function CouponCard({ coupon: c, canEdit, canSwitch, shops, forTeam, save, onSaved }: CouponCardProps) {
+export function CouponCard({ coupon: c, canEdit, canSwitch, shops, forTeam, save, onSaved, onBlocked, panel }: CouponCardProps) {
   const toast = useToast();
   const onSignedOut = useOnSignedOut();
   const [open, setOpen] = useState(false);
@@ -59,7 +62,8 @@ export function CouponCard({ coupon: c, canEdit, canSwitch, shops, forTeam, save
       onSaved(after);
       toast(kind === "save" ? "Saved." : after.active ? `${after.code} is on.` : `${after.code} is off.`, "success");
     } catch (err) {
-      if (!onSignedOut(err)) toast(formError(err).message, "danger");
+      if (onBlocked?.(err, body)) setEditing(false);
+      else if (!onSignedOut(err)) toast(formError(err).message, "danger");
     } finally {
       setBusy(null);
     }
@@ -79,7 +83,7 @@ export function CouponCard({ coupon: c, canEdit, canSwitch, shops, forTeam, save
       {open && (
         <div className={styles.body}>
           {editing ? (
-            <CouponFields draft={draft} onChange={setDraft} errors={errors} creating={false} canMoveStart={c.state === "scheduled"} shops={shops} />
+            <CouponFields draft={draft} onChange={setDraft} errors={errors} creating={false} canMoveStart={c.state === "scheduled"} shops={shops} staff={c.fundedBy === "ruxstar"} />
           ) : (
             <dl className={styles.facts}>
               {forTeam && c.vendor && <Fact label="Vendor" value={c.vendor.name} />}
@@ -88,12 +92,15 @@ export function CouponCard({ coupon: c, canEdit, canSwitch, shops, forTeam, save
               <Fact label="Starts" value={c.startsAt ? dayText(c.startsAt) : "When made"} />
               <Fact label="Ends" value={c.endsAt ? dayText(c.endsAt) : "No end date"} />
               <Fact label="Total uses" value={c.limit !== null ? `${c.used} of ${c.limit}` : `${c.used}, no limit`} />
+              {c.fundedBy === "ruxstar" && <Fact label="Total budget" value={c.budget ? `${money(c.spent)} of ${money(c.budget)} used` : `No limit, ${money(c.spent)} used`} />}
+              {c.fundedBy === "ruxstar" && <Fact label="Cities" value={cityNames(c.cities) || "Everywhere"} />}
               <Fact label="Per customer" value={perCustomerLine(c)} />
               <Fact label="First order only" value={c.firstOrderOnly ? "Yes" : "No"} />
               <Fact label="At checkout" value={c.listed ? "Shown" : "Code only"} />
               <Fact label="Paid by" value={c.fundedBy === "ruxstar" ? "Ruxstar" : "The vendor"} />
             </dl>
           )}
+          {panel}
           {c.stoppedByRuxstar && (
             <p className={styles.note}>
               {forTeam ? (

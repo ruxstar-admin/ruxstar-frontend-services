@@ -92,8 +92,8 @@ export const submitDelivery = async () => (await signedIn(() => unwrap(api.POST(
 
 // Review queue, for admins and staff with the kyc grants.
 
-export const reviewQueue = async (status: ReviewStatus, track: ReviewTrack, cursor?: string) => {
-  const res = await signedIn(() => unwrap(api.GET("/v1/ruxstar/kyc", { params: { query: { status, track, cursor } } })));
+export const reviewQueue = async (status: ReviewStatus, track: ReviewTrack, cursor?: string, mine = false) => {
+  const res = await signedIn(() => unwrap(api.GET("/v1/ruxstar/kyc", { params: { query: { status, track, cursor, ...(mine ? { assignee: "me" as const } : {}) } } })));
   return { items: res.data, nextCursor: res.meta.nextCursor ?? null };
 };
 

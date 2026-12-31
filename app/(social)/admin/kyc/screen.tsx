@@ -1,8 +1,9 @@
 "use client";
 
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { Needs, useCan } from "@/components/admin/AdminFrame";
+import { CaseAssign, CaseTags, MineFilter, useCaseWork } from "@/components/admin/CaseWork";
 import { MoreFailed } from "@/components/admin/parts";
 import { Avatar } from "@/components/profile/Avatar";
 import { useOnSignedOut } from "@/components/social/session";
@@ -83,7 +84,7 @@ function DeliveryFacts({ d, reference }: { d: NonNullable<ReviewCase["delivery"]
   );
 }
 
-function Detail({ c, onDecided }: { c: ReviewCase; onDecided: (c: ReviewCase, verb: string) => void }) {
+function Detail({ c, assign, onDecided }: { c: ReviewCase; assign: ReactNode; onDecided: (c: ReviewCase, verb: string) => void }) {
   const toast = useToast();
   const onSignedOut = useOnSignedOut();
   const canReview = useCan("kyc.review");
@@ -127,6 +128,8 @@ function Detail({ c, onDecided }: { c: ReviewCase; onDecided: (c: ReviewCase, ve
           {c.review.reason ? `: ${c.review.reason}` : ""}
         </p>
       )}
+
+      {c.status === "submitted" && assign}
 
       {c.status === "submitted" &&
         canReview &&
@@ -176,6 +179,8 @@ export function ReviewScreen() {
   const params = useSearchParams();
   const track: ReviewTrack = params.get("track") === "delivery" ? "delivery" : "base";
   const [status, setStatus] = useState<ReviewStatus>("submitted");
+  const [mine, setMine] = useState(false);
+  const own = mine && status === "submitted";
   const pickTrack = (next: ReviewTrack) => router.replace(next === "base" ? pathname : `${pathname}?track=${next}`);
   return (
     <Needs need="kyc.view">
@@ -185,7 +190,8 @@ export function ReviewScreen() {
           <Segmented label="Show" options={TABS} value={status} onChange={setStatus} />
         </div>
         <Segmented label="Track" options={TRACKS} value={track} onChange={pickTrack} />
-        <Queue key={`${track}:${status}`} status={status} track={track} />
+        {status === "submitted" && <MineFilter mine={mine} onChange={setMine} />}
+        <Queue key={`${track}:${status}:${own}`} status={status} track={track} mine={own} />
       </div>
     </Needs>
   );
@@ -201,13 +207,14 @@ function QueueSkeleton() {
   );
 }
 
-function Queue({ status, track }: { status: ReviewStatus; track: ReviewTrack }) {
+function Queue({ status, track, mine }: { status: ReviewStatus; track: ReviewTrack; mine: boolean }) {
   const toast = useToast();
   const onSignedOut = useOnSignedOut();
   const [open, setOpen] = useState<string | null>(null);
-  const load = useCallback((cursor?: string) => reviewQueue(status, track, cursor), [status, track]);
+  const load = useCallback((cursor?: string) => reviewQueue(status, track, cursor, mine), [status, track, mine]);
   const { items, setItems, loading, loadingMore, hasMore, error, moreFailed, more, reload } = usePages(load);
   const sentinel = useNearEnd(more, hasMore && !error);
+  const cases = useCaseWork("kyc", status === "submitted" ? items.map((c) => c.id) : []);
 
   useEffect(() => {
     if (error) onSignedOut(error);
@@ -225,7 +232,7 @@ function Queue({ status, track }: { status: ReviewStatus; track: ReviewTrack }) 
           </Button>
         </div>
       ) : items.length === 0 ? (
-        <p className={styles.empty}>{status !== "submitted" ? "No cases here." : track === "delivery" ? "Nothing waiting. New delivery partner requests show up here." : "Nothing waiting. Nice."}</p>
+        <p className={styles.empty}>{mine ? "Nothing is assigned to you." : status !== "submitted" ? "No cases here." : track === "delivery" ? "Nothing waiting. New delivery partner requests show up here." : "Nothing waiting. Nice."}</p>
       ) : (
         <ul className={styles.list}>
           {items.map((c) => {
@@ -239,6 +246,7 @@ function Queue({ status, track }: { status: ReviewStatus; track: ReviewTrack }) 
                     <span className={styles.name}>{c.user.name || "No name"}</span>
                     <span className={styles.muted}>@{c.user.username}</span>
                   </span>
+                  <CaseTags work={cases.known[c.id]} />
                   <Tag tone={tone}>{label}</Tag>
                   {c.submittedAt && (
                     <time className={styles.time} dateTime={c.submittedAt} title={exact(c.submittedAt)}>
@@ -250,6 +258,7 @@ function Queue({ status, track }: { status: ReviewStatus; track: ReviewTrack }) 
                 {expanded && (
                   <Detail
                     c={c}
+                    assign={<CaseAssign kind="kyc" work={cases.known[c.id]} onChange={cases.set} />}
                     onDecided={(done, verb) => {
                       toast(`${done.user.name || "Case"} ${verb}.`, "success");
                       setOpen(null);

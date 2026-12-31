@@ -18,10 +18,10 @@ export function useSecondPerson(onSent?: () => void) {
   const [busy, setBusy] = useState(false);
   const key = useRef(newIdempotencyKey());
 
-  async function send(reason: string) {
+  async function send(reason: string, what = ask) {
     setBusy(true);
     try {
-      await askApproval({ ...ask, reason } as ApprovalAsk, key.current);
+      await askApproval({ ...what, reason } as ApprovalAsk, key.current);
       setAsk(null);
       toast(SENT, "success");
       onSent?.();
@@ -34,9 +34,11 @@ export function useSecondPerson(onSent?: () => void) {
   }
 
   return {
-    needed(err: unknown, change: NonNullable<typeof ask>): boolean {
+    /** With `reason` already given, it is sent on without asking again. */
+    needed(err: unknown, change: NonNullable<typeof ask>, reason?: string): boolean {
       if (formError(err).code !== "APPROVAL_NEEDED") return false;
       setAsk(change);
+      if (reason) void send(reason, change);
       return true;
     },
     panel: ask && (

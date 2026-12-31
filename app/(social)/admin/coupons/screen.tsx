@@ -3,18 +3,36 @@
 import { useCallback, useEffect, useState } from "react";
 import { Needs, useCan } from "@/components/admin/AdminFrame";
 import { Failed, MoreFailed, Rows, styles } from "@/components/admin/parts";
+import { useSecondPerson } from "@/components/admin/SecondPerson";
 import { CouponCard } from "@/components/coupons/CouponCard";
 import list from "@/components/coupons/coupons.module.css";
 import { useOnSignedOut } from "@/components/social/session";
 import { useNearEnd, usePages } from "@/components/social/use-pages";
 import { ButtonLink, Icon, Input, Segmented, Skeleton } from "@/components/ui";
-import { listCoupons, updateCoupon, type CouponFunder } from "@/lib/api/admin";
+import { listCoupons, updateCoupon, type CouponFunder, type ManagedCoupon } from "@/lib/api/admin";
 import { cleanCode } from "@/lib/coupons";
 
 const TABS: { value: CouponFunder; label: string }[] = [
   { value: "ruxstar", label: "Ruxstar" },
   { value: "vendor", label: "Vendors" },
 ];
+
+/** Ruxstar pays for its own coupons, so what staff change on one waits for a second person. */
+function TeamCoupon({ coupon, canManage, onSaved }: { coupon: ManagedCoupon; canManage: boolean; onSaved: (after: ManagedCoupon) => void }) {
+  const second = useSecondPerson();
+  return (
+    <CouponCard
+      coupon={coupon}
+      canEdit={canManage && coupon.fundedBy === "ruxstar"}
+      canSwitch={canManage}
+      forTeam
+      save={(patch) => updateCoupon(coupon.id, patch)}
+      onSaved={onSaved}
+      onBlocked={(err, patch) => second.needed(err, { kind: "coupon", target: coupon.id, change: patch })}
+      panel={second.panel}
+    />
+  );
+}
 
 function Coupons({ funder, code }: { funder: CouponFunder; code: string | undefined }) {
   const onSignedOut = useOnSignedOut();
@@ -42,15 +60,7 @@ function Coupons({ funder, code }: { funder: CouponFunder; code: string | undefi
       {funder === "vendor" && !code && <p className={styles.note}>Vendors pay for their own coupons. You can switch one off if it is misused; only you can switch it back on.</p>}
       <ul className={list.list}>
         {items.map((c) => (
-          <CouponCard
-            key={c.id}
-            coupon={c}
-            canEdit={canManage && c.fundedBy === "ruxstar"}
-            canSwitch={canManage}
-            forTeam
-            save={(patch) => updateCoupon(c.id, patch)}
-            onSaved={(after) => setItems((now) => now.map((x) => (x.id === after.id ? after : x)))}
-          />
+          <TeamCoupon key={c.id} coupon={c} canManage={canManage} onSaved={(after) => setItems((now) => now.map((x) => (x.id === after.id ? after : x)))} />
         ))}
         {hasMore && <li ref={sentinel} aria-hidden />}
         {moreFailed && <MoreFailed onRetry={more} />}

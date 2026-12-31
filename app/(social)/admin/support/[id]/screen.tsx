@@ -528,6 +528,7 @@ function Ticket({ t, onChanged, onReload }: { t: StaffTicketDetail; onChanged: (
               <Fact label="Priority" value={PRIORITY[t.priority].label} />
               {ctx && <Fact label="About" value={`${ctx.label}${ctxState ? ` (${ctxState})` : ""}`} />}
               {t.slaDueAt && <Fact label="Reply by" value={exact(t.slaDueAt)} warn={t.overdue} />}
+              {t.escalation && <Fact label="Sent up to" value={`${t.escalation.to.join(", ") || "Ruxstar admins"}, ${exact(t.escalation.at)}`} warn />}
             </dl>
           </section>
 

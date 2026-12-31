@@ -31,12 +31,14 @@ interface BusinessFieldsProps {
   locationNote?: string;
   /** A field was left with something that can't be right. */
   onProblem: (errors: ProfileErrors) => void;
+  /** The Ruxstar team corrects only the phone and address, and isn't at the shop. */
+  contactOnly?: boolean;
 }
 
 const ADDRESS: ProfileField[] = ["doorNo", "building", "street", "area", "pincode"];
 
 /** Name, phone, the location (current location, state, city, address lines) and the description. Same fields as the app. */
-export function BusinessFields({ values, errors, onChange, states, namePlaceholder, detailHint, locationNote, onProblem }: BusinessFieldsProps) {
+export function BusinessFields({ values, errors, onChange, states, namePlaceholder, detailHint, locationNote, onProblem, contactOnly }: BusinessFieldsProps) {
   const onSignedOut = useOnSignedOut();
   const cities = useMemo(() => states.find((s) => s.name === values.state)?.cities ?? [], [states, values.state]);
   const [otherCity, setOtherCity] = useState(() => !!values.city && !cities.some((c) => same(c, values.city)));
@@ -83,7 +85,7 @@ export function BusinessFields({ values, errors, onChange, states, namePlacehold
 
   return (
     <>
-      <Input
+      {!contactOnly && <Input
         label="Business name (required)"
         value={values.name}
         onChange={(e) => text("name")(e.target.value)}
@@ -92,7 +94,7 @@ export function BusinessFields({ values, errors, onChange, states, namePlacehold
         autoComplete="organization"
         required
         maxLength={80}
-      />
+      />}
       <Input
         label="Business phone (required)"
         value={values.phone}
@@ -109,11 +111,11 @@ export function BusinessFields({ values, errors, onChange, states, namePlacehold
 
       <h2 className={styles.overline}>Location</h2>
       {locationNote && <p className={styles.muted}>{locationNote}</p>}
-      <div className={styles.actions}>
+      {!contactOnly && <div className={styles.actions}>
         <Button variant="secondary" loading={locating} icon={<Icon name="map-pin" size={18} />} onClick={() => void locate()}>
           {values.point ? "Update from current location" : "Use current location"}
         </Button>
-      </div>
+      </div>}
       {locateNote && <p className={styles.muted}>{locateNote}</p>}
 
       <div className={styles.pair} data-even>
@@ -184,14 +186,14 @@ export function BusinessFields({ values, errors, onChange, states, namePlacehold
         </div>
       )}
 
-      <TextArea
+      {!contactOnly && <TextArea
         label="About (optional)"
         value={values.description}
         onChange={text("description")}
         error={errors.description}
         placeholder={detailHint ?? "What you offer, in a few lines"}
         max={DESCRIPTION_MAX}
-      />
+      />}
     </>
   );
 }

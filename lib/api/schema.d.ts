@@ -25484,12 +25484,12 @@ export interface paths {
                                 /** @description MongoDB ObjectId as hex */
                                 id: string;
                                 kind: "social" | "account";
-                                type: "post.like" | "post.comment" | "post.removed" | "post.mention" | "report.resolved" | "kyc.approved" | "kyc.rejected" | "business.suspended" | "business.restored" | "order.placed" | "order.updated" | "order.design" | "user.followed" | "payout.updated" | "team.invited" | "team.joined" | "team.ended" | "review.posted" | "review.replied" | "review.removed" | "delivery.offer" | "delivery.updated" | "support.replied" | "support.resolved" | "kyc.reopened" | "event.ticket" | "event.updated" | "coaching.enrolled" | "coaching.updated" | "turf.booked" | "turf.updated" | "stays.reserved" | "stays.updated" | "shop.ordered" | "shop.updated" | "invoice.issued" | "gigs.ordered" | "gigs.updated" | "appointment.booked" | "appointment.updated" | "hall.booked" | "hall.updated" | "hall.visit" | "institution.verified" | "institution.rejected" | "institution.rep_verified" | "institution.rep_rejected" | "institution.student_request" | "institution.student_approved" | "institution.student_rejected" | "institution.student_correction_requested" | "institution.student_graduated" | "institution.course_end_extended" | "institution.link_expired" | "institution.suspended" | "institution.restored" | "institution.rep_revoked" | "institution.paid_out" | "institution.ambassador_applied" | "institution.ambassador_approved" | "institution.ambassador_rejected" | "institution.ambassador_removed" | "institution.welcome_kit_ready" | "institution.welcome_kit_changes" | "institution.certificate_issued" | "institution.certificate_corrected" | "institution.certificate_revoked" | "gym.joined" | "gym.reminder" | "gym.updated" | "grocery.ordered" | "grocery.updated" | "community.announcement" | "community.club_proposal" | "community.club_approved" | "community.club_rejected" | "community.club_head";
+                                type: "post.like" | "post.comment" | "post.removed" | "post.mention" | "report.resolved" | "kyc.approved" | "kyc.rejected" | "business.suspended" | "business.restored" | "business.updated" | "order.placed" | "order.updated" | "order.design" | "user.followed" | "payout.updated" | "team.invited" | "team.joined" | "team.ended" | "review.posted" | "review.replied" | "review.removed" | "delivery.offer" | "delivery.updated" | "support.replied" | "support.resolved" | "console.late" | "kyc.reopened" | "event.ticket" | "event.updated" | "coaching.enrolled" | "coaching.updated" | "turf.booked" | "turf.updated" | "stays.reserved" | "stays.updated" | "shop.ordered" | "shop.updated" | "invoice.issued" | "gigs.ordered" | "gigs.updated" | "appointment.booked" | "appointment.updated" | "hall.booked" | "hall.updated" | "hall.visit" | "institution.verified" | "institution.rejected" | "institution.rep_verified" | "institution.rep_rejected" | "institution.student_request" | "institution.student_approved" | "institution.student_rejected" | "institution.student_correction_requested" | "institution.student_graduated" | "institution.course_end_extended" | "institution.link_expired" | "institution.suspended" | "institution.restored" | "institution.rep_revoked" | "institution.paid_out" | "institution.ambassador_applied" | "institution.ambassador_approved" | "institution.ambassador_rejected" | "institution.ambassador_removed" | "institution.welcome_kit_ready" | "institution.welcome_kit_changes" | "institution.certificate_issued" | "institution.certificate_corrected" | "institution.certificate_revoked" | "gym.joined" | "gym.reminder" | "gym.updated" | "grocery.ordered" | "grocery.updated" | "community.announcement" | "community.club_proposal" | "community.club_approved" | "community.club_rejected" | "community.club_head";
                                 title: string;
                                 body: string;
                                 link: {
                                     /** @description `invoice` opens one of your GST invoices, `verification` opens the KYC screen (`id` is the track: base or delivery), `business` one of your businesses in the vendor portal, `order` one of your print orders, `shop_order` an order to your shop in the vendor portal, `profile` someone's profile (by user id), `payments` Payments in the vendor portal (`id` is the payout), `work` the Work area (`id` is the place on the team), `team` a business's Team in the vendor portal (`id` is the business), `work_order` an order to a shop you work at, in the Work area, `reviews` a business's reviews in the vendor portal (`id` is the business), `work_reviews` the reviews of a shop you work at (`id` is the place on the team), `delivery_job` a delivery in the Ruxstar Delivery app and `delivery_earnings` Earnings in the Ruxstar Delivery app (`id` is the payout), `support` one of your help tickets, `event` an event's page, `event_order` your tickets for an event (`id` is the ticket order), `vendor_event` one of your events in the vendor portal, `coaching_course` a course's page, `coaching_order` your enrolment or demo class, `vendor_course` one of your courses in the vendor portal, `coaching_batch` a batch's classes for its owner or coaches, `turf_ground` a ground's page, `turf_order` your turf booking, `vendor_ground` a ground's board for its owner or team, `stay_property` a PG or hostel's page, `stay_order` your PG or hostel reservation, `vendor_property` a property's bed board for its owner or team, `store` a local shop's page, `store_product` one of its products, `store_order` your order at a local shop, `vendor_store_order` an order at the desk of a local shop you own or work at, `gig` a freelancer's gig, `gig_order` your freelance order, `vendor_gig_order` an order you are doing as a freelancer, `freelance` your Freelancing home (`id` is your freelancer business), `freelance_payments` Payments in Freelancing, sent instead of `payments` when all your businesses are freelancer ones (`id` is the payout); apps that don't know a screen ignore it, `salon` and `clinic` a place's page, `salon_order` and `clinic_order` your appointment, `vendor_salon` and `vendor_clinic` a place's board for its owner or team, `halls` a function hall venue's page, `hall_order` your hall booking, `vendor_halls` a venue's calendar for its owner or team (`id` is the venue), `institution` an institution's page, `institution_requests` its students' join requests for its representatives, `institution_ambassadors` its ambassador applications for its representatives, `institution_welcome_kit` its welcome kit for its representatives (`id` is the institution), `console_institution` an institution in the Ruxstar console, `certificates` your certificates on your education board (`id` is the certificate), `gym` a gym's page, `gym_order` your gym membership, `vendor_gym` a gym's desk for its owner or team, `grocery` a grocery store's page, `grocery_product` one of its products, `grocery_order` your grocery order, `vendor_grocery_order` an order at the desk of a grocery store you own or work at, `community` a community or club, `club_proposals` a college community's club proposals (`id` is the college community); `id` says which */
-                                    screen: "invoice" | "post" | "verification" | "business" | "order" | "shop_order" | "profile" | "payments" | "work" | "team" | "work_order" | "reviews" | "work_reviews" | "delivery_job" | "delivery_earnings" | "support" | "event" | "event_order" | "vendor_event" | "coaching_course" | "coaching_order" | "vendor_course" | "coaching_batch" | "turf_ground" | "turf_order" | "vendor_ground" | "stay_property" | "stay_order" | "vendor_property" | "store" | "store_product" | "store_order" | "vendor_store_order" | "gig" | "gig_order" | "vendor_gig_order" | "freelance" | "freelance_payments" | "salon" | "salon_order" | "vendor_salon" | "clinic" | "clinic_order" | "vendor_clinic" | "halls" | "hall_order" | "vendor_halls" | "institution" | "institution_requests" | "institution_ambassadors" | "institution_welcome_kit" | "console_institution" | "certificates" | "gym" | "gym_order" | "vendor_gym" | "grocery" | "grocery_product" | "grocery_order" | "vendor_grocery_order" | "community" | "club_proposals";
+                                    screen: "invoice" | "post" | "verification" | "business" | "order" | "shop_order" | "profile" | "payments" | "work" | "team" | "work_order" | "reviews" | "work_reviews" | "delivery_job" | "delivery_earnings" | "support" | "event" | "event_order" | "vendor_event" | "coaching_course" | "coaching_order" | "vendor_course" | "coaching_batch" | "turf_ground" | "turf_order" | "vendor_ground" | "stay_property" | "stay_order" | "vendor_property" | "store" | "store_product" | "store_order" | "vendor_store_order" | "gig" | "gig_order" | "vendor_gig_order" | "freelance" | "freelance_payments" | "salon" | "salon_order" | "vendor_salon" | "clinic" | "clinic_order" | "vendor_clinic" | "halls" | "hall_order" | "vendor_halls" | "institution" | "institution_requests" | "institution_ambassadors" | "institution_welcome_kit" | "console_institution" | "console_ticket" | "console_case" | "appeal" | "certificates" | "gym" | "gym_order" | "vendor_gym" | "grocery" | "grocery_product" | "grocery_order" | "vendor_grocery_order" | "community" | "club_proposals";
                                     id: string;
                                 };
                                 read: boolean;
@@ -31830,6 +31830,12 @@ export interface paths {
                                 stoppedByRuxstar: boolean;
                                 /** @description Paid orders that used it, less ones refunded in full */
                                 used: number;
+                                /** @description The most Ruxstar pays for it in all; null for no limit */
+                                budget: number | null;
+                                /** @description Paise it has taken off so far, less orders refunded in full */
+                                spent: number;
+                                /** @description Works at businesses in these cities only; empty for everywhere */
+                                cities: string[];
                                 /** @description `scheduled` hasn't started, `ended` is past its end date, `used_up` reached its limit, `off` is switched off */
                                 state: "active" | "scheduled" | "ended" | "used_up" | "off";
                                 /** Format: date-time */
@@ -31947,6 +31953,12 @@ export interface paths {
                                 stoppedByRuxstar: boolean;
                                 /** @description Paid orders that used it, less ones refunded in full */
                                 used: number;
+                                /** @description The most Ruxstar pays for it in all; null for no limit */
+                                budget: number | null;
+                                /** @description Paise it has taken off so far, less orders refunded in full */
+                                spent: number;
+                                /** @description Works at businesses in these cities only; empty for everywhere */
+                                cities: string[];
                                 /** @description `scheduled` hasn't started, `ended` is past its end date, `used_up` reached its limit, `off` is switched off */
                                 state: "active" | "scheduled" | "ended" | "used_up" | "off";
                                 /** Format: date-time */
@@ -32078,6 +32090,12 @@ export interface paths {
                                 stoppedByRuxstar: boolean;
                                 /** @description Paid orders that used it, less ones refunded in full */
                                 used: number;
+                                /** @description The most Ruxstar pays for it in all; null for no limit */
+                                budget: number | null;
+                                /** @description Paise it has taken off so far, less orders refunded in full */
+                                spent: number;
+                                /** @description Works at businesses in these cities only; empty for everywhere */
+                                cities: string[];
                                 /** @description `scheduled` hasn't started, `ended` is past its end date, `used_up` reached its limit, `off` is switched off */
                                 state: "active" | "scheduled" | "ended" | "used_up" | "off";
                                 /** Format: date-time */
@@ -126703,6 +126721,12 @@ export interface paths {
                                 stoppedByRuxstar: boolean;
                                 /** @description Paid orders that used it, less ones refunded in full */
                                 used: number;
+                                /** @description The most Ruxstar pays for it in all; null for no limit */
+                                budget: number | null;
+                                /** @description Paise it has taken off so far, less orders refunded in full */
+                                spent: number;
+                                /** @description Works at businesses in these cities only; empty for everywhere */
+                                cities: string[];
                                 /** @description `scheduled` hasn't started, `ended` is past its end date, `used_up` reached its limit, `off` is switched off */
                                 state: "active" | "scheduled" | "ended" | "used_up" | "off";
                                 /** Format: date-time */
@@ -126821,6 +126845,12 @@ export interface paths {
                                 stoppedByRuxstar: boolean;
                                 /** @description Paid orders that used it, less ones refunded in full */
                                 used: number;
+                                /** @description The most Ruxstar pays for it in all; null for no limit */
+                                budget: number | null;
+                                /** @description Paise it has taken off so far, less orders refunded in full */
+                                spent: number;
+                                /** @description Works at businesses in these cities only; empty for everywhere */
+                                cities: string[];
                                 /** @description `scheduled` hasn't started, `ended` is past its end date, `used_up` reached its limit, `off` is switched off */
                                 state: "active" | "scheduled" | "ended" | "used_up" | "off";
                                 /** Format: date-time */
@@ -126952,6 +126982,12 @@ export interface paths {
                                 stoppedByRuxstar: boolean;
                                 /** @description Paid orders that used it, less ones refunded in full */
                                 used: number;
+                                /** @description The most Ruxstar pays for it in all; null for no limit */
+                                budget: number | null;
+                                /** @description Paise it has taken off so far, less orders refunded in full */
+                                spent: number;
+                                /** @description Works at businesses in these cities only; empty for everywhere */
+                                cities: string[];
                                 /** @description `scheduled` hasn't started, `ended` is past its end date, `used_up` reached its limit, `off` is switched off */
                                 state: "active" | "scheduled" | "ended" | "used_up" | "off";
                                 /** Format: date-time */
@@ -130903,6 +130939,8 @@ export interface paths {
                     limit?: number;
                     status?: "in_progress" | "submitted" | "approved" | "rejected" | "locked";
                     track?: "base" | "delivery";
+                    /** @description Only cases given to you */
+                    assignee?: "me";
                 };
                 header?: never;
                 path?: never;
@@ -131427,6 +131465,1136 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/ruxstar/cases/kyc": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Who is on these cases and whether they are late */
+        get: {
+            parameters: {
+                query: {
+                    /** @description Up to 100 case ids, separated by commas */
+                    ids: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                assignee: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                } | null;
+                                severity: ("high" | "normal") | null;
+                                waitingSince: string | null;
+                                dueAt: string | null;
+                                /** @description Waiting past `dueAt`. A senior person has been told, or will be within minutes. */
+                                late: boolean;
+                            }[];
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/ruxstar/cases/kyc/{id}/reviewers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** People this case can be given to */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                name: string;
+                                title: string;
+                            }[];
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/ruxstar/cases/kyc/{id}/assignee": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Give a case to someone, or to nobody
+         * @description Anyone who may decide the case still can. Audited.
+         */
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        assigneeId: string | null;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                assignee: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                } | null;
+                                severity: ("high" | "normal") | null;
+                                waitingSince: string | null;
+                                dueAt: string | null;
+                                /** @description Waiting past `dueAt`. A senior person has been told, or will be within minutes. */
+                                late: boolean;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/ruxstar/cases/post": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Who is on these cases and whether they are late */
+        get: {
+            parameters: {
+                query: {
+                    /** @description Up to 100 case ids, separated by commas */
+                    ids: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                assignee: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                } | null;
+                                severity: ("high" | "normal") | null;
+                                waitingSince: string | null;
+                                dueAt: string | null;
+                                /** @description Waiting past `dueAt`. A senior person has been told, or will be within minutes. */
+                                late: boolean;
+                            }[];
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/ruxstar/cases/post/{id}/reviewers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** People this case can be given to */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                name: string;
+                                title: string;
+                            }[];
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/ruxstar/cases/post/{id}/assignee": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Give a case to someone, or to nobody
+         * @description Anyone who may decide the case still can. Audited.
+         */
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        assigneeId: string | null;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                assignee: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                } | null;
+                                severity: ("high" | "normal") | null;
+                                waitingSince: string | null;
+                                dueAt: string | null;
+                                /** @description Waiting past `dueAt`. A senior person has been told, or will be within minutes. */
+                                late: boolean;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/ruxstar/cases/person": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Who is on these cases and whether they are late */
+        get: {
+            parameters: {
+                query: {
+                    /** @description Up to 100 case ids, separated by commas */
+                    ids: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                assignee: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                } | null;
+                                severity: ("high" | "normal") | null;
+                                waitingSince: string | null;
+                                dueAt: string | null;
+                                /** @description Waiting past `dueAt`. A senior person has been told, or will be within minutes. */
+                                late: boolean;
+                            }[];
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/ruxstar/cases/person/{id}/reviewers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** People this case can be given to */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                name: string;
+                                title: string;
+                            }[];
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/ruxstar/cases/person/{id}/assignee": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Give a case to someone, or to nobody
+         * @description Anyone who may decide the case still can. Audited.
+         */
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        assigneeId: string | null;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                assignee: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                } | null;
+                                severity: ("high" | "normal") | null;
+                                waitingSince: string | null;
+                                dueAt: string | null;
+                                /** @description Waiting past `dueAt`. A senior person has been told, or will be within minutes. */
+                                late: boolean;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/ruxstar/cases/review": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Who is on these cases and whether they are late */
+        get: {
+            parameters: {
+                query: {
+                    /** @description Up to 100 case ids, separated by commas */
+                    ids: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                assignee: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                } | null;
+                                severity: ("high" | "normal") | null;
+                                waitingSince: string | null;
+                                dueAt: string | null;
+                                /** @description Waiting past `dueAt`. A senior person has been told, or will be within minutes. */
+                                late: boolean;
+                            }[];
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/ruxstar/cases/review/{id}/reviewers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** People this case can be given to */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                name: string;
+                                title: string;
+                            }[];
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/ruxstar/cases/review/{id}/assignee": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Give a case to someone, or to nobody
+         * @description Anyone who may decide the case still can. Audited.
+         */
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        assigneeId: string | null;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                assignee: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                } | null;
+                                severity: ("high" | "normal") | null;
+                                waitingSince: string | null;
+                                dueAt: string | null;
+                                /** @description Waiting past `dueAt`. A senior person has been told, or will be within minutes. */
+                                late: boolean;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/ruxstar/cases/objection": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Who is on these cases and whether they are late */
+        get: {
+            parameters: {
+                query: {
+                    /** @description Up to 100 case ids, separated by commas */
+                    ids: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                assignee: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                } | null;
+                                severity: ("high" | "normal") | null;
+                                waitingSince: string | null;
+                                dueAt: string | null;
+                                /** @description Waiting past `dueAt`. A senior person has been told, or will be within minutes. */
+                                late: boolean;
+                            }[];
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/ruxstar/cases/objection/{id}/reviewers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** People this case can be given to */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                name: string;
+                                title: string;
+                            }[];
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/ruxstar/cases/objection/{id}/assignee": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Give a case to someone, or to nobody
+         * @description Anyone who may decide the case still can. Audited.
+         */
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        assigneeId: string | null;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                assignee: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                } | null;
+                                severity: ("high" | "normal") | null;
+                                waitingSince: string | null;
+                                dueAt: string | null;
+                                /** @description Waiting past `dueAt`. A senior person has been told, or will be within minutes. */
+                                late: boolean;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/ruxstar/reports": {
         parameters: {
             query?: never;
@@ -131444,6 +132612,8 @@ export interface paths {
                     cursor?: string;
                     limit?: number;
                     status?: "open" | "closed";
+                    /** @description Only cases given to you */
+                    assignee?: "me";
                 };
                 header?: never;
                 path?: never;
@@ -131789,6 +132959,8 @@ export interface paths {
                     cursor?: string;
                     limit?: number;
                     status?: "open" | "closed";
+                    /** @description Only cases given to you */
+                    assignee?: "me";
                 };
                 header?: never;
                 path?: never;
@@ -131981,6 +133153,8 @@ export interface paths {
                     cursor?: string;
                     limit?: number;
                     status?: "open" | "closed";
+                    /** @description Only cases given to you */
+                    assignee?: "me";
                 };
                 header?: never;
                 path?: never;
@@ -138201,6 +139375,12 @@ export interface paths {
                                 stoppedByRuxstar: boolean;
                                 /** @description Paid orders that used it, less ones refunded in full */
                                 used: number;
+                                /** @description The most Ruxstar pays for it in all; null for no limit */
+                                budget: number | null;
+                                /** @description Paise it has taken off so far, less orders refunded in full */
+                                spent: number;
+                                /** @description Works at businesses in these cities only; empty for everywhere */
+                                cities: string[];
                                 /** @description `scheduled` hasn't started, `ended` is past its end date, `used_up` reached its limit, `off` is switched off */
                                 state: "active" | "scheduled" | "ended" | "used_up" | "off";
                                 /** Format: date-time */
@@ -138238,7 +139418,7 @@ export interface paths {
         put?: never;
         /**
          * Make a Ruxstar coupon
-         * @description It works at every print shop and Ruxstar pays for the discount: the shop's share stays as if there were no coupon. The code and the discount can't change afterwards. Each customer can use it once unless `perCustomer` says otherwise.
+         * @description It works at every print shop and Ruxstar pays for the discount: the shop's share stays as if there were no coupon. The code and the discount can't change afterwards. Each customer can use it once unless `perCustomer` says otherwise. Staff who aren't admins get APPROVAL_NEEDED and ask for it at /ruxstar/approvals.
          */
         post: {
             parameters: {
@@ -138267,6 +139447,9 @@ export interface paths {
                         firstOrderOnly?: boolean;
                         /** @description Show it in the offers at checkout (the default) */
                         listed?: boolean;
+                        budget?: number | null;
+                        /** @description Only at businesses in these cities; empty for everywhere */
+                        cities?: string[];
                         /** @description Where it works: print orders, event tickets, coaching enrolments, turf bookings, PG and hostel reservations, local shop orders, grocery orders, freelance orders, salon and clinic appointments, function hall bookings, gym memberships, or any of them. Print only when left out */
                         modules?: ("pod" | "events" | "coaching" | "turf" | "stays" | "shop" | "grocery" | "gigs" | "salon" | "clinic" | "halls" | "gym")[];
                     };
@@ -138318,6 +139501,12 @@ export interface paths {
                                 stoppedByRuxstar: boolean;
                                 /** @description Paid orders that used it, less ones refunded in full */
                                 used: number;
+                                /** @description The most Ruxstar pays for it in all; null for no limit */
+                                budget: number | null;
+                                /** @description Paise it has taken off so far, less orders refunded in full */
+                                spent: number;
+                                /** @description Works at businesses in these cities only; empty for everywhere */
+                                cities: string[];
                                 /** @description `scheduled` hasn't started, `ended` is past its end date, `used_up` reached its limit, `off` is switched off */
                                 state: "active" | "scheduled" | "ended" | "used_up" | "off";
                                 /** Format: date-time */
@@ -138397,6 +139586,9 @@ export interface paths {
                         firstOrderOnly?: boolean;
                         /** @description Show it in the offers at checkout (the default) */
                         listed?: boolean;
+                        budget?: number | null;
+                        /** @description Only at businesses in these cities; empty for everywhere */
+                        cities?: string[];
                         active?: boolean;
                     };
                 };
@@ -138447,6 +139639,12 @@ export interface paths {
                                 stoppedByRuxstar: boolean;
                                 /** @description Paid orders that used it, less ones refunded in full */
                                 used: number;
+                                /** @description The most Ruxstar pays for it in all; null for no limit */
+                                budget: number | null;
+                                /** @description Paise it has taken off so far, less orders refunded in full */
+                                spent: number;
+                                /** @description Works at businesses in these cities only; empty for everywhere */
+                                cities: string[];
                                 /** @description `scheduled` hasn't started, `ended` is past its end date, `used_up` reached its limit, `off` is switched off */
                                 state: "active" | "scheduled" | "ended" | "used_up" | "off";
                                 /** Format: date-time */
@@ -139297,210 +140495,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/v1/ruxstar/businesses": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Vendors' businesses, most recently changed first
-         * @description `state` suspended means on hold, whether draft or live; draft and live leave held ones out.
-         */
-        get: {
-            parameters: {
-                query?: {
-                    cursor?: string;
-                    limit?: number;
-                    /** @description The start of a business name word, or an id */
-                    q?: string;
-                    /** @description pod is print on demand. turf is sports grounds and courts booked by the slot. shop is local shops that deliver in their city. grocery is grocery stores that deliver in slots or as soon as possible. gigs is a freelancer's profile, made with POST /v1/gigs/me rather than here. salon is salons and spas, clinic is clinics and hospitals; both are booked by appointment. halls is function halls and banquets, booked by the date and session. gym is gyms and fitness centres, sold as memberships */
-                    module?: "pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "grocery" | "gigs" | "salon" | "clinic" | "halls" | "gym";
-                    state?: "draft" | "live" | "suspended";
-                };
-                header?: never;
-                path?: never;
-                cookie?: never;
-            };
-            requestBody?: never;
-            responses: {
-                /** @description Default Response */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            data: {
-                                business: {
-                                    /** @description MongoDB ObjectId as hex */
-                                    id: string;
-                                    /** @description pod is print on demand. turf is sports grounds and courts booked by the slot. shop is local shops that deliver in their city. grocery is grocery stores that deliver in slots or as soon as possible. gigs is a freelancer's profile, made with POST /v1/gigs/me rather than here. salon is salons and spas, clinic is clinics and hospitals; both are booked by appointment. halls is function halls and banquets, booked by the date and session. gym is gyms and fitness centres, sold as memberships */
-                                    module: "pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "grocery" | "gigs" | "salon" | "clinic" | "halls" | "gym";
-                                    /**
-                                     * @description Belongs to one module; GET /v1/vendor/catalog lists them
-                                     * @enum {unknown}
-                                     */
-                                    type: "print_shop" | "concert" | "sports_event" | "meetup" | "coaching" | "pg" | "hostel" | "coliving" | "turf" | "sports_complex" | "court" | "clothing" | "electronics" | "grocery" | "gifts" | "bakery" | "general_store" | "supermarket" | "kirana" | "fruits_vegetables" | "dairy" | "freelancer" | "salon" | "spa" | "barber" | "beauty_parlour" | "clinic" | "dental" | "hospital" | "diagnostic" | "function_hall" | "banquet_hall" | "convention_centre" | "party_hall" | "gym" | "fitness_studio";
-                                    name: string;
-                                    description: string | null;
-                                    phone: string | null;
-                                    location: {
-                                        state: string;
-                                        city: string;
-                                        doorNo: string | null;
-                                        building: string | null;
-                                        street: string | null;
-                                        area: string | null;
-                                        pincode: string | null;
-                                        point: {
-                                            lat: number;
-                                            lng: number;
-                                        } | null;
-                                    } | null;
-                                    gstin: {
-                                        number: string;
-                                        legalName: string | null;
-                                        status: string | null;
-                                    } | null;
-                                    /** @description The first is the cover */
-                                    photos: {
-                                        id: string;
-                                        url: string;
-                                        width: number;
-                                        height: number;
-                                    }[];
-                                    pod: {
-                                        products: ("tshirts" | "hoodies" | "jerseys" | "business_cards" | "posters" | "flex_banners" | "stickers" | "invitations" | "photo_prints" | "documents")[];
-                                        /** @description Takes orders from every city */
-                                        serveAll: boolean;
-                                        /** @description Lower case */
-                                        cities: string[];
-                                        turnaroundDays: number;
-                                        /** @description Amount in paise */
-                                        minOrder: number;
-                                        notes: string | null;
-                                        prices: {
-                                            /** @enum {unknown} */
-                                            product: "tshirts" | "hoodies" | "jerseys" | "business_cards" | "posters" | "flex_banners" | "stickers" | "invitations" | "photo_prints" | "documents";
-                                            model: "per_unit" | "per_page";
-                                            minQuantity: number;
-                                            turnaroundDays: number | null;
-                                            basePrice: number | null;
-                                            bw: number | null;
-                                            color: number | null;
-                                            extras: {
-                                                /** @description size, material, printType, color or sides; for documents paperSize, binding or doubleSided */
-                                                option: string;
-                                                /** @description One of the product's values for that option */
-                                                value: string;
-                                                /** @description Extra paise per unit, or per page for documents */
-                                                price: number;
-                                            }[];
-                                            offered?: {
-                                                option: string;
-                                                values: string[];
-                                            }[];
-                                            tiers: {
-                                                /** @description Units, or pages for documents */
-                                                from: number;
-                                                /** @description Paise per unit (or page) from this many */
-                                                unitPrice: number;
-                                            }[];
-                                            unitGrams?: number | null;
-                                        }[];
-                                        /** @description Chosen products still without a price */
-                                        unpriced: ("tshirts" | "hoodies" | "jerseys" | "business_cards" | "posters" | "flex_banners" | "stickers" | "invitations" | "photo_prints" | "documents")[];
-                                        /** @description What the shop charges customers to deliver: the base, then per km after includedKm. All 0 is free. */
-                                        deliveryFee: {
-                                            /** @description Amount in paise */
-                                            base: number;
-                                            /** @description Km the base covers */
-                                            includedKm: number;
-                                            /** @description Amount in paise */
-                                            perKm: number;
-                                        };
-                                        /** @description Customers can collect from the shop, and see its street address */
-                                        pickup: boolean;
-                                        /** @description Its own people deliver, anywhere it says it does. Off is Automatic: a ready order goes to its own free delivery person, else to Ruxstar partners in their areas, else (not groceries) by a courier company; what a partner or courier costs comes out of the shop's share */
-                                        ownDelivery: boolean;
-                                    } | null;
-                                    status: "draft" | "live";
-                                    /** @description A live business takes orders and bookings only while open */
-                                    open: boolean;
-                                    /** @description False while the Ruxstar team has paused this module */
-                                    moduleLive: boolean;
-                                    /** @description What is still needed before it can be published */
-                                    missing: ("photo" | "phone" | "location" | "products" | "area" | "pricing" | "gstin")[];
-                                    /** @description Everything it needs to be published, in the order to set it up */
-                                    setup: {
-                                        /** @description products, area and pricing are for print on demand; gstin when Ruxstar needs one for this category */
-                                        item: "photo" | "phone" | "location" | "products" | "area" | "pricing" | "gstin";
-                                        done: boolean;
-                                    }[];
-                                    suspension: {
-                                        reason: string;
-                                        /** Format: date-time */
-                                        at: string;
-                                    } | null;
-                                    /** @description Live reviews */
-                                    rating: {
-                                        /** @description To one decimal; null until there are 3 reviews */
-                                        average: number | null;
-                                        count: number;
-                                    };
-                                    publishedAt: string | null;
-                                    /** Format: date-time */
-                                    createdAt: string;
-                                    /** Format: date-time */
-                                    updatedAt: string;
-                                };
-                                owner: {
-                                    /** @description MongoDB ObjectId as hex */
-                                    id: string;
-                                    name: string;
-                                    username: string;
-                                    phone: string;
-                                    avatarUrl: string | null;
-                                    status: "active" | "locked" | "deleted";
-                                } | null;
-                            }[];
-                            meta: {
-                                requestId: string;
-                                nextCursor: string | null;
-                            };
-                        };
-                    };
-                };
-                /** @description Default Response */
-                "4XX": {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": components["schemas"]["Error"];
-                    };
-                };
-                /** @description Default Response */
-                "5XX": {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": components["schemas"]["Error"];
-                    };
-                };
-            };
-        };
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/v1/ruxstar/businesses/{id}": {
         parameters: {
             query?: never;
@@ -139681,6 +140675,436 @@ export interface paths {
                             };
                             meta: {
                                 requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Correct a business's phone, address or service area
+         * @description The vendor is told what changed and why. Prices stay with the vendor. Staff who aren't admins get APPROVAL_NEEDED and ask for it at /ruxstar/approvals. Orders already placed keep what they had.
+         */
+        patch: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description MongoDB ObjectId as hex */
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        change: {
+                            /** @description 10-digit mobile number */
+                            phone?: string;
+                            location?: {
+                                /** @description One of the catalog's states */
+                                state: string;
+                                /** @description One of the state's cities, or any other the vendor types */
+                                city: string;
+                                doorNo?: string | null;
+                                building?: string | null;
+                                street?: string | null;
+                                area?: string | null;
+                                pincode?: string | null;
+                                point?: {
+                                    lat: number;
+                                    lng: number;
+                                } | null;
+                            };
+                            /** @description Print shops: serves every city */
+                            serveAll?: boolean;
+                            /** @description Print shops: the cities it serves */
+                            cities?: string[];
+                        };
+                        /** @description Shown to the person, so be clear */
+                        reason: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                business: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    /** @description pod is print on demand. turf is sports grounds and courts booked by the slot. shop is local shops that deliver in their city. grocery is grocery stores that deliver in slots or as soon as possible. gigs is a freelancer's profile, made with POST /v1/gigs/me rather than here. salon is salons and spas, clinic is clinics and hospitals; both are booked by appointment. halls is function halls and banquets, booked by the date and session. gym is gyms and fitness centres, sold as memberships */
+                                    module: "pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "grocery" | "gigs" | "salon" | "clinic" | "halls" | "gym";
+                                    /**
+                                     * @description Belongs to one module; GET /v1/vendor/catalog lists them
+                                     * @enum {unknown}
+                                     */
+                                    type: "print_shop" | "concert" | "sports_event" | "meetup" | "coaching" | "pg" | "hostel" | "coliving" | "turf" | "sports_complex" | "court" | "clothing" | "electronics" | "grocery" | "gifts" | "bakery" | "general_store" | "supermarket" | "kirana" | "fruits_vegetables" | "dairy" | "freelancer" | "salon" | "spa" | "barber" | "beauty_parlour" | "clinic" | "dental" | "hospital" | "diagnostic" | "function_hall" | "banquet_hall" | "convention_centre" | "party_hall" | "gym" | "fitness_studio";
+                                    name: string;
+                                    description: string | null;
+                                    phone: string | null;
+                                    location: {
+                                        state: string;
+                                        city: string;
+                                        doorNo: string | null;
+                                        building: string | null;
+                                        street: string | null;
+                                        area: string | null;
+                                        pincode: string | null;
+                                        point: {
+                                            lat: number;
+                                            lng: number;
+                                        } | null;
+                                    } | null;
+                                    gstin: {
+                                        number: string;
+                                        legalName: string | null;
+                                        status: string | null;
+                                    } | null;
+                                    /** @description The first is the cover */
+                                    photos: {
+                                        id: string;
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                    }[];
+                                    pod: {
+                                        products: ("tshirts" | "hoodies" | "jerseys" | "business_cards" | "posters" | "flex_banners" | "stickers" | "invitations" | "photo_prints" | "documents")[];
+                                        /** @description Takes orders from every city */
+                                        serveAll: boolean;
+                                        /** @description Lower case */
+                                        cities: string[];
+                                        turnaroundDays: number;
+                                        /** @description Amount in paise */
+                                        minOrder: number;
+                                        notes: string | null;
+                                        prices: {
+                                            /** @enum {unknown} */
+                                            product: "tshirts" | "hoodies" | "jerseys" | "business_cards" | "posters" | "flex_banners" | "stickers" | "invitations" | "photo_prints" | "documents";
+                                            model: "per_unit" | "per_page";
+                                            minQuantity: number;
+                                            turnaroundDays: number | null;
+                                            basePrice: number | null;
+                                            bw: number | null;
+                                            color: number | null;
+                                            extras: {
+                                                /** @description size, material, printType, color or sides; for documents paperSize, binding or doubleSided */
+                                                option: string;
+                                                /** @description One of the product's values for that option */
+                                                value: string;
+                                                /** @description Extra paise per unit, or per page for documents */
+                                                price: number;
+                                            }[];
+                                            offered?: {
+                                                option: string;
+                                                values: string[];
+                                            }[];
+                                            tiers: {
+                                                /** @description Units, or pages for documents */
+                                                from: number;
+                                                /** @description Paise per unit (or page) from this many */
+                                                unitPrice: number;
+                                            }[];
+                                            unitGrams?: number | null;
+                                        }[];
+                                        /** @description Chosen products still without a price */
+                                        unpriced: ("tshirts" | "hoodies" | "jerseys" | "business_cards" | "posters" | "flex_banners" | "stickers" | "invitations" | "photo_prints" | "documents")[];
+                                        /** @description What the shop charges customers to deliver: the base, then per km after includedKm. All 0 is free. */
+                                        deliveryFee: {
+                                            /** @description Amount in paise */
+                                            base: number;
+                                            /** @description Km the base covers */
+                                            includedKm: number;
+                                            /** @description Amount in paise */
+                                            perKm: number;
+                                        };
+                                        /** @description Customers can collect from the shop, and see its street address */
+                                        pickup: boolean;
+                                        /** @description Its own people deliver, anywhere it says it does. Off is Automatic: a ready order goes to its own free delivery person, else to Ruxstar partners in their areas, else (not groceries) by a courier company; what a partner or courier costs comes out of the shop's share */
+                                        ownDelivery: boolean;
+                                    } | null;
+                                    status: "draft" | "live";
+                                    /** @description A live business takes orders and bookings only while open */
+                                    open: boolean;
+                                    /** @description False while the Ruxstar team has paused this module */
+                                    moduleLive: boolean;
+                                    /** @description What is still needed before it can be published */
+                                    missing: ("photo" | "phone" | "location" | "products" | "area" | "pricing" | "gstin")[];
+                                    /** @description Everything it needs to be published, in the order to set it up */
+                                    setup: {
+                                        /** @description products, area and pricing are for print on demand; gstin when Ruxstar needs one for this category */
+                                        item: "photo" | "phone" | "location" | "products" | "area" | "pricing" | "gstin";
+                                        done: boolean;
+                                    }[];
+                                    suspension: {
+                                        reason: string;
+                                        /** Format: date-time */
+                                        at: string;
+                                    } | null;
+                                    /** @description Live reviews */
+                                    rating: {
+                                        /** @description To one decimal; null until there are 3 reviews */
+                                        average: number | null;
+                                        count: number;
+                                    };
+                                    publishedAt: string | null;
+                                    /** Format: date-time */
+                                    createdAt: string;
+                                    /** Format: date-time */
+                                    updatedAt: string;
+                                };
+                                owner: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    username: string;
+                                    phone: string;
+                                    avatarUrl: string | null;
+                                    status: "active" | "locked" | "deleted";
+                                } | null;
+                                payoutMethod: {
+                                    kind: "bank" | "upi";
+                                    /** @description For example YES BANK ••1191, or asha@upi */
+                                    label: string;
+                                    holderName: string | null;
+                                    ifsc: string | null;
+                                    /** Format: date-time */
+                                    verifiedAt: string;
+                                } | null;
+                                suspendedBy: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                } | null;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        trace?: never;
+    };
+    "/v1/ruxstar/businesses": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Vendors' businesses, most recently changed first
+         * @description `state` suspended means on hold, whether draft or live; draft and live leave held ones out.
+         */
+        get: {
+            parameters: {
+                query?: {
+                    cursor?: string;
+                    limit?: number;
+                    /** @description The start of a business name word, or an id */
+                    q?: string;
+                    /** @description pod is print on demand. turf is sports grounds and courts booked by the slot. shop is local shops that deliver in their city. grocery is grocery stores that deliver in slots or as soon as possible. gigs is a freelancer's profile, made with POST /v1/gigs/me rather than here. salon is salons and spas, clinic is clinics and hospitals; both are booked by appointment. halls is function halls and banquets, booked by the date and session. gym is gyms and fitness centres, sold as memberships */
+                    module?: "pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "grocery" | "gigs" | "salon" | "clinic" | "halls" | "gym";
+                    state?: "draft" | "live" | "suspended";
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                business: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    /** @description pod is print on demand. turf is sports grounds and courts booked by the slot. shop is local shops that deliver in their city. grocery is grocery stores that deliver in slots or as soon as possible. gigs is a freelancer's profile, made with POST /v1/gigs/me rather than here. salon is salons and spas, clinic is clinics and hospitals; both are booked by appointment. halls is function halls and banquets, booked by the date and session. gym is gyms and fitness centres, sold as memberships */
+                                    module: "pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "grocery" | "gigs" | "salon" | "clinic" | "halls" | "gym";
+                                    /**
+                                     * @description Belongs to one module; GET /v1/vendor/catalog lists them
+                                     * @enum {unknown}
+                                     */
+                                    type: "print_shop" | "concert" | "sports_event" | "meetup" | "coaching" | "pg" | "hostel" | "coliving" | "turf" | "sports_complex" | "court" | "clothing" | "electronics" | "grocery" | "gifts" | "bakery" | "general_store" | "supermarket" | "kirana" | "fruits_vegetables" | "dairy" | "freelancer" | "salon" | "spa" | "barber" | "beauty_parlour" | "clinic" | "dental" | "hospital" | "diagnostic" | "function_hall" | "banquet_hall" | "convention_centre" | "party_hall" | "gym" | "fitness_studio";
+                                    name: string;
+                                    description: string | null;
+                                    phone: string | null;
+                                    location: {
+                                        state: string;
+                                        city: string;
+                                        doorNo: string | null;
+                                        building: string | null;
+                                        street: string | null;
+                                        area: string | null;
+                                        pincode: string | null;
+                                        point: {
+                                            lat: number;
+                                            lng: number;
+                                        } | null;
+                                    } | null;
+                                    gstin: {
+                                        number: string;
+                                        legalName: string | null;
+                                        status: string | null;
+                                    } | null;
+                                    /** @description The first is the cover */
+                                    photos: {
+                                        id: string;
+                                        url: string;
+                                        width: number;
+                                        height: number;
+                                    }[];
+                                    pod: {
+                                        products: ("tshirts" | "hoodies" | "jerseys" | "business_cards" | "posters" | "flex_banners" | "stickers" | "invitations" | "photo_prints" | "documents")[];
+                                        /** @description Takes orders from every city */
+                                        serveAll: boolean;
+                                        /** @description Lower case */
+                                        cities: string[];
+                                        turnaroundDays: number;
+                                        /** @description Amount in paise */
+                                        minOrder: number;
+                                        notes: string | null;
+                                        prices: {
+                                            /** @enum {unknown} */
+                                            product: "tshirts" | "hoodies" | "jerseys" | "business_cards" | "posters" | "flex_banners" | "stickers" | "invitations" | "photo_prints" | "documents";
+                                            model: "per_unit" | "per_page";
+                                            minQuantity: number;
+                                            turnaroundDays: number | null;
+                                            basePrice: number | null;
+                                            bw: number | null;
+                                            color: number | null;
+                                            extras: {
+                                                /** @description size, material, printType, color or sides; for documents paperSize, binding or doubleSided */
+                                                option: string;
+                                                /** @description One of the product's values for that option */
+                                                value: string;
+                                                /** @description Extra paise per unit, or per page for documents */
+                                                price: number;
+                                            }[];
+                                            offered?: {
+                                                option: string;
+                                                values: string[];
+                                            }[];
+                                            tiers: {
+                                                /** @description Units, or pages for documents */
+                                                from: number;
+                                                /** @description Paise per unit (or page) from this many */
+                                                unitPrice: number;
+                                            }[];
+                                            unitGrams?: number | null;
+                                        }[];
+                                        /** @description Chosen products still without a price */
+                                        unpriced: ("tshirts" | "hoodies" | "jerseys" | "business_cards" | "posters" | "flex_banners" | "stickers" | "invitations" | "photo_prints" | "documents")[];
+                                        /** @description What the shop charges customers to deliver: the base, then per km after includedKm. All 0 is free. */
+                                        deliveryFee: {
+                                            /** @description Amount in paise */
+                                            base: number;
+                                            /** @description Km the base covers */
+                                            includedKm: number;
+                                            /** @description Amount in paise */
+                                            perKm: number;
+                                        };
+                                        /** @description Customers can collect from the shop, and see its street address */
+                                        pickup: boolean;
+                                        /** @description Its own people deliver, anywhere it says it does. Off is Automatic: a ready order goes to its own free delivery person, else to Ruxstar partners in their areas, else (not groceries) by a courier company; what a partner or courier costs comes out of the shop's share */
+                                        ownDelivery: boolean;
+                                    } | null;
+                                    status: "draft" | "live";
+                                    /** @description A live business takes orders and bookings only while open */
+                                    open: boolean;
+                                    /** @description False while the Ruxstar team has paused this module */
+                                    moduleLive: boolean;
+                                    /** @description What is still needed before it can be published */
+                                    missing: ("photo" | "phone" | "location" | "products" | "area" | "pricing" | "gstin")[];
+                                    /** @description Everything it needs to be published, in the order to set it up */
+                                    setup: {
+                                        /** @description products, area and pricing are for print on demand; gstin when Ruxstar needs one for this category */
+                                        item: "photo" | "phone" | "location" | "products" | "area" | "pricing" | "gstin";
+                                        done: boolean;
+                                    }[];
+                                    suspension: {
+                                        reason: string;
+                                        /** Format: date-time */
+                                        at: string;
+                                    } | null;
+                                    /** @description Live reviews */
+                                    rating: {
+                                        /** @description To one decimal; null until there are 3 reviews */
+                                        average: number | null;
+                                        count: number;
+                                    };
+                                    publishedAt: string | null;
+                                    /** Format: date-time */
+                                    createdAt: string;
+                                    /** Format: date-time */
+                                    updatedAt: string;
+                                };
+                                owner: {
+                                    /** @description MongoDB ObjectId as hex */
+                                    id: string;
+                                    name: string;
+                                    username: string;
+                                    phone: string;
+                                    avatarUrl: string | null;
+                                    status: "active" | "locked" | "deleted";
+                                } | null;
+                            }[];
+                            meta: {
+                                requestId: string;
+                                nextCursor: string | null;
                             };
                         };
                     };
@@ -140403,6 +141827,11 @@ export interface paths {
                                 slaDueAt: string | null;
                                 /** @description Waiting for Ruxstar past its reply-by time */
                                 overdue: boolean;
+                                escalation: {
+                                    /** Format: date-time */
+                                    at: string;
+                                    to: string[];
+                                } | null;
                                 lastFrom: "customer" | "staff";
                             }[];
                             meta: {
@@ -140639,6 +142068,11 @@ export interface paths {
                                 slaDueAt: string | null;
                                 /** @description Waiting for Ruxstar past its reply-by time */
                                 overdue: boolean;
+                                escalation: {
+                                    /** Format: date-time */
+                                    at: string;
+                                    to: string[];
+                                } | null;
                                 lastFrom: "customer" | "staff";
                                 messages: {
                                     /** @description MongoDB ObjectId as hex */
@@ -140766,6 +142200,11 @@ export interface paths {
                                 slaDueAt: string | null;
                                 /** @description Waiting for Ruxstar past its reply-by time */
                                 overdue: boolean;
+                                escalation: {
+                                    /** Format: date-time */
+                                    at: string;
+                                    to: string[];
+                                } | null;
                                 lastFrom: "customer" | "staff";
                                 messages: {
                                     /** @description MongoDB ObjectId as hex */
@@ -140899,6 +142338,11 @@ export interface paths {
                                 slaDueAt: string | null;
                                 /** @description Waiting for Ruxstar past its reply-by time */
                                 overdue: boolean;
+                                escalation: {
+                                    /** Format: date-time */
+                                    at: string;
+                                    to: string[];
+                                } | null;
                                 lastFrom: "customer" | "staff";
                                 messages: {
                                     /** @description MongoDB ObjectId as hex */
@@ -143509,6 +144953,8 @@ export interface paths {
                 query?: {
                     cursor?: string;
                     limit?: number;
+                    /** @description Only cases given to you */
+                    assignee?: "me";
                     status?: "open" | "withdrawn" | "released" | "refunded";
                 };
                 header?: never;
@@ -158291,7 +159737,7 @@ export interface paths {
                             data: {
                                 /** @description MongoDB ObjectId as hex */
                                 id: string;
-                                kind: "module" | "staff" | "release";
+                                kind: "module" | "staff" | "release" | "coupon" | "business";
                                 /** @description What it changes, in words */
                                 label: string;
                                 module: string;
@@ -158712,6 +160158,82 @@ export interface paths {
                         target: string;
                         /** @description Why it is needed. The second person sees it */
                         reason: string;
+                    } | {
+                        /** @enum {string} */
+                        kind: "coupon";
+                        /** @description A Ruxstar coupon's id, or the code of a new one */
+                        target: string;
+                        change: {
+                            /** @description 4 to 16 letters and digits; stored in capitals */
+                            code: string;
+                            /** @description `percent` takes `value` percent off the items, up to `cap`; `flat` takes `value` paise off */
+                            kind: "percent" | "flat";
+                            /** @description Percent (1 to 100), or paise off (at least ₹1) */
+                            value: number;
+                            cap?: number | null;
+                            /** @description Paise of items before the discount; 0 for none */
+                            minOrder?: number;
+                            startsAt?: string | null;
+                            endsAt?: string | null;
+                            limit?: number | null;
+                            perCustomer?: number | null;
+                            /** @description Only a customer's first paid order: on Ruxstar for Ruxstar's, with this vendor for a vendor's */
+                            firstOrderOnly?: boolean;
+                            /** @description Show it in the offers at checkout (the default) */
+                            listed?: boolean;
+                            budget?: number | null;
+                            /** @description Only at businesses in these cities; empty for everywhere */
+                            cities?: string[];
+                            /** @description Where it works: print orders, event tickets, coaching enrolments, turf bookings, PG and hostel reservations, local shop orders, grocery orders, freelance orders, salon and clinic appointments, function hall bookings, gym memberships, or any of them. Print only when left out */
+                            modules?: ("pod" | "events" | "coaching" | "turf" | "stays" | "shop" | "grocery" | "gigs" | "salon" | "clinic" | "halls" | "gym")[];
+                        } | {
+                            /** @description Paise of items before the discount; 0 for none */
+                            minOrder?: number;
+                            startsAt?: string | null;
+                            endsAt?: string | null;
+                            limit?: number | null;
+                            perCustomer?: number | null;
+                            /** @description Only a customer's first paid order: on Ruxstar for Ruxstar's, with this vendor for a vendor's */
+                            firstOrderOnly?: boolean;
+                            /** @description Show it in the offers at checkout (the default) */
+                            listed?: boolean;
+                            budget?: number | null;
+                            /** @description Only at businesses in these cities; empty for everywhere */
+                            cities?: string[];
+                            active?: boolean;
+                        };
+                        /** @description Why it is needed. The second person sees it */
+                        reason: string;
+                    } | {
+                        /** @enum {string} */
+                        kind: "business";
+                        /** @description MongoDB ObjectId as hex */
+                        target: string;
+                        change: {
+                            /** @description 10-digit mobile number */
+                            phone?: string;
+                            location?: {
+                                /** @description One of the catalog's states */
+                                state: string;
+                                /** @description One of the state's cities, or any other the vendor types */
+                                city: string;
+                                doorNo?: string | null;
+                                building?: string | null;
+                                street?: string | null;
+                                area?: string | null;
+                                pincode?: string | null;
+                                point?: {
+                                    lat: number;
+                                    lng: number;
+                                } | null;
+                            };
+                            /** @description Print shops: serves every city */
+                            serveAll?: boolean;
+                            /** @description Print shops: the cities it serves */
+                            cities?: string[];
+                        };
+                        /** @description Why it is needed. The second person sees it */
+                        reason: string;
                     };
                 };
             };
@@ -158726,7 +160248,7 @@ export interface paths {
                             data: {
                                 /** @description MongoDB ObjectId as hex */
                                 id: string;
-                                kind: "module" | "staff" | "release";
+                                kind: "module" | "staff" | "release" | "coupon" | "business";
                                 /** @description What it changes, in words */
                                 label: string;
                                 module: string;
@@ -158829,7 +160351,7 @@ export interface paths {
                             data: {
                                 /** @description MongoDB ObjectId as hex */
                                 id: string;
-                                kind: "module" | "staff" | "release";
+                                kind: "module" | "staff" | "release" | "coupon" | "business";
                                 /** @description What it changes, in words */
                                 label: string;
                                 module: string;

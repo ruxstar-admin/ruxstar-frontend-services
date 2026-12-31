@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Needs, useCan } from "@/components/admin/AdminFrame";
+import { CaseAssign, CaseTags, MineFilter, useCaseWork } from "@/components/admin/CaseWork";
 import { Failed, Fact, MoreFailed, ReasonForm, Rows, date, styles } from "@/components/admin/parts";
 import { Avatar } from "@/components/profile/Avatar";
 import { useOnSignedOut } from "@/components/social/session";
@@ -123,12 +124,13 @@ function Detail({ c, onDone }: { c: ReportCase; onDone: (c: ReportCase, verb: st
   );
 }
 
-function Queue({ status }: { status: ReportStatus }) {
+function Queue({ status, mine }: { status: ReportStatus; mine: boolean }) {
   const toast = useToast();
   const onSignedOut = useOnSignedOut();
   const [open, setOpen] = useState<string | null>(null);
-  const load = useCallback((cursor?: string) => reportQueue(status, cursor), [status]);
+  const load = useCallback((cursor?: string) => reportQueue(status, cursor, mine), [status, mine]);
   const { items, setItems, loading, loadingMore, hasMore, error, moreFailed, more, reload } = usePages(load);
+  const cases = useCaseWork("post", status === "open" ? items.map((c) => c.postId) : []);
   const sentinel = useNearEnd(more, hasMore && !error);
 
   useEffect(() => {
@@ -137,7 +139,7 @@ function Queue({ status }: { status: ReportStatus }) {
 
   if (loading) return <Rows />;
   if (error && items.length === 0) return <Failed error={error} onRetry={reload} />;
-  if (items.length === 0) return <p className={styles.empty}>{status === "open" ? "No reported posts. Nice." : "Nothing closed yet."}</p>;
+  if (items.length === 0) return <p className={styles.empty}>{mine ? "Nothing is assigned to you." : status === "open" ? "No reported posts. Nice." : "Nothing closed yet."}</p>;
 
   return (
     <ul className={styles.list}>
@@ -156,6 +158,7 @@ function Queue({ status }: { status: ReportStatus }) {
                   {reasonTags(c).join(", ") || `${c.reports} reports`}
                 </span>
               </span>
+              <CaseTags work={cases.known[c.postId]} />
               {c.outcome ? (
                 <Tag tone={c.outcome === "removed" ? "danger" : "success"}>{c.outcome === "removed" ? "Removed" : "Kept"}</Tag>
               ) : (
@@ -166,6 +169,7 @@ function Queue({ status }: { status: ReportStatus }) {
               </time>
               <Icon name="chevron-down" size={20} className={styles.chevron} />
             </button>
+            {expanded && <CaseAssign kind="post" work={cases.known[c.postId]} onChange={cases.set} />}
             {expanded && (
               <Detail
                 c={c}
@@ -253,12 +257,13 @@ function PersonDetail({ c, onDone }: { c: PersonCase; onDone: (c: PersonCase) =>
   );
 }
 
-function PeopleQueue({ status }: { status: ReportStatus }) {
+function PeopleQueue({ status, mine }: { status: ReportStatus; mine: boolean }) {
   const toast = useToast();
   const onSignedOut = useOnSignedOut();
   const [open, setOpen] = useState<string | null>(null);
-  const load = useCallback((cursor?: string) => personQueue(status, cursor), [status]);
+  const load = useCallback((cursor?: string) => personQueue(status, cursor, mine), [status, mine]);
   const { items, setItems, loading, loadingMore, hasMore, error, moreFailed, more, reload } = usePages(load);
+  const cases = useCaseWork("person", status === "open" ? items.map((c) => c.userId) : []);
   const sentinel = useNearEnd(more, hasMore && !error);
 
   useEffect(() => {
@@ -267,7 +272,7 @@ function PeopleQueue({ status }: { status: ReportStatus }) {
 
   if (loading) return <Rows />;
   if (error && items.length === 0) return <Failed error={error} onRetry={reload} />;
-  if (items.length === 0) return <p className={styles.empty}>{status === "open" ? "No reported people." : "Nothing closed yet."}</p>;
+  if (items.length === 0) return <p className={styles.empty}>{mine ? "Nothing is assigned to you." : status === "open" ? "No reported people." : "Nothing closed yet."}</p>;
 
   return (
     <ul className={styles.list}>
@@ -285,6 +290,7 @@ function PeopleQueue({ status }: { status: ReportStatus }) {
                   {personTags(c).join(", ") || `${c.reports} reports`}
                 </span>
               </span>
+              <CaseTags work={cases.known[c.userId]} />
               {c.outcome ? (
                 <Tag tone={c.outcome === "held" ? "danger" : "success"}>{c.outcome === "held" ? "On hold" : "Dismissed"}</Tag>
               ) : (
@@ -295,6 +301,7 @@ function PeopleQueue({ status }: { status: ReportStatus }) {
               </time>
               <Icon name="chevron-down" size={20} className={styles.chevron} />
             </button>
+            {expanded && <CaseAssign kind="person" work={cases.known[c.userId]} onChange={cases.set} />}
             {expanded && (
               <PersonDetail
                 c={c}
@@ -334,6 +341,8 @@ function Reports() {
   const asked = params.get("subject");
   const subject: Subject = subjects.some((s) => s.value === asked) ? (asked as Subject) : subjects[0]?.value ?? "posts";
   const [status, setStatus] = useState<ReportStatus>("open");
+  const [picked, setMine] = useState(false);
+  const mine = picked && status === "open";
   const setSubject = (next: Subject) => {
     const query = new URLSearchParams(params);
     if (next === "posts") query.delete("subject");
@@ -347,13 +356,14 @@ function Reports() {
         <h1 className={styles.title}>Reports</h1>
         {subjects.length > 1 && <Segmented label="Reported" options={subjects} value={subject} onChange={setSubject} />}
         <Segmented label="Show" options={TABS} value={status} onChange={setStatus} />
+        {status === "open" && subject !== "orders" && <MineFilter mine={picked} onChange={setMine} />}
       </div>
       {subject === "posts" ? (
-        <Queue key={`posts-${status}`} status={status} />
+        <Queue key={`posts-${status}-${mine}`} status={status} mine={mine} />
       ) : subject === "people" ? (
-        <PeopleQueue key={`people-${status}`} status={status} />
+        <PeopleQueue key={`people-${status}-${mine}`} status={status} mine={mine} />
       ) : subject === "reviews" ? (
-        <ReviewReportsQueue key={`reviews-${status}`} status={status} />
+        <ReviewReportsQueue key={`reviews-${status}-${mine}`} status={status} mine={mine} />
       ) : (
         <OrderProblemsQueue key={`orders-${status}`} status={status === "open" ? "open" : "resolved"} />
       )}

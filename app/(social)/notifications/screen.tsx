@@ -9,6 +9,7 @@ import { useOnSignedOut } from "@/components/social/session";
 import { useNearEnd, usePages } from "@/components/social/use-pages";
 import { formError } from "@/lib/api/account";
 import { markRead, notifications, type Notification } from "@/lib/api/social";
+import { contactSupport } from "@/lib/support";
 import { ago, exact } from "@/lib/time";
 import styles from "@/components/social/social.module.css";
 
@@ -22,6 +23,8 @@ const ICONS: Record<Notification["type"], IconName> = {
   "kyc.rejected": "alert",
   "business.suspended": "alert",
   "business.restored": "store",
+  "business.updated": "store",
+  "console.late": "clock",
   "order.placed": "print",
   "order.updated": "print",
   "order.design": "image",
@@ -99,6 +102,16 @@ const YOUR_COLLEGE: Notification["type"][] = [
   "institution.course_end_extended",
   "institution.link_expired",
 ];
+
+/** The queue a late case waits in. */
+const LATE_CASE: Record<string, string> = {
+  kyc: "/admin/kyc",
+  kyc_delivery: "/admin/kyc?track=delivery",
+  post: "/admin/reports",
+  person: "/admin/reports?subject=people",
+  review: "/admin/reports?subject=reviews",
+  objection: "/admin/objections",
+};
 
 /** Where a notification opens on the website, or null for screens that only exist in the app. */
 export function hrefOf({ type, link }: { type: string; link: { screen: string; id: string } }): string | null {
@@ -217,6 +230,12 @@ export function hrefOf({ type, link }: { type: string; link: { screen: string; i
       return `/institutions/${link.id}/manage/ambassadors`;
     case "institution_welcome_kit":
       return `/institutions/${link.id}/manage/welcome-kit`;
+    case "console_ticket":
+      return `/admin/support/${link.id}`;
+    case "console_case":
+      return LATE_CASE[link.id] ?? "/admin";
+    case "appeal":
+      return contactSupport("safety", { type: "post", id: link.id, label: "your post Ruxstar removed" });
     case "console_institution":
       return `/admin/institutions/${link.id}`;
     case "certificates":

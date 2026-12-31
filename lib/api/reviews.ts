@@ -234,8 +234,8 @@ export const removeTeamReply = async (placeId: string, reviewId: string) =>
 
 // The console.
 
-export const reviewReports = async (status: "open" | "closed", cursor?: string): Promise<Page<ReviewCase>> =>
-  pageOf(await signedIn(() => unwrap(api.GET("/v1/ruxstar/reports/reviews", { params: { query: { status, cursor } } }))));
+export const reviewReports = async (status: "open" | "closed", cursor?: string, mine = false): Promise<Page<ReviewCase>> =>
+  pageOf(await signedIn(() => unwrap(api.GET("/v1/ruxstar/reports/reviews", { params: { query: { status, cursor, ...(mine ? { assignee: "me" as const } : {}) } } }))));
 
 /** Pass the same key when retrying the same click. */
 export const keepReview = async (reviewId: string, key = newIdempotencyKey()) =>

@@ -233,7 +233,8 @@ export const createFacility = (body: { key: string; name: string; order?: number
 export const updateFacility = (facilityKey: string, body: { name?: string; active?: boolean; order?: number }) =>
   one<ConsoleFacility>("PATCH", `/v1/ruxstar/stays/facilities/${enc(facilityKey)}`, { body });
 
-export const consoleObjections = (status: ObjectionStatus, cursor?: string) => list<ConsoleReservation>("/v1/ruxstar/stays/objections", { status, cursor });
+export const consoleObjections = (status: ObjectionStatus, cursor?: string, mine = false) =>
+  list<ConsoleReservation>("/v1/ruxstar/stays/objections", { status, cursor, assignee: mine ? "me" : undefined });
 
 /** release: pay the owner. refund: everything back to the tenant and the stay ends. Both sides read the note. */
 export const decideObjection = (id: string, body: { decision: "release" | "refund"; note: string }, key: string) =>

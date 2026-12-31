@@ -6,7 +6,7 @@ import { Button, useToast } from "@/components/ui";
 import { formError } from "@/lib/api/account";
 import type { NewCoupon } from "@/lib/api/admin";
 import { keepIdempotencyKey, newIdempotencyKey } from "@/lib/api/client";
-import { COUPON_MODULES, COUPON_WHERE, draftErrors, emptyDraft, newCouponOf, todayKey, type CouponModule } from "@/lib/coupons";
+import { COUPON_MODULES, COUPON_WHERE, draftErrors, emptyDraft, newCouponOf, staffTermsOf, todayKey, type CouponModule } from "@/lib/coupons";
 import { CouponFields } from "./CouponFields";
 import styles from "./coupons.module.css";
 
@@ -19,13 +19,15 @@ interface NewCouponFormProps {
   pick?: string;
   create: (body: NewCoupon & { businessIds?: string[] }, idempotencyKey: string) => Promise<{ code: string }>;
   onDone: () => void;
+  /** Takes over a save this person can't make alone. */
+  onBlocked?: (err: unknown, body: NewCoupon) => boolean;
 }
 
 /**
  * Making a coupon: Ruxstar's from the console (for print orders, event tickets, coaching fees or any of them), a
  * vendor's for their own businesses, or one shop's from Work. Same as the app.
  */
-export function NewCouponForm({ who, shops, pick, create, onDone }: NewCouponFormProps) {
+export function NewCouponForm({ who, shops, pick, create, onDone, onBlocked }: NewCouponFormProps) {
   const toast = useToast();
   const onSignedOut = useOnSignedOut();
   const [draft, setDraft] = useState(() => ({ ...emptyDraft(), businessIds: shops?.length === 1 ? [shops[0]!.id] : (shops ?? []).filter((s) => s.id === pick).map((s) => s.id) }));
@@ -37,18 +39,18 @@ export function NewCouponForm({ who, shops, pick, create, onDone }: NewCouponFor
 
   async function submit() {
     setBusy(true);
-    try {
-      const body = {
+    const body = {
         ...newCouponOf(draft),
         ...(who === "vendor" ? { businessIds: draft.businessIds } : {}),
-        ...(who === "ruxstar" ? { modules: COUPON_MODULES.filter((m) => modules.includes(m)) } : {}),
+        ...(who === "ruxstar" ? { modules: COUPON_MODULES.filter((m) => modules.includes(m)), ...staffTermsOf(draft) } : {}),
       };
+    try {
       const made = await create(body, key.current);
       toast(`${made.code} is ready.`, "success");
       onDone();
     } catch (err) {
       if (!keepIdempotencyKey(err)) key.current = newIdempotencyKey();
-      if (!onSignedOut(err)) toast(formError(err).message, "danger");
+      if (!onBlocked?.(err, body) && !onSignedOut(err)) toast(formError(err).message, "danger");
       setBusy(false);
     }
   }
@@ -84,7 +86,7 @@ export function NewCouponForm({ who, shops, pick, create, onDone }: NewCouponFor
           <p className={modules.length ? styles.hint : styles.error}>{modules.length ? "It can't change later." : "Pick at least one"}</p>
         </div>
       )}
-      <CouponFields draft={draft} onChange={setDraft} errors={errors} creating canMoveStart shops={shops} />
+      <CouponFields draft={draft} onChange={setDraft} errors={errors} creating canMoveStart shops={shops} staff={who === "ruxstar"} />
       <div className={styles.actions}>
         <Button type="submit" size="lg" loading={busy} disabled={!ready}>
           Make coupon

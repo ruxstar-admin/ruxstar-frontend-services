@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useCan } from "@/components/admin/AdminFrame";
+import { CaseAssign, CaseTags, useCaseWork } from "@/components/admin/CaseWork";
 import { Failed, Fact, MoreFailed, ReasonForm, Rows, date, styles } from "@/components/admin/parts";
 import { Avatar } from "@/components/profile/Avatar";
 import { Stars } from "@/components/reviews/Reviews";
@@ -133,12 +134,13 @@ function ReviewDetail({ c, onDone }: { c: ReviewCase; onDone: (message: string) 
 }
 
 /** Reported reviews of print shops, events and courses, one row per review. Same as the app. */
-export function ReviewReportsQueue({ status }: { status: ReportStatus }) {
+export function ReviewReportsQueue({ status, mine }: { status: ReportStatus; mine: boolean }) {
   const toast = useToast();
   const onSignedOut = useOnSignedOut();
   const [open, setOpen] = useState<string | null>(null);
-  const load = useCallback((cursor?: string) => reviewReports(status, cursor), [status]);
+  const load = useCallback((cursor?: string) => reviewReports(status, cursor, mine), [status, mine]);
   const { items, setItems, loading, loadingMore, hasMore, error, moreFailed, more, reload } = usePages(load);
+  const cases = useCaseWork("review", status === "open" ? items.map((c) => c.reviewId) : []);
   const sentinel = useNearEnd(more, hasMore && !error);
 
   useEffect(() => {
@@ -147,7 +149,7 @@ export function ReviewReportsQueue({ status }: { status: ReportStatus }) {
 
   if (loading) return <Rows />;
   if (error && items.length === 0) return <Failed error={error} onRetry={reload} />;
-  if (items.length === 0) return <p className={styles.empty}>{status === "open" ? "No reported reviews." : "Nothing closed yet."}</p>;
+  if (items.length === 0) return <p className={styles.empty}>{mine ? "Nothing is assigned to you." : status === "open" ? "No reported reviews." : "Nothing closed yet."}</p>;
 
   return (
     <ul className={styles.list}>
@@ -167,6 +169,7 @@ export function ReviewReportsQueue({ status }: { status: ReportStatus }) {
                   {reasonText(c) || `${c.reports} reports`}
                 </span>
               </span>
+              <CaseTags work={cases.known[c.reviewId]} />
               {c.outcome ? (
                 <Tag tone={c.outcome === "removed" ? "danger" : "success"}>{c.outcome === "removed" ? "Removed" : "Kept"}</Tag>
               ) : (
@@ -177,6 +180,7 @@ export function ReviewReportsQueue({ status }: { status: ReportStatus }) {
               </time>
               <Icon name="chevron-down" size={20} className={styles.chevron} />
             </button>
+            {expanded && <CaseAssign kind="review" work={cases.known[c.reviewId]} onChange={cases.set} />}
             {expanded && (
               <ReviewDetail
                 c={c}

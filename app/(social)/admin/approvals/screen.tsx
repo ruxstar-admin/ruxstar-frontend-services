@@ -9,7 +9,7 @@ import { Button, Segmented, Skeleton, Tag, useToast } from "@/components/ui";
 import { formError } from "@/lib/api/account";
 import { decideApproval, listApprovals, type Approval } from "@/lib/api/admin";
 import { newIdempotencyKey } from "@/lib/api/client";
-import { approvalLabel, fieldLabel, fieldValue } from "@/lib/approvals";
+import { approvalLabel, fieldLabel, fieldValue, shownChanges } from "@/lib/approvals";
 import { ago, exact } from "@/lib/time";
 import { MODULE_LABEL } from "../modules/labels";
 
@@ -55,7 +55,7 @@ function Request({ a, onDecided }: { a: Approval; onDecided: (a: Approval) => vo
       </div>
       <div className={styles.detail}>
         <dl className={styles.facts}>
-          {a.changes.map((c) => (
+          {shownChanges(a).map((c) => (
             <div key={c.field}>
               <dt>{fieldLabel(c.field)}</dt>
               <dd>
@@ -139,7 +139,7 @@ export function ApprovalsScreen() {
     <div className={styles.page}>
       <div>
         <h1 className={styles.title}>Approvals</h1>
-        <p className={styles.muted}>When staff give access, change commission or delivery settings, or release held money, a second person decides here.</p>
+        <p className={styles.muted}>When staff give access, change commission or delivery settings, make or change a Ruxstar coupon, correct a business’s details, or release held money, a second person decides here.</p>
       </div>
       <Segmented label="Status" options={TABS} value={status} onChange={setStatus} />
       <List key={status} status={status} />

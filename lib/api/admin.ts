@@ -51,8 +51,11 @@ export const getStats = async (module?: StatsModule) =>
 
 // Reported posts.
 
-export const reportQueue = async (status: ReportStatus, cursor?: string) =>
-  toPage(await signedIn(() => unwrap(api.GET("/v1/ruxstar/reports", { params: { query: { status, cursor } } }))));
+/** Only the cases given to you. */
+const mineOnly = (mine: boolean) => (mine ? { assignee: "me" as const } : {});
+
+export const reportQueue = async (status: ReportStatus, cursor?: string, mine = false) =>
+  toPage(await signedIn(() => unwrap(api.GET("/v1/ruxstar/reports", { params: { query: { status, cursor, ...mineOnly(mine) } } }))));
 
 export const keepPost = async (postId: string, key = newIdempotencyKey()) =>
   (await signedIn(() => unwrap(api.POST("/v1/ruxstar/reports/{postId}/keep", { params: { path: { postId } }, ...keyed(key) })))).data;
@@ -66,8 +69,8 @@ export const removePost = async (postId: string, reason: string, key = newIdempo
 
 // Reported people.
 
-export const personQueue = async (status: ReportStatus, cursor?: string) =>
-  toPage(await signedIn(() => unwrap(api.GET("/v1/ruxstar/reports/people", { params: { query: { status, cursor } } }))));
+export const personQueue = async (status: ReportStatus, cursor?: string, mine = false) =>
+  toPage(await signedIn(() => unwrap(api.GET("/v1/ruxstar/reports/people", { params: { query: { status, cursor, ...mineOnly(mine) } } }))));
 
 /** To act on the account instead, put it on hold; that closes these too. */
 export const dismissPerson = async (userId: string, key = newIdempotencyKey()) =>
@@ -275,6 +278,23 @@ export const removeStaff = async (userId: string, key = newIdempotencyKey()) =>
 // Sensitive changes that need a second person when staff make them.
 
 export type Approval = Json<"/v1/ruxstar/approvals", "get">["data"][number];
+// Who is on each case waiting for review. Every kind answers alike.
+
+export type CaseKind = "kyc" | "post" | "person" | "review" | "objection";
+export type CaseWork = Json<"/v1/ruxstar/cases/kyc", "get">["data"][number];
+export type CaseReviewer = Json<"/v1/ruxstar/cases/kyc/{id}/reviewers", "get">["data"][number];
+
+export const caseWork = async (kind: CaseKind, ids: string[]) =>
+  (await signedIn(() => unwrap(api.GET(`/v1/ruxstar/cases/${kind}` as "/v1/ruxstar/cases/kyc", { params: { query: { ids: ids.join(",") } } })))).data;
+export const caseReviewers = async (kind: CaseKind, id: string) =>
+  (await signedIn(() => unwrap(api.GET(`/v1/ruxstar/cases/${kind}/{id}/reviewers` as "/v1/ruxstar/cases/kyc/{id}/reviewers", { params: { path: { id } } })))).data;
+export const assignCase = async (kind: CaseKind, id: string, assigneeId: string | null, key = newIdempotencyKey()) =>
+  (
+    await signedIn(() =>
+      unwrap(api.PUT(`/v1/ruxstar/cases/${kind}/{id}/assignee` as "/v1/ruxstar/cases/kyc/{id}/assignee", { params: { path: { id } }, body: { assigneeId }, ...keyed(key) })),
+    )
+  ).data;
+
 export type ApprovalAsk = paths["/v1/ruxstar/approvals"]["post"]["requestBody"]["content"]["application/json"];
 
 export const listApprovals = async (status: Approval["status"], cursor?: string) =>
@@ -324,6 +344,11 @@ export const findBusinesses = async (filter: BusinessFilter, cursor?: string) =>
 
 export const getBusiness = async (id: string) =>
   (await signedIn(() => unwrap(api.GET("/v1/ruxstar/businesses/{id}", { params: { path: { id } } })))).data;
+
+export type BusinessChange = paths["/v1/ruxstar/businesses/{id}"]["patch"]["requestBody"]["content"]["application/json"]["change"];
+/** Admins only; staff get APPROVAL_NEEDED and ask a second person. The vendor reads the reason. */
+export const correctBusiness = async (id: string, change: BusinessChange, reason: string, key = newIdempotencyKey()) =>
+  (await signedIn(() => unwrap(api.PATCH("/v1/ruxstar/businesses/{id}", { params: { path: { id } }, body: { change, reason }, ...keyed(key) })))).data;
 
 export const getBusinessTeam = async (id: string) =>
   (await signedIn(() => unwrap(api.GET("/v1/ruxstar/businesses/{id}/team", { params: { path: { id } } })))).data;
