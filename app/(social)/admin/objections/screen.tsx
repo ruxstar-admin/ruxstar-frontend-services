@@ -132,22 +132,24 @@ function Results({ status, mine }: { status: ObjectionStatus; mine: boolean }) {
                 </span>
               )}
             </div>
-            {o && (
-              <p className={styles.text}>
-                {`“${o.reason}” · ${momentText(o.at)}`}
-                {o.note ? ` · Ruxstar: ${o.note}` : ""}
-              </p>
-            )}
-            <div className={styles.actions}>
-              <Link className={styles.muted} href={`/admin/properties/${r.property.id}`}>
-                Open the property
-              </Link>
-              <Link className={styles.muted} href={`/admin/users/${r.tenant.id}`}>
-                Open the tenant
-              </Link>
+            <div className={styles.detail}>
+              {o && (
+                <p className={styles.text}>
+                  {`“${o.reason}” · ${momentText(o.at)}`}
+                  {o.note ? ` · Ruxstar: ${o.note}` : ""}
+                </p>
+              )}
+              <div className={styles.actions}>
+                <Link className={styles.muted} href={`/admin/properties/${r.property.id}`}>
+                  Open the property
+                </Link>
+                <Link className={styles.muted} href={`/admin/users/${r.tenant.id}`}>
+                  Open the tenant
+                </Link>
+              </div>
+              {o?.status === "open" && <CaseAssign kind="objection" work={cases.known[r.id]} onChange={cases.set} />}
+              {canDecide && o?.status === "open" && <Decide item={r} onDone={(next) => setItems((all) => all.filter((x) => x.id !== next.id))} />}
             </div>
-            {o?.status === "open" && <CaseAssign kind="objection" work={cases.known[r.id]} onChange={cases.set} />}
-            {canDecide && o?.status === "open" && <Decide item={r} onDone={(next) => setItems((all) => all.filter((x) => x.id !== next.id))} />}
           </li>
         );
       })}

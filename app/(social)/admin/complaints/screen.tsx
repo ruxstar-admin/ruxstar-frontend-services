@@ -45,19 +45,21 @@ function Results({ status, propertyId }: { status: ComplaintStatus; propertyId?:
               <Tag tone={c.status === "open" ? "warning" : "success"}>{c.status === "open" ? "Waiting" : "Answered"}</Tag>
             </span>
           </div>
-          <p className={styles.text}>{`“${c.text}”`}</p>
-          {c.reply && <p className={styles.text}>{`Property: ${c.reply}${c.resolvedAt ? ` · ${momentText(c.resolvedAt)}` : ""}`}</p>}
-          <div className={styles.actions}>
-            {canProperty && (
-              <Link className={styles.muted} href={`/admin/properties/${c.property.id}`}>
-                Open the property
-              </Link>
-            )}
-            {canUser && (
-              <Link className={styles.muted} href={`/admin/users/${c.tenant.id}`}>
-                Open the tenant
-              </Link>
-            )}
+          <div className={styles.detail}>
+            <p className={styles.text}>{`“${c.text}”`}</p>
+            {c.reply && <p className={styles.text}>{`Property: ${c.reply}${c.resolvedAt ? ` · ${momentText(c.resolvedAt)}` : ""}`}</p>}
+            <div className={styles.actions}>
+              {canProperty && (
+                <Link className={styles.muted} href={`/admin/properties/${c.property.id}`}>
+                  Open the property
+                </Link>
+              )}
+              {canUser && (
+                <Link className={styles.muted} href={`/admin/users/${c.tenant.id}`}>
+                  Open the tenant
+                </Link>
+              )}
+            </div>
           </div>
         </li>
       ))}
