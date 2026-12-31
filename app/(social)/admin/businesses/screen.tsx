@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import { Needs } from "@/components/admin/AdminFrame";
+import { BUSINESS_KINDS as MODULES, MoreFilters, vendorFilter } from "@/components/admin/MoreFilters";
 import { Failed, MoreFailed, Rows, styles } from "@/components/admin/parts";
 import { Avatar } from "@/components/profile/Avatar";
 import { useOnSignedOut } from "@/components/social/session";
@@ -23,8 +24,6 @@ const STATES: { value: State; label: string }[] = [
   { value: "suspended", label: "On hold" },
 ];
 
-const MODULES: Business["module"][] = ["pod", "events", "coaching", "stays", "turf", "shop", "grocery", "gigs", "salon", "clinic", "halls", "gym"];
-
 function Results({ filter }: { filter: BusinessFilter }) {
   const onSignedOut = useOnSignedOut();
   const load = useCallback((cursor?: string) => findBusinesses(filter, cursor), [filter]);
@@ -37,7 +36,7 @@ function Results({ filter }: { filter: BusinessFilter }) {
 
   if (loading) return <Rows count={5} />;
   if (error && items.length === 0) return <Failed error={error} onRetry={reload} />;
-  if (items.length === 0) return <p className={styles.empty}>{filter.q ? "No business matches that." : "No businesses here yet."}</p>;
+  if (items.length === 0) return <p className={styles.empty}>{Object.keys(filter).length ? "No business matches that." : "No businesses here yet."}</p>;
 
   return (
     <ul className={styles.list}>
@@ -93,7 +92,7 @@ export function BusinessesScreen() {
     return () => clearTimeout(t);
   }, [text]);
 
-  const filter: BusinessFilter = { ...(q ? { q } : {}), ...(state === "all" ? {} : { state }), ...(only ? { module: only } : {}) };
+  const filter: BusinessFilter = { ...(q ? { q } : {}), ...(state === "all" ? {} : { state }), ...(only ? { module: only } : {}), ...vendorFilter(params) };
 
   return (
     <Needs need="businesses.view">
@@ -119,7 +118,8 @@ export function BusinessesScreen() {
           </select>
           <Segmented label="State" options={STATES} value={state} onChange={(value) => setQuery({ state: value })} />
         </div>
-        <Results key={`${state}:${only}:${q}`} filter={filter} />
+        <MoreFilters list="businesses" params={params} onChange={setQuery} />
+        <Results key={`${params}:${q}`} filter={filter} />
       </div>
     </Needs>
   );

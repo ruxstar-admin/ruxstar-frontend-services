@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import { useCan } from "@/components/admin/AdminFrame";
+import { Growth } from "@/components/admin/Growth";
 import { count, Freshness, SectionTile, SectionTiles } from "@/components/admin/metrics";
 import { Failed, styles } from "@/components/admin/parts";
 import { ButtonLink, Icon, Skeleton } from "@/components/ui";
@@ -8,7 +10,7 @@ import type { ModuleStats } from "@/lib/api/admin";
 import { MODULE_ICON, MODULE_LABEL } from "../../modules/labels";
 import { hasNumbers, ModuleFigures } from "../../modules/numbers";
 import { HelpArea, MoneyArea, PeopleArea, WaitingArea } from "../areas";
-import { AREA, BUSINESS_MODULES, hasQueues, isDashboardSection, moduleLine, sectionHref, sectionTitle, type DashboardSection } from "../sections";
+import { AREA, BUSINESS_MODULES, GROWTH_NEEDS, hasQueues, isDashboardSection, moduleLine, sectionHref, sectionTitle, type DashboardSection } from "../sections";
 import { useConsoleMetrics } from "../use-console-metrics";
 
 function Back({ section }: { section?: DashboardSection }) {
@@ -41,6 +43,18 @@ function NotFound() {
           Back to the dashboard
         </ButtonLink>
       </div>
+    </div>
+  );
+}
+
+/** Loads its own numbers, so it doesn't wait for the dashboard's. */
+function GrowthSection() {
+  const allowed = useCan([...GROWTH_NEEDS]);
+  return (
+    <div className={styles.page}>
+      <Back />
+      <h1 className={styles.title}>{sectionTitle("growth")}</h1>
+      {allowed ? <Growth /> : <Nothing />}
     </div>
   );
 }
@@ -106,5 +120,6 @@ function Section({ section }: { section: DashboardSection }) {
 
 /** One dashboard area opened from its tile: its numbers, or under Businesses a tile per business. Same as the app. */
 export function DashboardSectionScreen({ section }: { section: string }) {
+  if (section === "growth") return <GrowthSection />;
   return isDashboardSection(section) ? <Section section={section} /> : <NotFound />;
 }

@@ -2,14 +2,15 @@
 
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { Needs } from "@/components/admin/AdminFrame";
+import { MoreFilters, peopleFilter } from "@/components/admin/MoreFilters";
 import { Failed, MoreFailed, Rows, styles } from "@/components/admin/parts";
 import { Avatar } from "@/components/profile/Avatar";
 import { useOnSignedOut } from "@/components/social/session";
 import { useNearEnd, usePages } from "@/components/social/use-pages";
 import { Icon, Input, Segmented, Skeleton, Tag } from "@/components/ui";
-import { findUsers, type UserRow, type UserStatus } from "@/lib/api/admin";
+import { findUsers, type PeopleFilter, type UserRow, type UserStatus } from "@/lib/api/admin";
 import { ago, exact } from "@/lib/time";
 import { RoleTags, StatusTag } from "./tags";
 
@@ -22,11 +23,11 @@ const FILTERS: { value: Filter; label: string }[] = [
   { value: "deleted", label: "Deleted" },
 ];
 
-function Results({ q, filter, verified, joined }: { q: string; filter: Filter; verified: boolean; joined?: "today" | "week" }) {
+function Results({ q, filter, extra }: { q: string; filter: Filter; extra: PeopleFilter }) {
   const onSignedOut = useOnSignedOut();
   const load = useCallback(
-    (cursor?: string) => findUsers(q, filter === "all" ? undefined : filter, cursor, { ...(verified ? { verified: true } : {}), ...(joined ? { joined } : {}) }),
-    [q, filter, verified, joined],
+    (cursor?: string) => findUsers(q, filter === "all" ? undefined : filter, cursor, extra),
+    [q, filter, extra],
   );
   const { items, loading, loadingMore, hasMore, error, moreFailed, more, reload } = usePages<UserRow>(load);
   const sentinel = useNearEnd(more, hasMore && !error);
@@ -37,7 +38,7 @@ function Results({ q, filter, verified, joined }: { q: string; filter: Filter; v
 
   if (loading) return <Rows count={5} />;
   if (error && items.length === 0) return <Failed error={error} onRetry={reload} />;
-  if (items.length === 0) return <p className={styles.empty}>{q ? "Nobody matches that." : "No accounts here."}</p>;
+  if (items.length === 0) return <p className={styles.empty}>{q || Object.keys(extra).length ? "Nobody matches that." : "No accounts here."}</p>;
 
   return (
     <ul className={styles.list}>
@@ -87,14 +88,19 @@ export function UsersScreen() {
   const verified = params.get("verified") === "1";
   const joinedParam = params.get("joined");
   const joined = joinedParam === "today" || joinedParam === "week" ? joinedParam : undefined;
+  const query = params.toString();
+  const extra = useMemo<PeopleFilter>(
+    () => ({ ...peopleFilter(new URLSearchParams(query)), ...(verified ? { verified: true } : {}), ...(joined ? { joined } : {}) }),
+    [query, verified, joined],
+  );
   const setQuery = (changes: Record<string, string>) => {
     const next = new URLSearchParams(params);
     for (const [key, value] of Object.entries(changes)) {
       if (value) next.set(key, value);
       else next.delete(key);
     }
-    const query = next.toString();
-    router.replace(query ? `${pathname}?${query}` : pathname, { scroll: false });
+    const to = next.toString();
+    router.replace(to ? `${pathname}?${to}` : pathname, { scroll: false });
   };
 
   useEffect(() => {
@@ -126,9 +132,10 @@ export function UsersScreen() {
             value={verified ? "1" : ""}
             onChange={(value) => setQuery({ verified: value })}
           />
-          <Segmented label="Joined" options={JOINED} value={joined ?? ""} onChange={(value) => setQuery({ joined: value })} />
+          <Segmented label="Joined" options={JOINED} value={joined ?? ""} onChange={(value) => setQuery({ joined: value, from: "", to: "" })} />
         </div>
-        <Results key={`${filter}:${verified}:${joined ?? ""}:${q}`} q={q} filter={filter} verified={verified} joined={joined} />
+        <MoreFilters list="people" params={params} onChange={setQuery} />
+        <Results key={`${query}:${q}`} q={q} filter={filter} extra={extra} />
       </div>
     </Needs>
   );

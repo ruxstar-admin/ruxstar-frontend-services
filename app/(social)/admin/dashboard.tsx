@@ -1,10 +1,11 @@
 "use client";
 
+import { useCan } from "@/components/admin/AdminFrame";
 import { count, Freshness, SectionTile, SectionTiles, TileCells } from "@/components/admin/metrics";
 import { Failed, styles } from "@/components/admin/parts";
 import { useMe } from "@/components/social/session";
 import { money } from "@/lib/api/shops";
-import { AREA, BUSINESS_MODULES, hasQueues, liveBusinesses, moduleLine, queueTotal, sectionHref, ticketsNeedingYou } from "./dashboard/sections";
+import { AREA, BUSINESS_MODULES, GROWTH_NEEDS, hasQueues, liveBusinesses, moduleLine, queueTotal, sectionHref, ticketsNeedingYou } from "./dashboard/sections";
 import { useConsoleMetrics } from "./dashboard/use-console-metrics";
 import { MODULE_ICON, MODULE_LABEL } from "./modules/labels";
 import { hasNumbers } from "./modules/numbers";
@@ -13,6 +14,8 @@ import { hasNumbers } from "./modules/numbers";
 export function Dashboard() {
   const me = useMe();
   const { access, canDesk, stats, overview, support, refresh } = useConsoleMetrics();
+
+  const growth = useCan([...GROWTH_NEEDS]);
 
   const s = stats.data;
   const q = s?.queues;
@@ -59,6 +62,7 @@ export function Dashboard() {
             <SectionTile href={sectionHref("money")} {...AREA.money} line={`${money(s.money.collectedToday)} today`} warn={s.money.payouts.failed.count > 0} />
           )}
           {businesses.length > 0 && <SectionTile href={sectionHref("businesses")} {...AREA.businesses} line={`${count(liveBusinesses(businesses))} live`} />}
+          {growth && <SectionTile href={sectionHref("growth")} {...AREA.growth} line="Charts by date and city" />}
           {delivery && (
             <SectionTile href={sectionHref("delivery")} icon={MODULE_ICON.delivery} label={MODULE_LABEL.delivery} line={moduleLine(delivery, count)} tint="blue" />
           )}

@@ -7,7 +7,7 @@ import { MODULE_LABEL } from "../modules/labels";
 export type SupportSummary = Awaited<ReturnType<typeof supportSummary>>;
 
 /** The dashboard's areas, each a tile on the home and a page of its own. Same as the app. */
-export type DashboardArea = "waiting" | "help" | "people" | "money" | "businesses";
+export type DashboardArea = "waiting" | "help" | "people" | "money" | "businesses" | "growth";
 
 /** Modules under Businesses, in the order the owner reads them. Delivery has its own tile. */
 export const BUSINESS_MODULES: readonly StatsModule[] = ["events", "pod", "coaching", "turf", "stays", "shop", "grocery", "salon", "clinic", "halls", "gym"];
@@ -18,6 +18,7 @@ export const AREA: Record<DashboardArea, { label: string; icon: IconName; tint: 
   people: { label: "People", icon: "users", tint: "purple" },
   money: { label: "Money", icon: "wallet", tint: "green" },
   businesses: { label: "Businesses", icon: "store", tint: "purple" },
+  growth: { label: "Growth", icon: "chart", tint: "green" },
 };
 
 const AREAS = Object.keys(AREA) as DashboardArea[];
@@ -34,6 +35,9 @@ export const isArea = (section: DashboardSection): section is DashboardArea => (
 export const sectionHref = (section: DashboardSection) => `/admin/dashboard/${section}`;
 
 export const sectionTitle = (section: DashboardSection) => (isArea(section) ? AREA[section].label : MODULE_LABEL[section]);
+
+/** Growth has something for anyone who may see one of its numbers. */
+export const GROWTH_NEEDS = ["users.view", "businesses.view", "orders.view", "payouts.view"] as const;
 
 /** Queues with at least one count this person may see. */
 export const hasQueues = (q: Stats["queues"] | undefined): q is NonNullable<Stats["queues"]> => !!q && Object.values(q).some((n) => n !== null);

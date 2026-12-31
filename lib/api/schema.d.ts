@@ -130921,6 +130921,112 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/ruxstar/trends": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * People, businesses, orders and money for each day of a range
+         * @description For admins and active Ruxstar staff. Each part needs its view permission and is null without it. Staff limited to modules or cities get only their own.
+         */
+        get: {
+            parameters: {
+                query: {
+                    /** @description First day, in India */
+                    from: string;
+                    /** @description Last day, in India, included. At most 366 days from the first. */
+                    to: string;
+                    /** @description pod is print on demand. turf is sports grounds and courts booked by the slot. shop is local shops that deliver in their city. grocery is grocery stores that deliver in slots or as soon as possible. gigs is a freelancer's profile, made with POST /v1/gigs/me rather than here. salon is salons and spas, clinic is clinics and hospitals; both are booked by appointment. halls is function halls and banquets, booked by the date and session. gym is gyms and fitness centres, sold as memberships */
+                    module?: "pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "grocery" | "gigs" | "salon" | "clinic" | "halls" | "gym";
+                    /** @description People living there, and businesses there with their orders and money */
+                    city?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description Every day from `from` to `to`, YYYY-MM-DD */
+                                days: string[];
+                                /** @description Accounts made and not deleted. Needs users.view; null for staff limited to cities, and with `module`. */
+                                people: {
+                                    total: number;
+                                    /** @description One for each of `days` */
+                                    days: number[];
+                                } | null;
+                                /** @description Businesses added, drafts included. Needs businesses.view. */
+                                businesses: {
+                                    total: number;
+                                    /** @description One for each of `days` */
+                                    days: number[];
+                                } | null;
+                                /** @description Orders and bookings placed and paid, or free, as on the dashboard. Needs orders.view. */
+                                orders: {
+                                    total: number;
+                                    /** @description One for each of `days` */
+                                    days: number[];
+                                } | null;
+                                /** @description Paise customers paid. Needs payouts.view and no limits. */
+                                collected: {
+                                    total: number;
+                                    /** @description One for each of `days` */
+                                    days: number[];
+                                } | null;
+                                /** @description Paise sent back to customers. Needs payouts.view and no limits. */
+                                refunded: {
+                                    total: number;
+                                    /** @description One for each of `days` */
+                                    days: number[];
+                                } | null;
+                                /** @description Cities with a business in them, lower case, to choose from */
+                                cities: string[];
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/ruxstar/kyc": {
         parameters: {
             query?: never;
@@ -139703,6 +139809,18 @@ export interface paths {
                     verified?: boolean;
                     /** @description Joined since midnight, or since Monday, in India time. Same windows as the dashboard. */
                     joined?: "today" | "week";
+                    /** @description Joined on or after this day, in India */
+                    from?: string;
+                    /** @description Joined on or before this day, in India */
+                    to?: string;
+                    /** @description The city on their profile */
+                    city?: string;
+                    /** @description The start of a college's name: its confirmed students */
+                    college?: string;
+                    /** @description `customer` is everyone who is neither a vendor nor a delivery partner */
+                    role?: "customer" | "vendor" | "delivery";
+                    /** @description pod is print on demand. turf is sports grounds and courts booked by the slot. shop is local shops that deliver in their city. grocery is grocery stores that deliver in slots or as soon as possible. gigs is a freelancer's profile, made with POST /v1/gigs/me rather than here. salon is salons and spas, clinic is clinics and hospitals; both are booked by appointment. halls is function halls and banquets, booked by the date and session. gym is gyms and fitness centres, sold as memberships */
+                    interest?: "pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "grocery" | "gigs" | "salon" | "clinic" | "halls" | "gym";
                 };
                 header?: never;
                 path?: never;
@@ -140954,6 +141072,14 @@ export interface paths {
                     /** @description pod is print on demand. turf is sports grounds and courts booked by the slot. shop is local shops that deliver in their city. grocery is grocery stores that deliver in slots or as soon as possible. gigs is a freelancer's profile, made with POST /v1/gigs/me rather than here. salon is salons and spas, clinic is clinics and hospitals; both are booked by appointment. halls is function halls and banquets, booked by the date and session. gym is gyms and fitness centres, sold as memberships */
                     module?: "pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "grocery" | "gigs" | "salon" | "clinic" | "halls" | "gym";
                     state?: "draft" | "live" | "suspended";
+                    /** @description Where the business is */
+                    city?: string;
+                    /** @description Added on or after this day, in India */
+                    from?: string;
+                    /** @description Added on or before this day, in India */
+                    to?: string;
+                    /** @description Live businesses only. `new`: published in the last 30 days. `active`: a paid order in the last 30 days. `quiet`: published before that, with no paid order since. */
+                    segment?: "new" | "active" | "quiet";
                 };
                 header?: never;
                 path?: never;

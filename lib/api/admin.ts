@@ -45,6 +45,12 @@ export type Stats = Json<"/v1/ruxstar/stats", "get">["data"];
 export type ModuleStats = Stats["modules"][number];
 export type StatsModule = ModuleStats["module"];
 
+export type Trends = Json<"/v1/ruxstar/trends", "get">["data"];
+export type TrendsFilter = Query<"/v1/ruxstar/trends">;
+
+/** Counted live, by the same rules as the numbers above. */
+export const getTrends = async (query: TrendsFilter) => (await signedIn(() => unwrap(api.GET("/v1/ruxstar/trends", { params: { query } })))).data;
+
 /** With `module`, only that module's block; people, money and queues are then null. */
 export const getStats = async (module?: StatsModule) =>
   (await signedIn(() => unwrap(api.GET("/v1/ruxstar/stats", { params: { query: module ? { module } : {} } })))).data;
@@ -231,17 +237,19 @@ export const updateCoupon = async (id: string, body: CouponPatch) =>
 
 // People.
 
+export type PeopleFilter = Omit<Query<"/v1/ruxstar/users">, "q" | "status" | "cursor" | "limit">;
+
 export const findUsers = async (
   q: string,
   status: UserStatus | undefined,
   cursor?: string,
-  extra?: { verified?: boolean; joined?: "today" | "week" },
+  extra: PeopleFilter = {},
 ) =>
   toPage(
     await signedIn(() =>
       unwrap(
         api.GET("/v1/ruxstar/users", {
-          params: { query: { ...(q.trim() ? { q: q.trim() } : {}), ...(status ? { status } : {}), ...(extra?.verified ? { verified: true } : {}), ...(extra?.joined ? { joined: extra.joined } : {}), cursor } },
+          params: { query: { ...(q.trim() ? { q: q.trim() } : {}), ...(status ? { status } : {}), ...extra, cursor } },
         }),
       ),
     ),

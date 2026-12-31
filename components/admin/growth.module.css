@@ -1,0 +1,64 @@
+.charts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  gap: var(--space-4);
+}
+
+.card {
+  min-width: 0;
+  padding: var(--space-4);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+}
+
+.head {
+  margin: 0;
+  font: var(--type-small);
+  color: var(--ink-2);
+}
+
+.totals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-6);
+  margin: 0 0 var(--space-2);
+}
+
+.total {
+  font: var(--type-title);
+  color: var(--ink);
+}
+
+.total small {
+  margin-left: var(--space-2);
+  font: var(--type-caption);
+  color: var(--ink-2);
+}
+
+.open {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font: var(--type-small);
+  color: var(--accent-soft);
+}
+
+.filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: var(--space-3);
+  padding: var(--space-2) 0;
+}
+
+.dates {
+  padding: var(--space-2) 0;
+}
+
+.more summary {
+  min-height: 44px;
+  font: var(--type-small);
+  line-height: 44px;
+  color: var(--accent-soft);
+  cursor: pointer;
+}
