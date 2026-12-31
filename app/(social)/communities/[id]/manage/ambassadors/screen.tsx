@@ -95,7 +95,7 @@ function PickForm({ institution, from, onDone, onCancel }: { institution: Instit
     <section className={vendor.card}>
       <h2 className={vendor.rowTitle}>{from ? `Hand over ${POSITION_LABEL[from.position].toLowerCase()}` : "Pick an ambassador"}</h2>
       {from && <p className={vendor.faint}>{`${from.user.name}’s term ends now and the student you choose takes over right away.`}</p>}
-      <StudentPicker institutionId={institution.id} status="active" picked={picked} max={1} onChange={setPicked} />
+      <StudentPicker institutionId={institution.id} status="active" except={from?.user.id} picked={picked} max={1} onChange={setPicked} />
       {!from && (
         <div className={vendor.field}>
           <label className={vendor.label} htmlFor="position">

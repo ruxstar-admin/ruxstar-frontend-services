@@ -31,21 +31,21 @@ export function MemberPicker({ communityId, ...rest }: Props & { communityId: st
 
 /**
  * Choose up to `max` of a college's students, newest first, found by name, username or roll number. `status` is `active`
- * for linked students only, or `all` to take former ones too.
+ * for linked students only, or `all` to take former ones too. `except` leaves one person out.
  */
-export function StudentPicker({ institutionId, status, ...rest }: Props & { institutionId: string; status: StudentStatusFilter }) {
+export function StudentPicker({ institutionId, status, except, ...rest }: Props & { institutionId: string; status: StudentStatusFilter; except?: string }) {
   const load = useCallback(
     async (q: string, cursor?: string): Promise<Page<Picked>> => {
       const page = await institutionStudents(institutionId, cursor, { q: q || undefined, status });
       return {
-        items: page.items.map((link) => ({
+        items: page.items.filter((link) => link.user.id !== except).map((link) => ({
           ...link.user,
           detail: [studentDetails(link), link.status === "ended" && "former student"].filter(Boolean).join(" · ") || undefined,
         })),
         nextCursor: page.nextCursor,
       };
     },
-    [institutionId, status],
+    [institutionId, status, except],
   );
   return <PeoplePicker load={load} server placeholder="Name, username or roll number" {...rest} />;
 }
