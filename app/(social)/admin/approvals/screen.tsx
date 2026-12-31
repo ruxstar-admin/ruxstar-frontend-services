@@ -9,7 +9,7 @@ import { Button, Segmented, Skeleton, Tag, useToast } from "@/components/ui";
 import { formError } from "@/lib/api/account";
 import { decideApproval, listApprovals, type Approval } from "@/lib/api/admin";
 import { newIdempotencyKey } from "@/lib/api/client";
-import { approvalLabel, fieldLabel, fieldValue, shownChanges } from "@/lib/approvals";
+import { approvalLabel, fieldLabel, fieldValue, isNew, shownChanges } from "@/lib/approvals";
 import { ago, exact } from "@/lib/time";
 import { MODULE_LABEL } from "../modules/labels";
 
@@ -59,7 +59,8 @@ function Request({ a, onDecided }: { a: Approval; onDecided: (a: Approval) => vo
             <div key={c.field}>
               <dt>{fieldLabel(c.field)}</dt>
               <dd>
-                {fieldValue(c.field, c.from, names)} → <strong>{fieldValue(c.field, c.to, names)}</strong>
+                {!isNew(a) && `${fieldValue(c.field, c.from, names)} → `}
+                <strong>{fieldValue(c.field, c.to, names)}</strong>
               </dd>
             </div>
           ))}

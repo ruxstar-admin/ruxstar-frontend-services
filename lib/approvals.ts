@@ -77,5 +77,8 @@ export function fieldValue(field: string, value: unknown, names: { modules: Reco
 export const shownChanges = <C extends { field: string }>(a: { kind: string; changes: C[] }) =>
   a.kind === "coupon" ? a.changes.filter((c) => !["code", "kind", "value", "cap"].includes(c.field)) : a.changes;
 
+/** Something made for the first time, like a coupon: only its values are shown, as nothing came before them. */
+export const isNew = (a: { kind: string; changes: { field: string; from?: unknown }[] }) => a.kind === "coupon" && a.changes.some((c) => c.field === "code" && c.from == null);
+
 /** The API names a module by its key; people read its label. */
 export const approvalLabel = (a: { kind: string; label: string; module: string }, modules: Record<string, string>) => (a.kind === "module" ? `${modules[a.module] ?? a.module} settings` : a.kind === "business" ? `${a.label}: details` : a.label);
