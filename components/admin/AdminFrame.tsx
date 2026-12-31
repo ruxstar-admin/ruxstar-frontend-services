@@ -72,6 +72,7 @@ const GROUPS: { title: string | null; sections: Section[] }[] = [
   {
     title: "Money",
     sections: [
+      { href: "/admin/earnings", label: "Earnings", icon: "chart", need: "payouts.view", closed: "limited" },
       { href: "/admin/payouts", label: "Payouts", icon: "wallet", need: "payouts.view", closed: "limited" },
       { href: "/admin/refunds", label: "Refunds", icon: "wallet", need: "orders.view", closed: "limited" },
       { href: "/admin/hall-deposits", label: "Hall deposits", icon: "hall", need: "orders.view", module: "halls" },

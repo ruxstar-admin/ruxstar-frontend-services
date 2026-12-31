@@ -133,6 +133,21 @@ export const podOrders = async (when: "today" | "week" | "open" | undefined, cur
 export const releaseHeld = async (id: string, reason: string, key = newIdempotencyKey()) =>
   (await signedIn(() => unwrap(api.POST("/v1/ruxstar/held-orders/{id}/release", { params: { path: { id } }, body: { reason }, ...keyed(key) })))).data;
 
+// What Ruxstar earns on each order.
+
+export type EarningsRow = Json<"/v1/ruxstar/earnings", "get">["data"][number];
+export type EarningsSummary = Json<"/v1/ruxstar/earnings/summary", "get">["data"];
+export type EarningsFilter = { from: string; to: string; module?: Business["module"] };
+
+export const listEarnings = async (filter: EarningsFilter, cursor?: string) =>
+  toPage(await signedIn(() => unwrap(api.GET("/v1/ruxstar/earnings", { params: { query: { ...filter, cursor } } }))));
+
+export const earningsSummary = async (query: EarningsFilter) => (await signedIn(() => unwrap(api.GET("/v1/ruxstar/earnings/summary", { params: { query } })))).data;
+
+/** Admins only. Payments from now on are estimated at it; no money moves. */
+export const setGatewayRate = async (bps: number, key = newIdempotencyKey()) =>
+  (await signedIn(() => unwrap(api.PUT("/v1/ruxstar/earnings/gateway-rate", { body: { bps }, ...keyed(key) })))).data;
+
 // Refunds that haven't gone through, and payments no order has.
 
 export type StaffRefund = Json<"/v1/ruxstar/refunds", "get">["data"][number];

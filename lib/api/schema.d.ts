@@ -131027,6 +131027,275 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/ruxstar/earnings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * What Ruxstar earned on each paid order, newest first
+         * @description Added up from the ledger, so each order's amounts reconcile with the customer's payment and the vendor's own payments page. Cashfree's fee is an estimate.
+         */
+        get: {
+            parameters: {
+                query: {
+                    from: string;
+                    to: string;
+                    /** @description pod is print on demand. turf is sports grounds and courts booked by the slot. shop is local shops that deliver in their city. grocery is grocery stores that deliver in slots or as soon as possible. gigs is a freelancer's profile, made with POST /v1/gigs/me rather than here. salon is salons and spas, clinic is clinics and hospitals; both are booked by appointment. halls is function halls and banquets, booked by the date and session. gym is gyms and fitness centres, sold as memberships */
+                    module?: "pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "grocery" | "gigs" | "salon" | "clinic" | "halls" | "gym";
+                    cursor?: string;
+                    limit?: number;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** @description MongoDB ObjectId as hex */
+                                id: string;
+                                orderNo: number;
+                                /** @description pod is print on demand. turf is sports grounds and courts booked by the slot. shop is local shops that deliver in their city. grocery is grocery stores that deliver in slots or as soon as possible. gigs is a freelancer's profile, made with POST /v1/gigs/me rather than here. salon is salons and spas, clinic is clinics and hospitals; both are booked by appointment. halls is function halls and banquets, booked by the date and session. gym is gyms and fitness centres, sold as memberships */
+                                module: "pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "grocery" | "gigs" | "salon" | "clinic" | "halls" | "gym";
+                                business: {
+                                    id: string | null;
+                                    name: string;
+                                };
+                                label: string;
+                                /** Format: date-time */
+                                paidAt: string;
+                                /** @description Coupon discount Ruxstar paid for, already taken off `ruxstar` */
+                                discount: number;
+                                /** @description False while the vendor's or a partner's money is still on hold, so a refund can change it */
+                                final: boolean;
+                                /** @description What the customer paid, a hall's deposit included */
+                                paid: number;
+                                refunded: number;
+                                /** @description The vendor's share after refunds, riders and couriers: the same amount as in their own payments */
+                                vendor: number;
+                                /** @description Ruxstar delivery partners' pay */
+                                rider: number;
+                                /** @description What the courier cost Ruxstar's wallet */
+                                courier: number;
+                                /** @description A refundable deposit still held */
+                                deposit: number;
+                                /** @description Commission and platform fee kept, less coupons Ruxstar paid for. paid - refunded = vendor + rider + courier + deposit + ruxstar */
+                                ruxstar: number;
+                                /** @description The part of Ruxstar's commission given to colleges */
+                                college: number;
+                                gatewayFee: number | null;
+                                /** @description ruxstar - college - gatewayFee: what is left before tax and other costs */
+                                contribution: number;
+                            }[];
+                            meta: {
+                                requestId: string;
+                                nextCursor: string | null;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/ruxstar/earnings/summary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The totals of that list */
+        get: {
+            parameters: {
+                query: {
+                    from: string;
+                    to: string;
+                    /** @description pod is print on demand. turf is sports grounds and courts booked by the slot. shop is local shops that deliver in their city. grocery is grocery stores that deliver in slots or as soon as possible. gigs is a freelancer's profile, made with POST /v1/gigs/me rather than here. salon is salons and spas, clinic is clinics and hospitals; both are booked by appointment. halls is function halls and banquets, booked by the date and session. gym is gyms and fitness centres, sold as memberships */
+                    module?: "pod" | "events" | "coaching" | "stays" | "turf" | "shop" | "grocery" | "gigs" | "salon" | "clinic" | "halls" | "gym";
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                orders: number;
+                                /** @description What the customer paid, a hall's deposit included */
+                                paid: number;
+                                refunded: number;
+                                /** @description The vendor's share after refunds, riders and couriers: the same amount as in their own payments */
+                                vendor: number;
+                                /** @description Ruxstar delivery partners' pay */
+                                rider: number;
+                                /** @description What the courier cost Ruxstar's wallet */
+                                courier: number;
+                                /** @description A refundable deposit still held */
+                                deposit: number;
+                                /** @description Commission and platform fee kept, less coupons Ruxstar paid for. paid - refunded = vendor + rider + courier + deposit + ruxstar */
+                                ruxstar: number;
+                                /** @description The part of Ruxstar's commission given to colleges */
+                                college: number;
+                                gatewayFee: number | null;
+                                /** @description ruxstar - college - gatewayFee: what is left before tax and other costs */
+                                contribution: number;
+                                rate: {
+                                    bps: number;
+                                    /** Format: date-time */
+                                    from: string;
+                                } | null;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/ruxstar/earnings/gateway-rate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Set the rate Cashfree's fee is estimated at
+         * @description Admins only. Payments from now on use it; earlier ones keep the rate of their day, except that the first rate also covers everything before it. No money moves.
+         */
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** @description Hundredths of a percent, GST on the fee included: 236 is 2.36% */
+                        bps: number;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                rate: {
+                                    bps: number;
+                                    /** Format: date-time */
+                                    from: string;
+                                } | null;
+                            };
+                            meta: {
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                "4XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                "5XX": {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/ruxstar/kyc": {
         parameters: {
             query?: never;
